@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { getAllOutlines } from "@/lib/content";
+import { getTrackSummaries } from "@/lib/content";
 import { getRoadmap } from "@/lib/roadmap";
 import RoadmapView from "@/components/RoadmapView";
 
 export const metadata: Metadata = { title: "Learning roadmap · LearnHub" };
 
 export default async function RoadmapPage() {
-  const [roadmap, outlines] = await Promise.all([getRoadmap(), getAllOutlines()]);
+  const [roadmap, outlines] = await Promise.all([getRoadmap(), getTrackSummaries()]);
   return (
     <main className="container">
       <section className="hero">

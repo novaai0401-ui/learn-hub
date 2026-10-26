@@ -72,8 +72,26 @@ async function readLessonMeta(file: string, id: string): Promise<LessonMeta> {
   };
 }
 
-// Deduplicated per request: the lesson page, its metadata and getLesson all need the same outline.
-export const getTrackOutline = cache(async function getTrackOutline(trackId: string): Promise<TrackOutline | null> {
+/**
+ * Kept across requests: re-parsing every lesson's front matter on each home-page visit took seconds.
+ * The cache key is the modification time of every file in the track, so edits still show up immediately.
+ */
+const outlineCache = new Map<string, { sig: string; outline: TrackOutline | null; checkedAt: number }>();
+
+async function trackSignature(trackDir: string): Promise<string> {
+  const parts: string[] = [];
+  const walk = async (dir: string) => {
+    for (const e of await fs.readdir(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) await walk(p);
+      else parts.push(`${p}:${(await fs.stat(p)).mtimeMs}`);
+    }
+  };
+  await walk(trackDir);
+  return parts.sort().join("|");
+}
+
+async function loadTrackOutline(trackId: string): Promise<TrackOutline | null> {
   const track = await getTrack(trackId);
   if (!track) return null;
   const trackDir = path.join(CONTENT_DIR, trackId);
@@ -95,7 +113,40 @@ export const getTrackOutline = cache(async function getTrackOutline(trackId: str
     modules.push({ meta, lessons });
   }
   return { track, modules };
+}
+
+// Also deduplicated per request: the lesson page, its metadata and getLesson all need the same outline.
+export const getTrackOutline = cache(async function getTrackOutline(trackId: string): Promise<TrackOutline | null> {
+  const recent = outlineCache.get(trackId);
+  // Statting every lesson file is itself slow on Windows; re-check at most every few seconds.
+  if (recent && Date.now() - recent.checkedAt < 3000) return recent.outline;
+  const trackDir = path.join(CONTENT_DIR, trackId);
+  let sig: string;
+  try {
+    sig = await trackSignature(trackDir);
+  } catch {
+    return null;
+  }
+  const hit = outlineCache.get(trackId);
+  if (hit && hit.sig === sig) {
+    hit.checkedAt = Date.now();
+    return hit.outline;
+  }
+  const outline = await loadTrackOutline(trackId);
+  outlineCache.set(trackId, { sig, outline, checkedAt: Date.now() });
+  return outline;
 });
+
+/** Just what track cards need (ids and counts), so the home page and roadmap stay small. */
+export async function getTrackSummaries(): Promise<TrackOutline[]> {
+  return (await getAllOutlines()).map((o) => ({
+    track: o.track,
+    modules: o.modules.map((m) => ({
+      meta: { id: m.meta.id, title: "", description: "" },
+      lessons: m.lessons.map((l) => ({ id: l.id, title: "", description: "", minutes: 0, objectives: [] })),
+    })),
+  }));
+}
 
 export async function getAllOutlines(): Promise<TrackOutline[]> {
   const tracks = await getTracks();

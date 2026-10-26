@@ -1,9 +1,9 @@
-import { getAllOutlines } from "@/lib/content";
+import { getTrackSummaries } from "@/lib/content";
 import Link from "next/link";
 import TrackGrid from "@/components/TrackGrid";
 
 export default async function Home() {
-  const outlines = await getAllOutlines();
+  const outlines = await getTrackSummaries();
   const lessons = outlines.reduce((n, o) => n + o.modules.reduce((m, x) => m + x.lessons.length, 0), 0);
   return (
     <main className="container">

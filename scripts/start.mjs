@@ -55,7 +55,7 @@ async function waitFor(url, ms) {
   const end = Date.now() + ms;
   while (Date.now() < end) {
     try {
-      const r = await fetch(url, { signal: AbortSignal.timeout(5000) });
+      const r = await fetch(url, { signal: AbortSignal.timeout(60_000) });
       if (r.status < 500) return true;
     } catch {
       /* not up yet */
@@ -73,7 +73,7 @@ function openBrowser(url) {
 const children = [];
 function run(name, cmd, argv, cwd, tint) {
   // LEARNHUB_LOCAL_EXEC lets bash/Docker/kubectl cells run; it is safe because the server listens on 127.0.0.1 only.
-  const child = spawn(...viaShell(cmd, argv), { cwd, shell: isWin, detached: !isWin, env: { ...process.env, FORCE_COLOR: "1", LEARNHUB_LOCAL_EXEC: "1", ...(LAN ? { LEARNHUB_LAN: "1" } : {}) } });
+  const child = spawn(...viaShell(cmd, argv), { cwd, shell: isWin, detached: !isWin, windowsHide: true, stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, FORCE_COLOR: "1", LEARNHUB_LOCAL_EXEC: "1", ...(LAN ? { LEARNHUB_LAN: "1" } : {}) } });
   const tag = color(tint, `[${name}]`);
   const pipe = (stream, out) => {
     let buf = "";
@@ -93,7 +93,8 @@ function run(name, cmd, argv, cwd, tint) {
   return child;
 }
 
-// Kill the whole process tree: npm/mvn wrappers otherwise leave the real server running.
+// stdin is closed so a "Terminate batch job (Y/N)?" prompt from npx.cmd/mvn.cmd ends at once instead of waiting;
+// each whole tree is killed here too, or the real server would keep running after its wrapper exits.
 function killTree(child) {
   if (child.exitCode !== null || !child.pid) return;
   if (isWin) spawnSync("taskkill", ["/pid", String(child.pid), "/T", "/F"], { stdio: "ignore" });
@@ -177,7 +178,8 @@ if (lab) {
 }
 
 say(`Waiting for ${appUrl} …`);
-if (await waitFor(`http://127.0.0.1:${APP_PORT}`, 180_000)) {
+// A light page: the first compile is slow, and polling a heavy page would pile requests up.
+if (await waitFor(`http://127.0.0.1:${APP_PORT}/about`, 300_000)) {
   console.log();
   say(color("1", `LearnHub is ready:   ${appUrl}`));
   say(`Roadmap:             ${appUrl}/roadmap`);
@@ -192,7 +194,7 @@ if (await waitFor(`http://127.0.0.1:${APP_PORT}`, 180_000)) {
   console.log();
   if (!args.has("--no-open")) openBrowser(appUrl);
 } else {
-  warn(`${appUrl} did not answer within 3 minutes; check the log above.`);
+  warn(`${appUrl} did not answer within 5 minutes; check the log above.`);
 }
 
 if (appRunning && !lab) {
