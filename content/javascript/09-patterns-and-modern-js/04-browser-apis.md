@@ -195,6 +195,68 @@ backend.setItem("bad", "{not json");
 console.log(store.get("bad"));
 ```
 
+## Exercise: getElementsByClassName
+
+A phone-screen classic (it shows up in Dropbox and Google reports): implement `getElementsByClassName(root, classNames)` without `querySelectorAll` or `classList`. Nodes are modelled as `{ id, className, children }`. Rules that match the real DOM method:
+
+* `classNames` is whitespace-separated; an element matches only if it has **all** of them, in any order.
+* Only **descendants** of `root` are searched, never `root` itself.
+* Results are in **document order** (depth-first, pre-order).
+* Class matching is by whole token: `"btn-primary"` does not match `"btn"`.
+
+Write it iteratively with an explicit stack, so a very deep tree cannot overflow the call stack.
+
+```js exercise id=get-by-class
+function getElementsByClassName(root, classNames) {
+  // TODO
+  return [];
+}
+const el = (id, className, ...children) => ({ id, className, children });
+const root = el("root", "card",
+  el("a", "card title"),
+  el("b", "body", el("c", "title  card"), el("d", "btn-primary")),
+  el("e", "btn"));
+const ids = list => list.map(n => n.id).join(",") || "(none)";
+console.log(ids(getElementsByClassName(root, "card")));
+console.log(ids(getElementsByClassName(root, " title card ")));
+console.log(ids(getElementsByClassName(root, "btn")));
+console.log(ids(getElementsByClassName(root, "missing")));
+```
+
+```text expect id=get-by-class
+a,c
+a,c
+e
+(none)
+```
+
+```js solution id=get-by-class
+function getElementsByClassName(root, classNames) {
+  const wanted = classNames.trim().split(/\s+/).filter(Boolean);
+  const out = [];
+  const stack = [...root.children].reverse();
+  while (stack.length) {
+    const node = stack.pop();
+    const own = new Set(node.className.trim().split(/\s+/));
+    if (wanted.length && wanted.every(c => own.has(c))) out.push(node);
+    for (let i = node.children.length - 1; i >= 0; i--) stack.push(node.children[i]);
+  }
+  return out;
+}
+const el = (id, className, ...children) => ({ id, className, children });
+const root = el("root", "card",
+  el("a", "card title"),
+  el("b", "body", el("c", "title  card"), el("d", "btn-primary")),
+  el("e", "btn"));
+const ids = list => list.map(n => n.id).join(",") || "(none)";
+console.log(ids(getElementsByClassName(root, "card")));
+console.log(ids(getElementsByClassName(root, " title card ")));
+console.log(ids(getElementsByClassName(root, "btn")));
+console.log(ids(getElementsByClassName(root, "missing")));
+```
+
+In a real page the walk is `node.children` (elements only, not text nodes) and the token test is `node.classList.contains(c)`. The real method also returns a **live** `HTMLCollection` that updates as the DOM changes, which this snapshot array does not model.
+
 ## Interview check
 
 **Q: What is event delegation and why use it?**

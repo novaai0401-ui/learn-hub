@@ -35,15 +35,20 @@ LLEN processing:w1
 ```
 
 Now simulate a crash: the worker takes `j2` and never acknowledges. The reaper requeues it with another
-`LMOVE`, this time **back to the head** so it is retried first.
+`LMOVE`, this time **back to the end workers pop from** (the right end) so it is retried first. The
+cell starts from a fresh queue `jobs:b` holding `j1 j2`:
 
 ```redis run
-LMOVE jobs processing:w2 RIGHT LEFT
+RPUSH jobs:b j1 j2
+LMOVE jobs:b processing:w2 RIGHT LEFT
 LRANGE processing:w2 0 -1
-LMOVE processing:w2 jobs LEFT RIGHT
-LRANGE jobs 0 -1
+LMOVE processing:w2 jobs:b LEFT RIGHT
+LRANGE jobs:b 0 -1
 EXISTS processing:w2
 ```
+
+`j2` went to `processing:w2`, then the reaper put it back on the right of `jobs:b`, so the next
+`LMOVE ... RIGHT LEFT` hands out `j2` again before `j1`.
 
 This gives **at-least-once** delivery: the job may run twice (once before the crash, once after), so
 handlers must be idempotent (see the distributed-patterns module).

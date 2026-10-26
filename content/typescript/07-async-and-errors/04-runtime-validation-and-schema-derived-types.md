@@ -159,6 +159,102 @@ const bad = [
 for (const b of bad) { try { User.parse(b); console.log("passed?!"); } catch (e) { console.log((e as Error).message); } }
 ```
 
+## Exercise: a typed `fetchJson<T>` and route-map client
+
+Write the boundary helper: `fetchJson(fetcher, url, guard)` throws `HTTP <status>` when the response is
+not ok, throws `<url>: unexpected shape` when the body fails the guard, and otherwise returns the body
+typed `T`, with no `as T`. Then write `api(path)`, whose return type is looked up from the `Routes` map
+(`Promise<Routes[P]>`). The fetcher is injected (same shape as `fetch`) so the cell runs without a network.
+
+```typescript exercise id=fetch-json
+type Guard<T> = (v: unknown) => v is T;
+type ResponseLike = { ok: boolean; status: number; json(): Promise<unknown> };
+type Fetcher = (url: string) => Promise<ResponseLike>;
+
+type User = { id: number; name: string };
+type Health = { up: boolean };
+type Routes = { "/users/1": User; "/health": Health };
+
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;
+const isUser: Guard<User> = (v): v is User => isObj(v) && typeof v.id === "number" && typeof v.name === "string";
+const isHealth: Guard<Health> = (v): v is Health => isObj(v) && typeof v.up === "boolean";
+const guards: { [P in keyof Routes]: Guard<Routes[P]> } = { "/users/1": isUser, "/health": isHealth };
+
+const server: Record<string, unknown> = { "/users/1": { id: 1, name: "Ada" }, "/health": { up: "yes" } };
+const fakeFetch: Fetcher = async (url) => ({
+  ok: url in server,
+  status: url in server ? 200 : 404,
+  json: async () => server[url],
+});
+
+async function fetchJson<T>(fetcher: Fetcher, url: string, guard: Guard<T>): Promise<T> {
+  // TODO: check res.ok, then validate with guard
+  const res = await fetcher(url);
+  return (await res.json()) as T;
+}
+
+function api<P extends keyof Routes>(path: P): Promise<Routes[P]> {
+  // TODO: use fetchJson with the guard for this path
+  return fakeFetch(path).then((r) => r.json()) as Promise<Routes[P]>;
+}
+
+for (const run of [
+  async () => (await api("/users/1")).name,          // typed: string
+  async () => String((await api("/health")).up),
+  async () => (await fetchJson(fakeFetch, "/nope", isUser)).name,
+]) {
+  try { console.log(await run()); } catch (e) { console.log((e as Error).message); }
+}
+```
+
+```text expect id=fetch-json
+Ada
+/health: unexpected shape
+HTTP 404
+```
+
+```typescript solution id=fetch-json
+type Guard<T> = (v: unknown) => v is T;
+type ResponseLike = { ok: boolean; status: number; json(): Promise<unknown> };
+type Fetcher = (url: string) => Promise<ResponseLike>;
+
+type User = { id: number; name: string };
+type Health = { up: boolean };
+type Routes = { "/users/1": User; "/health": Health };
+
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null;
+const isUser: Guard<User> = (v): v is User => isObj(v) && typeof v.id === "number" && typeof v.name === "string";
+const isHealth: Guard<Health> = (v): v is Health => isObj(v) && typeof v.up === "boolean";
+const guards: { [P in keyof Routes]: Guard<Routes[P]> } = { "/users/1": isUser, "/health": isHealth };
+
+const server: Record<string, unknown> = { "/users/1": { id: 1, name: "Ada" }, "/health": { up: "yes" } };
+const fakeFetch: Fetcher = async (url) => ({
+  ok: url in server,
+  status: url in server ? 200 : 404,
+  json: async () => server[url],
+});
+
+async function fetchJson<T>(fetcher: Fetcher, url: string, guard: Guard<T>): Promise<T> {
+  const res = await fetcher(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const body = await res.json();
+  if (!guard(body)) throw new Error(`${url}: unexpected shape`);
+  return body;                                  // narrowed to T by the guard
+}
+
+function api<P extends keyof Routes>(path: P): Promise<Routes[P]> {
+  return fetchJson(fakeFetch, path, guards[path]);
+}
+
+for (const run of [
+  async () => (await api("/users/1")).name,          // typed: string
+  async () => String((await api("/health")).up),
+  async () => (await fetchJson(fakeFetch, "/nope", isUser)).name,
+]) {
+  try { console.log(await run()); } catch (e) { console.log((e as Error).message); }
+}
+```
+
 ## parse vs safeParse, and where to validate
 
 * `parse` throws; good at the top of a request handler where a 400 is the natural outcome.

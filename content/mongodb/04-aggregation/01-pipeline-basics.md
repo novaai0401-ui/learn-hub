@@ -46,6 +46,11 @@ db.orders.aggregate([
 `$group` is the grouping key; use `null` to group everything into one bucket, or a document for a
 compound key.
 
+Ties and order: `$group` output has no defined order, which is why every pipeline here ends with `$sort`.
+`$group` output prints `_id` first and then the accumulators in the order you wrote them, here and on the
+real server. In `$project` output the real server also puts `_id` first, but this emulator sorts keys
+alphabetically and prints an implicit `_id` last, so exercise expectations use its order.
+
 ```mongo run
 db.orders.aggregate([
   { $group: { _id: { city: "$city", status: "$status" }, n: { $sum: 1 } } },

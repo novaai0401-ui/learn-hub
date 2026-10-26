@@ -51,17 +51,17 @@ first request (t=0) has fallen out of the window, so a request is allowed again.
 
 ```redis run
 ZADD rl:u7 0 r1
-ZCOUNT rl:u7 -60 0
+ZCOUNT rl:u7 (-60 0
 ZADD rl:u7 10 r2
-ZCOUNT rl:u7 -50 10
+ZCOUNT rl:u7 (-50 10
 ZADD rl:u7 20 r3
-ZCOUNT rl:u7 -40 20
-ZCOUNT rl:u7 -30 30
-ZCOUNT rl:u7 10 70
+ZCOUNT rl:u7 (-40 20
+ZCOUNT rl:u7 (-30 30
+ZCOUNT rl:u7 (10 70
 ```
 
 The `ZCOUNT` before adding the fourth request returns 3 → reject. At t=70 the window `(10, 70]`
-would be `ZCOUNT rl:u7 (10 70` = 2 → allow. Precision: use milliseconds and a unique member such as
+is `ZCOUNT rl:u7 (10 70` = 1 (only `r3` at t=20; `r2` at exactly t=10 is outside the exclusive bound) → allow. The `(` matters: an inclusive `10 70` would count 2. Precision: use milliseconds and a unique member such as
 `<ms>-<requestId>` so two requests in the same millisecond do not collapse into one member.
 
 Trade-offs vs fixed windows: exact (no 2× burst at window edges), but memory is O(requests in window)

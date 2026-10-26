@@ -52,7 +52,7 @@ console.log(palette.primary.toUpperCase(), palette.accent.length); // each key k
 
 ## Strictness flags
 
-`"strict": true` is an umbrella for the first group. Interviewers expect you to know what each does
+`"strict": true` is an umbrella for the first group (and since TypeScript 6.0 it is the default when a tsconfig omits it; in 5.x it defaulted to off). Interviewers expect you to know what each does
 and which extra flags you would turn on in a greenfield project.
 
 | Flag | Effect | Bug prevented |

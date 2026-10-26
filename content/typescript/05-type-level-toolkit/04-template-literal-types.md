@@ -19,7 +19,7 @@ type CssLength = `${number}px` | `${number}rem` | `${number}%`;
 
 const cls: ClassName = "md-blue";
 const w: CssLength = "12px";
-// const bad: CssLength = "12 px"; // error TS2322
+// const bad: CssLength = "12em";  // error TS2322 (note: "12 px" is ACCEPTED: "12 " converts to a number)
 
 function toRem(px: `${number}px`): `${number}rem` {
   return `${parseFloat(px) / 16}rem`;
@@ -181,4 +181,4 @@ console.log(out.firstName, out.createdAtUtc);
 
 **Q: Can `${number}` validate `"1e3"` or `"-2.5"`?**
 > Yes: `${number}` matches anything JavaScript would parse as a numeric literal string, including
-> exponent and negative forms. It does not match `"12 px"` or `"abc"`.
+> exponent and negative forms. It does not match `"abc"` or `"12em"`. The check is "does `+s` give a finite number", so surrounding whitespace slips through: `"12 px"` satisfies `${number}px`.

@@ -120,6 +120,8 @@ workloads with a large ecosystem (Vitess for sharding).
 | 17 | incremental `pg_basebackup`, `JSON_TABLE`, failover slots, `MERGE ... RETURNING`, `pg_stat_checkpointer` |
 | 18 | asynchronous I/O, `uuidv7()`, virtual generated columns as default, B-tree skip scan, OAuth auth, `OLD`/`NEW` in RETURNING |
 
+PostgreSQL 18 (September 2025) is the current major release. 19 was at release candidate stage in October 2026, with GA planned for November 2026; one feature it adds for upgrades is sequence synchronization in logical replication.
+
 ## Exercise: UNION vs UNION ALL
 
 Return one row with `all_rows` (row count of `a UNION ALL b`) and `distinct_rows` (row count of `a UNION b`).

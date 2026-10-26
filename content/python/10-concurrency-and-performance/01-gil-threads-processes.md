@@ -211,6 +211,82 @@ while alive:
 print("final counter:", counter)
 ```
 
+## Exercise 3: a pool-based downloader
+
+This is the `ThreadPoolExecutor` half of the concurrent downloader. Write
+`download_all(urls, executor)`. Submit one `fetch` per URL, keep a `future -> url` dict, and
+consume the futures with `as_completed`. Put each result into `ok` or `failed`. `f.result()`
+re-raises the worker's exception. The browser cannot start threads, so `InlineExecutor` is a
+tiny `Executor` subclass that runs each task on submit. In real code you pass
+`ThreadPoolExecutor(max_workers=8)` and nothing else changes. `as_completed` yields in
+completion order, so the output is sorted.
+
+```python exercise id=pooldl
+from concurrent.futures import Executor, Future, as_completed
+
+class InlineExecutor(Executor):
+    """Stand-in for ThreadPoolExecutor: Pyodide cannot start threads."""
+    def submit(self, fn, *args, **kwargs):
+        f = Future()
+        try:
+            f.set_result(fn(*args, **kwargs))
+        except BaseException as e:
+            f.set_exception(e)
+        return f
+
+PAGES = {"a.com": "<a>", "b.com": "<bb>", "d.com": "<dddd>"}
+def fetch(url):
+    if url not in PAGES:
+        raise ConnectionError(f"{url} unreachable")
+    return len(PAGES[url])
+
+def download_all(urls, executor):
+    ok, failed = {}, {}
+    # TODO: submit every url, map future -> url, walk as_completed, and sort
+    # results into ok[url] (size) or failed[url] (error message)
+    return dict(sorted(ok.items())), failed
+
+print(download_all(["b.com", "a.com", "c.com", "d.com"], InlineExecutor()))
+```
+
+```text expect id=pooldl
+({'a.com': 3, 'b.com': 4, 'd.com': 6}, {'c.com': 'c.com unreachable'})
+```
+
+```python solution id=pooldl
+from concurrent.futures import Executor, Future, as_completed
+
+class InlineExecutor(Executor):
+    """Stand-in for ThreadPoolExecutor: Pyodide cannot start threads."""
+    def submit(self, fn, *args, **kwargs):
+        f = Future()
+        try:
+            f.set_result(fn(*args, **kwargs))
+        except BaseException as e:
+            f.set_exception(e)
+        return f
+
+PAGES = {"a.com": "<a>", "b.com": "<bb>", "d.com": "<dddd>"}
+def fetch(url):
+    if url not in PAGES:
+        raise ConnectionError(f"{url} unreachable")
+    return len(PAGES[url])
+
+def download_all(urls, executor):
+    ok, failed = {}, {}
+    with executor as pool:
+        futures = {pool.submit(fetch, u): u for u in urls}
+        for f in as_completed(futures):
+            url = futures[f]
+            try:
+                ok[url] = f.result()
+            except ConnectionError as e:
+                failed[url] = str(e)
+    return dict(sorted(ok.items())), failed
+
+print(download_all(["b.com", "a.com", "c.com", "d.com"], InlineExecutor()))
+```
+
 ## Interview check
 
 - **What is the GIL and why does CPython have it?**

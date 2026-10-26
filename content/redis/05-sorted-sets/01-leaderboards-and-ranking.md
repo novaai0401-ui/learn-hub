@@ -32,6 +32,9 @@ deterministic — a property you can rely on, unlike plain sets.
 is `ZREVRANK + 1`. Both are O(log N).
 
 ```redis run
+# fresh copy of the board so this cell runs on its own (never FLUSHDB in production)
+FLUSHDB
+ZADD board 1500 ada 1200 linus 1800 grace 1200 ken
 ZRANK board grace
 ZREVRANK board grace
 ZREVRANK board ken
@@ -44,6 +47,9 @@ ZRANK board missing
 `ZRANGE ... REV`. Pagination is `ZRANGE board 10 19 REV` for page 2 of 10.
 
 ```redis run
+# fresh copy of the board so this cell runs on its own (never FLUSHDB in production)
+FLUSHDB
+ZADD board 1500 ada 1200 linus 1800 grace 1200 ken
 ZRANGE board 0 2 REV WITHSCORES
 ZREVRANGE board 0 0
 ZRANGE board 0 1
@@ -57,6 +63,9 @@ Flags: `NX` only add, `XX` only update, `GT`/`LT` only if the new score is great
 `GT` is how you keep a "personal best" without a read.
 
 ```redis run
+# fresh copy of the board so this cell runs on its own (never FLUSHDB in production)
+FLUSHDB
+ZADD board 1500 ada 1200 linus 1800 grace 1200 ken
 ZADD board 1600 ada
 ZADD board CH 1700 ada 999 newbie
 ZINCRBY board 50 linus
@@ -72,6 +81,9 @@ ZRANGE board 0 -1 WITHSCORES
 are not emulated here, but `ZREMRANGEBYRANK board 0 -1001` is the canonical "keep the top 1000".
 
 ```redis run
+# fresh copy of the board so this cell runs on its own (never FLUSHDB in production)
+FLUSHDB
+ZADD board 1500 ada 1200 linus 1800 grace 1200 ken 999 newbie
 ZREM board newbie ghost
 ZCARD board
 ```

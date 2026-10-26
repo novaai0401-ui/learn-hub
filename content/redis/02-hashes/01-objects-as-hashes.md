@@ -37,18 +37,18 @@ changing a different field at the same time — the key reason to prefer hashes 
 fields change independently.
 
 ```redis run
-HSET user:1001 plan enterprise
-HSET user:1001 plan enterprise
-HGET user:1001 plan
-HEXISTS user:1001 email
-HEXISTS user:1001 phone
-HSETNX user:1001 phone 555-0100
-HSETNX user:1001 phone 555-9999
-HGET user:1001 phone
+HSET user:1002 email ben@example.com plan pro
+HSET user:1002 plan enterprise
+HGET user:1002 plan
+HEXISTS user:1002 email
+HEXISTS user:1002 phone
+HSETNX user:1002 phone 555-0100
+HSETNX user:1002 phone 555-9999
+HGET user:1002 phone
 ```
 
-The second `HSET plan enterprise` returned `0`: the field existed, so nothing new was added (the
-value was still written). `HSETNX` sets a field only if absent — "create default once".
+The second `HSET` (`plan enterprise`) returned `0`: the field existed, so nothing new was added, but the
+value was still overwritten, as the `HGET` shows. `HSETNX` sets a field only if absent — "create default once".
 
 ## Deleting fields
 

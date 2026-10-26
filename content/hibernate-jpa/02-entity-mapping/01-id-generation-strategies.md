@@ -67,16 +67,23 @@ Saving 1,000 entities = 1,000 round trips.
 private Long id;
 ```
 
-Hibernate's **pooled** optimizer calls `nextval` once and then hands out 50 ids in memory. The sequence's
-`INCREMENT BY` **must** equal `allocationSize`; otherwise you get duplicates or Hibernate refuses to start.
+Hibernate's **pooled** optimizer treats each `nextval` result as the **top** of a block of 50 ids
+(`hi - 49 .. hi`) and hands those out in memory. The sequence's `INCREMENT BY` **must** equal `allocationSize`;
+otherwise you get duplicates or Hibernate refuses to start.
+
+One quirk on a **fresh** sequence: the first `nextval` returns the start value `1`. `PooledOptimizer` sees that this
+equals the initial value, so it cannot be the top of a block; it uses `1` as a block of one id. The **second** persist
+already calls `nextval` again (51) and gets the block `2..51`. After that every call serves 50 ids.
 
 ```sql run
--- First persist in this session: Hibernate calls nextval and gets 1 -> uses ids 1..50 locally (pooled: value is the hi end minus increment)
+-- 1st persist on a fresh sequence: nextval = 1 (equals the initial value) -> id 1 only
 SELECT nextval('books_seq') AS first_call;
--- The next 49 persists do NOT touch the sequence. Inserts are queued until flush and batched:
-INSERT INTO books_seq_tbl (id, title) VALUES (1, 'A'), (2, 'B'), (3, 'C');
--- 51st persist:
+-- 2nd persist: nextval = 51 -> block 2..51; persists 2 to 51 do NOT touch the sequence again
 SELECT nextval('books_seq') AS second_call;
+-- inserts are queued until flush and batched:
+INSERT INTO books_seq_tbl (id, title) VALUES (1, 'A'), (2, 'B'), (3, 'C');
+-- 52nd persist: nextval = 101 -> block 52..101
+SELECT nextval('books_seq') AS third_call;
 SELECT id, title FROM books_seq_tbl ORDER BY id;
 ```
 
@@ -116,7 +123,8 @@ time-ordered variants (`UuidGenerator.Style.TIME`, UUIDv7) if the table is large
 ## Exercise 1: pooled sequence arithmetic
 
 The sequence `books_seq` has `INCREMENT BY 50`. A fresh application instance persists **120** entities.
-How many `nextval` calls does Hibernate make? Produce that many `SELECT nextval('books_seq')` statements
+How many `nextval` calls does Hibernate make? (Remember the first call on a fresh sequence yields a block of one id.)
+Produce that many `SELECT nextval('books_seq')` statements
 and finish with `SELECT last_value FROM books_seq;`. (Each statement separately — do not call `nextval` twice in one select.)
 
 ```sql exercise id=pooled-calls
@@ -131,14 +139,17 @@ nextval
 51
 nextval
 101
+nextval
+151
 last_value
-101
+151
 ```
 
 ```sql solution id=pooled-calls
-SELECT nextval('books_seq');
-SELECT nextval('books_seq');
-SELECT nextval('books_seq');
+SELECT nextval('books_seq');  -- 1   -> id 1
+SELECT nextval('books_seq');  -- 51  -> ids 2..51
+SELECT nextval('books_seq');  -- 101 -> ids 52..101
+SELECT nextval('books_seq');  -- 151 -> ids 102..151 (persists 102..120 use it; 121..151 are lost on shutdown)
 SELECT last_value FROM books_seq;
 ```
 
@@ -146,7 +157,7 @@ SELECT last_value FROM books_seq;
 
 A teammate declared `allocationSize = 50` in Java but created the sequence with `INCREMENT BY 1`.
 Two application instances start; each calls `nextval` once. Show the two values the DB returns (as two separate statements),
-then explain in a comment why both instances will now try to insert id `2`.
+then explain in a comment why the two instances' id blocks overlap.
 
 ```sql exercise id=increment-mismatch
 CREATE SEQUENCE bad_seq START WITH 1 INCREMENT BY 1;
@@ -163,8 +174,9 @@ nextval
 
 ```sql solution id=increment-mismatch
 CREATE SEQUENCE bad_seq START WITH 1 INCREMENT BY 1;
-SELECT nextval('bad_seq');  -- instance A: pool hi=1, hands out ids ... up to 50 locally
-SELECT nextval('bad_seq');  -- instance B: pool overlaps A's range -> duplicate key violations
+SELECT nextval('bad_seq');  -- instance A: 1, its next call returns 3 and is read as block -46..3
+SELECT nextval('bad_seq');  -- instance B: 2, read as the top of block -47..2 -> overlaps A -> duplicate keys
+-- In practice Hibernate 6 refuses to start: hibernate.id.sequence.increment_size_mismatch_strategy defaults to EXCEPTION.
 ```
 
 > **Workbench.** `Book` uses `IDENTITY`. Set `spring.jpa.properties.hibernate.jdbc.batch_size=20` and save
@@ -180,11 +192,14 @@ SELECT nextval('bad_seq');  -- instance B: pool overlaps A's range -> duplicate 
 
 **Q: What does `allocationSize` do, and what must match it?**
 > It is the pool size the in-memory optimizer hands out per `nextval`. The database sequence's `INCREMENT BY`
-> must be equal, or ids overlap across JVMs. Hibernate validates this at startup with `ddl-auto=validate`.
+> must be equal, or ids overlap across JVMs. Hibernate checks this at startup
+(`hibernate.id.sequence.increment_size_mismatch_strategy`, default `EXCEPTION`).
 
 **Q: `GenerationType.AUTO` on MySQL vs Postgres — same behavior?**
-> Hibernate 6 picks `SEQUENCE` where supported (Postgres, Oracle) and falls back to `TABLE`/`IDENTITY` where not
-> (MySQL has no sequences; Hibernate uses `TABLE` unless `hibernate.id.new_generator_mappings=false`). Be explicit.
+> No. Hibernate 6 maps `AUTO` on a numeric id to its sequence-style generator. On Postgres that is a real sequence
+> (`<entity>_seq`). MySQL has no sequences, so the same generator falls back to a **table** that emulates one, which
+> is slow and locks a row. Hibernate 5's `hibernate.id.new_generator_mappings` switch was removed in 6.0. Be explicit:
+> `SEQUENCE` on Postgres, `IDENTITY` on MySQL.
 
 **Q: Would you use UUID primary keys?**
 > When ids are generated client-side, merged across systems or must not be guessable: yes, preferably time-ordered.

@@ -125,7 +125,7 @@ Modern front-end builds do several independent jobs, often in one tool:
 |---|---|---|
 | **Syntax transform** (transpile) | Babel, SWC, esbuild, TypeScript | Rewrites syntax old engines cannot parse: `?.`, class fields, `async` to generators, JSX, TS types removed |
 | **Polyfill** | core-js, regenerator-runtime | Adds missing *runtime APIs*: `Array.prototype.at`, `Promise.allSettled`, `structuredClone` |
-| **Bundling** | Webpack, Rollup, Vite (Rollup/esbuild), esbuild | Resolves `import` graph, tree-shakes unused ESM exports, splits chunks, hashes filenames |
+| **Bundling** | Webpack, Rollup, Vite (Rolldown since Vite 8, March 2026; Rollup plus esbuild before), esbuild | Resolves `import` graph, tree-shakes unused ESM exports, splits chunks, hashes filenames |
 | **Minify** | Terser, esbuild, SWC | Renames locals, drops dead code, compresses |
 
 The key distinction: **a transform cannot add an API and a polyfill cannot add syntax.** `a?.b` is rewritten to `a == null ? void 0 : a.b`; `[1,2].at(-1)` is still a method call that fails on old engines unless core-js patches `Array.prototype.at`.

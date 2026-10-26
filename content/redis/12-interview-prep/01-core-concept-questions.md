@@ -42,7 +42,7 @@ Expiry times live in a separate dictionary. Keys are removed two ways:
 
 * **Lazy (passive)**: every access checks the TTL; an expired key is deleted and reported as missing.
 * **Active**: a background cycle (10x/second, `hz`) samples 20 keys with TTLs, deletes expired ones,
-  and repeats while more than 25% of the sample was expired — bounded in time so it never blocks long.
+  and repeats while more than 10% of the sample was expired (25% before Redis 6.0) — bounded in time so it never blocks long.
 
 So an expired, never-touched key may occupy memory for a while, but it is never returned. Replicas
 do not expire keys themselves; the primary sends a `DEL` (replicas hide logically expired keys on read).

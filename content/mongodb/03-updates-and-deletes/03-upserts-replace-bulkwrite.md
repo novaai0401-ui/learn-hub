@@ -27,6 +27,10 @@ db.counters.updateOne({ _id: "pageviews:/pricing" }, { $inc: { n: 1 } }, { upser
 db.counters.find().sort({ _id: 1 })
 ```
 
+The `/home` counter already existed (42 after the increment), so only `/pricing` was upserted. Real mongosh
+prints the upsert as `insertedId: 'pageviews:/pricing'` (and `insertedId: null` on the plain update); the
+emulator labels it `upsertedId`.
+
 `$setOnInsert` sets fields **only** when the upsert inserts (e.g. `createdAt`). It is not supported by this
 emulator, so here is the shape:
 

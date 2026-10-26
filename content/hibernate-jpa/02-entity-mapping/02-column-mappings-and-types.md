@@ -154,6 +154,88 @@ WHERE id = 2;
 SELECT id, opened_on::text AS opened_on FROM accounts WHERE id = 2;
 ```
 
+## Exercise 3: write an `AttributeConverter`
+
+Map a `Money` value object (amount in cents plus a currency) to one `varchar` column such as `"EUR:1999"`. The interface
+below has the same two methods as `jakarta.persistence.AttributeConverter<X, Y>`. Complete both directions: `null`
+must map to `null` both ways, and a value must survive the round trip.
+
+```java exercise id=money-converter
+public class MoneyConverterDemo {
+    record Money(String currency, long cents) {}
+
+    interface AttributeConverter<X, Y> {                  // same shape as jakarta.persistence.AttributeConverter
+        Y convertToDatabaseColumn(X attribute);
+        X convertToEntityAttribute(Y dbData);
+    }
+
+    static class MoneyConverter implements AttributeConverter<Money, String> {
+        public String convertToDatabaseColumn(Money m) {
+            return null;                                  // TODO: "EUR:1999"
+        }
+        public Money convertToEntityAttribute(String db) {
+            return null;                                  // TODO: parse "EUR:1999"
+        }
+    }
+
+    public static void main(String[] args) {
+        MoneyConverter c = new MoneyConverter();
+        Money price = new Money("EUR", 1999);
+        String column = c.convertToDatabaseColumn(price);
+        System.out.println("written: " + column);
+        System.out.println("read back: " + c.convertToEntityAttribute(column));
+        System.out.println("round trip equal: " + price.equals(c.convertToEntityAttribute(column)));
+        System.out.println("null written: " + c.convertToDatabaseColumn(null));
+        System.out.println("null read: " + c.convertToEntityAttribute(null));
+    }
+}
+```
+
+```text expect id=money-converter
+written: EUR:1999
+read back: Money[currency=EUR, cents=1999]
+round trip equal: true
+null written: null
+null read: null
+```
+
+```java solution id=money-converter
+public class MoneyConverterDemo {
+    record Money(String currency, long cents) {}
+
+    interface AttributeConverter<X, Y> {                  // same shape as jakarta.persistence.AttributeConverter
+        Y convertToDatabaseColumn(X attribute);
+        X convertToEntityAttribute(Y dbData);
+    }
+
+    static class MoneyConverter implements AttributeConverter<Money, String> {
+        public String convertToDatabaseColumn(Money m) {
+            return m == null ? null : m.currency() + ":" + m.cents();
+        }
+        public Money convertToEntityAttribute(String db) {
+            if (db == null) return null;
+            int i = db.indexOf(':');
+            return new Money(db.substring(0, i), Long.parseLong(db.substring(i + 1)));
+        }
+    }
+
+    public static void main(String[] args) {
+        MoneyConverter c = new MoneyConverter();
+        Money price = new Money("EUR", 1999);
+        String column = c.convertToDatabaseColumn(price);
+        System.out.println("written: " + column);
+        System.out.println("read back: " + c.convertToEntityAttribute(column));
+        System.out.println("round trip equal: " + price.equals(c.convertToEntityAttribute(column)));
+        System.out.println("null written: " + c.convertToDatabaseColumn(null));
+        System.out.println("null read: " + c.convertToEntityAttribute(null));
+    }
+}
+```
+
+In the real entity: `@Converter(autoApply = true) class MoneyConverter implements AttributeConverter<Money, String>`, or
+`@Convert(converter = MoneyConverter.class)` on the field. If you must query or sort by amount, map `Money` as an
+`@Embeddable` with two columns instead.
+
 ## Interview check
 
 **Q: `LocalDateTime` or `Instant` for a `createdAt` column?**

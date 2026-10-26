@@ -24,7 +24,7 @@ const days = (a, b) => Math.round((b - a) / 86_400_000);
 console.log(days(Date.UTC(2024, 1, 1), Date.UTC(2024, 2, 1)));   // 29: leap year
 ```
 
-> Rules of thumb: store and transmit ISO 8601 UTC strings (or epoch ms), convert to local only for display with `Intl.DateTimeFormat` and an explicit `timeZone`. `"2024-03-10T00:00"` (no `Z`) parses as **local** time, which shifts by zone. `Temporal` (now shipping) fixes most of this with immutable, zone-aware types.
+> Rules of thumb: store and transmit ISO 8601 UTC strings (or epoch ms), convert to local only for display with `Intl.DateTimeFormat` and an explicit `timeZone`. `"2024-03-10T00:00"` (no `Z`) parses as **local** time, which shifts by zone. `Temporal` (shipping in Firefox 139+ and Chrome 144+, not yet in Node 24, and slated for the 2027 edition of the spec) fixes most of this with immutable, zone-aware types.
 
 ## JSON.stringify rules
 

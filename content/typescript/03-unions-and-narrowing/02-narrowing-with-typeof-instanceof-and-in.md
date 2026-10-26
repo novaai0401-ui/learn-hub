@@ -31,7 +31,7 @@ console.log(format(null), format(undefined), format(3), format("ok"));
 |---|---|---|
 | `typeof x === "string"` | primitives, `"function"`, `"object"` | `typeof null === "object"`; arrays are `"object"` |
 | `x instanceof Cls` | class instances via prototype chain | fails across iframes/realms; plain objects never match |
-| `"key" in x` | object unions by property presence | since 4.9 also narrows `unknown`/`object` to `& Record<"key", unknown>` |
+| `"key" in x` | object unions by property presence | since 4.9 also narrows an `object`-typed value to `object & Record<"key", unknown>`; on raw `unknown` it is an error (TS18046), so check `typeof x === "object" && x !== null` first |
 | `x === literal` | literal unions | the basis of discriminated unions |
 | `if (x)` truthiness | removes `null`/`undefined`/`""`/`0`/`false` | removes legitimate `0` and `""` too |
 | `Array.isArray(x)` | `any[]`-ish | returns `any[]` on `unknown`, so re-type elements |

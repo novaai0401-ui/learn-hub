@@ -263,6 +263,113 @@ except ValueError as e:
     print(e)
 ```
 
+## Exercise 3: retry with exponential backoff
+
+Write `retry(times, base=0.1, exceptions=(Exception,), sleep=None)`. The decorated function is
+called up to `times` times. Only the listed `exceptions` trigger a retry. Before retry *n*
+(counting from 0) it calls `sleep(base * 2 ** n)`, which is exponential backoff. After the last
+failure it re-raises. Other exceptions propagate immediately. Production code passes
+`time.sleep` and usually adds random jitter. Here `sleep` is injected as `delays.append`, so the
+check is deterministic and takes no wall-clock time.
+
+```python exercise id=backoff
+import functools
+
+def retry(times, base=0.1, exceptions=(Exception,), sleep=None):
+    def decorator(func):
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            # TODO: call func; on `exceptions` sleep(base * 2 ** attempt) and retry;
+            # re-raise after the last attempt
+            return func(*args, **kwargs)
+        return wrapper
+    return decorator
+
+delays = []
+calls = {"n": 0}
+
+@retry(4, base=0.1, exceptions=(ConnectionError,), sleep=delays.append)
+def fetch():
+    calls["n"] += 1
+    if calls["n"] < 3:
+        raise ConnectionError("down")
+    return "ok"
+
+print(fetch(), calls["n"], delays, fetch.__name__)
+
+delays.clear()
+@retry(3, base=0.5, exceptions=(ConnectionError,), sleep=delays.append)
+def always_down():
+    raise ConnectionError("still down")
+
+try:
+    always_down()
+except ConnectionError as e:
+    print("gave up:", e, delays)
+
+@retry(3, exceptions=(ConnectionError,), sleep=delays.append)
+def bad_input():
+    raise ValueError("not retried")
+try:
+    bad_input()
+except ValueError as e:
+    print(type(e).__name__, e)
+```
+
+```text expect id=backoff
+ok 3 [0.1, 0.2] fetch
+gave up: still down [0.5, 1.0]
+ValueError not retried
+```
+
+```python solution id=backoff
+import functools
+
+def retry(times, base=0.1, exceptions=(Exception,), sleep=None):
+    def decorator(func):
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            for attempt in range(times):
+                try:
+                    return func(*args, **kwargs)
+                except exceptions:
+                    if attempt == times - 1:
+                        raise
+                    sleep(base * 2 ** attempt)
+        return wrapper
+    return decorator
+
+delays = []
+calls = {"n": 0}
+
+@retry(4, base=0.1, exceptions=(ConnectionError,), sleep=delays.append)
+def fetch():
+    calls["n"] += 1
+    if calls["n"] < 3:
+        raise ConnectionError("down")
+    return "ok"
+
+print(fetch(), calls["n"], delays, fetch.__name__)
+
+delays.clear()
+@retry(3, base=0.5, exceptions=(ConnectionError,), sleep=delays.append)
+def always_down():
+    raise ConnectionError("still down")
+
+try:
+    always_down()
+except ConnectionError as e:
+    print("gave up:", e, delays)
+
+@retry(3, exceptions=(ConnectionError,), sleep=delays.append)
+def bad_input():
+    raise ValueError("not retried")
+try:
+    bad_input()
+except ValueError as e:
+    print(type(e).__name__, e)
+```
+
 ## Interview check
 
 - **What is a decorator?**

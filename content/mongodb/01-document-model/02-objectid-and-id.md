@@ -28,6 +28,8 @@ db.events.findOne({ _id: { tenant: "acme", seq: 3 } })
 ```
 
 Inserting a duplicate `_id` fails with error code **E11000** - the same error every unique index raises.
+The real message also names the database and the index, for example
+`E11000 duplicate key error collection: test.events index: _id_ dup key: { _id: 1 }`; the emulator's is shorter.
 
 ```mongo run
 db.events.insertOne({ _id: 1, kind: "login" })
@@ -66,9 +68,13 @@ In this emulator `ObjectId()` yields a deterministic-looking stand-in, so lesson
 
 ```mongo run
 const id = ObjectId("65f1a2b3c4d5e6f7a8b9c0d1")
-print(id.toString().length)
-print("seconds since epoch:", parseInt(id.toString().slice(0, 8), 16))
+id.toString().length
+parseInt(id.toString().slice(0, 8), 16)
+new Date(parseInt(id.toString().slice(0, 8), 16) * 1000).toISOString()
 ```
+
+24 hex characters encode the 12 bytes. The first 8 hex characters are the timestamp, 1710334643 seconds,
+which is 2024-03-13T12:57:23Z. The real shell gives the same date with `id.getTimestamp()`.
 
 ## Natural key or ObjectId?
 
@@ -108,6 +114,56 @@ try {
 }
 db.rates.countDocuments({})
 ```
+
+## Exercise: an auto-increment sequence
+
+Interviewers often ask for "an auto-increment id in MongoDB". The real answer is one atomic call on a
+counters document:
+
+```mongo
+db.counters.findOneAndUpdate({ _id: "invoice" }, { $inc: { seq: 1 } }, { upsert: true, returnDocument: "after" })
+```
+
+The emulator has no `findOneAndUpdate`, so practise the same atomic step with an upsert `$inc` followed by
+a read. Allocate **three** invoice numbers: each time run the upsert on `{ _id: "invoice" }`, then read
+`seq` with `findOne` and insert `{ _id: <seq>, customer }` into `db.invoices` for customers `"ann"`, `"bob"`,
+`"cid"` in that order. Assign every write to a `const`. Echo the invoices sorted by `_id`.
+
+```mongo exercise id=sequence
+// TODO: for each customer: upsert $inc on counters, read seq, insert the invoice
+db.invoices.find().sort({ _id: 1 })
+```
+
+```text expect id=sequence
+[
+  {
+    "_id": 1,
+    "customer": "ann"
+  },
+  {
+    "_id": 2,
+    "customer": "bob"
+  },
+  {
+    "_id": 3,
+    "customer": "cid"
+  }
+]
+```
+
+```mongo solution id=sequence
+for (const customer of ["ann", "bob", "cid"]) {
+  const r = db.counters.updateOne({ _id: "invoice" }, { $inc: { seq: 1 } }, { upsert: true })
+  const seq = db.counters.findOne({ _id: "invoice" }).seq
+  const ins = db.invoices.insertOne({ _id: seq, customer })
+}
+db.invoices.find().sort({ _id: 1 })
+```
+
+The first upsert creates `{ _id: "invoice", seq: 1 }` because `$inc` on a missing field starts from 0. In
+production the separate read is a race (two clients can read the same `seq`), which is exactly why the real
+code uses `findOneAndUpdate` with `returnDocument: "after"`: it increments and returns in one atomic step.
+Numbers are not gapless either: an invoice insert that fails after the increment leaves a hole.
 
 ## Interview check
 

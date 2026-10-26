@@ -113,7 +113,7 @@ const obj = {
 const { regular } = obj;
 results.push(obj.regular());                   // 1
 results.push(regular());                       // 2
-results.push(obj.arrow());                     // 3  (module/function scope here has no object this)
+results.push(obj.arrow());                     // 3  (careful: what is `this` in the code that wraps this cell?)
 results.push(obj.nested());                    // 4
 results.push(regular.call({ name: "called" })); // 5
 // TODO: predict

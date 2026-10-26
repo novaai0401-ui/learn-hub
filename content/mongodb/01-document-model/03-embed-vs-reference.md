@@ -78,6 +78,8 @@ the catalogue does) while still keeping `productId` for navigation. This is the 
 pattern and is a favourite interview follow-up: "what if the product price changes later?"
 
 ```mongo run
+const reset = db.products.deleteMany({ _id: 100 })
+const seed = db.products.insertOne({ _id: 100, name: "DDIA", categoryId: 10, price: 45 })
 db.orders.insertOne({
   _id: 500,
   userId: 1,
@@ -87,6 +89,9 @@ db.orders.insertOne({
 db.products.updateOne({ _id: 100 }, { $set: { price: 50 } })
 db.orders.findOne({ _id: 500 }, { _id: 0, "lines.priceAtPurchase": 1 })
 ```
+
+The product's price update matches and modifies product 100 (now 50), yet the order line still says 45:
+the snapshot is deliberately frozen at purchase time.
 
 ## Exercise: comments on a blog post
 

@@ -218,6 +218,64 @@ print(sorted(RegistryMeta.registry), Get.kind)
 print(type(Post).__name__, RegistryMeta.registry["POST"] is Post)
 ```
 
+## Exercise 3: a thread-safe singleton decorator
+
+Write a `@singleton` class decorator. The first call builds the instance and later calls return
+it, ignoring their arguments. Guard creation with a `threading.Lock` using double-checked
+locking. Without the lock, two threads could both see `None` and build two instances. The check
+runs single-threaded, so it tests the caching. The lock is there for the code review.
+
+```python exercise id=singleton
+import functools, threading
+
+def singleton(cls):
+    # TODO: cache one instance; guard creation with a threading.Lock
+    # (double-checked locking) so two threads cannot both build it
+    return cls
+
+@singleton
+class Settings:
+    def __init__(self, env):
+        print("building", env)
+        self.env = env
+
+a = Settings("prod")
+b = Settings("test")
+print(a is b, b.env, Settings.__name__)
+```
+
+```text expect id=singleton
+building prod
+True prod Settings
+```
+
+```python solution id=singleton
+import functools, threading
+
+def singleton(cls):
+    instance = None
+    lock = threading.Lock()
+    @functools.wraps(cls)
+    def get(*args, **kwargs):
+        nonlocal instance
+        if instance is None:
+            with lock:
+                if instance is None:
+                    instance = cls(*args, **kwargs)
+        return instance
+    return get
+
+@singleton
+class Settings:
+    def __init__(self, env):
+        print("building", env)
+        self.env = env
+
+a = Settings("prod")
+b = Settings("test")
+print(a is b, b.env, Settings.__name__)
+```
+
 ## Interview check
 
 - **What is a metaclass?**

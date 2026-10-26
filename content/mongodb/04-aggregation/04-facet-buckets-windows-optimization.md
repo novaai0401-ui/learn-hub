@@ -43,6 +43,9 @@ db.listings.aggregate([
 ])
 ```
 
+Each bucket's `_id` is its inclusive lower boundary (`0` covers 0-49, `50` covers 50-99), and anything
+outside the boundaries lands in `default`. The real server prints `_id` before `n`; the emulator puts it last.
+
 `$bucketAuto` picks boundaries itself to produce N evenly filled buckets.
 
 ## $setWindowFields: running totals and ranks

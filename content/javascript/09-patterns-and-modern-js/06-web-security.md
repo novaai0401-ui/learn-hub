@@ -118,7 +118,7 @@ unsafeMerge({}, body);
 
 const victim = {};
 console.log(`victim.isAdmin = ${victim.isAdmin}`);
-delete Object.prototype.isAdmin; // clean up the global damage
+delete Object.getPrototypeOf(victim).isAdmin; // clean up the global damage (this is Object.prototype)
 console.log(`after cleanup = ${({}).isAdmin}`);
 ```
 

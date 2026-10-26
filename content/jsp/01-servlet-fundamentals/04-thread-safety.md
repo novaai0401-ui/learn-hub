@@ -67,18 +67,20 @@ public class RaceDemo {
 
         System.out.println("safe counter   = " + servlet.safe());
         System.out.println("unsafe <= safe = " + (servlet.unsafe() <= servlet.safe()));
-        System.out.println("lost updates are possible: " + (servlet.unsafe() != requests ? "yes, observed" : "not this time, but still a bug"));
+        // servlet.unsafe() itself varies run to run (often below 200000), so it is not printed here
     }
 }
 ```
 
-Run it a few times: the last line may flip. A race that "usually works" is still a race.
+Print `servlet.unsafe()` yourself and run it a few times: the number changes from run to run and is
+usually below 200000. The cell prints only the two facts that always hold. A race that "usually
+works" is still a race.
 
 ## The fixes, from worst to best
 
 1. **`synchronized void service(...)`** — correct but serializes *every* request through the
    servlet: throughput collapses to one request at a time. Interviewers want you to reject this.
-2. **`SingleThreadModel`** — deprecated since Servlet 2.4; the container pooled instances, which
+2. **`SingleThreadModel`** — deprecated since Servlet 2.4 and removed in Servlet 6.0; the container pooled instances, which
    fixed instance fields but not static or context state. Never mention it as a solution.
 3. **Synchronize the smallest critical section** or use `java.util.concurrent`:
    `AtomicInteger`, `ConcurrentHashMap`, `LongAdder`.

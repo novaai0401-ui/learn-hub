@@ -13,7 +13,9 @@ objectives:
 Any key can carry an expiry. `EXPIRE key seconds` / `PEXPIRE key ms` set it; `TTL`/`PTTL` read it.
 Two sentinel values matter in interviews: `-1` = key exists but has **no** expiry; `-2` = key does
 **not exist**. This emulator has a virtual clock: `DEBUG SLEEP n` advances it by `n` seconds so you can
-watch keys die instantly.
+watch keys die instantly. On a real server, `DEBUG SLEEP n` freezes the **whole server** for `n` real
+seconds. Since Redis 7.0, `DEBUG` is also refused by default (`enable-debug-command no`). So use it here
+only, never in production. To see TTLs count down on a real server, just wait.
 
 ```redis run
 SET cache:a "value"
@@ -76,7 +78,7 @@ Interviewers probe this. Redis stores expiries in a separate dict (`key → unix
 1. **Lazy (passive)**: when a client accesses a key, Redis checks the expiry first and deletes it if
    past due, returning nil. Cost is paid by the accessing client.
 2. **Active**: 10 times per second the server samples 20 random keys from the expires dict, deletes
-   the expired ones, and repeats while more than 25% of the sample was expired (bounded by time).
+   the expired ones, and repeats while more than 10% of the sample was expired (bounded by time). Many articles and older docs say 25%; that was the pre-6.0 rule. Since Redis 6.0 the threshold is 10% at the default `active-expire-effort 1`, and higher effort lowers it further.
 
 Consequences:
 
@@ -180,7 +182,7 @@ TTL feature:flag
 - **What do TTL replies of -1 and -2 mean?**
   > `-1`: the key exists with no expiry. `-2`: the key does not exist (or has already expired). Everything ≥ 0 is the remaining seconds.
 - **How does Redis actually delete expired keys?**
-  > Two mechanisms: lazily on access (the command checks expiry and deletes before answering) and actively via a periodic sampler that pulls 20 random keys with TTLs ten times a second and keeps going while over 25% of the sample is expired. Expired keys may therefore occupy memory briefly.
+  > Two mechanisms: lazily on access (the command checks expiry and deletes before answering) and actively via a periodic sampler that pulls 20 random keys with TTLs ten times a second and keeps going while over 10% of the sample is expired (25% before Redis 6.0; tunable with `active-expire-effort`). Expired keys may therefore occupy memory briefly.
 - **Do replicas expire keys themselves?**
   > No. The primary performs the delete and replicates an explicit DEL. Replicas treat logically expired keys as nonexistent for reads but keep the data until the DEL arrives, avoiding divergence due to clock drift.
 - **Does overwriting a key with SET keep its TTL?**

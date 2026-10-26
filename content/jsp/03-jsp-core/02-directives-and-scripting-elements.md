@@ -93,7 +93,7 @@ public class ScriptingDemo {
         });
         pool.shutdown(); pool.awaitTermination(1, TimeUnit.MINUTES);
         System.out.println("scriptlet local wrong: " + wrongLocal.get());        // always 0
-        System.out.println("declaration counter exact: " + (page.visits == 100_000 ? "yes (lucky)" : "no - lost updates"));
+        System.out.println("declaration counter <= 100000: " + (page.visits <= 100_000) + " (the exact value varies run to run)");
     }
 }
 ```
@@ -174,6 +174,149 @@ public class Main {
             "<b>Hi</b>"
         };
         for (String s : snippets) System.out.println(classify(s) + " | " + generated(s));
+    }
+}
+```
+
+## Exercise: convert a scriptlet page to JSTL and EL
+
+The everyday legacy task: turn scriptlets into JSTL and EL **and gain escaping on the way**. A raw
+`<%= b.getTitle() %>` is an XSS hole; `<c:out value="${b.title}"/>` is not. Implement `convert` for
+one line at a time:
+
+* `<% for (Type v : items) { %>` becomes `<c:forEach var="v" items="${items}">`;
+* `<% if (cond) { %>` becomes `<c:if test="${cond}">`. In `cond`, first turn `x.isEmpty()` into
+  `empty x`, then apply the getter rule, then `==`, `!=`, `&&` and `||` become `eq`, `ne`, `and`
+  and `or`. The order matters: `${books.empty}` on a `List` fails, because EL resolves a list's
+  properties as indexes;
+* `<% } %>` closes the innermost open block with `</c:if>` or `</c:forEach>`, or gives `ERROR unbalanced }`;
+* any other line keeps its text, with each `<%= expr %>` replaced by `<c:out value="${expr}"/>`;
+* the getter rule (`el`, given): `b.getTitle()` becomes `b.title` and `b.isOnSale()` becomes `b.onSale`;
+* after the last line, a block that is still open adds `ERROR unclosed </c:...>`.
+
+```java exercise id=scriptlet-to-jstl
+import java.util.*;
+import java.util.regex.*;
+
+public class Main {
+    /** b.getTitle() -> b.title, b.isActive() -> b.active, user -> user */
+    static String el(String java) {
+        Matcher m = Pattern.compile("\\.(get|is)([A-Z])(\\w*)\\(\\)").matcher(java.trim());
+        StringBuilder sb = new StringBuilder();
+        while (m.find()) m.appendReplacement(sb, "." + m.group(2).toLowerCase() + m.group(3));
+        m.appendTail(sb);
+        return sb.toString();
+    }
+
+    static List<String> convert(List<String> lines) {
+        List<String> out = new ArrayList<>();
+        Deque<String> open = new ArrayDeque<>();          // closing tag for each open block
+        Pattern forEach = Pattern.compile("<% for \\(\\w+ (\\w+) : (\\w+)\\) \\{ %>");
+        Pattern ifOpen  = Pattern.compile("<% if \\((.+)\\) \\{ %>");
+        Pattern expr    = Pattern.compile("<%= (.+?) %>");
+        for (String line : lines) {
+            // TODO: apply the rules using forEach, ifOpen, expr and the open stack
+            out.add(line);
+        }
+        return out;
+    }
+
+    public static void main(String[] args) {
+        List<String> jsp = List.of(
+            "<h1>Hi <%= user.getName() %></h1>",
+            "<% if (books.isEmpty()) { %>",
+            "<p>No books</p>",
+            "<% } %>",
+            "<% for (Book b : books) { %>",
+            "<li><%= b.getTitle() %> (<%= b.getYear() %>)</li>",
+            "<% if (b.isOnSale() && b.getStock() != 0) { %>",
+            "<b>sale</b>",
+            "<% } %>",
+            "<% } %>");
+        convert(jsp).forEach(System.out::println);
+        System.out.println("--");
+        convert(List.of("<% for (Book b : books) { %>", "<li><%= b.getTitle() %></li>")).forEach(System.out::println);
+    }
+}
+```
+
+```text expect id=scriptlet-to-jstl
+<h1>Hi <c:out value="${user.name}"/></h1>
+<c:if test="${empty books}">
+<p>No books</p>
+</c:if>
+<c:forEach var="b" items="${books}">
+<li><c:out value="${b.title}"/> (<c:out value="${b.year}"/>)</li>
+<c:if test="${b.onSale and b.stock ne 0}">
+<b>sale</b>
+</c:if>
+</c:forEach>
+--
+<c:forEach var="b" items="${books}">
+<li><c:out value="${b.title}"/></li>
+ERROR unclosed </c:forEach>
+```
+
+```java solution id=scriptlet-to-jstl
+import java.util.*;
+import java.util.regex.*;
+
+public class Main {
+    /** b.getTitle() -> b.title, b.isActive() -> b.active, user -> user */
+    static String el(String java) {
+        Matcher m = Pattern.compile("\\.(get|is)([A-Z])(\\w*)\\(\\)").matcher(java.trim());
+        StringBuilder sb = new StringBuilder();
+        while (m.find()) m.appendReplacement(sb, "." + m.group(2).toLowerCase() + m.group(3));
+        m.appendTail(sb);
+        return sb.toString();
+    }
+
+    static List<String> convert(List<String> lines) {
+        List<String> out = new ArrayList<>();
+        Deque<String> open = new ArrayDeque<>();          // closing tag for each open block
+        Pattern forEach = Pattern.compile("<% for \\(\\w+ (\\w+) : (\\w+)\\) \\{ %>");
+        Pattern ifOpen  = Pattern.compile("<% if \\((.+)\\) \\{ %>");
+        Pattern expr    = Pattern.compile("<%= (.+?) %>");
+        for (String line : lines) {
+            Matcher m;
+            if ((m = forEach.matcher(line)).matches()) {
+                out.add("<c:forEach var=\"" + m.group(1) + "\" items=\"${" + m.group(2) + "}\">");
+                open.push("</c:forEach>");
+            } else if ((m = ifOpen.matcher(line)).matches()) {
+                // isEmpty() first: ${books.empty} would fail, because EL resolves a List's properties as indexes
+                String cond = m.group(1).replaceAll("(\\w[\\w.]*)\\.isEmpty\\(\\)", "empty $1");
+                cond = el(cond).replace("==", "eq").replace("!=", "ne").replace("&&", "and").replace("||", "or");
+                out.add("<c:if test=\"${" + cond + "}\">");
+                open.push("</c:if>");
+            } else if (line.equals("<% } %>")) {
+                out.add(open.isEmpty() ? "ERROR unbalanced }" : open.pop());
+            } else {
+                StringBuilder sb = new StringBuilder();
+                m = expr.matcher(line);
+                while (m.find()) m.appendReplacement(sb, Matcher.quoteReplacement("<c:out value=\"${" + el(m.group(1)) + "}\"/>"));
+                m.appendTail(sb);
+                out.add(sb.toString());
+            }
+        }
+        if (!open.isEmpty()) out.add("ERROR unclosed " + open.peek());
+        return out;
+    }
+
+    public static void main(String[] args) {
+        List<String> jsp = List.of(
+            "<h1>Hi <%= user.getName() %></h1>",
+            "<% if (books.isEmpty()) { %>",
+            "<p>No books</p>",
+            "<% } %>",
+            "<% for (Book b : books) { %>",
+            "<li><%= b.getTitle() %> (<%= b.getYear() %>)</li>",
+            "<% if (b.isOnSale() && b.getStock() != 0) { %>",
+            "<b>sale</b>",
+            "<% } %>",
+            "<% } %>");
+        convert(jsp).forEach(System.out::println);
+        System.out.println("--");
+        convert(List.of("<% for (Book b : books) { %>", "<li><%= b.getTitle() %></li>")).forEach(System.out::println);
     }
 }
 ```

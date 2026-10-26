@@ -32,7 +32,7 @@ not the elements. This is why `key=` is faster than a comparison function.
 words = ["banana", "Apple", "cherry", "date"]
 print(sorted(words))                      # uppercase sorts first (ASCII)
 print(sorted(words, key=str.lower))       # case-insensitive
-print(sorted(words, key=len))             # stable: Apple stays before date (both length 5)
+print(sorted(words, key=len))             # stable: banana stays before cherry (both length 6)
 print(sorted(words, key=lambda w: (len(w), w.lower())))
 print(min(words, key=len), max(words, key=len))
 ```

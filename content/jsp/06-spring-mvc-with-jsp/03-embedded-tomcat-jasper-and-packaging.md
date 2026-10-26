@@ -32,7 +32,8 @@ and a JSTL implementation (see `workbench/spring-lab/pom.xml`):
 
 ## javax → jakarta
 
-Spring Boot 3 = Jakarta EE 10 = Servlet 6 / JSP 3.1 / JSTL 3.0. All packages moved from `javax.*` to
+Spring Boot 3 = Jakarta EE 10 = Servlet 6.0 / JSP 3.1 / JSTL 3.0 on Tomcat 10.1. Spring Boot 4 (November 2025)
+= Jakarta EE 11 = Servlet 6.1 / JSP 4.0 / EL 6.0 on Tomcat 11 (or Jetty 12.1); JSTL stays 3.0. All packages moved from `javax.*` to
 `jakarta.*`. Symptoms of a half-migrated app:
 
 * `The absolute uri: [http://java.sun.com/jsp/jstl/core] cannot be resolved` → old `javax` JSTL jar on the classpath;
@@ -47,7 +48,8 @@ fat JAR, `src/main/webapp` is not packaged and Tomcat's resource lookup does not
 nested jars in `BOOT-INF/lib`. Spring Boot documents this as a known limitation: JSP works with
 `war` packaging — either `java -jar app.war` (executable war) or deploy to an external Tomcat — and
 **does not work** in a jar. Other limitations: no custom `error.jsp` override of `/error` in some
-setups, and Undertow does not support JSP at all.
+setups, and Undertow does not support JSP at all (Spring Boot 4 drops Undertow entirely, because it does
+not implement Servlet 6.1).
 
 For external Tomcat deployment you extend `SpringBootServletInitializer` and mark
 `spring-boot-starter-tomcat` as `provided` so the container's own libs are used.

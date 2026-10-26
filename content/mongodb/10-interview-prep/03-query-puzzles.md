@@ -37,6 +37,10 @@ db.scores.aggregate([
 ])
 ```
 
+Math's top two are both ann/91: documents 1 and 7 are a deliberate duplicate (the exercise below finds it).
+If you need distinct students, group by `{ subject, student }` first. The real server prints `_id`
+before `top`.
+
 ## Puzzle 2: the `$elemMatch` trap
 
 "Shipments with a fragile parcel heavier than 5 kg." Without `$elemMatch`, each condition can match a
@@ -55,7 +59,16 @@ documents instead of 7. The optimizer can move a `$match` ahead of a `$project`,
 
 ```mongo run
 db.scores.aggregate([ { $match: { subject: "math" } }, { $group: { _id: "$student", best: { $max: "$score" } } }, { $sort: { _id: 1 } } ])
+db.scores.aggregate([
+  { $group: { _id: { student: "$student", subject: "$subject" }, best: { $max: "$score" } } },
+  { $match: { "_id.subject": "math" } },
+  { $project: { _id: "$_id.student", best: 1 } },
+  { $sort: { _id: 1 } }
+])
 ```
+
+Both print ann 91, bob 78 and cid 85. The second groups all 7 documents into 6 groups and then throws
+half of them away.
 
 ## Exercise: find duplicates
 

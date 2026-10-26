@@ -39,7 +39,7 @@ One row per backend. The columns that matter:
 
 ```sql run
 SELECT pid = pg_backend_pid() AS is_me, state, wait_event_type, left(query, 30) AS query
-FROM pg_stat_activity WHERE backend_type = 'client backend' ORDER BY pid;
+FROM pg_stat_activity WHERE backend_type IN ('client backend', 'standalone backend') ORDER BY pid;
 ```
 
 The query you will run in every incident (sample output from a busy server):

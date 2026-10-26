@@ -48,7 +48,8 @@ class Cursor {
     if (this._sort) c = c.sort(this._sort);
     if (this._skip) c = c.skip(this._skip);
     if (this._limit) c = c.limit(this._limit);
-    return c.all() as Doc[];
+    // Real MongoDB hands back copies: mutating a fetched document must never change stored data.
+    return (c.all() as Doc[]).map(copyDoc);
   }
   pretty() {
     return this;
@@ -63,6 +64,17 @@ class Cursor {
   get __isCursor() {
     return true;
   }
+}
+
+/** Deep-copies plain objects and arrays; keeps ObjectId, Date and other class instances as they are. */
+function copyDoc<T>(v: T): T {
+  if (Array.isArray(v)) return v.map(copyDoc) as T;
+  if (v && typeof v === "object" && Object.getPrototypeOf(v) === Object.prototype) {
+    const out: Record<string, unknown> = {};
+    for (const [k, x] of Object.entries(v)) out[k] = copyDoc(x);
+    return out as T;
+  }
+  return v;
 }
 
 class Collection {

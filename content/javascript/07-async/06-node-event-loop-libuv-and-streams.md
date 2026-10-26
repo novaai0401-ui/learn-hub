@@ -34,7 +34,7 @@ Node's event loop is libuv's loop. Each iteration ("tick") walks these phases in
 Between **every callback** (Node 11+), Node drains two queues before moving on:
 
 1. the **`process.nextTick` queue**, completely;
-2. then the **promise microtask queue**, completely (and nextTicks queued by those microtasks run before the next microtask batch continues).
+2. then the **promise microtask queue**, completely. A nextTick queued by one of those microtasks waits until the microtask queue is empty; then Node goes back to step 1 and repeats until both queues are empty.
 
 So `nextTick` beats `Promise.then`, and both beat any timer or immediate.
 
@@ -46,7 +46,8 @@ setImmediate(() => console.log("immediate"));
 process.nextTick(() => console.log("nextTick"));
 Promise.resolve().then(() => console.log("promise"));
 console.log("sync");
-// sync, nextTick, promise, then timeout/immediate in EITHER order from the main module
+// CommonJS: sync, nextTick, promise, then timeout/immediate in EITHER order from the main module
+// ES module: sync, promise, nextTick (top-level ESM code already runs inside a promise job)
 ```
 
 From the main module, `timeout` vs `immediate` is non-deterministic: `setTimeout(0)` is really 1 ms, and whether 1 ms has elapsed when the loop first enters the timers phase depends on process startup speed. **Inside an I/O callback** the order is always `immediate` first, because poll is followed directly by check:
@@ -98,7 +99,7 @@ console.log(simulate(n => {
 }));
 ```
 
-Notice `tick-from-P1` runs after `P2`: Node first empties the nextTick queue, then drains the promise microtask queue completely, and only then goes back to nextTicks queued along the way. (Real Node 24 prints `P1, P2, tick` for this case.)
+Notice `tick-from-P1` runs after `P2`: Node first empties the nextTick queue, then drains the promise microtask queue completely, and only then goes back to nextTicks queued along the way. Real Node 24 prints exactly this order for a **CommonJS** file (`.cjs`, or `.js` without `"type": "module"`): `sync tick P1 P2 tick-from-P1`. In an **ES module** the top-level code itself runs inside a promise job, so the microtask queue drains before Node first looks at the nextTick queue, and you get `sync P1 P2 tick tick-from-P1`. (The model also places `I` before `T` because it assumes an I/O callback; from the main module that pair can come out either way.)
 
 ```js exercise id=node-order
 // Using the same simulate() model, predict the output, then complete the

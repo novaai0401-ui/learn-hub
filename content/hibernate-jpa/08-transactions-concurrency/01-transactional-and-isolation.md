@@ -120,7 +120,8 @@ What to do:
 BEGIN;
 UPDATE account SET balance = balance + 0 WHERE id = 2;   -- row lock taken now
 -- ... remote HTTP call for 5 seconds here: the connection and the lock are held ...
-SELECT count(*) AS other_sessions_would_wait_on_row_2 FROM account WHERE id = 2;
+-- this session still sees its row; any other session's UPDATE or FOR UPDATE on row 2 would block until COMMIT
+SELECT count(*) AS rows_locked_by_this_tx FROM account WHERE id = 2;
 COMMIT;
 ```
 

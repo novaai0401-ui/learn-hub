@@ -139,6 +139,46 @@ try { await any([wait(10, "e1", true), wait(5, "e2", true)]); }
 catch (e) { console.log(`${e instanceof AggregateError} ${e.message} ${e.errors.map(x => x.message).join(",")}`); }
 ```
 
+## Exercise: implement race
+
+Write `race(iterable)` without `Promise.race`. The first input to **settle** wins, whether it fulfills or rejects. Plain values count as already-fulfilled promises. An empty input returns a promise that stays pending forever (that is what the spec does, and an interviewer will ask).
+
+```js exercise id=impl-race
+function race(iterable) {
+  // TODO
+  return Promise.reject(new Error("not implemented"));
+}
+const wait = (ms, v, bad) => new Promise((res, rej) => setTimeout(() => (bad ? rej(new Error(v)) : res(v)), ms));
+console.log(await race([wait(30, "slow"), wait(10, "fast")]));
+try { await race([wait(20, "ok"), wait(5, "boom", true)]); } catch (e) { console.log(`rejected ${e.message}`); }
+console.log(await race([wait(5, "timer"), 42]));
+const marker = wait(20, "still pending");
+console.log(await Promise.race([race([]), marker]));
+```
+
+```text expect id=impl-race
+fast
+rejected boom
+42
+still pending
+```
+
+```js solution id=impl-race
+function race(iterable) {
+  return new Promise((resolve, reject) => {
+    for (const item of iterable) Promise.resolve(item).then(resolve, reject);
+  });
+}
+const wait = (ms, v, bad) => new Promise((res, rej) => setTimeout(() => (bad ? rej(new Error(v)) : res(v)), ms));
+console.log(await race([wait(30, "slow"), wait(10, "fast")]));
+try { await race([wait(20, "ok"), wait(5, "boom", true)]); } catch (e) { console.log(`rejected ${e.message}`); }
+console.log(await race([wait(5, "timer"), 42]));
+const marker = wait(20, "still pending");
+console.log(await Promise.race([race([]), marker]));
+```
+
+Settling twice is harmless: once the outer promise has settled, later `resolve`/`reject` calls are ignored, so no "done" flag is needed.
+
 ## Interview check
 
 **Q: `all` vs `allSettled`?**

@@ -30,6 +30,21 @@ top-level expression is echoed back, exactly like the real shell. Prefer bare ex
 for output: `db.books.countDocuments({})` echoes `2`, and a string expression like `"done"` echoes `done`.
 (Inside `if`/`for`/`try` blocks `print()` is fine; this emulator echoes a stray number after a top-level `print()`.)
 
+> **Where this emulator differs from real MongoDB** (the prose always describes the real server):
+> * **Key order.** Projected `find` output and `$project` output come back with keys in alphabetical
+>   order, and an implicit `_id` is printed last (`$bucket` also prints `_id` last). `$group` keeps its order. The real server puts `_id` first, then
+>   keeps stored field order, with computed fields in the order you wrote them. Expected outputs in
+>   exercises follow the emulator's order; never read meaning into it.
+> * **Result shapes are abbreviated.** Real mongosh prints `insertedId: null` in every `updateOne` result,
+>   reports an upsert as `insertedId: <id>` (the emulator says `upsertedId`), and `bulkWrite` also returns
+>   `matchedCount`, `upsertedCount`, `insertedIds` and `upsertedIds`. Error text is shortened too.
+> * **Not supported:** `arrayFilters`, `$setOnInsert`, `$text`, `$jsonSchema` validation, `findOneAndUpdate`,
+>   `explain()`, sessions/transactions and `watch()`. Lessons show these as static snippets and practise the
+>   same idea with supported operators.
+> * **Each cell starts fresh** from the lesson's hidden setup when checked, so a cell never sees documents
+>   inserted by an earlier cell. Documents returned by `findOne` here are live references; in the real
+>   shell they are copies.
+
 ```mongo run
 db.books.insertOne({ _id: 1, title: "Designing Data-Intensive Applications", year: 2017, tags: ["systems", "databases"], author: { first: "Martin", last: "Kleppmann" } })
 db.books.insertOne({ _id: 2, title: "MongoDB: The Definitive Guide", year: 2019, pages: 514 })
@@ -74,10 +89,19 @@ as plain ISO strings inside documents; the real shell wraps them in `ISODate(...
 * A query on an array field matches if **any element** matches: `{ tags: "systems" }` finds book 1.
 
 ```mongo run
+const reset = db.books.deleteMany({})
+const seed = db.books.insertMany([
+  { _id: 1, title: "Designing Data-Intensive Applications", year: 2017, tags: ["systems", "databases"], author: { first: "Martin", last: "Kleppmann" } },
+  { _id: 2, title: "MongoDB: The Definitive Guide", year: 2019, pages: 514 }
+])
 db.books.find({ "author.last": "Kleppmann" }, { _id: 0, title: 1 })
 db.books.find({ tags: "systems" }, { _id: 0, title: 1 })
 db.books.find({ "tags.1": "databases" }, { _id: 0, title: 1 })
 ```
+
+All three queries return book 1 only (each cell starts from an empty database, so this one re-seeds the
+two books first): dot notation into `author`, any-element match on `tags`, and the positional path
+`tags.1`, which is the second element.
 
 ## Exercise: model a user document
 

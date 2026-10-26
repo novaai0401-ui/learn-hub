@@ -77,8 +77,8 @@ console.log(require("a") === require("a"));
 
 ## Interop and bundlers
 
-* ESM can `import` CJS (the default import is `module.exports`); CJS can only `require` ESM in newer Node (22+, sync graphs only) or use `await import()`.
-* Bundlers (webpack, Rollup, Vite/esbuild) tree-shake ESM by marking unused exports; `"sideEffects": false` in package.json lets them drop whole files.
+* ESM can `import` CJS (the default import is `module.exports`); CJS can only `require` ESM in newer Node (unflagged since 22.12 and 20.19, synchronous graphs only: no top-level await) or use `await import()`.
+* Bundlers (webpack, Rollup, Rolldown in Vite 8, esbuild) tree-shake ESM by marking unused exports; `"sideEffects": false` in package.json lets them drop whole files.
 * Dual packages publish both via `"exports": { "import": "./index.mjs", "require": "./index.cjs" }` (watch for the dual-package hazard: two copies of state).
 * `import()` is the code-splitting point: `React.lazy(() => import("./Page"))`.
 

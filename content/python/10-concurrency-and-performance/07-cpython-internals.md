@@ -66,6 +66,12 @@ print("cycle freed by gc:", gc.collect() >= 2)
 gc.enable()
 ```
 
+**Version note.** 3.14.0 shipped an incremental collector that had only two generations (young and
+old) and spread the old-generation work over many small steps. It never went through a PEP. Some
+production services saw peak memory rise sharply, so **3.14.5 (May 2026) reverted it** to the
+three-generation collector from 3.13, and 3.15 was reverted too. A 3.16 return would need a PEP.
+Do not claim "3.14 has an incremental GC" without naming the patch release.
+
 `gc.freeze()` (used by forking servers) moves all objects to a permanent generation so
 copy-on-write pages are not dirtied by the collector. `gc.disable()` is safe only if you create no cycles.
 
@@ -226,6 +232,8 @@ So threads help I/O-bound code, while CPU-bound pure Python needs processes, C e
   locks in containers, and the mimalloc allocator. Single-thread code is somewhat slower and C
   extensions must declare support. Check with `sys._is_gil_enabled()`.
 - **Experimental JIT (PEP 744)**: a "copy-and-patch" JIT, off by default (`--enable-experimental-jit`).
+  From 3.14 the official Windows and macOS installers include it, but it stays off unless
+  `PYTHON_JIT=1` is set. It is still experimental, and the free-threaded build does not support it.
   Hot specialized bytecode is turned into micro-ops (tier 2), then stitched from prebuilt machine-code
   templates. Gains are modest so far; it builds on the specializing interpreter.
 

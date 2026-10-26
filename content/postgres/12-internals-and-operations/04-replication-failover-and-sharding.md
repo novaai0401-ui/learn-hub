@@ -107,7 +107,7 @@ CREATE SUBSCRIPTION orders_sub
 | Granularity | whole cluster | chosen tables (PG15+: row filters and column lists) |
 | Versions | same major | across major versions: the classic **near-zero-downtime upgrade** |
 | Subscriber | read-only | writable, can have extra indexes and tables |
-| Not replicated | nothing | DDL, sequences (until PG18 tooling), large objects |
+| Not replicated | nothing | DDL, sequences (PG19 adds `FOR ALL SEQUENCES` and `REFRESH SEQUENCES`; up to 18, copy them at cutover), large objects |
 | Needs | nothing on tables | a primary key or `REPLICA IDENTITY` for UPDATE/DELETE |
 
 **CDC**: Debezium (via Kafka Connect) creates a logical slot with the `pgoutput` plugin and publishes every row change

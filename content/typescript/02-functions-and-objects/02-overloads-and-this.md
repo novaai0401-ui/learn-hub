@@ -57,17 +57,18 @@ A `this` parameter is a fake first parameter that only the type system sees. It 
 `this` must be and lets the compiler reject detached calls.
 
 ```typescript run
-type Counter = { count: number; increment(this: Counter): number };
+// A class body is always strict-mode code, so a detached call gets `this === undefined`
+// (in sloppy-mode code it would silently get globalThis instead and produce NaN).
+class Counter {
+  count = 0;
+  increment(this: Counter): number { return ++this.count; }
+}
 
-const counter: Counter = {
-  count: 0,
-  increment() { return ++this.count; },
-};
-
+const counter = new Counter();
 console.log(counter.increment(), counter.increment());
 
 const detached = counter.increment;
-// detached();  // error TS2684: The 'this' context of type 'void' is not assignable to method's 'this' of type 'Counter'
+// detached();  // error TS2684: The 'this' context of type 'void' is not assignable to method's 'this' of type 'Counter'.
 try {
   (detached as unknown as () => number)();
 } catch (e) {

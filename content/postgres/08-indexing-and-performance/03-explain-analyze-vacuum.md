@@ -15,6 +15,17 @@ CREATE TABLE events (id int PRIMARY KEY, kind text NOT NULL, user_id int NOT NUL
 INSERT INTO events SELECT g, CASE WHEN g % 50 = 0 THEN 'purchase' ELSE 'view' END, g % 200
 FROM generate_series(1, 2000) AS g;
 ANALYZE events;
+
+-- Helper: run EXPLAIN (ANALYZE, BUFFERS) and return the shared blocks (hit + read) of the top plan node
+CREATE FUNCTION plan_buffers(q text) RETURNS bigint
+LANGUAGE plpgsql AS $$
+DECLARE
+  p json;
+BEGIN
+  EXECUTE 'EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) ' || q INTO p;
+  RETURN (p -> 0 -> 'Plan' ->> 'Shared Hit Blocks')::bigint + (p -> 0 -> 'Plan' ->> 'Shared Read Blocks')::bigint;
+END;
+$$;
 ```
 
 * `EXPLAIN` shows the plan the optimizer **would** use with **estimated** costs and row counts.
@@ -96,23 +107,41 @@ estimated_rows
 SELECT reltuples::int AS estimated_rows FROM pg_class WHERE relname = 'events';
 ```
 
-## Exercise: most common values
+## Exercise: prove the index with BUFFERS
 
-Return the most common values of `events.kind` according to `pg_stats`, as text in a column `mcv`.
+The setup defines `plan_buffers(query)`: it runs `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)` and returns the shared
+buffers (hit + read) of the top plan node, the same number you read off `Buffers: shared hit=N read=M`.
 
-```sql exercise id=mcv
-SELECT attname FROM pg_stats WHERE tablename = 'events' AND attname = 'kind';
--- TODO: return most_common_vals::text AS mcv instead
+For `SELECT count(*) FROM events WHERE user_id = 7`: save the buffer count in a temp table `before_idx`, create
+an index `events_user_cnt_idx` on `events (user_id)`, run `VACUUM ANALYZE events` (VACUUM sets the visibility map,
+so the count can be an Index Only Scan), then return `before`, `after` and `fewer` (after < before).
+
+```sql exercise id=buffers
+SELECT plan_buffers('SELECT count(*) FROM events WHERE user_id = 7') AS before;
+-- TODO: save it, create the index, VACUUM ANALYZE, measure again
 ```
 
-```text expect id=mcv
-mcv
-{view,purchase}
+```text expect id=buffers
+OK
+OK
+OK
+before	after	fewer
+11	3	true
 ```
 
-```sql solution id=mcv
-SELECT most_common_vals::text AS mcv FROM pg_stats WHERE tablename = 'events' AND attname = 'kind';
+```sql solution id=buffers
+CREATE TEMP TABLE before_idx AS SELECT plan_buffers('SELECT count(*) FROM events WHERE user_id = 7') AS b;
+CREATE INDEX events_user_cnt_idx ON events (user_id);
+VACUUM ANALYZE events;
+SELECT b AS before, plan_buffers('SELECT count(*) FROM events WHERE user_id = 7') AS after,
+       plan_buffers('SELECT count(*) FROM events WHERE user_id = 7') < b AS fewer
+FROM before_idx;
 ```
+
+The Seq Scan reads all 11 heap pages; the Index Only Scan touches 3 index pages. Measure, do not assume:
+`SELECT id FROM events WHERE user_id = 7` with the same index costs **12** buffers here, more than the Seq Scan,
+because the 10 matching rows sit on 10 different heap pages (`pg_stats.correlation` near 0) and `id` is not in
+the index. A covering index `(user_id) INCLUDE (id)` would fix that.
 
 > Deeper coverage: autovacuum thresholds, HOT, bloat and wraparound are in **Internals & operations: MVCC deep dive**;
 > pg_stat_activity, pg_locks and pg_stat_statements are in **Monitoring, slow queries and lock diagnosis**.

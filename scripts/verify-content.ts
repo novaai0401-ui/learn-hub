@@ -59,7 +59,9 @@ const console = {};
 `;
 
 async function runJs(code: string): Promise<{ stdout: string; stderr: string }> {
-  const ctx = vm.createContext({ AbortController, AbortSignal, EventTarget, Event, setTimeout, clearTimeout, setInterval, clearInterval, Promise, structuredClone, performance, queueMicrotask, URL, TextEncoder, TextDecoder, Intl, Map, Set, WeakMap, Symbol, BigInt, Date, Math, JSON, Array, Object, Number, String, Boolean, RegExp, Error, TypeError, RangeError, SyntaxError });
+  // Only host APIs a browser worker also has. The context brings its own Promise, Object, Array and other
+  // built-ins; passing the host's copies in would break instanceof and prototype checks inside lessons.
+  const ctx = vm.createContext({ AbortController, AbortSignal, EventTarget, Event, setTimeout, clearTimeout, setInterval, clearInterval, structuredClone, performance, queueMicrotask, URL, URLSearchParams, TextEncoder, TextDecoder, atob, btoa, crypto: globalThis.crypto });
   const src = `${WORKER_CONSOLE}\n(async () => {\n${code}\n})().catch(e => __errs.push(e instanceof Error ? (e.name + ': ' + e.message) : String(e))).then(() => ({ stdout: __lines.join('\\n'), stderr: __errs.join('\\n') }))`;
   try {
     const p = vm.runInContext(src, ctx, { timeout: 5000 });

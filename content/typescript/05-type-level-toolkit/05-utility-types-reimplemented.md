@@ -204,6 +204,69 @@ attempts = 0;
 try { retry(flaky, 2)(1); } catch (e) { console.log((e as Error).message, attempts); }
 ```
 
+## Exercise: `MyReturnType` + `MyAwaited` behind `settle`
+
+Type-challenges style, with a runtime twin. Write `MyReturnType<F>` and a recursive `MyAwaited<T>`
+(unwrap anything with a `then(onfulfilled)` method, as many levels deep as it goes), then implement
+`settle(fn, ...args)` whose result type is `Promise<MyAwaited<MyReturnType<F>>>`. At runtime one
+`await` already does what `MyAwaited` describes: it unwraps promises **and** plain thenables recursively.
+The cell cannot check the types (they are erased), so confirm them with `npx tsc --noEmit --strict`.
+
+```typescript exercise id=my-awaited
+type MyReturnType<F> = unknown;       // TODO: infer the return type of a function type
+type MyAwaited<T> = T;                // TODO: recursive, thenable-aware
+
+async function settle<F extends (...args: any[]) => unknown>(
+  fn: F, ...args: Parameters<F>
+): Promise<MyAwaited<MyReturnType<F>>> {
+  // TODO: call fn with args and resolve to the fully unwrapped value
+  return undefined as MyAwaited<MyReturnType<F>>;
+}
+
+const thenable = { then(resolve: (v: number) => void) { resolve(42); } };
+
+const results = [
+  await settle((a: number, b: number) => a + b, 2, 3),              // number
+  await settle(async (s: string) => Promise.resolve(s.toUpperCase()), "ok"), // string, not Promise<string>
+  await settle(() => thenable),                                      // number
+];
+for (const v of results) console.log(v, typeof v);
+```
+
+```text expect id=my-awaited
+5 number
+OK string
+42 number
+```
+
+```typescript solution id=my-awaited
+type MyReturnType<F> = F extends (...args: any[]) => infer R ? R : never;
+type MyAwaited<T> =
+  T extends null | undefined ? T
+  : T extends object & { then(onfulfilled: infer OnF, ...rest: any[]): any }
+    ? OnF extends (value: infer V, ...rest: any[]) => any ? MyAwaited<V> : never
+    : T;
+
+async function settle<F extends (...args: any[]) => unknown>(
+  fn: F, ...args: Parameters<F>
+): Promise<MyAwaited<MyReturnType<F>>> {
+  return (await fn(...args)) as MyAwaited<MyReturnType<F>>;
+}
+
+const thenable = { then(resolve: (v: number) => void) { resolve(42); } };
+
+const results = [
+  await settle((a: number, b: number) => a + b, 2, 3),              // number
+  await settle(async (s: string) => Promise.resolve(s.toUpperCase()), "ok"), // string, not Promise<string>
+  await settle(() => thenable),                                      // number
+];
+for (const v of results) console.log(v, typeof v);
+```
+
+The cast in `settle` is the same trade-off as `parse2` in module 2: the compiler cannot evaluate a
+conditional type over an unresolved `F`, so the implementation is asserted and the signature is what
+callers rely on.
+
 ## Interview check
 
 **Q: Implement `Omit` from scratch and name its weakness.**

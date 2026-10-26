@@ -48,7 +48,8 @@ console.log((cause.cause as Error).message);
 ```
 
 > When compiling to ES5, `extends Error` breaks `instanceof` unless you call
-> `Object.setPrototypeOf(this, new.target.prototype)`. With ES2015+ targets it just works.
+> `Object.setPrototypeOf(this, new.target.prototype)`. With ES2015+ targets it just works (and TS 6.0
+> deprecates `target: es5`, so this is now mostly a legacy-codebase question).
 
 ## Result types: failures in the signature
 

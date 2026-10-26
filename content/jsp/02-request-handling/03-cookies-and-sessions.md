@@ -119,7 +119,8 @@ public class SessionDemo {
 
 **Fix:** issue a *new* session id at authentication. Servlet 3.1 added
 `request.changeSessionId()`; before that you copied attributes to a fresh session after
-`invalidate()`. Spring Security does this by default (`sessionFixation().migrateSession()`).
+`invalidate()`. Spring Security does this by default: on Servlet 3.1+ the default is `sessionFixation().changeSessionId()`
+(`migrateSession()` was the default only on Servlet 3.0 and older containers).
 Also: disable URL rewriting, set `HttpOnly` + `Secure`, and regenerate on privilege changes.
 
 ## Exercise: rotate the id on login

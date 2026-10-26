@@ -154,6 +154,68 @@ for j in jobs:
 print([q.popleft() for _ in range(len(q))])
 ```
 
+## Exercise 3: a sliding-window rate limiter
+
+This is the sliding-window-log rate limiter that interviewers ask for. `allow(client)` returns
+`True` if the client made fewer than `limit` accepted requests in the last `window` seconds. A
+hit exactly `window` seconds old has expired. Rejected requests are not recorded. Keep one
+`deque` of timestamps per client: appending and popping from the left are both O(1). The clock
+is injected so the test is deterministic.
+
+```python exercise id=ratelimit
+from collections import defaultdict, deque
+
+class SlidingWindowLimiter:
+    def __init__(self, limit, window, clock):
+        self.limit, self.window, self.clock = limit, window, clock
+        self.hits = defaultdict(deque)
+    def allow(self, client):
+        # TODO: drop timestamps <= now - window, refuse when `limit` remain,
+        # otherwise record now. Rejected requests are not recorded.
+        return True
+
+t = [0.0]
+rl = SlidingWindowLimiter(limit=3, window=10, clock=lambda: t[0])
+out = []
+for at, who in [(0, "a"), (1, "a"), (2, "a"), (3, "a"), (3, "b"), (10, "a"), (11, "a"), (12, "a"), (12.5, "a")]:
+    t[0] = at
+    out.append(f"{at}{who}:{'Y' if rl.allow(who) else 'N'}")
+print(" ".join(out))
+print(len(rl.hits["a"]))
+```
+
+```text expect id=ratelimit
+0a:Y 1a:Y 2a:Y 3a:N 3b:Y 10a:Y 11a:Y 12a:Y 12.5a:N
+3
+```
+
+```python solution id=ratelimit
+from collections import defaultdict, deque
+
+class SlidingWindowLimiter:
+    def __init__(self, limit, window, clock):
+        self.limit, self.window, self.clock = limit, window, clock
+        self.hits = defaultdict(deque)
+    def allow(self, client):
+        now = self.clock()
+        q = self.hits[client]
+        while q and q[0] <= now - self.window:
+            q.popleft()
+        if len(q) >= self.limit:
+            return False
+        q.append(now)
+        return True
+
+t = [0.0]
+rl = SlidingWindowLimiter(limit=3, window=10, clock=lambda: t[0])
+out = []
+for at, who in [(0, "a"), (1, "a"), (2, "a"), (3, "a"), (3, "b"), (10, "a"), (11, "a"), (12, "a"), (12.5, "a")]:
+    t[0] = at
+    out.append(f"{at}{who}:{'Y' if rl.allow(who) else 'N'}")
+print(" ".join(out))
+print(len(rl.hits["a"]))
+```
+
 ## Interview check
 
 - **Why is `list.append` O(1) amortized but sometimes slow?**

@@ -31,6 +31,9 @@ through a range — but offset is O(offset), so for deep pages anchor on the las
 exclusive bound instead.
 
 ```redis run
+# fresh copy of prices so this cell runs on its own (never FLUSHDB in production)
+FLUSHDB
+ZADD prices 5 pen 12 notebook 25 bag 25 mug 99 lamp
 ZREVRANGEBYSCORE prices 30 10 WITHSCORES
 ZRANGE prices -inf +inf BYSCORE LIMIT 0 2
 ZRANGE prices (12 +inf BYSCORE LIMIT 0 2
@@ -46,6 +49,9 @@ last score you saw: `ZRANGEBYSCORE k (12 +inf LIMIT 0 2`. No growing offsets.
 Use it for "how many requests in the last minute", "how many users above level 10".
 
 ```redis run
+# fresh copy of prices so this cell runs on its own (never FLUSHDB in production)
+FLUSHDB
+ZADD prices 5 pen 12 notebook 25 bag 25 mug 99 lamp
 ZCOUNT prices 0 25
 ZCOUNT prices (25 +inf
 ZCOUNT prices 1000 2000

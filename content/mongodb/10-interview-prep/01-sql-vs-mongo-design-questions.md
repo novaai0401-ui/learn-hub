@@ -158,6 +158,39 @@ db.employees.aggregate([
 ])
 ```
 
+## Exercise: department with the highest average salary
+
+Return the single department with the highest average salary as `{ dept, avgSalary }`: `$group`,
+`$sort` descending, `$limit` 1, `$project`.
+
+```mongo exercise id=top-dept
+db.employees.aggregate([
+  // TODO
+])
+```
+
+```text expect id=top-dept
+[
+  {
+    "avgSalary": 130,
+    "dept": "eng"
+  }
+]
+```
+
+```mongo solution id=top-dept
+db.employees.aggregate([
+  { $group: { _id: "$dept", avgSalary: { $avg: "$salary" } } },
+  { $sort: { avgSalary: -1, _id: 1 } },
+  { $limit: 1 },
+  { $project: { _id: 0, dept: "$_id", avgSalary: 1 } }
+])
+```
+
+eng averages (150 + 120 + 120) / 3 = 130 and sales (90 + 95) / 2 = 92.5. The `_id` tiebreaker in the sort
+keeps the answer deterministic if two departments tie. The optimizer merges `$sort` + `$limit` into a top-1
+sort, so only one group is held at a time.
+
 ## Interview check
 
 - **When would you not choose MongoDB?**

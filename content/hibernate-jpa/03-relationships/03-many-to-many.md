@@ -123,6 +123,62 @@ INSERT INTO book_category (book_id, category_id) VALUES (1, 10);
 SELECT category_id FROM book_category WHERE book_id = 1 ORDER BY category_id;
 ```
 
+## Exercise 3: the link entity with a composite key
+
+The team replaces `@ManyToMany` with a link entity that carries data:
+
+```java
+@Embeddable
+public class BookCategoryId implements Serializable {
+    Long bookId; Long categoryId;
+    // equals/hashCode over BOTH fields are mandatory for a composite id
+}
+
+@Entity @Table(name = "book_category_link")
+public class BookCategory {
+    @EmbeddedId BookCategoryId id;
+    @ManyToOne(fetch = LAZY) @MapsId("bookId")     Book book;       // column book_id
+    @ManyToOne(fetch = LAZY) @MapsId("categoryId") Category category; // column category_id
+    Instant addedAt;
+}
+```
+
+Write the DDL Hibernate derives (`book_id`, `category_id` as `BIGINT NOT NULL` foreign keys, `added_at DATE NOT NULL`
+for this exercise, primary key over both id columns). Then persist two links: book 2 in category 11 on `2024-05-01`, and
+book 2 in category 12 on `2024-05-02`. Finally list book 2's categories by name with `added_at`, ordered by `added_at`,
+as `select c.name, bc.addedAt from BookCategory bc join bc.category c where bc.book.id = 2 order by bc.addedAt`.
+
+```sql exercise id=m2m-link-entity
+-- TODO: CREATE TABLE book_category_link, two INSERTs, then the query
+```
+
+```text expect id=m2m-link-entity
+OK
+OK, 1 row affected
+OK, 1 row affected
+name	added_at
+Craft	2024-05-01
+Architecture	2024-05-02
+```
+
+```sql solution id=m2m-link-entity
+CREATE TABLE book_category_link (
+  book_id BIGINT NOT NULL REFERENCES books(id),
+  category_id BIGINT NOT NULL REFERENCES categories(id),
+  added_at DATE NOT NULL,
+  PRIMARY KEY (book_id, category_id)
+);
+INSERT INTO book_category_link (added_at, book_id, category_id) VALUES ('2024-05-01', 2, 11);
+INSERT INTO book_category_link (added_at, book_id, category_id) VALUES ('2024-05-02', 2, 12);
+SELECT c.name, bc.added_at::text AS added_at
+FROM book_category_link bc JOIN categories c ON c.id = bc.category_id
+WHERE bc.book_id = 2
+ORDER BY bc.added_at;
+```
+
+`@IdClass(BookCategoryId.class)` is the alternative: two `@Id` fields directly on the entity, and the id class only mirrors
+them. `@EmbeddedId` is more common because the key is one object you can pass to `em.find(BookCategory.class, key)`.
+
 ## Interview check
 
 **Q: Why prefer `Set` over `List` for `@ManyToMany`?**

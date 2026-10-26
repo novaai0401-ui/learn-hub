@@ -42,6 +42,11 @@ db.products.updateOne({ _id: 3 }, { $unset: { legacyCode: "" }, $rename: { name:
 db.products.find({}, { _id: 1, price: 1, stock: 1, title: 1, name: 1, meta: 1 }).sort({ _id: 1 })
 ```
 
+Read the output: the keyboard lost one unit (stock 9) and gained `meta.lastSold`; the two `input` products
+were multiplied by 1.1, and the keyboard's price became `55.00000000000001`, not 55. That is binary
+floating point, and the real server stores the same double. Money belongs in `Decimal128`
+(`NumberDecimal("50.00")`) or in integer cents. Product 3 lost `legacyCode` and its `name` became `title`.
+
 ## matchedCount vs modifiedCount
 
 `matchedCount` is how many documents the filter found. `modifiedCount` is how many actually **changed**.

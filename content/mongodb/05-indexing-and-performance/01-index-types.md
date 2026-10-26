@@ -15,6 +15,12 @@ db.users.insertMany([
   { _id: 3, email: "cid@x.io", country: "IN", age: 42, tags: [], status: "banned" },
   { _id: 4, email: "dee@x.io", country: "DE", age: 37, tags: ["ops"], status: "active" }
 ]);
+db.posts.insertMany([
+  { _id: 1, body: "How to pick a shard key" },
+  { _id: 2, body: "Index every shard key: compound index tips" },
+  { _id: 3, body: "Replica set elections explained" },
+  { _id: 4, body: "Covered queries need the right INDEX" }
+]);
 ```
 
 ## What an index is
@@ -109,6 +115,62 @@ status_1_age_-1
 ```mongo solution id=index-name
 db.users.createIndex({ status: 1, age: -1 })
 ```
+
+## Exercise: keyword search with a relevance score
+
+On a real server you would write:
+
+```mongo
+db.posts.createIndex({ body: "text" })
+db.posts.find({ $text: { $search: "index shard" } }, { score: { $meta: "textScore" } })
+  .sort({ score: { $meta: "textScore" } })
+```
+
+`$search` terms are OR-ed, matching is case-insensitive with language stemming and stop words, and
+`textScore` ranks the documents that match more terms higher. A collection can have only **one** text
+index. The emulator does not support `$text`, so build the same ranking by hand. For the terms `"index"` and
+`"shard"`, compute `score` as the number of terms found in `body`, case-insensitively, with `$regexMatch`.
+Keep documents with a score above 0, and sort by score descending, then `_id`. Output `{ _id, score }`.
+
+```mongo exercise id=text-score
+db.posts.aggregate([
+  // TODO: $project _id and score = sum of $cond($regexMatch(...), 1, 0) per term
+  // TODO: $match score > 0, $sort { score: -1, _id: 1 }
+])
+```
+
+```text expect id=text-score
+[
+  {
+    "_id": 2,
+    "score": 2
+  },
+  {
+    "_id": 1,
+    "score": 1
+  },
+  {
+    "_id": 4,
+    "score": 1
+  }
+]
+```
+
+```mongo solution id=text-score
+db.posts.aggregate([
+  { $project: { _id: 1, score: { $add: [
+      { $cond: [{ $regexMatch: { input: "$body", regex: "index", options: "i" } }, 1, 0] },
+      { $cond: [{ $regexMatch: { input: "$body", regex: "shard", options: "i" } }, 1, 0] }
+  ] } } },
+  { $match: { score: { $gt: 0 } } },
+  { $sort: { score: -1, _id: 1 } }
+])
+```
+
+Post 2 mentions both terms, and posts 1 and 4 mention one each. The `INDEX` in post 4 matches because the search is
+case-insensitive, as `$text` is. The real `textScore` also weighs term frequency and field weights, so post
+2 (with "index" twice) would score higher still. For production search with typo tolerance, facets and
+better relevance, use Atlas Search (`$search`, Lucene-based) instead of a text index.
 
 ## Interview check
 

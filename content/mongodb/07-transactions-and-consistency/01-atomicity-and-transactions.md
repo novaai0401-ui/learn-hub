@@ -32,12 +32,19 @@ Read, compute, then write **only if the version is unchanged**. If someone else 
 `modifiedCount` is 0 and you re-read and retry.
 
 ```mongo run
-const acc = db.accounts.findOne({ _id: "A" })
+const acc = db.accounts.findOne({ _id: "A" }, { _id: 0, balance: 1, version: 1 })
 db.accounts.updateOne({ _id: "A", version: acc.version }, { $set: { balance: acc.balance - 30 }, $inc: { version: 1 } })
 db.accounts.updateOne({ _id: "A", version: acc.version }, { $set: { balance: acc.balance - 30 }, $inc: { version: 1 } })
+db.accounts.findOne({ _id: "A" })
 ```
 
-The second write uses the stale version and loses; nothing is overwritten.
+Both writes were computed from the same read (`version: 1`). The first matches and moves the document to
+version 2 with balance 70. The second still filters on `version: 1`, so it matches nothing
+(`matchedCount: 0`) and the balance stays 70 instead of being silently overwritten. The application now
+re-reads and retries.
+
+(The read uses a projection on purpose: this emulator's `findOne` without a projection returns a live
+reference that later updates would change under you. A real driver always returns a copy.)
 
 ## Multi-document transactions (4.0 replica sets, 4.2 sharded)
 
@@ -123,6 +130,73 @@ const a = db.accounts.findOne({ _id: "A" })
 const r = db.accounts.updateOne({ _id: "A", version: a.version }, { $set: { balance: a.balance + 25 }, $inc: { version: 1 } })
 db.accounts.findOne({ _id: "A" })
 ```
+
+## Exercise: retry on TransientTransactionError
+
+`withTransaction` hides the retry loop, but interviewers often ask you to write it with the core API. The
+rule is to retry the **whole transaction** while the error carries the `TransientTransactionError` label,
+retry only the **commit** on `UnknownTransactionCommitResult`, and give up on any other error.
+
+The emulator has no sessions, so `flakyTransfer(n)` stands in for one attempt of the transaction. Attempts
+1 and 2 fail with a write conflict. On a real server the aborted attempt's writes are discarded; here the
+stand-in throws before it writes anything, which has the same effect. Write `withRetry(txn, max)` so that it
+calls `txn(1)`, `txn(2)`, ... until one succeeds and returns the attempt number. It must rethrow at once
+for an error without the label, and rethrow after `max` attempts. Echo `withRetry(flakyTransfer, 5)`, then the balances.
+
+```mongo exercise id=txn-retry
+const flakyTransfer = (n) => {
+  if (n < 3) { const e = new Error("WriteConflict"); e.errorLabels = ["TransientTransactionError"]; throw e }
+  const r = db.accounts.updateOne({ _id: "A", balance: { $gte: 30 } }, { $inc: { balance: -30 } })
+  if (r.modifiedCount !== 1) throw new Error("insufficient funds")
+  const r2 = db.accounts.updateOne({ _id: "B" }, { $inc: { balance: 30 } })
+}
+const withRetry = (txn, max) => {
+  // TODO: loop n = 1..max, call txn(n), return n on success,
+  // retry only when e.errorLabels includes "TransientTransactionError"
+}
+withRetry(flakyTransfer, 5)
+db.accounts.find({}, { _id: 1, balance: 1 }).sort({ _id: 1 })
+```
+
+```text expect id=txn-retry
+3
+[
+  {
+    "_id": "A",
+    "balance": 70
+  },
+  {
+    "_id": "B",
+    "balance": 80
+  }
+]
+```
+
+```mongo solution id=txn-retry
+const flakyTransfer = (n) => {
+  if (n < 3) { const e = new Error("WriteConflict"); e.errorLabels = ["TransientTransactionError"]; throw e }
+  const r = db.accounts.updateOne({ _id: "A", balance: { $gte: 30 } }, { $inc: { balance: -30 } })
+  if (r.modifiedCount !== 1) throw new Error("insufficient funds")
+  const r2 = db.accounts.updateOne({ _id: "B" }, { $inc: { balance: 30 } })
+}
+const withRetry = (txn, max) => {
+  for (let n = 1; n <= max; n++) {
+    try {
+      txn(n)
+      return n
+    } catch (e) {
+      const transient = (e.errorLabels || []).includes("TransientTransactionError")
+      if (!transient || n === max) throw e
+    }
+  }
+}
+withRetry(flakyTransfer, 5)
+db.accounts.find({}, { _id: 1, balance: 1 }).sort({ _id: 1 })
+```
+
+The transfer is applied exactly once, on attempt 3: A 100 -> 70, B 50 -> 80. "insufficient funds" carries
+no label, so it would abort immediately instead of looping. Real drivers also cap the loop by time
+(`withTransaction` gives up after 120 seconds), not only by attempt count.
 
 ## Interview check
 

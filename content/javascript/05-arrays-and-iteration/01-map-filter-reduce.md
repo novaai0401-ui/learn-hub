@@ -111,6 +111,49 @@ console.log(JSON.stringify(myMap([1, 2, 3], (x, i) => x * 10 + i)));
 console.log(JSON.stringify(myFilter([1, 2, 3, 4], x => x % 2 === 0)));
 ```
 
+## Exercise: chunk
+
+Write `chunk(arr, size)` (lodash's `_.chunk`): split into arrays of `size` elements, the last one holding the remainder. Do not mutate the input. Throw `RangeError("size must be a positive integer")` when `size` is not a positive integer, instead of looping forever on `0`.
+
+```js exercise id=chunk
+function chunk(arr, size) {
+  // TODO
+  return [arr];
+}
+const src = [1, 2, 3, 4, 5];
+console.log(JSON.stringify(chunk(src, 2)));
+console.log(JSON.stringify(chunk(src, 5)));
+console.log(JSON.stringify(chunk(src, 9)));
+console.log(JSON.stringify(chunk([], 3)));
+console.log(JSON.stringify(src));
+try { chunk(src, 0); } catch (e) { console.log(`${e.name}: ${e.message}`); }
+```
+
+```text expect id=chunk
+[[1,2],[3,4],[5]]
+[[1,2,3,4,5]]
+[[1,2,3,4,5]]
+[]
+[1,2,3,4,5]
+RangeError: size must be a positive integer
+```
+
+```js solution id=chunk
+function chunk(arr, size) {
+  if (!Number.isInteger(size) || size <= 0) throw new RangeError("size must be a positive integer");
+  const out = [];
+  for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
+  return out;
+}
+const src = [1, 2, 3, 4, 5];
+console.log(JSON.stringify(chunk(src, 2)));
+console.log(JSON.stringify(chunk(src, 5)));
+console.log(JSON.stringify(chunk(src, 9)));
+console.log(JSON.stringify(chunk([], 3)));
+console.log(JSON.stringify(src));
+try { chunk(src, 0); } catch (e) { console.log(`${e.name}: ${e.message}`); }
+```
+
 ## Interview check
 
 **Q: What does `["1","2","3"].map(parseInt)` return and why?**

@@ -122,7 +122,7 @@ public class SciDemo {
 | 6.1 | 2024 | Jakarta EE 11 | Java 17+, **HTTP/2 push deprecated (and made a no-op)** since browsers removed it, `ByteBuffer` I/O, redirect/charset refinements |
 
 Tomcat mapping: 9 = Servlet 4.0 (`javax`), 10.1 = 6.0 (`jakarta`), 11 = 6.1. Spring Boot 3 needs
-`jakarta` (Tomcat 10.1+).
+`jakarta` (Tomcat 10.1+); Spring Boot 4 needs a Servlet 6.1 container (Tomcat 11, Jetty 12.1).
 
 ## Exercise: resolve fragment order
 

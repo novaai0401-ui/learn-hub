@@ -74,9 +74,10 @@ class Container {
         servlets.get(path).service(req, resp, this);
         resp.committed = true;
         if (resp.status == 302) {                        // the browser follows the Location header
-            System.out.println("  browser follows 302 -> " + resp.location
-                + " (attributes lost: " + req.attributes.isEmpty() + ")");
-            return browserGet(resp.location);
+            FakeResponse next = browserGet(resp.location);    // a brand-new request object
+            System.out.println("  browser followed 302 -> " + resp.location
+                + " (old request had " + req.attributes.keySet() + ", the new GET started empty)");
+            return next;
         }
         return resp;
     }

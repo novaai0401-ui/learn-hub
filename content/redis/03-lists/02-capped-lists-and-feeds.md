@@ -30,12 +30,16 @@ elements each time. Send them pipelined or inside `MULTI` so a reader never sees
 element too long.
 
 ```redis run
+RPUSH feed:u2 e5 e4 e3 e2 e1
 MULTI
-LPUSH feed:u1 e7
-LTRIM feed:u1 0 4
+LPUSH feed:u2 e6
+LTRIM feed:u2 0 4
 EXEC
-LRANGE feed:u1 0 -1
+LRANGE feed:u2 0 -1
 ```
+
+Inside the transaction the list briefly had 6 entries (the `LPUSH` reply), but no other client could
+see that state. After `EXEC` it is back to 5, with `e1` gone.
 
 Typical uses: a user's last 50 notifications, the last 1000 log lines, recent searches, a
 "recently viewed products" strip.

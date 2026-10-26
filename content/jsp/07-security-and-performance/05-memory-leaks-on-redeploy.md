@@ -187,6 +187,190 @@ public class Main {
 }
 ```
 
+## Exercise: a connection pool owned by a ServletContextListener
+
+The classic way to give every servlet a `DataSource` without Spring: a `ServletContextListener`
+creates the pool in `contextInitialized`, stores it as a context attribute, and closes it in
+`contextDestroyed`. The container guarantees the order. Listeners are initialised in declaration
+order **before** filters and load-on-startup servlets. At undeploy, servlets and filters are
+destroyed **first**, then `contextDestroyed` runs in **reverse** declaration order. So the pool
+exists for every `init()` and outlives every `destroy()`.
+
+1. Implement `PoolListener`: create a `Pool(2)`, store it as `pool` and print
+   `PoolListener: pool of 2 stored as 'pool'`; on destroy, remove the attribute and `close()` the pool.
+2. `BookServlet.service` leaks a connection whenever the query fails. After two failures the pool is
+   exhausted and the healthy request after them dies. Return the connection in every case.
+
+```java exercise id=pool-listener
+import java.util.*;
+
+class ServletContext { final Map<String, Object> attrs = new HashMap<>(); }
+
+/** A tiny fixed-size connection pool. */
+class Pool {
+    private final Deque<String> idle = new ArrayDeque<>(); private boolean closed;
+    Pool(int size) { for (int i = 1; i <= size; i++) idle.add("conn-" + i); }
+    String borrow() {
+        if (closed) throw new IllegalStateException("pool closed");
+        if (idle.isEmpty()) throw new IllegalStateException("pool exhausted");
+        return idle.poll();
+    }
+    void giveBack(String c) { idle.push(c); }
+    void close() { closed = true; System.out.println("pool closed, " + idle.size() + " idle connections released"); }
+}
+
+interface ServletContextListener {
+    void contextInitialized(ServletContext ctx);
+    void contextDestroyed(ServletContext ctx);
+}
+
+class PoolListener implements ServletContextListener {
+    public void contextInitialized(ServletContext ctx) {
+        // TODO: create Pool(2), store it as "pool", print the message
+    }
+    public void contextDestroyed(ServletContext ctx) {
+        // TODO: remove "pool" and close it
+    }
+}
+
+class AuditListener implements ServletContextListener {
+    public void contextInitialized(ServletContext ctx) { System.out.println("AuditListener: started"); }
+    public void contextDestroyed(ServletContext ctx)   { System.out.println("AuditListener: stopped"); }
+}
+
+class BookServlet {
+    private Pool pool;
+    void init(ServletContext ctx) { pool = (Pool) ctx.attrs.get("pool"); System.out.println("BookServlet.init: got pool " + (pool != null)); }
+    String service(boolean fails) {
+        String c;
+        try { c = pool.borrow(); } catch (IllegalStateException e) { return "503 " + e.getMessage(); }
+        try {
+            if (fails) throw new RuntimeException("SQL error");
+            pool.giveBack(c);                      // TODO: only the happy path returns the connection
+            return "200 via " + c;
+        } catch (RuntimeException e) {
+            return "500 " + e.getMessage() + " (" + c + ")";
+        }
+    }
+    void destroy() { System.out.println("BookServlet.destroy"); }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        ServletContext ctx = new ServletContext();
+        List<ServletContextListener> listeners = List.of(new AuditListener(), new PoolListener());  // web.xml order
+        BookServlet servlet = new BookServlet();
+
+        System.out.println("-- deploy");
+        for (ServletContextListener l : listeners) l.contextInitialized(ctx);   // listeners first, in order
+        servlet.init(ctx);                                                   // then load-on-startup servlets
+
+        System.out.println("-- requests");
+        for (boolean fails : new boolean[] {false, true, true, false, false}) System.out.println(servlet.service(fails));
+
+        System.out.println("-- undeploy");
+        servlet.destroy();                                                   // servlets and filters first
+        List<ServletContextListener> reversed = new ArrayList<>(listeners);
+        Collections.reverse(reversed);
+        for (ServletContextListener l : reversed) l.contextDestroyed(ctx);   // then listeners, reverse order
+    }
+}
+```
+
+```text expect id=pool-listener
+-- deploy
+AuditListener: started
+PoolListener: pool of 2 stored as 'pool'
+BookServlet.init: got pool true
+-- requests
+200 via conn-1
+500 SQL error (conn-1)
+500 SQL error (conn-1)
+200 via conn-1
+200 via conn-1
+-- undeploy
+BookServlet.destroy
+pool closed, 2 idle connections released
+AuditListener: stopped
+```
+
+```java solution id=pool-listener
+import java.util.*;
+
+class ServletContext { final Map<String, Object> attrs = new HashMap<>(); }
+
+/** A tiny fixed-size connection pool. */
+class Pool {
+    private final Deque<String> idle = new ArrayDeque<>(); private boolean closed;
+    Pool(int size) { for (int i = 1; i <= size; i++) idle.add("conn-" + i); }
+    String borrow() {
+        if (closed) throw new IllegalStateException("pool closed");
+        if (idle.isEmpty()) throw new IllegalStateException("pool exhausted");
+        return idle.poll();
+    }
+    void giveBack(String c) { idle.push(c); }
+    void close() { closed = true; System.out.println("pool closed, " + idle.size() + " idle connections released"); }
+}
+
+interface ServletContextListener {
+    void contextInitialized(ServletContext ctx);
+    void contextDestroyed(ServletContext ctx);
+}
+
+class PoolListener implements ServletContextListener {
+    public void contextInitialized(ServletContext ctx) {
+        ctx.attrs.put("pool", new Pool(2));
+        System.out.println("PoolListener: pool of 2 stored as 'pool'");
+    }
+    public void contextDestroyed(ServletContext ctx) {
+        ((Pool) ctx.attrs.remove("pool")).close();
+    }
+}
+
+class AuditListener implements ServletContextListener {
+    public void contextInitialized(ServletContext ctx) { System.out.println("AuditListener: started"); }
+    public void contextDestroyed(ServletContext ctx)   { System.out.println("AuditListener: stopped"); }
+}
+
+class BookServlet {
+    private Pool pool;
+    void init(ServletContext ctx) { pool = (Pool) ctx.attrs.get("pool"); System.out.println("BookServlet.init: got pool " + (pool != null)); }
+    String service(boolean fails) {
+        String c = pool.borrow();
+        try {
+            if (fails) throw new RuntimeException("SQL error");
+            return "200 via " + c;
+        } catch (RuntimeException e) {
+            return "500 " + e.getMessage() + " (" + c + ")";
+        } finally {
+            pool.giveBack(c);                      // without finally, a failing request leaks the connection
+        }
+    }
+    void destroy() { System.out.println("BookServlet.destroy"); }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        ServletContext ctx = new ServletContext();
+        List<ServletContextListener> listeners = List.of(new AuditListener(), new PoolListener());  // web.xml order
+        BookServlet servlet = new BookServlet();
+
+        System.out.println("-- deploy");
+        for (ServletContextListener l : listeners) l.contextInitialized(ctx);   // listeners first, in order
+        servlet.init(ctx);                                                   // then load-on-startup servlets
+
+        System.out.println("-- requests");
+        for (boolean fails : new boolean[] {false, true, true, false, false}) System.out.println(servlet.service(fails));
+
+        System.out.println("-- undeploy");
+        servlet.destroy();                                                   // servlets and filters first
+        List<ServletContextListener> reversed = new ArrayList<>(listeners);
+        Collections.reverse(reversed);
+        for (ServletContextListener l : reversed) l.contextDestroyed(ctx);   // then listeners, reverse order
+    }
+}
+```
+
 ## Interview check
 
 - **Why does a web app leak memory on redeploy?**

@@ -95,7 +95,7 @@ db.metrics.insertMany([
 ```mongo run
 db.metrics.aggregate([
   { $project: {
-      _id: 0, node: 1,
+      _id: 0, node: 1, readTicketsAvail: 1,
       usedPct: { $round: [{ $multiply: [{ $divide: ["$cacheUsedMB", "$cacheMaxMB"] }, 100] }, 1] },
       dirtyPct: { $round: [{ $multiply: [{ $divide: ["$dirtyMB", "$cacheMaxMB"] }, 100] }, 1] }
   } },
@@ -103,8 +103,8 @@ db.metrics.aggregate([
 ])
 ```
 
-`rs0-b` is above 95% used and above 20% dirty: application threads are evicting, and its tickets are
-exhausted.
+`rs0-b` is above 95% used and above 20% dirty: application threads are evicting, and its read tickets are
+exhausted (`readTicketsAvail: 0`).
 
 ## Exercise: nodes under eviction pressure
 

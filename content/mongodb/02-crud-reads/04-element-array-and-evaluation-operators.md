@@ -80,8 +80,8 @@ db.employees.find({ "address.city": /don$/ }, { _id: 0, name: 1 }).sort({ name: 
 ```
 
 `$expr` lets you use **aggregation expressions** in a filter - in particular comparing two fields of the same
-document, or computing on arrays. It cannot use indexes except for simple `$eq`/`$gt` of a field against a
-constant in newer versions, so keep it for the cases that really need it.
+document, or computing on arrays. Since 5.0 it can use an index only for `$eq`, `$lt`, `$lte`, `$gt` and `$gte`
+of a field against a constant; field-to-field comparisons always examine every document, so keep it for the cases that really need it.
 
 ```mongo run
 db.employees.find({ $expr: { $gt: [{ $size: "$skills" }, 2] } }, { _id: 0, name: 1 })

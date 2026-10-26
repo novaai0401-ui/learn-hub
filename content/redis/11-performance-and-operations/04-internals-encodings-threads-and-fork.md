@@ -77,7 +77,7 @@ for active expiry, rehashing, stats and child process checks. Consequences:
 At high connection counts the bottleneck becomes `read()`/`write()` syscalls and protocol parsing, not the
 commands. `io-threads 4` lets helper threads do socket writes (and with `io-threads-do-reads yes`, reads and
 parsing). **Execution stays on the main thread**, so atomicity is unchanged. It helps with many clients and
-TLS; it does not help a workload dominated by slow commands. Redis 8 reworked I/O threading further but kept
+TLS; it does not help a workload dominated by slow commands. Redis 8.0 reworked I/O threading (each client is assigned to an I/O thread that reads and parses its queries and writes its replies; the main thread only executes) but kept
 the same principle.
 
 Other background threads (bio): lazy freeing (`UNLINK`, `lazyfree-lazy-eviction`, `-expire`, `-server-del`),

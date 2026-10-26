@@ -148,7 +148,7 @@ try { buildPlan({ x: ["y"], y: ["x"] }, new Set()); } catch (e) { console.log((e
 
 ### esModuleInterop
 
-CommonJS `module.exports = fn` has no `default` export. Without interop, `import fn from "cjs-lib"` compiles to `require("cjs-lib").default`, which is `undefined`. `esModuleInterop` emits `__importDefault`/`__importStar` helpers that wrap CJS exports, matching how Node and bundlers treat them, and implies `allowSyntheticDefaultImports` for the checker. Turn it on in every new project.
+CommonJS `module.exports = fn` has no `default` export. Without interop, `import fn from "cjs-lib"` compiles to `require("cjs-lib").default`, which is `undefined`. `esModuleInterop` emits `__importDefault`/`__importStar` helpers that wrap CJS exports, matching how Node and bundlers treat them, and implies `allowSyntheticDefaultImports` for the checker. Turn it on in every 5.x project; TypeScript 6.0 deprecates setting it to `false`, so from 6.0 it is effectively always on.
 
 ### moduleResolution
 
@@ -156,7 +156,7 @@ CommonJS `module.exports = fn` has no `default` export. Without interop, `import
 |---|---|---|
 | `node16` / `nodenext` | Node's real ESM + CJS loader | file's format decided by extension and nearest `package.json` `"type"`; relative ESM imports need extensions (`./util.js`, even for `.ts` source); honors `exports`/`imports` with `import`/`require` conditions |
 | `bundler` (TS 5.0) | Vite, webpack, esbuild | honors `exports`, no extension requirement; pair with `module: "esnext"` / `"preserve"` |
-| `node10` (old `node`) | legacy CJS | ignores `exports`; avoid for new code |
+| `node10` (old `node`) | legacy CJS | ignores `exports`; deprecated in TS 6.0, removed in 7.0 |
 
 `.mts` and `.cts` files force ESM or CJS respectively and emit `.mjs` / `.cjs` (and `.d.mts` / `.d.cts`). `verbatimModuleSyntax` (TS 5.0) makes the emitted imports exactly what you wrote: type-only imports must use `import type`, and in CJS output ESM syntax is an error, which removes elision surprises.
 
@@ -177,7 +177,7 @@ CommonJS `module.exports = fn` has no `default` export. Without interop, `import
 
 * `types` must come first inside each branch; conditions match in object order.
 * Each format needs its own declaration file, because a `.d.ts` next to `.cjs` would be read as ESM types ("masquerading as ESM", flagged by arethetypeswrong).
-* **Dual-package hazard**: if one dependency `require`s the package and another `import`s it, Node loads **two copies**. Module-level state (a singleton store, a registry, `instanceof` checks against a class) is duplicated and silently diverges. Mitigations: ship ESM only (Node 22+ can `require()` synchronous ESM), make the CJS entry a thin wrapper re-exporting the ESM build (or vice versa), or keep state in a `globalThis` symbol.
+* **Dual-package hazard**: if one dependency `require`s the package and another `import`s it, Node loads **two copies**. Module-level state (a singleton store, a registry, `instanceof` checks against a class) is duplicated and silently diverges. Mitigations: ship ESM only (Node 20.19+ and 22.12+ can `require()` ESM without a flag, as long as the graph has no top-level `await`), make the CJS entry a thin wrapper re-exporting the ESM build (or vice versa), or keep state in a `globalThis` symbol.
 
 ## Interview check
 

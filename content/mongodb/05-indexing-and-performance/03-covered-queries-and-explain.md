@@ -15,6 +15,13 @@ db.accounts.insertMany([
   { _id: 3, email: "cid@x.io", plan: "pro",  balance: 75 },
   { _id: 4, email: "dee@x.io", plan: "team", balance: 300 }
 ]);
+db.explains.insertMany([
+  { _id: 1, query: "orders by customer", stages: ["FETCH", "IXSCAN"], totalKeysExamined: 50, totalDocsExamined: 50, nReturned: 50 },
+  { _id: 2, query: "orders by status", stages: ["SORT", "FETCH", "IXSCAN"], totalKeysExamined: 1200, totalDocsExamined: 1200, nReturned: 20 },
+  { _id: 3, query: "users by email", stages: ["COLLSCAN"], totalKeysExamined: 0, totalDocsExamined: 90000, nReturned: 1 },
+  { _id: 4, query: "pro emails", stages: ["PROJECTION_COVERED", "IXSCAN"], totalKeysExamined: 2, totalDocsExamined: 0, nReturned: 2 },
+  { _id: 5, query: "recent tickets", stages: ["FETCH", "IXSCAN"], totalKeysExamined: 4000, totalDocsExamined: 4000, nReturned: 10 }
+]);
 ```
 
 ## Covered queries
@@ -117,6 +124,59 @@ Echo how many accounts have a `balance` greater than 0 with `countDocuments`.
 ```mongo solution id=count-positive
 db.accounts.countDocuments({ balance: { $gt: 0 } })
 ```
+
+## Exercise: triage explain output
+
+The emulator cannot run `explain()`, so `db.explains` holds the fields you would copy out of five real
+`explain("executionStats")` results: the stage names of the winning plan (from the root down),
+`totalKeysExamined`, `totalDocsExamined` and `nReturned`. A healthy plan examines about one key or
+document per result. Flag every query that has a `COLLSCAN`, an in-memory `SORT` stage, **or** examines more
+than 10 keys/docs per returned document (use the larger of the two counters). Output
+`{ query, perReturned }` sorted by `perReturned` descending.
+
+```mongo exercise id=explain-triage
+db.explains.aggregate([
+  // TODO: $project perReturned = max(keys, docs) / nReturned, plus flags from $in on "$stages"
+  // TODO: $match any flag, $project { _id: 0, query, perReturned }, $sort
+])
+```
+
+```text expect id=explain-triage
+[
+  {
+    "perReturned": 90000,
+    "query": "users by email"
+  },
+  {
+    "perReturned": 400,
+    "query": "recent tickets"
+  },
+  {
+    "perReturned": 60,
+    "query": "orders by status"
+  }
+]
+```
+
+```mongo solution id=explain-triage
+db.explains.aggregate([
+  { $project: {
+      query: 1,
+      perReturned: { $divide: [{ $max: ["$totalKeysExamined", "$totalDocsExamined"] }, "$nReturned"] },
+      collscan: { $in: ["COLLSCAN", "$stages"] },
+      inMemorySort: { $in: ["SORT", "$stages"] }
+  } },
+  { $match: { $or: [{ collscan: true }, { inMemorySort: true }, { perReturned: { $gt: 10 } }] } },
+  { $project: { _id: 0, query: 1, perReturned: 1 } },
+  { $sort: { perReturned: -1 } }
+])
+```
+
+The fixes follow from the numbers. "users by email" needs an index on `email`. "recent tickets" uses an
+index whose prefix does not match the filter's equality fields; reorder it by ESR. "orders by status"
+uses an index for the filter but not for the sort; add the sort field after the equality fields so the
+`SORT` stage disappears. "pro emails" is covered (`totalDocsExamined: 0`), and "orders by customer" is
+1:1, so both are healthy.
 
 ## Interview check
 

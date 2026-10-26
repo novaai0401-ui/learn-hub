@@ -32,7 +32,7 @@ The listener fills the fields in `@PrePersist`/`@PreUpdate`, so they appear in t
 ```java
 @Entity
 @SQLDelete(sql = "update customer set deleted = true where id = ? and version = ?")
-@SQLRestriction("deleted = false")        // Hibernate 6.3+; older: @Where(clause = "deleted = false")
+@SQLRestriction("deleted = false")        // Hibernate 6.3+; older: @Where(clause = "deleted = false"), removed in 7.0
 public class Customer { @Id Long id; String email; boolean deleted; @Version long version; }
 // Hibernate 6.4+ also offers @SoftDelete
 ```

@@ -33,8 +33,10 @@ INSERT INTO purchase VALUES (1, 100, 'OPEN'), (2, 101, 'PAID'), (3, 100, 'PAID')
 ```
 
 ```sql run
--- one sequence call serves 50 ids (pooled optimizer), then a single batched/rewritten insert
+-- fresh sequence: the 1st nextval (1) covers id 1 only, the 2nd (51) covers ids 2..51 (pooled optimizer, see 02/01)
+SELECT nextval('order_line_seq') AS first_block;
 SELECT nextval('order_line_seq') AS next_block;
+-- at flush: one batched insert (rewritten to multi-row by reWriteBatchedInserts)
 INSERT INTO order_line (id, purchase_id, sku, qty) VALUES (1, 1, 'BOOK-1', 1), (2, 1, 'BOOK-2', 2), (3, 2, 'PEN', 10);
 SELECT id, purchase_id, sku, qty FROM order_line ORDER BY id;
 ```
@@ -171,6 +173,71 @@ id
 CREATE INDEX ix_purchase_customer_status ON purchase (customer_id, status);
 SELECT p.id FROM purchase p WHERE p.customer_id = 100 AND p.status = 'PAID' ORDER BY p.id;
 ```
+
+## Exercise: count the JDBC batches
+
+Hibernate groups the flush queue into batches: consecutive statements with the **same SQL text** share a batch, and a
+batch is cut when it reaches `hibernate.jdbc.batch_size`. `order_inserts=true` sorts the queue by entity type first.
+A loop persists 3 purchases, each followed by its 2 lines: `P L L P L L P L L`. With `batch_size = 50`, count the
+batches (round trips) without and with `order_inserts`. Complete `batches`.
+
+```java exercise id=batch-count
+import java.util.*;
+
+public class BatchCount {
+    static int batches(List<String> queue, int batchSize) {
+        int count = 0;
+        // TODO: start a new batch when the statement differs from the previous one or the batch is full
+        return count;
+    }
+    public static void main(String[] args) {
+        List<String> queue = List.of("P", "L", "L", "P", "L", "L", "P", "L", "L");
+        System.out.println("without order_inserts: " + batches(queue, 50));
+        List<String> sorted = new ArrayList<>(queue);
+        Collections.sort(sorted, Comparator.comparing((String s) -> s.equals("P") ? 0 : 1)); // parents first
+        System.out.println("with order_inserts: " + batches(sorted, 50));
+        System.out.println("with order_inserts, batch_size=2: " + batches(sorted, 2));
+    }
+}
+```
+
+```text expect id=batch-count
+without order_inserts: 6
+with order_inserts: 2
+with order_inserts, batch_size=2: 5
+```
+
+```java solution id=batch-count
+import java.util.*;
+
+public class BatchCount {
+    static int batches(List<String> queue, int batchSize) {
+        int count = 0;
+        String current = null;
+        int inBatch = 0;
+        for (String s : queue) {
+            if (!s.equals(current) || inBatch == batchSize) {
+                count++;
+                current = s;
+                inBatch = 0;
+            }
+            inBatch++;
+        }
+        return count;
+    }
+    public static void main(String[] args) {
+        List<String> queue = List.of("P", "L", "L", "P", "L", "L", "P", "L", "L");
+        System.out.println("without order_inserts: " + batches(queue, 50));
+        List<String> sorted = new ArrayList<>(queue);
+        Collections.sort(sorted, Comparator.comparing((String s) -> s.equals("P") ? 0 : 1)); // parents first
+        System.out.println("with order_inserts: " + batches(sorted, 50));
+        System.out.println("with order_inserts, batch_size=2: " + batches(sorted, 2));
+    }
+}
+```
+
+To verify on a real app, log the batches: datasource-proxy prints `Batch:True, QuerySize:1, BatchSize:3`, and
+`hibernate.generate_statistics=true` reports the JDBC batch count in the session metrics.
 
 ## Interview check
 

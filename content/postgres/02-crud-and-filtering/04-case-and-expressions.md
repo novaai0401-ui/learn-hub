@@ -63,8 +63,8 @@ SELECT 7 / 2            AS int_div,
        7 % 2            AS remainder,
        round(7 / 2.0, 1) AS rounded,
        '42'::int + 1    AS parsed,
-       123.456::int     AS to_int,          -- rounds, does not truncate
-       trunc(123.456)   AS truncated;
+       123.5::int       AS to_int,          -- rounds (half away from zero), does not truncate
+       trunc(123.5)     AS truncated;
 ```
 
 ## Useful string functions

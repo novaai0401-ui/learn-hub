@@ -111,6 +111,38 @@ LEFT JOIN LATERAL (SELECT max(salary) AS top_salary FROM employees e WHERE e.dep
 ORDER BY dept;
 ```
 
+## Exercise: the department with the most employees
+
+Return `dept, headcount` for the department(s) with the most employees. If departments tie, return all of them,
+so do not use `LIMIT 1`. Order by dept.
+
+```sql exercise id=most-employees
+SELECT d.name AS dept, count(e.id) AS headcount
+FROM departments d LEFT JOIN employees e ON e.dept_id = d.id
+GROUP BY d.name
+-- TODO: keep only the top headcount, ties included
+ORDER BY dept;
+```
+
+```text expect id=most-employees
+dept	headcount
+Eng	4
+```
+
+```sql solution id=most-employees
+SELECT dept, headcount FROM (
+  SELECT d.name AS dept, count(e.id) AS headcount,
+         rank() OVER (ORDER BY count(e.id) DESC) AS r
+  FROM departments d LEFT JOIN employees e ON e.dept_id = d.id
+  GROUP BY d.name
+) t
+WHERE r = 1
+ORDER BY dept;
+```
+
+`count(e.id)`, not `count(*)`, so that Legal counts 0 rather than 1 (the LEFT JOIN row). A window over an aggregate
+is legal because windows run after GROUP BY. `HAVING count(*) = (SELECT max(n) FROM (...))` works too.
+
 ## Interview check
 
 - **"Find the Nth highest salary" — what edge cases do you mention?**

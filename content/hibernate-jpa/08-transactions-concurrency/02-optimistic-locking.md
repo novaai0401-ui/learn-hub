@@ -109,6 +109,85 @@ DELETE FROM book WHERE id = 2 AND version = 3;
 SELECT id, version FROM book ORDER BY id;
 ```
 
+## Exercise: retry on OptimisticLockException
+
+An automatic stock decrement should retry when it loses the version race. The model below plays the database:
+`update` succeeds only when the caller's version matches, like `WHERE id = ? AND version = ?`. Another writer bumps the
+row twice before our first two attempts reach the database. Complete `decrementWithRetry` so that each attempt starts
+a **new** transaction (re-reads stock and version), and gives up after `maxAttempts`. Print the outcome for 3 and for 2 attempts.
+
+```java exercise id=optimistic-retry
+public class OptimisticRetry {
+    static class OptimisticLockException extends RuntimeException {}
+    static int stock, version, concurrentBumps;
+
+    static void reset() { stock = 10; version = 0; concurrentBumps = 2; }
+    static int[] read() { return new int[] { stock, version }; }           // SELECT stock, version
+    static void update(int newStock, int expectedVersion) {                // UPDATE ... WHERE version = ?
+        if (concurrentBumps > 0) { concurrentBumps--; version++; }         // another user commits first
+        if (version != expectedVersion) throw new OptimisticLockException();
+        stock = newStock; version++;
+    }
+
+    static String decrementWithRetry(int maxAttempts) {
+        // TODO: loop attempt = 1..maxAttempts: read, update(stock - 1, version); return "ok after N attempt(s)"
+        //       catch OptimisticLockException and try again; after the last failure return "gave up"
+        return "not implemented";
+    }
+
+    public static void main(String[] args) {
+        reset();
+        System.out.println("3 attempts: " + decrementWithRetry(3) + ", stock=" + stock + ", version=" + version);
+        reset();
+        System.out.println("2 attempts: " + decrementWithRetry(2) + ", stock=" + stock + ", version=" + version);
+    }
+}
+```
+
+```text expect id=optimistic-retry
+3 attempts: ok after 3 attempt(s), stock=9, version=3
+2 attempts: gave up, stock=10, version=2
+```
+
+```java solution id=optimistic-retry
+public class OptimisticRetry {
+    static class OptimisticLockException extends RuntimeException {}
+    static int stock, version, concurrentBumps;
+
+    static void reset() { stock = 10; version = 0; concurrentBumps = 2; }
+    static int[] read() { return new int[] { stock, version }; }           // SELECT stock, version
+    static void update(int newStock, int expectedVersion) {                // UPDATE ... WHERE version = ?
+        if (concurrentBumps > 0) { concurrentBumps--; version++; }         // another user commits first
+        if (version != expectedVersion) throw new OptimisticLockException();
+        stock = newStock; version++;
+    }
+
+    static String decrementWithRetry(int maxAttempts) {
+        for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+            int[] row = read();                       // new transaction, new persistence context: fresh version
+            try {
+                update(row[0] - 1, row[1]);
+                return "ok after " + attempt + " attempt(s)";
+            } catch (OptimisticLockException e) {
+                // rolled back; loop starts a new transaction
+            }
+        }
+        return "gave up";
+    }
+
+    public static void main(String[] args) {
+        reset();
+        System.out.println("3 attempts: " + decrementWithRetry(3) + ", stock=" + stock + ", version=" + version);
+        reset();
+        System.out.println("2 attempts: " + decrementWithRetry(2) + ", stock=" + stock + ", version=" + version);
+    }
+}
+```
+
+In Spring the loop is `@Retryable(retryFor = ObjectOptimisticLockingFailureException.class, maxAttempts = 3)` on a
+method that is itself `@Transactional`, called from **outside** the bean, so every retry gets a new transaction. Retrying
+inside the failed transaction cannot work: it is rollback-only and its persistence context still holds the stale version.
+
 ## Interview check
 
 **Q: How does @Version detect a conflict?**

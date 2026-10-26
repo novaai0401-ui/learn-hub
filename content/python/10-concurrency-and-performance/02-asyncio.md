@@ -223,6 +223,72 @@ async def main():
 asyncio.run(main())
 ```
 
+## Exercise 3: a bounded async downloader
+
+This is the asyncio half. `download_all(urls, limit)` must keep at most `limit` fetches in
+flight with an `asyncio.Semaphore`. It returns results in input order, with failures replaced by
+the exception class name, and the peak concurrency. Use
+`gather(..., return_exceptions=True)` so one bad URL does not lose the others.
+
+```python exercise id=boundeddl
+import asyncio
+
+async def fetch(url, state):
+    state["active"] += 1
+    state["peak"] = max(state["peak"], state["active"])
+    try:
+        await asyncio.sleep(0.01)
+        if url.startswith("bad"):
+            raise ConnectionError(url)
+        return len(url)
+    finally:
+        state["active"] -= 1
+
+async def download_all(urls, limit):
+    state = {"active": 0, "peak": 0}
+    # TODO: bound concurrency with asyncio.Semaphore(limit); gather with
+    # return_exceptions=True so one failure does not cancel the rest
+    results = [await fetch(u, state) for u in urls]
+    return [r if not isinstance(r, Exception) else type(r).__name__ for r in results], state["peak"]
+
+urls = ["a.io", "bad.io", "ccc.io", "dd.io", "e.io", "ffff.io"]
+print(asyncio.run(download_all(urls, 2)))
+print(asyncio.run(download_all(urls, 10)))
+```
+
+```text expect id=boundeddl
+([4, 'ConnectionError', 6, 5, 4, 7], 2)
+([4, 'ConnectionError', 6, 5, 4, 7], 6)
+```
+
+```python solution id=boundeddl
+import asyncio
+
+async def fetch(url, state):
+    state["active"] += 1
+    state["peak"] = max(state["peak"], state["active"])
+    try:
+        await asyncio.sleep(0.01)
+        if url.startswith("bad"):
+            raise ConnectionError(url)
+        return len(url)
+    finally:
+        state["active"] -= 1
+
+async def download_all(urls, limit):
+    sem = asyncio.Semaphore(limit)
+    state = {"active": 0, "peak": 0}
+    async def one(u):
+        async with sem:
+            return await fetch(u, state)
+    results = await asyncio.gather(*(one(u) for u in urls), return_exceptions=True)
+    return [r if not isinstance(r, Exception) else type(r).__name__ for r in results], state["peak"]
+
+urls = ["a.io", "bad.io", "ccc.io", "dd.io", "e.io", "ffff.io"]
+print(asyncio.run(download_all(urls, 2)))
+print(asyncio.run(download_all(urls, 10)))
+```
+
 ## Interview check
 
 - **Is asyncio parallel?**

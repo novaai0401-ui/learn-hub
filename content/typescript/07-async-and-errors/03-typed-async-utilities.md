@@ -184,6 +184,118 @@ const done = await runSteps([
 console.log(done.join(","), ctrl.signal.aborted);
 ```
 
+## Exercise: a signature-preserving debounce
+
+The classic live-coding task: `debounce(fn, ms)` returns a function that takes **exactly** `fn`'s
+parameters (`A extends unknown[]` captures them as a tuple), plus a `cancel()` method. Only the last
+call in a burst runs, `ms` after that call. To keep the output deterministic the timer is injected:
+`FakeClock` has the same `set`/`clear` shape as `setTimeout`/`clearTimeout`, and `advance(ms)` runs
+due timers instead of waiting.
+
+```typescript exercise id=debounce
+type Scheduler = { set(fn: () => void, ms: number): number; clear(id: number): void };
+
+class FakeClock implements Scheduler {
+  private now = 0;
+  private nextId = 1;
+  private timers = new Map<number, { at: number; fn: () => void }>();
+  set(fn: () => void, ms: number) { const id = this.nextId++; this.timers.set(id, { at: this.now + ms, fn }); return id; }
+  clear(id: number) { this.timers.delete(id); }
+  advance(ms: number) {
+    const end = this.now + ms;
+    for (;;) {
+      let due: [number, { at: number; fn: () => void }] | undefined;
+      for (const t of this.timers) if (t[1].at <= end && (!due || t[1].at < due[1].at)) due = t;
+      if (!due) break;
+      this.timers.delete(due[0]);
+      this.now = due[1].at;
+      due[1].fn();
+    }
+    this.now = end;
+  }
+}
+
+type Debounced<A extends unknown[]> = ((...args: A) => void) & { cancel(): void };
+
+function debounce<A extends unknown[]>(fn: (...args: A) => void, ms: number, timer: Scheduler): Debounced<A> {
+  // TODO: keep the pending timer id; each call clears it and schedules fn with the latest args.
+  // cancel() clears any pending call.
+  const d = (...args: A) => fn(...args);
+  return Object.assign(d, { cancel() {} });
+}
+
+const clock = new FakeClock();
+const search = debounce((q: string, page: number) => console.log(`search ${q} page ${page}`), 100, clock);
+// search(1, "a");  // compile error: the tuple [q: string, page: number] is preserved
+
+search("a", 1); clock.advance(50);
+search("ab", 1); clock.advance(50);
+search("abc", 2); clock.advance(100);
+search("x", 1); search.cancel(); clock.advance(200);
+search("y", 3); clock.advance(99);
+console.log("before");
+clock.advance(1);
+```
+
+```text expect id=debounce
+search abc page 2
+before
+search y page 3
+```
+
+```typescript solution id=debounce
+type Scheduler = { set(fn: () => void, ms: number): number; clear(id: number): void };
+
+class FakeClock implements Scheduler {
+  private now = 0;
+  private nextId = 1;
+  private timers = new Map<number, { at: number; fn: () => void }>();
+  set(fn: () => void, ms: number) { const id = this.nextId++; this.timers.set(id, { at: this.now + ms, fn }); return id; }
+  clear(id: number) { this.timers.delete(id); }
+  advance(ms: number) {
+    const end = this.now + ms;
+    for (;;) {
+      let due: [number, { at: number; fn: () => void }] | undefined;
+      for (const t of this.timers) if (t[1].at <= end && (!due || t[1].at < due[1].at)) due = t;
+      if (!due) break;
+      this.timers.delete(due[0]);
+      this.now = due[1].at;
+      due[1].fn();
+    }
+    this.now = end;
+  }
+}
+
+type Debounced<A extends unknown[]> = ((...args: A) => void) & { cancel(): void };
+
+function debounce<A extends unknown[]>(fn: (...args: A) => void, ms: number, timer: Scheduler): Debounced<A> {
+  let pending: number | undefined;
+  const d = (...args: A) => {
+    if (pending !== undefined) timer.clear(pending);
+    pending = timer.set(() => { pending = undefined; fn(...args); }, ms);
+  };
+  return Object.assign(d, {
+    cancel() { if (pending !== undefined) timer.clear(pending); pending = undefined; },
+  });
+}
+
+const clock = new FakeClock();
+const search = debounce((q: string, page: number) => console.log(`search ${q} page ${page}`), 100, clock);
+// search(1, "a");  // compile error: the tuple [q: string, page: number] is preserved
+
+search("a", 1); clock.advance(50);
+search("ab", 1); clock.advance(50);
+search("abc", 2); clock.advance(100);
+search("x", 1); search.cancel(); clock.advance(200);
+search("y", 3); clock.advance(99);
+console.log("before");
+clock.advance(1);
+```
+
+With the real timer you would type the id as `ReturnType<typeof setTimeout>`. Typing the wrapper as
+`<F extends (...args: any[]) => any>(fn: F) => (...args: Parameters<F>) => void` also works; the
+`A extends unknown[]` form avoids `any` and infers the tuple directly.
+
 ## Interview check
 
 **Q: Why `return await` inside `try`?**

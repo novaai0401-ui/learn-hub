@@ -77,7 +77,7 @@ That is why `save()` on an entity with a manually assigned id issues a surprise 
 
 ## The legacy Session API: save, update, saveOrUpdate
 
-Interviewers still ask about these because years of Hibernate 3-5 code use them. All are **deprecated in Hibernate 6**
+Interviewers still ask about these because years of Hibernate 3-5 code use them. All are **deprecated in Hibernate 6 and removed in Hibernate 7.0**
 (use `persist`/`merge`), but you must know what each does to the SQL and to the instance you pass in.
 
 | Method | API | Accepts | Returns | SQL (when) | On the argument | Pitfall |
@@ -225,4 +225,4 @@ SELECT id, title, price_cents FROM book ORDER BY id;
 > `find` hits the persistence context, then the database, and returns the entity or `null`. `getReference` returns a proxy without SQL; the SELECT happens on first non-id access and a missing row throws `EntityNotFoundException` only then, often outside the original transaction.
 
 **Q: What did `save`, `update` and `saveOrUpdate` do in the legacy Session API?**
-> `save` = persist that returns the id (and inserts immediately with IDENTITY); `update` reattaches a detached instance without a SELECT and always issues an UPDATE at flush (throws `NonUniqueObjectException` if another copy is managed); `saveOrUpdate` chooses by id/version. All three are deprecated in Hibernate 6 in favor of `persist`/`merge`.
+> `save` = persist that returns the id (and inserts immediately with IDENTITY); `update` reattaches a detached instance without a SELECT and always issues an UPDATE at flush (throws `NonUniqueObjectException` if another copy is managed); `saveOrUpdate` chooses by id/version. All three are deprecated in Hibernate 6 and removed in 7.0, in favor of `persist`/`merge`.

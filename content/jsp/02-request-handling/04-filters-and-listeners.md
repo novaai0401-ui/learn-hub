@@ -210,6 +210,306 @@ public class Main {
 }
 ```
 
+## Exercise: filter order decides what gets logged
+
+`@WebFilter` cannot express order, so Spring Boot apps register filters with a
+`FilterRegistrationBean` and `setOrder(int)`: the **lowest** order runs first and is the outermost
+wrapper. `ordered` below ignores the order and runs filters in registration order. Make it sort by
+`order()`, then compare the two configurations. With logging outside auth, rejected requests are
+logged with their `401`. With auth outside logging, a rejected request never reaches the logging
+filter, so your access log silently misses every failed login.
+
+```java exercise id=filter-order
+import java.util.*;
+
+interface Filter { void doFilter(Map<String, String> req, List<String> log, Chain chain); }
+
+class Chain {
+    private final List<Filter> filters; private int pos = 0;
+    Chain(List<Filter> filters) { this.filters = filters; }
+    void doFilter(Map<String, String> req, List<String> log) {
+        if (pos < filters.size()) filters.get(pos++).doFilter(req, log, this);
+        else log.add("servlet " + req.get("path"));
+    }
+}
+
+record Registration(String name, int order, Filter filter) {}   // models FilterRegistrationBean
+
+public class Main {
+    static final Filter LOGGING = (req, log, chain) -> {
+        log.add("log in " + req.get("path"));
+        chain.doFilter(req, log);
+        log.add("log out " + req.getOrDefault("status", "200"));
+    };
+    static final Filter AUTH = (req, log, chain) -> {
+        if (req.get("user") == null) { req.put("status", "401"); log.add("auth reject"); return; }
+        chain.doFilter(req, log);
+    };
+
+    static List<Filter> ordered(List<Registration> regs) {
+        List<Registration> sorted = new ArrayList<>(regs);
+        // TODO: sort by order(): the lowest order runs first (outermost)
+        List<Filter> out = new ArrayList<>();
+        for (Registration r : sorted) out.add(r.filter());
+        return out;
+    }
+
+    static void run(String label, List<Registration> regs) {
+        System.out.println("-- " + label);
+        for (String user : new String[] {"ann", null}) {
+            Map<String, String> req = new HashMap<>();
+            req.put("path", "/admin");
+            if (user != null) req.put("user", user);
+            List<String> log = new ArrayList<>();
+            new Chain(ordered(regs)).doFilter(req, log);
+            System.out.println(String.join(" | ", log));
+        }
+    }
+
+    public static void main(String[] args) {
+        run("logging=1, auth=2", List.of(new Registration("auth", 2, AUTH), new Registration("logging", 1, LOGGING)));
+        run("auth=1, logging=2", List.of(new Registration("logging", 2, LOGGING), new Registration("auth", 1, AUTH)));
+    }
+}
+```
+
+```text expect id=filter-order
+-- logging=1, auth=2
+log in /admin | servlet /admin | log out 200
+log in /admin | auth reject | log out 401
+-- auth=1, logging=2
+log in /admin | servlet /admin | log out 200
+auth reject
+```
+
+```java solution id=filter-order
+import java.util.*;
+
+interface Filter { void doFilter(Map<String, String> req, List<String> log, Chain chain); }
+
+class Chain {
+    private final List<Filter> filters; private int pos = 0;
+    Chain(List<Filter> filters) { this.filters = filters; }
+    void doFilter(Map<String, String> req, List<String> log) {
+        if (pos < filters.size()) filters.get(pos++).doFilter(req, log, this);
+        else log.add("servlet " + req.get("path"));
+    }
+}
+
+record Registration(String name, int order, Filter filter) {}   // models FilterRegistrationBean
+
+public class Main {
+    static final Filter LOGGING = (req, log, chain) -> {
+        log.add("log in " + req.get("path"));
+        chain.doFilter(req, log);
+        log.add("log out " + req.getOrDefault("status", "200"));
+    };
+    static final Filter AUTH = (req, log, chain) -> {
+        if (req.get("user") == null) { req.put("status", "401"); log.add("auth reject"); return; }
+        chain.doFilter(req, log);
+    };
+
+    static List<Filter> ordered(List<Registration> regs) {
+        List<Registration> sorted = new ArrayList<>(regs);
+        sorted.sort(Comparator.comparingInt(Registration::order));   // lower order runs first (outermost)
+        List<Filter> out = new ArrayList<>();
+        for (Registration r : sorted) out.add(r.filter());
+        return out;
+    }
+
+    static void run(String label, List<Registration> regs) {
+        System.out.println("-- " + label);
+        for (String user : new String[] {"ann", null}) {
+            Map<String, String> req = new HashMap<>();
+            req.put("path", "/admin");
+            if (user != null) req.put("user", user);
+            List<String> log = new ArrayList<>();
+            new Chain(ordered(regs)).doFilter(req, log);
+            System.out.println(String.join(" | ", log));
+        }
+    }
+
+    public static void main(String[] args) {
+        run("logging=1, auth=2", List.of(new Registration("auth", 2, AUTH), new Registration("logging", 1, LOGGING)));
+        run("auth=1, logging=2", List.of(new Registration("logging", 2, LOGGING), new Registration("auth", 1, AUTH)));
+    }
+}
+```
+
+## Exercise: an encoding filter and a body-caching request wrapper
+
+Two filter jobs that come up in every legacy app:
+
+1. **Character encoding.** Browsers send a form body in the page's encoding but usually do not say
+   so, and the container then decodes with ISO-8859-1. `ü` sent as UTF-8 comes out as two characters.
+   Implement `encodingFilter` like Spring's `CharacterEncodingFilter`: set the encoding when the
+   request has none, or always when `force` is true. It has to run **before** anything reads a
+   parameter, which is why Spring Boot registers it with the highest precedence.
+2. **Reading the body twice.** The request body is a stream that can be read only once. An audit
+   filter that reads it leaves nothing for the servlet. Implement `CachingRequest.getInputStream()`
+   (an `HttpServletRequestWrapper`) so that it reads the wrapped stream once, keeps the bytes and
+   returns a fresh stream over them on every call. Spring's `ContentCachingRequestWrapper` does
+   the same job.
+
+Non-ASCII characters are printed as `{U+XX}` so the output is the same on every console.
+
+```java exercise id=encoding-wrapper
+import java.io.*;
+import java.nio.charset.*;
+import java.util.*;
+
+/** Models HttpServletRequest: the body stream can be read only once. */
+class Request {
+    private final InputStream body; private String encoding;
+    Request(byte[] bytes, String encoding) { this.body = new ByteArrayInputStream(bytes); this.encoding = encoding; }
+    String getCharacterEncoding() { return encoding; }
+    void setCharacterEncoding(String e) { encoding = e; }
+    InputStream getInputStream() { return body; }
+    /** What getReader()/getParameter() do: decode with the request encoding, ISO-8859-1 if none is set. */
+    String readBody() throws IOException {
+        String cs = getCharacterEncoding() == null ? "ISO-8859-1" : getCharacterEncoding();
+        return new String(getInputStream().readAllBytes(), Charset.forName(cs));
+    }
+}
+
+/** Models an HttpServletRequestWrapper that caches the body so every reader sees all of it. */
+class CachingRequest extends Request {
+    private final Request wrapped; private byte[] cached;
+    CachingRequest(Request wrapped) { super(new byte[0], null); this.wrapped = wrapped; }
+    @Override String getCharacterEncoding() { return wrapped.getCharacterEncoding(); }
+    @Override void setCharacterEncoding(String e) { wrapped.setCharacterEncoding(e); }
+    @Override InputStream getInputStream() {
+        // TODO: read the wrapped stream once into cached, then return a new stream over cached on every call
+        return wrapped.getInputStream();
+    }
+}
+
+public class Main {
+    /** Models Spring's CharacterEncodingFilter(encoding, forceRequestEncoding). */
+    static void encodingFilter(Request req, String encoding, boolean force) {
+        // TODO: set the encoding if the request has none, or always when force is true
+    }
+
+    /** Prints each non-ASCII character as its code point, so the output is the same on every console. */
+    static String show(String s) {
+        StringBuilder b = new StringBuilder();
+        for (char c : s.toCharArray()) b.append(c < 128 ? String.valueOf(c) : "{U+" + Integer.toHexString(c).toUpperCase() + "}");
+        return b.toString();
+    }
+
+    public static void main(String[] args) throws IOException {
+        byte[] utf8 = ("name=J" + (char) 0xFC + "rgen").getBytes(StandardCharsets.UTF_8);   // the browser sent UTF-8
+
+        Request plain = new Request(utf8, null);
+        System.out.println("no filter       : " + show(plain.readBody()));
+
+        Request fixed = new Request(utf8, null);
+        encodingFilter(fixed, "UTF-8", false);
+        System.out.println("filter          : " + show(fixed.readBody()));
+
+        Request declared = new Request(utf8, "ISO-8859-1");
+        encodingFilter(declared, "UTF-8", false);
+        System.out.println("declared, soft  : " + show(declared.readBody()));
+        Request forced = new Request(utf8, "ISO-8859-1");
+        encodingFilter(forced, "UTF-8", true);
+        System.out.println("declared, force : " + show(forced.readBody()));
+
+        Request raw = new Request(utf8, "UTF-8");
+        System.out.println("audit filter    : " + show(raw.readBody()));
+        System.out.println("servlet         : [" + show(raw.readBody()) + "]");
+
+        Request wrapped = new CachingRequest(new Request(utf8, "UTF-8"));
+        System.out.println("audit filter    : " + show(wrapped.readBody()));
+        System.out.println("servlet         : [" + show(wrapped.readBody()) + "]");
+    }
+}
+```
+
+```text expect id=encoding-wrapper
+no filter       : name=J{U+C3}{U+BC}rgen
+filter          : name=J{U+FC}rgen
+declared, soft  : name=J{U+C3}{U+BC}rgen
+declared, force : name=J{U+FC}rgen
+audit filter    : name=J{U+FC}rgen
+servlet         : []
+audit filter    : name=J{U+FC}rgen
+servlet         : [name=J{U+FC}rgen]
+```
+
+```java solution id=encoding-wrapper
+import java.io.*;
+import java.nio.charset.*;
+import java.util.*;
+
+/** Models HttpServletRequest: the body stream can be read only once. */
+class Request {
+    private final InputStream body; private String encoding;
+    Request(byte[] bytes, String encoding) { this.body = new ByteArrayInputStream(bytes); this.encoding = encoding; }
+    String getCharacterEncoding() { return encoding; }
+    void setCharacterEncoding(String e) { encoding = e; }
+    InputStream getInputStream() { return body; }
+    /** What getReader()/getParameter() do: decode with the request encoding, ISO-8859-1 if none is set. */
+    String readBody() throws IOException {
+        String cs = getCharacterEncoding() == null ? "ISO-8859-1" : getCharacterEncoding();
+        return new String(getInputStream().readAllBytes(), Charset.forName(cs));
+    }
+}
+
+/** Models an HttpServletRequestWrapper that caches the body so every reader sees all of it. */
+class CachingRequest extends Request {
+    private final Request wrapped; private byte[] cached;
+    CachingRequest(Request wrapped) { super(new byte[0], null); this.wrapped = wrapped; }
+    @Override String getCharacterEncoding() { return wrapped.getCharacterEncoding(); }
+    @Override void setCharacterEncoding(String e) { wrapped.setCharacterEncoding(e); }
+    @Override InputStream getInputStream() {
+        try {
+            if (cached == null) cached = wrapped.getInputStream().readAllBytes();
+        } catch (IOException e) { throw new UncheckedIOException(e); }
+        return new ByteArrayInputStream(cached);
+    }
+}
+
+public class Main {
+    /** Models Spring's CharacterEncodingFilter(encoding, forceRequestEncoding). */
+    static void encodingFilter(Request req, String encoding, boolean force) {
+        if (force || req.getCharacterEncoding() == null) req.setCharacterEncoding(encoding);
+    }
+
+    /** Prints each non-ASCII character as its code point, so the output is the same on every console. */
+    static String show(String s) {
+        StringBuilder b = new StringBuilder();
+        for (char c : s.toCharArray()) b.append(c < 128 ? String.valueOf(c) : "{U+" + Integer.toHexString(c).toUpperCase() + "}");
+        return b.toString();
+    }
+
+    public static void main(String[] args) throws IOException {
+        byte[] utf8 = ("name=J" + (char) 0xFC + "rgen").getBytes(StandardCharsets.UTF_8);   // the browser sent UTF-8
+
+        Request plain = new Request(utf8, null);
+        System.out.println("no filter       : " + show(plain.readBody()));
+
+        Request fixed = new Request(utf8, null);
+        encodingFilter(fixed, "UTF-8", false);
+        System.out.println("filter          : " + show(fixed.readBody()));
+
+        Request declared = new Request(utf8, "ISO-8859-1");
+        encodingFilter(declared, "UTF-8", false);
+        System.out.println("declared, soft  : " + show(declared.readBody()));
+        Request forced = new Request(utf8, "ISO-8859-1");
+        encodingFilter(forced, "UTF-8", true);
+        System.out.println("declared, force : " + show(forced.readBody()));
+
+        Request raw = new Request(utf8, "UTF-8");
+        System.out.println("audit filter    : " + show(raw.readBody()));
+        System.out.println("servlet         : [" + show(raw.readBody()) + "]");
+
+        Request wrapped = new CachingRequest(new Request(utf8, "UTF-8"));
+        System.out.println("audit filter    : " + show(wrapped.readBody()));
+        System.out.println("servlet         : [" + show(wrapped.readBody()) + "]");
+    }
+}
+```
+
 ## Interview check
 
 - **What happens if a filter does not call `chain.doFilter()`?**

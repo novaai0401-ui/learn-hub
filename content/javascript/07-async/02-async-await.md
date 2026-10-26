@@ -22,7 +22,7 @@ async function f() {
   return v + 1;
 }
 const result = f();
-console.log(`sync: ${result instanceof Promise}`);
+console.log(`sync: ${Object.prototype.toString.call(result)}`);   // [object Promise], already, before any await resolves
 await result.then(v => console.log(`resolved ${v}`));
 ```
 

@@ -62,8 +62,8 @@ db.employees.find({ _id: { $gt: lastId } }, { _id: 1, name: 1 }).sort({ _id: 1 }
 | Method | What it does | Use when |
 |---|---|---|
 | `countDocuments(filter)` | accurate, runs an aggregation (`$match` + `$group`) | you need the real number for a filter |
-| `estimatedDocumentCount()` | reads collection metadata, no filter, instant | dashboards, "about N rows" |
-| `find(filter).count()` | deprecated; may be inaccurate after unclean shutdown on sharded clusters | legacy code only |
+| `estimatedDocumentCount()` | reads collection metadata, no filter, instant; can be off after an unclean shutdown and counts orphaned documents on sharded clusters | dashboards, "about N rows" |
+| `find(filter).count()` | deprecated in drivers and mongosh; without a filter it uses metadata, and on sharded clusters it can count orphaned documents | legacy code only |
 
 ```mongo run
 db.employees.countDocuments({ dept: "eng" })

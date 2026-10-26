@@ -42,6 +42,7 @@ memory reclaim to a background thread. The reply is identical: the number of key
 RPUSH big:list a b c d e
 UNLINK big:list
 EXISTS big:list
+SET user:2:name "Linus"
 DEL user:2:name user:9:name
 ```
 

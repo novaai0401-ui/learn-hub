@@ -117,6 +117,42 @@ WHERE during && daterange('2024-05-03', '2024-05-05', '[)')
 ORDER BY id;
 ```
 
+## Exercise: make double booking impossible
+
+`btree_gist` is not available in this in-browser engine, so model a single room. Create `room101 (id int PRIMARY KEY,
+during daterange NOT NULL)` with `EXCLUDE USING gist (during WITH &&)`, insert `(1, '[2024-05-01,2024-05-04)')`, then
+try `(2, '[2024-05-04,2024-05-06)')` and `(3, '[2024-05-03,2024-05-05)')`, each with `ON CONFLICT DO NOTHING`.
+Finally list `id, during` (as text) ordered by id.
+
+```sql exercise id=exclude
+CREATE TABLE room101 (id int PRIMARY KEY, during daterange NOT NULL);  -- TODO: add the EXCLUDE constraint
+SELECT id, during::text AS during FROM room101 ORDER BY id;
+```
+
+```text expect id=exclude
+OK
+OK, 1 row affected
+OK, 1 row affected
+OK, 0 rows affected
+id	during
+1	[2024-05-01,2024-05-04)
+2	[2024-05-04,2024-05-06)
+```
+
+```sql solution id=exclude
+CREATE TABLE room101 (id int PRIMARY KEY, during daterange NOT NULL, EXCLUDE USING gist (during WITH &&));
+INSERT INTO room101 VALUES (1, '[2024-05-01,2024-05-04)');
+INSERT INTO room101 VALUES (2, '[2024-05-04,2024-05-06)') ON CONFLICT DO NOTHING;
+INSERT INTO room101 VALUES (3, '[2024-05-03,2024-05-05)') ON CONFLICT DO NOTHING;
+SELECT id, during::text AS during FROM room101 ORDER BY id;
+```
+
+Booking 2 is adjacent and is accepted: half-open ranges touch without overlapping. Booking 3 overlaps booking 1 and
+is skipped (0 rows). `ON CONFLICT DO NOTHING` works with exclusion constraints, but `DO UPDATE` does not. Without
+`ON CONFLICT`, the insert fails with SQLSTATE `23P01` (exclusion_violation), and the application maps that to "room taken".
+With `btree_gist` installed, the multi-room form is `EXCLUDE USING gist (room WITH =, during WITH &&)`.
+PostgreSQL 18 adds `PRIMARY KEY (room, during WITHOUT OVERLAPS)`.
+
 ## Interview check
 
 - **timestamp or timestamptz?**

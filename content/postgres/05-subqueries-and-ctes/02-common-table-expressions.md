@@ -51,13 +51,18 @@ to stop the planner from choosing a bad plan; otherwise let it inline.
 the **same snapshot** and commit together, which makes "move rows" a single atomic statement.
 
 ```sql run
-WITH big AS (
-  SELECT customer FROM orders GROUP BY customer HAVING sum(amount) > 300
+-- Move umbrella's orders to the archive in one atomic statement, then put them back
+WITH moved AS (
+  DELETE FROM orders WHERE customer = 'umbrella' RETURNING id, customer, amount
 )
-SELECT o.id, o.customer, o.amount
-FROM orders o JOIN big USING (customer)
-ORDER BY o.id;
+INSERT INTO orders_archive SELECT id, customer, amount FROM moved;
+SELECT count(*) AS live_orders FROM orders;
+SELECT id, customer, amount FROM orders_archive ORDER BY id;
+INSERT INTO orders SELECT * FROM orders_archive;
+DELETE FROM orders_archive;
 ```
+
+The DELETE's `RETURNING` rows feed the INSERT; if either part fails, neither happens. Order 6 moved: 5 live orders remain.
 
 > Sub-statements in one WITH cannot see each other's changes to the table; they only communicate
 > through RETURNING. Do not update the same row twice in one statement.

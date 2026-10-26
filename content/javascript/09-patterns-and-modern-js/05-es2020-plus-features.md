@@ -4,7 +4,7 @@ description: Optional chaining, nullish coalescing and logical assignment, at/ha
 minutes: 12
 objectives:
   - Use ?. ?? ||= &&= ??= correctly and know how they differ from ||
-  - Recognize ES2020 to ES2024 additions and what they replace
+  - Recognize ES2020 to ES2026 additions and what they replace
   - Spot the precedence and short-circuit gotchas
 ---
 
@@ -16,8 +16,9 @@ objectives:
 | 2021 | `\|\|=`, `&&=`, `??=`, `replaceAll`, `Promise.any`, numeric separators `1_000`, `WeakRef` | `x = x \|\| y` |
 | 2022 | `#private`, static blocks, `at()`, `Object.hasOwn`, `Error` `cause`, top-level await | `arr[arr.length-1]`, `hasOwnProperty.call` |
 | 2023 | `findLast`, `toSorted`/`toReversed`/`toSpliced`/`with`, hashbang | copy-then-mutate |
-| 2024 | `Object.groupBy`, `Map.groupBy`, `Promise.withResolvers`, `/v` flag, `Array.fromAsync` | reduce-based grouping |
+| 2024 | `Object.groupBy`, `Map.groupBy`, `Promise.withResolvers`, `/v` flag, `Atomics.waitAsync`, resizable `ArrayBuffer` | reduce-based grouping |
 | 2025 | Iterator helpers (`.map/.filter/.take` on iterators), new `Set` methods (`union`, `intersection`...), `Promise.try` | generator helpers |
+| 2026 | `Array.fromAsync` (already shipping in engines since 2024) | `for await` collect loops |
 
 ## ?. and ??
 
@@ -120,6 +121,54 @@ const people = [{ n: "ada", age: 36 }, { n: "bo", age: 17 }, { n: "cy", age: 52 
 const g = groupBy(people, p => (p.age >= 18 ? "adult" : "minor"));
 console.log(JSON.stringify({ adult: g.adult.map(p => p.n), minor: g.minor.map(p => p.n) }));
 ```
+
+## Exercise: lodash-style get
+
+`?.` needs the path at write time. When the path arrives as data (a form schema, a column config), interviewers ask for `get(obj, path, defaultValue)`. Accept a string path with dots and bracket indexes (`"a.b[0].c"`) or an array of keys. Return `defaultValue` only when the result is `undefined`, so stored `null`, `0` and `""` come back as they are.
+
+```js exercise id=get-path
+function get(obj, path, defaultValue) {
+  // TODO
+  return defaultValue;
+}
+const data = { user: { tags: ["x", { name: "deep" }], zero: 0, nil: null }, "a.b": "literal" };
+console.log(get(data, "user.tags[1].name"));
+console.log(get(data, ["user", "tags", "0"]));
+console.log(`${get(data, "user.zero", 5)} ${get(data, "user.nil", "dflt")}`);
+console.log(get(data, "user.missing.deeper", "fallback"));
+console.log(get(data, ["a.b"]));
+console.log(`${get(null, "x", "null root")}`);
+```
+
+```text expect id=get-path
+deep
+x
+0 null
+fallback
+literal
+null root
+```
+
+```js solution id=get-path
+function get(obj, path, defaultValue) {
+  const keys = Array.isArray(path) ? path : path.replace(/\[(\w+)\]/g, ".$1").split(".").filter(Boolean);
+  let cur = obj;
+  for (const key of keys) {
+    if (cur == null) return defaultValue;
+    cur = cur[key];
+  }
+  return cur === undefined ? defaultValue : cur;
+}
+const data = { user: { tags: ["x", { name: "deep" }], zero: 0, nil: null }, "a.b": "literal" };
+console.log(get(data, "user.tags[1].name"));
+console.log(get(data, ["user", "tags", "0"]));
+console.log(`${get(data, "user.zero", 5)} ${get(data, "user.nil", "dflt")}`);
+console.log(get(data, "user.missing.deeper", "fallback"));
+console.log(get(data, ["a.b"]));
+console.log(`${get(null, "x", "null root")}`);
+```
+
+The array form exists for keys that contain dots. That is why lodash accepts both.
 
 ## Interview check
 

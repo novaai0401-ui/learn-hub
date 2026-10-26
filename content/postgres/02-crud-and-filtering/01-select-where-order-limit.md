@@ -148,6 +148,37 @@ WHERE hired >= '2020-01-01' AND hired < '2023-01-01'
 ORDER BY hired;
 ```
 
+## Exercise: keyset pagination
+
+Pages are ordered by `salary DESC, id DESC` (id is the unique tie-breaker), two rows per page. The last row the
+client saw was Dennis, `(salary, id) = (95000, 5)`. Return the next page (`name, salary`) without OFFSET, using a
+row-value comparison.
+
+```sql exercise id=keyset
+SELECT name, salary
+FROM employees
+-- TODO: WHERE (salary, id) ... ORDER BY ... LIMIT 2
+;
+```
+
+```text expect id=keyset
+name	salary
+Grace	95000.00
+Barbara	82000.00
+```
+
+```sql solution id=keyset
+SELECT name, salary
+FROM employees
+WHERE (salary, id) < (95000, 5)
+ORDER BY salary DESC, id DESC
+LIMIT 2;
+```
+
+Grace has the same salary as Dennis but a lower id, so she is still on the next page. Comparing only
+`salary < 95000` would skip her. That tie is the bug interviewers look for. An index on `(salary DESC, id DESC)`,
+or on `(salary, id)` scanned backward, makes every page cost the same.
+
 ## Interview check
 
 - **In what order are SQL clauses logically evaluated?**

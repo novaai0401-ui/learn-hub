@@ -36,6 +36,14 @@ In most front-end stacks `tsc` only **type-checks** (`noEmit`); esbuild, SWC, Ba
 For a Node library or server: `"module": "NodeNext"`, `"moduleResolution": "NodeNext"`, real
 `.js` extensions in relative imports, and `"type": "module"` in package.json decides ESM vs CJS.
 
+> **TypeScript 6.0 (March 2026) changed the defaults**, as the last JavaScript-based release before
+> the Go-native 7.0: `strict` is on by default, `module` defaults to `esnext`, `target` to the latest
+> stable ES version, and `types` defaults to `[]` (list `"types": ["node"]` yourself or Node globals
+> like `process` vanish). It deprecates `target: es5`, `moduleResolution: node`/`node10` and
+> `classic`, `baseUrl`, `outFile`, AMD/UMD/System modules and `esModuleInterop: false`; these error
+> unless you set `"ignoreDeprecations": "6.0"`, and 7.0 drops them. Interviewers on older codebases
+> still meet 5.x configs, so know both, and spell options out explicitly rather than relying on defaults.
+
 | Flag | Mistake it prevents |
 |---|---|
 | `target` too high | syntax that old browsers cannot parse (bundlers usually handle this instead) |

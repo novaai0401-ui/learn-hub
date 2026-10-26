@@ -96,8 +96,8 @@ d = {"a": 1, "b": 2}
 keys = d.keys()
 d["c"] = 3
 print(list(keys))                 # view reflects the change
-print(d.keys() & {"a", "c", "zzz"})   # set operations on key views
-print(d.keys() - {"a"})
+print(sorted(d.keys() & {"a", "c", "zzz"}))   # set operations on key views
+print(sorted(d.keys() - {"a"}))
 ```
 
 ## Dict comprehension + sorted iteration

@@ -76,20 +76,23 @@ is the strongest argument for discriminated unions over class hierarchies in Typ
 ## Destructuring keeps the link (TS 4.6+)
 
 ```typescript run
-type Msg = { ok: true; value: number } | { ok: false; reason: string };
+// TS 4.6: destructured *sibling* bindings narrow together (no casts needed).
+// It does not work for a `...rest` element, and the bindings must be const (or unreassigned params).
+type Reply = { ok: true; payload: number } | { ok: false; payload: string };
 
-function unwrap({ ok, ...rest }: Msg): string {
-  // destructured discriminant still narrows the rest when parameters are destructured literally
-  return ok ? `value ${(rest as { value: number }).value}` : `failed: ${(rest as { reason: string }).reason}`;
+function unwrap({ ok, payload }: Reply): string {
+  return ok ? `value ${payload.toFixed(0)}` : `failed: ${payload.toUpperCase()}`;
 }
 
+// TS 4.4: narrowing the original object through a destructured const discriminant
+type Msg = { ok: true; value: number } | { ok: false; reason: string };
 function unwrap2(m: Msg): string {
   const { ok } = m;
-  if (ok) return `value ${m.value}`;     // narrowing through a const alias works since TS 4.4
+  if (ok) return `value ${m.value}`;
   return `failed: ${m.reason}`;
 }
 
-console.log(unwrap({ ok: true, value: 1 }), "/", unwrap2({ ok: false, reason: "nope" }));
+console.log(unwrap({ ok: true, payload: 1 }), "/", unwrap2({ ok: false, reason: "nope" }));
 ```
 
 ## Exercise: a traffic-light state machine

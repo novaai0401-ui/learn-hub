@@ -167,6 +167,127 @@ public class Main {
 }
 ```
 
+## Exercise: what the TLD makes Jasper reject
+
+The TLD is not documentation: Jasper reads it at **translation time** and refuses to compile a
+page that breaks it. The page then fails with a `JasperException` on its first request, before any
+handler code runs. Implement `validate` for one tag use, checking in this order and returning the
+first problem (the messages are modelled on Jasper's):
+
+1. tag not in the TLD: `No tag [NAME] defined in tag library imported with prefix [lh]`;
+2. for each given attribute, in order: not declared gives `Attribute [A] invalid for tag [NAME] according to TLD`;
+   declared with `rtexprvalue` false but the value contains `${` gives
+   `According to TLD or attribute directive in tag file, attribute [A] does not accept any expressions`;
+3. a `required` attribute missing:
+   `According to TLD or attribute directive in tag file, attribute [A] is mandatory for tag [NAME]`;
+4. a body on a tag whose `body-content` is `empty`: `According to TLD, tag [lh:NAME] must be empty, but is not`;
+5. otherwise `ok -> new <SimpleClassName>()`, since a simple tag gets a fresh handler instance per use.
+
+```java exercise id=jsp-tld-validate
+import java.util.*;
+
+/** One <attribute> of a TLD <tag>: name, required, rtexprvalue. */
+record AttrDef(String name, boolean required, boolean rtexprvalue) {}
+
+/** One <tag>: name, tag-class, body-content, attributes. */
+record TagDef(String name, String tagClass, String bodyContent, List<AttrDef> attrs) {}
+
+public class Main {
+    // /WEB-INF/tags/lh.tld, parsed
+    static final Map<String, TagDef> TLD = Map.of(
+        "repeat", new TagDef("repeat", "dev.learnhub.tags.RepeatTag", "scriptless",
+            List.of(new AttrDef("times", true, true))),
+        "price", new TagDef("price", "dev.learnhub.tags.PriceTag", "empty",
+            List.of(new AttrDef("value", true, true), new AttrDef("currency", false, false))));
+
+    /** What Jasper checks at translation time for <lh:NAME attr="..."> (body = has a body). */
+    static String validate(String tag, LinkedHashMap<String, String> attrs, boolean body) {
+        TagDef def = TLD.get(tag);
+        // TODO: the five checks, in order
+        return "ok";
+    }
+
+    static LinkedHashMap<String, String> attrs(String... kv) {
+        LinkedHashMap<String, String> m = new LinkedHashMap<>();
+        for (int i = 0; i < kv.length; i += 2) m.put(kv[i], kv[i + 1]);
+        return m;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(validate("repeat", attrs("times", "${n}"), true));
+        System.out.println(validate("repeat", attrs(), true));
+        System.out.println(validate("repeat", attrs("times", "3", "step", "2"), true));
+        System.out.println(validate("price", attrs("value", "${b.price}", "currency", "${cur}"), false));
+        System.out.println(validate("price", attrs("value", "${b.price}", "currency", "EUR"), true));
+        System.out.println(validate("price", attrs("value", "${b.price}", "currency", "EUR"), false));
+        System.out.println(validate("badge", attrs(), false));
+    }
+}
+```
+
+```text expect id=jsp-tld-validate
+ok -> new RepeatTag()
+According to TLD or attribute directive in tag file, attribute [times] is mandatory for tag [repeat]
+Attribute [step] invalid for tag [repeat] according to TLD
+According to TLD or attribute directive in tag file, attribute [currency] does not accept any expressions
+According to TLD, tag [lh:price] must be empty, but is not
+ok -> new PriceTag()
+No tag [badge] defined in tag library imported with prefix [lh]
+```
+
+```java solution id=jsp-tld-validate
+import java.util.*;
+
+/** One <attribute> of a TLD <tag>: name, required, rtexprvalue. */
+record AttrDef(String name, boolean required, boolean rtexprvalue) {}
+
+/** One <tag>: name, tag-class, body-content, attributes. */
+record TagDef(String name, String tagClass, String bodyContent, List<AttrDef> attrs) {}
+
+public class Main {
+    // /WEB-INF/tags/lh.tld, parsed
+    static final Map<String, TagDef> TLD = Map.of(
+        "repeat", new TagDef("repeat", "dev.learnhub.tags.RepeatTag", "scriptless",
+            List.of(new AttrDef("times", true, true))),
+        "price", new TagDef("price", "dev.learnhub.tags.PriceTag", "empty",
+            List.of(new AttrDef("value", true, true), new AttrDef("currency", false, false))));
+
+    /** What Jasper checks at translation time for <lh:NAME attr="..."> (body = has a body). */
+    static String validate(String tag, LinkedHashMap<String, String> attrs, boolean body) {
+        TagDef def = TLD.get(tag);
+        if (def == null) return "No tag [" + tag + "] defined in tag library imported with prefix [lh]";
+        for (String given : attrs.keySet()) {
+            Optional<AttrDef> a = def.attrs().stream().filter(x -> x.name().equals(given)).findFirst();
+            if (a.isEmpty()) return "Attribute [" + given + "] invalid for tag [" + tag + "] according to TLD";
+            if (!a.get().rtexprvalue() && attrs.get(given).contains("${"))
+                return "According to TLD or attribute directive in tag file, attribute [" + given + "] does not accept any expressions";
+        }
+        for (AttrDef a : def.attrs())
+            if (a.required() && !attrs.containsKey(a.name()))
+                return "According to TLD or attribute directive in tag file, attribute [" + a.name() + "] is mandatory for tag [" + tag + "]";
+        if (body && def.bodyContent().equals("empty"))
+            return "According to TLD, tag [lh:" + tag + "] must be empty, but is not";
+        return "ok -> new " + def.tagClass().substring(def.tagClass().lastIndexOf('.') + 1) + "()";
+    }
+
+    static LinkedHashMap<String, String> attrs(String... kv) {
+        LinkedHashMap<String, String> m = new LinkedHashMap<>();
+        for (int i = 0; i < kv.length; i += 2) m.put(kv[i], kv[i + 1]);
+        return m;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(validate("repeat", attrs("times", "${n}"), true));
+        System.out.println(validate("repeat", attrs(), true));
+        System.out.println(validate("repeat", attrs("times", "3", "step", "2"), true));
+        System.out.println(validate("price", attrs("value", "${b.price}", "currency", "${cur}"), false));
+        System.out.println(validate("price", attrs("value", "${b.price}", "currency", "EUR"), true));
+        System.out.println(validate("price", attrs("value", "${b.price}", "currency", "EUR"), false));
+        System.out.println(validate("badge", attrs(), false));
+    }
+}
+```
+
 ## Interview check
 
 - **SimpleTagSupport vs TagSupport?**

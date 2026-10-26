@@ -38,7 +38,7 @@ a variable.
 interface Options { retries: number; timeoutMs?: number }
 
 // const o1: Options = { retries: 3, timeout: 1000 };
-// error TS2353: Object literal may only specify known properties, and 'timeout' does not exist in type 'Options'.
+// error TS2561: Object literal may only specify known properties, but 'timeout' does not exist in type 'Options'.
 //               Did you mean to write 'timeoutMs'?
 
 const draft = { retries: 3, timeout: 1000 };  // fresh literal widened to its own type

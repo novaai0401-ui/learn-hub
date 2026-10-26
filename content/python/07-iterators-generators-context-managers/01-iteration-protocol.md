@@ -133,6 +133,52 @@ it = iter(flat)
 print(list(zip(it, it)))
 ```
 
+## Exercise 3: flatten nested lists and dicts
+
+Two classic warm-ups. `flatten(items)` is a generator that yields the leaves of arbitrarily
+nested lists and tuples, using `yield from` for the recursion. Strings count as leaves.
+`flatten_dict(d)` turns nested dicts into dotted keys, and an empty dict stays as a value.
+
+```python exercise id=flatten
+def flatten(items):
+    # TODO: lazily yield leaves of nested lists/tuples (strings are leaves); use yield from
+    yield from items
+
+def flatten_dict(d, prefix=""):
+    # TODO: {"a": {"b": 1}} -> {"a.b": 1}; empty dicts stay as values
+    return dict(d)
+
+print(list(flatten([1, [2, [3, (4, 5)], []], "ab", [[6]]])))
+print(flatten_dict({"db": {"host": "x", "port": 5432, "opts": {"ssl": True}}, "debug": False, "tags": {}}))
+```
+
+```text expect id=flatten
+[1, 2, 3, 4, 5, 'ab', 6]
+{'db.host': 'x', 'db.port': 5432, 'db.opts.ssl': True, 'debug': False, 'tags': {}}
+```
+
+```python solution id=flatten
+def flatten(items):
+    for x in items:
+        if isinstance(x, (list, tuple)):
+            yield from flatten(x)
+        else:
+            yield x
+
+def flatten_dict(d, prefix=""):
+    out = {}
+    for k, v in d.items():
+        key = f"{prefix}.{k}" if prefix else k
+        if isinstance(v, dict) and v:
+            out.update(flatten_dict(v, key))
+        else:
+            out[key] = v
+    return out
+
+print(list(flatten([1, [2, [3, (4, 5)], []], "ab", [[6]]])))
+print(flatten_dict({"db": {"host": "x", "port": 5432, "opts": {"ssl": True}}, "debug": False, "tags": {}}))
+```
+
 ## Interview check
 
 - **Iterable vs iterator?**

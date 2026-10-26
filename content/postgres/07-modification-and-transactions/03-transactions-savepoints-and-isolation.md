@@ -54,7 +54,7 @@ writers never block readers**; only writers touching the same row wait for each 
 removed later by VACUUM.
 
 ```sql run
-SELECT xmin, xmax, id, owner FROM accounts ORDER BY id;   -- system columns exist on every table
+SELECT xmin::text::bigint > 0 AS has_xmin, xmax::text AS xmax, id, owner FROM accounts ORDER BY id;   -- system columns exist on every table
 ```
 
 Watch it happen: an UPDATE produces a version with a newer `xmin` and a new `ctid` (xids are compared, not printed):

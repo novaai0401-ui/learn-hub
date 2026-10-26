@@ -193,11 +193,16 @@ Spring Boot 3 ships Hibernate 6.x. These are the changes interviewers probe, and
 | Reading results | `ResultSet` read by column **name** | read by **position**, which is faster and is why aliases changed |
 | Criteria | legacy `session.createCriteria()` plus JPA Criteria | legacy Criteria **removed**; use JPA `CriteriaBuilder` (`HibernateCriteriaBuilder` extensions) |
 | Custom types | `@Type(type="jsonb")`, `@TypeDef`, `UserType` with string names | `@JdbcTypeCode(SqlTypes.JSON)`, `@JdbcType`, `@JavaType`, typed `UserType<T>`. JSON/XML/UUID/`Duration`/arrays work natively |
-| Filters | `@Where(clause=...)` | `@SQLRestriction` (and `@SQLDelete` still exists) |
+| Filters | `@Where(clause=...)` | `@SQLRestriction` since 6.3 (and `@SQLDelete` still exists) |
 | Legacy Session API | `save`, `update`, `saveOrUpdate`, `load` | **deprecated**; use `persist`, `merge`, `getReference` |
 | Ids | `AUTO` could mean `TABLE` on MySQL | `AUTO` prefers `SEQUENCE`; the default sequence naming became `<entity>_seq` with `allocationSize = 50` |
 | Multi-tenancy | resolver + connection provider only | adds the discriminator strategy via **`@TenantId`** |
 | Distinct | `distinct` passed to SQL to dedupe fetch joins | entity results deduplicated in memory automatically |
+
+**Hibernate 7 (Spring Boot 4).** Spring Boot 4.0 (November 2025) moved to Jakarta EE 11, so JPA **3.2**, and to Hibernate
+**7.x** (Boot 4.0.1 bundles 7.2). Hibernate 7.0 finished what 6 deprecated: `Session#save`, `update`, `saveOrUpdate`,
+`load` and `delete` are **removed** (use `persist`, `merge`, `getReference`, `remove`), and `@Where`/`@WhereJoinTable`
+are removed in favour of `@SQLRestriction`/`@SQLJoinTableRestriction`. Packages stay `jakarta.persistence`.
 
 ```java
 // Hibernate 6 type system: no third-party library for jsonb

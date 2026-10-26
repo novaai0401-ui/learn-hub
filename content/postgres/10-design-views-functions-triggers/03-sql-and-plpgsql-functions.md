@@ -34,8 +34,9 @@ LANGUAGE sql STABLE AS $$
 $$;
 ```
 
-> In this runner, cells are split on `;`, so multi-statement `$$` bodies live in the hidden setup above.
-> Read it: that is what real PL/pgSQL looks like. In the cells you will write single-expression SQL functions.
+> The hidden setup above defines `apply_raise` (PL/pgSQL with `IF`, `RAISE` and `GET DIAGNOSTICS`) and `dept_payroll`.
+> Read it: that is what real PL/pgSQL looks like. The runner keeps `$$ ... $$` bodies intact, so cells can define
+> PL/pgSQL functions too, as the exception-handling exercise below does.
 
 ```sql run
 SELECT apply_raise('Eng', 10) AS updated;
@@ -118,6 +119,52 @@ Cy	60
 SELECT apply_raise('Ops', 20) AS updated;
 SELECT name, salary FROM employees WHERE dept = 'Ops' ORDER BY id;
 ```
+
+## Exercise: catch the exception
+
+Write a PL/pgSQL function `safe_raise(p_dept text, p_pct int) RETURNS text` that calls `apply_raise`. On success it
+returns `'ok: N rows'`. If `apply_raise` raises `check_violation`, it returns `'rejected: '` followed by the error message
+(`SQLERRM`). Call `safe_raise('Eng', 80) AS bad, safe_raise('Ops', 10) AS good`, then show Ops `name, salary`.
+
+```sql exercise id=exception
+CREATE FUNCTION safe_raise(p_dept text, p_pct int) RETURNS text
+LANGUAGE plpgsql AS $$
+BEGIN
+  RETURN 'ok: ' || apply_raise(p_dept, p_pct) || ' rows';
+  -- TODO: EXCEPTION WHEN ... THEN ...
+END;
+$$;
+SELECT safe_raise('Eng', 80) AS bad, safe_raise('Ops', 10) AS good;
+SELECT name, salary FROM employees WHERE dept = 'Ops' ORDER BY id;
+```
+
+```text expect id=exception
+OK
+bad	good
+rejected: raise 80 out of range	ok: 1 rows
+name	salary
+Cy	55
+```
+
+```sql solution id=exception
+CREATE FUNCTION safe_raise(p_dept text, p_pct int) RETURNS text
+LANGUAGE plpgsql AS $$
+BEGIN
+  RETURN 'ok: ' || apply_raise(p_dept, p_pct) || ' rows';
+EXCEPTION
+  WHEN check_violation THEN
+    RETURN 'rejected: ' || SQLERRM;
+END;
+$$;
+SELECT safe_raise('Eng', 80) AS bad, safe_raise('Ops', 10) AS good;
+SELECT name, salary FROM employees WHERE dept = 'Ops' ORDER BY id;
+```
+
+A `BEGIN ... EXCEPTION` block runs inside an implicit **savepoint**: when the handler fires, everything the block did
+is rolled back, and the outer transaction carries on. That is why it costs a subtransaction, so avoid it inside
+tight per-row loops. Catch only the conditions you can handle (`unique_violation`, `check_violation`, a custom
+`SQLSTATE`). `WHEN OTHERS` without re-`RAISE` hides bugs. `GET STACKED DIAGNOSTICS` gives the SQLSTATE, detail and context
+for an audit or error table.
 
 ## Interview check
 

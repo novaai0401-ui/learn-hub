@@ -50,7 +50,7 @@ const r = routes(["/", "/users"]);   // readonly ["/", "/users"] instead of stri
 
 Without `const`, callers had to write `as const` at every call site.
 
-Other inference rules worth knowing: inference is **left to right** across arguments for context-sensitive functions (so put the data before the callback: `map(items, x => ...)`); return types never act as inference sites for arguments; and explicitly passing one type argument disables inference for all the others (no partial inference, a long-requested feature).
+Other inference rules worth knowing: inference is **left to right** across arguments for context-sensitive functions (so put the data before the callback: `map(items, x => ...)`); the contextual type of the call (`const n: number[] = make()`) is also an inference source, but a lower-priority one than the arguments; and explicitly passing one type argument disables inference for all the others (no partial inference, a long-requested feature).
 
 ```typescript run
 function createFSM<S extends string>(states: S[], initial: S) {

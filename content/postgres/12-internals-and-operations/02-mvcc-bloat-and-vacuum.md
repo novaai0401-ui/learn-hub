@@ -202,7 +202,7 @@ Vacuum can only remove tuples older than the **xmin horizon**: the oldest snapsh
 
 ```sql run
 SELECT pid = pg_backend_pid() AS is_me, state, backend_xmin IS NOT NULL AS holds_snapshot
-FROM pg_stat_activity WHERE backend_type = 'client backend' ORDER BY xact_start;
+FROM pg_stat_activity WHERE backend_type IN ('client backend', 'standalone backend') ORDER BY xact_start;
 SELECT count(*) AS prepared_xacts FROM pg_prepared_xacts;
 SELECT count(*) AS replication_slots FROM pg_replication_slots;
 ```
