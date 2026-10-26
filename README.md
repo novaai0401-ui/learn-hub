@@ -12,6 +12,42 @@ and the `content/` folder is the single source of truth for all of it.
 | Java frameworks | Spring Boot, Hibernate & JPA, JSP & Servlets | plain-Java mechanisms + PostgreSQL cells; real apps in `workbench/spring-lab` |
 | Databases | PostgreSQL, MySQL, MongoDB, Redis | PGlite (real Postgres) · sql.js (SQLite engine, MySQL dialect notes) · mingo-backed mongosh emulator · redis-cli emulator |
 
+## The LearnHub app (nothing to install)
+
+Download **LearnHub Setup** and run it. The installer contains everything: the app, its server, a JDK 21, Maven
+and every Maven package the Java lessons and the Spring workbench need. You install nothing else.
+
+- **Opens like any app.** First launch copies the parts it writes to (workbench, Maven cache) into your user-data
+  folder, then shows LearnHub.
+- **What sets itself up on first use:** Python packages such as NumPy, pandas and FastAPI download the first time a
+  lesson imports them, and Gradle downloads the first time a Gradle cell runs. Both need an internet connection
+  that one time.
+- **Menus:** View (Home, Roadmap, Sandbox, My notes), Tools (Start Spring workbench; Allow phone access), and
+  Help (Open data folder).
+- **What it cannot install for you:** Docker and Kubernetes need administrator rights and Docker Desktop's own
+  installer and licence. Without them, Dockerfile cells say so and Kubernetes YAML is checked offline.
+- **Your data** (notes, logs, workbench copy) is in `%APPDATA%\LearnHub` on Windows,
+  `~/Library/Application Support/LearnHub` on macOS and `~/.config/LearnHub` on Linux.
+
+### On your phone
+
+In the app choose **Tools → Allow phone access (same Wi-Fi)**. It shows an address; open it on your phone and use
+**Add to Home Screen** (Safari: Share → Add to Home Screen; Chrome: ⋮ → Add to Home screen). LearnHub then opens
+full screen with its own icon. Lessons, notes and the in-browser runtimes work; Java, shell, Docker and kubectl
+cells stay off while phone access is on, so other devices cannot run commands on your computer. Phones treat a
+plain `http://` address on your Wi-Fi as not secure, so there is no offline mode on the phone.
+
+### Building the installers
+
+```bash
+npm run desktop:dist          # this machine's installer, in desktop/dist/
+```
+
+`desktop/scripts/prepare.mjs` builds the standalone server and downloads Eclipse Temurin JDK 21 (Adoptium) and
+Apache Maven 3.9.9. The **Desktop installers** GitHub Actions workflow builds Windows, macOS and Linux installers:
+run it from the Actions tab, or push a tag such as `v1.0.0` to attach them to a release. The installers are not
+code-signed yet, so Windows SmartScreen and macOS Gatekeeper will warn the first time.
+
 ## Run everything with one command
 
 ```bash

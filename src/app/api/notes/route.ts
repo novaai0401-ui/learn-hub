@@ -7,7 +7,8 @@ import type { Note } from "@/lib/notes";
  * Highlights and notes, stored in notes/notes.json inside the project so they are shared by every
  * browser on this machine and can be committed with the repo.
  */
-const DIR = path.join(process.cwd(), "notes");
+// The desktop app points this at its user-data folder; the installed app folder is read-only.
+const DIR = process.env.LEARNHUB_NOTES_DIR || path.join(process.cwd(), "notes");
 const FILE = path.join(DIR, "notes.json");
 const STYLES = new Set(["yellow", "green", "blue", "pink", "underline"]);
 

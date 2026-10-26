@@ -43,3 +43,9 @@ next-env.d.ts
 # java workbench build output
 /workbench/**/target/
 /.next-check/
+
+# desktop app build output
+/.next-desktop/
+/desktop/build/
+/desktop/dist/
+/desktop/node_modules/

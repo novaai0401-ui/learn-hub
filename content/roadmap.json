@@ -2,9 +2,18 @@
   "title": "Learning roadmap",
   "intro": "A suggested order through every track, tuned for a senior/lead engineer interviewing for a front-end-heavy role on a Kubernetes/OpenShift platform. Work through the phases in order; inside a phase, follow the track order. Two habits run alongside every phase: 45 minutes of DSA practice a day, and adding one story a week to your leadership story bank.",
   "habits": [
-    { "track": "dsa", "text": "Daily: one or two DSA problems from the current pattern. Time-box, then study the solution and its complexity." },
-    { "track": "leadership", "text": "Weekly: write one STAR story from your own career and check it with the story checker." },
-    { "track": null, "text": "End of every track: do its Interview prep module out loud, as if an interviewer were grilling you. Redo any question you could not answer cleanly." }
+    {
+      "track": "dsa",
+      "text": "Daily: one or two DSA problems from the current pattern. Time-box, then study the solution and its complexity."
+    },
+    {
+      "track": "leadership",
+      "text": "Weekly: write one STAR story from your own career and check it with the story checker."
+    },
+    {
+      "track": null,
+      "text": "End of every track: do its Interview prep module out loud, as if an interviewer were grilling you. Redo any question you could not answer cleanly."
+    }
   ],
   "phases": [
     {
@@ -13,8 +22,14 @@
       "weeks": "2–3 weeks",
       "goal": "Explain any JavaScript or TypeScript behaviour from first principles: coercion, closures, this, prototypes, the event loop, and the type system up to conditional and mapped types.",
       "steps": [
-        { "track": "javascript", "focus": "Everything; modules 07 (async and the event loop) and 10 (interview implementations) are the most asked." },
-        { "track": "typescript", "focus": "Generics, narrowing, the type-level toolkit and interview type puzzles." }
+        {
+          "track": "javascript",
+          "focus": "Everything; modules 07 (async and the event loop) and 10 (interview implementations) are the most asked."
+        },
+        {
+          "track": "typescript",
+          "focus": "Generics, narrowing, the type-level toolkit and interview type puzzles."
+        }
       ],
       "exit": "You can implement debounce, Promise.all, deep clone and an EventEmitter from memory, and type them."
     },
@@ -24,8 +39,14 @@
       "weeks": "3–4 weeks (DSA continues daily afterwards)",
       "goal": "Recognise the pattern behind a coding problem, state its complexity, and structure code with sound design principles.",
       "steps": [
-        { "track": "dsa", "focus": "Work the patterns in order; start the daily habit here and keep it going in every later phase." },
-        { "track": "design-principles", "focus": "SOLID and the patterns you would actually use in a React/Node codebase, then the low-level design module." }
+        {
+          "track": "dsa",
+          "focus": "Work the patterns in order; start the daily habit here and keep it going in every later phase."
+        },
+        {
+          "track": "design-principles",
+          "focus": "SOLID and the patterns you would actually use in a React/Node codebase, then the low-level design module."
+        }
       ],
       "exit": "You can solve a medium problem in 30 minutes while talking through trade-offs, and design an LRU cache or parking lot with clean interfaces."
     },
@@ -35,10 +56,22 @@
       "weeks": "4–5 weeks",
       "goal": "Own the stack named in the job description: React with Redux, Next.js rendering and caching, Node.js on the server, and the build and micro-frontend architecture around them.",
       "steps": [
-        { "track": "react", "focus": "Rendering and reconciliation, hooks in depth, Redux Toolkit, performance." },
-        { "track": "nextjs", "focus": "App Router, Server Components, SSR/SSG/ISR and the caching layers." },
-        { "track": "nodejs", "focus": "Event loop internals, streams, Express/NestJS, scaling and graceful shutdown." },
-        { "track": "frontend-architecture", "focus": "Micro-frontends and Module Federation, Webpack and Babel internals, web performance." }
+        {
+          "track": "react",
+          "focus": "Rendering and reconciliation, hooks in depth, Redux Toolkit, performance."
+        },
+        {
+          "track": "nextjs",
+          "focus": "App Router, Server Components, SSR/SSG/ISR and the caching layers."
+        },
+        {
+          "track": "nodejs",
+          "focus": "Event loop internals, streams, Express/NestJS, scaling and graceful shutdown."
+        },
+        {
+          "track": "frontend-architecture",
+          "focus": "Micro-frontends and Module Federation, Webpack and Babel internals, web performance."
+        }
       ],
       "exit": "You can explain what happens from a URL request to an interactive Next.js page, and justify SSR vs SSG vs ISR for any page."
     },
@@ -48,10 +81,22 @@
       "weeks": "2–3 weeks",
       "goal": "Model data, write and tune queries, and choose the right store and caching strategy for a feature.",
       "steps": [
-        { "track": "postgres", "focus": "Joins, window functions, indexing and EXPLAIN, transactions and MVCC." },
-        { "track": "redis", "focus": "Caching patterns, rate limiting, locks and when not to use Redis." },
-        { "track": "mongodb", "focus": "Optional: document modelling and the aggregation pipeline, if the role uses it." },
-        { "track": "mysql", "focus": "Optional: InnoDB specifics, if the role uses MySQL." }
+        {
+          "track": "postgres",
+          "focus": "Joins, window functions, indexing and EXPLAIN, transactions and MVCC."
+        },
+        {
+          "track": "redis",
+          "focus": "Caching patterns, rate limiting, locks and when not to use Redis."
+        },
+        {
+          "track": "mongodb",
+          "focus": "Optional: document modelling and the aggregation pipeline, if the role uses it."
+        },
+        {
+          "track": "mysql",
+          "focus": "Optional: InnoDB specifics, if the role uses MySQL."
+        }
       ],
       "exit": "Given a feature, you can design the schema, the indexes and the cache, and explain the consistency trade-offs."
     },
@@ -61,8 +106,14 @@
       "weeks": "3–4 weeks",
       "goal": "Lead a 45-minute system design conversation, backend or front-end, with estimates, trade-offs and deep dives.",
       "steps": [
-        { "track": "system-design", "focus": "The interview method first, then the building blocks, then every case study, front-end ones included." },
-        { "track": "kafka", "focus": "Partitions, consumer groups, delivery semantics and event-driven patterns used in designs." }
+        {
+          "track": "system-design",
+          "focus": "The interview method first, then the building blocks, then every case study, front-end ones included."
+        },
+        {
+          "track": "kafka",
+          "focus": "Partitions, consumer groups, delivery semantics and event-driven patterns used in designs."
+        }
       ],
       "exit": "You can design a news feed, a chat system and an autocomplete widget end to end and defend each choice."
     },
@@ -72,26 +123,57 @@
       "weeks": "3–4 weeks",
       "goal": "Ship and run what you build: containers, Kubernetes and OpenShift, and CI/CD pipelines with Harness and Tekton.",
       "steps": [
-        { "track": "docker", "focus": "Multi-stage builds for Node/Next.js, image security, PID 1 and graceful shutdown." },
-        { "track": "kubernetes", "focus": "Workloads, Services and Ingress, probes, resources, autoscaling, RBAC and troubleshooting." },
-        { "track": "openshift", "focus": "Routes, SCCs and arbitrary UIDs, S2I, Operators, OpenShift Pipelines and Lightspeed." },
-        { "track": "cicd", "focus": "Deployment strategies, Harness pipelines and canary verification, Tekton, GitOps." }
+        {
+          "track": "docker",
+          "focus": "Multi-stage builds for Node/Next.js, image security, PID 1 and graceful shutdown."
+        },
+        {
+          "track": "kubernetes",
+          "focus": "Workloads, Services and Ingress, probes, resources, autoscaling, RBAC and troubleshooting."
+        },
+        {
+          "track": "openshift",
+          "focus": "Routes, SCCs and arbitrary UIDs, S2I, Operators, OpenShift Pipelines and Lightspeed."
+        },
+        {
+          "track": "cicd",
+          "focus": "Deployment strategies, Harness pipelines and canary verification, Tekton, GitOps."
+        }
       ],
       "exit": "You can take a Next.js app from Dockerfile to a canary release on OpenShift through a Harness pipeline, and debug it when a pod will not start."
     },
     {
       "id": "java",
-      "title": "7. Java back end (if the role needs it)",
+      "title": "7. Back-end frameworks (if the role needs them)",
       "weeks": "3–4 weeks, optional",
-      "goal": "Hold your own in Java and Spring Boot rounds: JVM, concurrency, Spring internals and JPA.",
+      "goal": "Hold your own in back-end rounds: Java with Spring Boot and JPA, or Python with FastAPI.",
       "steps": [
-        { "track": "java", "focus": "Collections, concurrency, JVM memory and modern Java." },
-        { "track": "spring-boot", "focus": "Auto-configuration, proxies and @Transactional, security, testing." },
-        { "track": "hibernate-jpa", "focus": "Persistence context, fetching and N+1, locking." },
-        { "track": "jsp", "focus": "Only for legacy stacks; skim modules 01–03 otherwise." },
-        { "track": "python", "focus": "Optional: if the role lists Python." }
+        {
+          "track": "java",
+          "focus": "Collections, concurrency, JVM memory and modern Java."
+        },
+        {
+          "track": "spring-boot",
+          "focus": "Auto-configuration, proxies and @Transactional, security, testing."
+        },
+        {
+          "track": "hibernate-jpa",
+          "focus": "Persistence context, fetching and N+1, locking."
+        },
+        {
+          "track": "jsp",
+          "focus": "Only for legacy stacks; skim modules 01–03 otherwise."
+        },
+        {
+          "track": "python",
+          "focus": "Optional: if the role lists Python; do it before FastAPI."
+        },
+        {
+          "track": "fastapi",
+          "focus": "Routing, Pydantic v2, dependency injection, async, security and testing for Python APIs."
+        }
       ],
-      "exit": "You can explain the Spring bean lifecycle and @Transactional proxy pitfalls and fix an N+1 query."
+      "exit": "You can explain the Spring bean lifecycle and @Transactional proxy pitfalls, or design a FastAPI service with DI, auth and an async database layer."
     },
     {
       "id": "interview",
@@ -99,9 +181,18 @@
       "weeks": "2 weeks before interviews, then ongoing",
       "goal": "Turn knowledge into interview performance: stories, leadership signals, and practiced delivery in every round type.",
       "steps": [
-        { "track": "leadership", "focus": "Finish the story bank, the technical-leadership modules and the mock question bank." },
-        { "track": "system-design", "focus": "Redo two case studies against the clock." },
-        { "track": "dsa", "focus": "Mixed-pattern practice: pick problems without knowing the pattern in advance." }
+        {
+          "track": "leadership",
+          "focus": "Finish the story bank, the technical-leadership modules and the mock question bank."
+        },
+        {
+          "track": "system-design",
+          "focus": "Redo two case studies against the clock."
+        },
+        {
+          "track": "dsa",
+          "focus": "Mixed-pattern practice: pick problems without knowing the pattern in advance."
+        }
       ],
       "exit": "Mock loop: one coding, one system design, one front-end design and one behavioral round, each self-scored with the rubric."
     }

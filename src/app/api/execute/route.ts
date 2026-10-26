@@ -21,8 +21,11 @@ const RUN_TIMEOUT_MS = 8_000;
 
 // Cells that import these use the Spring workbench's dependencies (Spring Boot, Hibernate, H2, Jackson, JUnit…).
 const LIBRARY_IMPORT = /^\s*import\s+(?:static\s+)?(?:org\.springframework|org\.hibernate|jakarta\.|javax\.persistence|org\.h2|com\.fasterxml|org\.junit|org\.assertj|org\.mockito|lombok|org\.slf4j)/m;
-const LAB = path.join(process.cwd(), "workbench", "spring-lab");
-const CP_CACHE = path.join(LAB, "target", "sandbox-classpath.txt");
+const LAB = process.env.LEARNHUB_LAB_DIR || path.join(process.cwd(), "workbench", "spring-lab");
+// The desktop app keeps this in its user-data folder, since its bundled workbench folder is read-only.
+const CP_CACHE = process.env.LEARNHUB_CACHE_DIR
+  ? path.join(process.env.LEARNHUB_CACHE_DIR, "sandbox-classpath.txt")
+  : path.join(LAB, "target", "sandbox-classpath.txt");
 let cpPromise: Promise<string> | null = null;
 
 /** Resolves the workbench's Maven classpath once, re-running only when pom.xml changes. */
@@ -30,6 +33,7 @@ function libraryClasspath(): Promise<string> {
   const fresh = existsSync(CP_CACHE) && statSync(CP_CACHE).mtimeMs > statSync(path.join(LAB, "pom.xml")).mtimeMs;
   if (fresh) return fs.readFile(CP_CACHE, "utf8").then((s) => s.trim());
   cpPromise ??= (async () => {
+    await fs.mkdir(path.dirname(CP_CACHE), { recursive: true });
     const mvn = process.platform === "win32" ? "mvn.cmd" : "mvn";
     // shell is needed for mvn.cmd on Windows, so quote the path: the project folder may contain spaces.
     const r = await exec(mvn, ["-q", "dependency:build-classpath", `"-Dmdep.outputFile=${CP_CACHE}"`], LAB, 300_000, true);

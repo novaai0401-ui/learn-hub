@@ -10,7 +10,9 @@
     "start": "node scripts/start.mjs",
     "serve": "next start",
     "lint": "eslint",
-    "verify:content": "tsx scripts/verify-content.ts"
+    "verify:content": "tsx scripts/verify-content.ts",
+    "desktop:prepare": "node desktop/scripts/prepare.mjs",
+    "desktop:dist": "node desktop/scripts/prepare.mjs && npm --prefix desktop install && npm --prefix desktop run dist"
   },
   "dependencies": {
     "@codemirror/lang-java": "^6.0.2",

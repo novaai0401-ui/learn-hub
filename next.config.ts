@@ -3,6 +3,13 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // `npm run build:check` builds into .next-check so it can run beside a live `npm run dev`.
   distDir: process.env.NEXT_DIST_DIR || ".next",
+  // The desktop app ships the self-contained server (node server.js) instead of the whole node_modules folder.
+  ...(process.env.LEARNHUB_STANDALONE === "1" ? { output: "standalone" as const } : {}),
+  // Paths built from process.cwd() make the tracer copy whole project folders into the standalone server.
+  // Keep out personal notes, sources, build output (desktop/build would nest itself) and audit files.
+  outputFileTracingExcludes: {
+    "*": ["notes/**", "src/**", "workbench/**", "desktop/**", "audit/**", "scripts/**", ".next-check/**", ".next/**", ".git/**"],
+  },
   turbopack: {
     rules: {
       "*.css": {

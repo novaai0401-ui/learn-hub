@@ -1,0 +1,55 @@
+# Builds the LearnHub desktop installers (Windows .exe, macOS .dmg, Linux .AppImage).
+# Each installer bundles Node (Electron), a JDK 21, Maven and the workbench's Maven repository,
+# so people install one file and nothing else.
+# Run it from the Actions tab ("Run workflow"), or push a tag like v1.0.0 to attach installers to a release.
+name: Desktop installers
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build server, fetch JDK + Maven, fill Maven repository
+        run: node desktop/scripts/prepare.mjs
+      - name: Package installer
+        working-directory: desktop
+        env:
+          # Unsigned builds; add signing secrets later to remove OS warnings.
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: |
+          npm install
+          npx electron-builder --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LearnHub-${{ matrix.os }}
+          path: |
+            desktop/dist/*.exe
+            desktop/dist/*.dmg
+            desktop/dist/*.AppImage
+          if-no-files-found: error
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            desktop/dist/*.exe
+            desktop/dist/*.dmg
+            desktop/dist/*.AppImage
