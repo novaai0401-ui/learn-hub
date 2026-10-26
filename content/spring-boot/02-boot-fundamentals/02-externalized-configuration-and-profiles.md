@@ -78,7 +78,7 @@ class H2ConsoleTweaks { }
 class StubClients { }
 ```
 
-Activate with `spring.profiles.active=dev,local` (or `SPRING_PROFILES_ACTIVE`, `--spring.profiles.active`). Spring 5.1+
+Activate with `spring.profiles.active=dev,local` (or `SPRING_PROFILES_ACTIVE`, `--spring.profiles.active`). Boot 2.4+
 supports **profile groups**: `spring.profiles.group.prod=prod-db,prod-metrics`. The `default` profile is active when
 nothing else is. Never put `spring.profiles.active` inside a profile-specific document — Boot rejects it.
 

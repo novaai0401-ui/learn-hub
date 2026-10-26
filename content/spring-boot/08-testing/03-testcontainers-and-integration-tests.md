@@ -153,6 +153,121 @@ public class Main {
 > `@AutoConfigureTestDatabase(replace = NONE)` and a `@ServiceConnection` Postgres container, and run `mvn -Dtest=BookRepositoryTest test`.
 > Watch the startup log for the container and compare the generated DDL with H2's.
 
+## Exercise 2: one container, few contexts
+
+With Testcontainers the expensive things are the **container** and the **Spring context**. A `static` container field (or a shared
+`@TestConfiguration` with `@ServiceConnection`) lives for the whole JVM; `@DynamicPropertySource` suppliers run when a context is built,
+so they can read the container's random port. The context cache then reuses a context for every class with the same configuration.
+Implement `contextFor`: return a cached context when the key matches, otherwise evaluate the dynamic property suppliers, cache and count it.
+
+```java exercise id=dynamic-properties
+import java.util.*;
+import java.util.function.Supplier;
+
+class PostgresContainer {
+    static int starts;
+    private boolean running; private int port;
+    void start() { if (!running) { running = true; port = 54320 + (++starts); System.out.println("  container started on port " + port); } }
+    String jdbcUrl() { return "jdbc:postgresql://localhost:" + port + "/test"; }
+}
+
+class TestContextCache {
+    private final Map<String, Map<String, String>> contexts = new LinkedHashMap<>();
+    int built;
+
+    // key = everything that shapes the context: slice annotation, profiles, mocked beans, dynamic property NAMES
+    Map<String, String> contextFor(String testClass, String configKey, Map<String, Supplier<String>> dynamicProps) {
+        // TODO: return the cached context for configKey (print "<testClass>: reused context");
+        //       otherwise evaluate every supplier into a TreeMap env, cache it, built++,
+        //       print "<testClass>: built context #<built> <env>"
+        Map<String, String> env = new TreeMap<>();
+        return env;
+    }
+}
+
+public class Main {
+    static final PostgresContainer POSTGRES = new PostgresContainer();     // static: one per JVM, shared by all classes
+
+    // @DynamicPropertySource static void props(DynamicPropertyRegistry r)
+    static Map<String, Supplier<String>> props() {
+        Map<String, Supplier<String>> r = new LinkedHashMap<>();
+        r.put("spring.datasource.url", () -> { POSTGRES.start(); return POSTGRES.jdbcUrl(); });
+        return r;
+    }
+
+    public static void main(String[] args) {
+        TestContextCache cache = new TestContextCache();
+        cache.contextFor("BookRepositoryIT", "@DataJpaTest|replace=NONE", props());
+        cache.contextFor("AuthorRepositoryIT", "@DataJpaTest|replace=NONE", props());
+        cache.contextFor("BookServiceIT", "@SpringBootTest|@MockitoBean(Mailer)", props());
+        cache.contextFor("OrderServiceIT", "@SpringBootTest|@MockitoBean(Mailer)", props());
+        System.out.println("contexts=" + cache.built + " containerStarts=" + PostgresContainer.starts);
+    }
+}
+```
+
+```text expect id=dynamic-properties
+container started on port 54321
+BookRepositoryIT: built context #1 {spring.datasource.url=jdbc:postgresql://localhost:54321/test}
+AuthorRepositoryIT: reused context
+BookServiceIT: built context #2 {spring.datasource.url=jdbc:postgresql://localhost:54321/test}
+OrderServiceIT: reused context
+contexts=2 containerStarts=1
+```
+
+```java solution id=dynamic-properties
+import java.util.*;
+import java.util.function.Supplier;
+
+class PostgresContainer {
+    static int starts;
+    private boolean running; private int port;
+    void start() { if (!running) { running = true; port = 54320 + (++starts); System.out.println("  container started on port " + port); } }
+    String jdbcUrl() { return "jdbc:postgresql://localhost:" + port + "/test"; }
+}
+
+class TestContextCache {
+    private final Map<String, Map<String, String>> contexts = new LinkedHashMap<>();
+    int built;
+
+    // key = everything that shapes the context: slice annotation, profiles, mocked beans, dynamic property NAMES
+    Map<String, String> contextFor(String testClass, String configKey, Map<String, Supplier<String>> dynamicProps) {
+        Map<String, String> ctx = contexts.get(configKey);
+        if (ctx != null) { System.out.println(testClass + ": reused context"); return ctx; }
+        Map<String, String> env = new TreeMap<>();
+        for (Map.Entry<String, Supplier<String>> p : dynamicProps.entrySet()) env.put(p.getKey(), p.getValue().get()); // suppliers run now
+        contexts.put(configKey, env);
+        built++;
+        System.out.println(testClass + ": built context #" + built + " " + env);
+        return env;
+    }
+}
+
+public class Main {
+    static final PostgresContainer POSTGRES = new PostgresContainer();     // static: one per JVM, shared by all classes
+
+    // @DynamicPropertySource static void props(DynamicPropertyRegistry r)
+    static Map<String, Supplier<String>> props() {
+        Map<String, Supplier<String>> r = new LinkedHashMap<>();
+        r.put("spring.datasource.url", () -> { POSTGRES.start(); return POSTGRES.jdbcUrl(); });
+        return r;
+    }
+
+    public static void main(String[] args) {
+        TestContextCache cache = new TestContextCache();
+        cache.contextFor("BookRepositoryIT", "@DataJpaTest|replace=NONE", props());
+        cache.contextFor("AuthorRepositoryIT", "@DataJpaTest|replace=NONE", props());
+        cache.contextFor("BookServiceIT", "@SpringBootTest|@MockitoBean(Mailer)", props());
+        cache.contextFor("OrderServiceIT", "@SpringBootTest|@MockitoBean(Mailer)", props());
+        System.out.println("contexts=" + cache.built + " containerStarts=" + PostgresContainer.starts);
+    }
+}
+```
+
+Two configurations, two contexts, one container start. A different `@MockitoBean` set split the cache, but the static container was
+shared. Declaring the container as a non-static field with `@Container` would restart it per test class and break context reuse,
+because the URL baked into the cached context would point at a stopped container.
+
 ## Interview check
 
 **Q: Why Testcontainers over H2?**

@@ -26,7 +26,7 @@ Slices work by **disabling auto-configuration** except for an allow-list (`@Impo
 @WebMvcTest(BookController.class)
 class BookControllerTest {
     @Autowired MockMvc mvc;
-    @MockitoBean BookService service;          // Boot 3.4+: replaces @MockBean
+    @MockitoBean BookService service;          // Spring Framework 6.2 / Boot 3.4+: replaces @MockBean (removed in Boot 4.0)
 
     @Test void returns404() throws Exception {
         when(service.find(9L)).thenThrow(new BookNotFoundException(9L));

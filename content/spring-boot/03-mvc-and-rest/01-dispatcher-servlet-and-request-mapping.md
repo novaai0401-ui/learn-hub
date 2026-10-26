@@ -125,9 +125,11 @@ public class Main {
 Note `GET /api/books/search` → `search results`, not `book search`: the literal route scores higher. And `POST /api/books/42`
 gives 405 because the path exists for other methods.
 
-> Without `-parameters` at compile time, `Parameter.getName()` is `arg0`. That is why the mini-router writes `bestVars.get(params[i].getName())`
-> and would return `null` in a stock `javac` build — the same reason Spring 6.1 requires `-parameters` (or an explicit
-> `@PathVariable("id")`) and no longer falls back to bytecode debug info. The run cell above sidesteps it by using the only variable.
+Now look at the two lines that print `book null` and `deleted null`. The route matched and captured `id=42`, yet the handler got `null`.
+This cell is compiled with a stock `javac`, without `-parameters`, so `Parameter.getName()` returns `arg0`, and
+`bestVars.get("arg0")` finds nothing. That is exactly the failure Spring 6.1 turned into a hard error: it requires `-parameters` (or an
+explicit `@PathVariable("id")`) and no longer falls back to bytecode debug info. Boot's Maven and Gradle plugins add `-parameters` for you;
+a hand-rolled build does not. Exercise 1 fixes the mini-router the explicit-name way.
 
 ## Exercise 1: explicit path-variable names and 405 `Allow`
 

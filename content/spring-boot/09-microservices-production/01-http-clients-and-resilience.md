@@ -12,7 +12,7 @@ objectives:
 
 | Client | Style | Status |
 |---|---|---|
-| `RestTemplate` | blocking, template methods | maintenance mode |
+| `RestTemplate` | blocking, template methods | deprecation announced Sept 2025; marked `@Deprecated` from Spring Framework 7.1 |
 | `RestClient` (6.1+) | blocking, fluent | **default choice for MVC apps** |
 | `WebClient` | non-blocking, Reactor | WebFlux apps, high-concurrency fan-out |
 | `@HttpExchange` interfaces | declarative (Feign-like), backed by RestClient or WebClient | great for typed clients |
@@ -190,7 +190,8 @@ Typical decorator order, outermost first: Retry -> CircuitBreaker -> RateLimiter
 
 **Q: RestTemplate, RestClient or WebClient?**
 > New blocking code: `RestClient` (or an `@HttpExchange` interface over it). Reactive stack or massive concurrent fan-out: `WebClient`.
-> `RestTemplate` still works but receives no new features.
+> `RestTemplate` still works, but the Spring team announced its deprecation in September 2025 (formally `@Deprecated` from
+> Framework 7.1, removal planned for a later major), so migrate to `RestClient`, which can reuse its converters and interceptors.
 
 **Q: What is the first resilience setting you check?**
 > Connect and read timeouts. Default infinite/very long timeouts cause thread-pool exhaustion and cascading failures.

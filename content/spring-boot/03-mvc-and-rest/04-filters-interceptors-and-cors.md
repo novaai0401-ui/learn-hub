@@ -227,6 +227,10 @@ public class Main {
 Implement `preflight`: given the configured allowed origins/methods/headers, return the response headers for an `OPTIONS` preflight,
 or `403 Invalid CORS request` when the origin, the requested method or any requested header is not allowed.
 
+Match what Spring's `DefaultCorsProcessor` really sends. An accepted preflight is a plain **`200`** (the MVC pre-flight handler writes no body
+and sets no status). `Access-Control-Allow-Methods` lists the **configured** methods. `Access-Control-Allow-Headers` echoes only the headers the
+browser **asked for** in `Access-Control-Request-Headers`, not the whole configured list.
+
 ```java exercise id=cors-preflight
 import java.util.*;
 
@@ -238,8 +242,8 @@ class CorsConfig {
 public class Main {
     static String preflight(CorsConfig cfg, String origin, String requestMethod, List<String> requestHeaders) {
         // TODO: reject when origin not in cfg.origins, or requestMethod not in cfg.methods, or any header not in cfg.headers
-        // TODO: otherwise return "204 Access-Control-Allow-Origin: <origin>; Access-Control-Allow-Methods: <sorted methods joined ", ">;
-        //       Access-Control-Allow-Headers: <sorted headers joined ", ">; Access-Control-Max-Age: <maxAge>"
+        // TODO: otherwise return "200 Access-Control-Allow-Origin: <origin>; Access-Control-Allow-Methods: <sorted configured methods joined ", ">;
+        //       Access-Control-Allow-Headers: <the requested headers joined ", ">; Access-Control-Max-Age: <maxAge>"
         return "";
     }
 
@@ -256,7 +260,7 @@ public class Main {
 ```
 
 ```text expect id=cors-preflight
-204 Access-Control-Allow-Origin: https://app.example.com; Access-Control-Allow-Methods: DELETE, GET, POST; Access-Control-Allow-Headers: Authorization, Content-Type; Access-Control-Max-Age: 3600
+200 Access-Control-Allow-Origin: https://app.example.com; Access-Control-Allow-Methods: DELETE, GET, POST; Access-Control-Allow-Headers: Content-Type; Access-Control-Max-Age: 3600
 403 Invalid CORS request
 403 Invalid CORS request
 403 Invalid CORS request
@@ -275,9 +279,9 @@ public class Main {
         if (!cfg.origins.contains(origin)) return "403 Invalid CORS request";
         if (!cfg.methods.contains(requestMethod)) return "403 Invalid CORS request";
         for (String h : requestHeaders) if (!cfg.headers.contains(h)) return "403 Invalid CORS request";
-        return "204 Access-Control-Allow-Origin: " + origin
+        return "200 Access-Control-Allow-Origin: " + origin
                 + "; Access-Control-Allow-Methods: " + String.join(", ", new TreeSet<>(cfg.methods))
-                + "; Access-Control-Allow-Headers: " + String.join(", ", new TreeSet<>(cfg.headers))
+                + "; Access-Control-Allow-Headers: " + String.join(", ", requestHeaders)
                 + "; Access-Control-Max-Age: " + cfg.maxAge;
     }
 
@@ -296,6 +300,111 @@ public class Main {
 > **Practice in the workbench:** add a `OncePerRequestFilter` bean to `workbench/spring-lab` that puts a generated request id into
 > the MDC and an `X-Request-Id` response header, then add a `HandlerInterceptor` that logs the `HandlerMethod` name and elapsed time.
 > Hit `/api/books` and `/actuator/health` and note which of the two fires for Actuator.
+
+## Exercise 3: a rate-limiting filter
+
+Rate limiting per API key is a classic `OncePerRequestFilter` task (Bucket4j, or `RequestRateLimiter` in Spring Cloud Gateway).
+Implement a **token bucket**: each key starts with `capacity` tokens and regains `refillPerSecond` tokens per second, never above
+capacity. A request takes one token and continues down the chain with `X-RateLimit-Remaining`; with no token the filter does **not**
+call the chain and answers `429` with `Retry-After` in whole seconds, rounded up. Time is a virtual clock in milliseconds.
+
+```java exercise id=rate-limit-filter
+import java.util.*;
+
+class TokenBucket {
+    final long capacityMilli, refillPerSecondMilli;   // tokens kept in thousandths to avoid floating point
+    long tokensMilli, lastRefillMs;
+    TokenBucket(int capacity, int refillPerSecond, long now) {
+        capacityMilli = capacity * 1000L; refillPerSecondMilli = refillPerSecond * 1000L;
+        tokensMilli = capacityMilli; lastRefillMs = now;
+    }
+    void refill(long now) {
+        tokensMilli = Math.min(capacityMilli, tokensMilli + (now - lastRefillMs) * refillPerSecondMilli / 1000);
+        lastRefillMs = now;
+    }
+}
+
+class RateLimitFilter {
+    private final Map<String, TokenBucket> buckets = new HashMap<>();
+    private final int capacity, refillPerSecond;
+    RateLimitFilter(int capacity, int refillPerSecond) { this.capacity = capacity; this.refillPerSecond = refillPerSecond; }
+
+    // doFilterInternal: one bucket per API key; consume a token or answer 429 without calling the chain
+    String doFilter(String apiKey, long now) {
+        TokenBucket b = buckets.computeIfAbsent(apiKey, k -> new TokenBucket(capacity, refillPerSecond, now));
+        // TODO: refill, then take 1000 milli-tokens and return "200 X-RateLimit-Remaining: <whole tokens left>",
+        //       or return "429 Retry-After: <seconds until one token, rounded up>"
+        return "200";
+    }
+
+}
+
+public class Main {
+    public static void main(String[] args) {
+        RateLimitFilter f = new RateLimitFilter(3, 1);
+        Object[][] reqs = { {"A", 0L}, {"A", 0L}, {"A", 0L}, {"A", 0L}, {"A", 500L}, {"A", 1000L}, {"B", 1000L}, {"A", 5000L} };
+        for (Object[] r : reqs) System.out.println("t=" + r[1] + " key=" + r[0] + " -> " + f.doFilter((String) r[0], (Long) r[1]));
+    }
+}
+```
+
+```text expect id=rate-limit-filter
+t=0 key=A -> 200 X-RateLimit-Remaining: 2
+t=0 key=A -> 200 X-RateLimit-Remaining: 1
+t=0 key=A -> 200 X-RateLimit-Remaining: 0
+t=0 key=A -> 429 Retry-After: 1
+t=500 key=A -> 429 Retry-After: 1
+t=1000 key=A -> 200 X-RateLimit-Remaining: 0
+t=1000 key=B -> 200 X-RateLimit-Remaining: 2
+t=5000 key=A -> 200 X-RateLimit-Remaining: 2
+```
+
+```java solution id=rate-limit-filter
+import java.util.*;
+
+class TokenBucket {
+    final long capacityMilli, refillPerSecondMilli;   // tokens kept in thousandths to avoid floating point
+    long tokensMilli, lastRefillMs;
+    TokenBucket(int capacity, int refillPerSecond, long now) {
+        capacityMilli = capacity * 1000L; refillPerSecondMilli = refillPerSecond * 1000L;
+        tokensMilli = capacityMilli; lastRefillMs = now;
+    }
+    void refill(long now) {
+        tokensMilli = Math.min(capacityMilli, tokensMilli + (now - lastRefillMs) * refillPerSecondMilli / 1000);
+        lastRefillMs = now;
+    }
+}
+
+class RateLimitFilter {
+    private final Map<String, TokenBucket> buckets = new HashMap<>();
+    private final int capacity, refillPerSecond;
+    RateLimitFilter(int capacity, int refillPerSecond) { this.capacity = capacity; this.refillPerSecond = refillPerSecond; }
+
+    // doFilterInternal: one bucket per API key; consume a token or answer 429 without calling the chain
+    String doFilter(String apiKey, long now) {
+        TokenBucket b = buckets.computeIfAbsent(apiKey, k -> new TokenBucket(capacity, refillPerSecond, now));
+        b.refill(now);
+        if (b.tokensMilli >= 1000) {
+            b.tokensMilli -= 1000;
+            return "200 X-RateLimit-Remaining: " + b.tokensMilli / 1000;
+        }
+        long waitMs = (1000 - b.tokensMilli) * 1000 / b.refillPerSecondMilli;
+        long retryAfter = (waitMs + 999) / 1000;
+        return "429 Retry-After: " + retryAfter;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        RateLimitFilter f = new RateLimitFilter(3, 1);
+        Object[][] reqs = { {"A", 0L}, {"A", 0L}, {"A", 0L}, {"A", 0L}, {"A", 500L}, {"A", 1000L}, {"B", 1000L}, {"A", 5000L} };
+        for (Object[] r : reqs) System.out.println("t=" + r[1] + " key=" + r[0] + " -> " + f.doFilter((String) r[0], (Long) r[1]));
+    }
+}
+```
+
+In a cluster an in-memory bucket limits **per pod**, so N replicas allow N times the rate. Use a shared store (Bucket4j with Redis,
+or the gateway's Redis rate limiter) when the limit is a contract, and key by authenticated client rather than IP behind a proxy.
 
 ## Interview check
 

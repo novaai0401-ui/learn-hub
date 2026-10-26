@@ -26,7 +26,7 @@ public class Main {
         s("refresh(): invoke BeanFactoryPostProcessors -> ConfigurationClassPostProcessor parses @Configuration,");
         s("    @ComponentScan, @Import and AutoConfiguration.imports; evaluates @Conditional on each");
         s("Register BeanPostProcessors (autowiring, @PostConstruct, AOP proxy creator)");
-        s("onRefresh(): create and start the embedded web server (Tomcat)");
+        s("onRefresh(): create the embedded web server (Tomcat); it starts listening in finishRefresh, after the singletons");
         s("Instantiate all non-lazy singletons: constructor -> inject -> Aware -> BPP before -> @PostConstruct -> BPP after (proxy)");
         s("ContextRefreshedEvent; web server ready; ApplicationStartedEvent");
         s("Run CommandLineRunner / ApplicationRunner beans");

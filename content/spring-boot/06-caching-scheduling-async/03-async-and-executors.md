@@ -125,6 +125,95 @@ public class Main {
 }
 ```
 
+## Exercise 2: what a ThreadPoolTaskExecutor does with task 7
+
+A custom executor for `@Async` is a `ThreadPoolTaskExecutor` bean (`setCorePoolSize`, `setMaxPoolSize`, `setQueueCapacity`,
+`setRejectedExecutionHandler`), named in `@Async("mailExecutor")`. Its behaviour is that of `java.util.concurrent.ThreadPoolExecutor`,
+and the order surprises people: **core threads first, then the queue, and only when the queue is full extra threads up to max**,
+then the rejection policy. Implement `submit` for tasks that have not finished yet. Spring's default policy (abort) surfaces as
+`TaskRejectedException`; `CallerRunsPolicy` runs the task on the submitting thread, which slows the producer down.
+
+```java exercise id=executor-queue
+import java.util.*;
+
+public class Main {
+    // Decision ThreadPoolExecutor.execute makes for each task while no task has finished yet
+    static List<String> submit(int tasks, int core, int max, int queueCapacity, String rejection) {
+        List<String> out = new ArrayList<>();
+        int threads = 0, queued = 0;
+        for (int t = 1; t <= tasks; t++) {
+            String where = "?";
+            // TODO: core thread while threads < core; else queue while queued < queueCapacity;
+            //       else extra thread while threads < max; else the rejection ("runs on the caller thread" or "TaskRejectedException")
+            out.add("task" + t + " -> " + where);
+        }
+        return out;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("core=2 max=4 queue=2 abort:");
+        submit(7, 2, 4, 2, "ABORT").forEach(s -> System.out.println("  " + s));
+        System.out.println("core=2 max=4 queue=2 caller-runs:");
+        List<String> cr = submit(7, 2, 4, 2, "CALLER_RUNS");
+        System.out.println("  " + cr.get(6));
+        System.out.println("core=2 max=4 queue=unbounded:");
+        List<String> unbounded = submit(7, 2, 4, Integer.MAX_VALUE, "ABORT");
+        System.out.println("  " + unbounded.get(6));
+    }
+}
+```
+
+```text expect id=executor-queue
+core=2 max=4 queue=2 abort:
+  task1 -> new core thread (threads=1)
+  task2 -> new core thread (threads=2)
+  task3 -> queued (queue=1)
+  task4 -> queued (queue=2)
+  task5 -> new extra thread (threads=3)
+  task6 -> new extra thread (threads=4)
+  task7 -> TaskRejectedException
+core=2 max=4 queue=2 caller-runs:
+  task7 -> runs on the caller thread
+core=2 max=4 queue=unbounded:
+  task7 -> queued (queue=5)
+```
+
+```java solution id=executor-queue
+import java.util.*;
+
+public class Main {
+    // Decision ThreadPoolExecutor.execute makes for each task while no task has finished yet
+    static List<String> submit(int tasks, int core, int max, int queueCapacity, String rejection) {
+        List<String> out = new ArrayList<>();
+        int threads = 0, queued = 0;
+        for (int t = 1; t <= tasks; t++) {
+            String where;
+            if (threads < core) { threads++; where = "new core thread (threads=" + threads + ")"; }
+            else if (queued < queueCapacity) { queued++; where = "queued (queue=" + queued + ")"; }
+            else if (threads < max) { threads++; where = "new extra thread (threads=" + threads + ")"; }
+            else where = rejection.equals("CALLER_RUNS") ? "runs on the caller thread" : "TaskRejectedException";
+            out.add("task" + t + " -> " + where);
+        }
+        return out;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("core=2 max=4 queue=2 abort:");
+        submit(7, 2, 4, 2, "ABORT").forEach(s -> System.out.println("  " + s));
+        System.out.println("core=2 max=4 queue=2 caller-runs:");
+        List<String> cr = submit(7, 2, 4, 2, "CALLER_RUNS");
+        System.out.println("  " + cr.get(6));
+        System.out.println("core=2 max=4 queue=unbounded:");
+        List<String> unbounded = submit(7, 2, 4, Integer.MAX_VALUE, "ABORT");
+        System.out.println("  " + unbounded.get(6));
+    }
+}
+```
+
+The last line is why Boot's default executor (unbounded queue) never grows past `core-size`: `max-size` only matters once the
+queue is full. Size the queue deliberately, pick a rejection policy, and set `spring.task.execution.thread-name-prefix` so thread
+dumps show which pool is busy.
+
 ## Interview check
 
 **Q: Why does my `@Async` method run synchronously?**

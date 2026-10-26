@@ -18,7 +18,7 @@ objectives:
 | **AOT and GraalVM native image** | `spring-boot-maven-plugin` `process-aot` evaluates conditions at build time and generates bean definitions as source. `native:compile` then builds a closed-world binary that starts in tens of ms. |
 | **Micrometer Observation** | One `Observation` API produces metrics and traces. Spring Cloud Sleuth is replaced by **Micrometer Tracing** (Brave or OpenTelemetry bridge). |
 | **`ProblemDetail` (RFC 7807/9457)** | `spring.mvc.problemdetails.enabled=true`; `ErrorResponse`, `ResponseStatusException` and `@ExceptionHandler` can return `application/problem+json`. |
-| **HTTP interface clients** | Declare `@HttpExchange` interfaces, backed by `RestClient` (Boot 3.2+) or `WebClient`. `RestTemplate` is in maintenance mode. |
+| **HTTP interface clients** | Declare `@HttpExchange` interfaces, backed by `RestClient` (Boot 3.2+) or `WebClient`. `RestTemplate` is deprecated from Spring Framework 7.1 (announced Sept 2025). |
 | **Removed or changed** | `WebSecurityConfigurerAdapter` gone (use a `SecurityFilterChain` bean), `spring.factories` for auto-config replaced by `AutoConfiguration.imports`, trailing-slash matching off by default, Hibernate 6 sequence naming. |
 
 ```java
@@ -48,7 +48,8 @@ BookClient bookClient(RestClient.Builder builder) {
 4. Print the banner and create the context. Initializers run, then **`contextPrepared`**. The primary sources are loaded,
    then **`contextLoaded`**.
 5. `refresh()`: invoke `BeanFactoryPostProcessor`s (component scan, auto-config import), register `BeanPostProcessor`s,
-   start the embedded web server, and instantiate the non-lazy singletons. Publish **`started`**.
+   create the embedded web server (`onRefresh`), instantiate the non-lazy singletons, then start the server listening
+   (`finishRefresh`, via the `WebServerStartStopLifecycle`). Publish **`started`**.
 6. Call the `ApplicationRunner` / `CommandLineRunner` beans, then publish **`ready`** (`ApplicationReadyEvent`; readiness
    goes to `ACCEPTING_TRAFFIC`). Any exception publishes **`failed`** instead.
 

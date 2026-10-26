@@ -152,6 +152,119 @@ public class Main {
 > and `management.endpoint.health.show-details=always`, and open `/actuator/health/liveness` and `/actuator/health/readiness`.
 > Add `server.shutdown=graceful`, start a slow request, stop the app with Ctrl+C and read the "Commencing graceful shutdown" log lines.
 
+## Exercise 2: a custom Micrometer counter
+
+Business metrics are added by injecting `MeterRegistry` and calling `registry.counter("orders.placed", "status", "ok", "region", "eu").increment()`.
+Model what the registry does: a meter is identified by **name plus tags**, so asking again with the same name and tags (in any order) must
+return the **same** `Counter`. `scrape()` prints Prometheus style: dots become underscores, counters get a `_total` suffix, tags are
+sorted by key, meters are sorted by id.
+
+```java exercise id=custom-meter
+import java.util.*;
+
+class Counter {
+    private double count;
+    void increment() { count += 1; }
+    double count() { return count; }
+}
+
+class MeterRegistry {
+    // meter id = name + sorted tags; one Counter per id
+    private final Map<String, Counter> meters = new TreeMap<>();
+
+    Counter counter(String name, String... tags) {
+        // TODO: sort the tag pairs by key, build id = name with '.'->'_' + "_total" + {k="v",...},
+        //       and return the existing Counter for that id or register a new one
+        return new Counter();
+    }
+
+    String scrape() {
+        StringBuilder sb = new StringBuilder();
+        for (Map.Entry<String, Counter> e : meters.entrySet()) sb.append(e.getKey()).append(' ').append(e.getValue().count()).append('\n');
+        return sb.toString().trim();
+    }
+}
+
+class OrderService {
+    private final MeterRegistry registry;
+    OrderService(MeterRegistry registry) { this.registry = registry; }
+    void place(String region, boolean paid) {
+        registry.counter("orders.placed", "status", paid ? "ok" : "declined", "region", region).increment();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        MeterRegistry registry = new MeterRegistry();
+        OrderService svc = new OrderService(registry);
+        svc.place("eu", true); svc.place("eu", true); svc.place("us", false); svc.place("eu", false);
+        System.out.println("same meter for same id: " + (registry.counter("orders.placed", "region", "eu", "status", "ok")
+                == registry.counter("orders.placed", "status", "ok", "region", "eu")));
+        System.out.println(registry.scrape());
+    }
+}
+```
+
+```text expect id=custom-meter
+same meter for same id: true
+orders_placed_total{region="eu",status="declined"} 1.0
+orders_placed_total{region="eu",status="ok"} 2.0
+orders_placed_total{region="us",status="declined"} 1.0
+```
+
+```java solution id=custom-meter
+import java.util.*;
+
+class Counter {
+    private double count;
+    void increment() { count += 1; }
+    double count() { return count; }
+}
+
+class MeterRegistry {
+    // meter id = name + sorted tags; one Counter per id
+    private final Map<String, Counter> meters = new TreeMap<>();
+
+    Counter counter(String name, String... tags) {
+        TreeMap<String, String> sorted = new TreeMap<>();
+        for (int i = 0; i < tags.length; i += 2) sorted.put(tags[i], tags[i + 1]);
+        StringJoiner labels = new StringJoiner(",", "{", "}");
+        for (Map.Entry<String, String> t : sorted.entrySet()) labels.add(t.getKey() + "=\"" + t.getValue() + "\"");
+        String id = name.replace('.', '_') + "_total" + (sorted.isEmpty() ? "" : labels.toString());
+        return meters.computeIfAbsent(id, k -> new Counter());
+    }
+
+    String scrape() {
+        StringBuilder sb = new StringBuilder();
+        for (Map.Entry<String, Counter> e : meters.entrySet()) sb.append(e.getKey()).append(' ').append(e.getValue().count()).append('\n');
+        return sb.toString().trim();
+    }
+}
+
+class OrderService {
+    private final MeterRegistry registry;
+    OrderService(MeterRegistry registry) { this.registry = registry; }
+    void place(String region, boolean paid) {
+        registry.counter("orders.placed", "status", paid ? "ok" : "declined", "region", region).increment();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        MeterRegistry registry = new MeterRegistry();
+        OrderService svc = new OrderService(registry);
+        svc.place("eu", true); svc.place("eu", true); svc.place("us", false); svc.place("eu", false);
+        System.out.println("same meter for same id: " + (registry.counter("orders.placed", "region", "eu", "status", "ok")
+                == registry.counter("orders.placed", "status", "ok", "region", "eu")));
+        System.out.println(registry.scrape());
+    }
+}
+```
+
+Keep tag values **bounded**: a tag such as `userId` or a raw URL creates one time series per value and can take down Prometheus.
+For latency use `Timer` (or `@Timed`/`@Observed` with the `ObservedAspect`), which records count, sum and max. Expose with
+`micrometer-registry-prometheus` and `management.endpoints.web.exposure.include=health,prometheus`.
+
 ## Interview check
 
 **Q: Liveness vs readiness?**

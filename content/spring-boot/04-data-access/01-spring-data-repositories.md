@@ -182,6 +182,100 @@ public class Main {
 > the lab's Javadoc, and run `mvn -Dtest=Lab03* test`. Watch the console: the generated `select` lists only two columns.
 > Then add `findByTitleContainingIgnoreCase` to `BookRepository` and compare its SQL with the `@Query` version.
 
+## Exercise 2: Pageable and Page metadata
+
+A controller method `findAll(Pageable pageable)` receives `?page=2&size=3&sort=year,desc`. Spring Data runs one query with
+`LIMIT/OFFSET` and, for a `Page`, a second `count` query; the result carries the metadata clients page with. Implement `findAll` with
+the real semantics: pages are **zero-based**, `size` is clamped to `spring.data.web.pageable.max-page-size` (default **2000**),
+`totalPages = ceil(total / size)`, a page past the end is **empty but keeps the totals**, and `last = !hasNext`. Sort by year
+descending and break ties by title so paging is stable (an unstable sort lets rows jump between pages).
+
+```java exercise id=page-request
+import java.util.*;
+
+record Book(String title, int year) {}
+
+record Page(List<String> content, int number, int size, long totalElements, int totalPages, boolean first, boolean last, boolean hasNext) {
+    public String toString() {
+        return "page=" + number + " size=" + size + " " + content + " total=" + totalElements + " pages=" + totalPages
+                + " first=" + first + " last=" + last + " hasNext=" + hasNext;
+    }
+}
+
+public class Main {
+    static final int MAX_PAGE_SIZE = 2000;   // spring.data.web.pageable.max-page-size default
+
+    // GET /api/books?page=<page>&size=<size>&sort=year,desc  (title asc breaks ties, so paging is stable)
+    static Page findAll(List<Book> table, int page, int size) {
+        // TODO: clamp size to MAX_PAGE_SIZE, sort (year desc, title asc), slice [page*size, page*size+size),
+        //       compute totalPages, first, hasNext and last = !hasNext
+        return new Page(List.of(), page, size, 0, 0, true, true, false);
+    }
+
+    public static void main(String[] args) {
+        List<Book> table = List.of(new Book("Emma", 1815), new Book("Dune", 1965), new Book("Neuromancer", 1984),
+                new Book("Hyperion", 1989), new Book("Snow Crash", 1992), new Book("Contact", 1985), new Book("Ubik", 1969));
+        System.out.println(findAll(table, 0, 3));
+        System.out.println(findAll(table, 2, 3));
+        System.out.println(findAll(table, 5, 3));
+        System.out.println(findAll(table, 0, 5000));
+    }
+}
+```
+
+```text expect id=page-request
+page=0 size=3 [Snow Crash(1992), Hyperion(1989), Contact(1985)] total=7 pages=3 first=true last=false hasNext=true
+page=2 size=3 [Emma(1815)] total=7 pages=3 first=false last=true hasNext=false
+page=5 size=3 [] total=7 pages=3 first=false last=true hasNext=false
+page=0 size=2000 [Snow Crash(1992), Hyperion(1989), Contact(1985), Neuromancer(1984), Ubik(1969), Dune(1965), Emma(1815)] total=7 pages=1 first=true last=true hasNext=false
+```
+
+```java solution id=page-request
+import java.util.*;
+
+record Book(String title, int year) {}
+
+record Page(List<String> content, int number, int size, long totalElements, int totalPages, boolean first, boolean last, boolean hasNext) {
+    public String toString() {
+        return "page=" + number + " size=" + size + " " + content + " total=" + totalElements + " pages=" + totalPages
+                + " first=" + first + " last=" + last + " hasNext=" + hasNext;
+    }
+}
+
+public class Main {
+    static final int MAX_PAGE_SIZE = 2000;   // spring.data.web.pageable.max-page-size default
+
+    // GET /api/books?page=<page>&size=<size>&sort=year,desc  (title asc breaks ties, so paging is stable)
+    static Page findAll(List<Book> table, int page, int size) {
+        int s = Math.min(size, MAX_PAGE_SIZE);
+        List<Book> sorted = new ArrayList<>(table);
+        sorted.sort(Comparator.comparingInt(Book::year).reversed().thenComparing(Book::title));
+        long total = sorted.size();
+        int from = (int) Math.min((long) page * s, total);
+        int to = (int) Math.min((long) from + s, total);
+        List<String> content = new ArrayList<>();
+        for (Book b : sorted.subList(from, to)) content.add(b.title() + "(" + b.year() + ")");
+        int totalPages = (int) Math.ceil((double) total / s);
+        boolean hasNext = page + 1 < totalPages;
+        return new Page(content, page, s, total, totalPages, page == 0, !hasNext, hasNext);
+    }
+
+    public static void main(String[] args) {
+        List<Book> table = List.of(new Book("Emma", 1815), new Book("Dune", 1965), new Book("Neuromancer", 1984),
+                new Book("Hyperion", 1989), new Book("Snow Crash", 1992), new Book("Contact", 1985), new Book("Ubik", 1969));
+        System.out.println(findAll(table, 0, 3));
+        System.out.println(findAll(table, 2, 3));
+        System.out.println(findAll(table, 5, 3));
+        System.out.println(findAll(table, 0, 5000));
+    }
+}
+```
+
+In a real controller this is `Page<BookDto> list(@PageableDefault(size = 20, sort = "year", direction = DESC) Pageable p)`.
+Return a DTO page (or Spring Data's `PagedModel`, which Spring Data 3.3+ produces with `@EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO)`)
+rather than the raw `PageImpl`, whose JSON shape is not a stable contract. For "infinite scroll" return a `Slice`: it fetches `size + 1` rows to
+know `hasNext` and skips the count query, which is expensive on large tables.
+
 ## Interview check
 
 **Q: Who implements a Spring Data repository interface?**
