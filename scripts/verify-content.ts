@@ -21,7 +21,9 @@ const ROOT = path.resolve(__dirname, "..");
 const CONTENT = path.join(ROOT, "content");
 const args = process.argv.slice(2);
 const verbose = args.includes("--verbose");
-const checkRunCells = args.includes("--run-cells");
+const dumpFile = args.find((a) => a.startsWith("--dump-run-cells="))?.slice(17);
+const checkRunCells = args.includes("--run-cells") || !!dumpFile;
+const dump: string[] = [];
 const warnings: string[] = [];
 const only = args.find((a) => a.startsWith("--only="))?.slice(7);
 const trackFilter = args.filter((a) => !a.startsWith("--"));
@@ -184,6 +186,21 @@ async function main() {
             const runtime = cell.runtime ?? runtimeForLang(cell.lang, track.runtime);
             try {
               const r = await execute(runtime, cell.code, runtime === track.runtime ? parsed.setup : undefined);
+              if (dumpFile) {
+                // Prose on either side of the cell, so a reviewer can check the text against the real output.
+                const at = parsed.segments.indexOf(cell);
+                const before = parsed.segments.slice(0, at).reverse().find((x) => x.type === "markdown");
+                const after = parsed.segments.slice(at + 1).find((x) => x.type === "markdown");
+                const text = (x: unknown) => (x && typeof x === "object" && "content" in x ? String((x as { content: string }).content) : "");
+                dump.push(
+                  `## ${lessonId} run#${ri + 1} (${runtime})`,
+                  "### Prose before", text(before).trim().slice(-700),
+                  "### Code", "```", cell.code.trim(), "```",
+                  "### Output", "```", (r.normalized ?? "").trim() + (r.stderr ? `
+STDERR: ${r.stderr}` : ""), "```",
+                  "### Prose after", text(after).trim().slice(0, 700), "",
+                );
+              }
               if (r.stderr) warnings.push(`${lessonId} run#${ri + 1} (${runtime}): ${r.stderr.split("\n")[0].slice(0, 160)}`);
             } catch (e) {
               warnings.push(`${lessonId} run#${ri + 1} (${runtime}): runner crashed: ${e instanceof Error ? e.message : e}`);
@@ -225,6 +242,7 @@ async function main() {
     const ids = [...roadmap.habits.map((h) => h.track), ...roadmap.phases.flatMap((ph) => ph.steps.map((st) => st.track))];
     for (const id of ids) if (id && !existsSync(path.join(CONTENT, id, "track.json"))) problems.push(`roadmap.json: unknown track "${id}"`);
   }
+  if (dumpFile) await fs.writeFile(dumpFile, dump.join("\n"));
   for (const p of problems) console.log(`PROBLEM ${p}`);
   for (const w of warnings) console.log(`WARN ${w}`);
   console.log(`\n${lessonsCount} lessons, ${exercises} exercises, ${outcomes.length - failed.length} passed, ${failed.length} failed, ${problems.length} structural problems${checkRunCells ? `, ${warnings.length} run-cell warnings` : ""}`);
