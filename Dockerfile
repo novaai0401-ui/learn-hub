@@ -7,7 +7,15 @@ RUN set -eux; \
     arch="$(dpkg --print-architecture)"; case "$arch" in amd64) n=x64 ;; arm64) n=arm64 ;; *) echo "unsupported arch $arch"; exit 1 ;; esac; \
     apt-get update; apt-get install -y --no-install-recommends ca-certificates curl xz-utils git; rm -rf /var/lib/apt/lists/*; \
     curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-${n}.tar.xz" | tar -xJ -C /usr/local --strip-components=1; \
-    node --version; npm --version
+    node --version; npm --version; \
+    # PowerShell 7 for PowerShell cells (Microsoft's apt repo publishes it for x86-64 Ubuntu).
+    if [ "$arch" = amd64 ]; then \
+      . /etc/os-release; \
+      curl -fsSL "https://packages.microsoft.com/config/ubuntu/${VERSION_ID}/packages-microsoft-prod.deb" -o /tmp/ms.deb; \
+      dpkg -i /tmp/ms.deb; rm /tmp/ms.deb; \
+      apt-get update; apt-get install -y --no-install-recommends powershell; rm -rf /var/lib/apt/lists/*; \
+      pwsh -NoLogo -NoProfile -Command '$PSVersionTable.PSVersion.ToString()'; \
+    fi
 
 WORKDIR /app
 

@@ -11,9 +11,11 @@
 //           --no-open    do not open the browser
 //           --prod       production build + `next start` (faster pages, no live reload)
 //           --prebuilt   with --prod: reuse an existing build instead of building again
+//           --lan        let phones and other devices on your network open LearnHub (code-running routes turn off)
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, rmSync, statSync } from "node:fs";
 import net from "node:net";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -24,7 +26,8 @@ const isWin = process.platform === "win32";
 const APP_PORT = Number(process.env.PORT ?? 3000);
 const LAB_PORT = 8080;
 // 127.0.0.1 keeps LearnHub private to this computer; the Docker image sets 0.0.0.0 and maps the port to the host loopback.
-const HOST = process.env.LEARNHUB_HOST || "127.0.0.1";
+const LAN = args.has("--lan");
+const HOST = LAN ? "0.0.0.0" : process.env.LEARNHUB_HOST || "127.0.0.1";
 
 // On Windows, npm/npx/mvn are .cmd shims that need a shell; pass one command line (all arguments here are fixed).
 const viaShell = (cmd, argv) => (isWin ? [`${cmd} ${argv.join(" ")}`, []] : [cmd, argv]);
@@ -70,7 +73,7 @@ function openBrowser(url) {
 const children = [];
 function run(name, cmd, argv, cwd, tint) {
   // LEARNHUB_LOCAL_EXEC lets bash/Docker/kubectl cells run; it is safe because the server listens on 127.0.0.1 only.
-  const child = spawn(...viaShell(cmd, argv), { cwd, shell: isWin, detached: !isWin, env: { ...process.env, FORCE_COLOR: "1", LEARNHUB_LOCAL_EXEC: "1" } });
+  const child = spawn(...viaShell(cmd, argv), { cwd, shell: isWin, detached: !isWin, env: { ...process.env, FORCE_COLOR: "1", LEARNHUB_LOCAL_EXEC: "1", ...(LAN ? { LEARNHUB_LAN: "1" } : {}) } });
   const tag = color(tint, `[${name}]`);
   const pipe = (stream, out) => {
     let buf = "";
@@ -180,6 +183,11 @@ if (await waitFor(`http://127.0.0.1:${APP_PORT}`, 180_000)) {
   say(`Roadmap:             ${appUrl}/roadmap`);
   say(`Your notes:          ${appUrl}/notes`);
   if (lab) say(`Spring workbench:    http://localhost:${LAB_PORT}/books  (starting; ready in about 30 s)`);
+  if (LAN) {
+    const ips = Object.values(os.networkInterfaces()).flat().filter((i) => i && i.family === "IPv4" && !i.internal).map((i) => i.address);
+    for (const ip of ips) say(`On your phone:       http://${ip}:${APP_PORT}`);
+    warn("Network mode: lessons, notes and in-browser runtimes work from other devices; Java, bash, PowerShell, Gradle, Docker and kubectl cells are off.");
+  }
   say("Press Ctrl+C to stop everything.");
   console.log();
   if (!args.has("--no-open")) openBrowser(appUrl);

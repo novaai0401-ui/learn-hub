@@ -6,6 +6,9 @@ import "server-only";
  * that arrive through a non-loopback host name. `npm start` also binds the server to 127.0.0.1.
  */
 export function isLocalRequest(req: Request): boolean {
+  // `npm start -- --lan` opens LearnHub to the network. Headers can be forged by any device there, so in that
+  // mode routes that run code on this computer stay off entirely; browser runtimes are unaffected.
+  if (process.env.LEARNHUB_LAN === "1") return false;
   const host = (req.headers.get("host") ?? "").toLowerCase();
   const hostname = host.startsWith("[") ? host.slice(0, host.indexOf("]") + 1) : host.split(":")[0];
   if (!["localhost", "127.0.0.1", "[::1]"].includes(hostname)) return false;

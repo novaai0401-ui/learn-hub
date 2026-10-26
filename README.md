@@ -26,10 +26,16 @@ That one command:
 4. opens your browser when LearnHub is ready.
 
 Press **Ctrl+C** once to stop everything; it ends the child processes too, so no server is left running.
-Options: `npm start -- --no-lab` (skip the workbench), `--no-open`, `--prod` (production build, faster pages).
+Options: `npm start -- --no-lab` (skip the workbench), `--no-open`, `--prod` (production build, faster pages),
+`--lan` (open LearnHub to phones and other devices on your network; see below).
 
 LearnHub listens on `127.0.0.1` only, because it can run code on this computer. `npm run dev` still works for
 editing the app, but bash, PowerShell, Gradle, Docker and Kubernetes cells are switched on only by `npm start`.
+
+**On your phone:** `npm start -- --lan` prints a network address to open on any device on the same Wi-Fi. Lessons,
+notes and everything that runs in the browser (Python, JavaScript, TypeScript, SQL, MongoDB, Redis, React previews)
+work there. Java, bash, PowerShell, Gradle, Docker and kubectl cells are switched off in this mode, because any device
+on the network could otherwise send commands to this computer.
 
 ### No Node or Java installed? Use Docker
 
@@ -37,8 +43,9 @@ editing the app, but bash, PowerShell, Gradle, Docker and Kubernetes cells are s
 docker compose up --build
 ```
 
-The image bundles Node 24, JDK 21 and Maven 3.9 and serves the same two URLs. Your notes stay in `notes/`.
-Inside the container, Docker and kubectl cells are not available; use `npm start` on the host for those.
+The image bundles Node 24, JDK 21, Maven 3.9 and PowerShell 7 (x86-64) and serves the same two URLs. Your notes stay
+in `notes/`. Gradle is downloaded inside the container on first use. Docker and kubectl cells are not available inside
+the container; use `npm start` on the host for those.
 
 ## The sandbox: edit and run anything
 
@@ -56,7 +63,7 @@ hover them. The **Sandbox** page in the top menu is a free scratchpad for every 
 | PowerShell | PowerShell 7 (`pwsh`) if installed, otherwise Windows PowerShell |
 | Gradle | build scripts (Kotlin DSL or Groovy); `// gradle: <tasks>` picks the tasks. Gradle is downloaded once if it is not installed |
 | Dockerfile | `docker build` (start Docker Desktop first) |
-| Kubernetes YAML | `kubectl apply` into the `learnhub` namespace when a cluster is reachable (for example Docker Desktop's Kubernetes); otherwise an offline check |
+| Kubernetes YAML | `kubectl apply` into the `learnhub` namespace when a cluster is reachable; otherwise an offline check. To get a cluster, turn on Docker Desktop's Kubernetes (Settings → Kubernetes → Enable Kubernetes) |
 
 Optional: a self-hosted Piston for shared deployments — `docker run -p 2000:2000 ghcr.io/engineer-man/piston`
 and `PISTON_URL=http://localhost:2000/api/v2` (plain Java only).
