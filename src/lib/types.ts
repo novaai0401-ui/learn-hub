@@ -9,7 +9,11 @@ export type RuntimeId =
   | "mysql"
   | "postgres"
   | "mongo"
-  | "redis";
+  | "redis"
+  /** TSX/JSX, HTML and CSS rendered in a sandboxed frame. */
+  | "preview"
+  /** bash, Dockerfile and Kubernetes YAML executed on the learner's own machine. */
+  | "shell";
 
 export type TrackKind = "foundations" | "language" | "frontend" | "framework" | "database" | "platform" | "career";
 
@@ -99,6 +103,8 @@ export interface RunResult {
   durationMs: number;
   /** Normalized text used for exercise checking. */
   normalized: string;
+  /** For the preview runtime: a full HTML document shown in a sandboxed iframe. */
+  previewHtml?: string;
 }
 
 export interface Runner {
@@ -109,7 +115,7 @@ export interface Runner {
   /** Load wasm / workers. Idempotent. */
   init(onStatus?: (msg: string) => void): Promise<void>;
   /** Execute code. `setup` runs first (DB seeds) against a fresh state when provided. */
-  run(code: string, opts?: { setup?: string }): Promise<RunResult>;
+  run(code: string, opts?: { setup?: string; lang?: string; key?: string }): Promise<RunResult>;
   /** Drop all state (tables, variables). */
   reset(): Promise<void>;
 }

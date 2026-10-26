@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef } from "react";
 import Link from "next/link";
 import type { Lesson } from "@/lib/types";
 import { lessonKey, useProgress } from "@/lib/progress";
-import { runtimeForLang } from "@/runners/registry";
+import { isEditableLang, runtimeForLang } from "@/runners/registry";
 import CodeCell from "./CodeCell";
 import LessonNotes from "./LessonNotes";
 import Markdown from "./Markdown";
@@ -64,12 +64,13 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
             lang={seg.lang}
             initialCode={seg.code}
             mode={seg.mode === "exercise" ? "exercise" : seg.mode === "run" ? "run" : "static"}
-            storageKey={seg.mode === "static" ? undefined : key}
+            storageKey={key}
             setup={runtime === lesson.track.runtime ? lesson.setup : undefined}
             expected={seg.id ? lesson.expectations[seg.id] : undefined}
             solution={seg.id ? lesson.solutions[seg.id] : undefined}
             passed={!!progress.passed[key]}
             onPass={seg.id ? () => onPass(seg.id!) : undefined}
+            editable={seg.mode === "static" && isEditableLang(seg.lang)}
           />
         );
       })}

@@ -39,7 +39,7 @@ async function init(onStatus?: (m: string) => void) {
 export const pythonRunner: Runner = {
   id: "python",
   label: "Python 3.12",
-  note: "Runs fully in your browser via Pyodide (CPython compiled to WebAssembly). The standard library works; input() is not supported.",
+  note: "Runs fully in your browser via Pyodide (CPython compiled to WebAssembly). The standard library works, and imported packages that Pyodide ships (numpy, pandas, scipy, matplotlib, requests and many more) load automatically on first use; input() is not supported.",
   init,
   async run(code, opts) {
     await init();
@@ -49,6 +49,8 @@ export const pythonRunner: Runner = {
     pyodide.setStderr({ batched: (s: string) => (err += s + "\n") });
     const started = performance.now();
     try {
+      // Fetch any Pyodide-packaged libraries the code imports (numpy, pandas, scipy, requests, pydantic, …).
+      await pyodide.loadPackagesFromImports(`${opts?.setup ?? ""}\n${code}`, { messageCallback: () => {} });
       if (opts?.setup) await pyodide.runPythonAsync(opts.setup);
       await pyodide.runPythonAsync(code);
     } catch (e: unknown) {

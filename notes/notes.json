@@ -14,6 +14,20 @@
       "note": "",
       "createdAt": 1793012423154,
       "updatedAt": 1793012439656
+    },
+    {
+      "id": "n_mvp7c53k_cx5zp5",
+      "lesson": "design-principles/01-orientation/01-what-and-why",
+      "lessonTitle": "What design principles and patterns are",
+      "trackTitle": "Design Principles & Patterns",
+      "style": "pink",
+      "quote": "Prerequisites: comfortable TypeScript (interfaces, classes, generics, unions) and basic React.\nCells run TypeScript with types stripped (no type checker), so exercises check behaviour through\nconsole.log. Where a Java interviewer might ask, a static Java snippet is shown alongside.",
+      "prefix": "ns.\nHow the track is organised\n\n",
+      "suffix": "\nExercise: isolate what varies\ns",
+      "section": "How the track is organised",
+      "note": "",
+      "createdAt": 1793015840720,
+      "updatedAt": 1793015840778
     }
   ]
 }

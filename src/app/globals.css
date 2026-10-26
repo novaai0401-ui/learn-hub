@@ -257,3 +257,12 @@ code, pre, .cm-editor { font-family: var(--mono); }
 .notes-card .nc-meta { margin-top: 6px; display: flex; gap: 12px; align-items: center; font-size: 12px; color: var(--fg-3); flex-wrap: wrap; }
 .notes-card .nc-meta button { background: none; border: 0; color: var(--fg-3); cursor: pointer; font-size: 12px; padding: 0; }
 .notes-card .nc-meta button:hover { color: #f87171; }
+
+/* Read-only blocks that can be opened in an editor, and live previews */
+.cell-static-wrap { position: relative; }
+.cell-static-wrap .cell-open { position: absolute; top: 8px; right: 8px; opacity: 0; transition: opacity .15s; font-size: 12px; padding: 3px 8px; background: var(--bg-2); }
+.cell-static-wrap:hover .cell-open, .cell-static-wrap .cell-open:focus-visible { opacity: 1; }
+@media (hover: none) { .cell-static-wrap .cell-open { opacity: 1; } }
+.preview-frame { width: 100%; border: 1px solid var(--line); border-radius: 8px; background: #fff; display: block; margin: 4px 0 8px; }
+.runtime-tabs button { border: 1px solid var(--line); padding: 5px 12px; border-radius: 999px; color: var(--fg-2); font-size: 13px; background: none; cursor: pointer; }
+.runtime-tabs button.active { background: var(--accent); color: #0b0d12; border-color: var(--accent); font-weight: 600; }

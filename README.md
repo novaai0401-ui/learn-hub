@@ -12,18 +12,54 @@ and the `content/` folder is the single source of truth for all of it.
 | Java frameworks | Spring Boot, Hibernate & JPA, JSP & Servlets | plain-Java mechanisms + PostgreSQL cells; real apps in `workbench/spring-lab` |
 | Databases | PostgreSQL, MySQL, MongoDB, Redis | PGlite (real Postgres) · sql.js (SQLite engine, MySQL dialect notes) · mingo-backed mongosh emulator · redis-cli emulator |
 
-## Setup
+## Run everything with one command
 
 ```bash
-npm install
-npm run dev          # http://localhost:3000
+npm start
 ```
 
-Requirements: Node 20+. For the Java track, a JDK 21+ on the machine running the dev server
-(`java`/`javac` on PATH, or `JAVA_HOME` set). Everything else runs entirely in the browser.
+That one command:
+
+1. checks Node 20+, a JDK 21+ (Java, Spring, Hibernate and JSP cells) and Maven 3.9+ (the Spring workbench), and says what is missing;
+2. installs npm dependencies the first time;
+3. starts LearnHub at http://localhost:3000 and the Spring workbench at http://localhost:8080/books;
+4. opens your browser when LearnHub is ready.
+
+Press **Ctrl+C** once to stop everything; it ends the child processes too, so no server is left running.
+Options: `npm start -- --no-lab` (skip the workbench), `--no-open`, `--prod` (production build, faster pages).
+
+LearnHub listens on `127.0.0.1` only, because it can run code on this computer. `npm run dev` still works for
+editing the app, but bash, PowerShell, Gradle, Docker and Kubernetes cells are switched on only by `npm start`.
+
+### No Node or Java installed? Use Docker
+
+```bash
+docker compose up --build
+```
+
+The image bundles Node 24, JDK 21 and Maven 3.9 and serves the same two URLs. Your notes stay in `notes/`.
+Inside the container, Docker and kubectl cells are not available; use `npm start` on the host for those.
+
+## The sandbox: edit and run anything
+
+Every code block is a sandbox. Runnable blocks have **Run**; read-only examples show **Edit & run** when you
+hover them. The **Sandbox** page in the top menu is a free scratchpad for every runtime.
+
+| Code | Where it runs |
+|---|---|
+| Python | Pyodide in the browser; `import numpy`, `pandas`, `scipy` and other Pyodide packages load automatically |
+| JavaScript, TypeScript | a Web Worker in the browser |
+| Java | your JDK. Cells that import Spring, Hibernate/JPA, H2, Jackson, JUnit or Mockito compile against the workbench's Maven classpath (resolved once, then cached) |
+| SQL (SQLite, MySQL dialect, PostgreSQL), MongoDB, Redis | in the browser (sql.js, PGlite, emulators) |
+| React (TSX/JSX), HTML, CSS | a live preview in a sandboxed frame; React 19 and Babel load from a CDN |
+| bash | Git Bash (Windows) or bash, in a scratch folder per lesson |
+| PowerShell | PowerShell 7 (`pwsh`) if installed, otherwise Windows PowerShell |
+| Gradle | build scripts (Kotlin DSL or Groovy); `// gradle: <tasks>` picks the tasks. Gradle is downloaded once if it is not installed |
+| Dockerfile | `docker build` (start Docker Desktop first) |
+| Kubernetes YAML | `kubectl apply` into the `learnhub` namespace when a cluster is reachable (for example Docker Desktop's Kubernetes); otherwise an offline check |
 
 Optional: a self-hosted Piston for shared deployments — `docker run -p 2000:2000 ghcr.io/engineer-man/piston`
-and `PISTON_URL=http://localhost:2000/api/v2`.
+and `PISTON_URL=http://localhost:2000/api/v2` (plain Java only).
 
 ## Highlights and notes
 

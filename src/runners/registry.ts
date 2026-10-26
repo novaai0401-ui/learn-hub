@@ -32,6 +32,10 @@ async function load(id: RuntimeId): Promise<Runner> {
       return (await import("./mongo")).mongoRunner;
     case "redis":
       return (await import("./redis")).redisRunner;
+    case "preview":
+      return (await import("./preview")).previewRunner;
+    case "shell":
+      return (await import("./shell")).shellRunner;
   }
 }
 
@@ -45,6 +49,8 @@ export const RUNTIME_LABELS: Record<RuntimeId, string> = {
   postgres: "PostgreSQL",
   mongo: "MongoDB",
   redis: "Redis",
+  preview: "Live preview",
+  shell: "Your machine",
 };
 
 export const ALL_RUNTIMES: RuntimeId[] = [
@@ -57,6 +63,8 @@ export const ALL_RUNTIMES: RuntimeId[] = [
   "postgres",
   "mongo",
   "redis",
+  "preview",
+  "shell",
 ];
 
 /** Map a fence language to the runtime that executes it. */
@@ -80,7 +88,31 @@ export function runtimeForLang(lang: string, fallback: RuntimeId): RuntimeId {
       return "mongo";
     case "redis":
       return "redis";
+    case "tsx":
+    case "jsx":
+    case "html":
+    case "css":
+      return "preview";
+    case "bash":
+    case "sh":
+    case "shell":
+    case "dockerfile":
+    case "yaml":
+    case "yml":
+    case "powershell":
+    case "ps1":
+    case "pwsh":
+    case "gradle":
+    case "gradle-kts":
+      return "shell";
     default:
       return fallback;
   }
+}
+
+const EDITABLE = new Set(["py", "python", "js", "javascript", "ts", "typescript", "java", "sql", "mongo", "mongodb", "redis", "tsx", "jsx", "html", "css", "bash", "sh", "shell", "dockerfile", "yaml", "yml", "powershell", "ps1", "pwsh", "gradle", "gradle-kts"]);
+
+/** Whether a read-only block in this language can be opened for editing and run. */
+export function isEditableLang(lang: string): boolean {
+  return EDITABLE.has(lang);
 }

@@ -7,7 +7,7 @@ import net from "node:net";
 const port = Number(process.env.PORT ?? 3000);
 
 const inUse = await new Promise((resolve) => {
-  const socket = net.connect({ port, host: "localhost" });
+  const socket = net.connect({ port, host: "127.0.0.1" });
   socket.once("connect", () => {
     socket.destroy();
     resolve(true);

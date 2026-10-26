@@ -1,0 +1,19 @@
+# One command for a machine with only Docker installed:
+#   docker compose up --build
+# LearnHub:          http://localhost:3000
+# Spring workbench:  http://localhost:8080/books
+services:
+  learnhub:
+    build: .
+    image: learnhub:local
+    ports:
+      # Bound to the host's loopback so only this computer can reach the app (it can run code).
+      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:8080:8080"
+    environment:
+      # Lets bash cells run inside the container. Docker and kubectl cells need `npm start` on the host.
+      LEARNHUB_LOCAL_EXEC: "1"
+    volumes:
+      # Notes live in the project folder, so they survive rebuilds and get committed with the repo.
+      - ./notes:/app/notes
+    restart: unless-stopped

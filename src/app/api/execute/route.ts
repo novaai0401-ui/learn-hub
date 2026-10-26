@@ -3,6 +3,8 @@ import { spawn } from "node:child_process";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { existsSync, statSync } from "node:fs";
+import { isLocalRequest } from "@/lib/localGuard";
 
 /**
  * Java execution for the browser.
@@ -17,7 +19,33 @@ const PISTON_URL = process.env.PISTON_URL;
 const COMPILE_TIMEOUT_MS = 20_000;
 const RUN_TIMEOUT_MS = 8_000;
 
+// Cells that import these use the Spring workbench's dependencies (Spring Boot, Hibernate, H2, Jackson, JUnit…).
+const LIBRARY_IMPORT = /^\s*import\s+(?:static\s+)?(?:org\.springframework|org\.hibernate|jakarta\.|javax\.persistence|org\.h2|com\.fasterxml|org\.junit|org\.assertj|org\.mockito|lombok|org\.slf4j)/m;
+const LAB = path.join(process.cwd(), "workbench", "spring-lab");
+const CP_CACHE = path.join(LAB, "target", "sandbox-classpath.txt");
+let cpPromise: Promise<string> | null = null;
+
+/** Resolves the workbench's Maven classpath once, re-running only when pom.xml changes. */
+function libraryClasspath(): Promise<string> {
+  const fresh = existsSync(CP_CACHE) && statSync(CP_CACHE).mtimeMs > statSync(path.join(LAB, "pom.xml")).mtimeMs;
+  if (fresh) return fs.readFile(CP_CACHE, "utf8").then((s) => s.trim());
+  cpPromise ??= (async () => {
+    const mvn = process.platform === "win32" ? "mvn.cmd" : "mvn";
+    // shell is needed for mvn.cmd on Windows, so quote the path: the project folder may contain spaces.
+    const r = await exec(mvn, ["-q", "dependency:build-classpath", `"-Dmdep.outputFile=${CP_CACHE}"`], LAB, 300_000, true);
+    if (r.code !== 0) console.error("[learnhub] maven classpath failed:", r.stdout, r.stderr);
+    cpPromise = null;
+    if (r.code !== 0) throw new Error(`Could not resolve the Spring/Hibernate dependencies with Maven:
+${(r.stdout + r.stderr).slice(-1500)}`);
+    return (await fs.readFile(CP_CACHE, "utf8")).trim();
+  })();
+  return cpPromise;
+}
+
 export async function POST(req: Request) {
+  if (!isLocalRequest(req)) {
+    return NextResponse.json({ error: "Rejected: Java runs only for LearnHub pages opened on this computer." }, { status: 403 });
+  }
   let body: { language?: string; code?: string };
   try {
     body = await req.json();
@@ -33,9 +61,10 @@ export async function POST(req: Request) {
 
   const m = /public\s+(?:final\s+)?class\s+([A-Za-z_$][\w$]*)/.exec(body.code);
   const className = m?.[1] ?? "Main";
+  const usesLibraries = LIBRARY_IMPORT.test(body.code);
 
-  if (PISTON_URL) return runOnPiston(body.code, className);
-  return runLocally(body.code, className);
+  if (PISTON_URL && !usesLibraries) return runOnPiston(body.code, className);
+  return runLocally(body.code, className, usesLibraries);
 }
 
 function bin(name: string) {
@@ -44,12 +73,12 @@ function bin(name: string) {
   return home ? path.join(home, "bin", exe) : name;
 }
 
-function exec(cmd: string, args: string[], cwd: string, timeoutMs: number) {
+function exec(cmd: string, args: string[], cwd: string, timeoutMs: number, shell = false) {
   return new Promise<{ code: number | null; stdout: string; stderr: string; timedOut: boolean }>((resolve) => {
     let stdout = "";
     let stderr = "";
     let timedOut = false;
-    const child = spawn(cmd, args, { cwd, windowsHide: true });
+    const child = spawn(cmd, args, { cwd, windowsHide: true, shell });
     const t = setTimeout(() => {
       timedOut = true;
       child.kill();
@@ -67,11 +96,29 @@ function exec(cmd: string, args: string[], cwd: string, timeoutMs: number) {
   });
 }
 
-async function runLocally(code: string, className: string) {
+async function runLocally(code: string, className: string, usesLibraries: boolean) {
   const dir = await fs.mkdtemp(path.join(os.tmpdir(), "learnhub-java-"));
   try {
+    let deps = "";
+    if (usesLibraries) {
+      try {
+        deps = await libraryClasspath();
+      } catch (e) {
+        return NextResponse.json({ stdout: "", stderr: e instanceof Error ? e.message : String(e) });
+      }
+    }
+    // Library cells target Java 21: Spring and Hibernate read class files with ASM, which lags the newest JDKs.
+    const pkg = /^\s*package\s+([\w.]+)\s*;/m.exec(code)?.[1];
+    const mainClass = pkg ? `${pkg}.${className}` : className;
+    const out = path.join(dir, "out");
+    const cp = deps ? `${out}${path.delimiter}${deps}` : out;
     await fs.writeFile(path.join(dir, `${className}.java`), code, "utf8");
-    const c = await exec(bin("javac"), ["-encoding", "UTF-8", `${className}.java`], dir, COMPILE_TIMEOUT_MS);
+    const c = await exec(
+      bin("javac"),
+      ["-encoding", "UTF-8", "-parameters", "-d", out, ...(deps ? ["--release", "21", "-cp", deps] : []), `${className}.java`],
+      dir,
+      usesLibraries ? 60_000 : COMPILE_TIMEOUT_MS
+    );
     if (c.code === -1) {
       return NextResponse.json(
         {
@@ -84,13 +131,14 @@ async function runLocally(code: string, className: string) {
     if (c.timedOut) return NextResponse.json({ stdout: "", stderr: "Compilation timed out" });
     if (c.code !== 0) return NextResponse.json({ stdout: "", stderr: c.stderr || c.stdout || "Compilation failed" });
 
+    const limit = usesLibraries ? 45_000 : RUN_TIMEOUT_MS;
     const r = await exec(
       bin("java"),
-      ["-Xmx256m", "-Djava.security.manager=disallow", "-cp", dir, className],
+      [usesLibraries ? "-Xmx768m" : "-Xmx256m", "-Djava.security.manager=disallow", "-cp", cp, mainClass],
       dir,
-      RUN_TIMEOUT_MS
+      limit
     );
-    const stderr = [r.stderr.trim(), r.timedOut ? `Killed: exceeded ${RUN_TIMEOUT_MS / 1000}s time limit` : ""]
+    const stderr = [r.stderr.trim(), r.timedOut ? `Killed: exceeded ${limit / 1000}s time limit` : ""]
       .filter(Boolean)
       .join("\n");
     return NextResponse.json({ stdout: r.stdout.replace(/\r\n/g, "\n"), stderr });

@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/">Tracks</Link>
             <Link href="/roadmap">Roadmap</Link>
             <Link href="/notes">Notes</Link>
-            <Link href="/playground/python">Playground</Link>
+            <Link href="/playground/python">Sandbox</Link>
             <Link href="/about">How it works</Link>
           </nav>
         </header>

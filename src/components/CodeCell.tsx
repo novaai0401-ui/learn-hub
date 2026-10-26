@@ -24,6 +24,8 @@ export interface CodeCellProps {
   solution?: string;
   passed?: boolean;
   onPass?: () => void;
+  /** For read-only blocks: offer "Edit & run" so any example can be changed and executed. */
+  editable?: boolean;
 }
 
 function langExtension(lang: string, runtime: RuntimeId): Extension[] {
@@ -46,6 +48,10 @@ function langExtension(lang: string, runtime: RuntimeId): Extension[] {
       return [javascript()];
     case "redis":
       return [];
+    case "preview":
+      return lang === "html" || lang === "css" ? [] : [javascript({ jsx: true, typescript: true })];
+    case "shell":
+      return [];
     default:
       return lang ? [javascript()] : [];
   }
@@ -54,7 +60,9 @@ function langExtension(lang: string, runtime: RuntimeId): Extension[] {
 type Status = { kind: "idle" } | { kind: "loading"; msg: string } | { kind: "running" } | { kind: "done"; result: RunResult; verdict?: "pass" | "fail" } | { kind: "error"; msg: string };
 
 export default function CodeCell(props: CodeCellProps) {
-  const { runtime, lang, initialCode, mode, storageKey, setup, expected, solution, passed, onPass } = props;
+  const { runtime, lang, initialCode, storageKey, setup, expected, solution, passed, onPass, editable } = props;
+  const [opened, setOpened] = useState(false);
+  const mode = props.mode === "static" && opened ? "run" : props.mode;
   const [code, setCode] = useState(initialCode);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [showSolution, setShowSolution] = useState(false);
@@ -87,7 +95,7 @@ export default function CodeCell(props: CodeCellProps) {
       setStatus({ kind: "running" });
       // Exercises are graded against freshly seeded state, so earlier cells' mutations cannot skew the check.
       if (mode === "exercise") await runner.reset();
-      const result = await runner.run(code, { setup });
+      const result = await runner.run(code, { setup, lang, key: storageKey?.replace(/#.*$/, "") });
       let verdict: "pass" | "fail" | undefined;
       if (mode === "exercise" && expected !== undefined) {
         verdict = result.normalized === normalizeOutput(expected) && !result.stderr ? "pass" : "fail";
@@ -99,7 +107,7 @@ export default function CodeCell(props: CodeCellProps) {
     } finally {
       runningRef.current = false;
     }
-  }, [runtime, code, setup, mode, expected, onPass]);
+  }, [runtime, code, setup, mode, expected, onPass, lang, storageKey]);
 
   const reset = useCallback(async () => {
     setCode(initialCode);
@@ -125,9 +133,16 @@ export default function CodeCell(props: CodeCellProps) {
 
   if (mode === "static") {
     return (
-      <pre className="cell-static">
-        <code>{initialCode}</code>
-      </pre>
+      <div className="cell-static-wrap">
+        <pre className="cell-static">
+          <code>{initialCode}</code>
+        </pre>
+        {editable && (
+          <button className="btn-ghost cell-open" type="button" onClick={() => setOpened(true)} title={`Open in an editor and run with ${RUNTIME_LABELS[runtime]}`}>
+            Edit &amp; run ▸
+          </button>
+        )}
+      </div>
     );
   }
 
@@ -196,7 +211,7 @@ function Output({ status, expected }: { status: Status; expected?: string }) {
   if (status.kind === "error") return <div className="cell-output cell-output-err">Runtime error: {status.msg}</div>;
 
   const { result, verdict } = status;
-  const empty = !result.stdout && !result.stderr && result.tables.length === 0;
+  const empty = !result.stdout && !result.stderr && result.tables.length === 0 && !result.previewHtml;
   return (
     <div className="cell-output">
       {verdict === "pass" && <div className="verdict verdict-pass">✓ Correct! Output matches the expected result.</div>}
@@ -211,6 +226,7 @@ function Output({ status, expected }: { status: Status; expected?: string }) {
           )}
         </div>
       )}
+      {result.previewHtml && <PreviewFrame html={result.previewHtml} />}
       {result.stdout && <pre className="out-stdout">{result.stdout}</pre>}
       {result.tables.map((t, i) => (
         <div className="out-table-wrap" key={i}>
@@ -245,6 +261,20 @@ function Output({ status, expected }: { status: Status; expected?: string }) {
       <div className="out-meta">{result.durationMs.toFixed(0)} ms</div>
     </div>
   );
+}
+
+/** Sandboxed preview: scripts run, but with no access to LearnHub's origin, storage or cookies. */
+function PreviewFrame({ html }: { html: string }) {
+  const ref = useRef<HTMLIFrameElement>(null);
+  const [height, setHeight] = useState(160);
+  useEffect(() => {
+    const onMsg = (e: MessageEvent) => {
+      if (e.source === ref.current?.contentWindow && typeof e.data?.lhPreviewHeight === "number") setHeight(Math.min(Math.max(e.data.lhPreviewHeight, 60), 900));
+    };
+    window.addEventListener("message", onMsg);
+    return () => window.removeEventListener("message", onMsg);
+  }, []);
+  return <iframe ref={ref} className="preview-frame" title="Preview" sandbox="allow-scripts allow-forms allow-modals" srcDoc={html} style={{ height }} />;
 }
 
 function Spinner() {
