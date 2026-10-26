@@ -31,6 +31,7 @@ Each new track has a researched checklist in `audit/topics/<track>.md` and an au
 | CI/CD with Harness & Tekton (`cicd`) | 42 | 45 | 36/36 | 24/24 | 20/20 | 18/18 | 2 |
 | Apache Kafka (`kafka`) | 37 | 39 | 25/25 | 21/21 | 20/20 | 13/13 | 3 |
 | Engineering Leadership & Interview Craft (`leadership`) | 48 | 50 | 24/24 | 20/20 | 20/20 | 16/16 | 2 + prose check |
+| FastAPI (`fastapi`) | 46 | 51 | 27/27 | 21/21 | 20/20 | 15/15 | 2 |
 
 ## Original tracks
 

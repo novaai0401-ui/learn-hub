@@ -1,0 +1,1 @@
+{"title":"FastAPI","kind":"framework","runtime":"python","description":"Building production Python APIs with FastAPI: routing, Pydantic v2 models and validation, dependency injection, async, security and OAuth2/JWT, databases with SQLAlchemy/SQLModel, testing, background work, WebSockets, performance and deployment.","order":8,"accent":"emerald"}

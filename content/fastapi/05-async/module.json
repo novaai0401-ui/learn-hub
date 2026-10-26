@@ -1,0 +1,1 @@
+{"title":"Async and lifespan","description":"async def vs def and the thread pool, blocking pitfalls, concurrency patterns and lifespan events."}
