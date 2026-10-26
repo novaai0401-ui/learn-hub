@@ -6,6 +6,7 @@
     "predev": "node scripts/predev.mjs",
     "dev": "next dev",
     "build": "next build",
+    "build:check": "node -e \"process.env.NEXT_DIST_DIR='.next-check';require('child_process').execSync('npx next build',{stdio:'inherit',env:process.env})\"",
     "start": "next start",
     "lint": "eslint",
     "verify:content": "tsx scripts/verify-content.ts"

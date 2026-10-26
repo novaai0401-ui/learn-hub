@@ -34,13 +34,25 @@ Each new track has a researched checklist in `audit/topics/<track>.md` and an au
 
 ## Original tracks
 
-The audit history for these is in `audit/coverage-audit-v1.md` (v1) and `audit/coverage-audit.md` (v2 and v3). These tracks were graded on core, senior and top-20 only. A hands-on score was not part of their scoring.
+Core, senior and top-20 history is in `audit/coverage-audit-v1.md` (v1) and `audit/coverage-audit.md` (v2 and v3).
 
-| Track | Core | Senior | Top-20 |
-|---|---|---|---|
-| Python, JavaScript, TypeScript, Java, Spring Boot, JSP & Servlets, PostgreSQL, MongoDB, Redis | 100% | 100% | 100% |
-| MySQL | 100% | 100% | 100% (after v3) |
-| Hibernate & JPA | 100% | 100% | 100% (after v3) |
+A finishing audit then ran four checks on each original track: hands-on scoring, example cells checked against their prose, hand-checked expected outputs, and fact checks. Each track's report is in `audit/tracks/<track>.md`.
+
+| Track | Lessons | Exercises | Core | Senior | Top-20 | Hands-on (first → final) |
+|---|---|---|---|---|---|---|
+| Python (`python`) | 62 | 144 | 100% | 100% | 100% | 64% → 14/14 |
+| JavaScript (`javascript`) | 51 | 106 | 100% | 100% | 100% | 73% → 15/15 |
+| TypeScript (`typescript`) | 41 | 81 | 100% | 100% | 100% | 69% → 13/13 |
+| Java (`java`) | 48 | 76 | 100% | 100% | 100% | 53% → 15/15 |
+| Spring Boot (`spring-boot`) | 37 | 52 | 100% | 100% | 100% | 60% → 15/15 |
+| Hibernate & JPA (`hibernate-jpa`) | 36 | 61 | 100% | 100% | 100% | 69% → 13/13 |
+| JSP & Servlets (`jsp`) | 31 | 39 | 100% | 100% | 100% | 50% → 12/12 |
+| PostgreSQL (`postgres`) | 46 | 100 | 100% | 100% | 100% | 64% → 14/14 |
+| MySQL (`mysql`) | 31 | 48 | 100% | 100% | 100% | 60% → 15/15 |
+| MongoDB (`mongodb`) | 34 | 63 | 100% | 100% | 100% | 67% → 15/15 |
+| Redis (`redis`) | 42 | 78 | 100% | 100% | 100% | 60% → 15/15 |
+
+The hand checks found wrong expected answers in Hibernate (`pooled-calls`), JSP (`jsp-spring-form-row`), Java (`switch-status`) and Spring Boot (`cors-preflight`). The example-cell checks found wrong statements in every track except Java's original lessons.
 
 ## Caveats
 

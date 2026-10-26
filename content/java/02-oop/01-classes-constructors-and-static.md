@@ -21,7 +21,7 @@ class Account {
     private long balanceCents;
 
     Account(String owner) {
-        this(owner, 0);                // constructor chaining: must be the first statement
+        this(owner, 0);                // constructor chaining: first statement (before Java 25)
     }
 
     Account(String owner, long initialCents) {
@@ -123,7 +123,7 @@ class Derived extends Base {
     { System.out.println("6 Derived instance block, x=" + x); }
 
     Derived() {
-        super();                         // implicit if omitted; must be first
+        super();                         // implicit if omitted; no `this` use before it
         System.out.println("7 Derived ctor");
     }
     private int initX() { System.out.println("5 Derived field init"); return 42; }

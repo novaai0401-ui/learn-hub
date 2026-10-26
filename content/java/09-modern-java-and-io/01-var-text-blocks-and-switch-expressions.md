@@ -16,7 +16,7 @@ objectives:
 | 11 | `var` in lambdas, `HttpClient`, `String.isBlank/strip/lines/repeat`, single-file `java Foo.java` |
 | 17 | records, sealed classes, text blocks, switch expressions, `instanceof` pattern matching |
 | 21 | virtual threads, pattern matching for `switch`, record patterns, sequenced collections |
-| 25 | next LTS: scoped values, flexible constructor bodies, compact source files |
+| 25 (Sept 2025) | current LTS: scoped values, flexible constructor bodies, compact source files and instance `main`, module imports |
 
 ## `var` (Java 10)
 
@@ -131,7 +131,7 @@ public class SwitchExpr {
 ## Exercise: HTTP status classes
 
 Rewrite `classify` as a single switch **expression** returning `"success"` for 200/201/204,
-`"redirect"` for 301/302, `"client error"` for 400/401/403/404, and `"server error"` otherwise.
+`"redirect"` for 301/302, `"client error"` for 400/401/403/404/418 (418 is a 4xx code, so it is a client error), `"server error"` for 500/502/503, and `"unknown"` otherwise.
 
 ```java exercise id=switch-status
 public class SwitchStatus {
@@ -141,7 +141,7 @@ public class SwitchStatus {
     }
 
     public static void main(String[] args) {
-        for (int c : new int[] { 200, 204, 302, 404, 500, 418 })
+        for (int c : new int[] { 200, 204, 302, 404, 500, 418, 999 })
             System.out.println(c + " " + classify(c));
     }
 }
@@ -153,7 +153,8 @@ public class SwitchStatus {
 302 redirect
 404 client error
 500 server error
-418 server error
+418 client error
+999 unknown
 ```
 
 ```java solution id=switch-status
@@ -162,13 +163,14 @@ public class SwitchStatus {
         return switch (code) {
             case 200, 201, 204 -> "success";
             case 301, 302 -> "redirect";
-            case 400, 401, 403, 404 -> "client error";
-            default -> "server error";
+            case 400, 401, 403, 404, 418 -> "client error";
+            case 500, 502, 503 -> "server error";
+            default -> "unknown";
         };
     }
 
     public static void main(String[] args) {
-        for (int c : new int[] { 200, 204, 302, 404, 500, 418 })
+        for (int c : new int[] { 200, 204, 302, 404, 500, 418, 999 })
             System.out.println(c + " " + classify(c));
     }
 }

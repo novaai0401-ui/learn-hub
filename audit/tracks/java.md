@@ -67,4 +67,4 @@ Confirmed correct, no change needed: G1 default since 9 with `MaxGCPauseMillis` 
 
 ## Verify
 
-VERIFY_LINE
+Final `npm run verify:content -- java --run-cells`: `48 lessons, 76 exercises, 76 passed, 0 failed, 0 structural problems, 0 run-cell warnings` (before the audit: 46 lessons, 71 exercises).

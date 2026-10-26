@@ -123,7 +123,9 @@ public class Hiding {
 
 * `final` class: cannot be extended (`String`, `Integer`). `final` method: cannot be overridden.
   `final` variable: assigned once.
-* `super(...)` must be the first statement in a constructor; if the parent has no no-arg
+* `super(...)` / `this(...)` had to be the first statement in a constructor until Java 25. Since 25
+  (JEP 513, flexible constructor bodies) statements may come before it to validate or compute
+  arguments, as long as they do not use `this`. If the parent has no no-arg
   constructor you *must* call one explicitly.
 * `protected` exposes members to subclasses *and* the whole package.
 * Prefer **composition** ("has-a") over inheritance ("is-a") when you only want to reuse code:

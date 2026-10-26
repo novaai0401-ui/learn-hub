@@ -21,7 +21,7 @@ Limit concurrency to fragile downstreams with a `Semaphore`, not by pool size.
 ## Structured concurrency
 
 Unstructured `ExecutorService.submit` lets subtasks outlive or leak past their caller, and a failure
-in one does not cancel the others. **Structured concurrency** (JEP 453/505, preview through Java 25,
+in one does not cancel the others. **Structured concurrency** (JEP 453/505/525, still preview in Java 26,
 `--enable-preview`) treats a group of subtasks as one unit: they start and finish inside a block,
 failure cancels siblings, and thread dumps show the parent-child tree.
 
@@ -35,6 +35,7 @@ Response handle(long userId) throws InterruptedException {
         return new Response(user.get(), orders.get());
     }                                                            // all subtasks done or cancelled here
 }
+// Java 26 (JEP 525) renames a few Joiner methods and adds Joiner.onTimeout()
 // Java 21-24 preview used: new StructuredTaskScope.ShutdownOnFailure(), scope.join().throwIfFailed()
 ```
 
