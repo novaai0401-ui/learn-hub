@@ -1,0 +1,1 @@
+{"title":"Caching patterns","description":"Cache-aside, write-through, write-behind, TTL jitter, stampede protection, invalidation strategies and eviction policies."}

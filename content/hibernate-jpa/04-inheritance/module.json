@@ -1,0 +1,1 @@
+{"title":"Inheritance mapping","description":"SINGLE_TABLE, JOINED, TABLE_PER_CLASS and @MappedSuperclass: the tables each creates, the SQL each polymorphic query costs, and how to choose."}

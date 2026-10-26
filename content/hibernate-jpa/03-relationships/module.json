@@ -1,0 +1,1 @@
+{"title":"Relationships","description":"Many-to-one, one-to-many, one-to-one and many-to-many: owning sides, mappedBy, join tables, cascade, orphan removal and keeping both sides in sync."}

@@ -1,0 +1,1 @@
+{"title":"Indexes & EXPLAIN","description":"InnoDB's clustered primary key, secondary-index lookups, composite indexes and the leftmost-prefix rule, covering indexes, reading EXPLAIN, and why the optimizer skips an index."}

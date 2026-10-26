@@ -1,0 +1,1 @@
+{"title":"React & Redux","kind":"frontend","runtime":"typescript","description":"Components, rendering and reconciliation, hooks in depth, state management with Redux Toolkit and friends, performance, concurrent features, React 19, testing and architecture for large apps.","order":30,"accent":"sky"}

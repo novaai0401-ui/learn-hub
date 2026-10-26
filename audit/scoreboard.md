@@ -1,0 +1,49 @@
+# Coverage scoreboard
+
+The measured interview-coverage scores for every LearnHub track, at the end of the gap-filling rounds (late October 2026).
+
+## How the scores are measured
+
+- An independent auditor grades each track against a researched checklist. It does not rely on the author's own self-report.
+- Each item is graded:
+  - **Covered**: a real explanation, read in full.
+  - **Partial**: mentioned, but shallow.
+  - **Missing**: not there at all.
+- Score per area = (Covered + 0.5 × Partial) / total.
+- The audit rounds repeat until every area reaches 100%.
+
+## New tracks
+
+Each new track has a researched checklist in `audit/topics/<track>.md` and an audit report in `audit/tracks/<track>.md`. The report has per-item evidence, fact corrections, hand-checked exercise outputs and the run-cell-vs-prose check.
+
+| Track | Lessons | Exercises | Core | Senior | Top-20 | Hands-on | Rounds |
+|---|---|---|---|---|---|---|---|
+| Data Structures & Algorithms (`dsa`) | 48 | 110 | 41/41 | 20/20 | 20/20 | 13/13 | 2 |
+| Design Principles & Patterns (`design-principles`) | 50 | 78 | 28/28 | 30/30 | 20/20 | 25/25 | 2 |
+| System Design & Architecture (`system-design`) | 66 | 91 | 29/29 | 22/22 | 34/34 | 28/28 | 2 |
+| React & Redux (`react`) | 50 | 69 | 30/30 | 28/28 | 20/20 | 16/16 | 2 |
+| Next.js (`nextjs`) | 42 | 49 | 33/33 | 28/28 | 20/20 | 15/15 | 2 |
+| Node.js (`nodejs`) | 40 | 46 | 31/31 | 21/21 | 20/20 | 20/20 | 2 |
+| Front-end Architecture & Tooling (`frontend-architecture`) | 46 | 58 | 32/32 | 23/23 | 20/20 | 23/23 | 2 |
+| Docker & Containers (`docker`) | 34 | 44 | 27/27 | 16/16 | 20/20 | 11/11 | 2 + prose check |
+| Kubernetes (`kubernetes`) | 50 | 55 | 27/27 | 25/25 | 22/22 | 24/24 | 2 + fact pass |
+| OpenShift & Lightspeed (`openshift`) | 36 | 38 | 24/24 | 22/22 | 20/20 | 10/10 | 3 |
+| CI/CD with Harness & Tekton (`cicd`) | 42 | 45 | 36/36 | 24/24 | 20/20 | 18/18 | 2 |
+| Apache Kafka (`kafka`) | 37 | 39 | 25/25 | 21/21 | 20/20 | 13/13 | 3 |
+| Engineering Leadership & Interview Craft (`leadership`) | 48 | 50 | 24/24 | 20/20 | 20/20 | 16/16 | 2 + prose check |
+
+## Original tracks
+
+The audit history for these is in `audit/coverage-audit-v1.md` (v1) and `audit/coverage-audit.md` (v2 and v3). These tracks were graded on core, senior and top-20 only. A hands-on score was not part of their scoring.
+
+| Track | Core | Senior | Top-20 |
+|---|---|---|---|
+| Python, JavaScript, TypeScript, Java, Spring Boot, JSP & Servlets, PostgreSQL, MongoDB, Redis | 100% | 100% | 100% |
+| MySQL | 100% | 100% | 100% (after v3) |
+| Hibernate & JPA | 100% | 100% | 100% (after v3) |
+
+## Caveats
+
+- **Simulations instead of the real tools.** Docker, Kubernetes, OpenShift, Kafka, Harness and Tekton can't run in a browser. Those tracks teach the real commands and YAML as static examples. Their exercises are JavaScript simulations of how each tool behaves, and every simulation says where it simplifies.
+- **Version-specific facts were checked against primary sources where possible.** The few that rest on secondary sources are flagged in that track's audit report.
+- **Fast-moving products.** Lightspeed, Harness, Next.js and Kubernetes change quickly, so re-check those tracks' version facts every few months.

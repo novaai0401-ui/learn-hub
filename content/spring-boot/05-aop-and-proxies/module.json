@@ -1,0 +1,1 @@
+{"title":"AOP & proxies","description":"JDK dynamic proxies vs CGLIB subclasses, the self-invocation pitfall, @Aspect advice ordering, and how @Transactional and @Cacheable are just interceptors around your bean."}

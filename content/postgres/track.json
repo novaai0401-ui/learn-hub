@@ -1,0 +1,1 @@
+{"title":"PostgreSQL","kind":"database","runtime":"postgres","description":"SQL from SELECT to window functions, CTEs, indexing, EXPLAIN, transactions, JSONB and schema design — on a real Postgres running in your browser.","order":8,"accent":"sky"}

@@ -1,0 +1,1 @@
+{"title":"Data access & transactions","description":"Spring Data repositories and derived queries, @Transactional propagation, isolation and rollback rules — modelled with a hand-rolled transaction manager. Pairs with the Hibernate & JPA track."}

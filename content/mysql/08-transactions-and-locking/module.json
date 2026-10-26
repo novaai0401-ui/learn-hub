@@ -1,0 +1,1 @@
+{"title":"Transactions & locking","description":"ACID, autocommit, isolation levels and anomalies, REPEATABLE READ with MVCC, record/gap/next-key locks, SELECT ... FOR UPDATE, and deadlocks."}

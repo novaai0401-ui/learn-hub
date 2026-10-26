@@ -1,0 +1,1 @@
+{"title":"Caching, scheduling & async","description":"The cache abstraction and key generation, @Scheduled fixedRate vs fixedDelay vs cron, @Async executors and CompletableFuture — with deterministic plain-Java models."}

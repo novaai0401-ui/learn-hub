@@ -1,0 +1,1 @@
+{"title":"Replication, scaling & partitioning","description":"Binlog formats, async/semi-sync/group replication, GTIDs and replica lag; read scaling, partitioning with pruning, and sharding."}

@@ -1,0 +1,1 @@
+{"title":"Caching and performance","description":"L1 vs L2 cache and the query cache, JDBC batching and IDENTITY, indexes for JPA access paths, and Cartesian products from multiple fetches."}

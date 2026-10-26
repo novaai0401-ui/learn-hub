@@ -1,0 +1,1 @@
+{"title": "Architecture", "description": "Control plane, node components, CRI/CNI/CSI, reconcile loops, etcd operations (backup, restore, compaction) and API Priority and Fairness."}

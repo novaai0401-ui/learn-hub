@@ -1,0 +1,1 @@
+{"title":"Microservices & production","description":"RestClient/WebClient, retries and circuit breakers, observability, Kubernetes probes via Actuator, graceful shutdown, Docker images and 12-factor config."}

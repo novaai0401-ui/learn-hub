@@ -1,0 +1,1 @@
+{"title":"Webpack internals","description":"Entry and output, loaders vs plugins, the module graph, chunks and code splitting, tree shaking, the runtime, HMR, contenthash caching, persistent caching and ids, publicPath, writing loaders and plugins, devtools and bundle analysis."}

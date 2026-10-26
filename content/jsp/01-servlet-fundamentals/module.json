@@ -1,0 +1,1 @@
+{"title":"Servlet fundamentals","description":"The container, the init/service/destroy lifecycle, HttpServlet, ServletContext vs ServletConfig, web.xml vs annotations and why servlets must be thread-safe."}

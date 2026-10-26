@@ -1,0 +1,1 @@
+{"title":"Production concerns and interview prep","description":"Schema management with ddl-auto vs Flyway/Liquibase, auditing, soft delete and Envers, a rapid-fire interview drill across the whole track, and multi-tenancy (database, schema, discriminator and @TenantId)."}

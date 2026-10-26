@@ -1,0 +1,1 @@
+{"title":"Transactions and concurrency","description":"@Transactional semantics and rollback rules, isolation levels and the lost update, optimistic locking with @Version and pessimistic SELECT ... FOR UPDATE."}

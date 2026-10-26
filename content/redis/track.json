@@ -1,0 +1,1 @@
+{"title":"Redis","kind":"database","runtime":"redis","description":"Data structures, expiry, atomic operations, caching patterns, rate limiting, leaderboards, locks, pub/sub, streams, persistence and clustering — in a redis-cli you can type into.","order":11,"accent":"rose"}

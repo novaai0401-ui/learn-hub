@@ -1,0 +1,1 @@
+{"title":"Errors, modules and memory","description":"Error handling that survives production, ESM vs CommonJS, garbage collection, leaks, WeakMap/WeakRef and big-O reasoning."}

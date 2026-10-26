@@ -1,0 +1,1 @@
+{"title":"Unions and narrowing","description":"Union and intersection types, control-flow narrowing with typeof/instanceof/in, discriminated unions with exhaustiveness, type predicates and assertion functions, and the strictness flags that make narrowing honest."}

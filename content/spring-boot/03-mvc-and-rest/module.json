@@ -1,0 +1,1 @@
+{"title":"Spring MVC & REST","description":"DispatcherServlet request flow, handler mapping and argument binding, ResponseEntity and content negotiation, @ControllerAdvice + ProblemDetail, Bean Validation, filters vs interceptors and CORS — each rebuilt as a tiny router in plain Java."}

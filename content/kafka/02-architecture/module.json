@@ -1,0 +1,1 @@
+{"title":"Architecture","description":"Brokers, topics, partitions, segments, offsets and the KRaft metadata quorum that replaced ZooKeeper."}

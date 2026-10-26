@@ -1,0 +1,1 @@
+{"title":"Idioms & gotchas","description":"Mutable defaults, late-binding closures, copy vs deepcopy, is vs ==, integer caching and other traps."}

@@ -1,0 +1,132 @@
+---
+title: Dates, intervals and range types
+description: Do calendar arithmetic correctly, pick timestamptz, bucket by period, and model periods with range types and exclusion constraints.
+minutes: 14
+objectives:
+  - Add intervals, subtract dates, truncate and extract parts
+  - Explain timestamp vs timestamptz
+  - Query and constrain ranges with &&, @> and EXCLUDE
+---
+
+## Date and interval arithmetic
+
+```sql setup
+CREATE TABLE invoices (id int PRIMARY KEY, issued date NOT NULL, terms_days int NOT NULL);
+INSERT INTO invoices VALUES (1, '2024-01-15', 30), (2, '2024-02-10', 30), (3, '2024-01-31', 14);
+CREATE TABLE bookings (id int PRIMARY KEY, room text NOT NULL, during daterange NOT NULL);
+INSERT INTO bookings VALUES
+  (1, '101', '[2024-05-01,2024-05-04)'), (2, '102', '[2024-05-05,2024-05-07)'), (3, '101', '[2024-05-04,2024-05-06)');
+```
+
+| Expression | Result type |
+|---|---|
+| `date + int` | date (days) |
+| `date - date` | int (days) |
+| `date + interval '1 month'` | timestamp |
+| `timestamp - timestamp` | interval |
+| `age(a, b)` | interval in years/months/days |
+
+```sql run
+SELECT (DATE '2024-01-31' + 30)::text                          AS plus_30_days,
+       (DATE '2024-01-31' + interval '1 month')::date::text    AS plus_1_month,   -- clamps to Feb 29
+       DATE '2024-03-01' - DATE '2024-02-01'                   AS days_between,
+       age(DATE '2024-03-15', DATE '2023-01-01')::text          AS age,
+       extract(dow FROM DATE '2024-03-15')                      AS day_of_week,
+       date_trunc('month', DATE '2024-03-15')::date::text      AS month_start;
+```
+
+Use `generate_series` to produce a calendar, e.g. to fill gaps in a daily report:
+
+```sql run
+SELECT d::date::text AS day
+FROM generate_series(DATE '2024-02-27', DATE '2024-03-02', interval '1 day') AS d
+ORDER BY d;
+```
+
+## timestamp vs timestamptz
+
+`timestamp` (without time zone) stores a wall-clock reading with no zone: ambiguous. `timestamptz`
+stores an absolute instant (internally UTC) and converts to the session `TimeZone` on display. Both
+use 8 bytes. **Use `timestamptz` for events**; use `date` for calendar dates. Convert with
+`ts AT TIME ZONE 'Europe/Berlin'`. In application code pass instants, not formatted strings.
+
+## Range types
+
+`int4range`, `numrange`, `daterange`, `tstzrange` (and multiranges) store a period in one value.
+`[` is inclusive, `)` exclusive; half-open `[start,end)` ranges tile without overlaps or gaps.
+
+```sql run
+SELECT id, room, lower(during)::text AS check_in, upper(during)::text AS check_out,
+       during @> DATE '2024-05-03' AS covers_may_3
+FROM bookings ORDER BY id;
+```
+
+The real power is an **exclusion constraint**, which makes double booking impossible at the database
+level (needs `btree_gist` to combine `=` on room with `&&` on the range):
+
+```sql
+CREATE EXTENSION btree_gist;
+ALTER TABLE bookings ADD CONSTRAINT no_double_booking
+  EXCLUDE USING gist (room WITH =, during WITH &&);
+```
+
+## Exercise: overdue invoices
+
+As of `2024-03-01`, return `id, due` (issued + terms_days, as text) and `days_overdue` for invoices whose
+due date has passed, ordered by id.
+
+```sql exercise id=overdue
+SELECT id, (issued + terms_days)::text AS due
+FROM invoices
+-- TODO: days_overdue and filter
+ORDER BY id;
+```
+
+```text expect id=overdue
+id	due	days_overdue
+1	2024-02-14	16
+3	2024-02-14	16
+```
+
+```sql solution id=overdue
+SELECT id, (issued + terms_days)::text AS due, DATE '2024-03-01' - (issued + terms_days) AS days_overdue
+FROM invoices
+WHERE issued + terms_days < DATE '2024-03-01'
+ORDER BY id;
+```
+
+## Exercise: conflicting bookings
+
+Return the ids of bookings that overlap the stay `[2024-05-03,2024-05-05)`, ordered by id.
+
+```sql exercise id=overlap
+SELECT id FROM bookings
+-- TODO: WHERE during && ...
+ORDER BY id;
+```
+
+```text expect id=overlap
+id
+1
+3
+```
+
+```sql solution id=overlap
+SELECT id FROM bookings
+WHERE during && daterange('2024-05-03', '2024-05-05', '[)')
+ORDER BY id;
+```
+
+## Interview check
+
+- **timestamp or timestamptz?**
+  > timestamptz for points in time: it stores UTC and converts per session, so data from different zones
+  > compares correctly. Plain timestamp is only for zone-less wall-clock values.
+- **What is `DATE '2024-01-31' + interval '1 month'`?**
+  > 2024-02-29: month arithmetic clamps to the last valid day. Adding then subtracting a month need not
+  > round-trip.
+- **How do you prevent overlapping reservations?**
+  > A range column plus `EXCLUDE USING gist (room WITH =, during WITH &&)`; application-side checks race.
+- **Why half-open ranges?**
+  > `[start, end)` ranges are adjacent without overlapping (one ends exactly where the next begins), so
+  > there are no off-by-one or "23:59:59.999" hacks.

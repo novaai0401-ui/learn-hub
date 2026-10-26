@@ -1,0 +1,1 @@
+{"title":"Replication and durability","description":"Leaders, followers, the ISR, acks, min.insync.replicas, the high watermark and unclean leader election."}

@@ -1,0 +1,1 @@
+{"title":"Hibernate & JPA","kind":"framework","runtime":"postgres","description":"Entities, mappings, the persistence context, JPQL, fetching strategies, N+1, caching, locking and transactions — with the real SQL Hibernate generates.","order":6,"accent":"emerald"}

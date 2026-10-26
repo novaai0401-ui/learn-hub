@@ -1,0 +1,1 @@
+{"title":"Internals & operations","description":"How Postgres runs in production: processes and memory, MVCC and vacuum, WAL and backups, replication, pooling, monitoring and lock diagnosis."}

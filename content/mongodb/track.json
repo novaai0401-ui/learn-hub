@@ -1,0 +1,1 @@
+{"title":"MongoDB","kind":"database","runtime":"mongo","description":"Documents, CRUD, query and update operators, the aggregation pipeline, indexing, schema design and transactions — in a mongosh you can type into.","order":10,"accent":"green"}

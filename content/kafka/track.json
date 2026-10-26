@@ -1,0 +1,1 @@
+{"title":"Apache Kafka","kind":"platform","runtime":"javascript","description":"Topics, partitions, replication, producers, consumer groups, delivery semantics, Kafka Streams, Connect, schema management and operations — with runnable simulations of how Kafka actually behaves.","order":44,"accent":"orange"}

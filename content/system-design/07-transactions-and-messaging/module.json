@@ -1,0 +1,1 @@
+{"title":"Distributed transactions and messaging","description":"2PC, sagas, outbox, idempotency, queues vs logs, delivery semantics and backpressure."}

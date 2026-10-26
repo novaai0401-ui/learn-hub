@@ -1,0 +1,1 @@
+{"title":"Type-level toolkit","description":"keyof, typeof and indexed access; mapped types with key remapping; conditional types and infer; template literal types; and re-implementing every built-in utility type from scratch."}

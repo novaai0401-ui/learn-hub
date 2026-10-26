@@ -1,0 +1,1 @@
+{"title":"Upserts, views, triggers & procedures","description":"INSERT ... ON DUPLICATE KEY UPDATE, REPLACE, INSERT IGNORE, multi-table UPDATE/DELETE, and the server-side objects: views, triggers, stored procedures."}

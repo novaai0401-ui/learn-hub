@@ -1,0 +1,1 @@
+{"title":"Persistence context and lifecycle","description":"Entity states, persist vs merge, flush modes, dirty checking by snapshot, the first-level cache, lazy proxies, LazyInitializationException and open-session-in-view."}

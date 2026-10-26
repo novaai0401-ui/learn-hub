@@ -1,0 +1,1 @@
+{"title":"Overview & architecture","description":"What MySQL is, how a query flows through the server, and the InnoDB internals (buffer pool, redo/undo, binlog) interviewers love."}

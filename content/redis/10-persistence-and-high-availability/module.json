@@ -1,0 +1,1 @@
+{"title":"Persistence & high availability","description":"RDB vs AOF and fsync policies, replication and Sentinel, Cluster hash slots and resharding, hot keys and big keys."}

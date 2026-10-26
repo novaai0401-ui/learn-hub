@@ -1,0 +1,1 @@
+{"title":"Fetching and the N+1 problem","description":"Spotting N+1 in the SQL log and fixing it with JOIN FETCH, @EntityGraph, @BatchSize and DTO projections, plus paginating safely with fetch joins."}

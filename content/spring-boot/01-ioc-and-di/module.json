@@ -1,0 +1,1 @@
+{"title":"IoC & dependency injection","description":"What the Spring container actually does: object graphs, constructor injection, scopes, lifecycle callbacks, @Primary/@Qualifier and circular dependencies — rebuilt in plain Java so nothing is magic."}

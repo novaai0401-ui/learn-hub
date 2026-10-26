@@ -1,0 +1,1 @@
+{"title":"MySQL","kind":"database","runtime":"mysql","description":"Standard SQL plus the MySQL/InnoDB specifics interviewers ask about: storage engines, indexes, locking, replication and the gotchas.","order":9,"accent":"teal"}

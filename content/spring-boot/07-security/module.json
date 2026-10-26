@@ -1,0 +1,1 @@
+{"title":"Spring Security essentials","description":"The security filter chain, authentication vs authorization, JWT bearer tokens signed with HMAC, method security, CSRF and password encoding."}

@@ -1,0 +1,1 @@
+{"title":"Concurrency & performance","description":"The GIL, threading vs multiprocessing vs asyncio, big-O of builtins, timeit, slots, caching and lazy evaluation."}

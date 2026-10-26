@@ -1,0 +1,1 @@
+{"title":"Docker & Containers","kind":"platform","runtime":"javascript","description":"Containers vs VMs, images and layers, Dockerfiles, multi-stage builds, networking, volumes, Compose, security and production practices for Node, Next.js and Java apps.","order":40,"accent":"blue"}

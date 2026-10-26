@@ -1,0 +1,136 @@
+---
+title: ES2020+ features
+description: Optional chaining, nullish coalescing and logical assignment, at/hasOwn/groupBy, top-level await, and other modern additions worth knowing.
+minutes: 12
+objectives:
+  - Use ?. ?? ||= &&= ??= correctly and know how they differ from ||
+  - Recognize ES2020 to ES2024 additions and what they replace
+  - Spot the precedence and short-circuit gotchas
+---
+
+## At a glance
+
+| Year | Feature | Replaces |
+|---|---|---|
+| 2020 | `?.`, `??`, `BigInt`, `Promise.allSettled`, `globalThis`, `import()`, `matchAll` | `a && a.b`, `x \|\| def` |
+| 2021 | `\|\|=`, `&&=`, `??=`, `replaceAll`, `Promise.any`, numeric separators `1_000`, `WeakRef` | `x = x \|\| y` |
+| 2022 | `#private`, static blocks, `at()`, `Object.hasOwn`, `Error` `cause`, top-level await | `arr[arr.length-1]`, `hasOwnProperty.call` |
+| 2023 | `findLast`, `toSorted`/`toReversed`/`toSpliced`/`with`, hashbang | copy-then-mutate |
+| 2024 | `Object.groupBy`, `Map.groupBy`, `Promise.withResolvers`, `/v` flag, `Array.fromAsync` | reduce-based grouping |
+| 2025 | Iterator helpers (`.map/.filter/.take` on iterators), new `Set` methods (`union`, `intersection`...), `Promise.try` | generator helpers |
+
+## ?. and ??
+
+`?.` short-circuits the **whole chain** to `undefined` if the left side is `null`/`undefined`. `??` falls back only on `null`/`undefined`, unlike `||` which also replaces `0`, `""`, `false` and `NaN`.
+
+```js run
+const res = { data: { items: [], count: 0, title: "" }, fn: null };
+console.log(`${res.data?.items?.[0]?.name} ${res.missing?.deep.deeper} ${res.fn?.()}`);
+console.log(`${res.data.count || 10} ${res.data.count ?? 10}`);
+console.log(`[${res.data.title || "Untitled"}] [${res.data.title ?? "Untitled"}]`);
+// Mixing ?? with || or && without parentheses is a SyntaxError:
+// const bad = a || b ?? c;
+```
+
+## Logical assignment
+
+`a ||= b` assigns only if `a` is falsy; `a &&= b` only if truthy; `a ??= b` only if nullish. They short-circuit: no assignment (and no setter call) when not needed.
+
+```js run
+const opts = { retries: 0, name: "", cache: null };
+opts.retries ||= 3;    // 0 is falsy -> 3 (often a bug)
+opts.name ??= "anon";  // "" is not nullish -> stays ""
+opts.cache ??= new Map();
+const counts = {};
+for (const w of ["a", "b", "a"]) counts[w] = (counts[w] ?? 0) + 1;
+console.log(JSON.stringify({ retries: opts.retries, name: opts.name, hasCache: opts.cache instanceof Map, counts }));
+```
+
+## Other everyday additions
+
+```js run
+const items = [{ t: "fruit", n: "apple" }, { t: "veg", n: "kale" }, { t: "fruit", n: "fig" }];
+const grouped = Object.groupBy(items, i => i.t);
+console.log(JSON.stringify(Object.fromEntries(Object.entries(grouped).map(([k, v]) => [k, v.map(i => i.n)]))));
+console.log(`${[1, 2, 3].at(-1)} ${Object.hasOwn({ a: 1 }, "a")} ${1_000_000 + 1}`);
+const { promise, resolve } = Promise.withResolvers();
+setTimeout(resolve, 0, "resolved externally");
+console.log(await promise);
+```
+
+## Exercise: safe config reader
+
+Rewrite `getPort` and `getRetries` with `?.` and `??` so that `0` and empty strings from config are respected and missing branches do not throw. Defaults: port 8080, retries 3, host `"localhost"`.
+
+```js exercise id=nullish-config
+function read(cfg) {
+  const port = cfg.server.port || 8080;      // TODO
+  const retries = cfg.http.retries || 3;     // TODO
+  const host = cfg.server.host || "localhost"; // TODO
+  return `${host}:${port} retries=${retries}`;
+}
+console.log(read({ server: { port: 0, host: "" }, http: { retries: 0 } }));
+console.log(read({}));
+console.log(read({ server: { port: 3000 } }));
+```
+
+```text expect id=nullish-config
+:0 retries=0
+localhost:8080 retries=3
+localhost:3000 retries=3
+```
+
+```js solution id=nullish-config
+function read(cfg) {
+  const port = cfg?.server?.port ?? 8080;
+  const retries = cfg?.http?.retries ?? 3;
+  const host = cfg?.server?.host ?? "localhost";
+  return `${host}:${port} retries=${retries}`;
+}
+console.log(read({ server: { port: 0, host: "" }, http: { retries: 0 } }));
+console.log(read({}));
+console.log(read({ server: { port: 3000 } }));
+```
+
+## Exercise: implement groupBy
+
+Write `groupBy(items, keyFn)` returning a plain object (like `Object.groupBy`), preserving item order within groups, using `??=`.
+
+```js exercise id=impl-groupby
+function groupBy(items, keyFn) {
+  // TODO
+  return {};
+}
+const people = [{ n: "ada", age: 36 }, { n: "bo", age: 17 }, { n: "cy", age: 52 }, { n: "di", age: 12 }];
+const g = groupBy(people, p => (p.age >= 18 ? "adult" : "minor"));
+console.log(JSON.stringify({ adult: g.adult.map(p => p.n), minor: g.minor.map(p => p.n) }));
+```
+
+```text expect id=impl-groupby
+{"adult":["ada","cy"],"minor":["bo","di"]}
+```
+
+```js solution id=impl-groupby
+function groupBy(items, keyFn) {
+  const out = {};
+  items.forEach((item, i) => { (out[keyFn(item, i)] ??= []).push(item); });
+  return out;
+}
+const people = [{ n: "ada", age: 36 }, { n: "bo", age: 17 }, { n: "cy", age: 52 }, { n: "di", age: 12 }];
+const g = groupBy(people, p => (p.age >= 18 ? "adult" : "minor"));
+console.log(JSON.stringify({ adult: g.adult.map(p => p.n), minor: g.minor.map(p => p.n) }));
+```
+
+## Interview check
+
+**Q: `??` vs `||`?**
+> `||` falls back on any falsy value (`0`, `""`, `false`, `NaN`, null, undefined); `??` only on `null`/`undefined`. Use `??` for defaults where `0` or `""` are valid.
+
+**Q: Does `a?.b.c` throw if `a` is null?**
+> No: optional chaining short-circuits the entire rest of the chain. It throws only if `a` exists and `a.b` is nullish, because `.c` is not optional.
+
+**Q: What does `x ??= y` do differently from `x = x ?? y`?**
+> It only assigns when `x` is nullish; otherwise there is no write at all, so setters and Proxy `set` traps are not triggered and frozen objects do not throw.
+
+**Q: What does top-level await change?**
+> ES modules can `await` at the top level; importing modules wait for it to settle. Useful for config/WASM loading, but it blocks dependents, so avoid slow awaits in shared modules.

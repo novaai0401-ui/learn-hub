@@ -1,0 +1,1 @@
+{"title":"Classic interview implementations","description":"Deep clone, flatten, EventEmitter, LRU cache, promise pool with retry, pipe/compose and polyfills for bind, map and Promise.all — written and tested."}

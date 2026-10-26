@@ -1,0 +1,1 @@
+{"title":"Transactions & atomicity","description":"MULTI/EXEC semantics, why there is no rollback, WATCH optimistic locking, Lua scripts, and pipelining vs transactions."}

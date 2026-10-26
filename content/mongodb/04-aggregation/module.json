@@ -1,0 +1,1 @@
+{"title":"The aggregation pipeline","description":"Stages, accumulators, expression operators, $unwind and $lookup, $facet and $bucket, window functions, and how stage order drives performance."}

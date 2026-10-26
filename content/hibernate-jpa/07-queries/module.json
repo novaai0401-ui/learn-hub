@@ -1,0 +1,1 @@
+{"title":"Querying: JPQL, Criteria, native and Spring Data","description":"How JPQL translates to SQL, type-safe Criteria, when to drop to native SQL, and what Spring Data derives from method names."}

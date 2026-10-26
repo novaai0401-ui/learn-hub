@@ -1,0 +1,1 @@
+{"title":"OpenShift & Lightspeed","kind":"platform","runtime":"javascript","description":"Red Hat OpenShift on top of Kubernetes: projects, Routes, S2I and BuildConfigs, ImageStreams, SCCs, Operators, OpenShift Pipelines and GitOps, and the Lightspeed AI assistants.","order":42,"accent":"red"}

@@ -1,0 +1,1 @@
+{"title":"Next.js","kind":"frontend","runtime":"typescript","description":"App Router, Server and Client Components, rendering strategies (SSR, SSG, ISR, streaming, PPR), caching, data fetching, Server Actions, middleware, performance and deployment.","order":31,"accent":"yellow"}

@@ -1,0 +1,1 @@
+{"title":"Data Modification and Transactions","description":"RETURNING, UPDATE FROM, DELETE USING, ON CONFLICT upserts, MERGE, savepoints, isolation levels, MVCC and locking."}

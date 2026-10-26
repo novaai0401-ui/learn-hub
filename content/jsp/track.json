@@ -1,0 +1,1 @@
+{"title":"JSP & Servlets","kind":"framework","runtime":"java","description":"Servlet lifecycle, request/session/application scopes, JSP translation, EL, JSTL, MVC with JSP views, security pitfalls and the questions legacy-stack interviews ask.","order":7,"accent":"orange"}

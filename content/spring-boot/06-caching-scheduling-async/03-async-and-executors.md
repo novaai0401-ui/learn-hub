@@ -1,0 +1,144 @@
+---
+title: "@Async, executors and CompletableFuture"
+description: How @Async hands work to a TaskExecutor through a proxy, return types and exception handling, sizing the pool, and what is lost across threads (transactions, security context, MDC).
+minutes: 12
+objectives:
+  - Explain how @Async works and when it silently does not
+  - Compose CompletableFuture results and handle failures
+  - Propagate context (MDC, SecurityContext) with a TaskDecorator
+---
+
+## Basics
+
+```java
+@EnableAsync
+@Configuration class AsyncConfig {
+    @Bean TaskDecorator mdcDecorator() {                // copies MDC to the worker thread
+        return r -> { var ctx = MDC.getCopyOfContextMap();
+                      return () -> { MDC.setContextMap(ctx); try { r.run(); } finally { MDC.clear(); } }; };
+    }
+}
+
+@Service class Notifier {
+    @Async public CompletableFuture<String> email(String to) { ...; return CompletableFuture.completedFuture("sent " + to); }
+    @Async public void fireAndForget() { ... }          // exceptions go to AsyncUncaughtExceptionHandler (logged)
+}
+```
+
+* `@Async` is **proxy-based**: self-invocation runs synchronously.
+* Boot auto-configures a `ThreadPoolTaskExecutor` (`spring.task.execution.pool.core-size=8`, queue **unbounded** by default → max size
+  is never reached). Set `queue-capacity` and a rejection policy, or enable virtual threads (`spring.threads.virtual.enabled=true`).
+* The method runs on another thread: **no** caller transaction, **no** `SecurityContext` (unless `DelegatingSecurityContextExecutor`
+  or `MODE_INHERITABLETHREADLOCAL`), **no** MDC (unless a `TaskDecorator`), no request scope.
+
+## Fan-out and join, deterministically
+
+```java run
+import java.util.*;
+import java.util.concurrent.*;
+
+public class Main {
+    static String lookup(String service, int ms) {
+        try { Thread.sleep(ms); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+        if (service.equals("reviews")) throw new IllegalStateException("reviews down");
+        return service + "-ok";
+    }
+
+    public static void main(String[] args) {
+        ExecutorService pool = Executors.newFixedThreadPool(3);
+        try {
+            CompletableFuture<String> price = CompletableFuture.supplyAsync(() -> lookup("price", 30), pool);
+            CompletableFuture<String> stock = CompletableFuture.supplyAsync(() -> lookup("stock", 10), pool);
+            CompletableFuture<String> reviews = CompletableFuture.supplyAsync(() -> lookup("reviews", 20), pool)
+                    .exceptionally(ex -> "reviews-fallback (" + ex.getCause().getMessage() + ")");
+
+            String page = price.thenCombine(stock, (p, s) -> p + ", " + s)
+                    .thenCombine(reviews, (ps, r) -> ps + ", " + r)
+                    .orTimeout(2, TimeUnit.SECONDS)
+                    .join();
+            System.out.println(page);
+        } finally {
+            pool.shutdown();
+        }
+    }
+}
+```
+
+The output order is deterministic because we **combine** results rather than printing from worker threads. Total latency is the
+slowest call, not the sum. In Spring, return `CompletableFuture` from `@Async` methods and compose them the same way.
+
+## Exercise: a TaskDecorator for context
+
+Thread-locals do not cross to pool threads. Implement `decorate` so the worker sees the caller's request id, and clears it after.
+
+```java exercise id=task-decorator
+import java.util.concurrent.*;
+
+public class Main {
+    static final ThreadLocal<String> REQUEST_ID = new ThreadLocal<>();
+
+    static Runnable decorate(Runnable task) {
+        // TODO: capture REQUEST_ID.get() now (caller thread); return a Runnable that sets it, runs task, then removes it
+        return task;
+    }
+
+    public static void main(String[] args) throws Exception {
+        ExecutorService pool = Executors.newSingleThreadExecutor();
+        REQUEST_ID.set("req-42");
+        Future<?> f = pool.submit(decorate(() -> System.out.println("worker sees " + REQUEST_ID.get())));
+        f.get();
+        Future<?> g = pool.submit(() -> System.out.println("after cleanup worker sees " + REQUEST_ID.get()));
+        g.get();
+        pool.shutdown();
+    }
+}
+```
+
+```text expect id=task-decorator
+worker sees req-42
+after cleanup worker sees null
+```
+
+```java solution id=task-decorator
+import java.util.concurrent.*;
+
+public class Main {
+    static final ThreadLocal<String> REQUEST_ID = new ThreadLocal<>();
+
+    static Runnable decorate(Runnable task) {
+        String captured = REQUEST_ID.get();
+        return () -> {
+            REQUEST_ID.set(captured);
+            try { task.run(); } finally { REQUEST_ID.remove(); }
+        };
+    }
+
+    public static void main(String[] args) throws Exception {
+        ExecutorService pool = Executors.newSingleThreadExecutor();
+        REQUEST_ID.set("req-42");
+        Future<?> f = pool.submit(decorate(() -> System.out.println("worker sees " + REQUEST_ID.get())));
+        f.get();
+        Future<?> g = pool.submit(() -> System.out.println("after cleanup worker sees " + REQUEST_ID.get()));
+        g.get();
+        pool.shutdown();
+    }
+}
+```
+
+## Interview check
+
+**Q: Why does my `@Async` method run synchronously?**
+> `@EnableAsync` missing, the method is called from the same class (no proxy), it is private/final, or the bean is not Spring-managed.
+
+**Q: What happens to an exception in a `void @Async` method?**
+> It never reaches the caller; `AsyncUncaughtExceptionHandler` logs it. Return `CompletableFuture` to observe failures.
+
+**Q: Why is the default executor queue a problem?**
+> `ThreadPoolTaskExecutor` grows beyond core size only when the queue is full; with an unbounded queue it never does and tasks pile up
+> in memory. Bound the queue and pick a rejection policy (e.g. `CallerRunsPolicy` for back-pressure).
+
+**Q: Does `@Transactional` work inside an `@Async` method?**
+> Yes, but it is a **new** transaction on the worker thread; it does not join the caller's.
+
+**Q: How do you carry the logged-in user to an async task?**
+> Wrap the executor with `DelegatingSecurityContextAsyncTaskExecutor`, or use a `TaskDecorator`; Micrometer context-propagation handles MDC/tracing.

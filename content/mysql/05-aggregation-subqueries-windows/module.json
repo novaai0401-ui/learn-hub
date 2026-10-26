@@ -1,0 +1,1 @@
+{"title":"Aggregation, subqueries & window functions","description":"GROUP BY under ONLY_FULL_GROUP_BY, HAVING, GROUP_CONCAT and ROLLUP; correlated subqueries and recursive CTEs; ranking, running totals and LAG/LEAD."}
