@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "notes": [
+    {
+      "id": "n_mvp5aw36_zzvnql",
+      "lesson": "dsa/01-orientation/01-why-dsa-and-this-track",
+      "lessonTitle": "Why DSA, and how this track works",
+      "trackTitle": "Data Structures & Algorithms",
+      "style": "pink",
+      "quote": "Data structures are ways to lay out data so that specific operations are cheap. Algorithms are step-by-step procedures whose cost you can predict. Coding rounds test both at once. You get a problem, you choose a representation, and you defend its time and space complexity",
+      "prefix": "What this track is\n",
+      "suffix": ".\nFor a senior or lead candidate",
+      "section": "What this track is",
+      "note": "",
+      "createdAt": 1793012423154,
+      "updatedAt": 1793012439656
+    }
+  ]
+}

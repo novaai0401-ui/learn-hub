@@ -1,15 +1,17 @@
 "use client";
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import Link from "next/link";
 import type { Lesson } from "@/lib/types";
 import { lessonKey, useProgress } from "@/lib/progress";
 import { runtimeForLang } from "@/runners/registry";
 import CodeCell from "./CodeCell";
+import LessonNotes from "./LessonNotes";
 import Markdown from "./Markdown";
 
 export default function LessonView({ lesson }: { lesson: Lesson }) {
   const { progress, markPassed, markVisited } = useProgress();
   const lk = lessonKey(lesson.track.id, lesson.module.id, lesson.meta.id);
+  const articleRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     markVisited(lk);
@@ -22,7 +24,8 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
 
   let anon = 0;
   return (
-    <article className="lesson">
+    <article className="lesson" ref={articleRef}>
+      <LessonNotes rootRef={articleRef} lessonKey={lk} lessonTitle={lesson.meta.title} trackTitle={lesson.track.title} />
       <header className="lesson-head">
         <div className="crumbs">
           <Link href="/">Home</Link> / <Link href={`/learn/${lesson.track.id}`}>{lesson.track.title}</Link> / <span>{lesson.module.title}</span>

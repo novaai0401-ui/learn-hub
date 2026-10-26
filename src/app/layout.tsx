@@ -19,6 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <nav className="topnav">
             <Link href="/">Tracks</Link>
             <Link href="/roadmap">Roadmap</Link>
+            <Link href="/notes">Notes</Link>
             <Link href="/playground/python">Playground</Link>
             <Link href="/about">How it works</Link>
           </nav>

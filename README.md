@@ -25,6 +25,17 @@ Requirements: Node 20+. For the Java track, a JDK 21+ on the machine running the
 Optional: a self-hosted Piston for shared deployments — `docker run -p 2000:2000 ghcr.io/engineer-man/piston`
 and `PISTON_URL=http://localhost:2000/api/v2`.
 
+## Highlights and notes
+
+Select any text in a lesson to highlight it (four colours or underline) or attach a note. Click a highlight
+to edit or delete it; the **Notes** button in a lesson lists that lesson's notes, and the **Notes** page in the
+top menu lists all of them with search, a colour filter and Markdown export.
+
+Notes are saved in `notes/notes.json` through the app's `/api/notes` route, so every browser on this computer
+sees the same notes and they are committed with the repo. A highlight is stored as its text plus a little
+surrounding context; if a lesson is later reworded so that text no longer exists, the note is kept and listed
+under "Not found in the current text".
+
 ## Spring / JPA / JSP hands-on lab
 
 ```bash
