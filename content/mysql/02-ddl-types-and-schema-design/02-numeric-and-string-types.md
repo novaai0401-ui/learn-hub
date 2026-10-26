@@ -48,11 +48,21 @@ use `DECIMAL(12,2)` (or integer minor units). Sums of floats drift; sums of deci
 
 ```sql run
 SELECT
-  SUM(approx) AS float_sum,              -- 0.9999999999999999 style drift
+  SUM(approx) AS float_sum,              -- happens to round back to exactly 1
+  SUM(CASE WHEN id IN (1, 2) THEN approx END) = 0.3 AS float_tea_coffee_is_0_3, -- 0: 0.30000000000000004
   SUM(exact_cents) AS cents_sum,         -- exact
   SUM(exact_cents) / 100.0 AS as_amount
 FROM prices;
 ```
+
+Read the output carefully: `float_sum` prints `1` because `0.1 + 0.2 + 0.7` happens to round
+back to exactly 1.0 in binary doubles. The drift is still there one step earlier:
+`0.1 + 0.2` of the stored floats is `0.30000000000000004`, so the comparison with `0.3` is `0`.
+Equality tests on float sums are the real bug; the integer cents never drift.
+
+> **MySQL dialect note.** In MySQL a bare literal like `0.1` is a **DECIMAL**, so
+> `SELECT 0.1 + 0.2 = 0.3` returns `1` there (exact) but `0` in SQLite. The drift only appears
+> once the values live in a `FLOAT`/`DOUBLE` column, as here.
 
 > **MySQL dialect note.** SQLite has no `DECIMAL` storage class; it keeps the number as
 > `REAL`. The `exact_cents` integer approach is portable and common at fintech companies. In

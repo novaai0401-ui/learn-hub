@@ -83,6 +83,14 @@ INSERT INTO heartbeat VALUES
   ('primary',  '2024-06-01 12:00:30'),
   ('replica1', '2024-06-01 12:00:29'),
   ('replica2', '2024-06-01 11:58:30');
+-- the fields you read first in SHOW REPLICA STATUS, one row per replica
+CREATE TABLE replica_status (host TEXT PRIMARY KEY, io_running TEXT, sql_running TEXT,
+                             seconds_behind INTEGER, last_sql_error TEXT);
+INSERT INTO replica_status VALUES
+  ('r1','Yes','Yes',0,''),
+  ('r2','Yes','Yes',95,''),
+  ('r3','Yes','No',NULL,'Error 1062: Duplicate entry ''42'' for key ''PRIMARY'''),
+  ('r4','Connecting','Yes',NULL,'');
 ```
 
 ```sql run
@@ -124,6 +132,45 @@ WHERE r.server <> 'primary'
   AND (julianday(p.ts) - julianday(r.ts)) * 86400 <= 5
 ORDER BY r.server;
 ```
+
+## Exercise: read SHOW REPLICA STATUS
+
+`replica_status` holds `Replica_IO_Running`, `Replica_SQL_Running`, `Seconds_Behind_Source` and
+`Last_SQL_Error` for four replicas. The starter alerts only on lag over 30 seconds and misses two
+broken replicas, because a stopped thread shows `Seconds_Behind_Source = NULL`, and `NULL > 30`
+is not true. Return `host` and `problem` for every unhealthy replica: `'io thread'` if the IO
+thread is not `Yes`, else `'sql thread'` if the SQL thread is not `Yes`, else `'lag'` if it is
+more than 30 seconds behind. Order by host.
+
+```sql exercise id=replica-status
+SELECT host, 'lag' AS problem FROM replica_status
+WHERE seconds_behind > 30
+ORDER BY host;
+```
+
+```text expect id=replica-status
+host	problem
+r2	lag
+r3	sql thread
+r4	io thread
+```
+
+```sql solution id=replica-status
+SELECT host, problem FROM (
+  SELECT host,
+         CASE WHEN io_running <> 'Yes' THEN 'io thread'
+              WHEN sql_running <> 'Yes' THEN 'sql thread'
+              WHEN seconds_behind > 30 THEN 'lag'
+         END AS problem
+  FROM replica_status
+) t
+WHERE problem IS NOT NULL
+ORDER BY host;
+```
+
+`Connecting` on the IO thread means the replica cannot reach or authenticate to the source; a `No`
+SQL thread with error 1062 means the replica already has that row (drift, often from a write made
+directly on the replica). Fix the cause, do not just skip the transaction.
 
 ## Interview check
 

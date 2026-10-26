@@ -52,6 +52,11 @@ SELECT id FROM jobs WHERE status = 'ready' ORDER BY id LIMIT 10 FOR UPDATE SKIP 
 ```sql setup
 CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT NOT NULL, stock INTEGER NOT NULL, version INTEGER NOT NULL);
 INSERT INTO products VALUES (7,'Widget',1,12),(8,'Gadget',0,3);
+-- a simplified snapshot of performance_schema.data_lock_waits + information_schema.innodb_trx
+CREATE TABLE lock_waits (waiting_trx INTEGER, blocking_trx INTEGER, locked_row TEXT);
+INSERT INTO lock_waits VALUES (4211,4212,'accounts id=2'),(4212,4211,'accounts id=1'),(4300,4211,'accounts id=1');
+CREATE TABLE trx (trx_id INTEGER PRIMARY KEY, rows_modified INTEGER);
+INSERT INTO trx VALUES (4211,3),(4212,1),(4300,0);
 ```
 
 ```sql run
@@ -160,6 +165,39 @@ UPDATE products SET stock = 0, version = version + 1 WHERE id = 7 AND version = 
 UPDATE products SET stock = 0, version = version + 1 WHERE id = 7 AND version = 12;
 SELECT id, stock, version FROM products WHERE id = 7 ORDER BY id;
 ```
+
+## Exercise: find the deadlock cycle
+
+`lock_waits` says who waits for whom (one row per wait). A deadlock is a pair that waits for each
+other; a plain waiter (4300) is just queued. InnoDB rolls back the transaction with the smaller
+*weight* (roughly rows modified plus locks held), so use `rows_modified` here. Return
+`trx_a, trx_b, victim` once per cycle, with `trx_a < trx_b`.
+
+```sql exercise id=deadlock-cycle
+SELECT waiting_trx AS trx_a, blocking_trx AS trx_b, NULL AS victim
+FROM lock_waits
+ORDER BY trx_a;   -- TODO: keep only mutual waits, pick the victim
+```
+
+```text expect id=deadlock-cycle
+trx_a	trx_b	victim
+4211	4212	4212
+```
+
+```sql solution id=deadlock-cycle
+SELECT w1.waiting_trx AS trx_a, w1.blocking_trx AS trx_b,
+       CASE WHEN ta.rows_modified <= tb.rows_modified THEN ta.trx_id ELSE tb.trx_id END AS victim
+FROM lock_waits w1
+JOIN lock_waits w2 ON w2.waiting_trx = w1.blocking_trx AND w2.blocking_trx = w1.waiting_trx
+JOIN trx ta ON ta.trx_id = w1.waiting_trx
+JOIN trx tb ON tb.trx_id = w1.blocking_trx
+WHERE w1.waiting_trx < w1.blocking_trx
+ORDER BY trx_a;
+```
+
+On a live server the detector resolves the cycle before you can query it, which is why the
+evidence lives in `LATEST DETECTED DEADLOCK` (or the error log with `innodb_print_all_deadlocks`).
+The `data_lock_waits` join is how you diagnose a *lock-wait* pile-up that is not a deadlock.
 
 ## Interview check
 

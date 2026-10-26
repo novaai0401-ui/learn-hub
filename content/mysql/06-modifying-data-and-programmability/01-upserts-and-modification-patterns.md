@@ -46,6 +46,10 @@ REPLACE INTO stock (sku, qty) VALUES ('A1', 15);
 SELECT sku, qty, note FROM stock ORDER BY sku;
 ```
 
+SQLite reports `OK, 1 row affected` for that replace. **MySQL reports 2 rows affected** (one
+delete plus one insert) when the key already existed, and 1 when it did not, so the count tells
+you which path ran.
+
 ## A portable upsert
 
 Update the rows that exist, then insert the ones that do not. Under concurrency this needs a

@@ -86,8 +86,9 @@ FROM payments GROUP BY country, method WITH ROLLUP;   -- adds subtotal and grand
 ```
 
 > **MySQL dialect note.** `GROUP_CONCAT(... SEPARATOR ...)` and `WITH ROLLUP` are MySQL
-> syntax. SQLite's `group_concat(x, sep)` has no guaranteed order, so it is not used in
-> runnable cells. A portable ROLLUP is a `UNION ALL` of the detail and total queries.
+> syntax. SQLite spells an ordered list `group_concat(x, ',' ORDER BY x)` (SQLite 3.44+; this
+> runtime is newer), without `SEPARATOR`; without the inner `ORDER BY` the order is not
+> guaranteed in either engine. A portable ROLLUP is a `UNION ALL` of the detail and total queries.
 
 ## Exercise: high-value countries
 
@@ -142,6 +143,36 @@ SELECT method, total FROM (
   SELECT 'ALL', SUM(amount), 1 FROM payments
 ) t
 ORDER BY k, method;
+```
+
+## Exercise: pivot with an id list
+
+One row per country with the settled `card` and `upi` totals as columns (0 when there is none) and
+`ids`, the payment ids in ascending order joined by commas. Order by country.
+(In MySQL the list is `GROUP_CONCAT(id ORDER BY id SEPARATOR ',')`.)
+
+```sql exercise id=pivot-concat
+SELECT country, 0 AS card, 0 AS upi, '' AS ids
+FROM payments
+GROUP BY country
+ORDER BY country;
+```
+
+```text expect id=pivot-concat
+country	card	upi	ids
+DE	20	0	7
+IN	100	200	1,2,3
+US	350	400	4,5,6
+```
+
+```sql solution id=pivot-concat
+SELECT country,
+       SUM(CASE WHEN method = 'card' THEN amount ELSE 0 END) AS card,
+       SUM(CASE WHEN method = 'upi'  THEN amount ELSE 0 END) AS upi,
+       group_concat(id, ',' ORDER BY id) AS ids
+FROM payments
+GROUP BY country
+ORDER BY country;
 ```
 
 ## Interview check

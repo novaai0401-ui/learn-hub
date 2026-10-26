@@ -81,8 +81,36 @@ DELIMITER ;
 CALL transfer(1, 4, 100);
 ```
 
-> **MySQL dialect note.** SQLite has no procedures and a different trigger grammar, so this
-> lesson's runnable cells stick to views and plain statements. Functions (`CREATE FUNCTION`)
+### A cursor loop
+
+```sql
+DELIMITER //
+CREATE PROCEDURE walk_until_1000()
+BEGIN
+  DECLARE done INT DEFAULT 0;
+  DECLARE v_id, v_bal, v_running INT DEFAULT 0;
+  DECLARE cur CURSOR FOR SELECT id, balance FROM accounts ORDER BY id;
+  DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = 1;
+  OPEN cur;
+  read_loop: LOOP
+    FETCH cur INTO v_id, v_bal;
+    IF done THEN LEAVE read_loop; END IF;
+    SET v_running = v_running + v_bal;
+    INSERT INTO walk_log (id, running) VALUES (v_id, v_running);
+    IF v_running > 1000 THEN LEAVE read_loop; END IF;
+  END LOOP;
+  CLOSE cur;
+END//
+DELIMITER ;
+```
+
+The `NOT FOUND` handler must be declared after the cursor, and it is what ends the loop when the
+rows run out. Cursors are read-only, forward-only and *asensitive* (they may or may not see
+concurrent changes). Row-by-row loops are slow; the set-based answer is almost always better.
+
+> **MySQL dialect note.** SQLite has no procedures, and its trigger bodies (`BEGIN ...; END`)
+> contain semicolons that this runner splits on, so the exercises below practise the *logic* of a
+> trigger and a cursor loop with plain statements. Functions (`CREATE FUNCTION`)
 > must declare `DETERMINISTIC` / `READS SQL DATA` when binary logging is on.
 
 **Trade-offs.** Logic in the database is close to the data and enforced for every client,
@@ -114,6 +142,78 @@ CREATE VIEW account_activity AS
   FROM accounts a JOIN audit x ON x.account_id = a.id
   GROUP BY a.id, a.owner;
 SELECT owner, total_change FROM account_activity ORDER BY owner;
+```
+
+## Exercise: what the audit trigger writes
+
+The `accounts_audit` trigger above fires once per updated row and inserts `NEW.balance -
+OLD.balance` only when the balance changed. The starter saves the old rows, runs two updates
+(one of them changes nothing), and must then write exactly what the trigger would have written.
+Return the new audit rows (`id > 4`) as `account_id, change`, ordered by account_id.
+
+```sql exercise id=audit-trigger
+CREATE TABLE old_rows AS SELECT id, balance FROM accounts;
+UPDATE accounts SET balance = balance + 50 WHERE active = 1 AND balance < 1000;
+UPDATE accounts SET balance = balance WHERE id = 3;
+-- TODO: INSERT INTO audit (account_id, change) SELECT ... (the trigger's IF: only changed rows)
+SELECT account_id, change FROM audit WHERE id > 4 ORDER BY account_id;
+```
+
+```text expect id=audit-trigger
+OK
+OK, 2 rows affected
+OK, 1 row affected
+OK, 2 rows affected
+account_id	change
+1	50
+4	50
+```
+
+```sql solution id=audit-trigger
+CREATE TABLE old_rows AS SELECT id, balance FROM accounts;
+UPDATE accounts SET balance = balance + 50 WHERE active = 1 AND balance < 1000;
+UPDATE accounts SET balance = balance WHERE id = 3;
+INSERT INTO audit (account_id, change)
+SELECT n.id, n.balance - o.balance
+FROM accounts n JOIN old_rows o ON o.id = n.id
+WHERE n.balance <> o.balance;
+SELECT account_id, change FROM audit WHERE id > 4 ORDER BY account_id;
+```
+
+(In MySQL the no-op update on id 3 reports **0** rows affected, and the trigger still fires
+for it, which is exactly why the body needs `IF NEW.balance <> OLD.balance`.)
+
+## Exercise: the cursor loop as a recursive CTE
+
+Reproduce what `walk_until_1000()` writes to `walk_log` (`id, running`), one row per `FETCH`,
+stopping after the first row that takes the running total above 1000. Use `WITH RECURSIVE`:
+the anchor is the first id, and each step fetches the next id. Order by id.
+
+```sql exercise id=cursor-loop
+WITH RECURSIVE walk(id, running) AS (
+  SELECT id, balance FROM accounts WHERE id = (SELECT MIN(id) FROM accounts)
+  -- TODO: UNION ALL the next row while running <= 1000
+)
+SELECT id, running FROM walk ORDER BY id;
+```
+
+```text expect id=cursor-loop
+id	running
+1	500
+2	500
+3	1700
+```
+
+```sql solution id=cursor-loop
+WITH RECURSIVE walk(id, running) AS (
+  SELECT id, balance FROM accounts WHERE id = (SELECT MIN(id) FROM accounts)
+  UNION ALL
+  SELECT a.id, w.running + a.balance
+  FROM walk w
+  JOIN accounts a ON a.id = (SELECT MIN(id) FROM accounts WHERE id > w.id)
+  WHERE w.running <= 1000
+)
+SELECT id, running FROM walk ORDER BY id;
 ```
 
 ## Interview check

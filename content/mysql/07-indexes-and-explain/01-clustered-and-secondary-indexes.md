@@ -33,7 +33,7 @@ Consequences interviewers probe:
 
 > **MySQL dialect note.** MyISAM (and SQLite without `WITHOUT ROWID`) use *heap-style*
 > storage: indexes point to a row address, not a PK. Index types in MySQL: B+tree (default),
-> `FULLTEXT`, `SPATIAL` (R-tree), and in-memory adaptive hash. `CREATE INDEX` on InnoDB is an
+> `FULLTEXT`, `SPATIAL` (R-tree), and the in-memory adaptive hash index (`innodb_adaptive_hash_index`, **OFF by default since 8.4**). `CREATE INDEX` on InnoDB is an
 > online operation (`ALGORITHM=INPLACE, LOCK=NONE`) for most cases.
 
 ```sql setup

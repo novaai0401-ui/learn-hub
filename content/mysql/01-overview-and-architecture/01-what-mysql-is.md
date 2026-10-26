@@ -79,6 +79,13 @@ CREATE TABLE employees (
 | `CASE`, `COALESCE`, `IFNULL`, `GROUP_CONCAT` | `INSERT ... ON DUPLICATE KEY UPDATE`, `REPLACE` |
 | `INTEGER PRIMARY KEY AUTOINCREMENT` (SQLite) | `INT AUTO_INCREMENT` (MySQL) |
 | `strftime()` (SQLite) | `DATE_FORMAT()`, `DATE_ADD()`, `NOW()` (MySQL) |
+| `CAST(x AS INTEGER)` (SQLite, truncates) | `CAST(x AS SIGNED)` (MySQL, **rounds** a decimal) |
+
+> **MySQL dialect note.** Several cells use `CAST(... AS INTEGER)` to print whole numbers.
+> That spelling is SQLite's: MySQL's `CAST` accepts `SIGNED [INTEGER]` / `UNSIGNED [INTEGER]`,
+> not a bare `INTEGER`. The two also differ on fractions: SQLite truncates (`156.67` becomes
+> `156`), MySQL's `CAST(156.67 AS SIGNED)` rounds to `157`. Use `FLOOR()` or `TRUNCATE(x, 0)` in
+> MySQL when you mean truncation.
 
 ## Exercise: first query
 

@@ -48,6 +48,10 @@ WHERE e.salary > d.avg_sal
 ORDER BY e.name;
 ```
 
+The eng average is 470 / 3 = 156.67; SQLite's `CAST(... AS INTEGER)` truncates it to 156. In
+MySQL write `CAST(d.avg_sal AS SIGNED)`, which **rounds** and prints 157, or `FLOOR(d.avg_sal)`
+for 156.
+
 > **MySQL dialect note.** MySQL may *merge* a CTE/derived table into the outer query or
 > *materialize* it into an internal temp table; `EXPLAIN` shows `<derived2>` for the latter.
 > Hints `MERGE` / `NO_MERGE` control it.

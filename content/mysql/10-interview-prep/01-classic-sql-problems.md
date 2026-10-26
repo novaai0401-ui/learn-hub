@@ -113,7 +113,9 @@ id	email
 
 ```sql solution id=dedupe
 DELETE FROM signups
-WHERE id NOT IN (SELECT MIN(id) FROM signups GROUP BY email);
+WHERE id NOT IN (
+  SELECT keep_id FROM (SELECT MIN(id) AS keep_id FROM signups GROUP BY email) k  -- wrapper: MySQL error 1093 without it
+);
 SELECT id, email FROM signups ORDER BY id;
 ```
 
@@ -149,7 +151,7 @@ SELECT user_id, MAX(len) AS longest FROM runs GROUP BY user_id ORDER BY user_id;
 - **Second highest salary when there is a tie at the top?**
   > Use DISTINCT values or DENSE_RANK; ROW_NUMBER would return the tied top earner. Return NULL if no second value exists.
 - **Why is the solution's `NOT IN (SELECT MIN(id) ...)` safe here?**
-  > `MIN(id)` over a NOT NULL primary key never yields NULL, so the NOT IN NULL trap cannot occur. In MySQL you still need a derived table wrapper (error 1093).
+  > `MIN(id)` over a NOT NULL primary key never yields NULL, so the NOT IN NULL trap cannot occur. MySQL also needs the derived-table wrapper the solution uses: a bare `SELECT ... FROM signups` inside a `DELETE FROM signups` raises error 1093. The grouped derived table is materialized first, so the delete no longer reads the table it is changing.
 - **Explain gaps and islands.**
   > Subtract a per-partition ROW_NUMBER from a sequential value; consecutive rows share the difference, so grouping by it yields each island.
 - **How do you stop duplicates from coming back?**
