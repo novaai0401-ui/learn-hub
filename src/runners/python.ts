@@ -36,21 +36,56 @@ async function init(onStatus?: (m: string) => void) {
   await loading;
 }
 
+/**
+ * FastAPI is pure Python but not packaged by Pyodide: install it with micropip on first use.
+ * 0.115.x is the newest line whose dependencies match the typing-extensions Pyodide 0.27 ships.
+ * Browsers give Pyodide no threads, so sync endpoints and dependencies (which Starlette runs in a
+ * thread pool) are called inline instead. Use httpx.AsyncClient + ASGITransport to call the app;
+ * TestClient needs a thread and does not work here.
+ */
+let fastApiReady: Promise<void> | null = null;
+function ensureFastApi(): Promise<void> {
+  fastApiReady ??= pyodide
+    .loadPackage("micropip")
+    .then(() =>
+      pyodide.runPythonAsync(
+      [
+        "import micropip",
+        "await micropip.install(['fastapi==0.115.6', 'httpx'])",
+        "import anyio.to_thread as _lh_to_thread",
+        "async def _lh_run_sync(func, *args, **_kw):",
+        "    return func(*args)",
+        "_lh_to_thread.run_sync = _lh_run_sync",
+      ].join("\n"),
+      ),
+    )
+    .catch((e: unknown) => {
+      fastApiReady = null;
+      throw e;
+    });
+  return fastApiReady!;
+}
+
 export const pythonRunner: Runner = {
   id: "python",
   label: "Python 3.12",
-  note: "Runs fully in your browser via Pyodide (CPython compiled to WebAssembly). The standard library works, and imported packages that Pyodide ships (numpy, pandas, scipy, matplotlib, requests and many more) load automatically on first use; input() is not supported.",
+  note: "Runs fully in your browser via Pyodide (CPython compiled to WebAssembly). The standard library works, and imported packages that Pyodide ships (numpy, pandas, scipy, matplotlib, requests and many more) load automatically on first use; FastAPI is installed on first import (call apps with httpx.AsyncClient, not TestClient); input() is not supported.",
   init,
   async run(code, opts) {
     await init();
     let out = "";
     let err = "";
-    pyodide.setStdout({ batched: (s: string) => (out += s + "\n") });
-    pyodide.setStderr({ batched: (s: string) => (err += s + "\n") });
     const started = performance.now();
     try {
-      // Fetch any Pyodide-packaged libraries the code imports (numpy, pandas, scipy, requests, pydantic, …).
-      await pyodide.loadPackagesFromImports(`${opts?.setup ?? ""}\n${code}`, { messageCallback: () => {} });
+      // Fetch any packages the code imports (numpy, pandas, pydantic, FastAPI, …) before capturing output,
+      // so "Loading …" messages never end up in the cell's output or an exercise check.
+      const source = `${opts?.setup ?? ""}\n${code}`;
+      pyodide.setStdout({ batched: () => {} });
+      pyodide.setStderr({ batched: () => {} });
+      await pyodide.loadPackagesFromImports(source, { messageCallback: () => {} });
+      if (/^\s*(?:from|import)\s+(?:fastapi|starlette)\b/m.test(source)) await ensureFastApi();
+      pyodide.setStdout({ batched: (s: string) => (out += s + "\n") });
+      pyodide.setStderr({ batched: (s: string) => (err += s + "\n") });
       if (opts?.setup) await pyodide.runPythonAsync(opts.setup);
       await pyodide.runPythonAsync(code);
     } catch (e: unknown) {
