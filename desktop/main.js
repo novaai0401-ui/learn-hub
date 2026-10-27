@@ -7,6 +7,7 @@ const fs = require("node:fs");
 const net = require("node:net");
 const os = require("node:os");
 const path = require("node:path");
+const { setupTools, toolPaths, checkedBefore } = require("./tools");
 
 const isWin = process.platform === "win32";
 const RES = app.isPackaged ? process.resourcesPath : path.join(__dirname, "build");
@@ -47,7 +48,7 @@ function prepareData() {
     fs.writeFileSync(marker, app.getVersion());
   }
   // "learnhub-cache", not "cache": Windows is case-insensitive and Electron already owns "Cache".
-  for (const d of ["notes", "learnhub-cache"]) fs.mkdirSync(path.join(DATA, d), { recursive: true });
+  for (const d of ["notes", "learnhub-cache", path.join("tools", "bin")]) fs.mkdirSync(path.join(DATA, d), { recursive: true });
 }
 
 function runtimeEnv() {
@@ -57,7 +58,7 @@ function runtimeEnv() {
   return {
     ...process.env,
     ...(fs.existsSync(jdk) ? { JAVA_HOME: jdk } : {}),
-    PATH: [...bins, process.env.PATH ?? ""].join(path.delimiter),
+    PATH: [...bins, ...toolPaths(DATA), process.env.PATH ?? ""].join(path.delimiter),
     MAVEN_OPTS: `-Dmaven.repo.local=${path.join(DATA, "m2")}`,
     LEARNHUB_NOTES_DIR: path.join(DATA, "notes"),
     LEARNHUB_CACHE_DIR: path.join(DATA, "learnhub-cache"),
@@ -169,6 +170,7 @@ function buildMenu() {
         label: "Tools",
         submenu: [
           { label: "Start Spring workbench", click: startLab },
+          { label: "Set up Docker & Kubernetes…", click: () => setupTools(DATA, win) },
           { label: lan ? "Turn phone access off" : "Allow phone access (same Wi-Fi)", click: () => restart(!lan) },
         ],
       },
@@ -196,6 +198,8 @@ app.whenReady().then(async () => {
     buildMenu();
     await win.loadURL(url);
     win.show();
+    // First launch only: fetch kubectl/kind if missing and offer Docker Desktop and a local cluster.
+    if (!checkedBefore(DATA)) setupTools(DATA, win, { quiet: true }).catch(() => {});
   } catch (e) {
     dialog.showErrorBox("LearnHub could not start", String(e instanceof Error ? e.message : e));
     app.quit();

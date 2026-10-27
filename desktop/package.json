@@ -17,18 +17,49 @@
   "build": {
     "appId": "dev.learnhub.desktop",
     "productName": "LearnHub",
-    "directories": { "output": "dist" },
-    "files": ["main.js", "package.json", "icon.png"],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "package.json",
+      "icon.png",
+      "tools.js"
+    ],
     "extraResources": [
-      { "from": "build/runtime", "to": "runtime" },
-      { "from": "build/workbench", "to": "workbench" }
+      {
+        "from": "build/runtime",
+        "to": "runtime"
+      },
+      {
+        "from": "build/workbench",
+        "to": "workbench"
+      }
     ],
     "asar": true,
     "icon": "icon.png",
     "afterPack": "./after-pack.js",
-    "win": { "target": ["nsis"] },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "perMachine": false },
-    "mac": { "target": ["dmg"], "category": "public.app-category.education" },
-    "linux": { "target": ["AppImage"], "category": "Education" }
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.education"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Education"
+    }
   }
 }

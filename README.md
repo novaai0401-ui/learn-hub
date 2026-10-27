@@ -24,8 +24,13 @@ and every Maven package the Java lessons and the Spring workbench need. You inst
   that one time.
 - **Menus:** View (Home, Roadmap, Sandbox, My notes), Tools (Start Spring workbench; Allow phone access), and
   Help (Open data folder).
-- **What it cannot install for you:** Docker and Kubernetes need administrator rights and Docker Desktop's own
-  installer and licence. Without them, Dockerfile cells say so and Kubernetes YAML is checked offline.
+- **Docker and Kubernetes:** on first launch LearnHub checks what is already installed and only fetches what is
+  missing. kubectl and kind are downloaded into the data folder (no admin rights). If Docker is missing it asks,
+  then installs Docker Desktop (winget on Windows, Homebrew on macOS; Linux gets the install guide). Docker
+  Desktop needs administrator rights and is free for personal use, education and small businesses. Once Docker
+  is running it offers to create a local `learnhub` cluster with kind. Run it again any time from
+  **Tools → Set up Docker & Kubernetes**. Until then, Dockerfile cells say Docker is missing and Kubernetes YAML
+  is checked offline.
 - **Your data** (notes, logs, workbench copy) is in `%APPDATA%\LearnHub` on Windows,
   `~/Library/Application Support/LearnHub` on macOS and `~/.config/LearnHub` on Linux.
 
