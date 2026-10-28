@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
   // Paths built from process.cwd() make the tracer copy whole project folders into the standalone server.
   // Keep out personal notes, sources, build output (desktop/build would nest itself) and audit files.
   outputFileTracingExcludes: {
-    "*": ["notes/**", "src/**", "workbench/**", "desktop/**", "audit/**", "scripts/**", ".next-check/**", ".next/**", ".git/**"],
+    "*": ["notes/**", "src/**", "workbench/**", "desktop/**", "audit/**", "scripts/**", ".next-check/**", ".next/**", ".git/**", "out/**", ".next-mobile/**", "android/**"],
   },
   turbopack: {
     rules: {

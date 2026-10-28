@@ -1,4 +1,9 @@
 @import "tailwindcss";
+/* Build output holds copies of every lesson; scanning it slows dev and can hit files mid-copy on Windows. */
+@source not "../../desktop";
+@source not "../../out";
+@source not "../../android";
+@source not "../../workbench";
 @import "highlight.js/styles/github-dark.css";
 
 :root {
