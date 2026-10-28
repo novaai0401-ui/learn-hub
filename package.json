@@ -12,7 +12,9 @@
     "lint": "eslint",
     "verify:content": "tsx scripts/verify-content.ts",
     "desktop:prepare": "node desktop/scripts/prepare.mjs",
-    "desktop:dist": "node desktop/scripts/prepare.mjs && npm --prefix desktop install && npm --prefix desktop run dist"
+    "desktop:dist": "node desktop/scripts/prepare.mjs && npm --prefix desktop install && npm --prefix desktop run dist",
+    "mobile:build": "node scripts/build-mobile.mjs",
+    "mobile:android": "node scripts/build-mobile.mjs && node android/copy-assets.mjs"
   },
   "dependencies": {
     "@codemirror/lang-java": "^6.0.2",

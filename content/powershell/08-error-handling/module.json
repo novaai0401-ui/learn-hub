@@ -1,0 +1,1 @@
+{"title":"Error handling","description":"Terminating vs non-terminating errors, -ErrorAction, $ErrorActionPreference, try/catch/finally, throw and $Error."}

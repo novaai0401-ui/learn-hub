@@ -1,0 +1,1 @@
+{"title":"The KV cache and memory-bound inference","description":"Implement the KV cache on the numpy GPT and measure the saving in operation counts, then size caches for real models, understand prefill vs decode, and why decoding is memory-bandwidth bound; MQA and GQA."}

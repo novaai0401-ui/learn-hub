@@ -65,6 +65,11 @@ cpSync(path.join(ROOT, "workbench", "spring-lab"), labOut, {
   recursive: true,
   filter: (src) => !src.includes(`${path.sep}target`),
 });
+// The AI lab scripts and their pinned requirements (no virtual environments or caches).
+cpSync(path.join(ROOT, "workbench", "ai-lab"), path.join(BUILD, "workbench", "ai-lab"), {
+  recursive: true,
+  filter: (src) => !/[\\/](\.venv|__pycache__|\.ipynb_checkpoints)([\\/]|$)/.test(src),
+});
 say("workbench staged");
 
 // 3. JDK, Maven and the Maven repository ----------------------------------------------------------

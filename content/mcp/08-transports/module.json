@@ -1,0 +1,1 @@
+{"title":"Transports","description":"stdio and its newline-delimited framing, Streamable HTTP with sessions, SSE, headers and Origin checks, the deprecated HTTP+SSE transport and backward-compatibility probing."}

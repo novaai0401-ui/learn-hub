@@ -1,0 +1,5 @@
+# Real-API companions to the LearnHub "agents" track (AI 8).
+# Pin versions you have tested; these SDKs change quickly.
+anthropic>=0.69
+ollama>=0.5
+openai-agents>=0.4

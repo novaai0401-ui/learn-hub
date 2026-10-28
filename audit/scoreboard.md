@@ -32,6 +32,17 @@ Each new track has a researched checklist in `audit/topics/<track>.md` and an au
 | Apache Kafka (`kafka`) | 37 | 39 | 25/25 | 21/21 | 20/20 | 13/13 | 3 |
 | Engineering Leadership & Interview Craft (`leadership`) | 48 | 50 | 24/24 | 20/20 | 20/20 | 16/16 | 2 + prose check |
 | FastAPI (`fastapi`) | 46 | 51 | 27/27 | 21/21 | 20/20 | 15/15 | 2 |
+| Bash & shell scripting (`bash`) | 49 | 52 | 31/31 | 18/18 | 20/20 | 20/20 | 2 |
+| PowerShell scripting (`powershell`) | 45 | 84 | 34/34 | 15/15 | 20/20 | 27/27 | 2 |
+| Git & GitHub (`git-github`) | 50 | 59 | 32/32 | 21/21 | 20/20 | 31/31 | 2 |
+| AI 1: Machine learning from scratch (`ml-foundations`) | 48 | 77 | 46/46 | 23/23 | 20/20 | 23/23 | 2 |
+| AI 2: Transformers and LLMs from scratch (`llm-internals`) | 42 | 68 | 29/29 | 22/22 | 20/20 | 20/20 | 2 + full read |
+| AI 3: Fine-tuning and aligning models (`fine-tuning`) | 42 | 55 | 25/25 | 18/18 | 20/20 | 14/14 | 2 |
+| AI 4: Retrieval-augmented generation (`rag`) | 43 | 85 | 23/23 | 24/24 | 21/21 | 25/25 | 2 |
+| AI 5: LangChain and LangSmith (`langchain`) | 46 | 76 | 30/30 | 20/20 | 20/20 | 19/19 | 2 |
+| AI 6: LangGraph, state and persistence (`langgraph`) | 42 | 48 | 28/28 | 27/27 | 20/20 | 32/32 | 2 |
+| AI 7: Model Context Protocol (`mcp`) | 49 | 65 | 26/26 | 19/19 | 20/20 | 15/15 | 2 + full read |
+| AI 8: Building agents and agentic AI (`agents`) | 45 | 50 | 27/27 | 20/20 | 20/20 | 23/23 | 2 |
 
 ## Original tracks
 
@@ -57,6 +68,6 @@ The hand checks found wrong expected answers in Hibernate (`pooled-calls`), JSP 
 
 ## Caveats
 
-- **Simulations instead of the real tools.** Docker, Kubernetes, OpenShift, Kafka, Harness and Tekton can't run in a browser. Those tracks teach the real commands and YAML as static examples. Their exercises are JavaScript simulations of how each tool behaves, and every simulation says where it simplifies.
+- **Simulations instead of the real tools.** LangChain, LangGraph, MCP SDKs, real LLMs and GPUs can't run in the app either: the AI tracks teach the real APIs in static code, run faithful from-scratch Python versions with a scripted fake LLM, and keep real scripts in `workbench/ai-lab/`. PowerShell cells were verified on Windows PowerShell 5.1 and reviewed, not run, against 7.x. Docker, Kubernetes, OpenShift, Kafka, Harness and Tekton can't run in a browser. Those tracks teach the real commands and YAML as static examples. Their exercises are JavaScript simulations of how each tool behaves, and every simulation says where it simplifies.
 - **Version-specific facts were checked against primary sources where possible.** The few that rest on secondary sources are flagged in that track's audit report.
 - **Fast-moving products.** Lightspeed, Harness, Next.js and Kubernetes change quickly, so re-check those tracks' version facts every few months.

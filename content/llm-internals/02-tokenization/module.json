@@ -1,0 +1,1 @@
+{"title":"Tokenization in depth","description":"Characters vs words vs subwords, BPE implemented from scratch, WordPiece, Unigram/SentencePiece, byte-level BPE, tiktoken, and what token counts cost you."}

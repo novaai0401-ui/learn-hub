@@ -1,0 +1,93 @@
+---
+title: The ML workflow end to end
+description: From problem framing and baselines to data, training, evaluation, deployment and monitoring, with a complete scikit-learn pipeline.
+minutes: 14
+objectives:
+  - List the stages of an ML project and what can go wrong in each
+  - Build a baseline before any model
+  - Run a complete split, fit, evaluate pipeline in scikit-learn
+---
+
+## The stages
+
+1. **Frame the problem**: what decision does the prediction drive? What metric matters to the business (cost of a false positive vs a false negative)? Is ML even needed?
+2. **Get data and labels**: sources, label quality, and whether the training data matches what you will see in production.
+3. **Split** before anything else: train / validation / test (module 03).
+4. **Baseline**: predict the mean or the majority class. Any model must beat it.
+5. **Features and preprocessing**, fitted on train only.
+6. **Train** a simple model, then iterate (more capacity, regularization, tuning) using the validation set.
+7. **Evaluate once** on the test set.
+8. **Deploy** (batch or online), then **monitor**: data drift, prediction drift, latency, and the real metric. Retrain when it decays.
+
+Most real failures are in steps 1, 2 and 8, not in the choice of algorithm.
+
+## A full pipeline in a dozen lines
+
+```python run
+import numpy as np
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.dummy import DummyClassifier
+
+X, y = load_breast_cancer(return_X_y=True)
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=0, stratify=y)
+
+baseline = DummyClassifier(strategy="most_frequent").fit(X_tr, y_tr)
+model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)).fit(X_tr, y_tr)
+
+print("samples, features:", X.shape)
+print("baseline accuracy:", round(baseline.score(X_te, y_te), 3))
+print("model accuracy:   ", round(model.score(X_te, y_te), 3))
+```
+
+The baseline is 63% because that is the share of the majority class. A "95% accurate" model on a
+dataset that is 95% one class has learned nothing.
+
+The `Pipeline` matters: the scaler's mean and standard deviation are learned **only from the training
+data**, and the same transformation is reapplied at predict time. That prevents leakage and
+train/serve skew.
+
+## Exercise: the baseline
+
+Print the accuracy of always predicting the majority class of `y_train`, measured on `y_test`, to 2 decimals.
+
+```python exercise id=baseline
+import numpy as np
+y_train = np.array([0, 0, 1, 0, 0, 1, 0, 0])
+y_test = np.array([0, 1, 0, 0, 1])
+# TODO: majority class of y_train, then accuracy on y_test
+acc = 0.0
+print(round(acc, 2))
+```
+
+```text expect id=baseline
+0.6
+```
+```python solution id=baseline
+import numpy as np
+y_train = np.array([0, 0, 1, 0, 0, 1, 0, 0])
+y_test = np.array([0, 1, 0, 0, 1])
+majority = np.bincount(y_train).argmax()
+acc = float(np.mean(y_test == majority))
+print(round(acc, 2))
+```
+
+## Interview check
+
+**Q: Walk me through how you would approach a new ML problem.**
+> Clarify the decision and the business metric, check whether a rule suffices, audit data and labels, split (by time or group if needed), build a trivial baseline and a simple model, iterate on features and capacity using validation, evaluate once on the test set, deploy behind monitoring with a rollback plan, and set retraining triggers.
+
+**Q: Why a baseline?**
+> It tells you whether the model learned anything (imbalanced data makes raw accuracy misleading) and sets the bar for complexity. Often a simple heuristic or linear model is within a few points of a complex one, which changes the cost-benefit call.
+
+**Q: What is train/serve skew?**
+> The features at serving time are computed differently from training (different code, different data freshness, a scaler refit on new data). Fix by sharing the preprocessing code (pipelines, a feature store) and logging served features to compare.
+
+**Q: What do you monitor after deployment?**
+> Input feature distributions (drift), prediction distribution, latency and errors, and the real outcome metric once labels arrive. Alert on drift statistics (PSI, KS test) and on metric decay.
+
+**Q: Offline metric improved but the online metric did not. Why?**
+> The offline metric is a proxy that does not align with the business goal, the test set is not representative (leakage, time shift), feedback loops change behaviour, or latency increased. Validate with an A/B test.

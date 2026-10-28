@@ -1,0 +1,1 @@
+{"title":"Quantization and inference serving","description":"int8 and int4 quantization implemented with error measured, GPTQ/AWQ/GGUF, continuous batching and PagedAttention simulated, and speculative decoding with rejection sampling."}

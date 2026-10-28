@@ -1,0 +1,1 @@
+{"title":"Client features: sampling, roots, elicitation, MRTR","description":"What servers can ask of clients: LLM completions, filesystem roots, user input in form and URL mode, and the 2026-07-28 Multi Round-Trip Requests pattern that now carries them."}

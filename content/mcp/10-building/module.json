@@ -1,0 +1,1 @@
+{"title":"Building servers, clients and hosts","description":"The Python SDK (MCPServer, formerly FastMCP) and TypeScript SDK v2, writing clients and the host tool loop with a deterministic fake LLM, host configuration files, and testing and debugging with the Inspector."}

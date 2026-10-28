@@ -1,0 +1,4 @@
+# Local lab for the "AI 1: Machine learning from scratch" track. Python 3.10+.
+numpy>=1.26
+scikit-learn>=1.4
+torch>=2.4

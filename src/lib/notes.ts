@@ -33,18 +33,40 @@ export function newNoteId(): string {
   return `n_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
 }
 
+/**
+ * The Android app is a static export with no server, so its notes live in the phone's localStorage.
+ * Everywhere else they go through /api/notes into notes/notes.json.
+ */
+const STATIC = process.env.NEXT_PUBLIC_LEARNHUB_STATIC === "1";
+const LOCAL_KEY = "learnhub.notes";
+
+function readLocal(): Note[] {
+  try {
+    return JSON.parse(localStorage.getItem(LOCAL_KEY) ?? "[]") as Note[];
+  } catch {
+    return [];
+  }
+}
+
+function writeLocal(notes: Note[]) {
+  localStorage.setItem(LOCAL_KEY, JSON.stringify(notes));
+}
+
 export async function fetchNotes(lesson?: string): Promise<Note[]> {
+  if (STATIC) return readLocal().filter((n) => !lesson || n.lesson === lesson);
   const res = await fetch(lesson ? `/api/notes?lesson=${encodeURIComponent(lesson)}` : "/api/notes", { cache: "no-store" });
   if (!res.ok) throw new Error(`Could not load notes (${res.status})`);
   return ((await res.json()) as { notes: Note[] }).notes;
 }
 
 export async function saveNote(note: Note): Promise<void> {
+  if (STATIC) return writeLocal([...readLocal().filter((n) => n.id !== note.id), note]);
   const res = await fetch("/api/notes", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(note) });
   if (!res.ok) throw new Error(`Could not save note (${res.status})`);
 }
 
 export async function deleteNote(id: string): Promise<void> {
+  if (STATIC) return writeLocal(readLocal().filter((n) => n.id !== id));
   const res = await fetch(`/api/notes?id=${encodeURIComponent(id)}`, { method: "DELETE" });
   if (!res.ok) throw new Error(`Could not delete note (${res.status})`);
 }

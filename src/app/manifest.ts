@@ -1,5 +1,8 @@
 import type { MetadataRoute } from "next";
 
+// Static so the Android build (output: "export") can emit it as a file.
+export const dynamic = "force-static";
+
 /** Lets phones and desktops install LearnHub ("Add to Home Screen") as a full-screen app. */
 export default function manifest(): MetadataRoute.Manifest {
   return {

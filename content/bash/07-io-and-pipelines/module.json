@@ -1,0 +1,1 @@
+{"title":"Redirection, pipes and subshells","description":"File descriptors and redirection order, here-docs and here-strings, pipelines and pipefail, process substitution, subshells vs grouping."}

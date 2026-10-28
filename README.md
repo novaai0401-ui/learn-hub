@@ -11,6 +11,8 @@ and the `content/` folder is the single source of truth for all of it.
 | Languages | Python, JavaScript, TypeScript, Java | Pyodide · Web Worker · Sucrase + Worker · local JDK via `/api/execute` |
 | Java frameworks | Spring Boot, Hibernate & JPA, JSP & Servlets | plain-Java mechanisms + PostgreSQL cells; real apps in `workbench/spring-lab` |
 | Databases | PostgreSQL, MySQL, MongoDB, Redis | PGlite (real Postgres) · sql.js (SQLite engine, MySQL dialect notes) · mingo-backed mongosh emulator · redis-cli emulator |
+| Shell and Git | Bash, PowerShell, Git & GitHub | real bash / PowerShell / git on your machine, in an empty scratch folder per cell |
+| AI engineering | ML from scratch, Transformers and LLMs, Fine-tuning, RAG, LangChain & LangSmith, LangGraph, MCP, Agents | numpy in Pyodide; from-scratch versions of each library with a scripted fake LLM; real scripts in `workbench/ai-lab/` |
 
 ## The LearnHub app (nothing to install)
 
@@ -22,15 +24,17 @@ and every Maven package the Java lessons and the Spring workbench need. You inst
 - **What sets itself up on first use:** Python packages such as NumPy, pandas and FastAPI download the first time a
   lesson imports them, and Gradle downloads the first time a Gradle cell runs. Both need an internet connection
   that one time.
-- **Menus:** View (Home, Roadmap, Sandbox, My notes), Tools (Start Spring workbench; Allow phone access), and
+- **Menus:** View (Home, Roadmap, Sandbox, My notes), Tools (Start Spring workbench; Check and install tools; Set up AI lab; Allow phone access), and
   Help (Open data folder).
-- **Docker and Kubernetes:** on first launch LearnHub checks what is already installed and only fetches what is
-  missing. kubectl and kind are downloaded into the data folder (no admin rights). If Docker is missing it asks,
-  then installs Docker Desktop (winget on Windows, Homebrew on macOS; Linux gets the install guide). Docker
-  Desktop needs administrator rights and is free for personal use, education and small businesses. Once Docker
-  is running it offers to create a local `learnhub` cluster with kind. Run it again any time from
-  **Tools → Set up Docker & Kubernetes**. Until then, Dockerfile cells say Docker is missing and Kubernetes YAML
-  is checked offline.
+- **Everything else installs itself, only if it is missing.** On first launch LearnHub checks this computer.
+  kubectl and kind are downloaded into the data folder (no admin rights). For Git (with Git Bash), PowerShell 7,
+  Python 3.12 and Docker Desktop it asks once, then installs them in one window: winget on Windows, Homebrew on
+  macOS (Linux gets the install pages). Windows asks for administrator rights for each one. Docker Desktop is free
+  for personal use, education and small businesses. Once Docker runs, LearnHub offers to create a local `learnhub`
+  Kubernetes cluster with kind. Run it again any time from **Tools → Check and install tools**.
+- **AI lab in one click:** **Tools → Set up AI lab → <track>** creates a Python virtual environment for that track
+  and installs its pinned packages (installing Python first if needed). Some labs download several GB (PyTorch);
+  scripts that call a model need an API key, a local Ollama model or a GPU, as each README says.
 - **Your data** (notes, logs, workbench copy) is in `%APPDATA%\LearnHub` on Windows,
   `~/Library/Application Support/LearnHub` on macOS and `~/.config/LearnHub` on Linux.
 
@@ -41,6 +45,19 @@ In the app choose **Tools → Allow phone access (same Wi-Fi)**. It shows an add
 full screen with its own icon. Lessons, notes and the in-browser runtimes work; Java, shell, Docker and kubectl
 cells stay off while phone access is on, so other devices cannot run commands on your computer. Phones treat a
 plain `http://` address on your Wi-Fi as not secure, so there is no offline mode on the phone.
+
+### Android app
+
+**LearnHub.apk** is a real Android app that works on its own: every lesson, the roadmap, notes, and every runtime
+that runs in a browser (Python, JavaScript, TypeScript, SQL, MongoDB, Redis, React previews) are inside it, with no
+computer needed. Notes are saved on the phone (use Export Markdown to keep a copy). Java, bash, PowerShell, Docker
+and kubectl cells need a computer, so in the app they say to use the desktop app. Python packages download from
+the internet the first time a lesson uses them.
+
+To install it, download `LearnHub.apk` from the **Android app** GitHub Actions run (or a release), open it on the
+phone and allow "Install unknown apps" for your browser or file manager when Android asks. To build it yourself:
+`npm run mobile:android` (static export into `out/`, copied into `android/`), then `gradle assembleRelease` in
+`android/` with the Android SDK and JDK 17. The APK is signed with a debug key; use your own key for the Play Store.
 
 ### Building the installers
 
@@ -105,6 +122,12 @@ hover them. The **Sandbox** page in the top menu is a free scratchpad for every 
 | Gradle | build scripts (Kotlin DSL or Groovy); `// gradle: <tasks>` picks the tasks. Gradle is downloaded once if it is not installed |
 | Dockerfile | `docker build` (start Docker Desktop first) |
 | Kubernetes YAML | `kubectl apply` into the `learnhub` namespace when a cluster is reachable; otherwise an offline check. To get a cluster, turn on Docker Desktop's Kubernetes (Settings → Kubernetes → Enable Kubernetes) |
+
+### AI lab (real libraries, on your machine)
+
+`workbench/ai-lab/<track>/` holds real scripts for each AI track (PyTorch training, TRL fine-tuning, a local RAG
+pipeline, LangChain, LangGraph, an MCP server and client, agents). Each folder has a pinned `requirements.txt`;
+some need an API key, a local Ollama model or a GPU, as its README says.
 
 Optional: a self-hosted Piston for shared deployments — `docker run -p 2000:2000 ghcr.io/engineer-man/piston`
 and `PISTON_URL=http://localhost:2000/api/v2` (plain Java only).

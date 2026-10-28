@@ -34,8 +34,29 @@
       "exit": "You can implement debounce, Promise.all, deep clone and an EventEmitter from memory, and type them."
     },
     {
+      "id": "tooling",
+      "title": "2. Shell, scripting and Git",
+      "weeks": "1–2 weeks",
+      "goal": "Work fluently at the command line and with Git: write safe bash and PowerShell scripts, and recover from any Git mess.",
+      "steps": [
+        {
+          "track": "bash",
+          "focus": "Quoting and expansion, redirection, pipes, set -euo pipefail, grep/sed/awk."
+        },
+        {
+          "track": "powershell",
+          "focus": "The object pipeline, advanced functions and error handling; skim if you never touch Windows."
+        },
+        {
+          "track": "git-github",
+          "focus": "The object model, rebase vs merge, reset/reflog recovery, and GitHub Actions."
+        }
+      ],
+      "exit": "You can write a robust deploy script, explain what git rebase does to commits, and design a branch and CI strategy for a team."
+    },
+    {
       "id": "foundations",
-      "title": "2. Problem solving and design foundations",
+      "title": "3. Problem solving and design foundations",
       "weeks": "3–4 weeks (DSA continues daily afterwards)",
       "goal": "Recognise the pattern behind a coding problem, state its complexity, and structure code with sound design principles.",
       "steps": [
@@ -52,7 +73,7 @@
     },
     {
       "id": "frontend",
-      "title": "3. Front-end stack in depth",
+      "title": "4. Front-end stack in depth",
       "weeks": "4–5 weeks",
       "goal": "Own the stack named in the job description: React with Redux, Next.js rendering and caching, Node.js on the server, and the build and micro-frontend architecture around them.",
       "steps": [
@@ -77,7 +98,7 @@
     },
     {
       "id": "data",
-      "title": "4. Data and storage",
+      "title": "5. Data and storage",
       "weeks": "2–3 weeks",
       "goal": "Model data, write and tune queries, and choose the right store and caching strategy for a feature.",
       "steps": [
@@ -102,7 +123,7 @@
     },
     {
       "id": "architecture",
-      "title": "5. System design and architecture",
+      "title": "6. System design and architecture",
       "weeks": "3–4 weeks",
       "goal": "Lead a 45-minute system design conversation, backend or front-end, with estimates, trade-offs and deep dives.",
       "steps": [
@@ -119,7 +140,7 @@
     },
     {
       "id": "platform",
-      "title": "6. Platform and delivery",
+      "title": "7. Platform and delivery",
       "weeks": "3–4 weeks",
       "goal": "Ship and run what you build: containers, Kubernetes and OpenShift, and CI/CD pipelines with Harness and Tekton.",
       "steps": [
@@ -144,7 +165,7 @@
     },
     {
       "id": "java",
-      "title": "7. Back-end frameworks (if the role needs them)",
+      "title": "8. Back-end frameworks (if the role needs them)",
       "weeks": "3–4 weeks, optional",
       "goal": "Hold your own in back-end rounds: Java with Spring Boot and JPA, or Python with FastAPI.",
       "steps": [
@@ -176,8 +197,49 @@
       "exit": "You can explain the Spring bean lifecycle and @Transactional proxy pitfalls, or design a FastAPI service with DI, auth and an async database layer."
     },
     {
+      "id": "ai",
+      "title": "9. AI engineering",
+      "weeks": "6–8 weeks",
+      "goal": "Understand AI from the first model to production agents: train a model from scratch, build and train a tiny GPT, fine-tune and align it, then build RAG systems, LangChain/LangGraph apps, MCP servers and agents.",
+      "steps": [
+        {
+          "track": "ml-foundations",
+          "focus": "Gradient descent, backpropagation and a neural network built by hand."
+        },
+        {
+          "track": "llm-internals",
+          "focus": "Tokenization, attention and the transformer; build and train a tiny GPT."
+        },
+        {
+          "track": "fine-tuning",
+          "focus": "SFT, LoRA/QLoRA, RLHF and DPO, and when fine-tuning is the wrong tool."
+        },
+        {
+          "track": "rag",
+          "focus": "Chunking, embeddings, hybrid search, reranking and RAG evaluation, with experiments."
+        },
+        {
+          "track": "langchain",
+          "focus": "LCEL and Runnables, structured output, tools, and LangSmith tracing and evals."
+        },
+        {
+          "track": "langgraph",
+          "focus": "State, reducers, checkpoints, human-in-the-loop and multi-agent graphs."
+        },
+        {
+          "track": "mcp",
+          "focus": "The protocol, building servers and clients, transports, auth and security."
+        },
+        {
+          "track": "agents",
+          "focus": "Agent loops, workflow patterns, memory, multi-agent systems, guardrails and evaluation."
+        }
+      ],
+      "exit": "You can explain attention on a whiteboard, decide between prompting, RAG and fine-tuning, and design a production agent with tools, memory, approvals and an eval suite."
+    },
+    {
       "id": "interview",
-      "title": "8. Interview readiness",
+      "title": "10. Interview readiness",
       "weeks": "2 weeks before interviews, then ongoing",
       "goal": "Turn knowledge into interview performance: stories, leadership signals, and practiced delivery in every round type.",
       "steps": [

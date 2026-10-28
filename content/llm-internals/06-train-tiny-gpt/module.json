@@ -1,0 +1,1 @@
+{"title":"Build and train a tiny GPT","description":"The heart of the track: data and batching, the full backward pass written by hand and gradient-checked, AdamW with warmup and cosine decay and clipping, a training loop with eval loss, then sampling and overfitting."}

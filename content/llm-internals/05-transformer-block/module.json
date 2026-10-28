@@ -1,0 +1,1 @@
+{"title":"The transformer block","description":"Residual streams, LayerNorm vs RMSNorm, pre-norm, the MLP with GELU and SwiGLU, the full decoder-only forward pass, parameter counting, and encoder vs decoder architectures."}

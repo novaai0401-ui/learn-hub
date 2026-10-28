@@ -15,7 +15,7 @@ export type RuntimeId =
   /** bash, Dockerfile and Kubernetes YAML executed on the learner's own machine. */
   | "shell";
 
-export type TrackKind = "foundations" | "language" | "frontend" | "framework" | "database" | "platform" | "career";
+export type TrackKind = "foundations" | "language" | "frontend" | "framework" | "database" | "platform" | "tooling" | "ai" | "career";
 
 export interface TrackMeta {
   id: string;

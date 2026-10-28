@@ -1,0 +1,1 @@
+{"title":"Embeddings and positional encodings","description":"Token embeddings, why attention needs position information, sinusoidal and learned positions, RoPE implemented, and ALiBi."}

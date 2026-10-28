@@ -1,0 +1,1 @@
+{"title":"Security in depth","description":"Prompt injection through tool results, tool poisoning, rug pulls, confused deputy, token passthrough, session hijacking, SSRF, least privilege, sandboxing local servers and human approval."}

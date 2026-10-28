@@ -1,0 +1,1 @@
+{"title":"Lifecycle and negotiation","description":"The legacy initialize/initialized handshake with capability and version negotiation, ping and shutdown, and the stateless 2026-07-28 model with server/discover and per-request _meta."}

@@ -9,10 +9,11 @@ export const shellRunner: Runner = {
   async init() {},
   async run(code, opts) {
     const started = performance.now();
+    if (process.env.NEXT_PUBLIC_LEARNHUB_STATIC === "1") return buildResult({ stdout: "", stderr: "This cell runs on a computer, so it is off in the Android app. Open the lesson in the LearnHub desktop app (or npm start) to run it.", tables: [], durationMs: 0 });
     const res = await fetch("/api/shell", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ lang: opts?.lang ?? "bash", code, key: opts?.key ?? "playground" }),
+      body: JSON.stringify({ lang: opts?.lang ?? "bash", code, setup: opts?.setup, key: opts?.key ?? "playground" }),
     });
     const data = (await res.json().catch(() => ({ error: `HTTP ${res.status}` }))) as { stdout?: string; stderr?: string; error?: string; exitCode?: number };
     if (!res.ok || data.error) {

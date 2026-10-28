@@ -49,3 +49,12 @@ next-env.d.ts
 /desktop/build/
 /desktop/dist/
 /desktop/node_modules/
+
+# mobile build
+/.next-mobile/
+/.mobile-api-parked/
+/android/app/src/main/assets/www/
+/android/.gradle/
+/android/app/build/
+/android/build/
+/android/local.properties

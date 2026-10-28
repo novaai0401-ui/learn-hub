@@ -1,0 +1,9 @@
+# Local RAG lab for the "AI 4: RAG" track. Python 3.10+.
+#   python -m venv .venv && .venv\Scripts\activate   (Windows)   |   source .venv/bin/activate
+#   pip install -r requirements.txt
+#   ollama pull llama3.2      (https://ollama.com; optional, the script falls back to extractive answers)
+sentence-transformers>=3.0
+faiss-cpu>=1.8
+rank-bm25>=0.2.2
+numpy>=1.26
+pypdf>=4.0

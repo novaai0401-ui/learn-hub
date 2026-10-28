@@ -1,0 +1,38 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.learnhub.app"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.learnhub.app"
+        minSdk 26
+        targetSdk 35
+        versionCode 2
+        versionName "1.1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Signed with the debug key so the APK installs without a keystore; use your own key for the Play Store.
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // WebAssembly is already compressed well enough and must stay byte-exact.
+    androidResources {
+        noCompress += ["wasm"]
+    }
+}
+
+dependencies {
+    implementation "androidx.webkit:webkit:1.12.1"
+}

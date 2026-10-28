@@ -1,0 +1,1 @@
+{"title":"Pretraining at scale","description":"Data pipelines and deduplication (MinHash implemented), mixed precision, data/tensor/pipeline parallelism and ZeRO/FSDP memory maths, scaling laws from Kaplan to Chinchilla, and the emergent-abilities debate."}

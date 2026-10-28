@@ -1,0 +1,1 @@
+{"title": "Processes, signals and input", "description": "Background jobs and wait, job control, signals and trap for cleanup, and reading input correctly with IFS and read -r. Coprocesses, named pipes, kill -0/timeout and bash 5.x process features."}

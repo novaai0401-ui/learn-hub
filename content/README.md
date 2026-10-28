@@ -16,7 +16,7 @@ content/
     02-<module-slug>/ ...
 ```
 
-* `kind`: `foundations` | `language` | `frontend` | `framework` | `database` | `platform` | `career`
+* `kind`: `foundations` | `language` | `frontend` | `framework` | `database` | `platform` | `tooling` | `ai` | `career`
   (picks the home-page section; the learning order lives in `content/roadmap.json`)
 * `runtime`: `python` | `javascript` | `typescript` | `java` | `sqlite` | `mysql` | `postgres` | `mongo` | `redis`
   (the default engine for fences in this track)

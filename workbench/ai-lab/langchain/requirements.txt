@@ -1,0 +1,13 @@
+# Pinned versions current on 2026-10-27 (from PyPI). Install the provider you use; the rest are optional.
+langchain==1.4.7
+langchain-core==1.7.0
+langchain-text-splitters==1.1.3
+langchain-community==0.4.2
+langgraph==1.2.18
+langsmith==0.14.12
+langchain-openai==1.7.3
+langchain-anthropic==1.7.6
+langchain-ollama==1.1.0
+pydantic>=2.7,<3
+# MCP tools: built into langchain>=1.4 as the beta langchain.mcp namespace -> pip install "langchain[mcp]==1.4.7"
+# (older code uses the separate package langchain-mcp-adapters==0.3.2)

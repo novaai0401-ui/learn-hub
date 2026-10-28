@@ -1,0 +1,1 @@
+{"title": "Robust scripts", "description": "Argument parsing with getopts, strict mode and its pitfalls, debugging with set -x and ShellCheck, and the structure of a production-grade script. Testing with bats-core and handling JSON with jq."}

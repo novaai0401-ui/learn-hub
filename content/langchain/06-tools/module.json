@@ -1,0 +1,1 @@
+{"title": "Tools and tool calling", "description": "The @tool decorator and JSON schemas, bind_tools and the tool-calling loop, tool errors and security."}

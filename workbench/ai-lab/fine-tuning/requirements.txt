@@ -1,0 +1,8 @@
+# GPU or Colab (T4 works for the 0.5B/0.6B models; use bf16-capable GPUs such as A100/L4/H100 for bf16=True).
+torch>=2.5
+transformers>=5.0
+trl>=1.0
+peft>=0.17
+datasets>=3.0
+accelerate>=1.0
+bitsandbytes>=0.45   # only for --qlora (Linux/Windows with CUDA)

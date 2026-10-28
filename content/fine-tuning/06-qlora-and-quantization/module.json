@@ -1,0 +1,1 @@
+{"title":"QLoRA and quantization","description":"Absmax and blockwise quantization, NF4 built from normal quantiles, double quantization, paged optimizers and the real QLoRA stack."}

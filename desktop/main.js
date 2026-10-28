@@ -7,7 +7,7 @@ const fs = require("node:fs");
 const net = require("node:net");
 const os = require("node:os");
 const path = require("node:path");
-const { setupTools, toolPaths, checkedBefore } = require("./tools");
+const { setupTools, setupAiLab, aiLabs, toolPaths, checkedBefore } = require("./tools");
 
 const isWin = process.platform === "win32";
 const RES = app.isPackaged ? process.resourcesPath : path.join(__dirname, "build");
@@ -170,7 +170,13 @@ function buildMenu() {
         label: "Tools",
         submenu: [
           { label: "Start Spring workbench", click: startLab },
-          { label: "Set up Docker & Kubernetes…", click: () => setupTools(DATA, win) },
+          { label: "Check and install tools (Git, PowerShell 7, Python, Docker, Kubernetes)…", click: () => setupTools(DATA, win) },
+          {
+            label: "Set up AI lab",
+            submenu: aiLabs(DATA).length
+              ? aiLabs(DATA).map((lab) => ({ label: lab, click: () => setupAiLab(DATA, win, lab) }))
+              : [{ label: "No AI labs found", enabled: false }],
+          },
           { label: lan ? "Turn phone access off" : "Allow phone access (same Wi-Fi)", click: () => restart(!lan) },
         ],
       },
@@ -198,7 +204,7 @@ app.whenReady().then(async () => {
     buildMenu();
     await win.loadURL(url);
     win.show();
-    // First launch only: fetch kubectl/kind if missing and offer Docker Desktop and a local cluster.
+    // First launch only: fetch kubectl/kind if missing, offer Git, PowerShell 7, Python and Docker, then a cluster.
     if (!checkedBefore(DATA)) setupTools(DATA, win, { quiet: true }).catch(() => {});
   } catch (e) {
     dialog.showErrorBox("LearnHub could not start", String(e instanceof Error ? e.message : e));

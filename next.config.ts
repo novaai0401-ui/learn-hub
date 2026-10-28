@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
+// The Android app ships a static export (`npm run mobile:build`): no server, so no route handlers or headers.
+const isExport = process.env.LEARNHUB_EXPORT === "1";
+
 const nextConfig: NextConfig = {
+  // The export build parks src/app/api, which the type stubs from other builds (.next*, types/validator.ts)
+  // still import; the normal build type-checks the same code, so the export skips it.
+  ...(isExport ? { output: "export" as const, trailingSlash: true, images: { unoptimized: true }, typescript: { ignoreBuildErrors: true } } : {}),
   // `npm run build:check` builds into .next-check so it can run beside a live `npm run dev`.
   distDir: process.env.NEXT_DIST_DIR || ".next",
   // The desktop app ships the self-contained server (node server.js) instead of the whole node_modules folder.
@@ -18,7 +24,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  async headers() {
+  ...(isExport ? {} : { headers }),
+};
+
+async function headers() {
     return [
       {
         source: "/(.*)",
@@ -33,7 +42,6 @@ const nextConfig: NextConfig = {
         ? [{ source: "/((?!_next/).*)", headers: [{ key: "Cache-Control", value: "no-store, must-revalidate" }] }]
         : []),
     ];
-  },
-};
+}
 
 export default nextConfig;

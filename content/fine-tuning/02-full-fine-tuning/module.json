@@ -1,0 +1,1 @@
+{"title":"Transfer learning and full fine-tuning","description":"Fine-tune every weight, measure the gain on the new task and the forgetting on the old one, then mitigate it."}

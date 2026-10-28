@@ -1,0 +1,1 @@
+{"title":"LoRA from scratch","description":"Derive low-rank adaptation, implement it in numpy, tune rank and alpha, choose target matrices and merge the weights back."}

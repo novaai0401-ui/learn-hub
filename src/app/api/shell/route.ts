@@ -30,12 +30,15 @@ function gitBash(): string | null {
   return candidates.find((c) => existsSync(c)) ?? null;
 }
 
+/** Git lessons commit in a scratch folder; these apply only when the learner has not set their own. */
+const GIT_DEFAULTS = { GIT_AUTHOR_NAME: "Learner", GIT_AUTHOR_EMAIL: "learner@example.com", GIT_COMMITTER_NAME: "Learner", GIT_COMMITTER_EMAIL: "learner@example.com" };
+
 const unixNewlines = (s: string) => s.replace(/\r\n/g, "\n");
 
 function exec(cmd: string, args: string[], cwd: string, timeoutMs = TIMEOUT_MS, shell = false): Promise<{ stdout: string; stderr: string; exitCode: number }> {
   const TIMEOUT_MS_LOCAL = timeoutMs;
   return new Promise((resolve) => {
-    const child = spawn(cmd, args, { cwd, env: { ...process.env, DOCKER_CLI_HINTS: "false" }, windowsHide: true, shell });
+    const child = spawn(cmd, args, { cwd, env: { ...GIT_DEFAULTS, ...process.env, DOCKER_CLI_HINTS: "false" }, windowsHide: true, shell });
     let stdout = "";
     let stderr = "";
     const cap = (s: string, d: Buffer) => (s.length < MAX_OUTPUT ? s + d.toString() : s);
@@ -149,7 +152,7 @@ export async function POST(req: Request) {
   }
   if (!isLocalRequest(req)) return NextResponse.json({ error: "Rejected: this endpoint only accepts requests from LearnHub on this computer." }, { status: 403 });
 
-  let body: { lang?: string; code?: string; key?: string };
+  let body: { lang?: string; code?: string; setup?: string; key?: string };
   try {
     body = await req.json();
   } catch {
@@ -195,11 +198,24 @@ export async function POST(req: Request) {
     return NextResponse.json(await exec("kubectl", ["apply", "-n", "learnhub", "-f", file], cwd));
   }
 
-  if (lang === "powershell" || lang === "ps1" || lang === "pwsh") return NextResponse.json(await runPowerShell(code, cwd));
+  // bash and PowerShell cells start in an empty folder with the lesson's setup prepended, exactly as the
+  // content verifier runs them, so a re-run never sees files left by an earlier cell.
+  const script = typeof body.setup === "string" && body.setup.trim() ? `${body.setup}
+${code}` : code;
+  const fresh = async () => {
+    await fs.rm(cwd, { recursive: true, force: true });
+    await fs.mkdir(cwd, { recursive: true });
+  };
+
+  if (lang === "powershell" || lang === "ps1" || lang === "pwsh") {
+    await fresh();
+    return NextResponse.json(await runPowerShell(script, cwd));
+  }
   if (lang.startsWith("gradle") || lang === "kotlin-gradle" || lang === "groovy-gradle") return NextResponse.json(await runGradle(code, lang, cwd));
 
   const bash = gitBash();
   if (!bash) return NextResponse.json({ error: "No bash found. Install Git for Windows (it includes Git Bash) or set LEARNHUB_BASH to bash.exe." }, { status: 500 });
-  await fs.writeFile(path.join(cwd, "cell.sh"), unixNewlines(code));
+  await fresh();
+  await fs.writeFile(path.join(cwd, "cell.sh"), unixNewlines(script));
   return NextResponse.json(await exec(bash, ["cell.sh"], cwd));
 }

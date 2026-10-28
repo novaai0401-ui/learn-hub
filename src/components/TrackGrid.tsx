@@ -9,9 +9,11 @@ export default function TrackGrid({ outlines }: { outlines: TrackOutline[] }) {
     { kind: "foundations", title: "Foundations: DSA, design and architecture" },
     { kind: "language", title: "Languages" },
     { kind: "frontend", title: "Front-end and Node.js" },
-    { kind: "framework", title: "Java frameworks" },
+    { kind: "framework", title: "Back-end frameworks" },
     { kind: "database", title: "Databases" },
+    { kind: "tooling", title: "Shell, scripting and Git" },
     { kind: "platform", title: "Platform, DevOps and messaging" },
+    { kind: "ai", title: "AI engineering: models, RAG and agents" },
     { kind: "career", title: "Leadership and interview craft" },
   ];
 

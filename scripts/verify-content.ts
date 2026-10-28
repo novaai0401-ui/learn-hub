@@ -41,6 +41,7 @@ function runtimeForLang(lang: string, fallback: RuntimeId): RuntimeId {
     case "sql": return fallback === "postgres" || fallback === "mysql" || fallback === "sqlite" ? fallback : "sqlite";
     case "mongo": case "mongodb": return "mongo";
     case "redis": return "redis";
+    case "bash": case "sh": case "shell": case "powershell": case "ps1": case "pwsh": return "shell";
     default: return fallback;
   }
 }
@@ -98,6 +99,30 @@ async function runJava(code: string) {
   return { stdout: (r.stdout ?? "").replace(/\r\n/g, "\n").replace(/\n$/, ""), stderr: (r.stderr ?? "").trim() };
 }
 
+/** bash (Git Bash on Windows) or PowerShell (pwsh, else Windows PowerShell), like /api/shell, in a fresh temp folder. */
+async function runShell(code: string, lang: string) {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), "lh-sh-"));
+  const ps = /^(powershell|ps1|pwsh)$/.test(lang);
+  let cmd: string;
+  let argv: string[];
+  if (ps) {
+    await fs.writeFile(path.join(dir, "cell.ps1"), "\ufeff" + code);
+    cmd = spawnSync("pwsh", ["-v"], { stdio: "ignore" }).status === 0 ? "pwsh" : "powershell";
+    argv = ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", "cell.ps1"];
+  } else {
+    await fs.writeFile(path.join(dir, "cell.sh"), code.replace(/\r\n/g, "\n"));
+    const git = ["C:\\Program Files\\Git\\bin\\bash.exe", "C:\\Program Files (x86)\\Git\\bin\\bash.exe"].find((c) => existsSync(c));
+    cmd = process.platform === "win32" ? (process.env.LEARNHUB_BASH ?? git ?? "bash") : "bash";
+    argv = ["cell.sh"];
+  }
+  const who = { GIT_AUTHOR_NAME: "Learner", GIT_AUTHOR_EMAIL: "learner@example.com", GIT_COMMITTER_NAME: "Learner", GIT_COMMITTER_EMAIL: "learner@example.com", GIT_CONFIG_NOSYSTEM: "1" };
+  const r = spawnSync(cmd, argv, { cwd: dir, encoding: "utf8", timeout: 30000, env: { ...process.env, ...who } });
+  await fs.rm(dir, { recursive: true, force: true }).catch(() => {});
+  const clean = (s: string | null) => (s ?? "").replace(/\r\n/g, "\n");
+  const timedOut = (r.error as NodeJS.ErrnoException | undefined)?.code === "ETIMEDOUT" ? "\nStopped after 30 s." : "";
+  return { stdout: clean(r.stdout).replace(/\n$/, ""), stderr: (clean(r.stderr) + timedOut).trim() };
+}
+
 const runnerCache = new Map<RuntimeId, Promise<Runner>>();
 function tsRunner(id: RuntimeId): Promise<Runner> {
   let p = runnerCache.get(id);
@@ -117,13 +142,14 @@ function tsRunner(id: RuntimeId): Promise<Runner> {
   return p;
 }
 
-async function execute(runtime: RuntimeId, code: string, setup?: string): Promise<{ normalized: string; stderr: string }> {
+async function execute(runtime: RuntimeId, code: string, setup?: string, lang = ""): Promise<{ normalized: string; stderr: string }> {
   const joined = (setup ? setup + "\n" : "") + code;
   switch (runtime) {
     case "python": { const r = runPython(joined); return { normalized: normalizeOutput(r.stdout), stderr: r.stderr }; }
     case "javascript": { const r = await runJs(joined); return { normalized: normalizeOutput(r.stdout), stderr: r.stderr }; }
     case "typescript": { const r = await runTs(joined); return { normalized: normalizeOutput(r.stdout), stderr: r.stderr }; }
     case "java": { const r = await runJava(joined); return { normalized: normalizeOutput(r.stdout), stderr: r.stderr }; }
+    case "shell": { const r = await runShell(joined, lang); return { normalized: normalizeOutput(r.stdout), stderr: r.stderr }; }
     default: {
       const runner = await tsRunner(runtime);
       await runner.reset();
@@ -187,7 +213,7 @@ async function main() {
           for (const [ri, cell] of cells.filter((c) => c.mode === "run").entries()) {
             const runtime = cell.runtime ?? runtimeForLang(cell.lang, track.runtime);
             try {
-              const r = await execute(runtime, cell.code, runtime === track.runtime ? parsed.setup : undefined);
+              const r = await execute(runtime, cell.code, runtime === track.runtime ? parsed.setup : undefined, cell.lang);
               if (dumpFile) {
                 // Prose on either side of the cell, so a reviewer can check the text against the real output.
                 const at = parsed.segments.indexOf(cell);
@@ -222,7 +248,7 @@ STDERR: ${r.stderr}` : ""), "```",
           if (expect === undefined || solution === undefined) continue;
           const runtime = cell.runtime ?? runtimeForLang(cell.lang, track.runtime);
           try {
-            const r = await execute(runtime, solution, runtime === track.runtime ? parsed.setup : undefined);
+            const r = await execute(runtime, solution, runtime === track.runtime ? parsed.setup : undefined, cell.lang);
             const ok = r.normalized === normalizeOutput(expect) && !r.stderr;
             outcomes.push({ lesson: lessonId, id: cell.id, ok, detail: ok ? undefined : `expected:\n${normalizeOutput(expect)}\n--- got:\n${r.normalized}${r.stderr ? "\n--- stderr:\n" + r.stderr : ""}` });
           } catch (e) {

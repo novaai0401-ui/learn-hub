@@ -1,0 +1,1 @@
+{"title": "The execution model", "description": "Pregel and bulk-synchronous super-steps, parallel branches and joins, determinism, and map-reduce with Send."}
