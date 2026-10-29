@@ -21,10 +21,63 @@ objectives:
 
 Most real failures are in steps 1, 2 and 8, not in the choice of algorithm.
 
-## A full pipeline in a dozen lines
+## A full pipeline, by hand
+
+Every pipeline has the same shape: split, fit a baseline, fit the preprocessing **on the training rows only**,
+fit the model, then reapply the same learned steps to new data. Here it is in plain numpy, so you can see each step:
 
 ```python run
 import numpy as np
+
+# A small stand-in dataset: 400 samples, 3 features on very different scales, 65% class 0.
+rng = np.random.default_rng(0)
+n = 400
+y = (rng.random(n) < 0.35).astype(int)
+X = np.column_stack([
+    rng.normal(50 + 8 * y, 10),        # e.g. a size in mm
+    rng.normal(0.02 + 0.01 * y, 0.01),  # e.g. a tiny ratio
+    rng.normal(1000 - 150 * y, 200),   # e.g. a count
+])
+
+# Split first, so nothing about the test rows leaks into training.
+idx = rng.permutation(n)
+tr, te = idx[:300], idx[300:]
+X_tr, X_te, y_tr, y_te = X[tr], X[te], y[tr], y[te]
+
+# Baseline: always predict the most common training label.
+majority = np.bincount(y_tr).argmax()
+baseline_acc = np.mean(y_te == majority)
+
+# "Pipeline" step 1: a scaler that learns mean/std from the TRAINING rows only.
+mu, sd = X_tr.mean(axis=0), X_tr.std(axis=0)
+scale = lambda A: (A - mu) / sd
+
+# Step 2: logistic regression trained by gradient descent on the scaled training rows.
+Z = scale(X_tr)
+w, b = np.zeros(3), 0.0
+for _ in range(500):
+    p = 1 / (1 + np.exp(-(Z @ w + b)))
+    w -= 0.5 * Z.T @ (p - y_tr) / len(y_tr)
+    b -= 0.5 * np.mean(p - y_tr)
+
+# Predict: the SAME learned transform is reapplied to new data.
+pred = (1 / (1 + np.exp(-(scale(X_te) @ w + b))) >= 0.5).astype(int)
+print("samples, features:", X.shape)
+print("baseline accuracy:", round(float(baseline_acc), 3))
+print("model accuracy:   ", round(float(np.mean(pred == y_te)), 3))
+```
+
+The baseline is 70% because 70% of these test rows are class 0. Always compare against it: a "95% accurate"
+model on a dataset that is 95% one class has learned nothing.
+
+The scaler's mean and standard deviation come **only from the training rows**, and the same transform is
+reapplied at predict time. Computing them on all the data would leak information about the test set into
+training, and recomputing them on new data at serving time would cause train/serve skew.
+
+In real projects scikit-learn packages exactly this, with a `Pipeline` that refits every step correctly inside
+cross-validation. On the 569-sample breast cancer dataset:
+
+```python
 from sklearn.datasets import load_breast_cancer
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
@@ -38,17 +91,14 @@ X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=0, 
 baseline = DummyClassifier(strategy="most_frequent").fit(X_tr, y_tr)
 model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)).fit(X_tr, y_tr)
 
-print("samples, features:", X.shape)
-print("baseline accuracy:", round(baseline.score(X_te, y_te), 3))
-print("model accuracy:   ", round(model.score(X_te, y_te), 3))
+print("samples, features:", X.shape)            # (569, 30)
+print("baseline accuracy:", round(baseline.score(X_te, y_te), 3))  # 0.629
+print("model accuracy:   ", round(model.score(X_te, y_te), 3))     # 0.958
 ```
 
-The baseline is 63% because that is the share of the majority class. A "95% accurate" model on a
-dataset that is 95% one class has learned nothing.
-
-The `Pipeline` matters: the scaler's mean and standard deviation are learned **only from the training
-data**, and the same transformation is reapplied at predict time. That prevents leakage and
-train/serve skew.
+(It is shown here rather than run because loading scikit-learn in the browser takes about 20 seconds. The
+lessons in this track build each piece in numpy and show the scikit-learn equivalent beside it; run those on
+your own machine, or in the AI lab, to compare.)
 
 ## Exercise: the baseline
 

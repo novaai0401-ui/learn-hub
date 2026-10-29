@@ -125,8 +125,16 @@
       "id": "architecture",
       "title": "6. System design and architecture",
       "weeks": "3–4 weeks",
-      "goal": "Lead a 45-minute system design conversation, backend or front-end, with estimates, trade-offs and deep dives.",
+      "goal": "Lead a 45-minute system design conversation, backend or front-end, with estimates, trade-offs and deep dives, and design the APIs between services: REST for public APIs, gRPC inside.",
       "steps": [
+        {
+          "track": "rest",
+          "focus": "HTTP semantics, resource design, pagination, idempotency keys, caching and ETags, errors, versioning and API security."
+        },
+        {
+          "track": "grpc",
+          "focus": "Protocol Buffers on the wire, the four streaming types, deadlines, schema evolution and load balancing gRPC."
+        },
         {
           "track": "system-design",
           "focus": "The interview method first, then the building blocks, then every case study, front-end ones included."

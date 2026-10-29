@@ -94,6 +94,72 @@ b, w = np.linalg.solve(X.T @ X, X.T @ y)
 print(round(float(b), 3), round(float(w), 3))
 ```
 
+## Multicollinearity and the variance inflation factor
+
+**Multicollinearity** means one feature is (close to) a linear combination of others. Predictions can stay
+fine, but individual coefficients get huge standard errors: the data cannot tell which of two near-copies
+deserves the weight, so small changes in the sample move weight between them while their sum stays stable.
+
+The **variance inflation factor** of feature j regresses x_j on all other features and reports
+`VIF_j = 1 / (1 - R²_j)`. It is the factor by which collinearity inflates the variance of the coefficient
+estimate. 1 means no collinearity; a common rule of thumb flags values above 5 or 10. With two features it
+reduces to `1 / (1 - r²)` where r is their correlation.
+
+```python run
+import numpy as np
+rng = np.random.default_rng(0)
+n = 200
+x1 = rng.normal(0, 1, n)
+x2 = x1 + rng.normal(0, 0.1, n)      # near copy of x1
+x3 = rng.normal(0, 1, n)             # independent
+X = np.column_stack([x1, x2, x3])
+
+def vif(X, j):
+    others = np.column_stack([np.ones(len(X)), np.delete(X, j, axis=1)])
+    w, *_ = np.linalg.lstsq(others, X[:, j], rcond=None)
+    resid = X[:, j] - others @ w
+    r2 = 1 - resid @ resid / ((X[:, j] - X[:, j].mean()) ** 2).sum()
+    return 1 / (1 - r2)
+
+for j, name in enumerate(["x1", "x2", "x3"]):
+    print(name, "VIF", round(float(vif(X, j)), 1))
+
+# coefficient instability: refit on two bootstrap halves
+y = 3 * x1 + 2 * x3 + rng.normal(0, 1, n)
+A = np.column_stack([np.ones(n), X])
+for seed in (1, 2):
+    idx = np.random.default_rng(seed).choice(n, n, replace=True)
+    w, *_ = np.linalg.lstsq(A[idx], y[idx], rcond=None)
+    print("resample", seed, "w_x1, w_x2 =", np.round(w[1:3], 2), "sum =", round(float(w[1] + w[2]), 2))
+```
+
+x1 and x2 have VIF near 88 and their individual weights swing between resamples, while their sum stays
+close to the true 3. Fixes: drop or merge one of the features, use ridge (module 07), or use PCA; if you only
+care about prediction and not about reading coefficients, collinearity is often harmless.
+
+## Exercise: VIF for two features
+
+For two features, VIF = 1 / (1 - r²). Compute it for `x` and `z` and print it rounded to 1 decimal.
+
+```python exercise id=vif2
+import numpy as np
+x = np.array([1.0, 2.0, 3.0, 4.0, 5.0])
+z = np.array([1.1, 1.9, 3.2, 3.9, 5.1])
+# TODO
+print(0.0)
+```
+
+```text expect id=vif2
+139.9
+```
+```python solution id=vif2
+import numpy as np
+x = np.array([1.0, 2.0, 3.0, 4.0, 5.0])
+z = np.array([1.1, 1.9, 3.2, 3.9, 5.1])
+r = np.corrcoef(x, z)[0, 1]
+print(round(float(1 / (1 - r ** 2)), 1))
+```
+
 ## Exercise: R squared
 
 Compute R² of the predictions `y_hat` for `y`. Print it rounded to 4 decimals.
@@ -127,6 +193,9 @@ print(round(float(r2), 4))
 
 **Q: What happens with perfectly collinear features?**
 > XᵀX is singular, so there is no unique solution: infinitely many weight combinations give the same predictions. lstsq returns the minimum-norm one; ridge adds λI to make it invertible and stable. Coefficients become uninterpretable even with near collinearity.
+
+**Q: What is multicollinearity and how do you detect it?**
+> Features that are nearly linear combinations of each other. Coefficients become unstable with inflated standard errors, though predictions may be fine. Detect it with the correlation matrix, VIF_j = 1/(1 - R²_j) (above 5 or 10 is a common flag) or the condition number of X; fix it by dropping or combining features, ridge, or PCA.
 
 **Q: Can R² be negative?**
 > Yes, on held-out data or for a model without an intercept: it means predictions are worse than always predicting the mean of y.

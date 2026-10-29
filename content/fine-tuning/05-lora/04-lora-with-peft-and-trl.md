@@ -10,7 +10,7 @@ objectives:
 
 ## The code
 
-Versions verified against the docs in October 2026: TRL 1.x (`SFTTrainer`, `SFTConfig`), PEFT 0.2x (`LoraConfig`),
+Versions verified against the docs in October 2026: TRL 1.x (`SFTTrainer`, `SFTConfig`), PEFT 0.21.x (`LoraConfig`; 0.21.2 on PyPI),
 transformers 5.x. A runnable version lives in `workbench/ai-lab/fine-tuning/sft_lora.py`.
 
 ```python

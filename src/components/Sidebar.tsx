@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import type { TrackOutline } from "@/lib/types";
 import { lessonKey, useProgress } from "@/lib/progress";
 
@@ -8,11 +9,21 @@ export default function Sidebar({ outline }: { outline: TrackOutline }) {
   const path = usePathname();
   const { progress } = useProgress();
   const t = outline.track;
+  // On phones the contents are folded away so the lesson comes first; picking a lesson folds them again.
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [path]);
+  const total = outline.modules.reduce((n, m) => n + m.lessons.length, 0);
   return (
-    <aside className="sidebar">
-      <Link href={`/learn/${t.id}`} className="sidebar-title">
-        <span className={`dot dot-${t.accent}`} /> {t.title}
-      </Link>
+    <aside className={`sidebar ${open ? "sidebar-open" : ""}`}>
+      <div className="sidebar-head">
+        <Link href={`/learn/${t.id}`} className="sidebar-title">
+          <span className={`dot dot-${t.accent}`} /> {t.title}
+        </Link>
+        <button type="button" className="sidebar-toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+          {open ? "Hide contents" : `Contents · ${total} lessons`}
+        </button>
+      </div>
+      <div className="sidebar-body">
       {outline.modules.map((m, mi) => (
         <div className="sidebar-module" key={m.meta.id}>
           <div className="sidebar-module-title">
@@ -37,6 +48,7 @@ export default function Sidebar({ outline }: { outline: TrackOutline }) {
       ))}
       <div className="sidebar-foot">
         <Link href={`/playground/${t.runtime}`}>Open {t.kind === "database" ? "console" : "scratchpad"} →</Link>
+      </div>
       </div>
     </aside>
   );

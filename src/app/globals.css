@@ -101,6 +101,7 @@ code, pre, .cm-editor { font-family: var(--mono); }
 .sidebar-lesson.active { background: var(--bg-3); color: var(--fg); }
 .sidebar-lesson.active::before { border-color: var(--accent); background: var(--accent); }
 .sidebar-foot { margin-top: 20px; padding: 0 6px; font-size: 13px; }
+.sidebar-toggle { display: none; }
 .muted { color: var(--fg-3); }
 
 .lesson-main { padding: 28px 40px 100px; max-width: 900px; width: 100%; min-width: 0; }
@@ -179,7 +180,12 @@ code, pre, .cm-editor { font-family: var(--mono); }
 
 @media (max-width: 900px) {
   .lesson-layout { grid-template-columns: 1fr; }
-  .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 10px 14px; }
+  .sidebar-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .sidebar-head .sidebar-title { margin-bottom: 0; min-width: 0; }
+  .sidebar-toggle { display: inline-block; flex: none; background: var(--bg-3); color: var(--fg); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer; }
+  .sidebar-body { display: none; margin-top: 12px; }
+  .sidebar-open .sidebar-body { display: block; }
   .lesson-main { padding: 20px 16px 80px; }
   .lesson-list a { grid-template-columns: 1fr auto; }
   .lesson-list-desc { display: none; }

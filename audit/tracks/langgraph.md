@@ -147,3 +147,7 @@ Nothing below 100%. Remaining honest limits, already stated in the lessons: mini
 `durability=` modes, `defer=True`, `subgraphs=True` streaming, checkpoint namespaces or async; those are taught in
 static fences. `langchain.mcp` is marked beta in the LangChain docs, and the auth `langgraph_auth_user` config key is
 from the Agent Server docs as of this date.
+
+
+## Follow-up fact checks (2026-10-29)
+- 08-streaming-and-errors/02-errors-retries-caching.md: `RetryPolicy()` defaults (initial_interval=0.5, backoff_factor=2.0, max_interval=128.0, max_attempts=3, jitter=True, retry_on=default_retry_on). Confirmed against the NamedTuple in libs/langgraph/langgraph/types.py. No change. Source: https://github.com/langchain-ai/langgraph/blob/main/libs/langgraph/langgraph/types.py

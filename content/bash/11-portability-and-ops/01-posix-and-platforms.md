@@ -40,7 +40,7 @@ So a `#!/bin/sh` script with `[[` works on your Mac and fails in a Debian Docker
 | `${var,,}`, `${var//a/b}`, `${var:1:2}` | `tr`, `sed`, `cut`/`expr` |
 | `{1..5}` | `seq 1 5` (not POSIX either) or a while loop |
 | `read -a`, `read -d`, `mapfile` | `while IFS= read -r` |
-| `$RANDOM`, `$SECONDS`, `pipefail` | not POSIX (`set -o pipefail` was added in POSIX.1-2024, dash supports it from 0.5.13; test with `(set -o pipefail) 2>/dev/null`) |
+| `$RANDOM`, `$SECONDS`, `pipefail` | not POSIX (`set -o pipefail` was added in POSIX.1-2024; dash implemented it in April 2024, first released in 0.5.13; test with `(set -o pipefail) 2>/dev/null`) |
 
 ```bash run
 cat > portable.sh <<'EOF'

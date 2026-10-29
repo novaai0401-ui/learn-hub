@@ -124,3 +124,7 @@ Core 31; senior 15-18; hands-on 17-20 (see "Auditor additions" in `audit/topics/
 
 New lessons: `content/bash/08-processes-and-input/04-coproc-fifos-and-process-control.md`,
 `content/bash/10-robust-scripts/05-testing-and-json.md` (module.json descriptions updated).
+
+
+## Follow-up fact checks (2026-10-29)
+- 11-portability-and-ops/01-posix-and-platforms.md: "dash supports pipefail from 0.5.13". Confirmed: commit "jobs: Implement pipefail option" (Chris Novakovic, 2024-04-05) lands between tags v0.5.12 and v0.5.13; Debian also backported it as a patch in 0.5.12-7 (Closes: #1071238). Reworded to "dash implemented it in April 2024, first released in 0.5.13". Sources: https://git.kernel.org/pub/scm/utils/dash/dash.git/log/?qt=grep&q=pipefail , https://git.kernel.org/pub/scm/utils/dash/dash.git/refs/tags , https://metadata.ftp-master.debian.org/changelogs/main/d/dash/unstable_changelog

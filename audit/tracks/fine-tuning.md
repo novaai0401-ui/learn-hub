@@ -119,3 +119,7 @@ See `audit/topics/fine-tuning.md` "## Auditor additions": senior S17 (ZeRO/FSDP)
 
 ## DoRA decision
 Forward-only was not enough for a senior grade. "How do m and the direction get gradients, and what does DoRA detach?" is a standard follow-up. I added the derivation, an exact finite-difference-checked implementation trained on the lab model, an honest comparison with LoRA (mixed result on the toy), and exercise dora-mag.
+
+
+## Follow-up fact checks (2026-10-29)
+- 05-lora/04-lora-with-peft-and-trl.md: "PEFT 0.2x" was vague. Corrected to "PEFT 0.21.x (0.21.2 on PyPI)", the current release. This is the only PEFT version statement in the track. Source: https://pypi.org/project/peft/

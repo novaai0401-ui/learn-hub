@@ -9,6 +9,8 @@ Sources consulted:
 - Educative, "Machine learning interview questions asked at top tech companies" (https://www.educative.io/blog/machine-learning-interview-questions-asked-at-top-tech-companies)
 - AskPython, "50 Machine Learning Interview Questions You Must Know in 2026" (https://www.askpython.com/python/machine-learning-interview-questions)
 - Codegnan, "Machine Learning Interview Questions and Answers: The Complete 2026 Guide" (https://codegnan.com/blogs/machine-learning-interview-questions-and-answers/)
+- DataCamp, "Top 35+ Machine Learning Interview Questions" (updated 2026-01-28) (https://www.datacamp.com/blog/top-machine-learning-interview-questions)
+- GeeksforGeeks, "Machine Learning Interview Questions and Answers" (updated 2026-07-18) (https://www.geeksforgeeks.org/machine-learning/machine-learning-interview-questions/)
 - Papers referenced in lessons: Kingma and Ba (Adam), Loshchilov and Hutter (AdamW), He et al. 2015 (He init), Glorot and Bengio 2010, Ioffe and Szegedy (BatchNorm), Ba et al. (LayerNorm), Mikolov et al. 2013 (word2vec), Bergstra and Bengio 2012 (random search), Hochreiter and Schmidhuber (LSTM)
 
 Status legend: Covered = real explanation plus a runnable example or exercise. Paths are `content/ml-foundations/<module>/<lesson>` abbreviated as module/lesson.
@@ -154,6 +156,7 @@ Added by the independent audit (2026-10-28), after checking the checklist agains
 | A9 | Hands-on | Train a numpy CNN with conv backprop (im2col); kernel-gradient exercise | 11/01 (convgrad) | Covered |
 | A10 | Hands-on | Train an RNN and an LSTM with hand-written BPTT; cell-state gradient exercise | 11/02 (cellgrad) | Covered |
 | A11 | Hands-on | Two-proportion z-test and sample-size exercises | 12/04 (ztest, samplesize) | Covered |
+| A12 | Core | Multicollinearity and VIF (GfG Q33-34; DataCamp and GfG linear-regression assumptions) | 04/01 "Multicollinearity and the variance inflation factor" (vif2) | Covered |
 
 Strengthened existing items:
 - Senior 3 now has the derivation and limits of the linear scaling rule (05/01).
@@ -162,3 +165,12 @@ Strengthened existing items:
 - Senior 5 now has a runnable nested-CV demo (07/03).
 - Senior 17 now covers all-reduce cost, ZeRO stages and the pipeline bubble (12/03).
 - Hands-on 15 is now a genuine mini-batch exercise (10/04).
+
+## Follow-up re-check (2026-10-29)
+
+Re-checked against DataCamp (2026-01-28) and GeeksforGeeks (2026-07-18). Both list the following topics, which
+were already covered: semi-supervised learning (01/02), parametric vs non-parametric models (08/01), drift (12/02),
+time-series CV (07/03), choosing thresholds (13/04), dimensionality reduction and t-SNE (09/02), Type I/II errors
+(06/03), SMOTE (06/03), missing values and outliers (03/x), DBSCAN and k-means++ (09/01), generative vs
+discriminative (08/06). Added A12, multicollinearity and VIF. Left out as outside this track: RL on-/off-policy,
+LLM and CV-specific questions (covered by other tracks or out of scope), association rules, HMMs and ARIMA.

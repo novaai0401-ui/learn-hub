@@ -147,3 +147,7 @@ The checklist now has A1-A11 under "## Auditor additions":
 - a trained numpy CNN;
 - an RNN and an LSTM trained with BPTT;
 - A/B exercises.
+
+
+## Follow-up fact checks (2026-10-29)
+- Added two more current, independent interview-question sources to audit/topics/ml-foundations.md: DataCamp (updated 2026-01-28) and GeeksforGeeks (updated 2026-07-18). Re-checked the checklist. Multicollinearity and VIF (asked in GfG Q33-34, and implied by the linear-regression assumptions questions in both) were missing. Added them as checklist item A12 and in 04-linear-regression/01-closed-form.md: a VIF run cell, exercise `vif2` and an interview question. Sources: https://www.datacamp.com/blog/top-machine-learning-interview-questions , https://www.geeksforgeeks.org/machine-learning/machine-learning-interview-questions/

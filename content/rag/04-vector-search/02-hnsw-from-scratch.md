@@ -627,7 +627,8 @@ Defaults differ per engine, so "we use HNSW" says little until you name the numb
 | Qdrant | `m = 16` | `ef_construct = 100` | `hnsw_ef` per query (defaults to ef_construct) |
 | Weaviate | `maxConnections = 32` | `efConstruction = 128` | `ef = -1` (dynamic, 100 to 500) |
 | Chroma (single node) | `max_neighbors = 16` | 100 | 100 |
-| Elasticsearch / OpenSearch | `m = 16` | 100 | `num_candidates` / `ef_search` per query |
+| Elasticsearch | `m = 16` | `ef_construction = 100` | `num_candidates` per query |
+| Milvus | `M = 30` | `efConstruction = 360` | `ef = max(limit, 16)` for kNN |
 | FAISS `IndexHNSWFlat` | constructor arg | `efConstruction = 40` | `efSearch = 16` |
 
 ```python

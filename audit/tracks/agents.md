@@ -121,3 +121,7 @@ These are recorded in `audit/topics/agents.md` under "Auditor additions": core 2
 ## Outside my scope (for the coordinator)
 
 `workbench/ai-lab/agents/research_agent_anthropic.py` reads the model id from `ANTHROPIC_MODEL`. I did not inspect whether it uses `budget_tokens` or forced `tool_choice`, which would fail on current models. Worth a check.
+
+
+## Follow-up fact checks (2026-10-29)
+- 02-agent-loop/02-stop-conditions.md: OpenAI Agents SDK default `max_turns` = 10. Confirmed: `DEFAULT_MAX_TURNS = 10` in src/agents/run_config.py, used as the default in `Runner.run`/`run_sync`/`run_streamed`. No change. Source: https://github.com/openai/openai-agents-python/blob/main/src/agents/run_config.py
