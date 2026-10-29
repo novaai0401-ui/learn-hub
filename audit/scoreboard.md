@@ -32,6 +32,8 @@ Each new track has a researched checklist in `audit/topics/<track>.md` and an au
 | Apache Kafka (`kafka`) | 37 | 39 | 25/25 | 21/21 | 20/20 | 13/13 | 3 |
 | Engineering Leadership & Interview Craft (`leadership`) | 48 | 50 | 24/24 | 20/20 | 20/20 | 16/16 | 2 + prose check |
 | FastAPI (`fastapi`) | 46 | 51 | 27/27 | 21/21 | 20/20 | 15/15 | 2 |
+| REST API design (`rest`) | 47 | 63 | 24/24 | 23/23 | 20/20 | 26/26 | 2 |
+| gRPC and Protocol Buffers (`grpc`) | 48 | 63 | 28/28 | 23/23 | 20/20 | 27/27 | 2 |
 | Bash & shell scripting (`bash`) | 49 | 52 | 31/31 | 18/18 | 20/20 | 20/20 | 2 |
 | PowerShell scripting (`powershell`) | 45 | 84 | 34/34 | 15/15 | 20/20 | 27/27 | 2 |
 | Git & GitHub (`git-github`) | 50 | 59 | 32/32 | 21/21 | 20/20 | 31/31 | 2 |

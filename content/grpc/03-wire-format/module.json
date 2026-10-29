@@ -1,0 +1,1 @@
+{"title":"The protobuf wire format","description":"Byte by byte, checked against the protobuf.dev encoding guide: varints, tags and wire types, ZigZag and fixed-width types, length-delimited and nested messages, packed repeated fields, unknown fields, defaults and presence."}

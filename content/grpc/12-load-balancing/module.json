@@ -1,0 +1,1 @@
+{"title":"Load balancing","description":"Why L4 load balancers fail with gRPC's long-lived HTTP/2 connections, L7 proxies (Envoy, Linkerd, Istio), client-side load balancing with pick_first and round_robin, xDS and proxyless gRPC, and Kubernetes configurations."}

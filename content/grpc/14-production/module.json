@@ -1,0 +1,1 @@
+{"title":"Production gRPC","description":"Observability with OpenTelemetry and channelz, performance tuning (message limits, compression, connection reuse), testing with in-process servers, mocks and contract tests, and a real grpcio lab to run locally."}

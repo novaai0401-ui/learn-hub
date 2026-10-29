@@ -1,0 +1,1 @@
+{"title":"Errors, deadlines and cancellation","description":"The 17 status codes and who produces them, the google.rpc.Status rich error model with error details, deadlines versus timeouts, deadline propagation, and cancellation across service hops."}

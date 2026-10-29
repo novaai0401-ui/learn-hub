@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package inventory.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// One service exercising all four RPC types.
+service InventoryService {
+  // Unary.
+  rpc GetItem(GetItemRequest) returns (Item);
+  // Server streaming: items whose sku starts with a prefix, one message each.
+  rpc ListItems(ListItemsRequest) returns (stream Item);
+  // Client streaming: send stock deltas, receive a summary.
+  rpc UploadCounts(stream StockDelta) returns (UploadCountsResponse);
+  // Bidirectional streaming: send deltas, receive the running stock level for each.
+  rpc Sync(stream StockDelta) returns (stream StockLevel);
+}
+
+message Item {
+  string sku = 1;            // e.g. "apple"
+  string title = 2;
+  int32 stock = 3;
+  google.protobuf.Timestamp update_time = 4;
+}
+
+message GetItemRequest {
+  string sku = 1;
+}
+
+message ListItemsRequest {
+  string prefix = 1;
+}
+
+message StockDelta {
+  string sku = 1;
+  sint32 delta = 2;          // ZigZag: negative deltas stay small on the wire
+}
+
+message UploadCountsResponse {
+  int32 accepted = 1;
+  int32 rejected = 2;
+}
+
+message StockLevel {
+  string sku = 1;
+  int32 stock = 2;
+}

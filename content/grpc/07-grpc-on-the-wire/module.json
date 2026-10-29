@@ -1,0 +1,1 @@
+{"title":"gRPC on the wire","description":"The gRPC over HTTP/2 protocol: 5-byte length-prefixed messages, request headers, grpc-timeout, response trailers and Trailers-Only, and HTTP/2 flow control and HPACK simulated."}

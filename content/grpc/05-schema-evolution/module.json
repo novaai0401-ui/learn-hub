@@ -1,0 +1,1 @@
+{"title":"Schema evolution","description":"Backward and forward compatibility demonstrated byte by byte: renumbering, type changes and field-number reuse, reserved fields, safe changes, and buf lint and breaking-change detection in CI."}
