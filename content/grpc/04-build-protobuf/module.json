@@ -1,1 +1,0 @@
-{"title":"Build protobuf from scratch","description":"A tiny .proto parser, a schema-driven encoder and decoder that reproduce protoc's bytes, and a size and cost comparison with JSON."}
