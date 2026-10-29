@@ -1,82 +1,58 @@
 "use client";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import CodeMirror from "@uiw/react-codemirror";
-import { oneDark } from "@codemirror/theme-one-dark";
-import { python } from "@codemirror/lang-python";
-import { javascript } from "@codemirror/lang-javascript";
-import { java } from "@codemirror/lang-java";
-import { sql, PostgreSQL, MySQL, SQLite } from "@codemirror/lang-sql";
-import type { Extension } from "@codemirror/state";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import type { RunResult, RuntimeId } from "@/lib/types";
 import { normalizeOutput } from "@/lib/normalize";
 import { getRunner, RUNTIME_LABELS } from "@/runners/registry";
-import { clearDraft, loadDraft, saveDraft } from "@/lib/progress";
+import { clearDraft, loadDraft, saveDraft, useProgress } from "@/lib/progress";
+import { useLessonContext } from "./LessonShell";
+
+// The editor is about 600 KB of JavaScript, so it loads only when someone starts editing a cell.
+const loadEditor = () => import("./CodeEditor");
+const CodeEditor = lazy(loadEditor);
 
 export interface CodeCellProps {
   runtime: RuntimeId;
   lang: string;
   initialCode: string;
   mode: "run" | "exercise" | "static";
-  /** Stable key for drafts, e.g. "python/01-basics/01-hello#ex1". */
+  /** Stable key for drafts and progress, e.g. "python/01-basics/01-hello#ex1". */
   storageKey?: string;
+  /** Overrides the lesson's setup code (the playground has no lesson). */
   setup?: string;
   expected?: string;
   solution?: string;
-  passed?: boolean;
-  onPass?: () => void;
+  /** Build-time syntax-highlighted HTML of `initialCode`, shown until the cell is edited. */
+  highlightedHtml?: string;
   /** For read-only blocks: offer "Edit & run" so any example can be changed and executed. */
   editable?: boolean;
-}
-
-function langExtension(lang: string, runtime: RuntimeId): Extension[] {
-  switch (runtime) {
-    case "python":
-      return [python()];
-    case "javascript":
-      return [javascript()];
-    case "typescript":
-      return [javascript({ typescript: true })];
-    case "java":
-      return [java()];
-    case "sqlite":
-      return [sql({ dialect: SQLite })];
-    case "mysql":
-      return [sql({ dialect: MySQL })];
-    case "postgres":
-      return [sql({ dialect: PostgreSQL })];
-    case "mongo":
-      return [javascript()];
-    case "redis":
-      return [];
-    case "preview":
-      return lang === "html" || lang === "css" ? [] : [javascript({ jsx: true, typescript: true })];
-    case "shell":
-      return [];
-    default:
-      return lang ? [javascript()] : [];
-  }
+  /** Start with the editor open (the playground). */
+  startEditing?: boolean;
 }
 
 type Status = { kind: "idle" } | { kind: "loading"; msg: string } | { kind: "running" } | { kind: "done"; result: RunResult; verdict?: "pass" | "fail" } | { kind: "error"; msg: string };
 
 export default function CodeCell(props: CodeCellProps) {
-  const { runtime, lang, initialCode, storageKey, setup, expected, solution, passed, onPass, editable } = props;
+  const { runtime, lang, initialCode, storageKey, expected, solution, editable, highlightedHtml } = props;
+  const ctx = useLessonContext();
+  const setup = props.setup ?? (ctx && runtime === ctx.trackRuntime ? ctx.setup : undefined);
+  const { progress, markPassed } = useProgress();
+  const passed = !!(storageKey && progress.passed[storageKey]);
   const [opened, setOpened] = useState(false);
   const mode = props.mode === "static" && opened ? "run" : props.mode;
   const [code, setCode] = useState(initialCode);
+  const [editing, setEditing] = useState(!!props.startEditing);
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [showSolution, setShowSolution] = useState(false);
-  const [hydrated, setHydrated] = useState(false);
-  const extensions = useMemo(() => langExtension(lang, runtime), [lang, runtime]);
   const runningRef = useRef(false);
 
   useEffect(() => {
-    if (storageKey) {
-      const d = loadDraft(storageKey);
-      if (d !== null) setCode(d);
+    if (!storageKey) return;
+    const d = loadDraft(storageKey);
+    if (d !== null && d !== initialCode) {
+      setCode(d);
+      setEditing(true); // a saved draft is not what the highlighted copy shows
     }
-    setHydrated(true);
-  }, [storageKey]);
+  }, [storageKey, initialCode]);
 
   const onChange = useCallback(
     (v: string) => {
@@ -99,7 +75,7 @@ export default function CodeCell(props: CodeCellProps) {
       let verdict: "pass" | "fail" | undefined;
       if (mode === "exercise" && expected !== undefined) {
         verdict = result.normalized === normalizeOutput(expected) && !result.stderr ? "pass" : "fail";
-        if (verdict === "pass") onPass?.();
+        if (verdict === "pass" && storageKey) markPassed(storageKey);
       }
       setStatus({ kind: "done", result, verdict });
     } catch (e) {
@@ -107,10 +83,11 @@ export default function CodeCell(props: CodeCellProps) {
     } finally {
       runningRef.current = false;
     }
-  }, [runtime, code, setup, mode, expected, onPass, lang, storageKey]);
+  }, [runtime, code, setup, mode, expected, markPassed, lang, storageKey]);
 
   const reset = useCallback(async () => {
     setCode(initialCode);
+    setEditing(!!props.startEditing);
     if (storageKey) clearDraft(storageKey);
     setStatus({ kind: "idle" });
     try {
@@ -119,7 +96,7 @@ export default function CodeCell(props: CodeCellProps) {
     } catch {
       /* runtime not loaded yet */
     }
-  }, [initialCode, storageKey, runtime]);
+  }, [initialCode, storageKey, runtime, props.startEditing]);
 
   const onKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
@@ -131,14 +108,33 @@ export default function CodeCell(props: CodeCellProps) {
     [run]
   );
 
+  // What the code looks like before the editor loads: the build-time highlighted copy, or plain text.
+  const codeView = (cls: string) =>
+    highlightedHtml && code === initialCode ? (
+      <pre className={cls}>
+        <code className="hljs" dangerouslySetInnerHTML={{ __html: highlightedHtml }} />
+      </pre>
+    ) : (
+      <pre className={cls}>
+        <code>{code}</code>
+      </pre>
+    );
+
   if (mode === "static") {
     return (
       <div className="cell-static-wrap">
-        <pre className="cell-static">
-          <code>{initialCode}</code>
-        </pre>
+        {codeView("cell-static")}
         {editable && (
-          <button className="btn-ghost cell-open" type="button" onClick={() => setOpened(true)} title={`Open in an editor and run with ${RUNTIME_LABELS[runtime]}`}>
+          <button
+            className="btn-ghost cell-open"
+            type="button"
+            onPointerEnter={() => void loadEditor()}
+            onClick={() => {
+              setOpened(true);
+              setEditing(true);
+            }}
+            title={`Open in an editor and run with ${RUNTIME_LABELS[runtime]}`}
+          >
             Edit &amp; run ▸
           </button>
         )}
@@ -156,7 +152,7 @@ export default function CodeCell(props: CodeCellProps) {
         <span className="cell-spacer" />
         {solution && (
           <button className="btn-ghost" onClick={() => setShowSolution((s) => !s)} type="button">
-            {showSolution ? "Hide solution" : "Show solution"}
+            {showSolution ? "Hide solution" : "Solution"}
           </button>
         )}
         <button className="btn-ghost" onClick={reset} type="button" title="Restore starter code and clear runtime state">
@@ -167,15 +163,26 @@ export default function CodeCell(props: CodeCellProps) {
         </button>
       </div>
       <div className="cell-editor">
-        {hydrated && (
-          <CodeMirror
-            value={code}
-            onChange={onChange}
-            theme={oneDark}
-            extensions={extensions}
-            basicSetup={{ lineNumbers: true, foldGutter: false, highlightActiveLine: true, autocompletion: true }}
-            minHeight="80px"
-          />
+        {editing ? (
+          <Suspense fallback={codeView("cell-code")}>
+            <CodeEditor value={code} onChange={onChange} lang={lang} runtime={runtime} autoFocus={!props.startEditing} />
+          </Suspense>
+        ) : (
+          <div
+            role="button"
+            tabIndex={0}
+            className="cell-code-btn"
+            aria-label="Edit this code"
+            onPointerEnter={() => void loadEditor()}
+            onTouchStart={() => void loadEditor()}
+            onClick={() => setEditing(true)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !(e.ctrlKey || e.metaKey)) setEditing(true);
+            }}
+          >
+            {codeView("cell-code")}
+            <span className="cell-edit-hint">Tap to edit</span>
+          </div>
         )}
       </div>
       {showSolution && solution && (
@@ -184,7 +191,14 @@ export default function CodeCell(props: CodeCellProps) {
           <pre>
             <code>{solution}</code>
           </pre>
-          <button className="btn-ghost" type="button" onClick={() => onChange(solution)}>
+          <button
+            className="btn-ghost"
+            type="button"
+            onClick={() => {
+              onChange(solution);
+              setEditing(true);
+            }}
+          >
             Copy into editor
           </button>
         </div>

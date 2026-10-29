@@ -1,44 +1,35 @@
-"use client";
-import { useCallback, useEffect, useRef } from "react";
+// A server component: the lesson's prose, syntax highlighting and read-only code are rendered to HTML at
+// build time. Only the parts you interact with (code cells, notes, exercise progress) ship JavaScript.
 import Link from "next/link";
 import type { Lesson } from "@/lib/types";
-import { lessonKey, useProgress } from "@/lib/progress";
+import { lessonKey } from "@/lib/keys";
+import { highlightCode } from "@/lib/highlight";
 import { isEditableLang, runtimeForLang } from "@/runners/registry";
 import CodeCell from "./CodeCell";
-import LessonNotes from "./LessonNotes";
+import LessonShell, { ExerciseCount } from "./LessonShell";
 import Markdown from "./Markdown";
 
 export default function LessonView({ lesson }: { lesson: Lesson }) {
-  const { progress, markPassed, markVisited } = useProgress();
   const lk = lessonKey(lesson.track.id, lesson.module.id, lesson.meta.id);
-  const articleRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    markVisited(lk);
-  }, [lk, markVisited]);
-
-  const exerciseIds = lesson.segments.filter((s) => s.type === "code" && s.mode === "exercise" && s.id).map((s) => (s.type === "code" ? s.id! : ""));
-  const solved = exerciseIds.filter((id) => progress.passed[`${lk}#${id}`]).length;
-
-  const onPass = useCallback((id: string) => markPassed(`${lk}#${id}`), [lk, markPassed]);
+  const exerciseIds = lesson.segments.flatMap((s) => (s.type === "code" && s.mode === "exercise" && s.id ? [s.id] : []));
+  const cellCount = lesson.segments.filter((s) => s.type === "code" && s.mode !== "static").length;
 
   let anon = 0;
   return (
-    <article className="lesson" ref={articleRef}>
-      <LessonNotes rootRef={articleRef} lessonKey={lk} lessonTitle={lesson.meta.title} trackTitle={lesson.track.title} />
+    <LessonShell lessonKey={lk} lessonTitle={lesson.meta.title} trackTitle={lesson.track.title} trackRuntime={lesson.track.runtime} setup={lesson.setup}>
+      <div className="reading-progress" aria-hidden />
       <header className="lesson-head">
         <div className="crumbs">
-          <Link href="/">Home</Link> / <Link href={`/learn/${lesson.track.id}`}>{lesson.track.title}</Link> / <span>{lesson.module.title}</span>
+          <Link href={`/learn/${lesson.track.id}`}>{lesson.track.title}</Link>
+          <span className="crumb-sep">›</span>
+          <span>{lesson.module.title}</span>
         </div>
         <h1>{lesson.meta.title}</h1>
         {lesson.meta.description && <p className="lede">{lesson.meta.description}</p>}
         <div className="lesson-meta">
-          <span>⏱ {lesson.meta.minutes} min</span>
-          {exerciseIds.length > 0 && (
-            <span className={solved === exerciseIds.length ? "ok" : ""}>
-              ✓ {solved}/{exerciseIds.length} exercises
-            </span>
-          )}
+          <span className="chip">⏱ {lesson.meta.minutes} min</span>
+          {cellCount > 0 && <span className="chip">▶ {cellCount} runnable</span>}
+          <ExerciseCount ids={exerciseIds} />
         </div>
         {lesson.meta.objectives.length > 0 && (
           <div className="objectives">
@@ -55,44 +46,55 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
       {lesson.segments.map((seg, i) => {
         if (seg.type === "markdown") return <Markdown key={i} content={seg.content} />;
         const runtime = seg.runtime ?? runtimeForLang(seg.lang, lesson.track.runtime);
+        const editable = seg.mode === "static" && isEditableLang(seg.lang);
+        const html = highlightCode(seg.code, seg.lang);
+        if (seg.mode === "static" && !editable) {
+          return (
+            <div className="cell-static-wrap" key={i}>
+              <pre className="cell-static">
+                <code className="hljs" dangerouslySetInnerHTML={{ __html: html }} />
+              </pre>
+            </div>
+          );
+        }
         const id = seg.id ?? `cell${anon++}`;
-        const key = `${lk}#${id}`;
         return (
           <CodeCell
             key={i}
             runtime={runtime}
             lang={seg.lang}
             initialCode={seg.code}
+            highlightedHtml={html}
             mode={seg.mode === "exercise" ? "exercise" : seg.mode === "run" ? "run" : "static"}
-            storageKey={key}
-            setup={runtime === lesson.track.runtime ? lesson.setup : undefined}
+            storageKey={`${lk}#${id}`}
             expected={seg.id ? lesson.expectations[seg.id] : undefined}
             solution={seg.id ? lesson.solutions[seg.id] : undefined}
-            passed={!!progress.passed[key]}
-            onPass={seg.id ? () => onPass(seg.id!) : undefined}
-            editable={seg.mode === "static" && isEditableLang(seg.lang)}
+            editable={editable}
           />
         );
       })}
 
       <nav className="lesson-nav">
         {lesson.prev ? (
-          <Link href={`/learn/${lesson.prev.trackId}/${lesson.prev.moduleId}/${lesson.prev.lessonId}`} className="nav-prev">
-            ← {lesson.prev.title}
+          <Link href={`/learn/${lesson.prev.trackId}/${lesson.prev.moduleId}/${lesson.prev.lessonId}`} className="nav-card nav-prev">
+            <span className="nav-label">← Previous</span>
+            <span className="nav-title">{lesson.prev.title}</span>
           </Link>
         ) : (
           <span />
         )}
         {lesson.next ? (
-          <Link href={`/learn/${lesson.next.trackId}/${lesson.next.moduleId}/${lesson.next.lessonId}`} className="nav-next">
-            {lesson.next.title} →
+          <Link href={`/learn/${lesson.next.trackId}/${lesson.next.moduleId}/${lesson.next.lessonId}`} className="nav-card nav-next">
+            <span className="nav-label">Next →</span>
+            <span className="nav-title">{lesson.next.title}</span>
           </Link>
         ) : (
-          <Link href={`/learn/${lesson.track.id}`} className="nav-next">
-            Back to track →
+          <Link href={`/learn/${lesson.track.id}`} className="nav-card nav-next">
+            <span className="nav-label">Done →</span>
+            <span className="nav-title">Back to the track</span>
           </Link>
         )}
       </nav>
-    </article>
+    </LessonShell>
   );
 }

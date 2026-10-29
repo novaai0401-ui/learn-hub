@@ -64,9 +64,7 @@ export function useProgress() {
   return { progress, markPassed, markVisited, resetAll };
 }
 
-export function lessonKey(track: string, module: string, lesson: string) {
-  return `${track}/${module}/${lesson}`;
-}
+export { lessonKey } from "./keys";
 
 export function loadDraft(key: string): string | null {
   try {

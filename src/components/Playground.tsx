@@ -34,7 +34,7 @@ export default function Playground({ runtime, variants }: { runtime: RuntimeId; 
           ))}
         </div>
       )}
-      <CodeCell key={`${runtime}-${pick}`} runtime={runtime} lang={v.lang} initialCode={v.code} mode="run" storageKey={`playground/${runtime}/${pick}`} />
+      <CodeCell key={`${runtime}-${pick}`} runtime={runtime} lang={v.lang} initialCode={v.code} mode="run" storageKey={`playground/${runtime}/${pick}`} startEditing />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import { TabBar, TopLinks } from "@/components/AppNav";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,9 +13,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0d12",
+  themeColor: "#05070d",
   width: "device-width",
   initialScale: 1,
+  // Lets the layout use the safe areas around notches and the gesture bar (env(safe-area-inset-*)).
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -24,17 +27,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body suppressHydrationWarning>
         <header className="topbar">
           <Link href="/" className="brand">
-            <span className="brand-mark">⌘</span> LearnHub
+            <span className="brand-mark" aria-hidden />
+            LearnHub
           </Link>
-          <nav className="topnav">
-            <Link href="/">Tracks</Link>
-            <Link href="/roadmap">Roadmap</Link>
-            <Link href="/notes">Notes</Link>
-            <Link href="/playground/python">Sandbox</Link>
-            <Link href="/about">How it works</Link>
-          </nav>
+          <TopLinks />
         </header>
         {children}
+        <TabBar />
       </body>
     </html>
   );
