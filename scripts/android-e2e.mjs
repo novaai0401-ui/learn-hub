@@ -165,7 +165,10 @@ function deviceLog(title) {
   try {
     const log = adbRaw("logcat", "-d", "-b", "main,system,crash", "-v", "time").toString();
     const hits = log.split("\n").filter((l) => /\bANR\b|FATAL|lowmemorykiller|Force finishing|has died|renderer|Render process|LearnHub|Slow operation|Skipped \d+ frames|\/chromium|cr_/i.test(l) && !/GL|EGL|gralloc/.test(l));
-    console.log(hits.slice(-60).join("\n").slice(-7000));
+    console.log(hits.filter((l) => !/AppsFilter/.test(l)).slice(-60).join("\n").slice(-5000));
+    const am = log.split("\n").filter((l) => /(ActivityManager|ActivityTaskManager|WindowManager|am_|Zygote|\bAndroidRuntime|DEBUG)\s*\(/.test(l) || (/learnhub/i.test(l) && !/AppsFilter/.test(l)));
+    console.log(`--- system log\n${am.slice(-50).join("\n").slice(-7000)}`);
+    console.log(`--- ps\n${adb("shell", "ps", "-A", "-o", "PID,RSS,NAME").split("\n").filter((l) => /learnhub|webview|system_server|sandboxed/.test(l)).join("\n")}`);
     console.log(adb("shell", "dumpsys", "meminfo", PKG).split("\n").filter((l) => /TOTAL PSS|Native Heap:/.test(l)).join("\n"));
     console.log(adb("shell", "cat", "/proc/meminfo").split("\n").slice(0, 3).join(" "));
   } catch (e) {
@@ -195,7 +198,7 @@ function screenState() {
 }
 
 function launch() {
-  adb("shell", "am", "start", "-W", "-n", `${PKG}/.MainActivity`);
+  console.log(`DIAG launch ${adb("shell", "am", "start", "-W", "-n", `${PKG}/.MainActivity`).replace(/\s+/g, " ")}`);
 }
 
 adb("shell", "pm", "clear", PKG);
