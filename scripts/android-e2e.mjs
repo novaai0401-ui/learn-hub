@@ -166,7 +166,7 @@ function deviceLog(title) {
     const log = adbRaw("logcat", "-d", "-b", "main,system,crash", "-v", "time").toString();
     const hits = log.split("\n").filter((l) => /\bANR\b|FATAL|lowmemorykiller|Force finishing|has died|renderer|Render process|LearnHub|Slow operation|Skipped \d+ frames|\/chromium|cr_/i.test(l) && !/GL|EGL|gralloc/.test(l));
     console.log(hits.filter((l) => !/AppsFilter/.test(l)).slice(-60).join("\n").slice(-5000));
-    const am = log.split("\n").filter((l) => /(ActivityManager|ActivityTaskManager|WindowManager|am_|Zygote|\bAndroidRuntime|DEBUG)\s*\(/.test(l) || (/learnhub/i.test(l) && !/AppsFilter/.test(l)));
+    const am = log.split("\n").filter((l) => !/freezing|unfroze/.test(l)).filter((l) => /(ActivityManager|ActivityTaskManager|WindowManager|am_|Zygote|\bAndroidRuntime|DEBUG)\s*\(/.test(l) || (/learnhub/i.test(l) && !/AppsFilter/.test(l)));
     console.log(`--- system log\n${am.slice(-50).join("\n").slice(-7000)}`);
     console.log(`--- ps\n${adb("shell", "ps", "-A", "-o", "PID,RSS,NAME").split("\n").filter((l) => /learnhub|webview|system_server|sandboxed/.test(l)).join("\n")}`);
     console.log(adb("shell", "dumpsys", "meminfo", PKG).split("\n").filter((l) => /TOTAL PSS|Native Heap:/.test(l)).join("\n"));
@@ -197,10 +197,27 @@ function screenState() {
   return `${win} :: ${act} :: ${wins}`.slice(0, 1800);
 }
 
+/** The app's main thread, whose stall leaves the WebView unmeasured while its renderer keeps answering. */
+function mainThreadStack() {
+  try {
+    const pid = adb("shell", "pidof", PKG).split(/\s+/)[0];
+    const dump = execFileSync("adb", ["shell", "debuggerd", "-j", pid], { encoding: "utf8", timeout: 40_000, maxBuffer: 64e6 });
+    const at = dump.indexOf('"main"');
+    console.log(`--- main thread of ${pid}\n${dump.slice(at, at + 2500)}`);
+  } catch (e) {
+    console.log(`main thread stack unavailable: ${e.message.slice(0, 200)}`);
+  }
+}
+
 function launch() {
   console.log(`DIAG launch ${adb("shell", "am", "start", "-W", "-n", `${PKG}/.MainActivity`).replace(/\s+/g, " ")}`);
 }
 
+try {
+  adb("root");
+  await wait(3000);
+  adb("wait-for-device");
+} catch {}
 adb("shell", "pm", "clear", PKG);
 launch();
 let page = await Page.connect();
@@ -221,6 +238,7 @@ await check("lesson page", async () => {
   const d = await page.eval(`const p=document.querySelector('.prose-lh');const r=p?.getBoundingClientRect();return {h1:text('h1'),inner:text('.prose-lh').length,content:p?.textContent.length??-1,top:r?Math.round(r.top):null,vh:innerHeight,scroll:scrollY}`);
   console.log(`DIAG lesson before scroll ${JSON.stringify(d)} colours=${screenColours()}`);
   console.log(`DIAG screen ${screenState()}`);
+  if (!d.vh) mainThreadStack();
   await page.eval(`document.querySelector('.prose-lh').scrollIntoView();await sleep(400)`);
   const r = await page.eval(`return {h1:text('h1'),len:text('.prose-lh').length}`);
   const colours = screenColours();
@@ -344,6 +362,8 @@ const where = () => page.eval(`return location.pathname+' len='+history.length`)
 const focus = () => adb("shell", "dumpsys", "window").split("\n").filter((l) => /mCurrentFocus|mFocusedApp/.test(l)).join(" ").replace(/\s+/g, " ");
 await check("Android back button", async () => {
   await page.go("/");
+  const nav = await page.eval(`const n=document.querySelector('.tabbar-wrap button').parentElement;const r=n.getBoundingClientRect();return {pos:getComputedStyle(n).position,bottom:Math.round(r.bottom),h:Math.round(r.height),vh:innerHeight,cls:n.className,tag:n.tagName}`);
+  console.log(`DIAG tab bar ${JSON.stringify(nav)}`);
   await page.tap(`[...document.querySelectorAll('.tabbar-wrap button')].find((b)=>b.innerText.trim()==='Practice')`);
   await page.until("practice", `return location.pathname==='/practice/'&&!!document.querySelector('a[href="/review/"]')`);
   await page.tap(`document.querySelector('a[href="/review/"]')`);
