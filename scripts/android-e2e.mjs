@@ -81,13 +81,14 @@ class Page {
     return r.result.value;
   }
 
-  /** A real tap: scrolls the element into view, then sends input the browser hit-tests and counts as a user gesture. */
+  /** A real tap from the system input queue, so it counts as a user gesture. */
   async tap(selector) {
-    const r = await this.eval(`const e=(${selector});if(!e)return null;e.scrollIntoView({block:'center'});await sleep(300);const r=e.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}`);
+    const r = await this.eval(`const e=(${selector});if(!e)return null;e.scrollIntoView({block:'center'});await sleep(300);const r=e.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2,dpr:devicePixelRatio,vh:innerHeight}`);
     assert(r, `nothing to tap: ${selector}`);
-    const at = { x: r.x, y: r.y, button: "left", clickCount: 1 };
-    await this.send("Input.dispatchMouseEvent", { type: "mousePressed", ...at });
-    await this.send("Input.dispatchMouseEvent", { type: "mouseReleased", ...at });
+    // The WebView fills the window below the status bar.
+    const screenH = Number(/x(\d+)/.exec(adb("shell", "wm", "size"))[1]);
+    const top = screenH - r.vh * r.dpr;
+    adb("shell", "input", "tap", String(Math.round(r.x * r.dpr)), String(Math.round(top + r.y * r.dpr)));
   }
 
   /** Waits for a value from a page expression, surviving navigations. */
@@ -200,17 +201,8 @@ await check("home has styled CSS", async () => {
 await check("lesson page", async () => {
   await page.go(LESSON);
   // Diagnostic, reported whatever happens: is the off-screen body missing or only skipped by content-visibility?
-  const t0 = Date.now();
   const d = await page.eval(`const p=document.querySelector('.prose-lh');const r=p?.getBoundingClientRect();return {h1:text('h1'),inner:text('.prose-lh').length,content:p?.textContent.length??-1,top:r?Math.round(r.top):null,vh:innerHeight,scroll:scrollY}`);
   console.log(`DIAG lesson before scroll ${JSON.stringify(d)} colours=${screenColours()}`);
-  let ui = "";
-  try {
-    ui = execFileSync("adb", ["exec-out", "uiautomator", "dump", "/dev/tty"], { encoding: "utf8", timeout: 30_000, maxBuffer: 64e6 });
-  } catch (e) {
-    ui = "";
-    console.log(`DIAG uiautomator: ${e.message.slice(0, 100)}`);
-  }
-  console.log(`DIAG uiautomator nodes=${(ui.match(/<node/g) ?? []).length} hasTitle=${ui.includes(d.h1)} (${Date.now() - t0} ms)`);
   await page.eval(`document.querySelector('.prose-lh').scrollIntoView();await sleep(400)`);
   const r = await page.eval(`return {h1:text('h1'),len:text('.prose-lh').length}`);
   const colours = screenColours();
@@ -221,6 +213,11 @@ await check("lesson page", async () => {
 });
 
 await check("Python cell runs (CDN)", async () => {
+  const cell = await page.eval(`const b=[...document.querySelectorAll('.cell button')].find((x)=>x.textContent.includes('Run'));const r=b?.getBoundingClientRect();return {inner:b?.innerText,content:b?.textContent,top:r&&Math.round(r.top),vh:innerHeight}`);
+  console.log(`DIAG Run button after reading the top of the page ${JSON.stringify(cell)}`);
+  await page.eval(`scrollTo(0,0);await sleep(300)`);
+  const off = await page.eval(`const b=[...document.querySelectorAll('.cell button')].find((x)=>x.textContent.includes('Run'));const r=b.getBoundingClientRect();return {inner:b.innerText,content:b.textContent,top:Math.round(r.top),vh:innerHeight}`);
+  console.log(`DIAG Run button off screen ${JSON.stringify(off)}`);
   const ok = await page.until(
     "Run button",
     `const open=document.querySelector('.cell-open');if(open){open.click();await sleep(300)}const b=[...document.querySelectorAll('.cell button')].find((x)=>x.textContent.includes('Run'));if(!b)return false;b.scrollIntoView({block:'center'});await sleep(300);b.click();return true`,
@@ -304,11 +301,13 @@ await check("notes save", async () => {
   await page.send("Input.insertText", { text: noteText });
   await page.until("save", `const b=btn('Save');if(!b)return false;b.click();return true`);
   await page.until("note listed", `return text('.np-text')===${JSON.stringify(noteText)}`);
-  console.log(`DIAG note saved at ${Date.now()}`);
 });
 
 await check("notes and data persist after app restart", async () => {
-  console.log(`DIAG force-stop at ${Date.now()}`);
+  // Leave the app the way a person does, then give Chromium time to commit localStorage to disk: its commit is
+  // deferred by seconds, so a process killed right after a save loses that save.
+  adb("shell", "input", "keyevent", "KEYCODE_HOME");
+  await wait(8000);
   page.close();
   adb("shell", "am", "force-stop", PKG);
   await wait(1000);
@@ -325,21 +324,6 @@ await check("notes and data persist after app restart", async () => {
 
 const where = () => page.eval(`return location.pathname+' len='+history.length`);
 const focus = () => adb("shell", "dumpsys", "window").split("\n").filter((l) => /mCurrentFocus|mFocusedApp/.test(l)).join(" ").replace(/\s+/g, " ");
-// Diagnostic only: script clicks carry no user gesture.
-try {
-  await page.go("/");
-  await page.eval(`[...document.querySelectorAll('.tabbar-wrap button')].find((b)=>b.innerText.trim()==='Practice').click()`);
-  await page.until("practice", `return location.pathname==='/practice/'&&!!document.querySelector('a[href="/review/"]')`);
-  await page.eval(`document.querySelector('a[href="/review/"]').click()`);
-  await page.until("review", `return location.pathname==='/review/'`);
-  console.log(`DIAG script clicks: ${await where()} ${focus()}`);
-  adb("shell", "input", "keyevent", "KEYCODE_BACK");
-  await wait(3000);
-  console.log(`DIAG script clicks after back: ${await where()}`);
-} catch (e) {
-  console.log(`DIAG script clicks failed: ${e.message}`);
-}
-
 await check("Android back button", async () => {
   await page.go("/");
   await page.tap(`[...document.querySelectorAll('.tabbar-wrap button')].find((b)=>b.innerText.trim()==='Practice')`);
