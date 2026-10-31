@@ -88,7 +88,10 @@ class Page {
     // The WebView fills the window below the status bar.
     const screenH = Number(/x(\d+)/.exec(adb("shell", "wm", "size"))[1]);
     const top = screenH - r.vh * r.dpr;
+    await this.eval(`window.__tap=[];addEventListener('pointerdown',(e)=>__tap.push('down '+e.clientX+','+e.clientY+' '+e.target.tagName+'.'+e.target.className),true);addEventListener('click',(e)=>__tap.push('click '+e.isTrusted+' '+e.target.tagName),true)`);
     adb("shell", "input", "tap", String(Math.round(r.x * r.dpr)), String(Math.round(top + r.y * r.dpr)));
+    await wait(1500);
+    console.log(`DIAG tap ${JSON.stringify(r)} top=${top} seen=${await this.eval("return JSON.stringify(window.__tap??'navigated')")} ${screenState()}`);
   }
 
   /** Waits for a value from a page expression, surviving navigations. */
@@ -180,6 +183,17 @@ process.on("unhandledRejection", (e) => {
   process.exit(1);
 });
 
+/** Who owns the screen, the window frame, and what is drawn: for a zero sized WebView. */
+function screenState() {
+  const win = adb("shell", "dumpsys", "window").split("\n").filter((l) => /mCurrentFocus|mFocusedApp|mInsetsSourceProviders|navigationBars|statusBars|mStableInsets/.test(l)).slice(0, 8).join(" ").replace(/\s+/g, " ");
+  const act = adb("shell", "dumpsys", "activity", "activities").split("\n").filter((l) => /topResumedActivity|ResumedActivity:/.test(l)).join(" ").replace(/\s+/g, " ");
+  let wins = "";
+  try {
+    wins = adb("shell", "dumpsys", "window", "windows").split("\n").filter((l) => /Window #|mFrame=|mHasSurface|mViewVisibility/.test(l) && /learnhub|mFrame|Application/i.test(l)).slice(0, 14).join(" | ").replace(/\s+/g, " ");
+  } catch {}
+  return `${win} :: ${act} :: ${wins}`.slice(0, 1800);
+}
+
 function launch() {
   adb("shell", "am", "start", "-W", "-n", `${PKG}/.MainActivity`);
 }
@@ -203,6 +217,7 @@ await check("lesson page", async () => {
   // Diagnostic, reported whatever happens: is the off-screen body missing or only skipped by content-visibility?
   const d = await page.eval(`const p=document.querySelector('.prose-lh');const r=p?.getBoundingClientRect();return {h1:text('h1'),inner:text('.prose-lh').length,content:p?.textContent.length??-1,top:r?Math.round(r.top):null,vh:innerHeight,scroll:scrollY}`);
   console.log(`DIAG lesson before scroll ${JSON.stringify(d)} colours=${screenColours()}`);
+  console.log(`DIAG screen ${screenState()}`);
   await page.eval(`document.querySelector('.prose-lh').scrollIntoView();await sleep(400)`);
   const r = await page.eval(`return {h1:text('h1'),len:text('.prose-lh').length}`);
   const colours = screenColours();
