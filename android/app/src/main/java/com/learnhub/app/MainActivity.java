@@ -114,6 +114,7 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        android.util.Log.i("LearnHub", "back pressed, canGoBack=" + web.canGoBack());
         if (web.canGoBack()) web.goBack();
         else super.onBackPressed();
     }

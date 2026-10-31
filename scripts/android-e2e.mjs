@@ -9,6 +9,7 @@ const ORIGIN = "https://appassets.androidplatform.net";
 const LESSON = "/learn/python/01-basics-and-data-model/01-hello-python-and-print/";
 
 const adb = (...args) => execFileSync("adb", args, { encoding: "utf8" }).trim();
+const adbRaw = (...args) => execFileSync("adb", args, { maxBuffer: 64e6, timeout: 60_000 });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function until(what, fn, ms = 20_000) {
@@ -80,6 +81,15 @@ class Page {
     return r.result.value;
   }
 
+  /** A real tap: scrolls the element into view, then sends input the browser hit-tests and counts as a user gesture. */
+  async tap(selector) {
+    const r = await this.eval(`const e=(${selector});if(!e)return null;e.scrollIntoView({block:'center'});await sleep(300);const r=e.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}`);
+    assert(r, `nothing to tap: ${selector}`);
+    const at = { x: r.x, y: r.y, button: "left", clickCount: 1 };
+    await this.send("Input.dispatchMouseEvent", { type: "mousePressed", ...at });
+    await this.send("Input.dispatchMouseEvent", { type: "mouseReleased", ...at });
+  }
+
   /** Waits for a value from a page expression, surviving navigations. */
   until(what, expression, ms) {
     return until(what, () => this.eval(expression), ms);
@@ -125,6 +135,7 @@ async function check(name, fn) {
         return;
       }
       console.log(`RETRY ${name}: ${e.message}`);
+      deviceLog(`RETRY ${name}`);
       try {
         page.close();
       } catch {}
@@ -135,6 +146,38 @@ async function check(name, fn) {
 function assert(ok, msg) {
   if (!ok) throw new Error(msg);
 }
+
+/** Decodes a raw screencap and counts the colours on screen: a blank page has one or two. */
+function screenColours() {
+  const b = adbRaw("exec-out", "screencap");
+  const seen = new Set();
+  for (let i = 16; i + 3 < b.length; i += 4 * 7) seen.add(b.readUInt32LE(i));
+  return seen.size;
+}
+
+/** Everything that explains a hang or crash: ANRs, fatal exceptions, renderer deaths, low memory kills. */
+function deviceLog(title) {
+  console.log(`--- device log: ${title}`);
+  try {
+    const log = adbRaw("logcat", "-d", "-b", "main,system,crash", "-v", "time").toString();
+    const hits = log.split("\n").filter((l) => /\bANR\b|FATAL|lowmemorykiller|Force finishing|has died|renderer|Render process|LearnHub|Slow operation|Skipped \d+ frames|\/chromium|cr_/i.test(l) && !/GL|EGL|gralloc/.test(l));
+    console.log(hits.slice(-60).join("\n").slice(-7000));
+    console.log(adb("shell", "dumpsys", "meminfo", PKG).split("\n").filter((l) => /TOTAL PSS|Native Heap:/.test(l)).join("\n"));
+    console.log(adb("shell", "cat", "/proc/meminfo").split("\n").slice(0, 3).join(" "));
+  } catch (e) {
+    console.log(`device log unavailable: ${e.message}`);
+  }
+}
+process.on("uncaughtException", (e) => {
+  console.log(`ABORT ${e.stack}`);
+  deviceLog("abort");
+  process.exit(1);
+});
+process.on("unhandledRejection", (e) => {
+  console.log(`ABORT ${e?.stack ?? e}`);
+  deviceLog("abort");
+  process.exit(1);
+});
 
 function launch() {
   adb("shell", "am", "start", "-W", "-n", `${PKG}/.MainActivity`);
@@ -156,15 +199,31 @@ await check("home has styled CSS", async () => {
 
 await check("lesson page", async () => {
   await page.go(LESSON);
+  // Diagnostic, reported whatever happens: is the off-screen body missing or only skipped by content-visibility?
+  const t0 = Date.now();
+  const d = await page.eval(`const p=document.querySelector('.prose-lh');const r=p?.getBoundingClientRect();return {h1:text('h1'),inner:text('.prose-lh').length,content:p?.textContent.length??-1,top:r?Math.round(r.top):null,vh:innerHeight,scroll:scrollY}`);
+  console.log(`DIAG lesson before scroll ${JSON.stringify(d)} colours=${screenColours()}`);
+  let ui = "";
+  try {
+    ui = execFileSync("adb", ["exec-out", "uiautomator", "dump", "/dev/tty"], { encoding: "utf8", timeout: 30_000, maxBuffer: 64e6 });
+  } catch (e) {
+    ui = "";
+    console.log(`DIAG uiautomator: ${e.message.slice(0, 100)}`);
+  }
+  console.log(`DIAG uiautomator nodes=${(ui.match(/<node/g) ?? []).length} hasTitle=${ui.includes(d.h1)} (${Date.now() - t0} ms)`);
+  await page.eval(`document.querySelector('.prose-lh').scrollIntoView();await sleep(400)`);
   const r = await page.eval(`return {h1:text('h1'),len:text('.prose-lh').length}`);
+  const colours = screenColours();
+  console.log(`DIAG lesson after scroll inner=${r.len} colours=${colours}`);
   assert(r.len > 100, `lesson body has ${r.len} chars`);
+  assert(colours > 20, `screen looks blank: ${colours} colours`);
   return r.h1;
 });
 
 await check("Python cell runs (CDN)", async () => {
   const ok = await page.until(
     "Run button",
-    `const open=document.querySelector('.cell-open');if(open){open.click();await sleep(300)}const b=[...document.querySelectorAll('button')].find((x)=>x.innerText.includes('Run'));if(!b)return false;b.click();return true`,
+    `const open=document.querySelector('.cell-open');if(open){open.click();await sleep(300)}const b=[...document.querySelectorAll('.cell button')].find((x)=>x.textContent.includes('Run'));if(!b)return false;b.scrollIntoView({block:'center'});await sleep(300);b.click();return true`,
   );
   assert(ok, "no Run button");
   const out = await page.until(
@@ -245,9 +304,11 @@ await check("notes save", async () => {
   await page.send("Input.insertText", { text: noteText });
   await page.until("save", `const b=btn('Save');if(!b)return false;b.click();return true`);
   await page.until("note listed", `return text('.np-text')===${JSON.stringify(noteText)}`);
+  console.log(`DIAG note saved at ${Date.now()}`);
 });
 
 await check("notes and data persist after app restart", async () => {
+  console.log(`DIAG force-stop at ${Date.now()}`);
   page.close();
   adb("shell", "am", "force-stop", PKG);
   await wait(1000);
@@ -262,24 +323,39 @@ await check("notes and data persist after app restart", async () => {
   await page.until("mock history", `return /60% on 5 questions/.test(text('.plain-list'))`);
 });
 
-await check("Android back button", async () => {
+const where = () => page.eval(`return location.pathname+' len='+history.length`);
+const focus = () => adb("shell", "dumpsys", "window").split("\n").filter((l) => /mCurrentFocus|mFocusedApp/.test(l)).join(" ").replace(/\s+/g, " ");
+// Diagnostic only: script clicks carry no user gesture.
+try {
   await page.go("/");
   await page.eval(`[...document.querySelectorAll('.tabbar-wrap button')].find((b)=>b.innerText.trim()==='Practice').click()`);
   await page.until("practice", `return location.pathname==='/practice/'&&!!document.querySelector('a[href="/review/"]')`);
   await page.eval(`document.querySelector('a[href="/review/"]').click()`);
   await page.until("review", `return location.pathname==='/review/'`);
+  console.log(`DIAG script clicks: ${await where()} ${focus()}`);
+  adb("shell", "input", "keyevent", "KEYCODE_BACK");
+  await wait(3000);
+  console.log(`DIAG script clicks after back: ${await where()}`);
+} catch (e) {
+  console.log(`DIAG script clicks failed: ${e.message}`);
+}
+
+await check("Android back button", async () => {
+  await page.go("/");
+  await page.tap(`[...document.querySelectorAll('.tabbar-wrap button')].find((b)=>b.innerText.trim()==='Practice')`);
+  await page.until("practice", `return location.pathname==='/practice/'&&!!document.querySelector('a[href="/review/"]')`);
+  await page.tap(`document.querySelector('a[href="/review/"]')`);
+  await page.until("review", `return location.pathname==='/review/'`);
+  console.log(`DIAG taps: ${await where()} ${focus()}`);
   adb("shell", "input", "keyevent", "KEYCODE_BACK");
   await page.until("back to practice", `return location.pathname==='/practice/'`);
   adb("shell", "input", "keyevent", "KEYCODE_BACK");
   await page.until("back to home", `return location.pathname==='/'`);
-  const focus = adb("shell", "dumpsys", "activity", "activities");
-  assert(focus.includes(PKG), "app left the foreground early");
+  assert(focus().includes(PKG), "app left the foreground early");
 });
 
 if (page.errors.length) console.log(`Page exceptions: ${page.errors.length}\n${[...new Set(page.errors)].slice(0, 5).join("\n").slice(0, 1500)}`);
-try {
-  console.log(adb("logcat", "-d", "-t", "80", "chromium:E", "AndroidRuntime:E", "ActivityManager:W", "*:S"));
-} catch {}
+deviceLog("end of run");
 const failed = results.filter((r) => !r).length;
 console.log(`${results.length - failed}/${results.length} checks passed`);
 process.exit(failed ? 1 : 0);
