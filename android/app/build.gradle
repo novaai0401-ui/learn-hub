@@ -30,6 +30,8 @@ android {
     // WebAssembly is already compressed well enough and must stay byte-exact.
     androidResources {
         noCompress += ["wasm"]
+        // The default pattern drops folders starting with "_", which would remove _next (all CSS and JS).
+        ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:!CVS:!thumbs.db:!picasa.ini:!*~"
     }
 }
 
