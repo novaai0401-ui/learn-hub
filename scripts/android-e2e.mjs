@@ -240,8 +240,11 @@ await check("notes and data persist after app restart", async () => {
   page.close();
   adb("shell", "am", "force-stop", PKG);
   await wait(1000);
+  adb("forward", "--remove", `tcp:${PORT}`);
   launch();
+  await wait(8000); // let the fresh process finish its first page load before attaching
   page = await Page.connect();
+  await page.until("restarted app ready", `return document.readyState==='complete'`);
   await page.go("/notes/");
   await page.until("note on Notes page", `return document.body.innerText.includes(${JSON.stringify(noteText)})`);
   await page.go("/mock/", "document.querySelector('.toggle')");
@@ -266,3 +269,8 @@ if (page.errors.length) console.log(`Page exceptions: ${page.errors.length}\n${[
 const failed = results.filter((r) => !r).length;
 console.log(`${results.length - failed}/${results.length} checks passed`);
 process.exit(failed ? 1 : 0);
+
+// Device log tail, so a failure can be told apart from a test-harness problem.
+try {
+  console.log(adb("logcat", "-d", "-t", "60", "chromium:W", "AndroidRuntime:E", "ActivityManager:W", "*:S"));
+} catch {}
