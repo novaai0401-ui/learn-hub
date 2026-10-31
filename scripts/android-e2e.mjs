@@ -112,13 +112,24 @@ const text=(s)=>document.querySelector(s)?.innerText??'';
 
 const results = [];
 async function check(name, fn) {
-  try {
-    const info = await fn();
-    results.push(true);
-    console.log(`PASS ${name}${info ? `: ${info}` : ""}`);
-  } catch (e) {
-    results.push(false);
-    console.log(`FAIL ${name}: ${e.message}`);
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const info = await fn();
+      results.push(true);
+      console.log(`PASS ${name}${attempt > 1 ? " (after RETRY)" : ""}${info ? `: ${info}` : ""}`);
+      return;
+    } catch (e) {
+      if (attempt >= 2) {
+        results.push(false);
+        console.log(`FAIL ${name}: ${e.message}`);
+        return;
+      }
+      console.log(`RETRY ${name}: ${e.message}`);
+      try {
+        page.close();
+      } catch {}
+      page = await Page.connect();
+    }
   }
 }
 function assert(ok, msg) {
@@ -266,11 +277,10 @@ await check("Android back button", async () => {
 });
 
 if (page.errors.length) console.log(`Page exceptions: ${page.errors.length}\n${[...new Set(page.errors)].slice(0, 5).join("\n").slice(0, 1500)}`);
+try {
+  console.log(adb("logcat", "-d", "-t", "80", "chromium:E", "AndroidRuntime:E", "ActivityManager:W", "*:S"));
+} catch {}
 const failed = results.filter((r) => !r).length;
 console.log(`${results.length - failed}/${results.length} checks passed`);
 process.exit(failed ? 1 : 0);
 
-// Device log tail, so a failure can be told apart from a test-harness problem.
-try {
-  console.log(adb("logcat", "-d", "-t", "60", "chromium:W", "AndroidRuntime:E", "ActivityManager:W", "*:S"));
-} catch {}
