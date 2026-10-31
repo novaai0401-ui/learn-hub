@@ -143,6 +143,13 @@ sees the same notes and they are committed with the repo. A highlight is stored 
 surrounding context; if a lesson is later reworded so that text no longer exists, the note is kept and listed
 under "Not found in the current text".
 
+## Practice and research
+
+- **Search** (Ctrl+K or the search button): titles, headings and descriptions of every lesson, ranked in the browser. The index is `/data/search.json`, fetched only when search opens.
+- **Daily review** (`/review`): flashcards from each lesson's `## Interview check`, SM-2-style scheduling, up to 15 new cards a day. **Mock interview** (`/mock`): a timed round with self-scoring, final score, weak topics and history. **Progress** (`/progress`): completion, exercises, streak, weak topics and the next lesson by `content/roadmap.json`. All of this is stored in localStorage on the device.
+- **Research feed** (`/research`): arXiv, Hugging Face Daily Papers and GitHub releases, with topic filters, bookmarks and the last copy kept for offline use. Both `/api/research` (desktop) and `MainActivity.java` (Android) fetch one fixed list of URLs, cache about an hour and return raw payloads; `src/lib/researchParse.ts` parses them. Change a URL in `src/lib/researchSources.ts` and in `MainActivity.java`; `npx tsx scripts/test-features.ts` fails if they differ (add `--live` to check the real APIs).
+
+Static JSON comes from `force-static` route handlers under `src/app/data`, so it works in the normal build and the Android export.
 ## Spring / JPA / JSP hands-on lab
 
 ```bash

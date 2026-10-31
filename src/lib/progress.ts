@@ -32,6 +32,30 @@ function write(p: Progress) {
   }
 }
 
+/** Timestamps of days with activity; `visited` keeps only the latest visit per lesson, so a streak needs this. */
+const DAYS_KEY = "learnhub.days.v1";
+
+export function readActivityDays(): number[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(DAYS_KEY) ?? "[]") as unknown;
+    return Array.isArray(v) ? (v as number[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function logActivity() {
+  try {
+    const days = readActivityDays();
+    const now = Date.now();
+    const last = days[days.length - 1];
+    if (last !== undefined && new Date(last).toDateString() === new Date(now).toDateString()) return;
+    localStorage.setItem(DAYS_KEY, JSON.stringify([...days, now].slice(-400)));
+  } catch {
+    /* storage unavailable */
+  }
+}
+
 export function useProgress() {
   const [progress, setProgress] = useState<Progress>({ passed: {}, visited: {} });
   useEffect(() => {
@@ -50,6 +74,7 @@ export function useProgress() {
     if (!p.passed[key]) {
       p.passed[key] = Date.now();
       write(p);
+      logActivity();
     }
   }, []);
 
@@ -57,6 +82,7 @@ export function useProgress() {
     const p = read();
     p.visited[lessonKey] = Date.now();
     write(p);
+    logActivity();
   }, []);
 
   const resetAll = useCallback(() => write({ passed: {}, visited: {} }), []);

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { TabBar, TopLinks } from "@/components/AppNav";
+import { SearchButton } from "@/components/SearchButton";
 import { UiProvider } from "@/components/ui";
 import "tekivex-ui/styles";
 import "./globals.css";
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             LearnHub
           </Link>
           <TopLinks />
+          <SearchButton />
         </header>
         {children}
         <TabBar />

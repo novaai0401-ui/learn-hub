@@ -3,9 +3,11 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { TkxBottomNav } from "tekivex-ui";
 
+const PRACTICE = ["/practice", "/review", "/mock", "/progress", "/research", "/roadmap"];
+
 const ITEMS = [
   { href: "/", label: "Learn", match: (p: string) => p === "/" || p.startsWith("/learn"), icon: "M4 6.5 12 3l8 3.5-8 3.5-8-3.5Zm0 5 8 3.5 8-3.5M4 16.5 12 20l8-3.5" },
-  { href: "/roadmap", label: "Roadmap", match: (p: string) => p.startsWith("/roadmap"), icon: "M5 19V5m0 0h9l-1.5 3L14 11H5m9 8a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z" },
+  { href: "/practice", label: "Practice", match: (p: string) => PRACTICE.some((x) => p.startsWith(x)), icon: "M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9" },
   { href: "/playground/python", label: "Sandbox", match: (p: string) => p.startsWith("/playground"), icon: "m8 8-4 4 4 4m8-8 4 4-4 4M13.5 5l-3 14" },
   { href: "/notes", label: "Notes", match: (p: string) => p.startsWith("/notes"), icon: "M6 3h9l4 4v14H6V3Zm9 0v4h4M9 12h7M9 16h5" },
 ];
@@ -28,6 +30,9 @@ export function TopLinks() {
           {it.label}
         </Link>
       ))}
+      <Link href="/research" className={path.startsWith("/research") ? "active" : ""}>
+        Research
+      </Link>
       <Link href="/about" className={path.startsWith("/about") ? "active" : ""}>
         How it works
       </Link>
