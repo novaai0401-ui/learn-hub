@@ -34,6 +34,12 @@ Each new track has a researched checklist in `audit/topics/<track>.md` and an au
 | FastAPI (`fastapi`) | 46 | 51 | 27/27 | 21/21 | 20/20 | 15/15 | 2 |
 | REST API design (`rest`) | 47 | 63 | 24/24 | 23/23 | 20/20 | 26/26 | 2 |
 | gRPC and Protocol Buffers (`grpc`) | 48 | 63 | 28/28 | 23/23 | 20/20 | 27/27 | 2 |
+| Agile and Scrum Master (`agile`) | 45 | 49 | 23/23 | 21/21 | 20/20 | 10/10 | 2 |
+| PMP certification (`pmp`) | 47 | 59 | 20/20 | 13/13 | 20/20 | 14/14 | 2 |
+| Microservices and design principles (`microservices`) | 50 | 64 | 21/21 | 25/25 | 20/20 | 22/22 | 2 |
+| Clean code principles (`clean-code`) | 42 | 52 | 25/25 | 17/17 | 20/20 | 11/11 | 2 |
+| UX design (`ux-design`) | 49 | 60 | 28/28 | 18/18 | 20/20 | 18/18 | 2 |
+| Deployment design principles (`deployment-design`) | 42 | 69 | 20/20 | 30/30 | 20/20 | 20/20 | 2 |
 | Bash & shell scripting (`bash`) | 49 | 52 | 31/31 | 18/18 | 20/20 | 20/20 | 2 |
 | PowerShell scripting (`powershell`) | 45 | 84 | 34/34 | 15/15 | 20/20 | 27/27 | 2 |
 | Git & GitHub (`git-github`) | 50 | 59 | 32/32 | 21/21 | 20/20 | 31/31 | 2 |

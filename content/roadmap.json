@@ -67,6 +67,10 @@
         {
           "track": "design-principles",
           "focus": "SOLID and the patterns you would actually use in a React/Node codebase, then the low-level design module."
+        },
+        {
+          "track": "clean-code",
+          "focus": "Naming, functions, smells, refactoring and testable code."
         }
       ],
       "exit": "You can solve a medium problem in 30 minutes while talking through trade-offs, and design an LRU cache or parking lot with clean interfaces."
@@ -92,6 +96,10 @@
         {
           "track": "frontend-architecture",
           "focus": "Micro-frontends and Module Federation, Webpack and Babel internals, web performance."
+        },
+        {
+          "track": "ux-design",
+          "focus": "Heuristics, accessibility, design systems and portfolio critiques."
         }
       ],
       "exit": "You can explain what happens from a URL request to an interactive Next.js page, and justify SSR vs SSG vs ISR for any page."
@@ -136,6 +144,10 @@
           "focus": "Protocol Buffers on the wire, the four streaming types, deadlines, schema evolution and load balancing gRPC."
         },
         {
+          "track": "microservices",
+          "focus": "Decomposition, resilience, sagas and data, across four language stacks."
+        },
+        {
           "track": "system-design",
           "focus": "The interview method first, then the building blocks, then every case study, front-end ones included."
         },
@@ -167,6 +179,10 @@
         {
           "track": "cicd",
           "focus": "Deployment strategies, Harness pipelines and canary verification, Tekton, GitOps."
+        },
+        {
+          "track": "deployment-design",
+          "focus": "Release strategies, zero-downtime migrations, SRE and disaster recovery."
         }
       ],
       "exit": "You can take a Next.js app from Dockerfile to a canary release on OpenShift through a Harness pipeline, and debug it when a pod will not start."
@@ -256,12 +272,20 @@
           "focus": "Finish the story bank, the technical-leadership modules and the mock question bank."
         },
         {
+          "track": "agile",
+          "focus": "Scrum, Kanban and Scrum Master scenarios for leadership rounds."
+        },
+        {
           "track": "system-design",
           "focus": "Redo two case studies against the clock."
         },
         {
           "track": "dsa",
           "focus": "Mixed-pattern practice: pick problems without knowing the pattern in advance."
+        },
+        {
+          "track": "pmp",
+          "focus": "Optional: PMP exam preparation with a full mock exam."
         }
       ],
       "exit": "Mock loop: one coding, one system design, one front-end design and one behavioral round, each self-scored with the rubric."

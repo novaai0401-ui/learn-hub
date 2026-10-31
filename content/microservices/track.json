@@ -1,0 +1,1 @@
+{"title":"Microservices and design principles","kind":"foundations","runtime":"python","description":"From monolith to microservices and back: DDD and decomposition, resilience patterns, sagas, outbox, CQRS, event sourcing, contracts, mesh, security, observability and team design, each shown in TypeScript, Java, Python and Go with runnable simulations.","order":25,"accent":"sky"}
