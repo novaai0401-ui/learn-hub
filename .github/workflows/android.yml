@@ -38,8 +38,11 @@ jobs:
         run: gradle assembleRelease --no-daemon
       - name: Name the APK
         run: cp android/app/build/outputs/apk/release/app-release.apk LearnHub.apk
+      # Tagged builds go straight to the release; artifact storage on private repos is small.
       - uses: actions/upload-artifact@v4
+        if: "!startsWith(github.ref, 'refs/tags/v')"
         with:
+          retention-days: 3
           name: LearnHub-android
           path: LearnHub.apk
           if-no-files-found: error

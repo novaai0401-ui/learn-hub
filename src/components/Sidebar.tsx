@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { TkxButton } from "tekivex-ui";
 import type { TrackOutline } from "@/lib/types";
 import { lessonKey, useProgress } from "@/lib/progress";
 
@@ -19,9 +20,9 @@ export default function Sidebar({ outline }: { outline: TrackOutline }) {
         <Link href={`/learn/${t.id}`} className="sidebar-title">
           <span className={`dot dot-${t.accent}`} /> {t.title}
         </Link>
-        <button type="button" className="sidebar-toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <TkxButton className="sidebar-toggle" variant="outline" size="sm" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
           {open ? "Hide contents" : `Contents · ${total} lessons`}
-        </button>
+        </TkxButton>
       </div>
       <div className="sidebar-body">
       {outline.modules.map((m, mi) => (

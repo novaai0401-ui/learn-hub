@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { TabBar, TopLinks } from "@/components/AppNav";
+import { UiProvider } from "@/components/ui";
+import "tekivex-ui/styles";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -25,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       {/* Browser extensions such as Grammarly add attributes to <body> before hydration. */}
       <body suppressHydrationWarning>
+        <UiProvider>
         <header className="topbar">
           <Link href="/" className="brand">
             <span className="brand-mark" aria-hidden />
@@ -34,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </header>
         {children}
         <TabBar />
+        </UiProvider>
       </body>
     </html>
   );

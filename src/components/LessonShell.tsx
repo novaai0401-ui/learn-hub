@@ -2,6 +2,7 @@
 import { createContext, useContext, useEffect, useRef } from "react";
 import type { RuntimeId } from "@/lib/types";
 import { useProgress } from "@/lib/progress";
+import { TkxBadge } from "tekivex-ui";
 import LessonNotes from "./LessonNotes";
 
 interface LessonContextValue {
@@ -49,8 +50,8 @@ export function ExerciseCount({ ids }: { ids: string[] }) {
   if (!ctx || ids.length === 0) return null;
   const solved = ids.filter((id) => progress.passed[`${ctx.lessonKey}#${id}`]).length;
   return (
-    <span className={`chip ${solved === ids.length ? "chip-ok" : ""}`}>
+    <TkxBadge variant={solved === ids.length ? "success" : "info"}>
       ✓ {solved}/{ids.length} exercises
-    </span>
+    </TkxBadge>
   );
 }

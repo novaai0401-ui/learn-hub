@@ -4,6 +4,7 @@ import type { RunResult, RuntimeId } from "@/lib/types";
 import { normalizeOutput } from "@/lib/normalize";
 import { getRunner, RUNTIME_LABELS } from "@/runners/registry";
 import { clearDraft, loadDraft, saveDraft, useProgress } from "@/lib/progress";
+import { TkxBadge, TkxButton } from "tekivex-ui";
 import { useLessonContext } from "./LessonShell";
 
 // The editor is about 600 KB of JavaScript, so it loads only when someone starts editing a cell.
@@ -148,19 +149,19 @@ export default function CodeCell(props: CodeCellProps) {
     <div className={`cell ${mode === "exercise" ? "cell-exercise" : ""} ${passed ? "cell-passed" : ""}`} onKeyDown={onKeyDown}>
       <div className="cell-bar">
         <span className="cell-runtime">{RUNTIME_LABELS[runtime]}</span>
-        {mode === "exercise" && <span className="cell-tag">{passed ? "✓ Solved" : "Exercise"}</span>}
+        {mode === "exercise" && <TkxBadge variant={passed ? "success" : "info"}>{passed ? "✓ Solved" : "Exercise"}</TkxBadge>}
         <span className="cell-spacer" />
         {solution && (
-          <button className="btn-ghost" onClick={() => setShowSolution((s) => !s)} type="button">
+          <TkxButton variant="ghost" size="sm" onClick={() => setShowSolution((s) => !s)}>
             {showSolution ? "Hide solution" : "Solution"}
-          </button>
+          </TkxButton>
         )}
-        <button className="btn-ghost" onClick={reset} type="button" title="Restore starter code and clear runtime state">
+        <TkxButton variant="ghost" size="sm" onClick={reset} title="Restore starter code and clear runtime state">
           Reset
-        </button>
-        <button className="btn-run" onClick={run} disabled={busy} type="button" title="Ctrl+Enter">
-          {busy ? "Running…" : "Run ▶"}
-        </button>
+        </TkxButton>
+        <TkxButton className="btn-run" size="sm" glow onClick={run} isLoading={busy} loadingText="Running…" title="Ctrl+Enter">
+          Run ▶
+        </TkxButton>
       </div>
       <div className="cell-editor">
         {editing ? (

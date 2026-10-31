@@ -2,6 +2,7 @@
 import Link from "next/link";
 import type { TrackKind, TrackOutline } from "@/lib/types";
 import { lessonKey, useProgress } from "@/lib/progress";
+import { TkxCard } from "tekivex-ui";
 
 export default function TrackGrid({ outlines }: { outlines: TrackOutline[] }) {
   const { progress } = useProgress();
@@ -27,7 +28,8 @@ export default function TrackGrid({ outlines }: { outlines: TrackOutline[] }) {
       .sort((a, b) => b[1] - a[1])[0]?.[0];
     const href = resume ? `/learn/${resume}` : first ? `/learn/${o.track.id}/${o.modules[0].meta.id}/${first.id}` : `/learn/${o.track.id}`;
     return (
-      <Link href={href} className={`track-card accent-${o.track.accent}`} key={o.track.id}>
+      <Link href={href} className={`track-link accent-${o.track.accent}`} key={o.track.id}>
+        <TkxCard className="track-card" variant="glass" isHoverable padding="md">
         <div className="track-card-head">
           <span className={`dot dot-${o.track.accent}`} />
           <h3>{o.track.title}</h3>
@@ -42,6 +44,7 @@ export default function TrackGrid({ outlines }: { outlines: TrackOutline[] }) {
         <div className="bar">
           <div className="bar-fill" style={{ width: `${pct}%` }} />
         </div>
+        </TkxCard>
       </Link>
     );
   };

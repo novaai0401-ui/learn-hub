@@ -8,6 +8,7 @@ import { isEditableLang, runtimeForLang } from "@/runners/registry";
 import CodeCell from "./CodeCell";
 import LessonShell, { ExerciseCount } from "./LessonShell";
 import Markdown from "./Markdown";
+import { TkxBadge } from "./ui";
 
 export default function LessonView({ lesson }: { lesson: Lesson }) {
   const lk = lessonKey(lesson.track.id, lesson.module.id, lesson.meta.id);
@@ -27,8 +28,8 @@ export default function LessonView({ lesson }: { lesson: Lesson }) {
         <h1>{lesson.meta.title}</h1>
         {lesson.meta.description && <p className="lede">{lesson.meta.description}</p>}
         <div className="lesson-meta">
-          <span className="chip">⏱ {lesson.meta.minutes} min</span>
-          {cellCount > 0 && <span className="chip">▶ {cellCount} runnable</span>}
+          <TkxBadge>⏱ {lesson.meta.minutes} min</TkxBadge>
+          {cellCount > 0 && <TkxBadge>▶ {cellCount} runnable</TkxBadge>}
           <ExerciseCount ids={exerciseIds} />
         </div>
         {lesson.meta.objectives.length > 0 && (

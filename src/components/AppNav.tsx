@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { TkxBottomNav } from "tekivex-ui";
 
 const ITEMS = [
   { href: "/", label: "Learn", match: (p: string) => p === "/" || p.startsWith("/learn"), icon: "M4 6.5 12 3l8 3.5-8 3.5-8-3.5Zm0 5 8 3.5 8-3.5M4 16.5 12 20l8-3.5" },
@@ -36,17 +37,12 @@ export function TopLinks() {
 
 export function TabBar() {
   const path = usePathname();
+  const router = useRouter();
   return (
-    <nav className="tabbar" aria-label="Main">
-      {ITEMS.map((it) => {
-        const on = it.match(path);
-        return (
-          <Link key={it.href} href={it.href} className={`tab ${on ? "tab-on" : ""}`} aria-current={on ? "page" : undefined}>
-            <Icon d={it.icon} />
-            <span>{it.label}</span>
-          </Link>
-        );
-      })}
-    </nav>
+    <div className="tabbar-wrap"><TkxBottomNav
+      items={ITEMS.map((it) => ({ id: it.href, label: it.label, icon: <Icon d={it.icon} /> }))}
+      activeId={ITEMS.find((it) => it.match(path))?.href}
+      onChange={(href) => router.push(href)}
+    /></div>
   );
 }

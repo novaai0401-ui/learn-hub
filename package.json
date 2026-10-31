@@ -36,7 +36,8 @@
     "remark-gfm": "^4.0.1",
     "server-only": "^0.0.1",
     "sql.js": "^1.15.1",
-    "sucrase": "^3.35.1"
+    "sucrase": "^3.35.1",
+    "tekivex-ui": "4.7.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "^4",
