@@ -2,6 +2,7 @@ package com.learnhub.app;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.ApplicationInfo;
 import android.net.Uri;
 import android.os.Bundle;
 import android.webkit.MimeTypeMap;
@@ -68,6 +69,10 @@ public class MainActivity extends Activity {
                 .addPathHandler("/", new SiteHandler())
                 .build();
 
+        // Debug builds only: scripts/android-e2e.mjs drives the WebView over the DevTools protocol.
+        if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
+            WebView.setWebContentsDebuggingEnabled(true);
+        }
         web = new WebView(this);
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);

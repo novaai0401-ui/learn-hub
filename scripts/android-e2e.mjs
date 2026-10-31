@@ -1,0 +1,268 @@
+// End-to-end check of the debug APK on an emulator: drives the real WebView over the Chrome DevTools Protocol.
+// Needs adb on PATH, a booted device with the debug APK installed, and Node 22+ (global WebSocket).
+// Prints PASS/FAIL per check and exits nonzero if any check failed.
+import { execFileSync } from "node:child_process";
+
+const PKG = "com.learnhub.app";
+const PORT = 9222;
+const ORIGIN = "https://appassets.androidplatform.net";
+const LESSON = "/learn/python/01-basics-and-data-model/01-hello-python-and-print/";
+
+const adb = (...args) => execFileSync("adb", args, { encoding: "utf8" }).trim();
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function until(what, fn, ms = 20_000) {
+  const end = Date.now() + ms;
+  let last;
+  for (;;) {
+    try {
+      last = await fn();
+      if (last) return last;
+    } catch (e) {
+      last = e;
+    }
+    if (Date.now() > end) throw new Error(`timed out: ${what}${last instanceof Error ? ` (${last.message})` : ""}`);
+    await wait(250);
+  }
+}
+
+class Page {
+  next = 1;
+  pending = new Map();
+  errors = [];
+
+  static async connect() {
+    const page = new Page();
+    const target = await until(
+      "WebView devtools target",
+      async () => {
+        const pid = adb("shell", "pidof", PKG).split(/\s+/)[0];
+        if (!pid) return null;
+        adb("forward", `tcp:${PORT}`, `localabstract:webview_devtools_remote_${pid}`);
+        const list = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json();
+        return list.find((t) => t.type === "page" && t.url.startsWith(ORIGIN));
+      },
+      60_000,
+    );
+    page.ws = new WebSocket(target.webSocketDebuggerUrl);
+    await new Promise((res, rej) => {
+      page.ws.onopen = res;
+      page.ws.onerror = () => rej(new Error("devtools socket failed"));
+    });
+    page.ws.onmessage = (ev) => {
+      const m = JSON.parse(ev.data);
+      if (m.method === "Runtime.exceptionThrown") page.errors.push(m.params.exceptionDetails.exception?.description ?? m.params.exceptionDetails.text);
+      const p = m.id && page.pending.get(m.id);
+      if (!p) return;
+      page.pending.delete(m.id);
+      if (m.error) p.rej(new Error(m.error.message));
+      else p.res(m.result);
+    };
+    await page.send("Runtime.enable");
+    await page.send("Page.enable");
+    return page;
+  }
+
+  send(method, params = {}) {
+    const id = this.next++;
+    return new Promise((res, rej) => {
+      this.pending.set(id, { res, rej });
+      this.ws.send(JSON.stringify({ id, method, params }));
+      setTimeout(() => {
+        if (this.pending.delete(id)) rej(new Error(`${method} got no answer`));
+      }, 60_000);
+    });
+  }
+
+  async eval(expression) {
+    const r = await this.send("Runtime.evaluate", { expression: `(async()=>{${HELPERS}\n${expression}})()`, awaitPromise: true, returnByValue: true });
+    if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text);
+    return r.result.value;
+  }
+
+  /** Waits for a value from a page expression, surviving navigations. */
+  until(what, expression, ms) {
+    return until(what, () => this.eval(expression), ms);
+  }
+
+  async go(path, ready = "document.querySelector('h1')") {
+    await this.send("Page.navigate", { url: ORIGIN + path });
+    await this.until(`${path} loaded`, `return location.pathname===${JSON.stringify(path)} && document.readyState==='complete' && !!(${ready})`, 30_000);
+    await wait(500);
+  }
+
+  async reload() {
+    const path = await this.eval("return location.pathname");
+    await this.send("Page.reload");
+    await wait(500);
+    await this.until("reload", `return location.pathname===${JSON.stringify(path)} && document.readyState==='complete' && !!document.querySelector('h1')`, 30_000);
+    await wait(800);
+  }
+
+  close() {
+    this.ws.close();
+  }
+}
+
+const HELPERS = `
+const sleep=(ms)=>new Promise((r)=>setTimeout(r,ms));
+const btn=(t)=>[...document.querySelectorAll('button')].find((b)=>b.innerText.trim()===t);
+const text=(s)=>document.querySelector(s)?.innerText??'';
+`;
+
+const results = [];
+async function check(name, fn) {
+  try {
+    const info = await fn();
+    results.push(true);
+    console.log(`PASS ${name}${info ? `: ${info}` : ""}`);
+  } catch (e) {
+    results.push(false);
+    console.log(`FAIL ${name}: ${e.message}`);
+  }
+}
+function assert(ok, msg) {
+  if (!ok) throw new Error(msg);
+}
+
+function launch() {
+  adb("shell", "am", "start", "-W", "-n", `${PKG}/.MainActivity`);
+}
+
+adb("shell", "pm", "clear", PKG);
+launch();
+let page = await Page.connect();
+const noteText = `e2e note ${Date.now()}`;
+
+await check("home has styled CSS", async () => {
+  await page.until("home", "return document.readyState==='complete' && !!document.querySelector('.tabbar-wrap button')", 30_000);
+  const css = await page.eval(`const s=getComputedStyle(document.body);return {bg:s.backgroundColor,img:s.backgroundImage,font:s.fontFamily,sheets:document.styleSheets.length}`);
+  assert(css.sheets > 0, "no stylesheets");
+  assert(css.bg !== "rgba(0, 0, 0, 0)" || css.img !== "none", `unstyled background ${css.bg}`);
+  assert(!/^"?Times/.test(css.font), `default font ${css.font}`);
+  return `background ${css.bg}`;
+});
+
+await check("lesson page", async () => {
+  await page.go(LESSON);
+  const r = await page.eval(`return {h1:text('h1'),len:text('.prose-lh').length}`);
+  assert(r.len > 100, `lesson body has ${r.len} chars`);
+  return r.h1;
+});
+
+await check("Python cell runs (CDN)", async () => {
+  const ok = await page.until(
+    "Run button",
+    `const open=document.querySelector('.cell-open');if(open){open.click();await sleep(300)}const b=[...document.querySelectorAll('button')].find((x)=>x.innerText.includes('Run'));if(!b)return false;b.click();return true`,
+  );
+  assert(ok, "no Run button");
+  const out = await page.until(
+    "Python output",
+    `const o=document.querySelector('.cell-output');return o&&!o.classList.contains('cell-output-muted')?o.innerText:''`,
+    150_000,
+  );
+  assert(!out.startsWith("Runtime error"), out.slice(0, 200));
+  return out.replace(/\s+/g, " ").slice(0, 80);
+});
+
+await check("search", async () => {
+  await page.go("/");
+  await page.eval(`document.querySelector('.search-btn').click()`);
+  await page.until("search box", `return document.activeElement?.type==='search'`);
+  await page.send("Input.insertText", { text: "closure" });
+  const n = await page.until("search hits", `return document.querySelectorAll('.search-hit').length`);
+  const href = await page.eval(`const a=document.querySelector('.search-hit');a.click();return a.getAttribute('href')`);
+  await page.until("result opened", `return location.pathname===${JSON.stringify("")}+${JSON.stringify(href)}&&!document.querySelector('.search-overlay')&&!!document.querySelector('.prose-lh')`);
+  return `${n} hits`;
+});
+
+await check("review grading and persistence", async () => {
+  await page.go("/review/", "document.querySelector('.toggle')");
+  await page.eval(`[...document.querySelectorAll('.toggle')].find((b)=>/^JavaScript/.test(b.innerText)).click();await sleep(200);btn('Start review').click()`);
+  await page.until("first card", `return !!btn('Show answer')`);
+  await page.eval(`for(const g of ['Again','Hard','Good','Easy']){btn('Show answer').click();await sleep(200);btn(g).click();await sleep(200)}`);
+  const cards = await page.eval(`return Object.values(JSON.parse(localStorage['learnhub.srs.v1']))`);
+  assert(cards.length === 4, `${cards.length} cards stored`);
+  const mins = cards.map((c) => Math.round((c.due - Date.now()) / 60_000));
+  assert(mins[0] <= 10 && mins[1] > 1400 && mins[3] > 5700, `due offsets ${mins}`);
+  await page.eval(`const k='learnhub.srs.v1';const s=JSON.parse(localStorage[k]);s[Object.keys(s)[1]].due=Date.now()-1000;localStorage[k]=JSON.stringify(s)`);
+  await page.reload();
+  const note = await page.until("due note", `return /due/.test(text('.panel-note'))&&text('.panel-note')`);
+  // The Again card is due in 10 minutes, so only the card moved into the past counts.
+  assert(note.startsWith("1 due"), note);
+  return note;
+});
+
+await check("mock round", async () => {
+  await page.go("/mock/", "document.querySelector('.toggle')");
+  await page.eval(`btn('5').click();await sleep(200);btn('Start round').click()`);
+  await page.until("question", `return !!btn('Reveal model answer')`);
+  await page.eval(`for(const m of ['Got it','Partly','Missed','Got it','Partly']){btn('Reveal model answer').click();await sleep(200);btn(m).click();await sleep(200)}`);
+  const title = await page.until("result", `return text('.panel-title').startsWith('Score')&&text('.panel-title')`);
+  assert(title === "Score: 60%", title);
+  await page.reload();
+  const hist = await page.until("history", `return text('.plain-list')`);
+  assert(/60% on 5 questions/.test(hist), hist);
+  return title;
+});
+
+await check("progress", async () => {
+  await page.go("/progress/", "document.querySelector('.stat')");
+  await wait(600);
+  const stats = await page.eval(`return [...document.querySelectorAll('.stat')].map((e)=>e.innerText.replace(/\\s+/g,' '))`);
+  const has = (s) => stats.includes(s);
+  assert(has("1 day streak") && has("60% last mock") && has("1 cards due"), stats.join(", "));
+  return stats.join(", ");
+});
+
+await check("/research returns real items through native interception", async () => {
+  await page.go("/research/", "document.querySelector('.research-status')");
+  await page.until("feed", `return !text('.research-status').includes('Updating')`, 60_000);
+  await wait(300);
+  const r = await page.eval(`const res=await fetch('/api/research');const j=await res.json();return {type:res.headers.get('content-type'),alert:text('[role=alert]'),warn:text('.state-warn'),n:document.querySelectorAll('.feed-item').length,sources:j.sources.map((s)=>s.id+'='+(s.body?'ok':s.error))}`);
+  assert(!r.alert, r.alert);
+  assert(r.n > 0, "no items");
+  assert(r.type?.includes("application/json"), `content type ${r.type}`);
+  return `${r.n} items; ${r.sources.join(" ")}${r.warn ? `; warning: ${r.warn}` : ""}`;
+});
+
+await check("notes save", async () => {
+  await page.go(LESSON);
+  await page.until("notes button", `const f=document.querySelector('.notes-fab');if(!f)return false;f.click();return true`);
+  await page.until("add note", `const b=btn('+ Lesson note');if(!b)return false;b.click();return true`);
+  await page.until("editor", `return document.activeElement?.tagName==='TEXTAREA'`);
+  await page.send("Input.insertText", { text: noteText });
+  await page.until("save", `const b=btn('Save');if(!b)return false;b.click();return true`);
+  await page.until("note listed", `return text('.np-text')===${JSON.stringify(noteText)}`);
+});
+
+await check("notes and data persist after app restart", async () => {
+  page.close();
+  adb("shell", "am", "force-stop", PKG);
+  await wait(1000);
+  launch();
+  page = await Page.connect();
+  await page.go("/notes/");
+  await page.until("note on Notes page", `return document.body.innerText.includes(${JSON.stringify(noteText)})`);
+  await page.go("/mock/", "document.querySelector('.toggle')");
+  await page.until("mock history", `return /60% on 5 questions/.test(text('.plain-list'))`);
+});
+
+await check("Android back button", async () => {
+  await page.go("/");
+  await page.eval(`[...document.querySelectorAll('.tabbar-wrap button')].find((b)=>b.innerText.trim()==='Practice').click()`);
+  await page.until("practice", `return location.pathname==='/practice/'&&!!document.querySelector('a[href="/review/"]')`);
+  await page.eval(`document.querySelector('a[href="/review/"]').click()`);
+  await page.until("review", `return location.pathname==='/review/'`);
+  adb("shell", "input", "keyevent", "KEYCODE_BACK");
+  await page.until("back to practice", `return location.pathname==='/practice/'`);
+  adb("shell", "input", "keyevent", "KEYCODE_BACK");
+  await page.until("back to home", `return location.pathname==='/'`);
+  const focus = adb("shell", "dumpsys", "activity", "activities");
+  assert(focus.includes(PKG), "app left the foreground early");
+});
+
+if (page.errors.length) console.log(`Page exceptions: ${page.errors.length}\n${[...new Set(page.errors)].slice(0, 5).join("\n").slice(0, 1500)}`);
+const failed = results.filter((r) => !r).length;
+console.log(`${results.length - failed}/${results.length} checks passed`);
+process.exit(failed ? 1 : 0);
