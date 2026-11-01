@@ -71,6 +71,10 @@
         {
           "track": "clean-code",
           "focus": "Naming, functions, smells, refactoring and testable code."
+        },
+        {
+          "track": "testing-fundamentals",
+          "focus": "TDD, BDD, test design, mutation testing and team test strategy."
         }
       ],
       "exit": "You can solve a medium problem in 30 minutes while talking through trade-offs, and design an LRU cache or parking lot with clean interfaces."
@@ -100,6 +104,10 @@
         {
           "track": "ux-design",
           "focus": "Heuristics, accessibility, design systems and portfolio critiques."
+        },
+        {
+          "track": "testing-automation",
+          "focus": "Vitest, Testing Library, MSW and Playwright, with a real lab project."
         }
       ],
       "exit": "You can explain what happens from a URL request to an interactive Next.js page, and justify SSR vs SSG vs ISR for any page."
@@ -257,6 +265,10 @@
         {
           "track": "agents",
           "focus": "Agent loops, workflow patterns, memory, multi-agent systems, guardrails and evaluation."
+        },
+        {
+          "track": "testing-ai",
+          "focus": "Evals, red-team tests, drift, and AI-assisted testing."
         }
       ],
       "exit": "You can explain attention on a whiteboard, decide between prompting, RAG and fine-tuning, and design a production agent with tools, memory, approvals and an eval suite."

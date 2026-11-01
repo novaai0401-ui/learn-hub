@@ -1,0 +1,82 @@
+---
+title: The tool landscape
+description: "How to pick an eval tool, a comparison, and the shared model behind them."
+minutes: 10
+objectives:
+  - Compare the main tools by what they do best
+  - Map any tool onto the common shape
+---
+
+APIs below were checked against official docs in October-November 2026. These tools move quickly, so verify before you quote one.
+
+| Tool | Form | Best at | Notes |
+|---|---|---|---|
+| promptfoo | CLI, YAML, Node | Prompt/provider comparison, red teaming in CI | Open source. OpenAI announced in March 2026 that it would acquire it, and said the project stays open source |
+| DeepEval | Python, pytest-like | Unit-test style evals, many metrics | `deepeval test run` |
+| Ragas | Python | RAG metrics | Collections API is the recommended one |
+| LangSmith | SaaS + SDK | LangChain teams; tracing, datasets, online evals | Framework-agnostic SDK |
+| Braintrust | SaaS + SDK | Experiment comparison, team workflow | `Eval(...)`, `bt eval` |
+| Inspect | Python, UK AISI | Rigorous evals, sandboxes, safety research | `inspect eval` |
+| Giskard | Python, Hub | Scenario checks, vulnerability scanning | `giskard.checks` |
+
+**How to pick:** where do your people work (YAML or Python)? Is tracing or CI the first need? Self-hosting and data residency? Red team needed? Own your datasets in plain files so that a tool swap is cheap.
+
+```python run
+TOOLS = {
+    "promptfoo": {"prompts": "prompts", "data": "tests", "metric": "assert"},
+    "deepeval": {"data": "LLMTestCase", "metric": "metrics"},
+    "inspect": {"data": "dataset", "task": "solver", "metric": "scorer"},
+    "braintrust": {"data": "data", "task": "task", "metric": "scores"},
+}
+for t in sorted(TOOLS):
+    print(t, "->", TOOLS[t]["data"], "/", TOOLS[t]["metric"])
+```
+
+## Exercise: pick a tool
+
+```python exercise id=pick
+# need: set of needs. Return tools (sorted) whose capabilities include all needs.
+CAPS = {"promptfoo": {"yaml", "redteam", "ci"}, "deepeval": {"python", "ci", "metrics"},
+        "inspect": {"python", "sandbox", "ci"}, "giskard": {"python", "redteam", "ci"}}
+
+def pick(need):
+    return []  # TODO
+
+print(pick({"redteam", "ci"}))
+print(pick({"python", "sandbox"}))
+print(pick({"yaml", "sandbox"}))
+```
+```python solution id=pick
+CAPS = {"promptfoo": {"yaml", "redteam", "ci"}, "deepeval": {"python", "ci", "metrics"},
+        "inspect": {"python", "sandbox", "ci"}, "giskard": {"python", "redteam", "ci"}}
+
+def pick(need):
+    return sorted(t for t, c in CAPS.items() if need <= c)
+
+print(pick({"redteam", "ci"}))
+print(pick({"python", "sandbox"}))
+print(pick({"yaml", "sandbox"}))
+```
+```text expect id=pick
+['giskard', 'promptfoo']
+['inspect']
+[]
+```
+
+## Interview check
+
+**Q: Which eval tool would you pick?**
+> It depends: promptfoo for YAML prompt comparison and red team in CI, DeepEval for pytest-style metrics, Ragas for RAG, LangSmith or Braintrust for team experiments and tracing, Inspect for rigorous sandboxed evals.
+
+**Q: What is the shared shape?**
+> Dataset, task, scorer, experiment. Learn it once.
+
+**Q: How do you avoid lock-in?**
+> Keep datasets and rubrics in plain files, and keep app code free of the tool's types.
+
+**Q: Which is the biggest risk with built-in metrics?**
+> Trusting them unvalidated. Each is a judge with a hidden prompt, so calibrate on your data.
+
+**Q: Why is vendor neutrality a question for promptfoo?**
+> Its acquisition by a model vendor was announced, so check support for other models and the licence over time. The project says it stays open source and multi-provider.
+

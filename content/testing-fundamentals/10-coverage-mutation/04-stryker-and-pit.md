@@ -1,0 +1,119 @@
+---
+title: Stryker and PIT in production
+description: Configuration, states, formulas, performance and where to use mutation testing.
+minutes: 11
+objectives:
+  - Configure Stryker and PIT
+  - Calculate mutation score
+  - Roll it out cheaply
+---
+
+## StrykerJS
+
+```bash
+npm i -D @stryker-mutator/core @stryker-mutator/vitest-runner @stryker-mutator/typescript-checker
+npx stryker run
+```
+
+```json
+{
+  "testRunner": "vitest",
+  "mutate": ["src/pricing/**/*.ts", "!src/**/*.test.ts"],
+  "checkers": ["typescript"],
+  "coverageAnalysis": "perTest",
+  "incremental": true,
+  "thresholds": { "high": 80, "low": 60, "break": 70 },
+  "reporters": ["clear-text", "progress", "html"]
+}
+```
+
+Defaults worth knowing: `coverageAnalysis` is `perTest`; `incremental` is false; `thresholds` is `{high: 80, low: 60, break: null}`, so a build never fails unless you set `break`. Stryker also targets .NET (Stryker.NET) and Scala (Stryker4s). Stryker works with **mutant schemata**: all mutants compile into one instrumented copy, switched on at runtime, avoiding a rebuild per mutant.
+
+## PIT (Java)
+
+```xml
+<plugin>
+  <groupId>org.pitest</groupId>
+  <artifactId>pitest-maven</artifactId>
+  <version><!-- pin a current version --></version>
+  <configuration>
+    <targetClasses><param>com.acme.pricing.*</param></targetClasses>
+    <targetTests><param>com.acme.pricing.*Test</param></targetTests>
+    <mutationThreshold>70</mutationThreshold>
+  </configuration>
+  <dependencies>
+    <dependency>
+      <groupId>org.pitest</groupId>
+      <artifactId>pitest-junit5-plugin</artifactId>
+      <version><!-- pin --></version>
+    </dependency>
+  </dependencies>
+</plugin>
+```
+
+```bash
+mvn test-compile org.pitest:pitest-maven:mutationCoverage
+mvn -DwithHistory test-compile org.pitest:pitest-maven:mutationCoverage
+```
+
+PIT mutates **bytecode**, not source, which makes it fast, and it uses coverage to run only relevant tests. `withHistory` speeds up reruns. Python's options are mutmut and Cosmic Ray.
+
+## The official formulas
+
+- Detected = killed + timeout
+- Undetected = survived + no coverage
+- Covered = detected + survived
+- Valid = detected + undetected (runtime and compile errors, and ignored, are excluded)
+- **Mutation score** = detected / valid × 100
+- **Score of covered code** = detected / covered × 100
+
+```typescript run
+const r = { killed: 70, timeout: 5, survived: 15, noCoverage: 10, compileError: 20 };
+const detected = r.killed + r.timeout;
+const valid = detected + r.survived + r.noCoverage;
+const covered = detected + r.survived;
+console.log("mutation score", ((detected / valid) * 100).toFixed(1));
+console.log("covered score", ((detected / covered) * 100).toFixed(1));
+```
+
+## Rollout
+
+Do not run it on everything. Target high-risk modules. Run nightly or on the diff only: Google's practice (Petrović et al.) surfaces a limited set of relevant mutants in code review rather than a score. Filter uninteresting mutants (log messages). Set `break` from your baseline, and then ratchet.
+
+## Exercise: compute both
+
+Compute both scores with one decimal.
+
+```typescript exercise id=score
+const s = { killed: 40, timeout: 0, survived: 10, noCoverage: 50, runtimeError: 5 };
+console.log("TODO");
+```
+
+```text expect id=score
+40.0 80.0
+```
+
+```typescript solution id=score
+const s = { killed: 40, timeout: 0, survived: 10, noCoverage: 50, runtimeError: 5 };
+const detected = s.killed + s.timeout;
+const valid = detected + s.survived + s.noCoverage;
+const covered = detected + s.survived;
+console.log(((detected / valid) * 100).toFixed(1), ((detected / covered) * 100).toFixed(1));
+```
+
+## Interview check
+
+**Q: Mutation score formula?**
+> Detected divided by valid mutants, where detected is killed plus timeout, and invalid mutants are excluded.
+
+**Q: Do timeouts count as killed?**
+> They count as detected, since the mutant usually caused an infinite loop.
+
+**Q: How is PIT different from Stryker?**
+> PIT mutates JVM bytecode; StrykerJS mutates source with mutant schemata.
+
+**Q: How do you make it affordable?**
+> Per-test coverage, incremental or diff-based runs, parallelism, and critical modules only.
+
+**Q: Would you fail a build on mutation score?**
+> Only on critical modules from a measured baseline, because equivalent mutants make 100% unreachable.

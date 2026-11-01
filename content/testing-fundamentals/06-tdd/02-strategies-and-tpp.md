@@ -1,0 +1,101 @@
+---
+title: Green strategies and the transformation priority premise
+description: Fake it, triangulate, obvious implementation, and Uncle Bob's ordered transformations.
+minutes: 12
+objectives:
+  - Use Beck's three green strategies
+  - List the transformations in order
+  - Pick the next test to avoid an impasse
+---
+
+## Three ways to get green (Beck)
+
+1. **Fake it**: return a constant, then replace with variables as duplication appears.
+2. **Triangulate**: add a second example that forces generalisation.
+3. **Obvious implementation**: if you know it, type it. Drop back to smaller steps when surprised.
+
+Step size is a dial, not a dogma.
+
+## The transformation priority premise
+
+Refactorings change structure and not behaviour. Robert Martin named the opposite: **transformations** change behaviour by moving code from specific to generic. His 2013 premise lists them roughly from simple to complex (his own ordering is approximate):
+
+1. No code → code using nil
+2. Nil → constant
+3. Constant → more complex constant
+4. Constant → variable or argument
+5. Adding unconditional statements
+6. Unconditional → if
+7. Scalar → array
+8. Array → container
+9. Statement → recursion
+10. If → while
+11. Expression → function
+12. Variable → assignment
+
+The heuristic: prefer the higher-priority (simpler) transformation, and choose the next *test* that allows it. If you must jump to a big transformation, you may have chosen the wrong test.
+
+His sort example shows this. Choosing tests in a poor order drives you to bubble sort; choosing tests that allow simpler transformations leads to quicksort. It is a premise, not a proven result, and worth saying so.
+
+```typescript run
+// Word wrap: the kata often cited for hitting an impasse if tests come in the wrong order.
+const steps: [string, (s: string, w: number) => string][] = [
+  ["nil -> constant", () => ""],
+  ["constant -> argument", (s) => s],
+  ["unconditional -> if", (s, w) => (s.length <= w ? s : s.slice(0, w) + "\n" + s.slice(w))],
+  ["statement -> recursion", function wrap(s, w): string {
+    if (s.length <= w) return s;
+    const sp = s.lastIndexOf(" ", w);
+    const cut = sp > 0 ? sp : w;
+    return s.slice(0, cut) + "\n" + wrap(s.slice(cut).trimStart(), w);
+  }],
+];
+const tests: [string, number, string][] = [["", 5, ""], ["word", 5, "word"], ["longerword", 6, "longer\nword"], ["hi there you", 6, "hi\nthere\nyou"]];
+for (const [label, f] of steps) {
+  const pass = tests.filter(([s, w, want]) => f(s, w) === want).length;
+  console.log(`${label.padEnd(24)} ${pass}/${tests.length}`);
+}
+```
+
+## Exercise: label the transformation
+
+For each change print its priority number from the list.
+
+```typescript exercise id=tpp
+const changes = [
+  { from: "return 0", to: "return n" },            // constant -> argument
+  { from: "return n", to: "if (n<0) ...; return n" }, // unconditional -> if
+  { from: "if (x) f()", to: "while (x) f()" },     // if -> while
+];
+console.log(changes.map(() => 0).join(" ")); // TODO
+```
+
+```text expect id=tpp
+4 6 10
+```
+
+```typescript solution id=tpp
+const changes = [
+  { from: "return 0", to: "return n", p: 4 },
+  { from: "return n", to: "if (n<0) ...; return n", p: 6 },
+  { from: "if (x) f()", to: "while (x) f()", p: 10 },
+];
+console.log(changes.map((c) => c.p).join(" "));
+```
+
+## Interview check
+
+**Q: Fake it versus triangulate?**
+> Fake it returns a constant and removes duplication by refactoring. Triangulate needs a second example to force generalising.
+
+**Q: What is the TPP?**
+> An ordered list of behaviour-changing code transformations. You prefer simple ones and choose tests accordingly.
+
+**Q: What is a TDD impasse?**
+> A next test that needs a huge rewrite. Back out, choose a simpler test, or refactor first.
+
+**Q: Must every step be tiny?**
+> No, step size follows confidence. Shrink it when surprised.
+
+**Q: Is TPP proven?**
+> No, it is a heuristic. Martin himself calls the order approximate.

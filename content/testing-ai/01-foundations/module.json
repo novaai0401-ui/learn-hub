@@ -1,0 +1,1 @@
+{"title": "Foundations: why AI breaks testing", "description": "Why classic assertions fail on nondeterministic systems, the kinds of eval, and how to keep tests hermetic."}

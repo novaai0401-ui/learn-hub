@@ -1,0 +1,86 @@
+---
+title: The ML Test Score and model tests
+description: "The four test areas from Google's rubric, slice tests, overfit-one-batch and other classic model checks."
+minutes: 11
+objectives:
+  - Name the ML Test Score areas
+  - Write slice and sanity tests for a model
+---
+
+Breck et al., "The ML Test Score" (2017), scores production readiness in four areas: **features and data**, **model development**, **infrastructure**, and **monitoring**. Each test earns a half point if run manually and a full point if automated, and the final score is the minimum across the areas, so no area can be neglected.
+
+Sculley et al., "Hidden Technical Debt in Machine Learning Systems" (2015), explains why: the model is a small part of the system.
+
+Classic checks:
+
+| Test | Purpose |
+|---|---|
+| Overfit a tiny batch | Loss near zero shows that training code works |
+| Beat a trivial baseline | Otherwise the model adds nothing |
+| Slice metrics | Finds weak subgroups |
+| Prediction invariants | Output in range, probabilities sum to 1 |
+| Reproducible training | Same seed, same result within tolerance |
+| Staleness | How much does performance fall with an older model? |
+| Rollback tested | You have actually rolled back |
+
+```python run
+import numpy as np
+from sklearn.dummy import DummyClassifier
+from sklearn.linear_model import LogisticRegression
+
+rng = np.random.default_rng(0)
+n = 400
+x = rng.normal(size=(n, 2))
+slice_a = x[:, 1] > 1
+y = ((x[:, 0] > 0) ^ slice_a).astype(int)     # the rule flips inside slice_a
+m = LogisticRegression().fit(x, y)
+base = DummyClassifier(strategy="most_frequent").fit(x, y)
+print("model", round(m.score(x, y), 3), "baseline", round(base.score(x, y), 3))
+pred = m.predict(x)
+print("slice_a acc", round(float((pred[slice_a] == y[slice_a]).mean()), 3), "n", int(slice_a.sum()))
+print("rest acc", round(float((pred[~slice_a] == y[~slice_a]).mean()), 3))
+```
+
+A fine overall score, and very bad accuracy in one slice.
+
+## Exercise: minimum score
+
+```python exercise id=score
+# tests: {area: [status...]} where status is "auto" (1), "manual" (0.5) or "none" (0).
+# Area score is the sum; the final score is the minimum across areas.
+def ml_score(tests):
+    return 0.0  # TODO
+
+print(ml_score({"data": ["auto", "auto"], "model": ["auto", "manual"], "infra": ["manual"], "monitor": ["none", "auto"]}))
+print(ml_score({"data": ["auto"], "model": ["auto"], "infra": ["auto"], "monitor": ["none"]}))
+```
+```python solution id=score
+def ml_score(tests):
+    w = {"auto": 1, "manual": 0.5, "none": 0}
+    return min(sum(w[s] for s in v) for v in tests.values())
+
+print(ml_score({"data": ["auto", "auto"], "model": ["auto", "manual"], "infra": ["manual"], "monitor": ["none", "auto"]}))
+print(ml_score({"data": ["auto"], "model": ["auto"], "infra": ["auto"], "monitor": ["none"]}))
+```
+```text expect id=score
+0.5
+0
+```
+
+## Interview check
+
+**Q: What are the areas of the ML Test Score?**
+> Features and data, model development, infrastructure, monitoring. The final score is the minimum area.
+
+**Q: Why the minimum and not the sum?**
+> All areas are needed. Great model tests do not offset no monitoring.
+
+**Q: Why overfit a tiny batch?**
+> It separates code bugs from model capacity. If it cannot memorise a few examples, the training loop is broken.
+
+**Q: Why always compare with a baseline?**
+> Accuracy of 95% means little if 95% of labels are one class.
+
+**Q: How do you test a model before promoting it?**
+> Offline metrics, slices, invariants, latency and size, compare with the current model, then shadow and canary.
+
