@@ -123,3 +123,20 @@ All 20 are answered in 14/01, with detail in the lessons named there.
 | 17 | Fix-the-failing-test exercises (17) | 01/02, 01/03, 02/02, 03/02, 03/03, 03/05, 04/01, 05/02, 05/07, 06/01, 07/01, 10/01, 13/01, 14/02, 14/03 |
 | 18 | Debug-this-flaky-test rounds | 14/03 |
 | 19 | Real app with Vitest, RTL, MSW, Playwright, CI | `workbench/testing-lab/` |
+
+## Auditor additions
+Added by the independent audit on 2026-11-02, from a check against the Playwright, Pact and LHCI docs and the TestDino, SoftwareTestPilot and PactFlow pages. Numbering continues the tables above.
+
+| Area | # | Topic or task | Lesson |
+|---|---|---|---|
+| Core | 36 | iframes, dialogs, popups, downloads, uploads, shadow DOM | 05/02 |
+| Core | 37 | Vitest projects and browser provider config | 02/01 |
+| Senior | 16 | Consumer version selectors, pending and WIP pacts, bi-directional contracts | 07/02 |
+| Senior | 17 | Hydration testing | 06/02 |
+| Senior | 18 | Tekton, Harness and OpenShift pipelines (target JD) | 12/01 |
+| Senior | 19 | AI-assisted testing and its limits | 13/01 |
+| Senior | 20 | Reporting: JUnit XML, Allure, traces | 13/01 |
+| Senior | 21 | Testcontainers reuse and Docker-less CI | 10/03 |
+| Senior | 22 | IS_REACT_ACT_ENVIRONMENT | 03/03 |
+| Hands-on | 20 | Maestro tag selection | 09/03 |
+| Hands-on | 21 | Drill grader | 14/02 |

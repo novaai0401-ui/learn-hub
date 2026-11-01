@@ -14,7 +14,7 @@ Appium is a server speaking the W3C WebDriver protocol. A test client sends comm
 
 ## Setup (Appium 3)
 
-Node `^20.19 || ^22.12 || >=24`, and npm 10+.
+Node `^20.19 || ^22.12 || >=24`, and npm 10+ (Appium 3.9 at the time of writing). WebdriverIO 10, used below, asks for Node 22.19 or later.
 
 ```bash
 npm install -g appium
@@ -44,7 +44,7 @@ await driver.deleteSession();
 
 Non-standard capabilities take the `appium:` vendor prefix.
 
-**Appium 3 changes:** old JSONWP and deprecated endpoints are removed, `--allow-insecure` features need a scope prefix like `uiautomator2:adb_shell` or `*:adb_shell`, and `GET /sessions` is now `GET /appium/sessions`, behind a feature flag.
+**Appium 3 changes:** old JSONWP and deprecated endpoints are removed, `--allow-insecure` features need a scope prefix like `uiautomator2:adb_shell` or `*:adb_shell`, and `GET /sessions` is now `GET /appium/sessions`, behind the `session_discovery` feature flag. Many `/appium/device/*` commands became driver `mobile:` execute methods, such as `mobile: lock`.
 
 Locator order: accessibility id (`testID` in React Native), then platform-native (`-android uiautomator`, `-ios predicate string`), and XPath last, because it is slow and brittle.
 

@@ -10,7 +10,7 @@ objectives:
 
 ## What and why it matters
 
-A **flaky test** passes and fails on the same code. The real cost is social: engineers learn to rerun, then learn to ignore red, and a true failure ships. Google has published that around 1.5% of test runs reported a flaky result, and that almost 16% of tests had some flakiness; see Micco's 2016 Testing Blog post. Treat such numbers as context, not a benchmark.
+A **flaky test** passes and fails on the same code. The real cost is social: engineers learn to rerun, then learn to ignore red, and a true failure ships. Micco's 2016 Testing Blog post reported about 1.5% of all test runs giving a flaky result and about 84% of pass-to-fail transitions involving a flaky test. The companion figure of almost 16% of tests showing some flakiness is widely quoted, with varying test totals, so cite it loosely. Treat such numbers as context, not a benchmark.
 
 ## Causes
 
@@ -49,7 +49,7 @@ The fixed sleep is simultaneously too slow for fast runs and too short for slow 
 4. Retries: useful for reporting, but a test passing only on retry must be recorded as flaky, not as green.
 5. Fix the root cause, sometimes a real product race.
 
-Reproduce under stress: repeat hundreds of times, with CPU limited, random order (`vitest --sequence.shuffle`, `pytest-randomly`), `--repeat-each` in Playwright.
+Reproduce under stress: repeat hundreds of times, with CPU limited, random order (`vitest --sequence.shuffle.tests`, `pytest-randomly`), `vitest --repeats`, `--repeat-each` in Playwright.
 
 ## Exercise: order dependence
 

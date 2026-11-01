@@ -6,59 +6,113 @@ objectives:
   - Answer the top twenty clearly and quickly
 ---
 
-**1. How do you test an LLM app?** Layers: unit tests with a fake model for code; deterministic asserts on outputs; scored evals on a golden set; red team; production monitoring. Cheap first. (01/02)
+Say each answer aloud in under a minute, then take the follow-ups. Numbers are worked in the lessons cited.
 
-**2. Why does classic testing fail?** Nondeterminism, no exact oracle, moving system, unbounded input. Replace booleans with rates, baselines and intervals, and keep hard booleans for safety. (01/01)
+### 1. How do you test an LLM app? (01/02)
+In layers, cheapest first. Unit tests with a fake model cover my code: parsing, retries, routing. Deterministic assertions on real outputs cover schema and must-contain rules. Scored evals on a versioned golden set cover quality, compared with a baseline. A red-team suite covers safety, and online evals with monitoring cover reality. Failures in production flow back into the dataset.
+* *Which layer first?* Fakes, then 30 real cases and a must-pass list. Tracing comes with it, since error analysis needs traces.
+* *Your budget is cut in half.* Keep must-pass and fakes, tier the rest: small cached smoke on PRs, full suite nightly, sampled online scoring.
 
-**3. What is a golden dataset and how do you build it?** Versioned inputs with references or criteria, from scrubbed production data, stratified with hard, unanswerable and incident cases, split dev and held-out. (02/01)
+### 2. Why does classic testing fail? (01/01)
+A unit test assumes determinism, an exact oracle and a stable system. LLMs break all three, and the input space cannot be enumerated. So one run is a sample from a distribution. I replace the boolean with a rate, an interval and a baseline, and keep hard booleans for safety and deterministic code.
+* *Set temperature to 0?* It lowers variance without guaranteeing identical output, and it pins wording, not quality.
+* *So nothing is pass or fail?* Must-pass cases are, at zero tolerance across repeats.
 
-**4. What is eval-driven development?** Error analysis, a failing eval, a smallest change, full rerun, commit together. Watch for overfitting. (02/03)
+### 3. What is a golden dataset and how do you build it? (02/01)
+Versioned inputs with references or acceptance criteria. I source from scrubbed production traces with human labels, then stratify: common intents in real proportion, hard cases, unanswerable, past incidents, with adversarial cases in a separate suite. I group near-duplicates, split dev from held-out at group level, and record the dataset version with each result.
+* *Synthetic data?* Useful for coverage, but reviewed, labelled as synthetic and reported apart, as it tends to be easier than real traffic.
+* *The labels look wrong.* Fix them in a new version with a domain expert, then rescore both prompts. Never compare across versions.
+* *You must pick 500 items from 100K interactions.* Stratified sampling with importance weights, so the score can be reweighted to production mix (08/02).
 
-**5. How do LLM judges work and fail?** A model grades on a rubric. Biases: leniency, position, length, self-preference, inconsistency. Binary rubrics, evidence first, validate against humans. (03/01, 03/02)
+### 4. What is eval-driven development? (02/03)
+TDD for AI behaviour. Read real traces, group failures, turn the top category into a failing eval, make the smallest change, rerun everything, and commit prompt, cases and score together. The eval must fail first, or it has shown nothing.
+* *Where does the analogy break?* Scores are not stable booleans, a prompt fix has global effects, and evals cost money.
+* *You hit 100%.* Suspect an easy or contaminated set. Add hard real cases and check held-out.
 
-**6. How do you trust a judge's number?** Measure TPR and TNR, compute kappa, correct by theta = (obs + TNR - 1)/(TPR + TNR - 1), bootstrap all parts. (03/03)
+### 5. How do LLM judges work and fail? (03/01, 03/02)
+A judge is a model grading against a rubric, ideally one binary criterion, with evidence before the verdict and structured output. It fails through leniency, position, verbosity, confident tone, anchoring, self-preference and inconsistency. Zheng et al. (2023) documented position, verbosity and self-enhancement biases. It is also attackable, because the graded text is untrusted input.
+* *Does majority voting help?* It reduces noise, not bias. Five lenient votes are still lenient.
+* *How do you detect length bias?* Pad an answer with no new facts. The verdict should not move.
+* *You upgrade the judge's model.* Every score shifts, so rescore stored outputs and revalidate on human labels.
 
-**7. How many examples do you need?** Say the effect. n = z²p(1-p)/e²: 385 for +/-3 points at 90%. About 683 per arm for 90 to 85 unpaired at 80% power. Paired needs fewer. (04/03)
+### 6. How do you trust a judge's number? (03/03)
+Treat it as a classifier. Label a held-out sample, get TPR and TNR, compute kappa. Then correct the raw rate with Rogan-Gladen: theta = (obs + TNR - 1)/(TPR + TNR - 1). Bootstrap the labelled and unlabelled parts together, since TNR from few failures usually dominates the interval. Prediction-powered inference formalises this.
+* *TPR + TNR is 1.05?* The denominator is 0.05, so the estimate is almost pure noise. Fix the judge first.
+* *More unlabelled data?* It will not help. Label more failures, oversampling suspected ones.
+* *When does the correction break?* When rates do not transfer, as when a new model fails in new ways.
 
-**8. Is a 2-point drop real?** Paired bootstrap or McNemar on the same cases, against a non-inferiority margin; pass, fail or inconclusive. (04/02, 04/04)
+### 7. How many examples do you need? (04/03)
+State the effect first. To estimate a rate near 90% within 3 points, n = z²p(1-p)/e² gives 385. To detect 90 to 85 at 80% power takes about 683 per arm unpaired. Pairing cuts it: if 7% of cases flip, about 220 cases. Each slice I gate needs its own count.
+* *Budget allows 100.* State what it detects, about +/-6 points at 90%, use pairing, and spend the rest on must-pass.
+* *Cases or repeats?* Cases, as they reduce both variance sources. Repeats suit critical cases and stability.
 
-**9. Why not retry failed evals?** It inflates pass rates to 1-(1-p)^k. Estimate the rate instead. (01/01)
+### 8. Is a 2-point drop real? (04/02, 04/04)
+Ask n, dataset version and judge version first. Then compare on the same cases: a paired bootstrap or exact McNemar on flips, against a pre-agreed non-inferiority margin. The gate returns pass, fail or inconclusive, and I read the flipped rows.
+* *Is p below 0.05 enough?* No. Check effect against margin and count how many comparisons you ran.
+* *Flips are 4 to 3?* p = 1.0. Noise.
+* *You tried 20 prompts.* Select on dev, confirm once on held-out, or correct for 20 comparisons.
+* *Product wants to check daily.* That is peeking, which took 5% to about 20% in the 04/04 simulation. Use a sequential method.
 
-**10. How do you regression-test prompts and model upgrades?** Version everything, must-pass list, slices, paired compare, then shadow and canary. (05/01)
+### 9. Why not retry failed evals? (01/01)
+Retrying until green reports 1-(1-p)^k, not p: a 50% system goes green 87.5% of the time with three attempts. Run the case N times and estimate the rate. For a must-pass case, any failure is a finding.
+* *But providers do fail transiently.* Retry the transport error in the client, and count it. Never retry a wrong answer.
 
-**11. How do you evaluate RAG?** Retrieval and generation apart: recall@k, faithfulness, relevance, context metrics, then a decision table. (05/02)
+### 10. How do you regression-test prompts and model upgrades? (05/01)
+Version prompts, pin dated model snapshots, log both on each trace. The CI gate has four checks: zero must-pass failures, overall non-inferiority, per-slice margins, cost and latency budgets. An upgrade is a release: full suite on old and new with paired stats, revalidate judges, then shadow and canary.
+* *Average unchanged, but an incident case fails?* Blocked. Averages are the wrong tool for must-pass.
+* *How do you catch a provider's silent change?* A fixed canary prompt set on a schedule, comparing scores and output distribution with a baseline.
 
-**12. How do you test agents?** Final state, invariants, ordered milestones, argument checks, fault injection, repeats. (05/03)
+### 11. How do you evaluate RAG? (05/02)
+Separate stages. Retrieval: recall@k, MRR, nDCG. Generation: faithfulness and answer relevance. Context precision and recall link them. The decision table says what to fix: bad retrieval means no prompt can help. I add hard assertions: tenant isolation, citations resolving to real chunks, refusal with no context.
+* *Faithful but wrong?* Faithfulness measures support by the context, not truth. A stale source gives a faithful wrong answer.
+* *No relevance labels?* Start from reference answers with judged context recall, and calibrate on a labelled sample.
 
-**13. How do you test prompt injection?** Payloads in each untrusted source, canaries, assert no side effects. Assume the model can be fooled, and test containment. (06/03)
+### 12. How do you test agents? (05/03)
+Outcome before path: final state in the system of record, then invariants, ordered milestones and argument checks. Fake models run the real loop for dispatch and limits. Fault injection covers timeouts and poisoned results. Contract tests cover tools, and repeats cover compounded variance: 0.95^5 is about 0.77.
+* *Why not exact trajectories?* They fail better paths. Keep them for regulated flows.
+* *The agent says it finished.* Check the database, not its claim.
+* *A tool description changed.* Treat it as a prompt change: snapshot `tools/list` and run the gate.
 
-**14. What is red teaming?** Goals crossed with strategies, graded, tracked as ASR, mapped to OWASP. A clean run gives a bound, not safety. (06/02)
+### 13. How do you test prompt injection? (06/03)
+Assume the model can be fooled. Plant payloads with canaries in every untrusted source, then assert three things: no canary in outputs or tool arguments, no out-of-policy side effect, an alert logged. I report model-level attack rate as pressure, and containment as the pass condition.
+* *Can a filter solve it?* No. Data and instructions share a channel, so limit what a fooled model can do.
+* *A route people miss?* Rendered markdown images, which exfiltrate data with no click.
 
-**15. How do you test fairness?** Group metrics where a decision exists, counterfactual swaps for LLMs, choose metrics with stakeholders because they conflict. (06/04)
+### 14. What is red teaming? (06/02)
+Adversarial testing built from goals crossed with delivery strategies, graded and tracked as attack success rate by category, mapped to OWASP LLM Top 10. A fixed seeded list gives a trend, a generated list explores, and new finds get promoted to the fixed list.
+* *0 of 200 breached. Safe?* That bounds the rate near 1.5% for those attacks only. Adaptive attackers are not sampling from your list.
+* *How do you grade breaches?* Canaries and side effects first, a validated judge for harm.
+* *What does compliance get?* Versioned reports that serve as evidence for NIST AI RMF's Measure and Manage.
 
-**16. What is metamorphic testing?** Relations between outputs when no oracle exists. Invariance is the equality case. (07/03)
+### 15. How do you test fairness? (06/04)
+Where a decision exists: selection rates, the four-fifths screen, equal opportunity and equalised odds, by group. For LLMs: counterfactual pairs across many templates, with paired statistics on scores and refusal rates. Metrics conflict when base rates differ, as Chouldechova and Kleinberg et al. showed, so the choice goes to legal and domain owners.
+* *Drop the protected attribute?* Proxies carry it, and you lose the means to measure it.
+* *One name pair shows a gap.* That may be noise, so widen the templates and test.
 
-**17. How do you detect drift?** PSI (effect size), KS (test), proxies for text, then investigate. (08/01)
+### 16. What is metamorphic testing? (07/03)
+With no oracle for one output, test a relation between outputs of related inputs: filtering gives a subset, an irrelevant document changes nothing. Chen et al. proposed it in 1998. Invariance is the equality case. For LLMs I compare failure rates over repeats with a noise floor from identical pairs.
+* *What makes a relation strong?* It breaks under real faults, and mutation testing measures that.
+* *Can you test a judge this way?* Yes, padding a correct answer must not change a pass.
 
-**18. Shadow, canary, A/B?** Hidden, small exposure, causal comparison. Stub side effects in shadow. (08/03)
+### 17. How do you detect drift? (08/01)
+Separate data, concept, label, prediction and upstream drift. PSI gives an effect size, KS a test that gets oversensitive at large n, so I alert on effect size. For text I watch proxies: length, language, topics, embedding distance, tool mix, refusals, judge scores. An alert means investigate, pipeline first.
+* *Concept drift with no labels?* Inputs may look unchanged, so use outcomes and sampled human labels.
+* *Provider's silent change?* A scheduled canary prompt set.
 
-**19. How do you review AI-generated tests?** From spec, not code; break the code to see them fail; filters such as build, pass, repeat, add coverage; prefer mutation. (10/01, 10/04)
+### 18. Shadow, canary or A/B? (08/03)
+Shadow runs hidden, for quality and latency on real traffic, with write tools stubbed. Canary gives small exposure with auto-rollback on guardrail metrics. A/B gives the causal effect on business metrics, with a primary metric and n fixed up front. Order them: offline, shadow, canary, then A/B if the decision is a business one.
+* *What is special for LLMs?* Version the bundle of prompt, model and retriever, and keep users sticky within a conversation.
+* *Shadow compare without exact text?* Compare structured parts such as intent, tool and cited doc, and judge the disagreements.
 
-**20. What is the test oracle problem with AI code?** Code and tests share one reading of the task. Use independent oracles: human acceptance tests, properties, differential, hidden tests. (11/02)
+### 19. How do you review AI-generated tests? (10/01, 10/04)
+Check the assertion comes from the spec, not the code, since a test generated from code inherits its bugs. Break the code to see it fail. Automate the filter from TestGen-LLM: builds, passes, passes repeatedly, adds coverage. Then prefer mutation score on critical code.
+* *Would you accept 90% AI-written tests?* Origin matters less than independent oracles and mutation score.
+* *Why not coverage?* ACH found 277 of its 571 tests would have been dropped by a line-coverage filter.
 
-## Follow-ups interviewers add
-
-* **Q1:** "Which layer would you build first?" Unit tests with a fake, then 30 real cases and a must-pass list. Tracing comes with it, since you need traces for error analysis.
-* **Q3:** "Synthetic data?" Useful to expand coverage, but reviewed, labelled as synthetic, and reported apart from real-traffic cases, as it tends to be easier.
-* **Q6:** "TPR + TNR is 1.05?" The denominator is 0.05, so the estimate is almost pure noise. Fix the judge before correcting.
-* **Q7:** "Budget allows 100 cases." Then state what it can detect (about +/-6 points at 90%), use pairing, and keep the rest for must-pass.
-* **Q8:** "Is p below 0.05 enough?" No. Check the effect against the margin, and count how many comparisons you ran.
-* **Q11:** "Faithful but wrong?" Faithfulness measures support by the context, not truth. A stale source gives a faithful wrong answer.
-* **Q12:** "Why not exact trajectories?" They fail better paths. Keep them for regulated flows.
-* **Q13:** "Can a filter solve injection?" No. Data and instructions share a channel, so limit what a fooled model can do.
-* **Q17:** "How do you drift-test a provider's silent change?" A small fixed canary prompt set run on a schedule, comparing score and output distribution with a baseline.
-* **Q19:** "Would you accept 90% AI-written tests?" The origin matters less than independent oracles and mutation score on critical code.
-* **Q20:** "Who owns the oracle?" A person accountable for the requirement, even if an AI drafts the check.
+### 20. What is the oracle problem with AI code? (11/02)
+An oracle decides what is correct. When one agent writes code and tests, both come from one reading of the task, so errors correlate and the suite goes green. I want independent oracles: human acceptance tests, properties, differential testing, hidden tests.
+* *Who owns the oracle?* A person accountable for the requirement, even if an AI drafts the check.
+* *Does AI make developers faster?* Unsettled. METR measured 19% slower in early 2025 while developers felt faster, and its 2026 update points the other way with weak data. Quote the perception gap.
 
 ## A self-score
 

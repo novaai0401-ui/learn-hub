@@ -8,7 +8,9 @@ objectives:
   - Compose solvers
 ---
 
-## Inspect (UK AI Security Institute)
+> **Status:** Inspect is established in safety evaluation. Giskard v3 is newer and PyPI still classes it Beta, so treat it as emerging.
+
+## Inspect (UK AI Security Institute and Meridian Labs)
 
 ```python
 from inspect_ai import Task, task
@@ -30,11 +32,27 @@ def simpleqa():
 inspect eval simpleqa.py --model openai/gpt-5
 ```
 
-Its model separates a **dataset**, a chain of **solvers** (prompt shaping, generation, critique, tools), and **scorers**. Its strength is rigorous evaluation: running agents with tools in sandboxes, logs, and a log viewer.
+Its model separates a **dataset**, a chain of **solvers** (prompt shaping, generation, critique, tools), and **scorers**. Its strength is rigorous evaluation: running agents with tools in sandboxes (Docker, Kubernetes and others through an extension API), logs, and a log viewer. Model ids take the form `provider/model`.
 
 ## Giskard
 
-Current open-source docs centre on **Checks** and **Scan**. Note older blog posts show the v2 `giskard.scan(model)` style, so check what you are reading.
+Giskard v3 (3.0.1 at the time of checking, Python 3.12+) splits into **Checks** and **Scan**. Older blog posts show the v2 `giskard.scan(model)` style. v2 is no longer maintained, and its automatic tabular scan is not planned for v3, so check what you are reading.
+
+```bash
+pip install giskard             # includes giskard-checks
+pip install "giskard[scan]"     # adds the vulnerability scan
+pip install "giskard[openai]"   # provider SDK for LLM judges and generators
+```
+
+```python
+from giskard.scan import vulnerability_scan
+
+await vulnerability_scan(
+    target=my_agent,            # async callable: str -> str
+    description="A customer support chatbot for an e-commerce platform.",
+    languages=["en"],
+)
+```
 
 ```python
 import asyncio
@@ -155,4 +173,4 @@ print(run_chain([add("a"), add("b")], {"log": []})["log"])
 > It selects a value from the trace with a JSONPath-like key, such as the last output.
 
 **Q: How do you handle outdated tutorials?**
-> Check the package version and the official docs. Eval tooling changes quickly, as Giskard's move from `scan(model)` to Checks shows.
+> Check the package version and the official docs. Eval tooling changes quickly: Giskard v3 replaced the v2 `scan(model)` LLM scan with `vulnerability_scan(target=...)`, and dropped the tabular scan.

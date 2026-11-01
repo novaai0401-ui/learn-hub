@@ -40,9 +40,9 @@ Each new track has a researched checklist in `audit/topics/<track>.md` and an au
 | Clean code principles (`clean-code`) | 42 | 52 | 25/25 | 17/17 | 20/20 | 11/11 | 2 |
 | UX design (`ux-design`) | 49 | 60 | 28/28 | 18/18 | 20/20 | 18/18 | 2 |
 | Deployment design principles (`deployment-design`) | 42 | 69 | 20/20 | 30/30 | 20/20 | 20/20 | 2 |
-| Testing fundamentals, TDD and BDD (`testing-fundamentals`) | 50 | 58 | 25/25 | 16/16 | 20/20 | 11/11 | self-audit |
-| Front-end and automation testing (`testing-automation`) | 51 | 55 | 35/35 | 15/15 | 20/20 | 19/19 | self-audit |
-| AI 9: Testing AI and AI-assisted testing (`testing-ai`) | 45 | 45 | 32/32 | 12/12 | 20/20 | 11/11 | self-audit |
+| Testing fundamentals, TDD and BDD (`testing-fundamentals`) | 54 | 62 | 27/27 | 20/20 | 23/23 | 15/15 | 2 |
+| Front-end and automation testing (`testing-automation`) | 51 | 57 | 37/37 | 22/22 | 20/20 | 21/21 | 2 |
+| AI 9: Testing AI and AI-assisted testing (`testing-ai`) | 46 | 71 | 34/34 | 16/16 | 20/20 | 15/15 | 2 |
 | Bash & shell scripting (`bash`) | 49 | 52 | 31/31 | 18/18 | 20/20 | 20/20 | 2 |
 | PowerShell scripting (`powershell`) | 45 | 84 | 34/34 | 15/15 | 20/20 | 27/27 | 2 |
 | Git & GitHub (`git-github`) | 50 | 59 | 32/32 | 21/21 | 20/20 | 31/31 | 2 |

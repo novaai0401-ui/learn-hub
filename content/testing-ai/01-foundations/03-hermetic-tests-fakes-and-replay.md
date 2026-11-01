@@ -116,6 +116,43 @@ Dear user
 caught: unexpected prompt
 ```
 
+## Exercise: normalised cassette key
+
+```python exercise id=key
+# Build a key: JSON with sorted keys, leaving out anything in VOLATILE.
+import json
+VOLATILE = {"request_id", "timestamp"}
+
+def key(req):
+    return ""  # TODO
+
+a = {"model": "m1", "prompt": "hi", "request_id": "r1"}
+b = {"request_id": "r2", "prompt": "hi", "model": "m1"}
+c = {"model": "m2", "prompt": "hi", "request_id": "r1"}
+print(key(a) == key(b))
+print(key(a) == key(c))
+print(key({"model": "m", "timestamp": 5}))
+```
+```python solution id=key
+import json
+VOLATILE = {"request_id", "timestamp"}
+
+def key(req):
+    return json.dumps({k: v for k, v in req.items() if k not in VOLATILE}, sort_keys=True)
+
+a = {"model": "m1", "prompt": "hi", "request_id": "r1"}
+b = {"request_id": "r2", "prompt": "hi", "model": "m1"}
+c = {"model": "m2", "prompt": "hi", "request_id": "r1"}
+print(key(a) == key(b))
+print(key(a) == key(c))
+print(key({"model": "m", "timestamp": 5}))
+```
+```text expect id=key
+True
+False
+{"model": "m"}
+```
+
 ## Interview check
 
 **Q: What should a fake LLM test, and what must it not claim to test?**

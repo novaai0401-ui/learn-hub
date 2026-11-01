@@ -7,7 +7,7 @@ objectives:
   - Write slice and sanity tests for a model
 ---
 
-Breck et al., "The ML Test Score" (2017), scores production readiness in four areas: **features and data**, **model development**, **infrastructure**, and **monitoring**. Each test earns a half point if run manually and a full point if automated, and the final score is the minimum across the areas, so no area can be neglected.
+Breck et al., "The ML Test Score" (IEEE Big Data 2017), scores production readiness with 28 tests in four areas: **features and data**, **model development**, **infrastructure**, and **monitoring**. Each test earns a half point if run manually and a full point if automated, and the final score is the minimum across the areas, so no area can be neglected.
 
 Sculley et al., "Hidden Technical Debt in Machine Learning Systems" (2015), explains why: the model is a small part of the system.
 
@@ -65,6 +65,36 @@ print(ml_score({"data": ["auto"], "model": ["auto"], "infra": ["auto"], "monitor
 ```text expect id=score
 0.5
 0
+```
+
+## Exercise: find the weak slice
+
+```python exercise id=slices
+# rows: (slice, correct 0/1). Return sorted slices with at least min_n rows whose accuracy
+# is more than gap below the overall accuracy.
+def weak(rows, gap=0.1, min_n=5):
+    return []  # TODO
+
+rows = [("a", 1)] * 9 + [("a", 0)] + [("b", 1)] * 3 + [("b", 0)] * 7 + [("c", 0)] * 2
+print(weak(rows))
+print(weak(rows, min_n=2))
+```
+```python solution id=slices
+def weak(rows, gap=0.1, min_n=5):
+    overall = sum(c for _, c in rows) / len(rows)
+    by = {}
+    for s, c in rows:
+        by.setdefault(s, []).append(c)
+    return sorted(s for s, v in by.items()
+                  if len(v) >= min_n and sum(v) / len(v) < overall - gap)
+
+rows = [("a", 1)] * 9 + [("a", 0)] + [("b", 1)] * 3 + [("b", 0)] * 7 + [("c", 0)] * 2
+print(weak(rows))
+print(weak(rows, min_n=2))
+```
+```text expect id=slices
+['b']
+['b', 'c']
 ```
 
 ## Interview check

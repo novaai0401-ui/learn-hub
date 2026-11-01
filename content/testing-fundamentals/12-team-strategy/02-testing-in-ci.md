@@ -24,17 +24,21 @@ Cheapest and most likely failure first. Keep PR feedback short: past about ten m
 # GitHub Actions: shard with Vitest
 jobs:
   test:
+    runs-on: ubuntu-latest
     strategy:
       matrix: { shard: [1, 2, 3, 4] }
     steps:
       - uses: actions/checkout@v4
       - run: npm ci
-      - run: npx vitest run --shard=${{ matrix.shard }}/4 --reporter=junit
+      - run: npx vitest run --shard=${{ matrix.shard }}/4 --reporter=blob
+      - uses: actions/upload-artifact@v4
+        with: { name: "blob-${{ matrix.shard }}", path: .vitest/, include-hidden-files: true }
+  # a final job downloads every artifact into .vitest/ and runs: npx vitest run --merge-reports
 ```
 
 ## Sharding
 
-Splitting by file count gives uneven jobs. Split by recorded duration, greedy, longest first.
+Vitest's `--shard` splits test *files* into equal counts, not test cases and not by duration, so jobs can be uneven; the blob reporter and `--merge-reports` rebuild one report. Where your CI supports it, split by recorded duration, greedy, longest first.
 
 ```typescript run
 function shard(tests: [string, number][], n: number) {

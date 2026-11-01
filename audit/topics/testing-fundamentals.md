@@ -63,7 +63,7 @@ Status legend: Covered = real explanation plus a runnable example or exercise. L
 | 16 | Shift-left, shift-right, canary, chaos | 12/04 | Covered |
 
 ## Top 20 interview questions
-All 20 are answered in 13/01, with depth in the lessons above: pyramid validity; unit vs integration vs e2e; five doubles; harmful mocking; classicist vs mockist; TDD and red; outside-in vs inside-out; when TDD fails; BDD vs TDD; good Gherkin; BDD anti-patterns; 100% coverage; mutation testing; flaky tests; design techniques; property-based testing; test data; CI speed; quality measurement; strategy for a new product (13/04). Status: 20 of 20 Covered.
+Answers and follow-ups are in 13/01; the per-question table is in `audit/tracks/testing-fundamentals.md`. Items 21 to 23 are auditor additions.
 
 ## Hands-on tasks
 | # | Task | Lesson | Status |
@@ -79,3 +79,21 @@ All 20 are answered in 13/01, with depth in the lessons above: pyramid validity;
 | 9 | Flake detector | 11/02 | Covered |
 | 10 | Roman numerals and bowling katas | 06/03, 06/04 | Covered |
 | 11 | Strategy design round | 13/04 | Covered |
+
+## Auditor additions
+
+Independent audit, 2026-11-02. Sources: Pact docs and pact-js consumer guide (docs.pact.io, github.com/pact-foundation/pact-js), Grafana k6 test types (grafana.com/docs/k6/latest/testing-guides/test-types/), cucumber-jvm engine README, qaskills.sh QA lead questions 2026, softwaretestpilot.com senior SDET questions, startup.jobs senior automation questions.
+
+| Area | Item | Lesson | Status |
+|---|---|---|---|
+| Core 26 | Testing async code, deterministic races, idempotency | 04/06 | Covered |
+| Core 27 | Performance types, percentiles, security and accessibility layers | 02/05 | Covered |
+| Senior 17 | Pact loop: provider states, broker, can-i-deploy, pending, WIP, bi-directional | 02/04 | Covered |
+| Senior 18 | Coordinated omission and load model | 02/05 | Covered |
+| Senior 19 | AI-generated tests: failure modes and gates | 12/05 | Covered |
+| Senior 20 | Parallel BDD: strategies and exclusive resources | 09/02 | Covered |
+| Top 21 to 23 | Contracts, performance planning, AI tests | 13/01 | Covered |
+| Hands-on 12 | can-i-deploy matrix check | 02/04 | Covered |
+| Hands-on 13 | Nearest-rank percentile | 02/05 | Covered |
+| Hands-on 14 | Serialise a lost update | 04/06 | Covered |
+| Hands-on 15 | Flag test-weakening commits | 12/05 | Covered |

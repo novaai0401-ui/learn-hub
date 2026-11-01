@@ -20,7 +20,7 @@ In Node, it patches the request modules (`fetch`, `http`, `XMLHttpRequest`). In 
 ## Setup (MSW 3, verified in `workbench/testing-lab`)
 
 ```bash
-npm install -D msw     # 3.x needs Node 22+
+npm install -D msw     # the 3.x package declares node >=22.12
 ```
 
 ```ts
@@ -69,6 +69,10 @@ server.use(http.get("*/api/todos", () => new HttpResponse(null, { status: 500 })
 | `onUnhandledRequest` | `onUnhandledFrame`; also covers WebSockets |
 | `graphql.query(...)` | `const api = graphql.link(url); api.query(...)` |
 | `worker.stop()` sync | Returns a promise, so await it |
+| `import { delay } from "msw"` | `import { delay } from "msw/utils/delay"` |
+| `onUnhandledRequest(request, print)` callback | `onUnhandledFrame({ frame, defaults })`; narrow the frame type before reading it |
+| WebSocket `connection` event | `websocket:connection` |
+| `handleRequest()` | `getResponse(handlers, request)` |
 
 The training-data answer of `onUnhandledRequest` is stale on MSW 3. Interviewers on an older codebase will still use it.
 

@@ -17,7 +17,7 @@ in the test's parameters and is set up on demand, then torn down after `use`.
 import { test as base, expect } from "@playwright/test";
 import { TodoPage } from "./todo-page";
 
-type Fx = { todoPage: TodoPage; account: { email: string } };
+type Fx = { todoPage: TodoPage; account: { email: string }; failOnPageError: void };
 type WorkerFx = { apiToken: string };
 
 export const test = base.extend<Fx, WorkerFx>({
@@ -39,7 +39,7 @@ export const test = base.extend<Fx, WorkerFx>({
   },
 
   // auto fixture: runs for every test without being named
-  failOnConsoleError: [async ({ page }, use) => {
+  failOnPageError: [async ({ page }, use) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await use();
@@ -54,9 +54,12 @@ export const test = base.extend<Fx, WorkerFx>({
 
 ```ts
 export class TodoPage {
-  readonly input = this.page.getByLabel("New todo");
-  readonly items = this.page.getByRole("listitem");
-  constructor(private page: Page) {}
+  readonly input: Locator;
+  readonly items: Locator;
+  constructor(private page: Page) {
+    this.input = page.getByLabel("New todo");
+    this.items = page.getByRole("listitem");
+  }
   goto() { return this.page.goto("/"); }
   async add(title: string) {
     await this.input.fill(title);
@@ -64,6 +67,8 @@ export class TodoPage {
   }
 }
 ```
+
+Assign locators in the constructor. A field initialiser that reads `this.page` is an error (TS2729) under modern targets, because class fields initialise before a parameter property is set.
 
 Keep assertions in tests rather than in page objects, keep them free of branching logic, and model *user capabilities*, not every
 element.

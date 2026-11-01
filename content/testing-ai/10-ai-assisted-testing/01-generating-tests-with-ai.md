@@ -8,6 +8,8 @@ objectives:
   - Build a filter such as TestGen-LLM's
 ---
 
+> **Status: established** with human review. Fully unreviewed generation is not.
+
 ## Established: useful, with review
 
 Models write tests quickly, especially for boilerplate and edge-case lists. The risks are specific:
@@ -46,7 +48,7 @@ for t in (test_from_code, test_from_spec):
 
 ## An automated filter
 
-Meta's TestGen-LLM (Alshahwan et al., FSE 2024) reports a useful design: keep a generated test only if it **builds, passes, passes repeatedly (not flaky), and adds coverage**. The filter gives guarantees that the LLM does not. Humans then review the survivors.
+Meta's TestGen-LLM (Alshahwan et al., FSE 2024) reports a useful design: keep a generated test only if it **builds, passes, passes repeatedly (not flaky), and adds coverage**. The filter gives guarantees that the LLM does not. Humans then review the survivors. The funnel shows why the filter matters: in the Reels and Stories evaluation 75% of candidates built, 57% passed reliably and 25% raised coverage. In test-a-thons it improved 11.5% of the classes it ran on, and engineers accepted 73% of its recommendations. One company, so strong evidence for the design, not a general rate.
 
 Review checklist:
 

@@ -82,6 +82,29 @@ print(esc)
 ['b', 'd']
 ```
 
+## Exercise: separate edge from position pull
+
+```python exercise id=counter
+# first: rate X wins when shown first. second: rate X wins when shown second.
+# edge is their mean. pull is half their difference. Return both rounded to 4.
+def analyse(first, second):
+    return 0.0, 0.0  # TODO
+
+print(analyse(0.8, 0.3))
+print(analyse(0.5, 0.5))
+```
+```python solution id=counter
+def analyse(first, second):
+    return round((first + second) / 2, 4), round((first - second) / 2, 4)
+
+print(analyse(0.8, 0.3))
+print(analyse(0.5, 0.5))
+```
+```text expect id=counter
+(0.55, 0.25)
+(0.5, 0.0)
+```
+
 ## Interview check
 
 **Q: What biases do LLM judges have?**

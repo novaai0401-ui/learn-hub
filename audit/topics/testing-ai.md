@@ -108,3 +108,20 @@ All 20 are answered in 12/01, with depth in the cited lessons and follow-ups the
 | 9 | Mutation tester | 10/04 (run, `mut`) |
 | 10 | Self-healer and triage | 10/03 (run, `triage`) |
 | 11 | Design an eval pipeline | 12/03 (`design`) |
+
+## Auditor additions (2026-11-02)
+
+Checked against the eval-engineering interview guide (https://www.techinterview.org/post/3233475313/interviewing-ai-eval-engineering-roles-2026/), the ML evaluation question bank (https://vionwinnie.github.io/engineering/ml-evaluation-engineer-question-bank/), Kore1's LLM list (already above), Machalica et al. "Predictive Test Selection" (https://arxiv.org/abs/1810.05286), and tool docs.
+
+| # | Area | Item | Lesson | Status |
+|---|---|---|---|---|
+| Core 33 | core | Human labelling process: guide, double labelling, adjudication, vendor audits | 03/01 | Covered |
+| Core 34 | core | Importance weighting of targeted samples (Horvitz-Thompson) | 08/02 (`ht`) | Covered |
+| Senior 13 | senior | Predictive test selection, test impact analysis, flake triage | 10/05 (new) | Covered |
+| Senior 14 | senior | Tool contract tests, `tools/list` snapshots, MCP Inspector | 05/03 (`contract`) | Covered |
+| Senior 15 | senior | Peeking measured; group sequential and always-valid methods | 04/04 (`peek`) | Covered |
+| Senior 16 | senior | Tests as governance evidence: NIST AI RMF, ISO/IEC 42001, EU AI Act | 06/02 | Covered |
+| Hands-on 12 | hands-on | Normalised cassette key | 01/03 (`key`) | Covered |
+| Hands-on 13 | hands-on | Tool schema contract test | 05/03 (`contract`) | Covered |
+| Hands-on 14 | hands-on | Budgeted test selection and flake detection | 10/05 (`select`, `flake`) | Covered |
+| Hands-on 15 | hands-on | Reweight a targeted online sample | 08/02 (`ht`) | Covered |

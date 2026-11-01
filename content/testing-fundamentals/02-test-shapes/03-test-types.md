@@ -27,21 +27,22 @@ objectives:
 
 ## Non-functional types
 
-Performance (load, stress, soak, spike), security (SAST, DAST, dependency scan), accessibility (axe plus manual screen reader passes), compatibility, resilience (chaos), usability.
+Performance (load, stress, soak, spike), security (SAST, DAST, dependency scan), accessibility (axe plus manual screen reader passes), compatibility, resilience (chaos), usability. See [non-functional testing](/learn/testing-fundamentals/02-test-shapes/05-non-functional).
 
 ## Consumer-driven contracts
 
 A consumer writes tests for the data it needs against a mock provider. That produces a contract file (with Pact, a "pact"). The provider replays the file against its real implementation in its own pipeline. Neither side has to deploy together.
 
 ```typescript
-// Pact JS consumer test, abridged
-const pact = new PactV3({ consumer: "web", provider: "orders" });
-pact.addInteraction({
-  states: [{ description: "order 1 exists" }],
-  uponReceiving: "get order",
-  withRequest: { method: "GET", path: "/orders/1" },
-  willRespondWith: { status: 200, body: { id: 1, total: like(10) } },
-});
+// Pact JS consumer test, abridged (`Pact` is the V4 interface)
+const provider = new Pact({ consumer: "web", provider: "orders" });
+await provider
+  .addInteraction()
+  .given("order 1 exists")
+  .uponReceiving("get order")
+  .withRequest("GET", "/orders/1")
+  .willRespondWith(200, (b) => b.jsonBody({ id: 1, total: Matchers.like(10) }))
+  .executeTest(async (mock) => fetchOrder(mock.url, 1));
 ```
 
 ```typescript run
@@ -58,7 +59,7 @@ console.log("v1:", verify(providerV1));
 console.log("v2:", verify(providerV2));
 ```
 
-Adding a field does not break the consumer. Renaming one does. That is Postel-friendly tolerance, and it is why contract tests assert only what the consumer uses.
+Adding a field does not break the consumer. Renaming one does. That is Postel-friendly tolerance, and it is why contract tests assert only what the consumer uses. [Contract testing in depth](/learn/testing-fundamentals/02-test-shapes/04-contract-testing) covers provider states, the broker and `can-i-deploy`.
 
 ## Snapshot tests: useful and dangerous
 

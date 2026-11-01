@@ -8,6 +8,8 @@ objectives:
   - Reproduce the assert model in Python
 ---
 
+> **Status: established.** Both are widely used open-source tools. Their APIs still move, so check the docs.
+
 ## promptfoo
 
 ```yaml
@@ -114,6 +116,31 @@ print(weighted([{"ok": True}, {"ok": False}], 0.7))
 ```text expect id=weight
 (0.75, True)
 (0.5, False)
+```
+
+## Exercise: the matrix report
+
+```python exercise id=matrix
+# results: {(prompt, provider, test): bool}. Return {(prompt, provider): pass rate rounded
+# to 4} with keys in sorted order.
+def report(results):
+    return {}  # TODO
+
+print(report({("p1", "a", "t1"): True, ("p1", "a", "t2"): False,
+              ("p1", "b", "t1"): True, ("p1", "b", "t2"): True}))
+```
+```python solution id=matrix
+def report(results):
+    cells = {}
+    for (p, m, _), ok in results.items():
+        cells.setdefault((p, m), []).append(ok)
+    return {k: round(sum(cells[k]) / len(cells[k]), 4) for k in sorted(cells)}
+
+print(report({("p1", "a", "t1"): True, ("p1", "a", "t2"): False,
+              ("p1", "b", "t1"): True, ("p1", "b", "t2"): True}))
+```
+```text expect id=matrix
+{('p1', 'a'): 0.5, ('p1', 'b'): 1.0}
 ```
 
 ## Interview check

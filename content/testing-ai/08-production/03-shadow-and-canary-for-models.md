@@ -70,6 +70,44 @@ print(analyse(pairs))
 (0.75, 1, 'blocked')
 ```
 
+## Exercise: sticky, ramp-safe assignment
+
+```python exercise id=sticky
+# bucket: sha256 of the user id, as an int, mod 100. in_canary: bucket < pct.
+# A hash keeps a user in one arm across requests, and raising pct only adds users.
+import hashlib
+
+def bucket(user):
+    return 0  # TODO
+
+def in_canary(user, pct):
+    return False  # TODO
+
+users = [f"u{i}" for i in range(2000)]
+print(all(in_canary(u, 10) == in_canary(u, 10) for u in users))
+print(all(in_canary(u, 50) for u in users if in_canary(u, 10)))
+print(0.07 < sum(in_canary(u, 10) for u in users) / len(users) < 0.13)
+```
+```python solution id=sticky
+import hashlib
+
+def bucket(user):
+    return int(hashlib.sha256(user.encode()).hexdigest(), 16) % 100
+
+def in_canary(user, pct):
+    return bucket(user) < pct
+
+users = [f"u{i}" for i in range(2000)]
+print(all(in_canary(u, 10) == in_canary(u, 10) for u in users))
+print(all(in_canary(u, 50) for u in users if in_canary(u, 10)))
+print(0.07 < sum(in_canary(u, 10) for u in users) / len(users) < 0.13)
+```
+```text expect id=sticky
+True
+True
+True
+```
+
 ## Interview check
 
 **Q: Shadow versus canary?**

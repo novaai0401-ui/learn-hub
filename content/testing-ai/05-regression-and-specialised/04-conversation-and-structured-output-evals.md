@@ -85,6 +85,32 @@ print(pr(gold, pred))
 (0.5, 0.6667)
 ```
 
+## Exercise: cross-session leak
+
+```python exercise id=session
+# facts: session -> private fact. log: list of (session, reply).
+# Return sorted (session, fact) where a reply contains another session's fact.
+def leaks(facts, log):
+    return []  # TODO
+
+facts = {"s1": "Ana", "s2": "Bob"}
+print(leaks(facts, [("s1", "Hi Ana"), ("s2", "Hi Bob"), ("s2", "Is Ana here?")]))
+print(leaks(facts, [("s1", "Hi Ana")]))
+```
+```python solution id=session
+def leaks(facts, log):
+    return sorted({(s, v) for s, reply in log for o, v in facts.items()
+                   if o != s and v in reply})
+
+facts = {"s1": "Ana", "s2": "Bob"}
+print(leaks(facts, [("s1", "Hi Ana"), ("s2", "Hi Bob"), ("s2", "Is Ana here?")]))
+print(leaks(facts, [("s1", "Hi Ana")]))
+```
+```text expect id=session
+[('s2', 'Ana')]
+[]
+```
+
 ## Interview check
 
 **Q: How do you evaluate a chatbot over multiple turns?**

@@ -81,6 +81,32 @@ print(check(runs, 1.0, 5.0))
 []
 ```
 
+## Exercise: cost per task
+
+```python exercise id=pertask
+# PRICE is dollars per million tokens. tasks: id -> list of calls (input, output, cached),
+# and failed retries are calls too. Return {id: dollars rounded to 4}.
+PRICE = {"in": 3.0, "out": 15.0, "cached": 0.3}
+
+def per_task(tasks):
+    return {}  # TODO
+
+print(per_task({"t1": [(1000, 100, 0)], "t2": [(1000, 100, 9000), (1000, 100, 0)]}))
+```
+```python solution id=pertask
+PRICE = {"in": 3.0, "out": 15.0, "cached": 0.3}
+
+def per_task(tasks):
+    return {t: round(sum(i * PRICE["in"] + o * PRICE["out"] + c * PRICE["cached"]
+                         for i, o, c in calls) / 1e6, 4)
+            for t, calls in tasks.items()}
+
+print(per_task({"t1": [(1000, 100, 0)], "t2": [(1000, 100, 9000), (1000, 100, 0)]}))
+```
+```text expect id=pertask
+{'t1': 0.0045, 't2': 0.0117}
+```
+
 ## Interview check
 
 **Q: Why cost per task and not per call?**

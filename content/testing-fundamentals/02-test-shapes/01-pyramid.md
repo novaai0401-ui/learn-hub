@@ -37,7 +37,7 @@ console.log("ice cream ", time(100, 200, 700), "s");
 - **Medium**: one machine; localhost network allowed.
 - **Large**: multiple machines.
 
-Scope (how much code is validated) is a separate axis. A size definition is enforceable by tooling, and it correlates with flakiness: Google's 2017 Testing Blog post reported about 0.5% of small, 1.6% of medium and 14% of large tests flaky over a week.
+Scope (how much code is validated) is a separate axis. A size definition is enforceable by tooling, and it correlates with flakiness: Google's 2017 Testing Blog post (Listfield) reported 0.5% of small, 1.6% of medium and 14% of large tests flaky over a week. The same post found binary size and RAM use track flakiness well, and that tools such as WebDriver look flakier mostly because those tests are larger.
 
 ## Where the pyramid is weak
 

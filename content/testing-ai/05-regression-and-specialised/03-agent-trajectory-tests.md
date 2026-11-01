@@ -49,7 +49,20 @@ print(check(bad, **rules))
 
 A scripted model feeds tool calls into your real loop, so tool dispatch, error paths and loop limits run with no model. Also inject tool failures (timeouts, empty results, a tool result carrying injected text) and assert recovery. Agents multiply variance: if each of 5 steps works 95% of the time, the run works about 77% of the time, so repeat runs and report pass rate and step-count spread.
 
-Real tooling: DeepEval's agent metrics (`TaskCompletionMetric`), LangSmith's `agentevals`, Inspect's solver and tool model. See 09.
+Real tooling: DeepEval's agent metrics (`TaskCompletionMetric`, which reads the full trace, so it needs `@observe` tracing and not a plain `LLMTestCase`), LangSmith's `agentevals`, Inspect's solver and tool model. See 09.
+
+## Testing tool contracts and MCP servers
+
+A tool's schema and description are an interface the model reads, so changing them can change behaviour with no change to prompts.
+
+* **Contract test:** call the tool directly, with valid and invalid arguments, and assert on the result. No model is needed.
+* **Snapshot `tools/list`:** diff names, schemas and descriptions in CI. A changed description goes through the eval gate, and it is also an injection surface (06/03).
+* **Errors:** an MCP tool's execution failure comes back as a result with `isError: true`, so the model can react; a protocol failure is a JSON-RPC error. Test both paths.
+* **Debug by hand** with the official MCP Inspector:
+
+```bash
+npx @modelcontextprotocol/inspector node build/index.js
+```
 
 ## Exercise: argument checks
 
@@ -91,6 +104,49 @@ print(arg_recall(exp, tr3))
 1.0
 0.5
 0.0
+```
+
+## Exercise: schema contract test
+
+```python exercise id=contract
+# A small JSON-Schema subset: required, properties.<name>.type (integer or string), and
+# additionalProperties False. Return sorted errors: missing:<k>, type:<k>, unknown:<k>.
+SCHEMA = {"required": ["order"],
+          "properties": {"order": {"type": "integer"}, "note": {"type": "string"}},
+          "additionalProperties": False}
+
+def validate(schema, args):
+    return []  # TODO
+
+print(validate(SCHEMA, {"order": 7}))
+print(validate(SCHEMA, {"note": 3}))
+print(validate(SCHEMA, {"order": "7", "x": 1}))
+```
+```python solution id=contract
+SCHEMA = {"required": ["order"],
+          "properties": {"order": {"type": "integer"}, "note": {"type": "string"}},
+          "additionalProperties": False}
+
+def validate(schema, args):
+    types = {"integer": int, "string": str}
+    props = schema["properties"]
+    errs = [f"missing:{k}" for k in schema["required"] if k not in args]
+    for k, v in args.items():
+        if k not in props:
+            if schema.get("additionalProperties") is False:
+                errs.append(f"unknown:{k}")
+        elif not isinstance(v, types[props[k]["type"]]):
+            errs.append(f"type:{k}")
+    return sorted(errs)
+
+print(validate(SCHEMA, {"order": 7}))
+print(validate(SCHEMA, {"note": 3}))
+print(validate(SCHEMA, {"order": "7", "x": 1}))
+```
+```text expect id=contract
+[]
+['missing:order', 'type:note']
+['type:order', 'unknown:x']
 ```
 
 ## Interview check

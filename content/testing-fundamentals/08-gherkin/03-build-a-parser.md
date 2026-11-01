@@ -102,17 +102,14 @@ console.log(JSON.stringify(cells("| a\\|b | c |")));
 ```
 
 ```text expect id=cells
-[
-  "a|b",
-  "c"
-]
+["a|b","c"]
 ```
 
 ```typescript solution id=cells
 function cells(line: string): string[] {
   return line.slice(1, -1).split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, "|"));
 }
-console.log(JSON.stringify(cells("| a\\|b | c |"), null, 2));
+console.log(JSON.stringify(cells("| a\\|b | c |")));
 ```
 
 ## Interview check

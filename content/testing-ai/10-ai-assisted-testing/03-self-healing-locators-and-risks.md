@@ -8,6 +8,8 @@ objectives:
   - Set policy for heals
 ---
 
+> **Status:** attribute-based healing is an established product category with contested value. Agentic healing is emerging.
+
 When a locator breaks, a healer tries to find the most similar element from stored attributes and continues. Tools such as Healenium (open source), and many commercial platforms, work this way; Playwright's healer works at the test-code level.
 
 ```python run

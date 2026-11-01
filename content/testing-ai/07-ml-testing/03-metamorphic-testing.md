@@ -10,7 +10,7 @@ objectives:
 
 ## The oracle problem
 
-If you cannot say what the right output is, you can often still say how outputs must **relate**. sin(x) is hard to check, yet sin(x) = sin(π - x) always. T.Y. Chen introduced metamorphic testing in 1998 for this situation. A metamorphic relation (MR) maps a source input to a follow-up input and predicts the relation between the outputs.
+If you cannot say what the right output is, you can often still say how outputs must **relate**. sin(x) is hard to check, yet sin(x) = sin(π - x) always. Chen, Cheung and Yiu introduced metamorphic testing in a 1998 technical report (HKUST-CS98-01) for this situation. A metamorphic relation (MR) maps a source input to a follow-up input and predicts the relation between the outputs.
 
 | System | Transform | Relation |
 |---|---|---|
@@ -44,12 +44,12 @@ print("MR2", set(search(q, k=4, filt=lambda i: i != "d1")) <= set(allr))
 # MR3: adding an unrelated doc must not change the top results
 more = dict(DOCS, d5="cat pictures gallery")
 print("MR3", search(q, docs=more) == base)
-# MR4: a stronger match must rank first
+# MR4: a doc repeating every query term must rank first
 more2 = dict(DOCS, d6="refund days refund days")
-print("MR4", search(q, docs=more2)[0] == "d1", "(ties broken by id)")
+print("MR4", search(q, docs=more2)[0] == "d6")
 ```
 
-MR4 prints True, yet a better scorer would rank d6 above or level with d1 on term frequency. This overlap scorer ignores repeats, so the relation you pick has to reflect your actual spec. MRs catch only what they state.
+MR4 prints False: d6 ties d1 on word overlap, because this scorer ignores repeats, and the tie goes to the lower id. Is that a bug? Only if your spec wants term frequency to count, so the relation has to reflect your actual spec. MRs catch only what they state.
 
 ## For LLMs
 

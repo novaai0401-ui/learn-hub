@@ -81,6 +81,34 @@ False
 True
 ```
 
+## Exercise: exact bound versus rule of three
+
+```python exercise id=rule
+# Exact 95% upper bound with zero failures solves (1-p)^n = 0.05.
+# Return (exact, 3/n), both rounded to 4.
+def bounds(n):
+    return 0.0, 0.0  # TODO
+
+print(bounds(20))
+print(bounds(100))
+print(bounds(1000))
+```
+```python solution id=rule
+def bounds(n):
+    return round(1 - 0.05 ** (1 / n), 4), round(3 / n, 4)
+
+print(bounds(20))
+print(bounds(100))
+print(bounds(1000))
+```
+```text expect id=rule
+(0.1391, 0.15)
+(0.0295, 0.03)
+(0.003, 0.003)
+```
+
+The approximation is slightly conservative, and it only gets tight as n grows.
+
 ## Interview check
 
 **Q: Why not use the normal approximation?**

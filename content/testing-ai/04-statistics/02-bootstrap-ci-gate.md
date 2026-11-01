@@ -108,6 +108,45 @@ True
 0.5 1.0
 ```
 
+## Exercise: paired versus unpaired
+
+```python exercise id=paired
+# Return the width of a 95% percentile bootstrap CI for mean(b) - mean(a).
+# paired=True resamples one index array for both. paired=False draws separate indices.
+import numpy as np
+
+def width(a, b, paired, B=2000, seed=0):
+    return 0.0  # TODO
+
+a = np.array([0] * 30 + [1] * 10 + [1] * 120 + [0] * 40, float)
+b = np.array([1] * 30 + [0] * 10 + [1] * 120 + [0] * 40, float)
+print(round(float((b - a).mean()), 3))
+print(width(a, b, True) < width(a, b, False))
+print(width(a, b, False) / width(a, b, True) > 1.5)
+```
+```python solution id=paired
+import numpy as np
+
+def width(a, b, paired, B=2000, seed=0):
+    r = np.random.default_rng(seed)
+    n = len(a)
+    i = r.integers(0, n, (B, n))
+    j = i if paired else r.integers(0, n, (B, n))
+    lo, hi = np.percentile(b[j].mean(axis=1) - a[i].mean(axis=1), [2.5, 97.5])
+    return float(hi - lo)
+
+a = np.array([0] * 30 + [1] * 10 + [1] * 120 + [0] * 40, float)
+b = np.array([1] * 30 + [0] * 10 + [1] * 120 + [0] * 40, float)
+print(round(float((b - a).mean()), 3))
+print(width(a, b, True) < width(a, b, False))
+print(width(a, b, False) / width(a, b, True) > 1.5)
+```
+```text expect id=paired
+0.1
+True
+True
+```
+
 ## Interview check
 
 **Q: Why a bootstrap and not a formula?**

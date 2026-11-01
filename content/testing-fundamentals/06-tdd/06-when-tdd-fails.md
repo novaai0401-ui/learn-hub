@@ -26,7 +26,7 @@ objectives:
 
 ## Evidence
 
-Results are mixed, so stay measured. An IBM and Microsoft case study (Nagappan et al., 2008) saw a 40 to 90% lower pre-release defect density, with 15 to 35% more initial development time. Controlled experiments and replications (for example Fucci et al., 2017) found little effect attributable to test-first as such, and suggest granularity and steady rhythm matter more than ordering. Selection effects are strong.
+Results are mixed, so stay measured. A case study of three Microsoft teams and one IBM team (Nagappan et al., *Empirical Software Engineering*, 2008) saw 40 to 90% lower pre-release defect density than similar projects, with 15 to 35% more initial development time. The time figure was a subjective estimate, and defect density also depends on how hard people tested. Fucci et al. (IEEE TSE, 2017; 82 data points from 39 professionals) found sequencing, test-first against test-last, had no important effect; fine-grained, steady cycles appear to matter instead. Selection effects are strong.
 
 ```typescript run
 // Break-even: extra upfront time against rework avoided (illustrative numbers only).

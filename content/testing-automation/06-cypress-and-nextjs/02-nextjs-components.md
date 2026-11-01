@@ -68,6 +68,21 @@ export default async function Page() {
 
 Run end-to-end tests against `next build && next start`, because `next dev` behaves differently in caching and compilation.
 
+A hydration check also works below the browser for a plain React component. Render to a string, put that in a container, then hydrate. RTL has this built in:
+
+```tsx
+import { renderToString } from "react-dom/server";
+
+const container = document.createElement("div");
+document.body.append(container);
+container.innerHTML = renderToString(<Price />);
+const onError = vi.spyOn(console, "error");
+render(<Price />, { container, hydrate: true });
+expect(onError).not.toHaveBeenCalled();
+```
+
+jsdom proves the markup matches, which catches `Date.now()` or `window` branches in render. It proves nothing about Next's own pipeline, so keep the Playwright check for pages.
+
 Mock `next/navigation` in Client Component tests:
 
 ```ts

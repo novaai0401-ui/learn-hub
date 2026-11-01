@@ -12,7 +12,7 @@ objectives:
 
 If you inject a bug and tests still pass, the tests are weak. A **mutant** is your program with one small change. Tests **kill** it by failing; otherwise it **survives**. [Test design](/learn/clean-code/11-testing/01-test-design) has a tiny version. Here we build a real pipeline.
 
-Two hypotheses support this: the **competent programmer hypothesis** (real faults are small) and the **coupling effect** (tests catching simple faults catch complex ones). Just et al. (2014) found mutant detection correlates with real fault detection.
+Two hypotheses support this: the **competent programmer hypothesis** (real faults are small) and the **coupling effect** (tests catching simple faults catch complex ones). Just et al. (FSE 2014; 357 real faults, about 230,000 mutants, five Java programs) found mutant detection correlates with real fault detection independently of coverage. The coupling held for 73% of real faults; 17% were not coupled to mutants at all, so the score is strong evidence, not a guarantee.
 
 ```typescript run
 const OPS: [RegExp, string, string][] = [

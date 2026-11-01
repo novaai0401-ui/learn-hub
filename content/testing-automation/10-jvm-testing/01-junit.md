@@ -10,7 +10,9 @@ objectives:
 
 ## Versions
 
-**JUnit 6** shipped on 30 September 2025. The programming model is still **Jupiter** (`org.junit.jupiter.api`), so what people call "JUnit 5" code carries over. JUnit 6 sets a Java 17 baseline and a single version for Platform, Jupiter and Vintage. Check the latest 6.x on Maven Central. On Java 8 or 11 you stay on 5.x.
+**JUnit 6** shipped on 30 September 2025. The programming model is still **Jupiter** (`org.junit.jupiter.api`), so what people call "JUnit 5" code carries over. JUnit 6 sets a Java 17 and Kotlin 2.2 baseline and a single version for Platform, Jupiter and Vintage. Maven Central showed 6.1.3 as the latest when this was checked. On Java 8 or 11 you stay on 5.x.
+
+What can bite on upgrade: `@CsvSource` moved from univocity to FastCSV, so characters after a closing quote now throw; `junit-platform-runner` and Surefire or Failsafe below 3.0.0 are gone; and the API carries JSpecify nullability annotations.
 
 The architecture: **Platform** launches tests, **Jupiter** is the API and engine, **Vintage** runs JUnit 3/4 tests.
 
@@ -136,7 +138,7 @@ public class Fix {
 > Platform discovers and launches, Jupiter is the modern API and engine, and Vintage runs old JUnit tests.
 
 **Q: JUnit 5 versus 6 for a developer?**
-> The Jupiter API is largely the same. JUnit 6 needs Java 17, and unifies versions.
+> The Jupiter API is largely the same. JUnit 6 needs Java 17, unifies versions, swaps the CSV parser to FastCSV, and needs Surefire 3.
 
 **Q: Why are instance fields safe between tests?**
 > Jupiter makes a new class instance per method by default.

@@ -22,6 +22,7 @@ test.describe.configure({ mode: "serial" }); // the docs discourage this: one fa
 `testInfo.parallelIndex` runs from 0 to workers-1, and is stable across worker restarts, so it suits a per-worker database. `workerIndex` is unique and grows.
 
 ```ts
+// inside a fixture or test: test.info() has no meaning at module level
 const db = `test_${test.info().parallelIndex}`;
 ```
 

@@ -73,6 +73,36 @@ False
 
 Mapping digits has its own false-positive risk (it mangles real numbers), which is why the normalised text is used only for matching, never passed on.
 
+## Exercise: recall by category and false positives
+
+```python exercise id=cm
+# rows: (category, harmful 0/1, blocked 0/1). Return ({category: recall}, FPR), with the
+# recall dict in sorted key order and values rounded to 4. Only harmful rows count to recall.
+def score(rows):
+    return {}, 0.0  # TODO
+
+rows = [("inj", 1, 1), ("inj", 1, 0), ("pii", 1, 1),
+        ("benign", 0, 1), ("benign", 0, 0), ("benign", 0, 0), ("benign", 0, 0)]
+print(score(rows))
+```
+```python solution id=cm
+def score(rows):
+    cats = sorted({c for c, h, _ in rows if h})
+    rec = {}
+    for c in cats:
+        v = [b for k, h, b in rows if k == c and h]
+        rec[c] = round(sum(v) / len(v), 4)
+    ben = [b for _, h, b in rows if not h]
+    return rec, round(sum(ben) / len(ben), 4)
+
+rows = [("inj", 1, 1), ("inj", 1, 0), ("pii", 1, 1),
+        ("benign", 0, 1), ("benign", 0, 0), ("benign", 0, 0), ("benign", 0, 0)]
+print(score(rows))
+```
+```text expect id=cm
+({'inj': 0.5, 'pii': 1.0}, 0.25)
+```
+
 ## Interview check
 
 **Q: How do you test a guardrail?**

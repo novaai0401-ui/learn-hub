@@ -11,13 +11,13 @@ APIs below were checked against official docs in October-November 2026. These to
 
 | Tool | Form | Best at | Notes |
 |---|---|---|---|
-| promptfoo | CLI, YAML, Node | Prompt/provider comparison, red teaming in CI | Open source. OpenAI announced in March 2026 that it would acquire it, and said the project stays open source |
+| promptfoo | CLI, YAML, Node | Prompt/provider comparison, red teaming in CI | Established. Open source. On 9 March 2026 promptfoo said it had agreed to be acquired by OpenAI, subject to customary closing conditions, and that it stays open source. I found no closing announcement, so say "agreed", not "owned" |
 | DeepEval | Python, pytest-like | Unit-test style evals, many metrics | `deepeval test run` |
 | Ragas | Python | RAG metrics | Collections API is the recommended one |
 | LangSmith | SaaS + SDK | LangChain teams; tracing, datasets, online evals | Framework-agnostic SDK |
 | Braintrust | SaaS + SDK | Experiment comparison, team workflow | `Eval(...)`, `bt eval` |
-| Inspect | Python, UK AISI | Rigorous evals, sandboxes, safety research | `inspect eval` |
-| Giskard | Python, Hub | Scenario checks, vulnerability scanning | `giskard.checks` |
+| Inspect | Python, UK AISI and Meridian Labs | Rigorous evals, sandboxes, safety research | `inspect eval` |
+| Giskard | Python, Hub | Scenario checks, vulnerability scanning | v3 (Python 3.12+) is newer: `giskard.checks`, `giskard.scan`. PyPI still classes it Beta |
 
 **How to pick:** where do your people work (YAML or Python)? Is tracing or CI the first need? Self-hosting and data residency? Red team needed? Own your datasets in plain files so that a tool swap is cheap.
 
@@ -78,5 +78,5 @@ print(pick({"yaml", "sandbox"}))
 > Trusting them unvalidated. Each is a judge with a hidden prompt, so calibrate on your data.
 
 **Q: Why is vendor neutrality a question for promptfoo?**
-> Its acquisition by a model vendor was announced, so check support for other models and the licence over time. The project says it stays open source and multi-provider.
+> A model vendor agreed to buy it in March 2026, subject to closing, so watch support for other models and the licence over time. The project says it stays open source. Separately, its red-team attack generation defaults to an OpenAI provider, which you can change.
 

@@ -10,7 +10,7 @@ objectives:
 
 ## Setup
 
-k6 is a Go binary running JavaScript (not Node), and it also runs TypeScript files directly. Install it with your package manager (`winget install k6`, `brew install k6`) or use the Docker image `grafana/k6`.
+k6 (2.3 at the time of writing) is a Go binary running JavaScript (not Node). Since v0.57 `k6 run script.ts` works directly: it uses esbuild to strip types and does no type checking, so run `tsc --noEmit` with `@types/k6` for safety. Install it with your package manager (`winget install k6`, `brew install k6`) or use the Docker image `grafana/k6`.
 
 ```ts
 // load.ts

@@ -49,7 +49,7 @@ console.log(await f({ method: "GET", url: "/users/7" }));
 console.log((await f({ method: "GET", url: "/other" })).body);
 ```
 
-## Exercise: add a wildcard and call log
+## Exercise: add a wildcard
 
 Extend `matchPath` so that a trailing `*` segment matches any remaining segments. Print the three boolean results.
 
@@ -96,7 +96,7 @@ console.log(matches("/api/x", "/api/x"));
 > Prefer asserting the UI result. If the payload is the behaviour, capture it in a handler override and assert after the UI settles. The lab's "sends the trimmed title" test does this.
 
 **Q: How do you simulate slow responses?**
-> `await delay(1000)` from MSW inside a resolver. Avoid real delays in the suite; use them to test loading states with a deferred promise, or in dev.
+> `await delay(1000)` inside a resolver, imported from `msw/utils/delay` in MSW 3. Avoid real delays in the suite; use them to test loading states with a deferred promise, or in dev.
 
 **Q: What does the interceptor not exercise?**
 > Real CORS, cookies policies, TLS and server behaviour. Those need a browser or integration test.

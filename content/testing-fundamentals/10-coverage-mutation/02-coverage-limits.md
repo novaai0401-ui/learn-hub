@@ -20,7 +20,7 @@ console.log("coverage: 100%, assertions: 0, bug: still here");
 
 Further blind spots: missing code (requirements you never implemented cannot be uncovered), data variation (`a/b` covered, `b=0` not), and concurrency.
 
-Research: Inozemtseva and Holmes (ICSE 2014) found coverage correlates only weakly to moderately with suite effectiveness once suite size is controlled.
+Research: Inozemtseva and Holmes (ICSE 2014; 31,000 suites from five systems, effectiveness measured by mutants) found a low to moderate correlation with effectiveness once suite size is controlled, and argued coverage is useful for finding under-tested code but not as a quality target.
 
 ## Goodhart
 

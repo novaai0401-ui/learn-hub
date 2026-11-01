@@ -58,6 +58,39 @@ objectives:
 **Q: The fake passed, production failed on a unique index.**
 > Fake drifted. Share contract tests between fake and real.
 
+## Chain 6: contracts
+
+**Q: We have 30 services and a staging environment nobody trusts.**
+> Move interface checks to contracts with `can-i-deploy`, test each service at its edges, and keep a handful of smoke journeys.
+
+**Q: Contracts passed, production still broke.**
+> Contracts prove shape, not behaviour. Check whether the provider state was realistic, whether the consumer test used the real client, and what the incident's level should have been.
+
+**Q: A team refuses to adopt Pact.**
+> Start with one painful pair and show a caught break. For a provider with an OpenAPI spec, bi-directional may be a cheaper start.
+
+## Chain 7: strategy under pressure
+
+**Q: Leadership wants to cut QA headcount and "let AI write the tests".**
+> Generated tests help as drafts, but the code becomes the oracle. I would propose ownership, mutation on changed lines, and tracking escaped defects through the change.
+
+**Q: Your e2e suite takes 90 minutes and blocks merges.**
+> Profile, classify each test by the risk it covers, push variations down, keep a sub-ten-minute merge gate, and run the remainder nightly.
+
+**Q: A VP asks for one number for quality.**
+> I would push back gently: one number gets gamed. If forced, change failure rate, paired with deployment frequency.
+
+## Chain 8: race conditions
+
+**Q: A checkout test fails once in 500 runs.**
+> Treat it as a possible real race. Capture traces, repeat under CPU limits, then force the interleaving with deferreds.
+
+**Q: You cannot reproduce it.**
+> Add logging around the suspect ordering, keep the test in quarantine with an owner, and check for shared state and time.
+
+**Q: It was a real double charge.**
+> Fix with idempotency keys, add a test delivering twice, and add a state transition test for `paid + pay`.
+
 ```typescript run
 const chain = ["claim", "evidence", "trade-off", "what I would do"];
 console.log("Answer shape:", chain.join(" -> "));

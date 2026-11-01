@@ -17,7 +17,7 @@ not produce a stale element, which was the classic Selenium failure.
 const row = page.getByRole("row", { name: "Ada" });
 await row.getByRole("button", { name: "Edit" }).click();
 await page.getByRole("listitem").filter({ hasText: "Milk" }).getByRole("button").click();
-await page.getByTestId("price").first();         // avoid .first() unless order is the point
+await page.getByTestId("price").first().click(); // avoid .first() unless order is the point
 page.locator("css=.card").and(page.getByRole("article"));
 page.frameLocator("#checkout").getByLabel("Card number");
 ```
@@ -25,7 +25,7 @@ page.frameLocator("#checkout").getByLabel("Card number");
 **Strict mode:** an action on a locator matching several elements throws. This is a feature: it stops you clicking the wrong thing.
 
 Prefer, in order: `getByRole`, `getByLabel`, `getByPlaceholder`, `getByText`, `getByAltText`, `getByTitle`, `getByTestId`. Avoid XPath and
-CSS tied to structure such as `div > div:nth-child(3)`. It pierces open shadow DOM by default.
+CSS tied to structure such as `div > div:nth-child(3)`. Locators pierce open shadow DOM by default (XPath does not), and closed shadow roots are not reachable.
 
 ## Actionability
 
@@ -58,6 +58,36 @@ await res;
 ```
 
 Three more tools: `expect.soft(...)` records a failure and carries on, `test.step("title", fn)` labels a group in reports and traces, and tags (`test("x", { tag: "@smoke" }, fn)`) let you select with `--grep`. Playwright also has experimental component testing (`@playwright/experimental-ct-react`).
+
+## The awkward browser features
+
+These come up in nearly every Playwright interview, because they are where a naive test hangs.
+
+```ts
+// iframe: a frameLocator is lazy too
+await page.frameLocator("#checkout").getByLabel("Card number").fill("4242");
+
+// Dialogs: Playwright auto-dismisses them unless you listen, so register first
+page.once("dialog", (d) => d.accept("yes"));
+await page.getByRole("button", { name: "Delete" }).click();
+
+// New tab: arm the wait before the click
+const popupPromise = page.waitForEvent("popup");
+await page.getByRole("link", { name: "Terms" }).click();
+const popup = await popupPromise;
+await expect(popup).toHaveTitle(/Terms/);
+
+// Download: same arming rule
+const downloadPromise = page.waitForEvent("download");
+await page.getByRole("button", { name: "Export" }).click();
+const download = await downloadPromise;
+await download.saveAs(testInfo.outputPath(download.suggestedFilename()));
+
+// Upload: no native picker is opened
+await page.getByLabel("Photo").setInputFiles("fixtures/a.png");
+```
+
+The shared rule: any event caused by an action must be armed **before** the action, or a fast event is missed.
 
 ## From-scratch: a retrying assertion with actionability
 

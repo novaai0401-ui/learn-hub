@@ -103,6 +103,31 @@ print(skew(tr_means, sv_means))
 
 The `price` jump of 100 times is the signature of dollars becoming cents.
 
+## Exercise: leakage suspects
+
+```python exercise id=suspects
+# avail: feature -> time it becomes known, relative to prediction at 0 (above 0 is after).
+# auc: feature -> single-feature AUC. Return sorted features that arrive after 0 or have
+# auc above limit.
+def suspects(avail, auc, limit=0.98):
+    return []  # TODO
+
+avail = {"age": 0, "plan": -1, "ticket_code": 0, "refund_processed_at": 5}
+auc = {"age": 0.6, "plan": 0.7, "ticket_code": 0.99, "refund_processed_at": 0.8}
+print(suspects(avail, auc))
+```
+```python solution id=suspects
+def suspects(avail, auc, limit=0.98):
+    return sorted(f for f in avail if avail[f] > 0 or auc[f] > limit)
+
+avail = {"age": 0, "plan": -1, "ticket_code": 0, "refund_processed_at": 5}
+auc = {"age": 0.6, "plan": 0.7, "ticket_code": 0.99, "refund_processed_at": 0.8}
+print(suspects(avail, auc))
+```
+```text expect id=suspects
+['refund_processed_at', 'ticket_code']
+```
+
 ## Interview check
 
 **Q: Why validate data if the model trains fine?**

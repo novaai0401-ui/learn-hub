@@ -63,6 +63,8 @@ def test_pay(gw):
 
 Python's `create_autospec` and Mockito's type-based mocks keep doubles aligned with real signatures.
 
+Mockito details interviewers probe: since Mockito 5 the inline mock maker is the default, so final classes and static methods can be mocked without `mockito-inline`. It self-attaches an agent at runtime, and on Java 21+ the JVM warns about this (JEP 451), so configure Mockito as a `-javaagent` in Surefire or Gradle. Strict stubs make an unused `when(...)` fail with `UnnecessaryStubbingException` rather than rot.
+
 ## A strict mock
 
 ```typescript run

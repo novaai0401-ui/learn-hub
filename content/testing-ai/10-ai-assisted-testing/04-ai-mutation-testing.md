@@ -8,6 +8,8 @@ objectives:
   - Describe how LLMs change mutation testing
 ---
 
+> **Status:** mutation testing is established. LLM mutants are emerging, with evidence mainly from one company.
+
 ## Established: mutation testing
 
 Change the code a little (a *mutant*); if tests still pass, the mutant **survived** and your tests have a gap. Mutation score = killed / (total - equivalent). Tools: Stryker (JS and others), PIT (Java), mutmut (Python).
@@ -50,7 +52,7 @@ Classic problems: **cost** (many mutants, each needing a test run), **equivalent
 
 ## Established at one company, emerging as general practice: LLM mutants
 
-Meta's ACH ("Mutation-Guided LLM-based Test Generation at Meta", Harman et al., 2025) aims mutation at a concern: engineers describe a class of fault (a privacy issue), an LLM writes mutants realistic for this code, an equivalence detector drops the unkillable, and another LLM writes tests to kill the mutant. Reported figures: across 10,795 Android Kotlin classes, 9,095 mutants and 571 privacy-hardening tests; engineers accepted most tests offered. The paper notes that 277 of those 571 tests would have been discarded by a filter based only on line coverage. These come from one company's deployment, on one concern, so treat them as promising evidence rather than a general result.
+Meta's ACH ("Mutation-Guided LLM-based Test Generation at Meta", Harman et al., 2025) aims mutation at a concern: engineers describe a class of fault (a privacy issue), an LLM writes mutants realistic for this code, an equivalence detector drops the unkillable, and another LLM writes tests to kill the mutant. Reported figures: across 10,795 Android Kotlin classes, 9,095 mutants and 571 privacy-hardening tests; engineers accepted 73% of the tests offered and judged 36% privacy relevant. The equivalence detector scored precision 0.79 and recall 0.47, rising to 0.95 and 0.96 with simple pre-processing. The paper notes that 277 of those 571 tests would have been discarded by a filter based only on line coverage. These come from one company's deployment, on one concern, so treat them as promising evidence rather than a general result.
 
 Mutants also test **evals**: inject a known bad prompt or a planted hallucination and check the eval goes red. If the suite stays green, the suite is weak.
 

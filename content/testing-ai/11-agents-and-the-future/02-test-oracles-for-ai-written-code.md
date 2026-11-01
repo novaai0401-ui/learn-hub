@@ -8,9 +8,11 @@ objectives:
   - Argue for oracle independence
 ---
 
+> **Status:** oracle, property-based and differential testing are established. Their use as checks on AI-written code is emerging.
+
 ## The oracle problem
 
-An **oracle** decides whether behaviour is correct (Barr et al., "The Oracle Problem in Software Testing", 2015). When one model writes both code and tests, both come from the same reading of the task, so the same misunderstanding produces a green suite. **Independence** matters more than volume.
+An **oracle** decides whether behaviour is correct (Barr et al., "The Oracle Problem in Software Testing: A Survey", IEEE TSE, 2015). When one model writes both code and tests, both come from the same reading of the task, so the same misunderstanding produces a green suite. **Independence** matters more than volume.
 
 | Oracle | Independence | Example |
 |---|---|---|
@@ -61,7 +63,7 @@ def test_sort(xs):
 
 Differential testing fits migrations: replay production traffic on old and new and compare. Formal verification with AI-written proofs is an active research area, and worth watching.
 
-The review bottleneck moves too: code arrives faster than people read it. Risk-based review, strong CI and small diffs are how teams keep up. Evidence on productivity is mixed: METR's 2025 randomised trial found experienced open-source developers took longer with AI tools on their own repositories, while others report speedups on some tasks. Be careful about general claims.
+The review bottleneck moves too: code arrives faster than people read it. Risk-based review, strong CI and small diffs are how teams keep up. Evidence on productivity is unsettled. METR's early-2025 randomised trial (16 experienced open-source developers, 246 issues in their own repositories) found tasks took 19% longer with AI allowed (CI +2% to +39%), while the same developers believed they had been sped up by 20%. METR now marks that page out of date. Its February 2026 update, on late-2025 tools, estimated an 18% speedup for returning developers (CI -38% to +9%, so it includes zero) and 4% for new ones, and called the data an unreliable signal: 30% to 50% of surveyed developers skipped submitting some tasks they did not want to do without AI, which probably biases the estimate down. The durable lesson is the perception gap: self-reported speedups are poor evidence. Be careful about general claims.
 
 ## Exercise: property for a dedupe
 
@@ -102,6 +104,32 @@ None
 [1, 1, 2]
 ```
 
+## Exercise: differential runner
+
+```python exercise id=differ
+# Return the cases where old and new disagree, in input order.
+def differ(old, new, cases):
+    return []  # TODO
+
+old = lambda s: s.strip().lower()
+new = lambda s: s.lower()
+print(differ(old, new, [" A", "b", " C "]))
+print(differ(old, old, [" A"]))
+```
+```python solution id=differ
+def differ(old, new, cases):
+    return [c for c in cases if old(c) != new(c)]
+
+old = lambda s: s.strip().lower()
+new = lambda s: s.lower()
+print(differ(old, new, [" A", "b", " C "]))
+print(differ(old, old, [" A"]))
+```
+```text expect id=differ
+[' A', ' C ']
+[]
+```
+
 ## Interview check
 
 **Q: What is the test oracle problem?**
@@ -117,5 +145,5 @@ None
 > Compare two implementations on the same input. Good for rewrites, if the reference is independent.
 
 **Q: Does AI make developers faster?**
-> Evidence is mixed. Some controlled trials show gains on bounded tasks; METR's 2025 trial with experienced developers on familiar code showed a slowdown. It depends on task and context.
+> Unsettled. METR's early-2025 RCT measured 19% slower while developers felt 20% faster. Its February 2026 update points to a speedup on newer tools, but METR itself calls that an unreliable signal because of selection effects. I would quote the perception gap, and measure locally rather than trust self-report.
 

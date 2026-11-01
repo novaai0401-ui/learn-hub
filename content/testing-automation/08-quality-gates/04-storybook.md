@@ -38,7 +38,7 @@ export const Clicks: Story = {
 
 Each story is a state of a component, written in **Component Story Format**. A story is reusable as a test, so one rendering fixture serves docs, interaction tests, accessibility checks (`@storybook/addon-a11y`) and visual tests (Chromatic).
 
-The Vitest addon runs stories in Vitest's **browser mode**, on a real browser. In CI, run the Storybook Vitest project. For non-Vite projects, the older option is `@storybook/test-runner`.
+Storybook 10 (10.6 at the time of writing) is ESM-only. `@storybook/addon-vitest` takes Vitest 4 or 5, with `@vitest/browser-playwright` as a peer dependency. The Vitest addon runs stories in Vitest's **browser mode**, on a real browser. In CI, run the Storybook Vitest project. For non-Vite projects, the older option is `@storybook/test-runner`.
 
 Combine with MSW through `msw-storybook-addon`, where stories declare handlers in `parameters.msw`.
 

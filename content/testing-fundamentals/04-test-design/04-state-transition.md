@@ -34,11 +34,11 @@ for (const s of Object.keys(T) as S[]) for (const e of events) (T[s][e] ? valid+
 console.log(`valid=${valid} invalid=${invalid} cells=${valid + invalid}`);
 ```
 
-Four valid paths, eight invalid cells: most of the table is negative testing that teams routinely skip.
+Four valid transitions, eight invalid cells: most of the table is negative testing that teams routinely skip.
 
 ## Model-based testing
 
-Generate walks through the model, then compare the real system to it. This is stateful property testing, covered next lesson (fast-check `commands`, Hypothesis `RuleBasedStateMachine`). XState has a `@xstate/graph` package for paths.
+Generate walks through the model, then compare the real system to it. This is stateful property testing, covered next lesson (fast-check `commands`, Hypothesis `RuleBasedStateMachine`). XState v5 exposes path generation at `xstate/graph` (`getShortestPaths`, `getSimplePaths`); the older `@xstate/test` package was folded into the graph package.
 
 ## Exercise: transition coverage
 

@@ -54,7 +54,7 @@ The substring match stands in for a claim-entailment judge. Real faithfulness us
 
 Other test cases to include: stale documents, conflicting documents, access-control leakage (a user must not retrieve another tenant's chunk, a hard assertion), unanswerable questions, and poisoned documents carrying indirect injection (06/03).
 
-Real Ragas (collections API, which the docs recommend; the older `ragas.metrics` classes are on a deprecation path):
+Real Ragas (0.4.x, collections API, which the docs recommend; the older `ragas.metrics` classes were deprecated in 0.4 and are due for removal in 1.0):
 
 ```python
 from openai import AsyncOpenAI
@@ -95,6 +95,45 @@ print(leaks(docs, results))
 ```
 ```text expect id=leak
 [('acme', 'd2'), ('globex', 'd1')]
+```
+
+## Exercise: the full decision table
+
+```python exercise id=diag
+# retrieval_ok: bool. faith and rel in 0..1, good at >= 0.8. users_ok: bool.
+# Return "fix retrieval", "tighten grounding", "fix query understanding",
+# "check sources" or "ok", in the order of the table above.
+def diagnose(retrieval_ok, faith, rel, users_ok):
+    return ""  # TODO
+
+print(diagnose(False, 1.0, 1.0, True))
+print(diagnose(True, 0.5, 1.0, True))
+print(diagnose(True, 0.9, 0.4, True))
+print(diagnose(True, 0.9, 0.9, False))
+print(diagnose(True, 0.9, 0.9, True))
+```
+```python solution id=diag
+def diagnose(retrieval_ok, faith, rel, users_ok):
+    if not retrieval_ok:
+        return "fix retrieval"
+    if faith < 0.8:
+        return "tighten grounding"
+    if rel < 0.8:
+        return "fix query understanding"
+    return "ok" if users_ok else "check sources"
+
+print(diagnose(False, 1.0, 1.0, True))
+print(diagnose(True, 0.5, 1.0, True))
+print(diagnose(True, 0.9, 0.4, True))
+print(diagnose(True, 0.9, 0.9, False))
+print(diagnose(True, 0.9, 0.9, True))
+```
+```text expect id=diag
+fix retrieval
+tighten grounding
+fix query understanding
+check sources
+ok
 ```
 
 ## Interview check

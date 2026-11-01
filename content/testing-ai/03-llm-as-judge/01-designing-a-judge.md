@@ -54,6 +54,16 @@ print("raw agreement", round((tp + tn) / len(labels), 3))
 
 TNR is the share of *real failures* the judge catches, usually what you care about most. Raw agreement misleads when failures are rare.
 
+## Where the human labels come from
+
+The calibration set is only as good as its labelling process, and interviewers probe it.
+
+* **Write a labelling guide** with the same pass, fail and borderline examples as the rubric.
+* **Double-label a sample** and compute inter-rater agreement (kappa, 03/03). Low human agreement means the criterion is unclear, and no judge can beat that ceiling.
+* **Adjudicate** disagreements with a named domain owner, then update the guide.
+* **Oversample likely failures,** since failures are rare and they fix TNR. Record the sampling rates so you can reweight (08/02).
+* **Audit vendors** with hidden gold items, and watch per-labeller drift.
+
 ## Exercise: parse verdicts safely
 
 ```python exercise id=parse
@@ -95,6 +105,33 @@ fail
 invalid
 invalid
 invalid
+```
+
+## Exercise: measure the judge
+
+```python exercise id=rates
+# 1 means good. Return (TPR, TNR), each rounded to 4. If the sample has no real
+# failures, TNR is unknown: return None for it rather than 1.0.
+def rates(human, judge):
+    return 0.0, 0.0  # TODO
+
+print(rates([1, 1, 1, 1, 0, 0, 0, 0, 0, 0], [1, 1, 1, 0, 1, 1, 0, 0, 0, 0]))
+print(rates([1, 1], [1, 0]))
+```
+```python solution id=rates
+def rates(human, judge):
+    pos = [j for h, j in zip(human, judge) if h == 1]
+    neg = [j for h, j in zip(human, judge) if h == 0]
+    tpr = round(sum(pos) / len(pos), 4)
+    tnr = round(1 - sum(neg) / len(neg), 4) if neg else None
+    return tpr, tnr
+
+print(rates([1, 1, 1, 1, 0, 0, 0, 0, 0, 0], [1, 1, 1, 0, 1, 1, 0, 0, 0, 0]))
+print(rates([1, 1], [1, 0]))
+```
+```text expect id=rates
+(0.75, 0.6667)
+(0.5, None)
 ```
 
 ## Interview check

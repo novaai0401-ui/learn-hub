@@ -167,4 +167,4 @@ console.log(await withTimeout(() => new Promise(() => {}), 20));
 > By default no: JUnit creates a new instance per method to isolate fields. `@TestInstance(PER_CLASS)` changes that.
 
 **Q: Should `.only` reach main?**
-> No, it silently disables other tests. Fail CI on it, for example with Vitest's `allowOnly: false` or an ESLint rule.
+> No, it silently disables other tests. Vitest's `allowOnly` defaults to `!process.env.CI`, so `.only` already fails where `CI` is set; for Jest use a lint rule such as `jest/no-focused-tests`.

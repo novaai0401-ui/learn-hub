@@ -56,7 +56,7 @@ for name, cur in [("same", rng.normal(0, 1, 5000)),
     print(f"{name:12} PSI {psi(base, cur):.3f}  KS {d:.3f}  reject {d > crit}")
 ```
 
-**Large n makes KS oversensitive:** with millions of rows, trivial shifts are significant. PSI does not grow with n in that way, so track an effect size and alert on it.
+**Large n makes KS oversensitive:** with millions of rows, trivial shifts are significant, as the "small shift" row shows: KS rejects while PSI stays under 0.1. PSI does not grow with n in that way, so track an effect size and alert on it. Its own weakness is the opposite end: on small windows, sampling noise alone inflates PSI, so calibrate thresholds on your own history. PSI is a symmetrised KL divergence; Jensen-Shannon and Wasserstein distance are common bounded or unbinned alternatives.
 
 ## Drift on LLM traffic
 
@@ -96,6 +96,36 @@ print(round(psi([0.9, 0.1, 0.0], [0.8, 0.1, 0.1]), 4))
 ```
 
 The third result is dominated by the empty baseline bin: (0.1 - 0.0001) x ln(0.1 / 0.0001) is about 0.69, so a new category alone flags significant drift, and the floor eps affects the size of the answer.
+
+## Exercise: two-sample KS
+
+```python exercise id=ks
+# Return (D rounded to 4, D > 1.36 * sqrt((n+m)/(n*m))).
+import math
+
+def ks(a, b):
+    return 0.0, False  # TODO
+
+print(ks([1, 2, 3, 4], [3, 4, 5, 6]))
+print(ks(list(range(300)), list(range(60, 360))))
+```
+```python solution id=ks
+import math
+
+def ks(a, b):
+    n, m = len(a), len(b)
+    d = max(abs(sum(x <= v for x in a) / n - sum(x <= v for x in b) / m) for v in a + b)
+    return round(d, 4), d > 1.36 * math.sqrt((n + m) / (n * m))
+
+print(ks([1, 2, 3, 4], [3, 4, 5, 6]))
+print(ks(list(range(300)), list(range(60, 360))))
+```
+```text expect id=ks
+(0.5, False)
+(0.2, True)
+```
+
+The same size of gap, or smaller, is rejected once n is large.
 
 ## Interview check
 

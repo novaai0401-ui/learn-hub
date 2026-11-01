@@ -10,7 +10,7 @@ objectives:
 
 ## From examples to properties
 
-An example test says `sort([3,1]) == [1,3]`. A property says *for all lists, the output is ordered and a permutation of the input*. The tool generates cases. When one fails, it **shrinks** to a minimal counterexample, so you debug `[1, 0]` and not a list of 80 numbers. QuickCheck (Hughes and Arts, 2000) began this.
+An example test says `sort([3,1]) == [1,3]`. A property says *for all lists, the output is ordered and a permutation of the input*. The tool generates cases. When one fails, it **shrinks** to a minimal counterexample, so you debug `[1, 0]` and not a list of 80 numbers. QuickCheck (Koen Claessen and John Hughes, ICFP 2000) began this.
 
 Patterns for finding properties:
 
@@ -90,6 +90,8 @@ def test_sorted_is_ordered(xs):
     assert all(a <= b for a, b in zip(s, s[1:]))
 ```
 
+Replay matters as much as generation. fast-check runs 100 cases by default and, on failure, logs a `seed` and `path` you pass back: `fc.assert(prop, { seed, path, endOnFailure: true })` replays only the minimal counterexample. Hypothesis stores failures in `.hypothesis/examples` and replays them first; on CI its defaults derandomize, disable the 200 ms `deadline` and use no database, so runs are deterministic. `@example(...)` pins a known case, and `assume(...)` discards an input.
+
 Java has jqwik (`@Property`, `@ForAll`). Our shrinker works on *values* after generation. Hypothesis shrinks the underlying choice sequence, which is why it keeps generator constraints automatically; ours simplifies this.
 
 **Stateful** testing generates *sequences of commands* against a model, and is excellent at finding ordering bugs (fast-check `fc.commands`, Hypothesis `RuleBasedStateMachine`). **Fuzzing** is a close cousin aimed at crashes, usually coverage-guided. Failing seeds should be promoted to plain regression examples.
@@ -154,7 +156,7 @@ console.log(inputs.find((s) => dec(enc(s)) !== s));
 > Reducing a failing input to a minimal one that still fails, turning noise into a readable bug report.
 
 **Q: How do you keep property tests from being flaky in CI?**
-> Log the seed, replay it, and persist found failures (Hypothesis has an example database). Fix the seed in CI if necessary.
+> Log the seed, replay it, and promote found failures to pinned examples. Hypothesis has an example database and derandomizes on CI, so a PR does not fail on a brand-new random input; a scheduled job keeps exploring.
 
 **Q: Name useful property patterns.**
 > Round trip, invariants, idempotence, differential oracle, algebraic laws, and no crashes.

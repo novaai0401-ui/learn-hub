@@ -22,7 +22,7 @@ Spotify's 2018 microservices post has three zones:
 
 Note the terminology trap: *integration* and *integrated* mean different things here. Those tests survive internal refactors, at the cost of being slower and less precise on failure.
 
-Between services, replace integrated tests with **contract tests** (Pact, covered in the next lesson).
+Between services, replace integrated tests with **contract tests** (Pact, covered in [contract testing in depth](/learn/testing-fundamentals/02-test-shapes/04-contract-testing)).
 
 ## All three agree
 

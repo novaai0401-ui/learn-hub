@@ -86,6 +86,8 @@ npx playwright show-report
 Newer releases also include test agents (planner, generator, healer, via `npx playwright init-agents`). Treat AI-written tests
 as a draft, reviewed like any code.
 
+**WebDriver BiDi** is the W3C's two-way successor to classic WebDriver. It gives Selenium the event streaming that CDP-based tools had, so "Selenium has no network events" is a fading argument. Selenium remains the choice for its Grid, for legacy browsers, and for language reach.
+
 ```ts run
 // Each test gets a fresh context, so state cannot leak.
 class Context { cookies = new Map<string, string>(); }

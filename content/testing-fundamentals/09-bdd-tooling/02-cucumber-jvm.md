@@ -43,7 +43,21 @@ import org.junit.platform.suite.api.*;
 class RunCucumberTest {}
 ```
 
-Dependencies: `io.cucumber:cucumber-java`, `cucumber-junit-platform-engine`, `org.junit.platform:junit-platform-suite`, and `cucumber-picocontainer` or `cucumber-spring` for injection. Without shared static fields, scenarios stay independent. Parallelism uses `cucumber.execution.parallel.enabled=true` in `junit-platform.properties`.
+Dependencies: `io.cucumber:cucumber-java`, `cucumber-junit-platform-engine`, `org.junit.platform:junit-platform-suite` (versions from the JUnit and Cucumber BOMs), and `cucumber-picocontainer` or `cucumber-spring` for injection. The suite class matters: Surefire does not discover `.feature` resources itself, so the JUnit Platform Suite engine is the usual route in. Cucumber's README shows `@SelectPackages`; `@SelectClasspathResource` is the same idea for a resource folder. The glue key also exists as the constant `GLUE_PROPERTY_NAME`.
+
+Parallelism is off by default and works per scenario:
+
+```properties
+# src/test/resources/junit-platform.properties
+cucumber.execution.parallel.enabled=true
+cucumber.execution.parallel.config.strategy=fixed
+cucumber.execution.parallel.config.fixed.parallelism=4
+cucumber.execution.parallel.config.fixed.max-pool-size=4
+# serialise scenarios tagged @isolated (no @ in the key)
+cucumber.execution.exclusive-resources.isolated.read-write=org.junit.platform.engine.support.hierarchical.ExclusiveResource.GLOBAL_KEY
+```
+
+The default strategy is `dynamic`: cores times `dynamic.factor` (1.0). `cucumber.execution.execution-mode.feature=same_thread` keeps a feature's scenarios on one thread, which is all JUnit 4 could do. `max-pool-size` caps threads but does not strictly guarantee concurrent scenarios stay under it. Without shared static fields, scenarios stay independent.
 
 Hooks: `@Before`, `@After`, and `@BeforeAll`, from `io.cucumber.java`. .NET's SpecFlow reached end of life, and Reqnroll is the community successor.
 
@@ -107,7 +121,7 @@ console.log(asMaps(table).map((r) => `${r.name}:${r.age}`).join(" "));
 > It leaks between scenarios and breaks parallel runs.
 
 **Q: How do you parallelise?**
-> JUnit Platform properties; each scenario must own its data.
+> Set `cucumber.execution.parallel.enabled=true` plus a strategy in `junit-platform.properties`. Each scenario must own its data, and tagged exclusive resources serialise those that cannot.
 
 **Q: What replaced SpecFlow?**
 > Reqnroll, a community fork, after SpecFlow's end of life.

@@ -8,6 +8,8 @@ objectives:
   - Run a Braintrust Eval
 ---
 
+> **Status: established.** The workflows are mature. Ragas's collections API is the current form and the older one is on its way out.
+
 ## Ragas
 
 Lesson 05/02 shows `ragas.metrics.collections.Faithfulness`. Custom discrete metrics:
@@ -21,9 +23,8 @@ metric = DiscreteMetric(
     name="summary_accuracy",
     allowed_values=["accurate", "inaccurate"],
     prompt="Grade this summary. Response: {response}",
-    llm=llm,
 )
-score = await metric.ascore(response="...")
+score = await metric.ascore(llm=llm, response="...")   # the LLM goes to the call, not the constructor
 print(score.value, score.reason)
 ```
 
@@ -133,7 +134,7 @@ None
 > A project name, `data`, a `task` and `scores`, with autoevals scorers such as `ExactMatch`.
 
 **Q: Which Ragas API should new code use?**
-> The collections API from `ragas.metrics.collections`. The docs mark the older classes for deprecation.
+> The collections API from `ragas.metrics.collections`. The older classes were deprecated in 0.4 and are slated for removal in 1.0. Note the difference: collections metrics take `llm` in the constructor, while `DiscreteMetric.ascore` takes it per call.
 
 **Q: Why store experiments?**
 > For row-level comparison across versions and audit of what shipped.

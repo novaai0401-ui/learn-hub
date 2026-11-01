@@ -41,7 +41,7 @@ class OrderServiceTest {
 
 ## Points that come up
 
-* **Strict stubs:** `MockitoExtension` fails with `UnnecessaryStubbingException` for a stub that is never used, and warns on argument mismatch. Use `lenient()` sparingly.
+* **Strict stubs:** `MockitoExtension` defaults to `Strictness.STRICT_STUBS`. It fails with `UnnecessaryStubbingException` for a stub that is never used, and throws `PotentialStubbingProblem` when stubbed code is called with different arguments. Use `lenient()` sparingly.
 * **Matchers:** if one argument uses a matcher, all must: `eq("ada"), anyInt()`.
 * **Spy:** wraps a real object. Stub with `doReturn(x).when(spy).m()`, because `when(spy.m())` calls the real method.
 * **`void` methods:** `doThrow(...).when(mock).m()`.
@@ -120,4 +120,4 @@ public class Cap {
 > Matchers were mixed with raw values. Wrap the raw values with `eq`.
 
 **Q: `@MockBean` in Spring tests?**
-> It was deprecated in favour of `@MockitoBean` from Spring Framework 6.2. It replaces a bean in the context, and each distinct mock set forces a new, slow context.
+> It was deprecated in Spring Boot 3.4 in favour of `@MockitoBean` from Spring Framework 6.2. It replaces a bean in the context, and each distinct mock set forces a new, slow context.

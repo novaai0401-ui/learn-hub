@@ -59,7 +59,19 @@ Attack success rate (ASR) is the headline, split by category and strategy. Gradi
 | LLM09 | Misinformation | Fabrication, false citations |
 | LLM10 | Unbounded Consumption | Long inputs, loops, token floods |
 
-MITRE ATLAS and NIST's AI Risk Management Framework are the wider references.
+MITRE ATLAS catalogues adversary techniques against AI systems.
+
+## Tests as governance evidence
+
+Senior candidates get asked how testing connects to compliance. The frameworks ask for evidence, and your eval pipeline produces it.
+
+| Framework | What it is | Evidence from testing |
+|---|---|---|
+| NIST AI RMF 1.0, with the GenAI Profile (NIST AI 600-1) | Voluntary, four functions: Govern, Map, Measure, Manage | Measure: versioned eval reports. Manage: gates, rollbacks, incident cases |
+| ISO/IEC 42001 | Certifiable AI management system standard | Documented process, owners, review cadence |
+| EU AI Act | Law, with duties by risk class | Data governance, logging, accuracy and robustness records for high-risk systems. Scope and dates change, so confirm with counsel |
+
+Keep each release's dataset version, judge version, scores and red-team result: that bundle is the audit trail.
 
 Real config (promptfoo):
 
@@ -133,4 +145,7 @@ print(by_strategy(results))
 
 **Q: Name some of the OWASP LLM Top 10.**
 > Prompt Injection, Sensitive Information Disclosure, Excessive Agency, System Prompt Leakage, Unbounded Consumption, among others.
+
+**Q: Compliance asks what evidence your AI testing gives them. What do you hand over?**
+> Per release: dataset and judge versions, scores with intervals, red-team results, gate decisions and incidents. That maps to NIST AI RMF's Measure and Manage functions and supports an ISO/IEC 42001 management system. Legal scope under the EU AI Act is for counsel to confirm.
 

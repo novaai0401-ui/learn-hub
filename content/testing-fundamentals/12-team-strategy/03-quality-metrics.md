@@ -18,6 +18,7 @@ objectives:
 | Defect removal efficiency | Found before release ÷ all found |
 | Test suite duration, p95 | Feedback speed |
 | Flake rate | Signal quality |
+| Rework rate (DORA, newest) | Unplanned deployments caused by production incidents |
 | MTTD | How quickly we detect |
 
 Weak measures: number of test cases, bugs filed per tester, raw coverage, pass rate (nearly always high). Any individual metric used for appraisal gets gamed.
@@ -58,7 +59,7 @@ console.log(rows.map((r) => `${r.n} ${r.v.toFixed(2)}`).join("\n"));
 > Escaped defects, change failure rate, and defect removal efficiency; supported by mutation score on critical code.
 
 **Q: What are the DORA metrics?**
-> Deployment frequency, lead time for changes, change failure rate, and recovery time.
+> Classically four: deployment frequency, lead time for changes, change failure rate, and failed deployment recovery time. DORA now also reports a fifth, rework rate.
 
 **Q: Why not count test cases?**
 > More tests can mean more waste. It measures activity.

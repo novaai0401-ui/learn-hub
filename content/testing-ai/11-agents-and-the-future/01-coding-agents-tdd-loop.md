@@ -8,6 +8,8 @@ objectives:
   - Set guardrails for an agent's loop
 ---
 
+> **Status: emerging.** TDD is established, and agent loops around it are widely used. Evidence on how to guard them is still young.
+
 Coding-agent mechanics are in `agents` 08/02. The key idea: an agent needs an external, executable signal of "done". Tests provide it, and without them an agent stops when it feels finished.
 
 ```python run
@@ -109,6 +111,32 @@ print(tampering(d3))
 ```text expect id=tamper
 ['removed-assert', 'skip']
 ['hardcode']
+[]
+```
+
+## Exercise: enforce locked tests
+
+```python exercise id=locked
+# Return the changed paths matching any locked glob, in input order (use fnmatch).
+from fnmatch import fnmatch
+
+def violations(changed, locked):
+    return []  # TODO
+
+print(violations(["src/a.py", "tests/test_a.py"], ["tests/*"]))
+print(violations(["src/a.py"], ["tests/*", "evals/*"]))
+```
+```python solution id=locked
+from fnmatch import fnmatch
+
+def violations(changed, locked):
+    return [c for c in changed if any(fnmatch(c, g) for g in locked)]
+
+print(violations(["src/a.py", "tests/test_a.py"], ["tests/*"]))
+print(violations(["src/a.py"], ["tests/*", "evals/*"]))
+```
+```text expect id=locked
+['tests/test_a.py']
 []
 ```
 

@@ -64,6 +64,8 @@ The warning *"An update to X inside a test was not wrapped in act(...)"* means a
 for it, typically after your test finished its assertions. **Do not silence it by wrapping in `act`.** Find the update and await
 what the user would see. The warning often reveals a test that ended early.
 
+The warning only fires when `globalThis.IS_REACT_ACT_ENVIRONMENT` is true. RTL sets that flag for you, and turns it off while its async utilities (`waitFor`, `findBy*`) run, because those deliberately let updates happen between polls. This is why `waitFor` does not warn, and why a test using raw `setTimeout` waits does. Also, import `act` from `react` if you need it directly; the `react-dom/test-utils` export is deprecated.
+
 ## Exercise: fix the failing test
 
 The test reads the value straight after starting async work, so it fails. Use the given `waitFor` so it passes.

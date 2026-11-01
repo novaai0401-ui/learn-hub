@@ -46,7 +46,7 @@ attempt(() => expect(0).toBe(-0));
 attempt(() => expect([1]).not.toEqual([1]));
 ```
 
-Look at the output. `toBe` uses `Object.is`, so identical-looking objects fail, `NaN` equals itself, and `0` differs from `-0`. Those are exactly Jest's rules.
+Look at the output. `toBe` uses `Object.is`, so identical-looking objects fail, `NaN` equals itself, and `0` differs from `-0`. Those are exactly Jest's rules. The fourth message reads `expected 0 to be 0` because `JSON.stringify(-0)` is `"0"`, a small lesson in why matcher libraries need their own printers.
 
 ## Traps in deep equality
 

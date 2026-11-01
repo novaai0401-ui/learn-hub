@@ -14,7 +14,7 @@ An H2 test proves that your code works on H2. Testcontainers starts the real Pos
 
 ## Version 2.x
 
-Testcontainers 2.0 dropped JUnit 4, renamed module artifacts with a `testcontainers-` prefix, and moved container classes into `org.testcontainers.<module>` packages.
+Testcontainers 2.0 (2.0.5 at the time of writing) dropped JUnit 4, renamed module artifacts with a `testcontainers-` prefix, and moved container classes into `org.testcontainers.<module>` packages. The new `org.testcontainers.postgresql.PostgreSQLContainer` is not generic, so the old `PostgreSQLContainer<?>` form goes away.
 
 ```xml
 <dependency>
@@ -60,6 +60,10 @@ static PostgreSQLContainer postgres = new PostgreSQLContainer("postgres:17-alpin
 | Singleton (manual `start()` in a base class static block) | Once per JVM | Fastest, data needs cleaning |
 
 The docs note the JUnit extension is only tested with sequential execution, so don't assume it is parallel-safe.
+
+**Reuse across runs:** `.withReuse(true)` plus `testcontainers.reuse.enable=true` in `~/.testcontainers.properties` keeps a container alive between local runs. It is a developer convenience, not for CI.
+
+**In CI** the runner needs a Docker socket. On a Kubernetes or OpenShift agent with no privileged Docker, the usual answers are a remote Docker host, Testcontainers Cloud, or a rootless Podman socket with Ryuk disabled by `TESTCONTAINERS_RYUK_DISABLED=true`, in which case nothing cleans up after a crash.
 
 Pin image tags, never `latest`. Use wait strategies (modules have them built in). Never hard-code host ports: containers get random ports, read with `getMappedPort`. In Node:
 

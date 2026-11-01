@@ -46,13 +46,21 @@ npx lhci autorun
 
 Lighthouse is **lab** data: a simulated device and network. Interaction to Next Paint (INP) needs real interaction, so the lab proxy is Total Blocking Time. **Field** data (CrUX, your own RUM with `web-vitals`) is what users experience. Use the lab to stop regressions and the field to judge reality.
 
-Noise: use several runs (the median is reported), a dedicated runner, and tolerance. Do not fail a PR on a 1-point drop.
+Noise: use several runs, a dedicated runner, and tolerance. Do not fail a PR on a 1-point drop.
+
+Watch the aggregation. The LHCI docs give the default assertion options as `{"aggregationMethod": "optimistic", "minScore": 1}`, so by default an assertion is checked against the **best** of your runs: it fails only if every run is bad. That cuts noise, and also hides a regression that shows up in two runs of three. The other methods are `median`, `pessimistic` and `median-run`. For a strict gate:
+
+```json
+"largest-contentful-paint": ["error", { "maxNumericValue": 2500, "aggregationMethod": "median-run" }]
+```
 
 ```ts run
 const runs = [2100, 2600, 2300];
 const median = (a: number[]) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)];
-console.log(median(runs));
-console.log(median(runs) <= 2500 ? "pass" : "fail");
+const optimistic = Math.min(...runs); // lower is better for a time metric
+const pessimistic = Math.max(...runs);
+console.log(optimistic, median(runs), pessimistic);
+console.log(pessimistic <= 2500 ? "pass" : "fail"); // the worst run breaks the budget
 ```
 
 ## Exercise: bundle budget
@@ -85,7 +93,7 @@ for (const { name, kb } of sizes) {
 > Lab is controlled and repeatable, so it is good in CI. Field is real users, and shows the real distribution.
 
 **Q: Why three runs?**
-> Single runs are noisy. LHCI takes the median run for assertions, reducing false failures.
+> Single runs are noisy. By default assertions use the `optimistic` method, the best run, so one bad run does not fail the build. Set `aggregationMethod` to `median-run` for a stricter gate.
 
 **Q: What are the Core Web Vitals?**
 > LCP, INP and CLS. The good thresholds are 2.5 s, 200 ms and 0.1, at the 75th percentile of field data.

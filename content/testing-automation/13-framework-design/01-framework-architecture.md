@@ -39,6 +39,10 @@ One owner per area. Lint rules (no `waitForTimeout`, no `.only`, await required)
 
 A shared framework is a product: versioned, documented, with users, and a changelog.
 
+**Reporting:** JUnit XML is the common format, so any dashboard can read it. Allure adds history and categories on top. The HTML report plus traces is enough for a small team.
+
+**AI-assisted testing:** Playwright's agents and its MCP server let a model drive a browser through the accessibility tree. That is useful for drafting tests and triaging failures. Three cautions: a generated test records what the app *does*, not what it *should* do; a self-healing locator can hide a real regression; and a model in CI needs a test account and no production data. Review the output as code, and keep humans deciding what is correct.
+
 **Metrics:** escaped defects, time to feedback, flake rate, mean time to diagnose, pipeline cost. Not test count, not coverage alone.
 
 ```ts run
@@ -95,6 +99,9 @@ try {
 
 **Q: Is BDD worthwhile?**
 > Only if non-developers really read and write it. Otherwise Gherkin is just an expensive extra layer.
+
+**Q: Would you let AI write your tests?**
+> As drafts, yes. It can only observe current behaviour, so a person states the expected result, and a healed locator gets reviewed like any other change.
 
 **Q: How do you measure the framework's success?**
 > Escaped defects, PR feedback time, flake rate and how long diagnosis takes.

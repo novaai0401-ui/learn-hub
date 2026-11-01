@@ -78,12 +78,26 @@ Upgraders should check the migration guide. The items most likely to bite:
 * `test.sequential` and `describe.sequential` are gone. Use `concurrent: false`.
 * Worker ids (`VITEST_POOL_ID`, `VITEST_WORKER_ID`) start at 1.
 * Vitest no longer searches parent directories for a config file.
-* `coverage.include` and `coverage.exclude` match paths relative to the root.
-* Generated artifacts move to a `.vitest` directory.
+* `coverage.include` and `coverage.exclude` match project-relative paths, and a pattern with no wildcard matches everything inside that directory.
+* Attachments, failure screenshots, blob reports and HTML, JSON and JUnit reporter output move under `.vitest/`, and the JSON and JUnit reporters write to files by default rather than stdout.
 
 ## Browser Mode
 
-jsdom imitates a browser. **Vitest Browser Mode** runs tests in a real one, through a provider such as `@vitest/browser-playwright`, so layout, focus and CSS are real, at the cost of speed. Use it for components whose behaviour depends on the browser. In Vitest 5 its locators match text exactly by default, and `toHaveTextContent` no longer accepts a regex (use `toMatchTextContent`).
+jsdom imitates a browser. **Vitest Browser Mode** runs tests in a real one, through a provider such as `@vitest/browser-playwright`, so layout, focus and CSS are real, at the cost of speed. Use it for components whose behaviour depends on the browser. In Vitest 5 `browser.locators.exact` defaults to `true`, so text matches are exact and case-sensitive, and `toHaveTextContent` checks exact equality and no longer accepts a regex (use `toMatchTextContent` for partial or regex matches). The WebdriverIO provider moved to the vitest-community organisation.
+
+```ts
+// vitest.config.ts, with @vitest/browser-playwright installed
+import { defineConfig } from "vitest/config";
+import { playwright } from "@vitest/browser-playwright";
+
+export default defineConfig({
+  test: { browser: { enabled: true, provider: playwright(), instances: [{ browser: "chromium" }] } },
+});
+```
+
+## Projects
+
+One repository often needs several setups: `node` for server code, `jsdom` for components, a real browser for a few. `test.projects` holds them in one config, and `vitest run --project=browser` picks one. Each project has its own environment and setup files, while the run shares one report.
 
 ## Pools and isolation
 

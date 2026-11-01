@@ -83,6 +83,41 @@ print(clean_runs(0.001))
 2995
 ```
 
+## Exercise: what pairing buys
+
+```python exercise id=npair
+# Unpaired n per arm, as above. Paired cases needed for McNemar, where p10 and p01 are the
+# flip rates: (za + zb)^2 * (p10 + p01) / (p10 - p01)^2. Both rounded up.
+import math
+
+def n_diff(p1, p2, za=1.96, zb=0.8416):
+    return 0  # TODO
+
+def n_paired(p10, p01, za=1.96, zb=0.8416):
+    return 0  # TODO
+
+print(n_diff(0.90, 0.85))
+print(n_paired(0.06, 0.01))
+```
+```python solution id=npair
+import math
+
+def n_diff(p1, p2, za=1.96, zb=0.8416):
+    return math.ceil((za + zb) ** 2 * (p1 * (1 - p1) + p2 * (1 - p2)) / (p1 - p2) ** 2)
+
+def n_paired(p10, p01, za=1.96, zb=0.8416):
+    return math.ceil((za + zb) ** 2 * (p10 + p01) / (p10 - p01) ** 2)
+
+print(n_diff(0.90, 0.85))
+print(n_paired(0.06, 0.01))
+```
+```text expect id=npair
+683
+220
+```
+
+Both describe a 5-point drop. If only 7% of cases flip, 220 paired cases do the work of 683 per arm.
+
 ## Interview check
 
 **Q: How many eval cases do you need?**

@@ -20,7 +20,7 @@ boundary in isolation.
 3. The **provider** replays each interaction against its real code in its own CI, using state handlers to set up data.
 4. **can-i-deploy** asks the broker whether this version is verified against what is in the target environment.
 
-It is *consumer-driven*: only fields actually used are locked, so the provider can change anything else freely. Compared to OpenAPI validation, Pact checks real usage, while a schema checks the shape of everything.
+`Pact` here is the V4 class (exported as `PactV4` too) and `Matchers` is the V3 matcher set. It is *consumer-driven*: only fields actually used are locked, so the provider can change anything else freely. Compared to OpenAPI validation, Pact checks real usage, while a schema checks the shape of everything.
 
 ## Consumer test (`@pact-foundation/pact` 17)
 
@@ -68,9 +68,21 @@ await new Verifier({
   pactBrokerToken: process.env.PACT_BROKER_TOKEN,
   publishVerificationResult: !!process.env.CI,
   providerVersion: process.env.GIT_SHA,
+  providerVersionBranch: process.env.GIT_BRANCH,
+  consumerVersionSelectors: [{ mainBranch: true }, { matchingBranch: true }, { deployedOrReleased: true }],
+  enablePending: true,
+  includeWipPactsSince: "2026-01-01",
   stateHandlers: { "a todo exists": async () => seedTodo() },
 }).verifyProvider();
 ```
+
+Three settings keep this workable at scale:
+
+* **Consumer version selectors** choose which pacts to verify: the main branch, a matching feature branch, and everything deployed or released. Without them a provider can miss a consumer version that is live.
+* **Pending pacts** (`enablePending`): a new contract is verified and reported, but does not fail the provider build until the provider has passed it once. A consumer cannot break a provider's pipeline by publishing.
+* **WIP pacts** (`includeWipPactsSince`) pull in unverified pacts from any branch, also without failing the build.
+
+**Bi-directional contract testing** (PactFlow) is a static alternative: the consumer's pact is compared with the provider's own OpenAPI document, with no replay. It is easier to adopt, particularly for a third party, and weaker, because the OpenAPI document is only as honest as the tests behind it.
 
 ## The gate
 

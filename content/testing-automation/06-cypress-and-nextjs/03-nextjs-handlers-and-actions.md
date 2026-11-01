@@ -32,6 +32,9 @@ Use `NextRequest` from `next/server` if the handler reads `req.nextUrl` or `req.
 An action is an async function too, but it may call `cookies()`, `headers()`, `revalidatePath`, and `redirect`, which need Next's request scope. Mock them:
 
 ```ts
+import { revalidatePath } from "next/cache";
+import { createTodo } from "./actions";
+
 vi.mock("next/headers", () => ({
   cookies: async () => ({ get: () => ({ value: "session-1" }) }),
 }));

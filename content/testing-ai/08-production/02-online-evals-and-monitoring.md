@@ -75,6 +75,30 @@ print(fires([0.1, 0.3, 0.4, 0.5, 0.1, 0.3, 0.1, 0.3, 0.3], 0.2))
 [2, 8]
 ```
 
+## Exercise: reweight a targeted sample
+
+```python exercise id=ht
+# strata: list of (passed, sampled, sampling_rate). Each sampled trace stands for
+# 1/rate production traces (Horvitz-Thompson). Return (naive rate, weighted rate), rounded to 4.
+def estimate(strata):
+    return 0.0, 0.0  # TODO
+
+print(estimate([(90, 100, 0.01), (10, 50, 0.5)]))
+```
+```python solution id=ht
+def estimate(strata):
+    naive = sum(p for p, _, _ in strata) / sum(n for _, n, _ in strata)
+    w = sum(p / r for p, _, r in strata) / sum(n / r for _, n, r in strata)
+    return round(naive, 4), round(w, 4)
+
+print(estimate([(90, 100, 0.01), (10, 50, 0.5)]))
+```
+```text expect id=ht
+(0.6667, 0.8931)
+```
+
+Mixing in the thumbs-down sample without weights reports 67% for a system near 89%.
+
 ## Interview check
 
 **Q: How do you evaluate in production with no labels?**

@@ -55,6 +55,24 @@ Fixes:
 * **Select then confirm:** choose the best on dev, confirm it **once** on held-out. This is the cleanest for prompt tuning.
 * **No peeking:** checking repeatedly and stopping when significant inflates false positives. Fix n up front or use sequential methods, which matters for online A/B tests.
 
+## Peeking, measured
+
+An A/A test with no true difference, checked at ten interim looks and stopped at the first |z| > 1.96:
+
+```python run
+import numpy as np
+
+rng = np.random.default_rng(0)
+sims, looks, per_look = 4000, 10, 50
+x = rng.normal(0, 1, (sims, looks * per_look))
+cum = np.cumsum(x, axis=1)[:, per_look - 1::per_look]
+z = cum / np.sqrt(per_look * np.arange(1, looks + 1))
+print("false positive, last look only:", round(float((np.abs(z[:, -1]) > 1.96).mean()), 3))
+print("false positive, any of 10 looks:", round(float((np.abs(z) > 1.96).any(axis=1).mean()), 3))
+```
+
+The nominal 5% becomes about 20%. If you must look early, use a **group sequential** design (Pocock, or O'Brien-Fleming, which spends little alpha early) or **always-valid** inference such as mSPRT, which gives a p-value you may check at any time at the price of some power.
+
 ## Exercise: Benjamini-Hochberg
 
 ```python exercise id=bh
@@ -85,6 +103,37 @@ print(bh([0.5, 0.6]))
 [0, 1]
 []
 ```
+
+## Exercise: stopping rules
+
+```python exercise id=peek
+# ps: p-values at successive looks. Return the index of the first look with p < alpha,
+# or None. Then correct(ps, alpha) repeats it at alpha / number of planned looks.
+def stop_at(ps, alpha=0.05):
+    return None  # TODO
+
+def correct(ps, alpha=0.05):
+    return None  # TODO
+
+print(stop_at([0.2, 0.04, 0.03, 0.008]), correct([0.2, 0.04, 0.03, 0.008]))
+print(stop_at([0.2, 0.04, 0.03, 0.02]), correct([0.2, 0.04, 0.03, 0.02]))
+```
+```python solution id=peek
+def stop_at(ps, alpha=0.05):
+    return next((i for i, p in enumerate(ps) if p < alpha), None)
+
+def correct(ps, alpha=0.05):
+    return stop_at(ps, alpha / len(ps))
+
+print(stop_at([0.2, 0.04, 0.03, 0.008]), correct([0.2, 0.04, 0.03, 0.008]))
+print(stop_at([0.2, 0.04, 0.03, 0.02]), correct([0.2, 0.04, 0.03, 0.02]))
+```
+```text expect id=peek
+1 3
+1 None
+```
+
+Dividing alpha by the looks is a crude, conservative version of what group sequential designs do properly.
 
 ## Interview check
 

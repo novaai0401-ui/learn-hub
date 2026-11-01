@@ -56,6 +56,8 @@ mvn test-compile org.pitest:pitest-maven:mutationCoverage
 mvn -DwithHistory test-compile org.pitest:pitest-maven:mutationCoverage
 ```
 
+The JUnit 5 plugin goes on PIT's classpath, under the plugin's `<dependencies>`, not your project's. In Gradle, `junit5PluginVersion` does this. Versions are coupled: `pitest-junit5-plugin` 1.2.3 needs PIT 1.19.4 or later, so upgrade the two together.
+
 PIT mutates **bytecode**, not source, which makes it fast, and it uses coverage to run only relevant tests. `withHistory` speeds up reruns. Python's options are mutmut and Cosmic Ray.
 
 ## The official formulas
@@ -78,7 +80,7 @@ console.log("covered score", ((detected / covered) * 100).toFixed(1));
 
 ## Rollout
 
-Do not run it on everything. Target high-risk modules. Run nightly or on the diff only: Google's practice (Petrović et al.) surfaces a limited set of relevant mutants in code review rather than a score. Filter uninteresting mutants (log messages). Set `break` from your baseline, and then ratchet.
+Do not run it on everything. Target high-risk modules. Run nightly or on the diff only: Google's practice (Petrović et al., "Practical Mutation Testing at Scale", IEEE TSE) mutates only changed lines, filters likely-irrelevant mutants, caps them per line and per review, and surfaces them in code review rather than as a score. Across 760,000 changes it evaluated almost 17 million mutants and surfaced about 2 million. Filter uninteresting mutants (log messages). Set `break` from your baseline, and then ratchet.
 
 ## Exercise: compute both
 

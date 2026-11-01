@@ -135,6 +135,38 @@ except ValueError:
 judge no better than chance
 ```
 
+## Exercise: Cohen's kappa
+
+```python exercise id=kappa
+# Return kappa rounded to 4. If chance agreement is 1 (both raters constant and equal),
+# kappa is undefined: return None.
+def kappa(a, b):
+    return 0.0  # TODO
+
+print(kappa([1, 1, 1, 1, 0, 0], [1, 1, 1, 0, 0, 0]))
+print(kappa([1, 0, 1, 0], [0, 1, 0, 1]))
+print(kappa([1, 1], [1, 1]))
+```
+```python solution id=kappa
+def kappa(a, b):
+    n = len(a)
+    po = sum(x == y for x, y in zip(a, b)) / n
+    pa, pb = sum(a) / n, sum(b) / n
+    pe = pa * pb + (1 - pa) * (1 - pb)
+    return None if pe == 1 else round((po - pe) / (1 - pe), 4)
+
+print(kappa([1, 1, 1, 1, 0, 0], [1, 1, 1, 0, 0, 0]))
+print(kappa([1, 0, 1, 0], [0, 1, 0, 1]))
+print(kappa([1, 1], [1, 1]))
+```
+```text expect id=kappa
+0.6667
+-1.0
+None
+```
+
+Negative kappa means worse than chance: these raters disagree systematically.
+
 ## Interview check
 
 **Q: Why kappa rather than percentage agreement?**

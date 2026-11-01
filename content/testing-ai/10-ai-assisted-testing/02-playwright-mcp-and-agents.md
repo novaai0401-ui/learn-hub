@@ -8,6 +8,8 @@ objectives:
   - Decide between MCP and CLI for agents
 ---
 
+> **Status: emerging.** Playwright MCP and test agents ship in real tools, but independent evidence on their results is thin. The deterministic Playwright test is the established part.
+
 ## Playwright MCP
 
 ```json
@@ -126,6 +128,37 @@ print(find(SNAP, "link", "Home"))
 e3
 ambiguous
 None
+```
+
+## Exercise: review a healer's diff
+
+```python exercise id=heal
+# Lines start with + or -. Return "review:skip" if an added line has test.skip or
+# test.fixme; else "review:assert" if a removed line has expect(; else "locator-only".
+def review(diff):
+    return ""  # TODO
+
+print(review("+ test.skip('checkout', async () => {"))
+print(review("- await expect(total).toHaveText('$90');\n+ await expect(total).toBeVisible();"))
+print(review("- page.getByTestId('buy')\n+ page.getByRole('button', { name: 'Buy' })"))
+```
+```python solution id=heal
+def review(diff):
+    lines = diff.splitlines()
+    if any(l.startswith("+") and ("test.skip" in l or "test.fixme" in l) for l in lines):
+        return "review:skip"
+    if any(l.startswith("-") and "expect(" in l for l in lines):
+        return "review:assert"
+    return "locator-only"
+
+print(review("+ test.skip('checkout', async () => {"))
+print(review("- await expect(total).toHaveText('$90');\n+ await expect(total).toBeVisible();"))
+print(review("- page.getByTestId('buy')\n+ page.getByRole('button', { name: 'Buy' })"))
+```
+```text expect id=heal
+review:skip
+review:assert
+locator-only
 ```
 
 ## Interview check

@@ -35,7 +35,7 @@ Refactorings change structure and not behaviour. Robert Martin named the opposit
 
 The heuristic: prefer the higher-priority (simpler) transformation, and choose the next *test* that allows it. If you must jump to a big transformation, you may have chosen the wrong test.
 
-His sort example shows this. Choosing tests in a poor order drives you to bubble sort; choosing tests that allow simpler transformations leads to quicksort. It is a premise, not a proven result, and worth saying so.
+His companion post, "Transformation Priority and Sorting", explores the idea on a sort kata: the transformations you prefer steer which algorithm emerges. Read it before quoting specifics. It is a premise, not a proven result; he says the list is only roughly ordered and that the order is likely not correct.
 
 ```typescript run
 // Word wrap: the kata often cited for hitting an impasse if tests come in the wrong order.

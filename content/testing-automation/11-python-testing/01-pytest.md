@@ -17,7 +17,7 @@ pytest -q
 pytest -n auto --cov=app --junitxml=reports/junit.xml
 ```
 
-Discovery finds `test_*.py` files, then `test_*` functions and `Test*` classes. pytest **rewrites `assert`** at import time, so a plain `assert a == b` shows both values on failure. Current version is 9.x.
+Discovery finds `test_*.py` files, then `test_*` functions and `Test*` classes. pytest **rewrites `assert`** at import time, so a plain `assert a == b` shows both values on failure. Current version is 9.x (9.2 when checked).
 
 ```python
 # pyproject.toml has: [tool.pytest.ini_options] addopts = "-ra --strict-markers"

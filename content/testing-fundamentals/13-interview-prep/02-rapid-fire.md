@@ -66,6 +66,36 @@ objectives:
 **Q: Flaky definition?**
 > Different results on the same code.
 
+**Q: Default Vitest `allowOnly` in CI?**
+> false, from `!process.env.CI`.
+
+**Q: Does `vitest --shard` split by duration?**
+> No, by test files.
+
+**Q: Cucumber parallel property?**
+> `cucumber.execution.parallel.enabled=true`.
+
+**Q: Where does pitest-junit5-plugin go?**
+> In the PIT plugin's dependencies.
+
+**Q: fast-check default runs?**
+> 100.
+
+**Q: Hypothesis default `max_examples` and `deadline`?**
+> 100 and 200 ms.
+
+**Q: Who wrote QuickCheck?**
+> Koen Claessen and John Hughes.
+
+**Q: What does `can-i-deploy` read?**
+> The broker's matrix of verified version pairs.
+
+**Q: Six k6 test types?**
+> Smoke, average-load, stress, soak, spike, breakpoint.
+
+**Q: DORA's newest metric?**
+> Rework rate.
+
 ```typescript run
 const cards = [["AAA", "Arrange Act Assert"], ["SUT", "system under test"], ["DRE", "defect removal efficiency"]];
 for (const [k, v] of cards) console.log(`${k}: ${v}`);

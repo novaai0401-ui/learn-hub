@@ -47,6 +47,23 @@ No rewrite, no big-bang coverage mandate.
 
 Critical journey E2E, types, unit tests on money logic, error monitoring, feature flags. Accept debt explicitly and write down what you skipped.
 
+## Scenario 4: React product with a micro-frontend shell, 8 teams
+
+Risks: integration between remotes, shared dependency versions, slow global E2E, regressions in the design system.
+
+- Static base: strict types and lint on every remote.
+- Each remote: trophy, with Testing Library and MSW; contract tests against its backend.
+- Shell: a test per remote that loads the real build in a stub shell, and a version-compatibility check on shared packages.
+- Design system: visual regression and axe on its stories.
+- Global E2E: five journeys at most, run after deploy.
+- Production: RUM, error budgets per remote, and a fast rollback of one remote.
+
+Likely follow-ups: who owns the shared E2E suite (a rota, or the journey's team, never a separate QA silo); how to test server rendering (assert server HTML, then a hydration test for mismatches).
+
+## Whiteboard checks
+
+For any scenario, be ready to give: the budget per stage in minutes, who is paged when a gate breaks, what you would not test and why, and how you will know in six months that the strategy worked.
+
 ```typescript run
 type Sys = { regulated: boolean; services: number; logicHeavy: boolean };
 const recommend = (s: Sys) => [

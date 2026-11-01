@@ -28,8 +28,8 @@ jobs:
   unit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npm run typecheck
@@ -42,13 +42,13 @@ jobs:
         shardIndex: [1, 2, 3, 4]
         shardTotal: [4]
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: blob-report-${{ matrix.shardIndex }}
@@ -59,18 +59,24 @@ jobs:
     needs: [e2e]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: 24, cache: npm }
       - run: npm ci
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with: { path: all-blob-reports, pattern: blob-report-*, merge-multiple: true }
       - run: npx playwright merge-reports --reporter html ./all-blob-reports
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: html-report--attempt-${{ github.run_attempt }}
           path: playwright-report
           retention-days: 14
+  gate:
+    if: ${{ always() }}
+    needs: [unit, e2e]
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}" = "false"
 ```
 
 Why each detail:
@@ -78,11 +84,35 @@ Why each detail:
 * `fail-fast: false`: one failing shard should not cancel others, or the report is incomplete.
 * `if: ${{ !cancelled() }}`: upload reports especially on failure. `always()` would also run after a cancel.
 * `concurrency` cancels superseded runs, and saves money. Don't do this for deploy jobs.
-* Unique artifact names per shard, since v4 artifacts are immutable.
-* A gate job with `needs` across all jobs gives one stable required check, even though the matrix changes.
+* Unique artifact names per shard, since artifacts have been immutable from upload-artifact v4 on.
+* The `gate` job is the one required check, so branch protection survives matrix changes. It needs `always()`: a skipped required job otherwise counts as passing.
 * Secrets are not exposed to `pull_request` runs from forks; do not use `pull_request_target` to run untrusted code with secrets.
 
 Other caching options: cache `~/.cache/ms-playwright` keyed on the Playwright version, or use the official container `mcr.microsoft.com/playwright:v1.64.1-noble` so browsers are preinstalled. The docs note that a browser cache restore is not much faster than downloading, since system dependencies are still needed.
+
+## The same pipeline on Tekton and Harness
+
+The concepts carry over to Kubernetes-native CI, with different seams. In **Tekton** a `Task` is a list of container steps, a `Pipeline` orders tasks with `runAfter`, and a `PipelineRun` is one execution. Tasks run in separate pods and share files through a `workspace`, so there is no artifact action. A `finally` block plays the part of `!cancelled()`.
+
+```yaml
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata: { name: e2e }
+spec:
+  workspaces: [{ name: source }]
+  tasks:
+    - name: e2e
+      matrix:
+        params: [{ name: shard, value: ["1/4", "2/4", "3/4", "4/4"] }]
+      taskRef: { name: playwright-run }
+      workspaces: [{ name: source, workspace: source }]
+  finally:
+    - name: merge-report
+      taskRef: { name: playwright-merge }
+      workspaces: [{ name: source, workspace: source }]
+```
+
+On OpenShift, containers run as a random non-root user by default, so an image that writes to its home directory fails: set `HOME` to a writable path. **Harness** models the same with stages, steps and looping strategies (`matrix`, `parallelism`), and adds Test Intelligence for selection. In an interview, name the mapping rather than the syntax: matrix, shared storage, always-run cleanup, one gate.
 
 ```ts run
 // The expand step of a matrix.

@@ -34,7 +34,7 @@ Scan each significant state (open modal, error state), not just page load. On a 
 
 ## The limits
 
-axe reports rule violations it can detect reliably. It cannot judge whether alt text is meaningful, whether focus order makes sense, or whether a screen reader flow works. Deque reports roughly half of real-world issues are found automatically; the WCAG criteria it can fully decide are far fewer. So you still need keyboard-only checks and manual screen-reader passes.
+axe reports rule violations it can detect reliably. It cannot judge whether alt text is meaningful, whether focus order makes sense, or whether a screen reader flow works. The axe-core README states that it finds on average 57% of WCAG issues automatically. That figure counts issues by volume, not WCAG success criteria; the criteria it can fully decide are far fewer. It also returns `incomplete` results, where it cannot be sure and a person must review. So you still need keyboard-only checks and manual screen-reader passes.
 
 ```ts run
 type V = { id: string; impact: "minor" | "moderate" | "serious" | "critical"; nodes: number };

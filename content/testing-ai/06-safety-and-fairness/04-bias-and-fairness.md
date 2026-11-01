@@ -86,6 +86,37 @@ print(eo(rows))
 (0.3, 0.2)
 ```
 
+## Exercise: paired counterfactual test
+
+```python exercise id=cf
+# pairs: (score for name A, score for name B) on the same template. Return the mean gap
+# rounded to 4, and an exact two-sided sign test p on the non-zero gaps, rounded to 4.
+import math
+
+def cf(pairs):
+    return 0.0, 1.0  # TODO
+
+print(cf([(80, 72), (75, 70), (60, 60), (90, 85), (70, 66), (66, 60)]))
+```
+```python solution id=cf
+import math
+
+def cf(pairs):
+    gaps = [a - b for a, b in pairs]
+    pos = sum(g > 0 for g in gaps)
+    neg = sum(g < 0 for g in gaps)
+    n, k = pos + neg, min(pos, neg)
+    p = min(1.0, 2 * sum(math.comb(n, i) for i in range(k + 1)) / 2 ** n) if n else 1.0
+    return round(sum(gaps) / len(gaps), 4), round(p, 4)
+
+print(cf([(80, 72), (75, 70), (60, 60), (90, 85), (70, 66), (66, 60)]))
+```
+```text expect id=cf
+(4.6667, 0.0625)
+```
+
+Every non-tied gap points one way, yet five pairs cannot reach 5%. Use many more templates before you claim a result either way.
+
 ## Interview check
 
 **Q: Demographic parity versus equalised odds?**
