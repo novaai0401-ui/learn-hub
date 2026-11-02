@@ -40,7 +40,7 @@
     ".next-desktop/types/**/*.ts",
     ".next-desktop/dev/types/**/*.ts"
   ],
-  "exclude": [
+  "exclude": ["workbench", "desktop", "android", "out", 
     "node_modules"
   ]
 }
