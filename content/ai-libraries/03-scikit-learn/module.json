@@ -1,0 +1,1 @@
+{"title":"scikit-learn API design","description":"The estimator contract (fit, predict, transform), pipelines and ColumnTransformer, model selection with cross-validation, and custom estimators without leakage."}

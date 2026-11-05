@@ -1,0 +1,1 @@
+{"title":"PyTorch","description":"Tensors and devices, autograd, nn.Module and the training loop, Dataset and DataLoader, torch.compile, mixed precision and checkpoints, each re-implemented in numpy so it runs here."}

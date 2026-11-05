@@ -1,0 +1,15 @@
+# Lab for the "AI 11: The Python AI stack and AI UIs" track. Python 3.10+.
+#   uv venv && uv pip install -r requirements.txt        (or: python -m venv .venv && pip install -r requirements.txt)
+#   python gradio_app.py            -> http://127.0.0.1:7860
+#   streamlit run streamlit_app.py  -> http://localhost:8501
+# Both apps work offline with a deterministic fallback. Set ANTHROPIC_API_KEY to use Claude
+# (optional TRIAGE_MODEL, default claude-sonnet-5-5, an example id: keep it in config).
+# Latest versions on PyPI as of 2026-11-05 (pydantic, scipy, scikit-learn, gradio, streamlit checked there;
+# numpy and anthropic pins not re-checked). Not install-tested together in this audit.
+pydantic==2.14.3
+numpy==2.4.4
+scipy==1.18.1
+scikit-learn==1.9.1
+gradio==6.31.0
+streamlit==1.66.1
+anthropic==2.5.0

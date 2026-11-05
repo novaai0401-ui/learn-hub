@@ -1,0 +1,1 @@
+{"title":"Linear algebra III: SVD, PCA, tensors and einsum","description":"The singular value decomposition and low-rank approximation (Eckart-Young), PCA derived three ways, and tensors, broadcasting and einsum as the language of deep-learning code."}

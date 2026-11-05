@@ -235,6 +235,14 @@
       "goal": "Understand AI from the first model to production agents: train a model from scratch, build and train a tiny GPT, fine-tune and align it, then build RAG systems, LangChain/LangGraph apps, MCP servers and agents.",
       "steps": [
         {
+          "track": "math-for-ai",
+          "focus": "The maths under every model: linear algebra, calculus, probability, optimisation, explained from zero."
+        },
+        {
+          "track": "numpy-pandas",
+          "focus": "The everyday data tools, arrays to groupby."
+        },
+        {
           "track": "ml-foundations",
           "focus": "Gradient descent, backpropagation and a neural network built by hand."
         },
@@ -269,6 +277,14 @@
         {
           "track": "testing-ai",
           "focus": "Evals, red-team tests, drift, and AI-assisted testing."
+        },
+        {
+          "track": "ai-libraries",
+          "focus": "Pydantic, scikit-learn, PyTorch, Hugging Face, LLM SDKs and AI UIs."
+        },
+        {
+          "track": "ai-history-research",
+          "focus": "How AI got here, what research is doing now, and how to judge hype."
         }
       ],
       "exit": "You can explain attention on a whiteboard, decide between prompting, RAG and fine-tuning, and design a production agent with tools, memory, approvals and an eval suite."

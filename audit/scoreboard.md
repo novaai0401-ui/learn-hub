@@ -43,6 +43,10 @@ Each new track has a researched checklist in `audit/topics/<track>.md` and an au
 | Testing fundamentals, TDD and BDD (`testing-fundamentals`) | 54 | 62 | 27/27 | 20/20 | 23/23 | 15/15 | 2 |
 | Front-end and automation testing (`testing-automation`) | 51 | 57 | 37/37 | 22/22 | 20/20 | 21/21 | 2 |
 | AI 9: Testing AI and AI-assisted testing (`testing-ai`) | 46 | 71 | 34/34 | 16/16 | 20/20 | 15/15 | 2 |
+| AI 0: Mathematics for ML and AI (`math-for-ai`) | 49 | 65 | 34/34 | 22/22 | 20/20 | 22/22 | 2 |
+| NumPy and pandas in depth (`numpy-pandas`) | 41 | 74 | 27/27 | 15/15 | 20/20 | 16/16 | 2 |
+| AI 10: AI history and today's research (`ai-history-research`) | 45 | 52 | 29/29 | 21/21 | 20/20 | 24/24 | 2 |
+| AI 11: The Python AI stack and AI UIs (`ai-libraries`) | 42 | 52 | 27/27 | 17/17 | 20/20 | 24/24 | 2 |
 | Bash & shell scripting (`bash`) | 49 | 52 | 31/31 | 18/18 | 20/20 | 20/20 | 2 |
 | PowerShell scripting (`powershell`) | 45 | 84 | 34/34 | 15/15 | 20/20 | 27/27 | 2 |
 | Git & GitHub (`git-github`) | 50 | 59 | 32/32 | 21/21 | 20/20 | 31/31 | 2 |

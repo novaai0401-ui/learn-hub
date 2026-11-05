@@ -1,0 +1,1 @@
+{"title":"Inference: MLE, MAP, conjugacy and sampling","description":"Maximum likelihood and MAP estimation (and the losses they secretly are), conjugate priors and posterior updating, and sampling methods from inverse CDF and rejection to importance sampling and Metropolis-Hastings MCMC."}

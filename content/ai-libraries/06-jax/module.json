@@ -1,0 +1,1 @@
+{"title":"JAX","description":"Pure functions with jit, grad and vmap, explicit PRNG keys, and when to choose JAX over PyTorch."}

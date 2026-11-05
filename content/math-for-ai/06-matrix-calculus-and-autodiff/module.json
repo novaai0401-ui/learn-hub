@@ -1,0 +1,1 @@
+{"title":"Matrix calculus and automatic differentiation","description":"Gradients with respect to vectors and matrices, layout conventions, the identities you actually need for backprop, and forward-mode (dual numbers) versus reverse-mode (tape) autodiff built from scratch."}
