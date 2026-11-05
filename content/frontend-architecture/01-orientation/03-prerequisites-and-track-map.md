@@ -8,6 +8,22 @@ objectives:
   - Order topics by dependency with a topological sort (the same algorithm bundlers use)
 ---
 
+## Explain it like I'm 10
+
+This lesson tells you what you should already know before starting, how the runnable examples work, and in what order the topics come.
+
+**Picture it:** the first page of a hiking guidebook. It says "you should be able to walk 10 kilometres and read a map", explains the symbols used in the book, and shows a map of all the trails with the order to try them.
+
+**Tiny example:** you should be comfortable with modern JavaScript, promises and a little TypeScript. The examples in this track are small programs that simulate real tools, like a pretend bundler, so you can see the idea working in the page without installing anything.
+
+**Words to know:**
+- **Prerequisite**: something you need to know first.
+- **Cell**: a runnable code box in a lesson.
+- **Simulation**: a small program that copies how a real tool behaves.
+- **Track map**: the list of modules and their order.
+- **Module**: here, one group of related lessons.
+- **Topological sort**: putting things in an order where each one comes after everything it depends on, the same trick bundlers and monorepo tools use.
+
 ## Prerequisites
 
 You should be comfortable with:

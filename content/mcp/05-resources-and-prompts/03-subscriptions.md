@@ -8,6 +8,22 @@ objectives:
   - Explain subscriptions/listen in 2026-07-28
 ---
 
+## Explain it like I'm 10
+
+Information changes. Instead of asking a server over and over "has this file changed yet?", an app can **subscribe** and the server will tell it when something changes. There are two kinds of change: a resource's contents changed, or the list of resources itself changed.
+
+Think of following a friend's blog. You get a ping when an existing post is edited (contents changed), and a different ping when a new post appears or one is deleted (the list changed).
+
+Tiny example: the app subscribes to "notes/todo.txt." Mia adds "buy milk" to it. The server sends "updated: notes/todo.txt," and the app reads it again to get the new text. The notice just says "it changed"; it does not carry the new contents.
+
+In the 2026-07-28 edition, the separate subscribe and unsubscribe requests are gone; the client opens a long-lived listening request (`subscriptions/listen`) that says which changes it wants, and it may keep several open at once.
+
+Words to know:
+- **Subscribe / unsubscribe**: start or stop receiving change notices for a resource.
+- **notifications/resources/updated**: "this resource's contents changed."
+- **list_changed**: "the set of resources changed."
+- **Stream**: a connection that keeps delivering messages over time.
+
 ## Two kinds of change
 
 | Notification | Meaning | Requires |

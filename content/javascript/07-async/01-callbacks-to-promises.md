@@ -8,6 +8,22 @@ objectives:
   - Propagate and recover from errors in a chain; write promisify
 ---
 
+## Explain it like I'm 10
+
+Some jobs take time, like fetching data over the internet. JavaScript does not stop and wait; it carries on and gets told later. The old way was to pass a "call me back" function. The newer way is a promise: an object that stands for a result that will arrive later.
+
+Think of ordering at a burger shop. A callback is giving the cashier your phone number and trusting them to call. A promise is getting a buzzer: it will light up with your burger or with "sorry, we are out", and you decide what to do when it does.
+
+Example: getUser then getOrders then show them. With callbacks that nests three levels deep. With promises you write getUser().then(getOrders).then(show), and one catch at the end handles any failure.
+
+**Words to know**
+- **Asynchronous**: work that finishes later while other code keeps running.
+- **Callback**: a function you hand over to be called when work finishes.
+- **Inversion of control**: trusting someone else's code to call yours correctly.
+- **Promise**: an object for a future value, which is pending, then fulfilled or rejected.
+- **then / catch**: attach what to do on success / on failure; then returns a new promise.
+- **promisify**: wrap a callback-style function so it returns a promise.
+
 ## Callbacks and inversion of control
 
 A callback API hands your continuation to someone else's code. It might call it twice, never, synchronously, or swallow errors. Error-first callbacks (`(err, result) => {}`) plus nesting produce the "pyramid of doom".

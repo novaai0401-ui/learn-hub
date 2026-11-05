@@ -8,6 +8,20 @@ objectives:
   - Search tracked content in the working tree or any commit with git grep
 ---
 
+## Explain it like I'm 10
+
+This lesson covers three tools. Patches turn commits into text files you can email and apply elsewhere. Range-diff compares two versions of the same set of commits, like before and after a rebase. Git grep searches your code quickly, even in old versions.
+
+Patches are like mailing recipe cards: you write each change on a card, and the receiver glues them into their own book. Range-diff is like comparing draft 1 and draft 2 of an essay, chapter by chapter, to see what you changed between drafts. Git grep is the "find" button for the whole repo.
+
+Tiny example: "git format-patch -3" writes three .patch files; your friend runs "git am *.patch" to get the same commits. After you rebase a branch, "git range-diff old...new" shows that only commit 2 changed. "git grep -n TODO v1.0" finds every TODO in version 1.0.
+
+Words to know:
+- **Patch**: a text file describing a change.
+- **format-patch / am**: make patch files from commits / apply them as commits.
+- **range-diff**: compare two series of commits.
+- **git grep**: search tracked files or any revision.
+
 ## Patches: format-patch and am
 
 Before pull requests, and still in the Linux kernel and Git itself, changes travel as **email patches**.

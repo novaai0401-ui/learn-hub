@@ -8,6 +8,22 @@ objectives:
   - Implement a line differ
 ---
 
+## Explain it like I'm 10
+
+A snapshot test saves the output the first time, then fails if the output ever changes. It is quick to write, but people often approve changes without reading them. This lesson also builds a differ, which shows exactly which lines changed.
+
+It is like taking a photo of your tidy room. Later you compare a new photo with the old one. It is easy to spot changes, but if you just say "fine, use the new photo" every time, you might accept a mess.
+
+Tiny example: the old output is lines "a, b, c" and the new one "a, x, c". The differ finds the longest shared sequence, "a, c", and reports that x was added and b was removed. Shared lines stay unchanged.
+
+Words to know:
+- Snapshot: a saved copy of output.
+- Snapshot test: a test comparing output to the saved copy.
+- Update: replacing the saved snapshot with new output.
+- Differ: code that shows what changed between two texts.
+- LCS: longest common subsequence, the longest list of items both texts share in order.
+- Snapshot store: where snapshots are kept.
+
 ## How it works
 
 `expect(value).toMatchSnapshot()` serialises the value. The first run writes it to a `.snap` file; later runs compare

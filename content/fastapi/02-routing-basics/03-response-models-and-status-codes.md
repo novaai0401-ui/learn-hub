@@ -8,6 +8,22 @@ objectives:
   - Choose correct status codes and return custom Responses
 ---
 
+## Explain it like I'm 10
+
+A response model describes what your endpoint sends back. FastAPI uses it to filter out anything that should not be sent, like passwords, and to document the response. Status codes tell the client how things went.
+
+Think of a school report. The teacher's notebook has everything, including private notes. The report sent home only has the parts meant for parents. The response model is the report template.
+
+Tiny example: a User from the database has name, email and password_hash. With response_model=UserOut (name and email only), the hash never leaves. Creating a user returns status 201. With response_model_exclude_unset, fields the client never set are left out.
+
+**Words to know**
+- **Response model**: the shape of data an endpoint returns.
+- **Output filtering**: removing fields not in the response model.
+- **In / Out / DB models**: separate models for input, output and storage.
+- **Status code**: a number like 200, 201 or 404 saying what happened.
+- **Response class**: the kind of response, like JSON or plain text.
+- **exclude_unset**: leave out fields that were not explicitly set.
+
 ## Why a response model
 
 The response model is a **contract** and a **filter**. Whatever the handler returns (dict, ORM object,

@@ -8,6 +8,22 @@ objectives:
   - Migrate a DeploymentConfig without downtime
 ---
 
+## Explain it like I'm 10
+
+DeploymentConfig was OpenShift's own way to roll out apps before Kubernetes had a mature Deployment object. It is deprecated since OpenShift 4.14, so teams are moving to the standard Deployment. This lesson maps the differences and shows the migration.
+
+Think of a school that invented its own homework diary years ago, before the national one existed. The national diary now does almost everything, so the school is switching. A few pages, like the "parent signature" page, work differently, so you need to know how to replace them.
+
+Tiny example: a DeploymentConfig with an ImageStream trigger and a pre-deploy hook. Converted: a Deployment with an image trigger annotation, and the hook becomes a separate Job or an init container. Strategy "Rolling" becomes RollingUpdate with similar settings.
+
+Words to know:
+- **DeploymentConfig (DC)**: the older OpenShift-only rollout object.
+- **Deployment**: the standard Kubernetes rollout object.
+- **Deprecated**: still works but planned for removal; do not use for new work.
+- **Lifecycle hook**: a step run before or after a rollout in a DC.
+- **Image trigger annotation**: makes a Deployment redeploy on ImageStream changes.
+- **Migration**: converting objects from the old kind to the new.
+
 ## The status
 
 * **OpenShift 4.14 deprecated the `DeploymentConfig` API** (`apps.openshift.io/v1`). Existing objects keep working

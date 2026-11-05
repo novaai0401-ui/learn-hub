@@ -8,6 +8,27 @@ objectives:
   - Back each answer with a small computation when asked
 ---
 
+## Explain it like I'm 10
+
+This page collects the twenty machine-learning questions interviewers ask most, with strong answers. Think of it as a revision sheet before a big exam, pointing back to the lessons where each idea is worked out properly.
+
+Story: a football coach drills the moves that come up in every match. These twenty questions are the moves of nearly every ML interview: why models overfit, how gradients flow, how to measure a classifier, how to deploy safely.
+
+A strong answer has three parts: how it works, when it breaks, and a real example. For instance: "Bias is being wrong the same way every time, like scales that always read 2 kilos heavy. You spot it when practice and test scores are both bad. I once fixed it with a bigger model."
+
+Tiny example: training error 30% and validation 31% is a bias problem (too simple); training 1% and validation 20% is variance (memorising).
+
+Words to know:
+
+- **Bias / variance**: too simple, versus too sensitive to the particular training data.
+- **Overfitting**: good on practice data, bad on new data.
+- **Regularization**: penalties or tricks that stop memorising.
+- **Precision / recall**: share of flagged items that were right, and of real ones caught.
+- **Cross-validation**: rotating which data slice is the test.
+- **Leakage**: answers sneaking into training data.
+- **Hyperparameter**: a setting you choose rather than learn.
+- **Drift**: real-world data changing after launch.
+
 How to use this page: read the question, answer it out loud in under two minutes, then compare. A senior
 answer has three parts: **the mechanism** (how it works), **the trade-off** (when it fails), and **an
 example from practice**. Lesson references are `module/lesson`.

@@ -8,6 +8,22 @@ objectives:
   - Compare LangGraph checkpointers, Temporal and queue-based designs
 ---
 
+## Explain it like I'm 10
+
+Some agents run for hours or days, or wait for a person to reply. If the computer crashes halfway, you do not want to start again or repeat actions. Durable execution saves progress after every step so the run can pick up where it stopped.
+
+It is like a board game you save each evening. You write down whose turn it is and where everyone stands. Next day you set it up from the notes and carry on. A journal of every move also lets you replay the game exactly. Where the picture stops working: replay only gives the same result if the deciding code acts the same way each time, and real actions like payments are not redone; their saved results are reused.
+
+Tiny example: steps 1 and 2 finish and are saved. The process crashes on step 3. On restart, steps 1 and 2 are read from the save, and only step 3 runs.
+
+Words to know:
+- Durable execution: running work so it survives crashes and restarts.
+- Checkpoint: a saved snapshot of progress.
+- Resume: continue from the last checkpoint.
+- Journal: a log of each completed step and its result.
+- Replay: rebuilding state by re-reading the journal.
+- Deterministic: always does the same thing given the same inputs.
+
 ## Why in-memory loops are not enough
 
 A `while True` loop in a web request dies with the process: a deploy, an OOM, a timeout at the load

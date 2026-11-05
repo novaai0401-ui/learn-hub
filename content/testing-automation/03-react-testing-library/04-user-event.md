@@ -8,6 +8,23 @@ objectives:
   - Test keyboard and focus behaviour
 ---
 
+## Explain it like I'm 10
+
+fireEvent sends one single event to an element. user-event acts like a real person, sending the whole chain of events that a real click or key press makes. That catches bugs fireEvent misses.
+
+It is like the difference between poking a doorbell's wire and actually pressing the button. A real press involves moving your finger over, pushing down, letting go, and the bell ringing.
+
+Tiny example: one real click sends pointer down, mouse down, focus, pointer up, mouse up, and click. fireEvent sends only the click. Typing "hi" into a box sends key down, input and key up for each letter. A disabled button ignores a user-event click, as it would for a real user.
+
+Words to know:
+- Event: a signal that something happened, like a click.
+- fireEvent: sends one chosen event directly.
+- user-event: simulates full user interactions.
+- Focus: which element receives keyboard input.
+- Hover: moving the pointer over an element.
+- Paste: inserting clipboard text.
+- Pointer events: events for mouse, pen or touch movement.
+
 ## One click, many events
 
 `fireEvent.click(el)` dispatches exactly one event. A real click is `pointerdown`, `mousedown`, focus change, `pointerup`,

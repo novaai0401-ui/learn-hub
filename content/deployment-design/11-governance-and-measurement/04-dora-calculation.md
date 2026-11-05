@@ -8,6 +8,25 @@ objectives:
   - Interpret the trade-offs between metrics
 ---
 
+## Explain it like I'm 10
+
+DORA metrics are five numbers that show how well a team delivers software: how often it deploys, how long a change takes to reach production, how often deploys cause failures, how fast it recovers from a failed deploy, and how often it has to ship unplanned fixes (rework). This lesson calculates them from real records.
+
+Think of a pizza shop's report card: how many pizzas a day, how long from order to oven, how many had to be remade, and how fast a burnt pizza was replaced. Good shops are fast and careful at the same time.
+
+Tiny example: in one week there were 20 deploys; 2 caused incidents. Change failure rate is 2 divided by 20 = 10 percent. Lead times for the changes were 3, 5 and 10 hours, median 5 hours. The two incidents were fixed in 30 and 50 minutes, so the median recovery time is 40 minutes. One deploy was an unplanned fix for an incident, so rework rate is 1 divided by 20 = 5 percent.
+
+Where the picture stops working: if you reward the numbers alone, people game them, for example by splitting one deploy into five.
+
+Words to know:
+- **DORA**: a research group whose five delivery metrics are widely used.
+- **Deployment frequency**: how often code reaches production.
+- **Lead time for changes**: from commit to running in production.
+- **Change failure rate**: share of deploys that cause a failure.
+- **Failed deployment recovery time**: how long to recover from a deploy that failed.
+- **Deployment rework rate**: share of deploys that are unplanned fixes for incidents.
+- **Median**: the middle value when sorted.
+
 Definitions and history are in the CI/CD track (`11-supply-chain-and-metrics/03-dora-metrics`): deployment frequency, change lead time, failed deployment recovery time, change fail rate, and deployment rework rate. DORA groups them as **throughput** (change lead time, deployment frequency, failed deployment recovery time) and **instability** (change fail rate, rework rate). Note that recovery time sits under throughput. The 2025 DORA report moved from four performance clusters towards team archetypes, so avoid quoting "elite" thresholds as current.
 
 Interpretation: throughput and instability generally go together in the right direction. If frequency rises while rework climbs, you are shipping faster but fixing in production. Do not rank teams against each other, and do not make these individual targets; Goodhart's law applies. Compare a team to itself over time. Compare by service type, since a firmware team differs from a web team.

@@ -8,6 +8,23 @@ objectives:
   - Explain why there is one servlet instance but many request threads
 ---
 
+## Explain it like I'm 10
+
+A website has to answer people's requests, like "show me the book list". Writing all the plumbing for that (listening for visitors, reading their messages, juggling many at once) is hard, so Java splits the job. A big ready-made program called a container does the plumbing, and you write a small class, a servlet, that only decides what to answer.
+
+Think of a restaurant. The restaurant building (the container) opens the doors, seats guests and hands orders to the kitchen. You are the cook (the servlet). You set up your station once in the morning, cook every order that arrives, and clean up once at closing time.
+
+Tiny example: the restaurant opens, the cook sets up once, three guests order soup, so the cook cooks three times, and at night cleans up once. Setup 1, cooking 3, cleanup 1.
+
+Where the picture stops working: there is only one cook, but many waiters (threads) can make that same cook work on several orders at the same moment.
+
+Words to know:
+- **Servlet**: a Java class that receives a web request and writes back an answer.
+- **Container**: the program (such as Tomcat) that runs servlets and handles all the networking.
+- **Lifecycle**: the fixed order of steps: init once, service for each request, destroy once.
+- **Thread**: one worker inside the program that can run code at the same time as other workers.
+
+
 ## What a container is
 
 A **servlet** is a Java class that handles HTTP requests. It does not open sockets, parse HTTP or

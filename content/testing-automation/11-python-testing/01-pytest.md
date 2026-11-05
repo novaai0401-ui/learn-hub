@@ -8,6 +8,22 @@ objectives:
   - Parametrize and run in parallel
 ---
 
+## Explain it like I'm 10
+
+pytest is the most popular testing tool for Python. Tests are plain functions using a normal assert. Fixtures give tests their setup, parametrize runs one test with many inputs, and monkeypatch swaps things out temporarily.
+
+It is like a simple school quiz system. Each question is a function that starts with "test". Supplies like pencils are handed out by fixtures. The same question can be asked with many numbers.
+
+Tiny example: def test_add, assert add of 2 and 3 equals 5. Parametrize runs it for 1 and 1 gives 2, 2 and 3 gives 5. A fixture provides a temporary folder. monkeypatch replaces the clock so "today" is always 1 January.
+
+Words to know:
+- pytest: a Python test framework.
+- assert: Python's statement for a check.
+- Fixture: a function providing setup to tests.
+- Parametrize: running one test with many inputs.
+- monkeypatch: temporarily replacing attributes or environment values.
+- Plugin: an add-on that extends pytest.
+
 ## Setup
 
 ```bash

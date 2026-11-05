@@ -8,6 +8,22 @@ objectives:
   - Choose between rollback and roll forward, and plan expand/contract schema changes
 ---
 
+## Explain it like I'm 10
+
+A feature flag is a switch in your code that turns a feature on or off without redeploying. This separates deploying (code is on servers) from releasing (users see it). The lesson also covers hidden launches, undoing changes, and safe database changes.
+
+Think of a new ride at a theme park. It is built and powered on (deployed), but a rope blocks the entrance (flag off). First staff ride it (dark launch), then 10 percent of visitors, then everyone. If something rattles, close the rope instantly.
+
+Tiny example: users are put in buckets by hashing their id, so user 42 always gets bucket 37. With rollout at 40 percent, buckets 0 to 39 see the feature; user 42 does. Raising to 60 percent never removes anyone already in. For databases, expand/contract adds the new column first, migrates, and removes the old only later, so rollback stays safe.
+
+Words to know:
+- **Feature flag**: a runtime switch for a behaviour.
+- **Deterministic bucketing**: the same user always lands in the same bucket.
+- **Dark launch**: running new code without users seeing it.
+- **Flag debt**: old flags left in code.
+- **Rollback / roll forward**: return to old version / ship a fix.
+- **Expand/contract**: changing a schema in safe, reversible phases.
+
 ## Deploy is not release
 
 A **deployment** puts code in production. A **release** exposes behaviour to users. Feature flags let you deploy dark and release progressively by user segment, region or percentage, and turn a feature off without a deploy (a **kill switch**).

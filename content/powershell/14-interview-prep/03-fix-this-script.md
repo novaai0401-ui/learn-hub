@@ -8,6 +8,22 @@ objectives:
   - Refactor a script into a production-grade function
 ---
 
+## Explain it like I'm 10
+
+Some interviews hand you real-looking scripts that are full of bugs and ask you to find, explain and fix each one. This lesson has three such rounds: a log cleaner, a report builder and a deploy step.
+
+Think of a "spot the mistakes" page in a puzzle book, but for code. Experienced detectives check the usual hiding spots first: errors that are silently ignored, arrays grown with +=, text instead of objects, exit codes never checked, and dangerous delete commands without -WhatIf.
+
+Tiny example: a log cleaner runs Remove-Item on old files inside a try block, but the errors are non-terminating, so catch never runs and failures go unnoticed. The fix: add -ErrorAction Stop.
+
+A small linter at the end checks round 1 automatically.
+
+Words to know:
+- **Take-home round**: an interview task you solve in your own time.
+- **Bug**: a mistake that makes code misbehave.
+- **Root cause**: the real reason behind a bug.
+- **Lint**: an automatic check for common mistakes.
+
 Interviewers hand you a script and ask "what is wrong with this?" Read each one, list the bugs, then check against the notes.
 
 ## Round 1: the log cleaner

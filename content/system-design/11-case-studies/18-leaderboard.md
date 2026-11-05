@@ -8,6 +8,24 @@ objectives:
   - Scale past one node with sharded boards, top-k merging and approximate percentile ranks
 ---
 
+## Explain it like I'm 10
+
+A leaderboard shows the top players in a game, your own rank, and the players just above and below you, updating within a second as scores come in for millions of players.
+
+Think of a sports day results board where cards are kept in order by points at all times. Adding a new card slides it straight into the right place, so "who is in the top 10" or "what place is Zara" is a quick look, not a full recount. If two kids tie on points, the one who got there first ranks higher, so you need a clear tie rule.
+
+Tiny example: scores are Ali 50, Bo 40, Cy 40, Di 30. With "1, 2, 2, 4" ranking, Bo and Cy share second and Di is fourth. With "first to reach it wins", whoever reached 40 first is second.
+
+Words to know:
+- **Leaderboard**: a ranked list of players by score.
+- **Sorted set**: a Redis structure that keeps members ordered by score.
+- **Rank**: a player's position on the board.
+- **Top-N**: the N highest players.
+- **Around-me query**: the players just above and below one player.
+- **Tie-breaking**: the rule for ordering equal scores.
+- **Source of truth**: the database that the board can be rebuilt from.
+- **Percentile rank**: the share of players you are ahead of.
+
 ## 1. Requirements
 
 **Functional.** Submit a score for a player; show the global top 100; show my rank and score; show the 5 players above and below me; daily, weekly and all-time boards; friends leaderboard.

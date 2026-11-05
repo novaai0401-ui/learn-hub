@@ -8,6 +8,25 @@ objectives:
   - Implement a reconcile plan
 ---
 
+## Explain it like I'm 10
+
+GitOps means the desired state of your systems is written down in a Git repository, and a program keeps checking the real systems and fixing them to match. To change production, you change Git.
+
+Think of a recipe card stuck on the fridge and a helper who checks the kitchen every few minutes. If the card says "3 apples in the bowl" and the helper sees 2, they add one. If someone sneaks one out, the helper puts it back. To change the bowl, you change the card, and everyone can see who changed it and when.
+
+Tiny example: Git says "shop: 4 copies, version 1.3". The cluster runs 3 copies of 1.2. The reconcile loop notices the difference and updates the cluster to 4 copies of 1.3.
+
+Where the picture stops working: secrets and urgent manual fixes do not fit neatly in Git, and a slow loop can delay emergency changes.
+
+Words to know:
+- **Desired state**: how things should be, as declared in Git.
+- **Actual state**: how things really are right now.
+- **Reconcile loop**: compare desired and actual, then fix the difference.
+- **Push model**: a pipeline pushes changes into the cluster.
+- **Pull model**: an agent inside the cluster pulls from Git.
+- **OpenGitOps principles**: declarative, versioned, pulled automatically, continuously reconciled.
+- **Drift**: actual state wandering away from desired state.
+
 **OpenGitOps** defines four principles: desired state is **declarative**, **versioned and immutable**, **pulled automatically**, and **continuously reconciled**. The principles say "source", not Git: an OCI registry can hold the desired state too. Argo CD and Flux are the common agents. The practical detail is in the CI/CD track (module 9) and the Kubernetes track (`10-packaging-and-delivery/03-gitops`).
 
 | | Push (pipeline runs `kubectl`) | Pull (agent in cluster) |

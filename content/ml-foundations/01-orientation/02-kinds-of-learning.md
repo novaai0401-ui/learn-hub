@@ -8,6 +8,28 @@ objectives:
   - Explain why self-supervised learning powers LLMs
 ---
 
+## Explain it like I'm 10
+
+Computers can learn in a few ways, and the difference is what kind of hint they get. Knowing which one fits tells you what data to collect.
+
+- **Supervised**: homework with the answer key. Each picture comes labelled "cat" or "dog".
+- **Unsupervised**: sorting a box of mixed buttons into piles by colour and size, with nobody naming the piles.
+- **Self-supervised**: a fill-in-the-blank game you make yourself. Cover a word in "the cat sat on the ___" and guess it. The sentence is its own answer key, which is how chatbots learn from huge amounts of text.
+- **Reinforcement**: a puppy learning tricks. It tries something, gets a treat or not, and slowly learns what earns treats.
+
+Tiny example: three sweet machines pay out sometimes. By trying each and counting your sweets, you discover machine 3 pays best.
+
+Where the picture stops working: real learners often get their "treat" long after the action that earned it, which makes learning much harder than the puppy suggests.
+
+Words to know:
+
+- **Label**: the correct answer attached to an example.
+- **Regression / classification**: predicting a number, or a category.
+- **Clustering**: grouping similar things with no labels.
+- **Reward**: a score the world gives after an action.
+- **Policy**: the learner's rule for choosing actions.
+- **Token**: a small piece of text, roughly a word.
+
 ## What is the training signal?
 
 | Paradigm | Data | Signal | Examples |

@@ -8,6 +8,24 @@ objectives:
   - Defend trade-offs under follow-up questions
 ---
 
+## Explain it like I'm 10
+
+Senior interviews ask you to design systems. This lesson gives a frame for any answer and works through five prompts: a backend for micro-frontends, a payments API, a multi-tenant SaaS API, machine-learning model serving, and a notification service.
+
+Think of planning a school fair. First ask what it must do and for how many people. Then draw the stalls and paths. Then think about what could go wrong, like rain, and how you would cope. Every design answer follows that shape.
+
+Tiny example: payments. The client sends Idempotency-Key: k1 with POST /payments. The first request charges 500 cents and stores the result under k1. A retry with k1 returns the saved result, so nobody is charged twice. If the same key comes with a different amount, the server refuses with a 422.
+
+**Words to know**
+- **System design**: planning how parts of a system fit together.
+- **BFF (backend for frontend)**: an API tailored to one front-end.
+- **Micro-frontend**: a web app split into parts owned by different teams.
+- **Idempotency key**: a unique id that makes retries safe.
+- **Multi-tenant SaaS**: one service shared by many customer organisations.
+- **Inference serving**: running a trained ML model to answer requests.
+- **Notification service**: a system that sends emails, texts or pushes.
+- **Trade-off**: gaining one thing by giving up another.
+
 ## A frame for any design answer
 
 ```text

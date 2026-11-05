@@ -8,6 +8,25 @@ objectives:
   - Design an agent loop with tool calling, step and cost budgets, human approval and durable state
 ---
 
+## Explain it like I'm 10
+
+AI features can quietly get worse when you change a prompt or model, so you need tests that score them. Guardrails are safety checks around the model. Agents are AI systems that can use tools, like searching or filing a ticket, in several steps toward a goal.
+
+Think of training a new helper at a shop. You quiz them on a fixed set of questions with known right answers (evaluation). You put rules at the door and the till: no handing out cash without a manager's okay (guardrails and approval). When they run errands (an agent with tools), you give them a budget and a time limit, and you never let a note from a stranger order them around (prompt injection).
+
+Tiny example: for 2 test questions, the right document appears first for one and second for the other. Recall at 1 is 1 out of 2, so 0.5; recall at 3 is 2 out of 2, so 1.0.
+
+Words to know:
+- **Evaluation (eval)**: measuring output quality on a set of test cases.
+- **Golden set**: test questions with known good answers or sources.
+- **Recall@k**: the share of cases where the right item is in the top k results.
+- **LLM-as-judge**: using a strong model to grade answers against a rubric.
+- **Guardrail**: a check before or after the model call that blocks unsafe input or output.
+- **Prompt injection**: hidden instructions in content that try to take control of the model.
+- **Tool calling**: the model asking the app to run a named function with arguments.
+- **Agent**: a loop where the model chooses tools step by step toward a goal.
+- **Human in the loop**: requiring a person to approve risky actions.
+
 ## Evaluation: you cannot improve what you do not measure
 
 LLM output is non-deterministic and "looks fine" in demos. Every prompt, model, chunking or retrieval change can silently regress quality, so evaluation is part of the architecture, not an afterthought.

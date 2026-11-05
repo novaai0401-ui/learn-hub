@@ -8,6 +8,23 @@ objectives:
   - Describe shutdown for stdio and HTTP
 ---
 
+## Explain it like I'm 10
+
+Once two sides meet, they must agree on which rulebook edition to use, check now and then that the other is still there, give up on answers that take too long, and say goodbye cleanly. This lesson covers all four.
+
+Think of a phone call. First you agree on a language. If it goes quiet you ask "are you still there?" If someone takes forever to answer, you eventually hang up. And when you are done, you end the call properly.
+
+Tiny example: the client offers version 2025-11-25. The server only knows 2025-06-18 and replies with that. The client checks: "I know 2025-06-18 too," so it carries on. If it did not, it would disconnect.
+
+Where the picture stops working: "ending the call" differs by connection type. For a local program you close its input and wait, forcing it to stop only if it hangs; for a web server you close the connection and may tell it the session is over. In the 2026 edition there is no session left to end.
+
+Words to know:
+- **Version negotiation**: settling on one protocol revision both sides support.
+- **ping**: a tiny request that only checks the other side is alive.
+- **Timeout**: a time limit after which the waiting side gives up.
+- **Shutdown**: ending the connection cleanly.
+- **stdio**: talking to a local program through its standard input and output.
+
 ## Negotiation in the legacy handshake
 
 * The client sends the **latest** version it supports.

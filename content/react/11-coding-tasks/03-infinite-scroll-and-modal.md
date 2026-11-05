@@ -8,6 +8,22 @@ objectives:
   - Build an accessible modal and explain each requirement
 ---
 
+## Explain it like I'm 10
+
+Two more coding tasks. Infinite scroll loads more items automatically when you reach the bottom of a list, without loading the same page twice or loading two at once. A modal is a popup window that must be accessible: drawn at the top level, keeping keyboard focus inside, and stopping the page behind it from scrolling.
+
+Think of a conveyor belt of sushi. When you get near the end, the chef adds more plates, but only one batch at a time, and never the same batch twice. A modal is a special table: while you sit there, the rest of the restaurant waits.
+
+Example: page 1 shows items 1 to 20 with a cursor. When a sentinel at the bottom becomes visible, fetch the next 20 using that cursor, and skip any item already shown.
+
+**Words to know**
+- **Cursor pagination**: asking for "the next items after this marker" instead of a page number.
+- **IntersectionObserver**: a browser tool that says when an element becomes visible.
+- **Sentinel**: an invisible element at the end of a list used to trigger loading.
+- **Deduplication**: removing repeated items.
+- **Portal**: rendering the modal outside the parent's DOM.
+- **Focus trap / scroll lock**: keep focus in the modal / stop background scrolling.
+
 ## Infinite scroll
 
 ```tsx

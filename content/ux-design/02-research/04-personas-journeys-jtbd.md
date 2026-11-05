@@ -8,6 +8,22 @@ objectives:
   - Write a job story and contrast it with a user story
 ---
 
+## Explain it like I'm 10
+
+Research is only useful if it shapes decisions. Personas describe typical users as realistic characters. Journey maps show the steps and feelings of a user over time. Jobs to be done describes the goal a person "hires" a product for. Each can mislead if made up without real research.
+
+It is like planning a school trip. A persona is "Riya, 9, gets car-sick". A journey map follows her day: excited in the morning, sick on the bus, happy at the zoo. The job to be done is "have a fun day out safely", which a bus or a train could do.
+
+Tiny example: a dental app's job is "get my toothache fixed soon". The journey map shows worry peaks while waiting for a reply, so you add an instant confirmation.
+
+Words to know:
+- Persona: a research-based description of a type of user.
+- Journey map: a picture of a user's steps, thoughts and feelings over time.
+- Touchpoint: a moment where the user meets the product.
+- Pain point: a step that causes trouble or frustration.
+- Jobs to be done: the progress a person wants to make in a situation.
+- Proto-persona: a persona based on assumptions, not research.
+
 ## Personas
 
 A persona is a fictional archetype built from research: goals, context, behaviours, frustrations. Age and hobby

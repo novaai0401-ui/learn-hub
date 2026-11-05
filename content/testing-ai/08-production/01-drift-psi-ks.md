@@ -8,6 +8,22 @@ objectives:
   - Know the limits of drift alerts
 ---
 
+## Explain it like I'm 10
+
+Drift is when the data a model sees in real life slowly changes from what it was trained on, so it may get worse. PSI and KS are two ways to measure how much a set of numbers has shifted.
+
+It is like a shop that stocked umbrellas for a rainy town. If the weather slowly turns sunny, sales change even though the shop did not. You compare this month's weather chart with last year's to spot the shift.
+
+Tiny example: last year 50 percent of users were under 30; this month 75 percent are. PSI turns such differences across buckets into one number; a common rule of thumb treats above 0.25 as a big shift. KS compares the two whole spreads and reports the biggest gap between them.
+
+Words to know:
+- Drift: a change over time in data or behaviour.
+- Data drift: inputs changing.
+- Concept drift: the link between inputs and right answers changing.
+- PSI: population stability index, a score for how much bucketed data shifted.
+- KS test: Kolmogorov-Smirnov, a test of whether two sets of numbers come from the same spread.
+- Bucket: a range used to group values, like ages 20 to 29.
+
 ## Kinds of drift
 
 | Kind | What changed | Example |

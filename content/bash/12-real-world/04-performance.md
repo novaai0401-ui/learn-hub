@@ -8,6 +8,25 @@ objectives:
   - Parallelise safely and measure before and after
 ---
 
+## Explain it like I'm 10
+
+Shell scripts are usually slow for one main reason: they start lots of little programs. Each start costs time. Making a script faster mostly means starting fewer programs.
+
+Think of making 1,000 sandwiches. If you walk to the shop for each slice of bread, it takes all day. Buying one big loaf and working at your bench is far faster. Calling an outside program inside a loop is the walk to the shop; using a builtin or one awk program is the big loaf.
+
+Tiny example: a loop that runs echo "$x" | cut -c1 for 10,000 lines starts 20,000 programs. Using ${x:0:1} starts none. Setting LC_ALL=C can make sort and grep much faster too.
+
+Measure with time before and after, so you know the change helped.
+
+Words to know:
+- **Fork**: creating a new process, which is costly.
+- **Builtin**: a command inside bash, which needs no fork.
+- **External command**: a separate program file.
+- **Subshell**: a copy of the shell, also costly.
+- **xargs -P**: run work in parallel.
+- **LC_ALL=C**: use simple byte rules for text, which is faster.
+- **time**: measures how long a command takes.
+
 ## Where the time goes
 
 Starting a process means `fork()` + `execve()` + dynamic linking: roughly 0.5 to 2 ms on Linux and far more on Git

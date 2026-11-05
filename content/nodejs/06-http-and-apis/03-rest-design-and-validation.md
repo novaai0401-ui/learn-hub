@@ -9,6 +9,22 @@ objectives:
   - Return consistent problem+json errors
 ---
 
+## Explain it like I'm 10
+
+REST is a common style for web APIs: things are resources with addresses, and standard methods like GET and POST act on them. Good APIs use correct status codes, page through big lists, are safe to retry, return errors in a consistent shape, and handle versions. Every input must be checked at the edge, often with a schema library like zod.
+
+Think of a library catalogue. Each book has an address (/books/7). You can look it up (GET), add one (POST), or remove one (DELETE). The desk checks your request slip is filled in correctly before doing anything.
+
+Example: POST /orders with an item whose qty is 0 returns 400 with one standard error shape (problem+json) that lists each bad field, like { "path": "items.0.qty", "message": "Must be >= 1" }. A valid order returns 201 with a Location header pointing at the new order. Extra fields such as "role": "admin" are quietly stripped by zod, so they never reach your database.
+
+**Words to know**
+- **Resource**: a thing the API exposes, with a URL.
+- **HTTP method**: GET, POST, PUT, PATCH, DELETE.
+- **Status code**: a number like 200, 201, 400, 404 or 500 describing the result.
+- **Pagination**: returning big lists in pages.
+- **Idempotency key**: an id letting clients retry a request safely.
+- **zod**: a schema library that validates data and infers TypeScript types.
+
 ## Resources and methods
 
 | Method | Path | Success | Idempotent |

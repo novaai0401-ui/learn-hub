@@ -8,6 +8,22 @@ objectives:
   - Reason about the delivery.timeout.ms budget
 ---
 
+## Explain it like I'm 10
+
+A producer does not send each record on its own. It collects records for the same partition into a batch and sends the batch, which is much faster. Linger is how long it waits for more records, and compression shrinks the batch.
+
+Think of a school bus. Sending one child per trip wastes fuel. The bus waits a few minutes (linger) for more children going to the same stop, or leaves as soon as it is full (batch size). Folding coats into a small bag (compression) fits more on board.
+
+Tiny example: batch.size is 16 KB and linger.ms is 10. Records for partition 2 pile up; after 10 milliseconds the batch of 40 records is sent, compressed with lz4 to a third of its size.
+
+Words to know:
+- **Record accumulator**: the producer's memory area that builds batches.
+- **Batch**: a group of records for one partition sent together.
+- **batch.size**: the maximum bytes per batch.
+- **linger.ms**: how long to wait for a batch to fill.
+- **Compression (gzip, snappy, lz4, zstd)**: making batches smaller.
+- **delivery.timeout.ms**: the total time allowed to send a record, retries included.
+
 ## The producer pipeline
 
 ```text

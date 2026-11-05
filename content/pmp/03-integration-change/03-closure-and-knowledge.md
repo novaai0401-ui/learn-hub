@@ -8,6 +8,21 @@ objectives:
   - Use lessons learned
 ---
 
+## Explain it like I'm 10
+
+Closing a project means finishing all work, getting formal acceptance, handing results over, releasing people and contracts, and saving lessons learned. Knowledge transfer makes sure what was learned helps future projects.
+
+Think of the end of a school year. Hand in final work, get your report card, return library books, clean your desk, and write down what you learned for next year.
+
+Tiny example: a project's last deliverable is accepted, but 1 supplier contract is still open. You cannot fully close until that contract is formally closed too.
+
+Words to know:
+- **Closure**: formally ending a project or phase.
+- **Acceptance**: the customer agreeing the deliverables are complete.
+- **Lessons learned**: knowledge gathered to improve future projects.
+- **Transition**: handing results to operations or the customer.
+- **Organizational process assets**: stored knowledge, templates and records.
+
 ## Closing checklist
 
 Confirm acceptance, close procurements, transition to operations, final financials, release resources, final report, archive, update OPAs, and celebrate. A cancelled project still closes: record why and capture lessons.

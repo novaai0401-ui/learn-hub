@@ -8,6 +8,21 @@ objectives:
   - Produce an action that sticks
 ---
 
+## Explain it like I'm 10
+
+A retrospective is a team meeting at the end of each Sprint to look at how they worked and agree on improvements. A good one follows five phases, so it ends in real actions instead of just complaints.
+
+Think of a football team watching a match replay together, spotting what went wrong, and choosing one thing to practise this week.
+
+Tiny example: last time the team agreed 3 actions and finished only 1. Following through on 1 of 3 is about 33%, so this time they pick fewer, smaller actions with clear owners.
+
+Words to know:
+- **Retrospective**: a meeting about improving the team's way of working.
+- **Five phases**: set the stage, gather data, generate insights, decide what to do, close.
+- **Action item**: a specific improvement with an owner.
+- **Psychological safety**: feeling safe to speak up without punishment.
+- **Derby and Larsen**: authors of the five-phase structure.
+
 ## Five phases
 
 From *Agile Retrospectives*: **Set the stage, Gather data, Generate insights, Decide what to do, Close.** Most teams skip insights and jump from moans to actions.

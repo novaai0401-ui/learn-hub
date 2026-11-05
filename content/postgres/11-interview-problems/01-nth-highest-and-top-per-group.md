@@ -8,6 +8,23 @@ objectives:
   - Compare subquery, window and LATERAL solutions
 ---
 
+## Explain it like I'm 10
+
+Interviewers love a few classic puzzles: "What is the second-highest salary?" and "Who earns the most in each department?" This lesson solves each in several ways and checks the tricky cases.
+
+Think of a sports day. "Who came second?" sounds easy, until two children tie for first. Is the next child second or third? And what if only one child ran? Your answer must say "nobody", not crash.
+
+Tiny example: salaries 100, 100, 80, 60. The second-highest distinct salary is 80. The third is 60. If the table had only one salary, the answer should be empty (NULL), not an error. A department with no staff should still appear in a report.
+
+**Words to know**
+- **Nth highest**: the value in position N when sorted from largest.
+- **Distinct**: counting equal values only once.
+- **Tie**: two rows with the same value.
+- **OFFSET**: skip a number of rows before returning results.
+- **Window function**: rank or number rows without collapsing them.
+- **Top per group**: the best row or rows for each group.
+- **Edge case**: an unusual input, like ties, NULLs or empty tables.
+
 ## The data
 
 ```sql setup

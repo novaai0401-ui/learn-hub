@@ -8,6 +8,24 @@ objectives:
   - Search rotated sorted arrays and find their minimum
 ---
 
+## Explain it like I'm 10
+
+Binary search finds an item in a sorted list by checking the middle and throwing away the half that cannot contain it. Each step halves the search.
+
+**Picture it:** guessing a number from 1 to 100 when you are told "higher" or "lower". Guess 50, then 75, then 62, and so on. You need at most 7 guesses. The hard part is being exact about the edges so you never skip the answer or loop forever.
+
+**Tiny example:** [1, 3, 3, 3, 7], find the first and last 3. Lower bound: the first position whose value is at least 3, index 1. Upper bound: the first position whose value is more than 3, index 4; so the last 3 is at index 3.
+
+In a sorted list that has been rotated, like [4, 5, 1, 2, 3], one half is always still sorted, which tells you where to go.
+
+**Words to know:**
+- **Binary search**: halving search on sorted data.
+- **Invariant**: a fact that stays true every loop, like "the answer is between lo and hi".
+- **Lower bound**: first index with value at least the target.
+- **Upper bound**: first index with value greater than the target.
+- **Off-by-one**: an error from using the wrong edge.
+- **Rotated sorted array**: a sorted array shifted around.
+
 ## Think in invariants, not templates
 
 Binary search finds the **boundary of a monotonic predicate**: a run of falses followed by trues. Pick one convention and state it:

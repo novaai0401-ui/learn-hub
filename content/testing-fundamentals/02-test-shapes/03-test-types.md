@@ -8,6 +8,24 @@ objectives:
   - Explain consumer-driven contracts
 ---
 
+## Explain it like I'm 10
+
+There are many kinds of tests, each answering a different question. Some check what the program does, others check how well it does it, like speed or security. This lesson is a catalogue of the common types and when each is useful.
+
+It is like checking a new car. Does each part work? Do they work together? Does it start at all? Is it still fine after the repair? Does the buyer accept it? And how fast, safe and comfortable is it?
+
+Tiny example: after each release you run a 2-minute smoke test: can the app open and can a user log in? If that fails, there is no point running the 30-minute regression suite. A snapshot test saves a copy of output and complains if it changes, which is handy but easy to approve without looking.
+
+Words to know:
+- Functional test: checks what the system does.
+- Non-functional test: checks qualities like speed or security.
+- Smoke test: a quick check that the basics work.
+- Regression test: checks old features still work after a change.
+- Acceptance test: checks the feature does what the customer needs.
+- Snapshot test: compares output with a saved copy.
+- Exploratory testing: a person investigating freely to find surprises.
+- Contract test: checks two services agree on how they talk.
+
 ## Functional types
 
 | Type | Question it answers |

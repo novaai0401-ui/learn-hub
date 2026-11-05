@@ -8,6 +8,22 @@ objectives:
   - Self-test with a status-code and compatibility drill
 ---
 
+## Explain it like I'm 10
+
+This lesson lists twenty gRPC questions that come up again and again in senior and staff interviews, each with a model answer, the follow-up an interviewer will ask, and where in the track it is covered.
+
+Think of practising for a quiz where you know the twenty most likely questions. If you can answer each one clearly and handle the "why?" that comes next, you will be ready for almost anything.
+
+Tiny example: "Why does gRPC load balancing break behind a normal Kubernetes Service?" Model answer: the Service balances connections, and gRPC keeps one long-lived connection, so all calls stick to one pod. Follow-up: "How do you fix it?" Use client-side round robin with a headless Service, an L7 proxy or mesh, or a max connection age.
+
+A drill at the end tests status codes and schema compatibility.
+
+Words to know:
+- **Model answer**: a strong example answer.
+- **Follow-up**: the next, deeper question.
+- **Staff level**: a senior engineering level expected to reason across systems.
+- **Compatibility**: whether old and new versions still work together.
+
 Answer out loud first, then read the model answer. Each one ends with the **follow-up** a good interviewer asks.
 
 **1. What is gRPC and why would you use it?**

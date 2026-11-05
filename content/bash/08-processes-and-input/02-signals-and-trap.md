@@ -8,6 +8,23 @@ objectives:
   - Handle TERM/INT for graceful shutdown and know the container PID 1 issue
 ---
 
+## Explain it like I'm 10
+
+A signal is a short message sent to a running program, such as "please stop" or "you were interrupted". trap lets your script decide what to do when a signal arrives, most often to clean up before leaving.
+
+Think of a fire bell at school. When it rings, a good class does not just run; it shuts the windows and leaves the room tidy. trap is the plan you agreed in advance: "when the bell rings, close windows, then go".
+
+Tiny example: tmp=$(mktemp); trap 'rm -f "$tmp"' EXIT. Whether the script ends normally or someone presses Ctrl+C, the temp file is removed.
+
+In containers, the first program has special rules for signals, so a script there must handle stop requests itself.
+
+Words to know:
+- **Signal**: a message to a process, like INT (Ctrl+C) or TERM (please stop).
+- **kill**: a command that sends a signal, not only one that kills.
+- **trap**: sets commands to run when a signal or event happens.
+- **EXIT / ERR**: pretend signals for "script ending" and "a command failed".
+- **PID 1**: the first process in a container, which ignores some signals by default.
+
 ## Signals
 
 A signal is an asynchronous notification from the kernel. Each has a default action (terminate, ignore, stop, core

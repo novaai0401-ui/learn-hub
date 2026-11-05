@@ -9,6 +9,24 @@ objectives:
   - Compare Atlas with self-hosted MongoDB
 ---
 
+## Explain it like I'm 10
+
+This lesson collects several operating tools: listening to changes live, keeping a fixed-size log, stronger security and encryption choices, and whether to use MongoDB's hosted service.
+
+**Picture it:** a bell that rings every time someone changes the class register, with a bookmark so if you leave the room you can pick up exactly where you stopped (change stream with resume token). A notebook with a fixed number of pages that overwrites the oldest page when full (capped collection). Sealed envelopes the school can store but not open (client-side encryption).
+
+**Tiny example:** your listener processes change 41, crashes, and restarts. It hands back the token for change 41 and continues from 42. It may see 41 again, so the handler must be safe to repeat.
+
+**Words to know:**
+- **Change stream**: a live feed of inserts, updates and deletes, built on the oplog.
+- **Resume token**: a bookmark to restart a stream.
+- **At-least-once**: each event arrives one or more times.
+- **fullDocument / pre-post images**: ways to get the whole document before or after a change.
+- **Capped collection**: fixed size, insertion order, oldest overwritten.
+- **RBAC**: permissions given by role.
+- **CSFLE / Queryable Encryption**: encrypting fields in the client; the second still allows some queries.
+- **Atlas**: MongoDB's managed cloud service.
+
 ## Change streams
 
 A change stream is a cursor over the **oplog**, filtered and shaped with an aggregation pipeline. It

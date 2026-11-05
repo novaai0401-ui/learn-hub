@@ -7,6 +7,20 @@ objectives:
   - Survive follow-ups
 ---
 
+## Explain it like I'm 10
+
+In scenario questions, the interviewer describes a messy real situation and asks what you would do. A good frame is to understand first, then decide what to try, then say how you would measure whether it worked.
+
+Think of a doctor. They do not prescribe medicine the moment you walk in; they ask questions, examine you, then suggest a treatment and a check-up date.
+
+Tiny example: "The team misses its Sprint Goal often." Good answer: look at the data, such as goal hit rate over the last 6 Sprints, talk to the team in a retrospective, try one change, then watch whether the rate improves.
+
+Words to know:
+- **Scenario**: a realistic problem to solve.
+- **Frame**: a repeatable way to structure your answer.
+- **Hit rate**: how often a target was met.
+- **Trend**: the direction a number moves over time.
+
 ## The frame
 
 Diagnose before prescribing; act with the team; measure; set a review. Never start with "I would tell them".

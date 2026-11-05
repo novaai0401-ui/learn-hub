@@ -8,6 +8,21 @@ objectives:
   - Weigh micro-frontends against a modular monolith
 ---
 
+## Explain it like I'm 10
+
+Big React apps need structure so many people can work on them without tripping over each other. That means grouping code by feature, setting clear boundaries between parts, deciding where each kind of state lives, sharing a design system of common components, and sometimes splitting into several packages or separately deployed apps.
+
+Think of a big shopping centre. Each shop has its own space (features), shared corridors and signs (design system), and rules for what you can do in another shop's space (boundaries).
+
+Example: features/cart holds the cart's components, hooks and state. Other features may only import from its public index file, not from its inner files.
+
+**Words to know**
+- **Feature-sliced structure**: organising folders by feature rather than by file type.
+- **Module boundary**: a rule about what one part may import from another.
+- **Design system**: a shared library of components and styles.
+- **Monorepo**: one repository holding many packages.
+- **Micro-frontend**: separately built and deployed parts of one front end.
+
 ## Folder structure: by feature, not by type
 
 ```text

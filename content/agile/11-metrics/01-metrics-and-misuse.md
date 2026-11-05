@@ -8,6 +8,21 @@ objectives:
   - Pair metrics
 ---
 
+## Explain it like I'm 10
+
+Metrics are numbers that show how a team or product is doing. Used well, they help learning. Used badly, as targets or for comparing people, they get gamed and stop showing the truth.
+
+Think of a school measuring "pages read". If kids are rewarded for pages, someone reads huge-print books to rack up numbers. The number goes up, but reading does not improve.
+
+Tiny example: the team met its Sprint Goal in 8 of 10 Sprints, an 80% rate. That is a useful signal to discuss, not a target to hit at any cost.
+
+Words to know:
+- **Metric**: a measured number.
+- **Goodhart's law**: once a measure becomes a target, it stops being a good measure.
+- **Vanity metric**: a number that looks good but does not help decisions.
+- **Sprint Goal success rate**: the share of Sprints where the goal was met.
+- **Metric set**: a balanced group of numbers, so one cannot be gamed alone.
+
 ## Traps
 
 **Goodhart's law**: when a measure becomes a target, it ceases to be a good measure. Set velocity as a target and points inflate. Count deployments and changes get pointless. **Output** is what we shipped; **outcome** is what changed for a user.

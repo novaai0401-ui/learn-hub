@@ -8,6 +8,24 @@ objectives:
   - Redirect input and output of a whole loop
 ---
 
+## Explain it like I'm 10
+
+Loops repeat work. A "for" loop walks through a list of items; "while" and "until" loops keep going while a condition holds. Reading a file line by line is a very common loop with a right and a wrong way.
+
+Think of a teacher handing out worksheets. "For each student in the list, give one sheet" is a for loop. "While there are sheets left, keep handing them out" is a while loop. "Skip this student" is continue; "stop handing out now" is break.
+
+Tiny example: for fruit in apple pear plum; do echo "$fruit"; done prints three lines. A safe line reader is while IFS= read -r line; do ...; done < file.txt.
+
+You can also send a whole loop's output to a file or pipe at once.
+
+Words to know:
+- **for ... in**: repeat for each word in a list.
+- **while / until**: repeat while a command succeeds, or until it does.
+- **break / continue**: leave the loop, or skip to the next round.
+- **read -r**: read one line without treating backslashes specially.
+- **seq / brace range**: ways to make number lists like 1 to 5.
+- **Redirection**: sending a loop's input or output to a file.
+
 ## for ... in
 
 ```bash run

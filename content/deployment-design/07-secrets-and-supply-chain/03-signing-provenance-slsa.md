@@ -8,6 +8,23 @@ objectives:
   - Write an admission decision
 ---
 
+## Explain it like I'm 10
+
+Signing proves who built a piece of software and that it has not been changed since. Provenance is a signed record of how and where it was built. SLSA is a set of levels describing how trustworthy a build process is. The cluster can check all this before running anything.
+
+Think of a sealed jar of jam from a farm. The wax seal shows nobody opened it. The label says which farm, which day, from which strawberries. A strict shop only stocks jars with an unbroken seal and a label from an approved farm.
+
+Tiny example: CI builds an image, signs it with cosign using a short-lived certificate tied to the CI's identity (keyless), and attaches provenance saying "built from repo acme/shop, commit 9f3, by GitHub Actions". The cluster's admission policy rejects any image without a valid signature from that workflow.
+
+Words to know:
+- **Signature**: cryptographic proof of who signed something.
+- **Cosign / Sigstore**: tools and services for signing containers.
+- **Keyless signing**: signing with a short-lived certificate tied to an identity.
+- **Attestation**: a signed statement about an artifact.
+- **Provenance**: a record of how an artifact was built.
+- **SLSA levels**: graded requirements for build integrity.
+- **Admission control**: checks the cluster runs before accepting a workload.
+
 **Signing** proves who published an artifact and that it is unchanged. **Provenance** records how and where it was built. Sigstore's **cosign** supports keyless signing: the CI's OIDC identity gets a short-lived certificate from Fulcio, and the signature is logged in the Rekor transparency log.
 
 ```bash

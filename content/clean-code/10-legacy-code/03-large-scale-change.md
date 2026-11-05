@@ -8,6 +8,21 @@ objectives:
   - Manage technical debt deliberately
 ---
 
+## Explain it like I'm 10
+
+Sometimes a whole system needs to change. Rewriting from scratch is tempting but usually risky and slow. Safer is to change it piece by piece while it keeps running, routing a little traffic to the new parts at a time.
+
+Think of fixing a bridge people drive over daily. You do not close it for two years; you rebuild one lane at a time while cars keep crossing.
+
+Tiny example: send 1% of users to the new checkout, then 10%, then 50%, then 100%, watching errors at each step. If something breaks at 10%, flip back.
+
+Words to know:
+- **Big-bang rewrite**: replacing everything at once, which often fails.
+- **Strangler fig**: growing new code around the old until the old can be removed.
+- **Branch by abstraction**: put an interface in front of the old code, build the new code behind it, then switch.
+- **Feature flag / percent rollout**: a switch that turns new code on for some users.
+- **Technical debt**: shipping before you fully understand, then repaying by refactoring as you learn; plain careless mess is not really "debt", just mess.
+
 The strangler fig is introduced in the [smells lesson](/learn/design-principles/09-clean-code-and-refactoring/03-code-smells-and-refactoring-catalogue). This lesson adds operational detail.
 
 ## Options

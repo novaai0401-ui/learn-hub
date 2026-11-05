@@ -8,6 +8,21 @@ objectives:
   - Classify a route as static or dynamic from its code
 ---
 
+## Explain it like I'm 10
+
+A page can be prepared at different times. Client-side rendering builds it in the browser. Server-side rendering builds it on each request. Static generation builds it once at build time. Next.js decides static or dynamic for each route, and some code, like reading cookies, forces a route to be built on every request.
+
+Think of a café. Static is sandwiches made before opening. Server-side is a toastie made when you order. Client-side is a DIY kit you assemble at your table. If you ask for "made with your name on it", it must be made to order.
+
+Example: a /pricing page with no request data is static. Add a call to read cookies to show "Hi Ana" and it becomes dynamic.
+
+**Words to know**
+- **CSR**: client-side rendering.
+- **SSR**: server-side rendering on each request.
+- **SSG**: static site generation at build time.
+- **Dynamic trigger**: something like cookies(), headers() or searchParams that needs request data.
+- **Static route**: a route rendered once and reused.
+
 ## The strategies
 
 | Strategy | HTML produced | Data freshness | App Router expression |

@@ -8,6 +8,23 @@ objectives:
   - Do back-of-envelope estimates for JS budgets, CDN egress and cache hit ratios
 ---
 
+## Explain it like I'm 10
+
+In a front-end system design interview, you are asked to design something big, like an online shop for ten teams, and talk through the structure, the trade-offs and the numbers.
+
+**Picture it:** planning a theme park on paper. First you ask how many visitors and what rides. Then you sketch zones, paths and who runs each zone. Then you zoom into the trickiest ride. Then you check the maths: can the car park hold Saturday's crowd?
+
+**Tiny example:** 1 million page views a day with 300 KB of JavaScript each, if nothing were cached, is 300 GB a day from the CDN. If 80 percent of visits use cached files, that drops to about 60 GB. Splitting by route so each page loads 150 KB halves it again.
+
+**Words to know:**
+- **System design interview**: an open design discussion about a large system.
+- **Requirements**: what it must do and how well.
+- **Back-of-envelope maths**: quick rough estimates.
+- **CDN traffic**: data served by the content delivery network.
+- **Design system**: shared components and tokens across teams.
+- **Performance programme**: an ongoing effort with goals, budgets and owners.
+- **Trade-off**: what each choice gains and costs.
+
 ## A structure that works
 
 1. **Clarify requirements**: users, devices, SEO needs, logged-in vs public, scale (teams, routes, traffic), release cadence, compliance (accessibility, data residency), existing stack.

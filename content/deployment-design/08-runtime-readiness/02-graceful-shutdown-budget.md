@@ -8,6 +8,23 @@ objectives:
   - Explain why preStop is needed
 ---
 
+## Explain it like I'm 10
+
+When an app is stopped during a deploy, it should finish the requests it is already handling before it exits. That is graceful shutdown. There is a race: the app is told to stop at about the same time the traffic router is told to stop sending it requests, and these do not happen in a fixed order.
+
+Think of a shop closing for the night. First you lock the front door so no new customers enter, then you serve everyone still inside, then you turn off the lights. If you turn off the lights first, customers are stranded mid-purchase.
+
+Tiny example: the platform gives 30 seconds before force-killing. You spend 5 seconds waiting for routers to stop sending traffic, up to 20 seconds finishing in-flight requests, and keep 5 seconds spare. That adds up to the 30-second budget.
+
+Words to know:
+- **Graceful shutdown**: stopping cleanly without dropping work.
+- **SIGTERM**: the polite "please stop" signal.
+- **SIGKILL**: the forced stop after the grace period.
+- **Grace period**: time allowed between SIGTERM and SIGKILL.
+- **Connection draining**: letting existing connections finish.
+- **In-flight request**: a request currently being handled.
+- **preStop hook**: a step run before the stop signal, often a short wait.
+
 On termination two things start at once: the EndpointSlice controller removes the pod from ready endpoints, and the kubelet begins stopping it, by running `preStop` if there is one and then sending SIGTERM. SIGTERM waits for `preStop`, but endpoint removal does not wait for either. kube-proxy, ingress controllers and cloud load balancers all learn late, so requests keep arriving. Without care users get 502s during every deploy. Docker's signal handling is in `06-running-containers/03-signals-pid1-graceful-shutdown`, and the Kubernetes track has the full sequence in `11-operations/03-zero-downtime-deploys`.
 
 The application-level sequence:

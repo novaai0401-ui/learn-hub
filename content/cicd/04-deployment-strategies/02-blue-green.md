@@ -8,6 +8,24 @@ objectives:
   - Simulate a guarded traffic switch with rollback
 ---
 
+## Explain it like I'm 10
+
+Blue-green deployment keeps two full copies of your app. Blue serves users now; green gets the new version. Once green is checked, you flip all traffic to green at once, and you can flip back instantly if needed.
+
+Think of two identical classrooms. The class is in room blue while the teacher sets up room green for the next lesson. When ready, the whole class walks into green. If the projector in green fails, everyone walks back to blue.
+
+Tiny example: on Kubernetes, the Service selector says "version: blue". You deploy green, test it on a private address, then change the selector to "version: green". On OpenShift, a Route can send 100 percent to blue, then 100 percent to green. Existing connections to blue are allowed to finish (draining).
+
+Where the picture stops working: both rooms usually share one database, so if green changes data in a way blue cannot read, flipping back will not fully undo it.
+
+Words to know:
+- **Blue / green**: current and new environments.
+- **Service selector**: the label rule a Service uses to pick pods.
+- **Route weights**: OpenShift percentages of traffic per backend.
+- **Connection draining**: letting existing connections finish.
+- **Instant rollback**: switching traffic back to blue.
+- **Database compatibility**: both versions working with the same schema.
+
 ## The idea
 
 Run the current version (**blue**) and the new version (**green**) side by side at full capacity. Test green privately (smoke tests on an internal URL), then switch **all** traffic at once. Keep blue running until you are confident; rollback is flipping the switch back.

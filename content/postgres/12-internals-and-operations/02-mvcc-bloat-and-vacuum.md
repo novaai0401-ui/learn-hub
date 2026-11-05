@@ -10,6 +10,25 @@ objectives:
   - Explain xid wraparound, freezing and what holds back the xmin horizon
 ---
 
+## Explain it like I'm 10
+
+In Postgres an update does not overwrite a row. It writes a new version and marks the old one as dead. Readers can keep using the old one meanwhile. Later, VACUUM cleans up the dead versions.
+
+Think of correcting a whiteboard by writing the new answer underneath and crossing out the old one. Anyone mid-reading can still see the old answer. But if nobody ever wipes the crossed-out bits, the board fills with clutter (bloat).
+
+Tiny example: update account 1's balance three times, and the table holds 1 live version plus 3 dead ones until cleanup (VACUUM, or quick page pruning) removes them. A HOT update puts the new version on the same page and skips updating indexes, which only works when no indexed column changed.
+
+**Words to know**
+- **Tuple**: one stored version of a row.
+- **xmin / xmax**: the transaction that created a version, and the one that ended it.
+- **ctid**: the physical location of a row version.
+- **Dead tuple**: an old version no transaction can see any more.
+- **HOT update**: an update that stays on the same page without touching indexes.
+- **fillfactor**: how full to pack pages, leaving room for HOT.
+- **Autovacuum**: the background cleaner.
+- **Wraparound**: transaction IDs running out and needing freezing.
+- **Visibility map**: marks pages where every row is visible to everyone.
+
 ## Every UPDATE is an INSERT plus a delete-mark
 
 ```sql setup

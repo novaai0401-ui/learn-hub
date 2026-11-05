@@ -8,6 +8,26 @@ objectives:
   - Explain fail-fast vs fail-safe iteration and remove safely while iterating
 ---
 
+## Explain it like I'm 10
+
+Three things: telling Java how to sort, building a cache that forgets the thing used longest ago, and why changing a list while walking it fails.
+
+Sorting: a class can have one built-in order, like names in alphabetical order. You can also hand Java separate sorting rules, like "by team, then by highest score, then by name", and combine them.
+
+The cache is like a small desk that holds only 3 books. Every time you read a book it moves to the top of the pile. When a 4th book arrives, the one at the bottom, the one you have not touched for the longest, goes back to the library. That is "least recently used", or LRU.
+
+Example: put a, b, c on the desk, read a, then add d. b gets returned, leaving c, a, d.
+
+Walking through a list is like a teacher counting children in a line. If children leave mid-count, Java stops with an error. Let the counter remove them, or use "remove if".
+
+Words to know:
+- **Comparable**: a class's own natural order.
+- **Comparator**: a separate, reusable sorting rule.
+- **LRU cache**: a cache that throws out the least recently used item first.
+- **Iterator**: an object that walks through a collection one item at a time.
+- **Fail-fast**: stopping with an error as soon as a change during the walk is spotted.
+- **ConcurrentModificationException**: the error for changing a collection mid-walk.
+
 ## Comparable vs Comparator
 
 * **`Comparable<T>`**: the class's *natural order*, one `compareTo` inside the class (`String`,

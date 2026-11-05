@@ -8,6 +8,22 @@ objectives:
   - Run a Braintrust Eval
 ---
 
+## Explain it like I'm 10
+
+Three more tools. Ragas gives ready-made scores for search-and-answer systems, like whether the answer sticks to the documents. LangSmith and Braintrust store test sets and experiment results so you can compare runs over time.
+
+It is like a school's marking tools. One is a special marking guide for book reports: does every claim match the book? The other two are filing cabinets that keep every class's results so you can compare this term with last term.
+
+Tiny example: an answer makes 4 claims. 3 can be found in the documents and 1 cannot. Faithfulness is 3 out of 4, or 0.75.
+
+Words to know:
+- Ragas: a library of metrics for RAG systems.
+- RAG: retrieval-augmented generation, answering using fetched documents.
+- Faithfulness: the share of claims supported by the documents.
+- Claim: one factual statement in an answer.
+- Experiment: one run of a system over a dataset, with its scores.
+- Experiment store: a place that saves experiments to compare later.
+
 > **Status: established.** The workflows are mature. Ragas's collections API is the current form and the older one is on its way out.
 
 ## Ragas

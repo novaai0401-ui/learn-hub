@@ -8,6 +8,25 @@ objectives:
   - Hash passwords with a salted slow KDF and explain the {id} prefix format
 ---
 
+## Explain it like I'm 10
+
+This lesson covers three security tools.
+
+- **Method security**: rules on individual methods, like "only the owner may edit this order". Like a diary with a lock that only its owner's key opens.
+- **CSRF protection**: stops a sneaky website from making your browser send requests to another site where you are logged in. Like a secret handshake the real form knows but a trickster does not.
+- **Password storage**: never store passwords as plain text. Store a slow, salted fingerprint instead. Like keeping a fingerprint of a key rather than a copy of it.
+
+Tiny example: @PreAuthorize("#order.owner == authentication.name") lets Ana edit her order but blocks Bo. A form without the right CSRF token is refused. "cat123" is stored as something like {bcrypt}$2a$10$... and checked by hashing the attempt again.
+
+**Words to know**
+- **@PreAuthorize**: checks a rule before a method runs.
+- **CSRF**: cross-site request forgery.
+- **CSRF token**: a random value the real page includes and the server checks.
+- **Hash**: a one-way fingerprint of data.
+- **Salt**: random data added before hashing so equal passwords look different.
+- **BCrypt**: a deliberately slow password hashing method.
+- **DelegatingPasswordEncoder**: picks the hashing method from a prefix like {bcrypt}.
+
 ## Method security
 
 ```java

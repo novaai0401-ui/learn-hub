@@ -8,6 +8,21 @@ objectives:
   - Round and compare floats safely
 ---
 
+## Explain it like I'm 10
+
+JavaScript stores every ordinary number in one format that is very fast but can only hold a fixed number of digits. Most numbers fit, but some fractions cannot be written exactly, so tiny rounding crumbs appear. There is also a special "not a number" value for maths that has no sensible answer.
+
+Think of measuring with a ruler that only has a certain number of marks. One third of a centimetre falls between marks, so you write the nearest mark. Add a few of those and the crumbs show.
+
+Example: 0.1 plus 0.2 shows as 0.30000000000000004, not 0.3. That is why shops count money in whole cents: 10 cents plus 20 cents is exactly 30 cents.
+
+**Words to know**
+- **Floating point (IEEE-754)**: the standard binary format JavaScript uses for numbers.
+- **MAX_SAFE_INTEGER**: the biggest whole number that can be stored without losing exactness.
+- **NaN**: "not a number", the result of maths like 0 divided by 0; it is not equal even to itself.
+- **isNaN vs Number.isNaN**: the old one converts first and gets fooled; the new one does not.
+- **Rounding**: choosing the nearest allowed value, for example to two decimal places.
+
 ## One number type
 
 JavaScript `number` is a 64-bit IEEE-754 double: 53 bits of integer precision, so integers are exact only up to `Number.MAX_SAFE_INTEGER` (2^53 − 1 = 9007199254740991). Beyond that, consecutive integers collide. For larger integers use `BigInt`.

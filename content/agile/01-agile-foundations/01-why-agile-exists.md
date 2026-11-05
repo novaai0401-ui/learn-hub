@@ -8,6 +8,22 @@ objectives:
   - Quantify the cost of delayed feedback
 ---
 
+## Explain it like I'm 10
+
+Agile is a way of building things in small pieces and checking with real users often, instead of planning everything up front and delivering it all at the end. It exists because in software you rarely know exactly what people need until they try something.
+
+Think of cooking for friends. You could cook a 5-course meal in secret and serve it all at once, only to learn someone hates fish. Or you serve one dish, see faces, and adjust the next. Agile is tasting as you go.
+
+Tiny example: a team building an app for 12 months gives users nothing for 12 months. A team shipping a small useful part every month gives users value from month 1, and learns from feedback 11 extra times.
+
+Words to know:
+- **Feedback loop**: the time between doing something and learning whether it worked.
+- **Waterfall**: plan everything, then build, then test, in one long sequence.
+- **Increment**: a small working piece of the product.
+- **Value-months**: months of value users get; delivering earlier adds more.
+
+Where the picture stops working: agile still plans; it just plans in smaller steps and re-plans often.
+
 ## The problem agile answers
 
 Plan-driven delivery (requirements, design, build, test, release) assumes you know what to build and how. That holds when you are repeating something: pouring the tenth identical foundation. Software is usually a first-of-its-kind product, so requirements, technology and people all carry unknowns. The Stacey matrix and the Cynefin framework both make this point: **complicated** work yields to expert analysis, while **complex** work only reveals its answer once you try something.

@@ -8,6 +8,23 @@ objectives:
   - Explain the transactional outbox and the 202-and-poll pattern
 ---
 
+## Explain it like I'm 10
+
+Some work can happen after you reply to the user, like sending a welcome email. FastAPI's BackgroundTasks runs small jobs after the response, in the same process. For important or heavy jobs, a separate task queue is safer.
+
+Think of a waiter who, after serving your food, quickly wipes the next table. That is a background task: small, done by the same person. If the waiter goes home, the wiping is not done. For big jobs like deep-cleaning the kitchen, you write it on a job board that the cleaning crew works through, even if the waiter leaves.
+
+Tiny example: after signup returns 201, BackgroundTasks sends an email. If the server restarts at that moment, the email is lost. With Celery, the job sits in a queue and is retried. The job must be idempotent, so a retry does not send two emails.
+
+**Words to know**
+- **BackgroundTasks**: FastAPI's in-process "run after response" helper.
+- **Task queue**: a system storing jobs for separate workers.
+- **Celery / RQ / ARQ / Dramatiq / Taskiq**: Python task queue libraries.
+- **Worker**: a process that takes and runs jobs.
+- **Retry**: running a failed job again.
+- **Idempotent**: safe to run more than once.
+- **Transactional outbox**: saving the job in the same database transaction as the data, then publishing it.
+
 ## BackgroundTasks: after the response, in the same process
 
 ```python run

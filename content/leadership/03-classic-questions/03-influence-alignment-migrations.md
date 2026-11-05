@@ -8,6 +8,22 @@ objectives:
   - Tell a migration story with phases, metrics and a clear finish line
 ---
 
+## Explain it like I'm 10
+
+Senior people often need other teams to change direction, even though those teams do not report to them. That is influence without authority. A big example is getting many teams to move to new tooling, a migration.
+
+**Picture it:** you want every class in school to switch to a new recycling bin. You are not the head teacher. So you find out what each class cares about, show that the new bin is easier, get a popular teacher to try it first, and keep a chart on the wall of which classes have switched.
+
+**Tiny example:** 12 front-end apps need to move to Module Federation. You meet the leads, map who is keen and who is worried, pilot with one friendly team, write a codemod so the change is cheap, then keep a tracker: 2 done, 4 in progress, 6 to go, with a weekly update.
+
+**Words to know:**
+- **Influence without authority**: changing what others do without being their boss.
+- **Stakeholder**: anyone affected by or able to affect the work.
+- **Stakeholder map**: a chart of people by how much they care and how much power they have.
+- **Alignment**: teams agreeing on a shared direction.
+- **Migration**: moving systems from an old way to a new one.
+- **Module Federation**: a Webpack feature that loads code from separately deployed apps at runtime.
+
 ## Influence without authority
 
 This is the defining staff-level question. You do not manage the people who need to change. The tools that actually work:

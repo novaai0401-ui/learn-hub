@@ -8,6 +8,22 @@ objectives:
   - Guard against cycles with a path array or the CYCLE clause
 ---
 
+## Explain it like I'm 10
+
+Some data is shaped like a tree: bosses and their teams, folders inside folders. You do not know how deep it goes. A recursive CTE walks the tree one level at a time until there is nothing left.
+
+Think of a chain of phone calls at school. The head teacher calls two teachers, each teacher calls their class helpers, and so on. You start with one person and keep adding "whoever they called" until no new names appear.
+
+Tiny example: Bob manages Cy and Di; Di manages Ed. Starting at Bob, round 1 finds Cy and Di, round 2 finds Ed, round 3 finds nobody, so it stops. You can also track depth (1, 2) and the path "Bob > Di > Ed".
+
+**Words to know**
+- **Recursive CTE**: a WITH RECURSIVE query that refers to itself.
+- **Anchor**: the starting rows.
+- **Recursive part**: the step that finds the next level from the previous one.
+- **Hierarchy**: data where items have parents, like an org chart.
+- **Cycle**: a loop, such as A manages B and B manages A, which can make recursion run forever unless you stop it.
+- **Path**: the list of steps taken to reach a row.
+
 ## How WITH RECURSIVE executes
 
 ```sql setup

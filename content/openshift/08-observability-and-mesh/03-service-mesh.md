@@ -9,6 +9,23 @@ objectives:
   - Know when a mesh is not worth it
 ---
 
+## Explain it like I'm 10
+
+A service mesh adds a layer between your services that handles security, traffic control and observation, without changing app code. OpenShift Service Mesh is based on Istio. Version 3 follows upstream Istio closely and is managed by the Sail operator.
+
+Think of a postal service between houses in a village. Without a mesh, each house delivers its own letters. With a mesh, every house has a little post box (a sidecar proxy) that seals letters (mTLS), keeps a delivery log, and can send 10 percent of letters to a new house address for testing.
+
+Tiny example: you deploy shop v2 next to v1. A VirtualService sends 90 percent of requests to v1 and 10 percent to v2. All traffic between services is encrypted automatically, and you see request rates and errors per service.
+
+Words to know:
+- **Service mesh**: infrastructure managing service-to-service traffic.
+- **Istio**: the open-source mesh OpenShift Service Mesh is built on.
+- **Sidecar**: a proxy container added to each pod.
+- **Ambient mode**: a sidecar-less mode using shared node proxies.
+- **mTLS**: mutual TLS, both sides prove identity and encrypt.
+- **Traffic splitting**: sending fixed percentages to different versions.
+- **Sail operator**: the operator that installs Istio for Service Mesh 3.
+
 ## What it gives you
 
 A mesh puts an **Envoy proxy** next to (or under) every workload. The control plane (**istiod**) programs them:

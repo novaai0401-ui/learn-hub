@@ -8,6 +8,22 @@ objectives:
   - Distinguish queue-time errors from run-time errors and predict the outcome of each
 ---
 
+## Explain it like I'm 10
+
+Every single Redis command already runs without interruption. MULTI and EXEC let you bundle several commands so they run one after another with nothing from other clients in between. But if one command fails, the others still happen; there is no undo.
+
+Think of handing the teacher a list of three errands to do in one go, and nobody can interrupt. If errand two turns out to be impossible, the teacher still does errands one and three. Nothing is put back.
+
+Tiny example: MULTI, INCR a, INCR b, EXEC runs both increments together. If you queue INCR on a key holding the word "hi", that one command errors at EXEC time, but the others still apply. A typo in a command name, though, makes Redis cancel the whole batch before it runs.
+
+**Words to know**
+- **Atomic**: runs without other commands squeezing in.
+- **MULTI**: start queuing commands.
+- **EXEC**: run the queued commands together.
+- **DISCARD**: throw away the queue.
+- **Rollback**: undoing earlier steps after a failure; Redis does not do this.
+- **Isolation**: other clients do not see a half-finished batch.
+
 ## Single commands are already atomic
 
 Redis executes commands on one thread, one at a time. `INCR`, `LMOVE`, `ZPOPMIN`, `SET ... NX` can

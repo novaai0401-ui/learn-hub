@@ -8,6 +8,24 @@ objectives:
   - Enforce scopes and return the right status and WWW-Authenticate challenge
 ---
 
+## Explain it like I'm 10
+
+A JWT is a compact, signed token that carries facts, like who the user is and when the token expires. Because servers trust what is inside, small mistakes when checking it can let attackers in.
+
+Think of a wristband at a festival with printed details and a special hologram. Staff check the hologram to know it is genuine. If a guard accepts bands with no hologram at all, or does not check the date, or accepts bands meant for a different festival, the wristband stops protecting anything.
+
+Tiny example: a JWT has three parts separated by dots: a header, a payload like {"sub":"ana","scope":"orders:read","exp":1700000000}, and a signature. The server must check the signature with the right algorithm, check exp has not passed, and check aud says this API. A token with scope orders:read calling DELETE should get 403.
+
+Words to know:
+- **JWT**: JSON Web Token, a signed token with JSON claims.
+- **Claim**: one fact inside the token, like sub or exp.
+- **Signature / HS256**: proof the token was not changed, here using a shared secret.
+- **alg none / algorithm confusion**: attacks that trick a server into skipping or misusing the signature check.
+- **aud / exp**: who the token is for, and when it expires.
+- **kid**: a key ID header that must not be trusted blindly.
+- **Scope**: a named permission the token grants.
+- **Revocation**: cancelling a token before it expires.
+
 ## Anatomy
 
 `base64url(header) . base64url(payload) . base64url(signature)`. It is **signed, not encrypted**: anyone

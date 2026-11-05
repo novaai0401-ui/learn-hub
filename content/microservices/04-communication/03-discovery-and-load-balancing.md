@@ -8,6 +8,22 @@ objectives:
   - Explain consistent hashing
 ---
 
+## Explain it like I'm 10
+
+Services move around: new copies start, old ones stop, addresses change. Service discovery is how a caller finds the current addresses. Load balancing then spreads calls across those copies.
+
+Think of a phone book that updates itself every few seconds. You look up "Pizza Shop" and get the numbers of all open branches. Then you pick one, perhaps taking turns or choosing the least busy. Branches that fail a "still open?" check are removed.
+
+Tiny example: the Orders service asks the registry for "payments" and gets three addresses. Round robin sends calls to A, B, C, A. If B fails its health check, the registry drops it. In client-side discovery the caller picks; in server-side discovery a load balancer picks for it.
+
+Words to know:
+- **Service discovery**: finding the live addresses of a service.
+- **Service registry**: the store of service names and addresses.
+- **Client-side discovery**: the caller looks up and chooses an instance.
+- **Server-side discovery**: a load balancer or platform chooses.
+- **Health check**: a regular test that an instance is working.
+- **Load balancing algorithm**: a rule like round robin or least connections.
+
 ## Discovery
 
 Instances move, so a name must resolve to live addresses.

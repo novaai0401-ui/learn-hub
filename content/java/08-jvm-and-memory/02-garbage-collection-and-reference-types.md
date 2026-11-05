@@ -8,6 +8,26 @@ objectives:
   - Pick the right reference type and know what WeakHashMap does
 ---
 
+## Explain it like I'm 10
+
+In Java you make objects but never throw them away yourself. The garbage collector finds objects nobody can reach any more and frees their memory.
+
+Think of balloons on strings. Some strings are held by people (the roots, such as running methods and static fields). Balloons tied to held balloons count as held too. Any balloon nobody holds, even through a chain, floats away. Two balloons tied only to each other still float away together.
+
+Most objects are used for a moment and forgotten, so the collector checks the "new arrivals" area often and cheaply, and moves long-lived objects to an "old" area checked less often.
+
+There are gentler strings too. A weak string lets go at the next clean-up. A soft string holds on until memory gets tight. A phantom string never lets you hold the balloon; it only tells you after it has gone, so you can tidy up.
+
+Example: an object reachable only through a weak reference is collected; one held by a normal variable is kept.
+
+Words to know:
+- **Garbage collector (GC)**: frees unreachable objects.
+- **GC root**: a starting point, such as a local variable in a running method.
+- **Reachable**: can be found by following references from a root.
+- **Young / old generation**: areas for new and long-lived objects.
+- **Stop-the-world pause**: a moment the program waits for the GC.
+- **Weak / soft / phantom reference**: references that let the GC collect sooner, or report after.
+
 ## Reachability
 
 An object is garbage when it is **not reachable from any GC root**: live thread stacks (locals),

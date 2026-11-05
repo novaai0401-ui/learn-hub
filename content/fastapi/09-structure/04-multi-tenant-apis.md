@@ -8,6 +8,23 @@ objectives:
   - Apply per-tenant limits, caching and observability without leaking data
 ---
 
+## Explain it like I'm 10
+
+A multi-tenant API serves many customer organisations from one system, keeping each one's data separate. You must work out which tenant a request belongs to, trust that safely, and make sure every query is limited to that tenant.
+
+Think of a block of flats with a shared post room. Each letter must go only into the right flat's box. The postman checks the flat number on a trusted label, not a note scribbled by a stranger. And the boxes are built so a letter for flat 3 physically cannot fit into flat 5's slot.
+
+Tiny example: the tenant id comes from the signed token, not a header anyone could change. A repository adds where tenant_id = 7 to every query. Forgetting that filter in one query would leak data, so Postgres row-level security acts as a safety net that fails closed. A noisy tenant gets its own rate limit.
+
+**Words to know**
+- **Tenant**: one customer organisation.
+- **Shared schema / schema per tenant / database per tenant**: three isolation models.
+- **Tenant scoping**: limiting every query to the current tenant.
+- **Fail closed**: when something is missing, deny access rather than allow it.
+- **Global filter**: a rule applied to every query automatically.
+- **Row-level security**: database rules that filter rows per tenant.
+- **Noisy neighbour**: one tenant using so much that others suffer.
+
 ## Where the tenant comes from, and whether to trust it
 
 | Source | Example | Trust it when |

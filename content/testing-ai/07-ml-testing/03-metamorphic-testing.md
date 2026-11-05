@@ -8,6 +8,21 @@ objectives:
   - Run a metamorphic suite and judge its strength
 ---
 
+## Explain it like I'm 10
+
+Sometimes you cannot know the right answer for a test, which is called the oracle problem. Metamorphic testing gets around this: instead of checking one answer, you check a relationship between two runs that must hold.
+
+It is like testing a calculator when you do not know the answer to a big sum. You may not know what 3,847 plus 9,212 is, but you know it must equal 9,212 plus 3,847. If those two answers differ, something is broken.
+
+Tiny example: a search tool returns 10 results for "red shoes". Searching "red shoes size 6" adds a filter, so it should return 10 or fewer, never more. For an AI summary, translating the text and back should not flip the main fact.
+
+Words to know:
+- Oracle: something that tells you the correct answer for a test.
+- Oracle problem: having no easy way to know the right answer.
+- Metamorphic relation: a rule about how outputs must relate when inputs change in a known way.
+- Source and follow-up input: the original input and its changed version.
+- Suite runner: code that runs many such checks and reports results.
+
 ## The oracle problem
 
 If you cannot say what the right output is, you can often still say how outputs must **relate**. sin(x) is hard to check, yet sin(x) = sin(π - x) always. Chen, Cheung and Yiu introduced metamorphic testing in a 1998 technical report (HKUST-CS98-01) for this situation. A metamorphic relation (MR) maps a source input to a follow-up input and predicts the relation between the outputs.

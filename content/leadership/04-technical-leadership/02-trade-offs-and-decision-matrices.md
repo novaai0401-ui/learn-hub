@@ -8,6 +8,22 @@ objectives:
   - Communicate a trade-off in terms each audience cares about
 ---
 
+## Explain it like I'm 10
+
+Almost every technical choice has pros and cons. A decision matrix makes the choice visible: list the options, list what matters, give each thing a weight, score, and add up.
+
+**Picture it:** picking a pet. You care about cost (very important), cuddliness (quite important) and noise (a little). A dog scores high on cuddles but costs more; a fish is cheap and quiet but not cuddly. Multiply each score by how much it matters and add up.
+
+**Tiny example:** weights cost 3, cuddles 2, noise 1. Dog scores 2, 5, 2: total 6 + 10 + 2 = 18. Fish scores 5, 1, 5: total 15 + 2 + 5 = 22. Fish wins. If changing one weight a little flips the winner, the decision is fragile and worth discussing.
+
+**Words to know:**
+- **Trade-off**: gaining one quality by giving up another.
+- **Criteria**: the things you care about when deciding.
+- **Weight**: how much a criterion matters.
+- **Weighted score**: each score times its weight, summed.
+- **Sensitivity check**: testing whether small weight changes flip the answer.
+- **Audience**: who you explain the choice to, such as engineers or executives.
+
 ## Every answer is "it depends", so say on what
 
 Interviewers (and executives) distrust a recommendation with no downsides. A senior engineer names the trade-off explicitly: "We gain X, we pay Y, and we accept that because Z matters more right now."

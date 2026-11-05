@@ -8,6 +8,21 @@ objectives:
   - Explain how LangGraph collects channels from all schemas
 ---
 
+## Explain it like I'm 10
+
+A graph can have lots of working notes inside, but the outside world should only hand in a few things and get back a few things. Input and output schemas set those front doors.
+
+Picture a restaurant. You order from a short menu (input) and get your plate (output). The kitchen has many bowls, scraps and notes you never see. Some notes are passed only between two cooks (private).
+
+Example: you send `question: "How tall is a giraffe?"`. Inside, the graph writes `search_results` and `scratchpad`. You get back only `answer: "about 5 meters"`.
+
+Words to know:
+- **Internal state**: everything the graph keeps while working.
+- **Input schema**: the keys a caller is allowed to send in.
+- **Output schema**: the keys the caller gets back.
+- **Private schema**: keys passed between some nodes but not part of the main contract.
+- **Contract**: the promise about what goes in and what comes out.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

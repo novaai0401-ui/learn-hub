@@ -8,6 +8,22 @@ objectives:
   - Propagate cancellation so downstream work stops when the caller gives up
 ---
 
+## Explain it like I'm 10
+
+A deadline is the latest moment a client still wants an answer. Every gRPC call should have one. When one service calls another, the remaining time should be passed along, and if the client gives up, the work should stop everywhere.
+
+Think of a pizza promised by 7 p.m. If the kitchen knows the delivery driver needs 15 minutes, it must finish by 6:45. If the customer cancels, the kitchen should stop making it instead of wasting dough. A timeout is "20 minutes from now"; a deadline is "by 7 p.m.", which stays the same however many hands it passes through.
+
+Tiny example: the client sets a 500 ms deadline. Service A spends 100 ms and calls B with the 400 ms that is left. B checks the remaining time and gives up early if it is too short. If the client cancels, A and B both see the cancellation and stop.
+
+Words to know:
+- **Deadline**: an absolute time by which the call must finish.
+- **Timeout**: a length of time from now.
+- **Propagation**: passing the remaining deadline to downstream calls.
+- **Cancellation**: telling every hop the result is no longer needed.
+- **DEADLINE_EXCEEDED**: the status when time runs out.
+- **Virtual clock**: a simulated clock used to test timing exactly.
+
 ## Deadline vs timeout
 
 A **timeout** is a duration ("500 ms"); a **deadline** is an absolute point in time ("at 12:00:00.500"). APIs take

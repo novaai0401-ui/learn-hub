@@ -8,6 +8,21 @@ objectives:
   - Fix cache-size-1 thrashing with per-component selectors or weakMap memoisation
 ---
 
+## Explain it like I'm 10
+
+A selector is a function that reads or calculates something from the store's state. If it builds a new list every time, components think the data changed and re-render, even when it did not. A memoised selector remembers its last inputs and result, and returns the same result if inputs have not changed.
+
+Think of a librarian asked "list all red books". If no books changed since last time, she hands over the same list, instead of writing a fresh copy that looks identical.
+
+Example: selectDoneTodos filters todos. Without memoisation it returns a new array each call, so a component re-renders on every action. With createSelector, it returns the same array until todos change.
+
+**Words to know**
+- **Selector**: a function from state to a value.
+- **Derived data**: values calculated from state, like a filtered list.
+- **createSelector (reselect)**: builds memoised selectors from input selectors and a result function.
+- **Cache size**: how many previous results a selector remembers, often just one.
+- **Per-component selector**: a separate selector instance per component to avoid cache thrashing.
+
 ## The problem
 
 ```tsx

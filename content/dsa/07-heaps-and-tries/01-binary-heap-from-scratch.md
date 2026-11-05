@@ -8,6 +8,23 @@ objectives:
   - Build a reusable comparator-based PriorityQueue for later lessons
 ---
 
+## Explain it like I'm 10
+
+A heap is a structure that always gives you the smallest (or largest) item instantly, and lets you add or remove items in about log n steps. It is the usual way to build a priority queue.
+
+**Picture it:** a human pyramid in a min-heap where every child is shorter than the children standing below them, so the shortest child is always at the top. When a new child joins at the bottom, they swap upward with their parent while they are smaller. When the top leaves, the last child moves up to the top and sinks down until they fit.
+
+**Tiny example:** stored in an array [1, 3, 2, 7]. Item at index i has children at 2i+1 and 2i+2, so 1's children are 3 and 2, and 3's child is 7. Add 0: it bubbles up past 3 and 1 to the top.
+
+Building a heap from n items at once takes only O(n), because most items are near the bottom and move little.
+
+**Words to know:**
+- **Heap**: a complete binary tree where every parent is smaller (min-heap) or larger (max-heap) than its children.
+- **Priority queue**: a queue that always removes the highest-priority item.
+- **Sift up / sift down**: moving an item up or down to restore order.
+- **Heapify**: building a heap from an unordered array.
+- **Comparator**: a function deciding which item has priority.
+
 ## Shape and order
 
 A binary heap is a **complete** binary tree (every level is full except the last, which is filled from the left) with the **heap property**: each parent is ≤ its children (min-heap). Completeness lets it live in a plain array with no pointers:

@@ -8,6 +8,21 @@ objectives:
   - Keep tool call pairs intact
 ---
 
+## Explain it like I'm 10
+
+An AI model can only read so much at once. As a chat grows, you must trim old messages, summarize them, or delete them, while keeping the conversation making sense.
+
+Think of a whiteboard in class. When it fills up, the teacher writes a short summary in the corner and erases the old notes. But she does not erase a question while keeping its answer, or the board stops making sense.
+
+Example: 40 messages are too many. Keep the last 6, replace the first 34 with a summary like "User is planning a trip to Goa", and make sure every tool request still has its tool reply next to it.
+
+Words to know:
+- **Context window**: the most text a model can read in one call.
+- **Token**: a small chunk of text the model counts, roughly part of a word.
+- **Trim**: drop older messages.
+- **Summarize**: replace many messages with a short summary.
+- **Tool pair**: an AI tool call and the tool result that answers it; they must stay together.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

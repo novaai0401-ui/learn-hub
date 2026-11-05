@@ -8,6 +8,22 @@ objectives:
   - Place a system on the autonomy spectrum and justify it
 ---
 
+## Explain it like I'm 10
+
+A chatbot can only talk. An agent is a computer helper that can also do things: it picks a tool, looks at what happened, and keeps going until it thinks the job is finished.
+
+Picture asking a friend to find the cheapest pizza. A chatbot friend just guesses. An agent friend phones shop one, writes the price down, phones shop two, compares, and only then tells you. A workflow is different: there your mum wrote the exact list of shops to call in order, so the friend never chooses.
+
+Tiny example: "Is it raining in Pune?" The agent decides to use a weather tool, reads "rain, 22 degrees", then answers "Yes, take an umbrella."
+
+Words to know:
+- LLM: a language model, the program that reads text and writes the next words.
+- Tool: a function the model is allowed to ask your code to run, like search or a calculator.
+- Loop: ask the model, run the tool it wanted, show it the result, ask again.
+- Memory or state: the notes that carry over from one step to the next.
+- Workflow: a fixed path written in code, where your code, not the model, picks the next step.
+- Autonomy: how much the model is allowed to decide on its own.
+
 ## The one-line definition
 
 > An **agent** is a system in which a language model **chooses actions** (usually tool calls), observes

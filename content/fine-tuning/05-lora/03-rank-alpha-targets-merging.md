@@ -8,6 +8,23 @@ objectives:
   - Know the pitfalls of merging into quantized weights
 ---
 
+## Explain it like I'm 10
+
+LoRA has a few dials. Rank decides how much the adapter can express. Alpha decides how loudly the adapter's change is applied. Target modules decide which parts of the model get an adapter. And merging folds the adapter into the original numbers so serving is as fast as before.
+
+Think of a music mixing desk. Rank is how many instruments the new track has. Alpha is the volume slider for the new track. Target modules are which speakers it plays through. Merging is recording everything into one song file.
+
+Tiny example: rank 16 with alpha 32 gives a scale of 32 divided by 16, which is 2. Double alpha to 64 and the adapter's change is applied twice as strongly.
+
+Where the picture stops working: the recorded song can be "un-mixed" here exactly, because merging is just adding numbers and can be subtracted again, as long as you do it at full precision.
+
+Words to know:
+- **Alpha (lora_alpha)**: a constant setting the strength of the update.
+- **rsLoRA**: a variant that divides alpha by the square root of the rank, so big ranks still learn.
+- **Target modules**: the named layers that get adapters, such as q_proj or down_proj.
+- **Merge / unmerge**: adding the adapter into the base weights, or subtracting it back out.
+- **bf16 / fp32**: number formats with less and more precision; small changes can round away in bf16.
+
 ## Rank and alpha
 
 * The effective update is `s · BA` with `s = α / r`. Doubling α doubles the update scale, roughly like doubling the

@@ -8,6 +8,22 @@ objectives:
   - Validate request bodies with Bean Validation and know where @Valid is required
 ---
 
+## Explain it like I'm 10
+
+Things go wrong: missing records, bad input. Instead of every method handling errors its own way, you put error rules in one place, and send back a standard error message. Validation checks input before your code even runs.
+
+Think of a school nurse's office. Instead of each teacher treating every scrape, all injuries go to the nurse, who has a plan for each kind: plaster for a cut, ice for a bump. And the gate checks every child has a permission slip before the trip.
+
+Tiny example: a missing book throws BookNotFound. One central handler turns it into a 404 with a JSON body describing the problem. A request with an empty title fails the @NotBlank rule and returns 400 before the save code runs. If there is a handler for a parent error type and a more exact one, the closest match wins.
+
+**Words to know**
+- **Exception**: an error object thrown when something goes wrong.
+- **@ControllerAdvice / @ExceptionHandler**: a central class and methods that handle errors for all controllers.
+- **RFC 7807 / ProblemDetail**: a standard JSON shape for error replies.
+- **Bean Validation**: rules on fields such as @NotBlank or @Size.
+- **@Valid**: asks Spring to check an object against those rules.
+- **400 / 404**: bad request, and not found.
+
 ## Centralised error handling
 
 Scattering `try/catch` through controllers is a smell. Spring resolves exceptions through `HandlerExceptionResolver`s; the one

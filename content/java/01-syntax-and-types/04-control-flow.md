@@ -8,6 +8,23 @@ objectives:
   - Create, copy, sort and search arrays with java.util.Arrays
 ---
 
+## Explain it like I'm 10
+
+Control flow is how a program decides what to do next: repeat a step, skip a step, or pick one path out of many. Arrays are numbered rows of boxes that hold a fixed number of values.
+
+Loops are like a teacher saying "do ten jumping jacks" (repeat a set number of times) or "keep jumping until I whistle" (repeat while something is true). A switch is like a train station board: look at your ticket number and go to that platform.
+
+The old kind of switch has a quirk. If you forget to say "stop here", you walk onto the next platform too, and the next, until you hit a stop sign. The newer arrow style never does that: you go to exactly one platform, and it can hand you back an answer.
+
+Example: an egg carton with 4 cups numbered 0, 1, 2, 3 is an array of length 4. Cup 4 does not exist, so asking for it is an error. The carton cannot grow either; for more eggs you need a new, bigger carton.
+
+Words to know:
+- **Loop**: code that repeats (for, while, do-while, for-each).
+- **break / continue**: leave the loop now / skip to the next round.
+- **Fall-through**: an old switch running into the next case because no break was written.
+- **Switch expression**: the arrow form that picks one case and gives back a value.
+- **Array**: a fixed-size, numbered row of values, starting at 0.
+
 ## Loops
 
 Java has `for`, the enhanced `for-each` (over arrays and any `Iterable`), `while` and `do-while`

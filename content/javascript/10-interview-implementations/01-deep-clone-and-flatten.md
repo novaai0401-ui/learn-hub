@@ -8,6 +8,22 @@ objectives:
   - Implement flatten with depth, recursively and iteratively
 ---
 
+## Explain it like I'm 10
+
+Three classic coding tasks that use recursion, meaning a function that calls itself on smaller pieces. Deep clone makes a full independent copy of nested data. Deep equal checks if two nested things hold the same contents. Flatten turns nested lists into one flat list.
+
+Think of copying a set of nesting boxes. You copy the outer box, then open it and copy each box inside, and so on. If a box somehow contains itself (a cycle), you must remember which boxes you already copied or you will go round forever.
+
+Example: flatten [1, [2, [3, 4]]] with depth 1 gives [1, 2, [3, 4]]; with full depth it gives [1, 2, 3, 4].
+
+**Words to know**
+- **Recursion**: a function solving a problem by calling itself on smaller parts.
+- **Deep clone**: a copy where nested objects are copied too, not shared.
+- **Cycle**: an object that refers back to itself somewhere inside.
+- **Deep equal**: comparing nested contents rather than identity.
+- **Flatten**: removing nesting from lists, optionally only up to a depth.
+- **Iterative**: solving with a loop and a manual stack instead of recursion.
+
 ## What a good deep clone must handle
 
 Primitives returned as-is, arrays vs objects, `Date`/`RegExp`/`Map`/`Set`, symbol keys, the prototype (optionally), and **cycles** (a `WeakMap` from original to copy). Mention `structuredClone` as the production answer, then write it anyway.

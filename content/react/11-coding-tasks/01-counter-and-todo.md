@@ -8,6 +8,21 @@ objectives:
   - Talk through state shape, keys, accessibility and persistence choices
 ---
 
+## Explain it like I'm 10
+
+Two warm-up coding tasks: a counter and a to-do list. They sound easy, but interviewers look for a senior approach: clear state, logic in a reducer, values worked out from state instead of stored twice, saving to storage, and handling edge cases.
+
+Think of tidying your room the right way: a place for everything, and you count your toys by looking at the shelf, not by keeping a separate tally that can get out of date.
+
+Example: a to-do app has 3 items, 1 done. "2 left" is calculated from the list, not stored. Adding an empty item is rejected; filters show All, Active or Done.
+
+**Words to know**
+- **Machine-coding round**: an interview where you build a small working app.
+- **Reducer**: a function handling all state changes in one place.
+- **Derived state**: values calculated from other state.
+- **Persistence**: saving data, for example in localStorage.
+- **Edge case**: an unusual input like empty text or a very long list.
+
 ## How to approach any machine-coding task
 
 1. Restate requirements and ask about scope (2 minutes): persistence? accessibility? tests?

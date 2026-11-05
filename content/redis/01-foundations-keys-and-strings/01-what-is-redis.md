@@ -8,6 +8,22 @@ objectives:
   - Name the main use cases and the situations where Redis is the wrong tool
 ---
 
+## Explain it like I'm 10
+
+Redis is a very fast storage box that keeps everything in the computer's memory instead of on a slow disk. Apps use it to remember things they need again and again, like who is logged in or the top scores in a game.
+
+Think of a teacher's desk drawer versus the school storeroom. The storeroom (a normal database) holds everything, but walking there takes time. The drawer holds the few things the teacher grabs all day, so it is instant. And the teacher handles one request at a time, very quickly, so nobody's request gets mixed up with another's.
+
+Tiny example: a website shows "5 people online". Instead of asking the big database every time, it keeps the number 5 in Redis and reads it in well under a millisecond.
+
+**Words to know**
+- **In-memory**: data kept in RAM, which is fast but limited and can be lost on restart unless saved.
+- **Data-structure server**: Redis stores lists, sets, maps and more, not just plain values.
+- **Single-threaded**: one worker runs commands one after another, so they never overlap.
+- **Command**: one instruction sent to Redis, like SET or GET.
+- **Cache**: a fast copy of data kept to avoid slow lookups.
+- Where the picture stops working: modern Redis does use extra threads for networking and saving, but commands still run one at a time.
+
 ## A data-structure server
 
 Redis (REmote DIctionary Server) keeps a dictionary of **keys** in memory. Each key points at a

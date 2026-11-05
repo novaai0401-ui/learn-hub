@@ -8,6 +8,22 @@ objectives:
   - Explain sync_binlog and innodb_flush_log_at_trx_commit trade-offs
 ---
 
+## Explain it like I'm 10
+
+Backups let you get data back after a mistake or disaster. A logical backup saves SQL statements that recreate the data; a physical backup copies the actual data files, which is faster for big databases. Combining a backup with the binary log lets you restore to any moment, such as just before someone dropped a table. A backup only counts if you have tested restoring it.
+
+Think of saving a video game. A full save is your backup. The log of every move since then lets you replay to the exact second before you fell off the cliff.
+
+Example: a nightly backup at 01:00 and a bad DELETE at 14:32. Restore the backup, then replay the binlog up to 14:31:59.
+
+**Words to know**
+- **Logical backup**: SQL statements, from tools like mysqldump or MySQL Shell.
+- **Physical backup**: a copy of data files, from tools like XtraBackup.
+- **--single-transaction**: makes mysqldump take a consistent InnoDB snapshot without locking.
+- **PITR (point-in-time recovery)**: restoring a backup plus binlogs to a chosen moment.
+- **RPO / RTO**: how much data you may lose / how long recovery may take.
+- **Durability settings**: options like innodb_flush_log_at_trx_commit and sync_binlog.
+
 ## Logical vs physical
 
 | Tool | Type | Notes |

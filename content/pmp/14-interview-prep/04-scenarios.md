@@ -7,6 +7,21 @@ objectives:
   - Present a recovery
 ---
 
+## Explain it like I'm 10
+
+Design scenarios are big interview questions about running a complex project: an ERP rollout across 5 countries, rescuing a slipping bank migration, or launching an AI feature in a regulated insurer. You talk through how you would plan, govern and deliver.
+
+Think of being asked how you would organise a school sports day for 5 schools. You would cover who decides, the schedule, safety rules, and what to do if it rains.
+
+Tiny example: a bank migration has a budget of 5M, has earned 2M of work and spent 3M, so CPI is about 0.67 and the forecast is 7.5M, with a regulator date that cannot move. A good answer narrows scope to the regulated minimum, adds capacity on the critical path, phases the rest, and re-baselines through change control.
+
+Words to know:
+- **ERP**: enterprise resource planning, big business software for finance, HR and more.
+- **Recovery**: getting a failing project back on track.
+- **Regulated industry**: one with strict legal rules, like banking or insurance.
+- **Governance**: how decisions and oversight are organised.
+- **Phased rollout**: delivering in stages, such as one country at a time.
+
 ## Scenario 1: ERP rollout, 18 months, five countries
 
 Hybrid. Predictive for data migration, cutover and compliance; agile for configuration and reports. Governance: steering monthly, thresholds at ±5% and ±10%. Stakeholders: country leads, finance, works council. Risks: data quality, adoption, vendor dependency. Contract: phased, with milestone payments and a capped T&M for change. Value: benefits owner, baselines captured before go-live, and hypercare.

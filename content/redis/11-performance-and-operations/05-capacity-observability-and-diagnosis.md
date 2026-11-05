@@ -9,6 +9,23 @@ objectives:
   - Walk through a slow-instance diagnosis with SLOWLOG, INFO and --bigkeys
 ---
 
+## Explain it like I'm 10
+
+Running Redis well means planning how much memory you need, backing it up, watching the right numbers, and knowing what to check when it gets slow.
+
+Think of planning a school trip lunch. Count the children, how much each eats, and add extra for growth and spills. Keep a spare lunch packed (backup). On the day, a teacher watches signs like "children getting hungry" (metrics) and has a checklist if something goes wrong.
+
+Tiny example: 10 million keys with about 100 bytes of data each is 1 GB. Redis adds roughly 50-70 extra bytes per key, so it is really about 1.7 GB. Keeping data at about 60 percent of RAM, to leave room for saves and buffers, means planning nearly 3 GB. You might alert if memory passes 90 percent of maxmemory or the hit rate stays below 80 percent.
+
+**Words to know**
+- **Capacity planning**: working out how much resource you need.
+- **Per-key overhead**: extra bytes Redis uses for each key beyond its data.
+- **Headroom**: spare capacity kept for spikes and background work.
+- **Warm-up**: refilling an empty cache gently so the database is not overloaded.
+- **Observability**: being able to see what a system is doing through metrics and logs.
+- **Hit rate**: the share of reads found in the cache.
+- **Diagnosis**: a step-by-step search for the cause of a problem.
+
 ## Sizing from first principles
 
 Memory per key = key bytes + value bytes + overhead. Overhead for a top-level key is roughly **50-70 bytes**

@@ -8,6 +8,22 @@ objectives:
   - Decide when a join entity with extra columns is required
 ---
 
+## Explain it like I'm 10
+
+Many-to-many means each item on one side can link to many on the other, like students and clubs. The database uses a middle table of pairs. If you need extra details about each pair, make that middle table a real entity.
+
+Think of a club sign-up board. Each line says "Ana joined Chess", "Ana joined Art", "Bo joined Chess". The board is the join table. If you also want "joined on Monday", that line needs more columns, so it becomes its own thing.
+
+Tiny example: students_clubs holds (student_id, club_id). Removing one club from a Set deletes one row. With a List, Hibernate may delete all of Ana's rows and insert the rest again. Cascading REMOVE could delete the Chess club itself when Ana is deleted, which is never what you want.
+
+**Words to know**
+- **@ManyToMany**: many entities on both sides.
+- **Join table**: a table of pairs linking two tables.
+- **@JoinTable**: names the join table and its columns.
+- **Set vs List**: sets allow targeted row deletes; lists often rewrite everything.
+- **Cascade REMOVE**: deleting related entities too; dangerous here.
+- **Link entity**: an entity for the join table, so it can have extra fields.
+
 ## Mapping
 
 ```java

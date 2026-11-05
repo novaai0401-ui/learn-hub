@@ -8,6 +8,23 @@ objectives:
   - Plan a migration to Vitest
 ---
 
+## Explain it like I'm 10
+
+Jest is an older, very popular JavaScript test runner. This lesson sets it up with TypeScript and Next.js, explains why modern module formats cause it trouble, and compares it with Vitest so you know when each fits.
+
+It is like comparing two bikes. One is a trusted older model everyone knows how to fix. The other is newer and lighter. Both get you there; the best one depends on your roads.
+
+Tiny example: moving from Jest to Vitest, the call jest.fn becomes vi.fn, and jest.mock becomes vi.mock. jest.requireActual becomes await vi.importActual, and mock factories must list their exports by name. A project already built with Vite often finds Vitest easier; an old project with lots of Jest setup may stay.
+
+Words to know:
+- Jest: a widely used JavaScript test runner.
+- Vitest: a newer test runner built on Vite.
+- TypeScript: JavaScript with types.
+- ESM: ECMAScript modules, the modern import and export format.
+- CommonJS: the older require-style module format.
+- Transform: converting code before it runs, like TypeScript to JavaScript.
+- Migration: moving from one tool to another.
+
 ## Setup
 
 **Jest 30** is the current major. A TypeScript and DOM project:

@@ -8,6 +8,21 @@ objectives:
   - Write custom reducers and bypass them with Overwrite
 ---
 
+## Explain it like I'm 10
+
+When a step sends back a new value, LangGraph must decide what to do with it: replace the old value, or combine them. A reducer is the rule that decides.
+
+Picture a class jar for counting votes. Without a rule, each child who walks up empties the jar and puts in only their own vote. With the rule "add your vote to the jar", every vote stays. If two children reach the jar at the same moment and there is no rule, the teacher stops and says "I do not know whose to keep" (that is an error).
+
+Example: `votes` starts at 0. Ana sends 2, Ben sends 3. With an "add" reducer the result is 5. With no reducer, two sends at once is an error.
+
+Words to know:
+- **Channel**: one key of the state.
+- **Reducer**: a function that merges the old value and a new update into one value.
+- **Default (last value)**: no reducer, so the new value replaces the old one.
+- **Overwrite**: a special wrapper that replaces a reducer key instead of merging.
+- **Initial input**: the starting values, which also pass through the reducer.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

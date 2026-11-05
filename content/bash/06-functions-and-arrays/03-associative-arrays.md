@@ -8,6 +8,24 @@ objectives:
   - Count and group data in pure bash
 ---
 
+## Explain it like I'm 10
+
+An associative array, or map, stores values under names instead of numbers. You look things up by a word, such as a person's name, rather than by a position.
+
+Think of a class register: next to each name you write a score. You ask "what did Mia get?" and read the answer straight away. The register does not keep names in any special order, so if you want them sorted you sort them yourself.
+
+Tiny example: declare -A score; score[Mia]=9; score[Leo]=7. ${score[Mia]} gives 9. Counting is easy: each time you see a word, add one to its box.
+
+Maps need bash version 4 or newer, which matters on older Macs.
+
+Words to know:
+- **Associative array (map)**: values stored under text keys.
+- **Key**: the name you look up, like Mia.
+- **Value**: what is stored under the key, like 9.
+- **declare -A**: the command that creates a map; it is required.
+- **Set**: using map keys to remember "have I seen this?".
+- **Deterministic order**: a predictable order, which you get by sorting keys.
+
 ## Maps need declare -A
 
 ```bash run

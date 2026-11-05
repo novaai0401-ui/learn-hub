@@ -8,6 +8,23 @@ objectives:
   - Explain the database-level options (unique constraint, conditional update, SKIP LOCKED) and payment idempotency
 ---
 
+## Explain it like I'm 10
+
+A movie ticket system must stop two people buying the same seat. The usual trick is to hold seats for a few minutes while someone pays, then confirm or release them.
+
+**Picture it:** at a school play, you put your coat on two seats while you go to buy a programme. Others can see they are taken. If you do not come back in ten minutes, an usher removes the coat and the seats are free again.
+
+**Tiny example:** Ana picks seats A1 and A2. Both are free, so both are held for her until 7:10. Ben tries A2 and A3 at the same moment; A2 is held, so his whole request fails, and A3 is not held either (all or nothing). If Ana's payment message arrives twice, the booking is confirmed only once.
+
+**Words to know:**
+- **Show**: one screening at one time in one hall.
+- **Seat map**: the layout and status of seats.
+- **Hold / lock**: a temporary reservation with an expiry time.
+- **Expiry**: when a hold automatically ends.
+- **All-or-nothing claim**: hold every requested seat, or none.
+- **Idempotent confirmation**: repeated payment callbacks have one effect.
+- **Pricing strategy**: swappable rules for seat prices.
+
 ## 1. Requirements
 
 Functional: browse movies by city; list shows for a movie; view a show's **seat map** with

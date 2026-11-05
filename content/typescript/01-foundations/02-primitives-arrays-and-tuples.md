@@ -8,6 +8,23 @@ objectives:
   - Apply readonly arrays and optional / rest tuple elements
 ---
 
+## Explain it like I'm 10
+
+TypeScript has names for the basic kinds of values: numbers, text, true/false and a few more. It also describes lists. An array is a list where every item has the same kind and the length can vary. A tuple is a short list with a fixed number of slots, where each slot has its own kind.
+
+Think of an egg carton versus a lunchbox. The egg carton (array) holds any number of eggs, all eggs. The lunchbox (tuple) has exactly three compartments: sandwich, fruit, drink.
+
+Example: scores: number[] could be [10, 7, 9]. A point: [number, number] is exactly [3, 4]. A readonly list cannot be pushed to.
+
+Where the picture stops working: reading scores[99] is typed as a number even though nothing is there, unless you switch on a stricter setting.
+
+**Words to know**
+- **Primitive type**: string, number, boolean, bigint, symbol, null, undefined.
+- **Array type**: a list of one element type, written number[] or Array<number>.
+- **Tuple**: a fixed-length list with a type for each position.
+- **readonly**: a marker that stops changes through that reference.
+- **Index access**: reading an item by position, like list[0].
+
 ## Primitives
 
 | Type | Notes |

@@ -8,6 +8,21 @@ objectives:
   - Make the trade-offs explicit in a design review
 ---
 
+## Explain it like I'm 10
+
+gRPC is one of several ways for services to talk. REST, GraphQL and message queues each suit different jobs. This lesson gives a way to choose, and names cases where gRPC is the wrong tool.
+
+Think of ways to get a message to a friend. A phone call (gRPC) is fast and two-way, great when you both speak the same language and are ready right now. A letter in a public post box (REST) works for anyone, anywhere, and post offices can keep copies. A custom order form (GraphQL) lets you ask for exactly what you want. A notice board (a queue) lets you leave a message even if your friend is out.
+
+Tiny example: two internal services in the same company calling each other thousands of times a second: gRPC fits well. A public API that browsers call directly: REST is simpler. Sending "order placed" to five other teams who process it later: a queue.
+
+Words to know:
+- **REST**: resource-based web APIs using normal HTTP.
+- **GraphQL**: a query language where the client chooses the fields.
+- **Message queue**: a system that stores messages until a receiver is ready.
+- **Asynchronous**: the sender does not wait for the receiver to finish.
+- **Decision framework**: a set of questions that guides a choice.
+
 ## The comparison
 
 | | gRPC | REST/JSON | GraphQL | Message queue / log (Kafka, RabbitMQ, SQS) |

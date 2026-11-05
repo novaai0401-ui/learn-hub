@@ -8,6 +8,21 @@ objectives:
   - Reduce and track dependencies
 ---
 
+## Explain it like I'm 10
+
+Technical debt is the extra work created by taking shortcuts in code, which makes future work slower until it is paid back. Dependencies are when one team's work needs something from another team first. Both quietly slow delivery and need to be made visible.
+
+Think of borrowing pocket money. A small loan helps today, but each week you owe a bit more. Dependencies are like needing a friend to bring the ball before your game can start.
+
+Tiny example: a messy module costs 2 extra days each Sprint. Cleaning it takes 6 days. After 3 Sprints, the clean-up has paid for itself.
+
+Words to know:
+- **Technical debt**: future cost from today's shortcuts.
+- **Interest**: the ongoing slowdown caused by the debt.
+- **Payback period**: how long until a fix saves more than it cost.
+- **Dependency**: work that must wait for another piece of work.
+- **Dependency board**: a visual map of which teams wait on which.
+
 ## Technical debt
 
 Ward Cunningham's metaphor: shipping imperfect code is like borrowing. It can be a sensible trade, as long as you repay it, because the **interest** is slower change later. Martin Fowler's quadrant separates deliberate from inadvertent and prudent from reckless debt. Debt is not the same as bad quality: anything below the Definition of Done is simply not Done.

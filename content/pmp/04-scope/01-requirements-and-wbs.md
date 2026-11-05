@@ -8,6 +8,22 @@ objectives:
   - Map WBS to backlog
 ---
 
+## Explain it like I'm 10
+
+Requirements are what stakeholders need the project to deliver. The work breakdown structure, or WBS, breaks the total work into smaller, manageable pieces. Together they define the project's scope.
+
+Think of planning a picnic. Requirements: food for 6, shade, games. The WBS breaks it into food (sandwiches, drinks), place (blanket, umbrella) and fun (ball, cards).
+
+Tiny example: if the whole project is 100% of the work, the pieces under it must add to exactly 100%, no more and no less. Sandwiches 40%, drinks 20%, place 20% and fun 20% make 100.
+
+Words to know:
+- **Requirement**: a condition or feature the project must meet.
+- **Scope**: all the work needed, and only that work.
+- **WBS**: a hierarchy breaking work into deliverables.
+- **Work package**: the lowest level of the WBS.
+- **100% rule**: the children of each element add up to all of its work.
+- **Requirements traceability matrix**: a table linking each requirement to its source and deliverable.
+
 ## From need to work
 
 Requirements come from interviews, workshops, prototypes and observation. The **requirements traceability matrix** links each to its source, test and deliverable, showing nothing is orphaned.

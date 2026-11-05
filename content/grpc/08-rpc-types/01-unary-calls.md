@@ -8,6 +8,24 @@ objectives:
   - Explain channels, stubs, servicers and the server's thread pool
 ---
 
+## Explain it like I'm 10
+
+A unary call is the simplest kind of gRPC call: one request in, one response out, just like calling a normal function. This lesson sets up a small in-memory gRPC used for the rest of the track and shows the real version in several languages.
+
+Think of asking a shopkeeper one question and getting one answer: "How much is this apple?" "50p." No back-and-forth, no stream of answers.
+
+Tiny example: service Shop { rpc GetPrice(PriceRequest) returns (PriceReply); }. The client calls stub.GetPrice(PriceRequest(item="apple")) and gets PriceReply(pence=50). The server has a handler function that receives the request and returns the reply.
+
+The same service can be written with Python grpcio, Go, Java or Node, and they can all talk to each other.
+
+Words to know:
+- **Unary RPC**: one request, one response.
+- **Service**: a named group of RPC methods in a .proto file.
+- **Handler**: server code that answers one method.
+- **Stub**: client code that sends calls to the server.
+- **Channel**: the client's connection to a server.
+- **In-memory gRPC**: a simulation that skips the real network for learning.
+
 ## The mini gRPC in the setup
 
 The hidden setup defines a small, faithful model of the grpcio API shape:

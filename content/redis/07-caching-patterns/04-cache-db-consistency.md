@@ -8,6 +8,22 @@ objectives:
   - Describe CDC-driven invalidation and its guarantees
 ---
 
+## Explain it like I'm 10
+
+Keeping a cache and a database in agreement is harder than it looks. Even "update the database, then delete the cache" can leave old data in the cache if two requests overlap in an unlucky order.
+
+Think of two messengers. One is fetching the old lunch menu to pin on the board. Meanwhile, the kitchen changes the menu and wipes the board. Then the slow first messenger arrives and pins up the old menu. Now the board is wrong until it expires.
+
+Tiny example: a reader misses and reads price 5 from the database. A writer sets the price to 6 and deletes the cache. The reader then writes 5 into the cache. Fixes include deleting again a moment later, putting a version number in the key, or letting a change feed from the database clear the cache.
+
+**Words to know**
+- **Consistency**: whether the cache shows the same data as the database.
+- **Race**: a bug from two actions happening in an unlucky order.
+- **Delayed double delete**: delete the cache, then delete again shortly after.
+- **Versioned key**: a key that includes a version number, so old values are never read.
+- **CDC (change data capture)**: a stream of database changes used to invalidate the cache.
+- **Eventual consistency**: data becomes correct after a short delay.
+
 ## The race with cache-aside
 
 Even with "update DB, then delete cache", a reader can put an old value back:

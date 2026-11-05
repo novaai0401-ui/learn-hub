@@ -8,6 +8,24 @@ objectives:
   - Repair divergence with read repair and Merkle-tree anti-entropy, and detect conflicts with vector clocks
 ---
 
+## Explain it like I'm 10
+
+This case study designs a key-value store in the style of Amazon's Dynamo: a database where you put and get values by key, that stays writable even when machines or a whole data centre fail, and that fixes disagreements between copies later.
+
+Think of a club with five secretaries sitting around a round table. Each key belongs to the next secretary clockwise from its seat, and copies go to the next two along too. If a secretary is out sick, a neighbour keeps a note "this belongs to Bea" and hands it over when she returns. At night, secretaries compare summaries of their notebooks page by page to spot and fix differences.
+
+Tiny example: positions are 0 to 99, nodes sit at 10, 30, 50, 70 and 90. A key with hash 42 belongs to the node at 50, with copies at 70 and 90.
+
+Words to know:
+- **Key-value store**: a database that stores values looked up by a key.
+- **Preference list**: the ordered list of nodes that should hold a key's copies.
+- **Sloppy quorum**: accepting writes on stand-in nodes when home nodes are down.
+- **Hinted handoff**: a stand-in passing a write back to its real owner later.
+- **Vector clock**: counters per node that tell which versions came first or were concurrent.
+- **Tombstone**: a marker that a key was deleted.
+- **Merkle tree**: a tree of hashes used to find which parts of two copies differ.
+- **Gossip**: nodes sharing membership news with random peers.
+
 ## 1. Requirements
 
 **Functional.** `put(key, value, context)` and `get(key) -> (values[], context)`; values are opaque blobs up to ~1 MB; optional TTL.

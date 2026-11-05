@@ -8,6 +8,28 @@ objectives:
   - Map the numpy loop onto PyTorch's nn.Module and optimizer API
 ---
 
+## Explain it like I'm 10
+
+This lesson puts every piece together, a network, a loss, backpropagation and an optimizer, running in a loop until the network solves a puzzle no straight line can: two spirals twisted into each other.
+
+Think of learning a dance routine: practise one short section (a mini-batch), get feedback, adjust, move on. One run through the whole routine is an epoch, and you shuffle the sections each time so you do not memorise an order.
+
+Before a long rehearsal, do two quick checks. Does the dancer start at a "knows nothing" level? For two classes the starting loss should be about 0.69, pure guessing. And can they perfectly learn just 10 examples? If the network cannot memorise a tiny batch, something is broken.
+
+Tiny example: 400 examples in batches of 64 make 7 updates per epoch (six full batches and one of 16); 40 epochs give 280 updates.
+
+Watch held-back data too: validation loss creeping up while accuracy stays flat means growing overconfidence, the first sign of overfitting.
+
+Words to know:
+
+- **Training loop**: repeat forward, loss, backward, update.
+- **MLP**: stacked fully connected layers with activations.
+- **Mini-batch / epoch**: a small group of examples, and one full pass.
+- **Adam**: an optimizer that adapts step sizes.
+- **Sanity check**: a quick test before a long run.
+- **train() / eval() mode**: switches for dropout and batch norm behaviour.
+- **He initialization**: starting weights scaled for ReLU.
+
 ## The problem: two interleaved spirals
 
 No linear model can separate them; an MLP with a couple of hidden layers can.

@@ -8,6 +8,22 @@ objectives:
   - Explain why indices can mislead
 ---
 
+## Explain it like I'm 10
+
+Earned value management measures project performance by comparing planned work, completed work and actual cost. It shows whether you are ahead or behind schedule, and over or under budget.
+
+Think of painting a fence of 10 boards for 10 dollars. By noon you planned 5 boards. You have painted 4, and spent 6 dollars.
+
+Tiny example: planned value is 5, earned value is 4, actual cost is 6. Cost performance index is 4 divided by 6, about 0.67, so you get 67 cents of work for each dollar. Schedule performance index is 4 divided by 5, 0.8, so you are behind.
+
+Words to know:
+- **Planned value (PV)**: the value of work planned so far.
+- **Earned value (EV)**: the value of work actually done.
+- **Actual cost (AC)**: what was spent.
+- **CPI**: EV divided by AC; below 1 means over budget.
+- **SPI**: EV divided by PV; below 1 means behind schedule.
+- **Cost and schedule variance**: EV minus AC, and EV minus PV.
+
 ## Three numbers
 
 - **PV:** the budgeted value of work scheduled so far.

@@ -9,6 +9,23 @@ objectives:
   - Decide whether a feature is usable on a given cluster version
 ---
 
+## Explain it like I'm 10
+
+Kubernetes releases a new version roughly three times a year. Features move through stages from experimental to stable. This lesson lists recent changes interviewers ask about and how to tell whether a feature is usable on your cluster.
+
+Think of a new playground ride. First it is a prototype only staff may try, switched off by default (alpha). Then it is open for testing with careful supervision (beta). Finally it is a permanent ride everyone can use (stable, also called GA).
+
+Tiny example: native sidecar containers were alpha in 1.28, beta and on by default in 1.29, and GA in 1.33. If your cluster runs 1.30, the feature is beta and on, so you can use it, but its details could still change.
+
+Words to know:
+- **Release**: a new minor version, such as 1.33.
+- **Alpha**: experimental, off by default, may be removed.
+- **Beta**: well tested, may be on by default, can still change.
+- **GA (stable)**: permanent and supported.
+- **Feature gate**: a switch that turns a feature on or off.
+- **Deprecation / removal**: warned as going away / actually gone.
+- **KEP**: Kubernetes Enhancement Proposal, the design document for a feature.
+
 ## Feature stages in one table
 
 | Stage | Gate default | API | What you can rely on |

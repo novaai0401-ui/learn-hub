@@ -8,6 +8,23 @@ objectives:
   - Gate releases on regressions
 ---
 
+## Explain it like I'm 10
+
+An eval harness is a program that tests your agent on a set of tasks, runs each task several times, checks the results, tracks cost, and prints a report. A gate then blocks a change if the new version is worse.
+
+It is like a weekly spelling test for the class. Each word is a task. You test each word more than once, because a pupil might get lucky. You write the scores on a chart. If this week's score drops below last week's, the teacher says "we revise before moving on".
+
+Tiny example from the lesson: 3 tasks, 4 tries each. Version 2 is cheaper, but on vague requests it sometimes skips checking who the customer is, so some tasks now fail on some tries. The average hides it; the per-task report shows it. In the exercise, task t2 drops from 1.0 to 0.5, more than the allowed 0.1, so the gate fails. A missing task counts as a failure.
+
+Words to know:
+- Eval harness: the code that runs and scores evaluations.
+- Dataset: the list of test tasks.
+- Grader: the function that decides pass or fail for a task.
+- Trial: one run of one task.
+- Flaky: sometimes passes and sometimes fails with no change.
+- Regression gate: a check that stops a change that makes scores worse.
+- CI: continuous integration, automatic checks run on every change.
+
 ## Anatomy
 
 ```text

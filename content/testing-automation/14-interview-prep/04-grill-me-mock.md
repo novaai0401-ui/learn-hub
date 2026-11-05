@@ -6,6 +6,22 @@ objectives:
   - Hold up under layered follow-ups
 ---
 
+## Explain it like I'm 10
+
+This lesson is a pretend interview with a strict interviewer who keeps asking harder follow-ups. You practise defending your answers and going deeper, not just reciting definitions.
+
+It is like a spelling bee where every right answer earns a harder word. You learn to stay calm, explain your reasoning, and say what you would check when you are not sure.
+
+Tiny example: "Why not test everything end-to-end?" "Too slow and flaky." "How slow?" "100 tests at 10 seconds each is over 16 minutes, compared with 1 second for 100 unit tests." "So where would you put a checkout test?" "One end-to-end happy path, the rules lower down."
+
+Words to know:
+- Mock round: a practice interview.
+- Follow-up: a harder question building on your answer.
+- End-to-end test: testing the whole app through a browser.
+- Unit test: testing one small piece of code alone.
+- Test level: which size of test you choose.
+- Runtime: how long tests take to run.
+
 Answer each aloud, then read on. The interviewer keeps pushing on the same point.
 
 **"You added retries to CI. Good idea?"**

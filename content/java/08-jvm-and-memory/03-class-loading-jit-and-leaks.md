@@ -8,6 +8,26 @@ objectives:
   - Explain tiered JIT compilation and recognise common leak patterns
 ---
 
+## Explain it like I'm 10
+
+Before a class is used, the JVM must find it, check it and set it up: class loading. While the program runs, the JIT compiler turns busy code into fast machine code. And even with a garbage collector, memory can leak if you keep holding things you no longer need.
+
+Class loading is a librarian who first asks the head library "do you have this book?" before looking herself, so nobody can sneak in a fake copy of an important book. A class is set up the first time it is really used, and only once.
+
+The JIT is a musician who reads a new song slowly from the sheet, then after many plays performs it from memory, fast. If the song suddenly changes, back to the sheet: deoptimisation.
+
+A Java memory leak is a hallway of coats left on hooks "just in case". The cleaner only removes coats nobody holds, and these are all still on hooks.
+
+Example: 1,000 listeners registered and never removed stay in memory forever.
+
+Words to know:
+- **Class loader**: finds and loads class files.
+- **Parent delegation**: asking the parent loader first.
+- **Static initialization**: a class's static setup, run once on first use.
+- **JIT compiler**: turns hot bytecode into machine code at runtime.
+- **Memory leak**: objects still reachable but no longer needed.
+- **Heap dump**: a snapshot of every object, for finding leaks.
+
 ## Loading, linking, initialization
 
 1. **Loading**: a class loader finds the bytes and creates the `Class` object.

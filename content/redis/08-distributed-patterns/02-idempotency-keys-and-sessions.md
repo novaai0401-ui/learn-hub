@@ -8,6 +8,23 @@ objectives:
   - "Discuss session store trade-offs: stickiness, revocation, size and persistence"
 ---
 
+## Explain it like I'm 10
+
+Two everyday jobs for Redis: making sure a repeated request is only acted on once, and remembering who is logged in.
+
+- **Idempotency keys**: imagine pressing a lift button five times. The lift still comes once. If a payment request is sent twice because the network hiccuped, the server should charge once. The client sends a unique key, and the server records it with SET NX the first time.
+- **Sessions**: like a cloakroom ticket. You get a ticket number when you log in, and the server keeps your details under that number. Each visit pushes the expiry later, so active users stay logged in.
+
+Tiny example: request key pay-42 arrives twice. The first SET NX succeeds and charges 10 coins. The second finds the key and returns the saved result. A session hash session:abc holds user 7 with a 30-minute TTL that resets on each request.
+
+**Words to know**
+- **Idempotent**: doing it twice has the same effect as once.
+- **Idempotency key**: a unique id for a request so retries are recognised.
+- **Retry**: sending the same request again after a failure.
+- **Session**: data about a logged-in user between requests.
+- **Session store**: where session data is kept.
+- **Sliding expiry**: the timeout resets each time the session is used.
+
 ## Idempotency keys
 
 Clients retry on timeouts, so the server may receive the same "charge card" request twice. The client

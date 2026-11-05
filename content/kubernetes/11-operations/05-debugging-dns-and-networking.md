@@ -9,6 +9,22 @@ objectives:
   - Recognise MTU and conntrack problems from their symptoms
 ---
 
+## Explain it like I'm 10
+
+Network problems are some of the hardest to debug. This lesson shows how to get a shell exactly where the problem is, and a layer-by-layer method to check DNS, Services, network rules and the underlying connection.
+
+Think of a letter that never arrives. You check each step in order: was the address written right (DNS), did the post office route it to the right town (Service and kube-proxy), was a gate locked on the way (NetworkPolicy), and did the envelope fit through the letterbox (MTU)?
+
+Tiny example: "kubectl debug -it pod/web --image=busybox --target=web" adds an ephemeral container sharing the Pod's processes and network. "nslookup api" fails, so check CoreDNS Pods and their logs. If DNS works but connecting times out, check endpoints and NetworkPolicies. If small requests work but large ones hang, suspect MTU. Occasional 5-second DNS delays can come from conntrack races.
+
+Words to know:
+- **Ephemeral container**: a temporary debug container added to a running Pod.
+- **Debug profile**: preset permissions for debugging, like netadmin.
+- **Node shell**: a debug Pod with access to the node.
+- **Layer-by-layer**: checking DNS, then Service, then policy, then packets.
+- **conntrack**: the Linux table tracking network connections.
+- **MTU**: the largest packet size a network path allows.
+
 ## Three ways to get a shell where the problem is
 
 ```bash

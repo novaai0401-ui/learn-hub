@@ -8,6 +8,23 @@ objectives:
   - Choose between --ff, --no-ff, --ff-only and merge strategy options
 ---
 
+## Explain it like I'm 10
+
+Merging combines the work of two branches. If only one side moved, Git can just slide the pointer forward: a fast-forward. If both sides changed, Git compares each side to the place they split from and builds a new merge commit: a three-way merge.
+
+Imagine two friends copy the same drawing. If only Ava added a sun, the "merge" is just taking Ava's picture. If Ava added a sun and Ben added a tree, you look at the original, Ava's and Ben's to combine both changes into one new picture. The original is the third view, which is why it is called three-way.
+
+Tiny example: base line says "colour = red". Ava keeps red, Ben changes to blue. Compared to base, only Ben changed it, so the result is blue. If both changed it differently, that is a conflict.
+
+Words to know:
+- **Fast-forward**: moving a branch pointer ahead with no new commit.
+- **Merge base**: the most recent shared ancestor of both branches.
+- **Merge commit**: a commit with two (or more) parents.
+- **--no-ff / --ff-only**: always make a merge commit / only allow fast-forward.
+- **ort**: Git's default merge strategy.
+- **-X ours / -s ours**: prefer our side in conflicts / ignore the other side entirely.
+- **Octopus merge**: merging more than two branches at once.
+
 ## Fast-forward
 
 If the branch you are on is an **ancestor** of the one you merge, there is nothing to combine: Git just moves your

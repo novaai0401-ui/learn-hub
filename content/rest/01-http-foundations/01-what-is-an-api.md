@@ -8,6 +8,22 @@ objectives:
   - Place REST among API styles
 ---
 
+## Explain it like I'm 10
+
+An API is an agreement about how two programs talk to each other. One program offers a service, and the other uses it, without either needing to know how the other is built inside.
+
+Think of ordering at a restaurant. The menu is the agreement: you can ask for these dishes, in these sizes, and this is what arrives. You do not need to know the kitchen's recipes, and the kitchen can change its ovens as long as the dishes still match the menu. But if the waiter always brings the chips first, some customers start to rely on that too, even though the menu never promised it.
+
+Tiny example: a weather app asks a weather service "GET /forecast?city=Leeds" and gets back {"temp": 12}. The two programs were built by different teams and can be updated separately.
+
+Words to know:
+- **API**: Application Programming Interface, the agreed way programs talk.
+- **Contract**: the promises an API makes about requests and responses.
+- **Web API**: an API used over the network, usually with HTTP.
+- **Library API**: an API used by code inside the same program.
+- **REST**: one popular style for designing web APIs.
+- **Hyrum's law**: with enough users, every visible behaviour becomes something someone depends on.
+
 ## An API is a contract
 
 An **Application Programming Interface** is the set of promises one program makes to another: which

@@ -8,6 +8,22 @@ objectives:
   - Install and run the real LangGraph scripts locally
 ---
 
+## Explain it like I'm 10
+
+Real LangGraph needs Python packages and an AI service. This track instead uses a small copy, called minigraph, that behaves the same way for the ideas you need, so every example runs right here in the page.
+
+It is like learning to drive in a driving simulator. The steering, pedals and traffic rules match a real car, so the skills carry over. But it is not the real car: some engine details are simplified.
+
+Example: you build a two-step graph in a lesson cell, it runs instantly with a pretend AI that always gives the same answer, and later you run the same code on your laptop with the real library.
+
+Where the picture stops working: some real features are missing or simplified in the copy, and this lesson teaches you to spot which.
+
+Words to know:
+- **minigraph**: the small from-scratch model of LangGraph used by every cell in this track.
+- **Simulation**: a copy that behaves like the real thing for chosen features.
+- **Workbench**: the folder where you can run real LangGraph locally.
+- **Fake model**: a stand-in AI that returns fixed, predictable answers.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

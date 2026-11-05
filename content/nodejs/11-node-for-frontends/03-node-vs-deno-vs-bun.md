@@ -8,6 +8,21 @@ objectives:
   - Give a balanced recommendation for an enterprise platform
 ---
 
+## Explain it like I'm 10
+
+Node is not the only way to run JavaScript on a server. Deno is built with security permissions and TypeScript support from the start. Bun focuses on speed and bundles many tools in one. They differ in engine, security, tools, how well they run existing Node code, and how mature they are. Interviews often ask whether you would switch.
+
+Think of three bicycle brands. One is the trusted classic everyone services (Node). One comes with built-in locks and lights (Deno). One is a lightweight racer with lots of extras (Bun). The best choice depends on the trip.
+
+Example: Deno blocks file access unless you run it with --allow-read. Bun can run many Node projects directly and install packages very quickly.
+
+**Words to know**
+- **Runtime**: the program that executes JavaScript outside the browser.
+- **Deno**: a runtime with a permission-based security model.
+- **Bun**: a runtime using JavaScriptCore with built-in bundler, test runner and package manager.
+- **JavaScriptCore**: Safari's JavaScript engine, used by Bun.
+- **Node compatibility**: how well existing Node code and packages run.
+
 ## The landscape
 
 | | Node.js | Deno (2.x) | Bun (1.x) |

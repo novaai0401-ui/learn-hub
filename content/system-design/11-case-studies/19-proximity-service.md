@@ -8,6 +8,24 @@ objectives:
   - Compare geohash, quadtree, S2/H3 and PostGIS indexes and their operational trade-offs
 ---
 
+## Explain it like I'm 10
+
+A proximity service answers "what is near me?", like cafes within 1 kilometre. Because shops do not move around, the map index can be built ahead of time and copied to many servers for fast reading.
+
+Think of a town map cut into a grid of squares. To find ice cream shops within a short walk, you look at your own square and the eight squares around it, because a shop just over the line may be closer than one in the far corner of your square. Then you sort what you found by distance and by how good each shop is.
+
+Tiny example: you stand at (2.3, 4.8) in 1 km squares, so you are in square (2, 4). You check squares (1 to 3, 3 to 5), measure each shop's real distance, and keep those within 1 km.
+
+Words to know:
+- **Geospatial search**: finding things by location.
+- **Grid cell**: one square of a map divided into a grid.
+- **Geohash**: a text code for a cell; longer codes mean smaller cells.
+- **Quadtree**: a map split into four, and split again where it is crowded.
+- **S2 / H3**: other world-wide cell systems (S2 uses squares on a sphere, H3 uses hexagons).
+- **Neighbour cells**: the cells touching yours.
+- **Replicated index**: the same full index copied to many servers.
+- **Ranking**: ordering results by a mix of distance, rating and other signals.
+
 ## 1. Requirements
 
 **Functional.** Given a location and radius (0.5, 1, 2, 5, 20 km) and optional filters (category, open now, rating), return nearby businesses ranked by distance and relevance, with paging. Business owners add and edit listings; reviews and photos exist but are separate services.

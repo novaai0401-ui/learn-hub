@@ -8,6 +8,23 @@ objectives:
   - Choose a read preference and explain stale reads
 ---
 
+## Explain it like I'm 10
+
+A MongoDB setup usually has several copies of the data on different servers. These settings answer three questions: when is a save "done", how fresh must a read be, and which copy do I read from.
+
+**Picture it:** a class keeps three copies of the homework list: one with the teacher and two with helpers. Telling one helper is quick but risky if they lose the note. Waiting until most copies have it is safer. Reading from a helper is handy, but their copy might be a minute behind.
+
+**Tiny example:** you add "maths page 5" and immediately read from a helper. If the helper has not copied it yet, you do not see it. Causal consistency makes your session wait until it can see your own write.
+
+**Words to know:**
+- **Write concern (w)**: how many copies must confirm a write; `majority` means most.
+- **j (journal)**: wait until the write is on disk in the journal.
+- **wtimeout**: how long to wait; a timeout does not mean the write failed.
+- **Read concern**: what data a read may see, such as local, majority or linearizable.
+- **Read preference**: which server to read from, such as primary or secondary.
+- **Stale read**: reading old data from a lagging copy.
+- **Causal consistency**: you always see your own earlier writes.
+
 ```mongo setup
 db.orders.insertMany([
   { _id: 1, status: "paid", amount: 40 },

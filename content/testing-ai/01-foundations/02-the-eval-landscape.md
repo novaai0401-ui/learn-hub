@@ -8,6 +8,22 @@ objectives:
   - Know which metric families exist
 ---
 
+## Explain it like I'm 10
+
+An eval is a test that measures how well an AI system is doing, usually as a score. There are many kinds, from cheap quick checks to slow expensive ones, and some run before release while others watch real users afterwards. This lesson is the map of them all.
+
+It is like checking a cake. First the cheap checks: is it the right shape, did it rise? Then a quick taste. Only if those pass do you pay a food critic. And after you start selling it, you read customer reviews.
+
+Tiny example: 100 answers go through a free format check first. 20 fail and stop there. Only the other 80 go to the costly AI judge, so you pay for 80 judgings, not 100.
+
+Words to know:
+- Eval: short for evaluation, a measured test of quality.
+- Offline eval: testing on saved examples before release.
+- Online eval: scoring real traffic after release.
+- Layered checks: running cheap checks first and expensive ones only if needed.
+- Short-circuit: stopping early when a cheap check already failed.
+- Metric: a number that measures one aspect of quality.
+
 ## Four layers
 
 | Layer | Runs | Measures | Cost |

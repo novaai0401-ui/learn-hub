@@ -8,6 +8,24 @@ objectives:
   - Combine middle-finding and reversal to check a palindrome list
 ---
 
+## Explain it like I'm 10
+
+Fast and slow pointers walk the same list at different speeds. That simple trick finds loops, middles and positions from the end without extra memory.
+
+**Picture it:** a tortoise and a hare running on a track. If the track is a straight road, the hare reaches the end first. If the track loops round, the hare eventually laps the tortoise and they meet. And when the hare reaches the finish of a straight road at double speed, the tortoise is exactly halfway.
+
+**Tiny example:** list 1-2-3-4-5. Slow moves one step, fast moves two. When fast hits the end, slow is at 3, the middle. For the 2nd from the end: move one pointer 2 steps ahead first, then move both together; when the leader hits the end, the follower is on 4.
+
+To check a list reads the same both ways, find the middle, reverse the second half, and compare.
+
+**Words to know:**
+- **Floyd's cycle detection**: tortoise and hare finding a loop.
+- **Cycle**: a chain that loops back on itself.
+- **Cycle entry**: the node where the loop begins.
+- **K-th from end**: the node k steps before the last.
+- **Palindrome**: reads the same forwards and backwards.
+- **O(1) space**: using a fixed amount of extra memory.
+
 ## Floyd's tortoise and hare
 
 `slow` moves 1 step and `fast` moves 2. If there is a cycle, fast gains one node per step inside it and must land on slow. If not, fast reaches `null`. O(n) time, O(1) space, compared with O(n) space for a visited Set.

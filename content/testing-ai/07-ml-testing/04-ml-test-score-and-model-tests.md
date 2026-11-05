@@ -7,6 +7,22 @@ objectives:
   - Write slice and sanity tests for a model
 ---
 
+## Explain it like I'm 10
+
+The ML Test Score is a checklist from Google for how well a machine learning system is tested. It covers four areas: data, the model, the setup around it, and monitoring once it is live. This lesson also covers classic model checks, like testing the model on smaller slices of data.
+
+It is like a health check for a school. You check the food, the teachers, the building, and whether someone watches for problems after the term starts. A weak score in any one area lowers the whole result.
+
+Tiny example: a model is 92 percent accurate overall, but only 70 percent for users on old phones. A slice test finds that weak group. Another check trains on one small batch; if the model cannot even learn those 10 examples by heart, the code has a bug.
+
+Words to know:
+- ML Test Score: a rubric scoring how well ML systems are tested.
+- Infrastructure: the pipelines and tools around a model.
+- Monitoring: watching a live system for problems.
+- Slice: a subgroup of the data, like one country or device.
+- Overfit one batch: checking a model can memorise a tiny dataset.
+- Rubric: a scoring checklist.
+
 Breck et al., "The ML Test Score" (IEEE Big Data 2017), scores production readiness with 28 tests in four areas: **features and data**, **model development**, **infrastructure**, and **monitoring**. Each test earns a half point if run manually and a full point if automated, and the final score is the minimum across the areas, so no area can be neglected.
 
 Sculley et al., "Hidden Technical Debt in Machine Learning Systems" (2015), explains why: the model is a small part of the system.

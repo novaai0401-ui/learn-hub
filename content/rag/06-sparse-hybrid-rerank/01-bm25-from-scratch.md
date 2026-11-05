@@ -8,6 +8,28 @@ objectives:
   - Know the production options (Elasticsearch/OpenSearch, Tantivy, SPLADE, BGE-M3 sparse)
 ---
 
+## Explain it like I'm 10
+
+BM25 is a classic keyword search formula. It scores a document by how well its words match the question's words. Meaning-based search is weak at exact codes and names, and BM25 is great at them, so it is still widely used.
+
+Think of searching a stack of letters for the word "E1043". BM25 gives points when a letter contains your words, with three sensible rules:
+- **Rare words count more**: "E1043" appears in one letter, so it is a strong clue; "the" is everywhere and worth almost nothing.
+- **Repeats help, but only up to a point**: saying "refund" 10 times should not beat a letter that says it twice and actually explains refunds.
+- **Long letters get a handicap**: a 50-page letter contains many words just by chance.
+
+Tiny example: with 30 documents, a word found in only 1 of them gets a weight of about 3.0, a word in 15 of them about 0.7, and a word in all 30 almost 0.
+
+Where the picture stops working: BM25 only sees the words themselves, so "money back" still finds nothing about "refund".
+
+Words to know:
+- **Lexical search**: matching on the actual words.
+- **IDF (inverse document frequency)**: a weight that is high for rare words.
+- **TF (term frequency)**: how often a word appears in a document.
+- **k1**: how quickly repeated words stop adding score.
+- **b**: how strongly long documents are handicapped.
+- **SPLADE**: a learned keyword search that also adds related words like "refund" for "money back".
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

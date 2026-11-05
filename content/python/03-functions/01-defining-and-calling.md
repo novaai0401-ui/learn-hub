@@ -8,6 +8,25 @@ objectives:
   - Explain that functions are first-class objects
 ---
 
+## Explain it like I'm 10
+
+A function is a named mini-recipe you write once and use many times. You hand it ingredients, it does its job, and it can hand back a result.
+
+Think of a juice machine. Fruit goes in, you press the button, juice comes out. Some settings have a default, like "medium cup", unless you ask for large. You can give settings in order or by name: "cup: large".
+
+Tiny example: greet("Ada") gives "Hello, Ada!" and greet("Ada", "Hi") gives "Hi, Ada!". A function can return two things at once: the smallest and biggest of 3, 9, 1 are 1 and 9. One surprise: a default is made once, when the recipe is written, so a default empty basket keeps items from the last call.
+
+Words to know:
+- **def**: starts a function definition.
+- **Parameter / argument**: the slot / the value put in it.
+- **Keyword argument**: passed by name, like greeting="Hi".
+- **Default value**: used when you leave an argument out.
+- **return**: hands a result back.
+- **Tuple**: a fixed group of values.
+- **Unpacking**: splitting a group into separate names.
+- **Docstring**: a description inside a function.
+- **First-class**: functions are values you can store and pass.
+
 ## Anatomy of a function
 
 ```python run

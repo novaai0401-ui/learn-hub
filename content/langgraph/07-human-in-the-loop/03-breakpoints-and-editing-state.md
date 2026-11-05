@@ -8,6 +8,21 @@ objectives:
   - Choose between static breakpoints and dynamic interrupts
 ---
 
+## Explain it like I'm 10
+
+A breakpoint pauses the graph before or after a chosen step, without the step asking. While paused, you can look at the state, change it, and then continue.
+
+Think of a teacher pausing a class play at a set scene: "stop before Act 2". She can fix a prop or change a line on the script, then say "carry on".
+
+Example: you set a pause before `send_email`. The run stops with a draft "Hi Bob". You change it to "Hi Robert" with update_state, then resume and the edited email is sent.
+
+Words to know:
+- **Static breakpoint**: a pause set when compiling or calling the graph, before or after named nodes.
+- **interrupt_before / interrupt_after**: the settings that choose where to pause.
+- **update_state**: writes changes to the paused state as a new checkpoint.
+- **as_node**: says which node the change counts as coming from, which decides what runs next.
+- **Resume**: continue the run, usually by invoking with no new input.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

@@ -8,6 +8,23 @@ objectives:
   - Choose host, none, overlay or macvlan for the right reasons
 ---
 
+## Explain it like I'm 10
+
+Containers need to talk to each other and the outside world. Docker networks connect them, and different drivers wire them in different ways. On user-made networks, containers can find each other by name.
+
+Think of a school with corridors. A bridge network is a corridor where classrooms (containers) connect; each room has a door (a virtual cable) onto it. On your own corridor, there is a receptionist who knows every room by name. On the old default corridor, there is no receptionist, so you need room numbers.
+
+Tiny example: on a user-defined network, the api container reaches the database at db:5432, because Docker's DNS at 127.0.0.11 answers "db". Traffic leaving to the internet is translated to the host's address (NAT). Host networking shares the host's network directly; none gives no network at all.
+
+**Words to know**
+- **Network driver**: the type of network: bridge, host, none, overlay or macvlan.
+- **Bridge**: a virtual switch connecting containers on one host.
+- **User-defined bridge**: a bridge you create, with name-based DNS.
+- **veth pair**: a virtual cable joining a container to the bridge.
+- **NAT**: rewriting addresses so containers can reach outside networks.
+- **Embedded DNS (127.0.0.11)**: Docker's name server inside containers.
+- **Overlay / macvlan**: networks across hosts, or giving containers their own LAN address.
+
 ## Bridge networking
 
 ```text

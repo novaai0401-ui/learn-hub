@@ -8,6 +8,26 @@ objectives:
   - Use mixins and cooperative multiple inheritance safely
 ---
 
+## Explain it like I'm 10
+
+Inheritance lets a new class start from an existing one and then change or add things: a Dog keeps everything an Animal does and adds a bark. With several parents, Python follows a fixed line-up to choose whose method runs.
+
+Think of inheriting Grandma's recipe book, crossing some recipes out and writing your own versions. To build on hers, you say "do what the next book in line says, then add my twist" (super). With two parents' books, Python lines them all up in one queue, children before parents, and always passes along that queue.
+
+Tiny example: Animal says "Rex makes a sound"; Dog adds " (woof)". For C(A, B), where A and B both come from Base, the line-up is C, A, B, Base, so A's "next in line" is B.
+
+Where the picture stops working: super does not mean "my parent". It means "the next class in this object's line-up", which can be a sibling.
+
+Words to know:
+- **Inheritance**: building a class on another.
+- **Subclass / base class**: child / parent.
+- **Override**: replace a parent's method.
+- **super()**: call the next class's version.
+- **MRO**: the line-up Python searches.
+- **C3 linearization**: the rule that builds it.
+- **Mixin**: a small class adding one ability.
+- **Composition**: holding an object instead of inheriting.
+
 ## Overriding and super()
 
 ```python run

@@ -6,6 +6,22 @@ objectives:
   - Recall numbers and definitions in seconds
 ---
 
+## Explain it like I'm 10
+
+This lesson is a fast drill of short UX questions with short answers. It makes key facts and numbers come to mind instantly in an interview.
+
+It is like times-table practice. You go quickly, over and over, until the answers are automatic.
+
+Tiny example: "Minimum contrast for normal text at AA?" 4.5 to 1. "What does INP measure?" How quickly the page responds to input; good is 200 milliseconds or less. "What does Fitts's law predict?" Pointing time grows with distance and shrinks with target size. "How do you score SUS?" Adjust each answer, add them, multiply by 2.5.
+
+Words to know:
+- Rapid-fire: many quick questions answered fast.
+- Contrast ratio: how different two colours' brightness is.
+- INP: interaction to next paint, a responsiveness metric.
+- Fitts's law: pointing time depends on distance and size.
+- SUS: System Usability Scale.
+- Drill: repeated practice to build speed.
+
 | Prompt | Answer |
 |---|---|
 | AA text contrast | 4.5:1 |

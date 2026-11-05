@@ -8,6 +8,23 @@ objectives:
   - List the safety controls computer-use agents require
 ---
 
+## Explain it like I'm 10
+
+Some agents use a computer the way a person does: they look at a screenshot, decide where to click or what to type, and look again. Browser agents can read a list of the page's parts instead. These agents are powerful but risky, because anything on the screen could trick them.
+
+It is like guiding a friend over a video call. You see their screen and say "click the blue button". If a pop-up said "click here to win", a careless friend might obey it. So you give them a spare computer with nothing important on it, and you say "ask me before you pay for anything".
+
+Tiny example from the lesson: the page list shows "[e1] Email", "[e2] Password", "[e3] Sign in". The agent types into e1 and e2, clicks e3, and the page changes. When it tries to click e3 again, it gets an error: that label belonged to the old page, so it needs a fresh list.
+
+Words to know:
+- Computer use: an agent controlling a screen with mouse and keyboard actions.
+- Screenshot: a picture of the screen the model looks at.
+- DOM: the structured description of a web page's parts.
+- Accessibility tree: a simplified list of a page's buttons, boxes and labels.
+- Element ref: a short label like e3 that points to one part of the page.
+- Prompt injection: sneaky text that tries to give the agent orders.
+- Irreversible action: something that cannot be undone, like paying or deleting.
+
 ## The loop
 
 A computer-use agent's tool is the computer itself. Each turn:

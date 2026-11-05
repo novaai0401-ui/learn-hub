@@ -9,6 +9,23 @@ objectives:
   - Implement kubectl auth can-i as a JS evaluator
 ---
 
+## Explain it like I'm 10
+
+RBAC, role-based access control, decides who may do what in a cluster. A role lists allowed actions on certain kinds of objects, and a binding gives that role to a person, group or app.
+
+Think of a school's key system. A role is a key ring: "can open classrooms and the library". A binding is handing that key ring to someone. Some rings work in one building only (Role, in one namespace); some work in every building (ClusterRole). A pupil who can make new key rings and hand them out could give themselves the master key, which is an escalation path.
+
+Tiny example: Role "pod-reader" in namespace shop allows get, list and watch on pods. A RoleBinding gives it to user ana. "kubectl auth can-i delete pods -n shop --as ana" says no. A ServiceAccount "ci" gets a Role allowing "patch" on deployments only in namespace shop.
+
+Words to know:
+- **Subject**: a user, group or ServiceAccount.
+- **Verb**: an action like get, list, create, patch or delete.
+- **Resource / subresource**: a type like pods / a part like pods/log.
+- **Role / ClusterRole**: permissions in one namespace / cluster-wide.
+- **RoleBinding / ClusterRoleBinding**: grant in a namespace / cluster-wide.
+- **ServiceAccount**: an identity for workloads.
+- **Escalation**: gaining more power than intended, for example via bind or create pods.
+
 ## The model
 
 RBAC is **allow-only** and additive. A request is `(user, groups) + verb + resource[/subresource] + namespace + name`.

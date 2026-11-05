@@ -8,6 +8,22 @@ objectives:
   - Configure error pages per page and application-wide and read the exception in them
 ---
 
+## Explain it like I'm 10
+
+Every JSP page automatically gets a set of ready-to-use helpers, without you creating them: the request, the response, the session, an output writer and more. There are nine. The lesson also covers two kinds of comments (one the visitor can see in the page source, one they cannot) and how to show a friendly page when something breaks.
+
+Think of a classroom desk that always comes stocked: pencil, ruler, eraser, worksheet. You never have to fetch them. Comments are like sticky notes: one kind stays in the teacher's planner only, the other gets photocopied onto the worksheet everyone takes home.
+
+Tiny example: a page divides 10 by 0 and crashes. Instead of a scary error, the visitor is sent to oops.jsp, which says "Sorry, something went wrong", and that page can read the exception to log what happened.
+
+Words to know:
+- **Implicit objects**: the nine variables every JSP has for free, such as request, response, session, application, out, page, pageContext, config and exception.
+- **out**: the buffered writer that sends text to the browser.
+- **JSP comment**: <%-- ... --%>, removed before the page is sent, so visitors never see it.
+- **HTML comment**: <!-- ... -->, sent to the browser and visible in page source.
+- **Error page**: a page shown when an error happens, set with errorPage, isErrorPage or web.xml.
+
+
 ## The nine implicit objects
 
 Jasper declares these as locals at the top of `_jspService`, so scriptlets can use them unqualified.

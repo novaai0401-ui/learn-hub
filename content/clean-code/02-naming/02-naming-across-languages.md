@@ -8,6 +8,21 @@ objectives:
   - Use ubiquitous language in code
 ---
 
+## Explain it like I'm 10
+
+Each programming language has its own habits for how names look, such as `userName` in TypeScript, `user_name` in Python, and `UserName` for Java classes. The goal is the same everywhere: a reader should instantly recognise what kind of thing a name is. Following the local habit means people do not trip over surprises.
+
+Think of countries driving on different sides of the road. Neither side is better, but everyone in one place must agree, or there are crashes.
+
+Tiny example: in a school app, teachers say "pupil" and the code says `student` in one file and `learner` in another. Three words for one idea confuse everyone. Pick the word the teachers use and use it everywhere.
+
+Words to know:
+- **Convention**: the agreed way a community writes names.
+- **camelCase / snake_case / PascalCase**: different ways of joining words in a name.
+- **Ubiquitous language**: one shared set of words used by both the business and the code.
+- **Leading underscore**: in Python, a hint that a name is meant to be private.
+- **`Impl` suffix**: tacking "Impl" on a class name, often a sign the name says nothing useful.
+
 ## Conventions differ, purpose does not
 
 | Item | TypeScript | Python (PEP 8) | Java |

@@ -8,6 +8,23 @@ objectives:
   - Compare polling and log tailing
 ---
 
+## Explain it like I'm 10
+
+When a service saves to its database and also sends a message, one can succeed while the other fails. That is the dual-write problem. The outbox pattern fixes it by saving the message in the same database transaction, then sending it later.
+
+Think of writing a diary entry and posting a letter about it. If you write the entry but forget to post the letter, your friend never hears. Instead, you write the letter on the same page as the diary entry. A helper later reads the diary and posts any letters not yet sent.
+
+Tiny example: in one transaction, insert order 42 and insert an outbox row "OrderPlaced 42". A relay process reads unsent outbox rows and publishes them to Kafka, then marks them sent. If it crashes after publishing but before marking, the event may be sent twice, so consumers must be idempotent. Debezium can read the database's change log instead of polling.
+
+Words to know:
+- **Dual write**: writing to two systems without one shared transaction.
+- **Outbox table**: a table of messages waiting to be published.
+- **Relay**: a process that publishes outbox rows.
+- **Polling**: checking the table repeatedly for new rows.
+- **CDC (change data capture)**: reading a database's change log.
+- **Debezium**: a popular CDC tool.
+- **Ordering**: keeping events in the right sequence, often per key.
+
 ## Dual write
 
 `db.commit(); broker.publish()` : crash in between and the event is lost. Reverse the order and consumers see something that may roll back. No transaction spans both.

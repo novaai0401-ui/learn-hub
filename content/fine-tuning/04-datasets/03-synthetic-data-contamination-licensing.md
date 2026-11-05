@@ -8,6 +8,23 @@ objectives:
   - List the licensing and privacy checks for training data
 ---
 
+## Explain it like I'm 10
+
+Much training data today is written by other AI models, called synthetic data. It is fast and cheap, but it brings three worries: the copy might pick up the teacher's mistakes, test questions might sneak into training, and you might not be allowed to use the data at all.
+
+Think of a student preparing for an exam with practice sheets written by an older student. Helpful, but if the older student had seen the real exam paper and copied questions onto the sheets, a great score would only prove memory, not skill. And if the sheets came from a book that says "not for classroom use", you cannot hand them out.
+
+Tiny example: a test question is "What colour is a ripe banana usually?" If a training row contains the same run of six words, we flag it and drop it.
+
+Words to know:
+- **Synthetic data**: training examples written or judged by a model.
+- **Teacher model**: the stronger model whose answers are used to train a smaller one.
+- **Rejection sampling**: generate several answers and keep only the ones a checker approves.
+- **Model collapse**: losing variety when models train again and again on model-made data.
+- **Contamination**: test or benchmark questions present in training data.
+- **Licence**: the legal terms saying how data or a model may be used.
+- **PII**: personal information such as names, emails or phone numbers.
+
 ## Synthetic data
 
 Most modern SFT and preference data is at least partly **synthetic**: written or judged by a model.

@@ -8,6 +8,21 @@ objectives:
   - Give a balanced personal position
 ---
 
+## Explain it like I'm 10
+
+Clean-code advice is useful, but some people apply it as strict rules, and that has costs. Critics point out that splitting everything into tiny functions and layers of objects can make code harder to follow and sometimes slower. A good engineer knows when a rule helps and when it hurts.
+
+Think of a rule "always cut food into small pieces". Great for toddlers. But cutting soup into small pieces makes no sense. Rules need judgment.
+
+Tiny example: spreading a hot loop that runs 10 million times across many tiny virtual calls might make it a few times slower. Measuring tells you whether it matters; for a button click it almost never does.
+
+Words to know:
+- **Dogma**: following a rule without asking whether it fits.
+- **Indirection**: one layer pointing to another, which adds reading hops.
+- **Hot path**: code that runs extremely often, where speed matters.
+- **Benchmark**: a measured test of how fast code runs.
+- **Workable position**: use the rules for readability by default, and measure before optimizing.
+
 ## The criticisms
 
 **Performance.** Casey Muratori's 2023 piece "Clean Code, Horrible Performance" compares a polymorphic shape hierarchy with a switch and a table, showing big cycle-count differences in a tight loop. The fair reading: in hot loops, indirection and scattered data cost real cycles. The fair reply: most business code spends its time in I/O, where nanoseconds do not matter. Both are true at different places.

@@ -8,6 +8,23 @@ objectives:
   - Recommend a strategy from a team's release cadence
 ---
 
+## Explain it like I'm 10
+
+A branching strategy is a team's agreement about which branches exist, how long they live, and how work reaches production. Different teams choose differently depending on how often they release.
+
+Think of a bakery. Some bakeries bake one huge batch a month and test it carefully in a separate room (Git Flow, with many long-lived branches). Others sell fresh bread every hour straight from one counter (trunk-based development, where everyone merges small changes into main many times a day). GitHub Flow sits in between: short branches off main, merged by pull request.
+
+Tiny example: a mobile app shipping every two weeks may keep a release/2.3 branch for fixes while main moves on. A hotfix goes to release/2.3 first, then also back to main. A web app deploying ten times a day just uses main plus feature flags.
+
+Words to know:
+- **Git Flow**: develop, feature, release and hotfix branches.
+- **GitHub Flow**: short feature branches merged into main via pull requests.
+- **Trunk-based**: everyone integrates into main very often.
+- **Release branch**: a branch for stabilising one version.
+- **Hotfix**: an urgent fix to a released version.
+- **Feature flag**: a switch that hides unfinished code in production.
+- **Merge queue**: a line that tests and merges pull requests one by one.
+
 ## The models
 
 **Git Flow** (Vincent Driessen, 2010): long-lived `main` (released) and `develop` (integration); `feature/*` from

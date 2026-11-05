@@ -8,6 +8,26 @@ objectives:
   - Verify a backward pass with numerical gradient checking
 ---
 
+## Explain it like I'm 10
+
+Backpropagation is how a neural network works out, for every weight, which way to nudge it to be less wrong. It is the engine of all deep-learning training.
+
+Story: a team makes a sandwich in a relay. A slices bread, B adds filling, C wraps it. The customer says it is too dry. C passes the complaint back to B ("too little sauce, by this much"), and B passes back to A the part caused by his slices. Each passes back blame scaled by how much their step affected the result. If someone's work fed two later steps, they add the blame from both.
+
+Two habits make it efficient: during the forward run everyone writes down what they did, so the backward run can reuse those notes; and each piece of blame is worked out once, then shared.
+
+Tiny example: for "h = tanh(z)", at z = 0 the local slope is 1, so blame passes straight through; at z = 2 the slope is about 0.07, so only a sliver gets through.
+
+Words to know:
+
+- **Computational graph**: the map of every calculation from input to loss.
+- **Upstream gradient**: blame arriving from later steps.
+- **Local derivative**: how this step's output changes with its input.
+- **Cache**: forward-pass values saved for the backward pass.
+- **dW, db, dA**: gradients for a layer's weights, biases and inputs.
+- **Gradient check**: comparing your formula with nudge-and-measure.
+- **Activation checkpointing**: recomputing some notes to save memory.
+
 ## The plan
 
 Forward: compute and **cache** every intermediate. Backward: start from `∂L/∂L = 1` and walk the graph

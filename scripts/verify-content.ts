@@ -116,10 +116,10 @@ async function runShell(code: string, lang: string) {
     argv = ["cell.sh"];
   }
   const who = { GIT_AUTHOR_NAME: "Learner", GIT_AUTHOR_EMAIL: "learner@example.com", GIT_COMMITTER_NAME: "Learner", GIT_COMMITTER_EMAIL: "learner@example.com", GIT_CONFIG_NOSYSTEM: "1" };
-  const r = spawnSync(cmd, argv, { cwd: dir, encoding: "utf8", timeout: 30000, env: { ...process.env, ...who } });
+  const r = spawnSync(cmd, argv, { cwd: dir, encoding: "utf8", timeout: 60000, env: { ...process.env, ...who } });
   await fs.rm(dir, { recursive: true, force: true }).catch(() => {});
   const clean = (s: string | null) => (s ?? "").replace(/\r\n/g, "\n");
-  const timedOut = (r.error as NodeJS.ErrnoException | undefined)?.code === "ETIMEDOUT" ? "\nStopped after 30 s." : "";
+  const timedOut = (r.error as NodeJS.ErrnoException | undefined)?.code === "ETIMEDOUT" ? "\nStopped after 60 s." : "";
   return { stdout: clean(r.stdout).replace(/\n$/, ""), stderr: (clean(r.stderr) + timedOut).trim() };
 }
 

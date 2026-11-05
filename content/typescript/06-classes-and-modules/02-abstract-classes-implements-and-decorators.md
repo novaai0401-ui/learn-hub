@@ -8,6 +8,20 @@ objectives:
   - Read and type TC39 (TS 5) decorators vs legacy experimentalDecorators
 ---
 
+## Explain it like I'm 10
+
+An abstract class is a half-finished blueprint: it can share real code but leaves some methods for child classes to fill in, and you cannot create one directly. implements is a promise that a class has the shape of an interface; TypeScript checks it but copies nothing over. Decorators are labels you put on classes or methods to wrap or record extra behaviour.
+
+Think of a colouring book. The abstract class is a page with some parts coloured and some left blank for you. implements is a teacher checking your page has every required part coloured. A decorator is a sticker that adds a sparkle to whatever you put it on.
+
+Example: abstract class Shape has an abstract area(). Circle extends Shape and must write area(), or it will not compile.
+
+**Words to know**
+- **Abstract class**: a base class that cannot be instantiated and may have abstract members.
+- **Abstract method**: a method with no body that subclasses must provide.
+- **implements**: checks a class matches an interface without inheriting anything.
+- **Decorator**: a function applied with @ that wraps or annotates a class or member.
+
 ## Abstract classes
 
 An abstract class cannot be instantiated and may declare members that subclasses must implement.

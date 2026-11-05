@@ -8,6 +8,26 @@ objectives:
   - State the four deadlock conditions and break one of them
 ---
 
+## Explain it like I'm 10
+
+Beyond the basic lock, Java has fancier locks, atomic variables that update safely without locking, and a famous trap called deadlock.
+
+Fancy locks: you can try to grab one and give up after a while. A read-write lock is like a library reading room: many people may read at once, but someone rearranging the shelves needs the room alone.
+
+Atomic variables use compare-and-set: "change the score from 5 to 6, but only if it is still 5". If someone changed it first, look again and retry. Nobody waits in a queue.
+
+Deadlock: two kids each need the scissors and the glue. Kid 1 grabs the scissors and waits for the glue; kid 2 grabs the glue and waits for the scissors. Both wait forever. The fix is a class rule: everyone picks up the scissors first, then the glue, so nobody can wait in a circle.
+
+Example: when moving money between accounts 1 and 2, always lock account 1 first, whichever way the money goes.
+
+Words to know:
+- **ReentrantLock**: a lock object with extras like tryLock and timeouts.
+- **ReadWriteLock**: many readers at once, or one writer alone.
+- **CAS (compare-and-set)**: update only if the value is still what you expected.
+- **Atomic variable**: a variable updated safely with CAS, like AtomicInteger.
+- **LongAdder**: a counter that spreads updates so threads rarely collide.
+- **Deadlock**: threads waiting on each other forever.
+
 ## java.util.concurrent.locks
 
 `ReentrantLock` does what `synchronized` does plus: **tryLock** (with timeout), **interruptible**

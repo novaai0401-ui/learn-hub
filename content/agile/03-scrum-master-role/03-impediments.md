@@ -8,6 +8,20 @@ objectives:
   - Escalate with a clear ask
 ---
 
+## Explain it like I'm 10
+
+An impediment is anything slowing the team down that the team cannot easily fix by itself, such as a missing access right or a slow approval. The Scrum Master helps get these removed, ideally by teaching the team to remove them on its own.
+
+Think of a rock on a bike path. One rock you just step over. But if every rider stops for it every day, someone should move it.
+
+Tiny example: waiting 2 days for test servers, 4 times a Sprint, wastes 8 days of one person's time. Turning that into a cost makes it easier to get the problem fixed by management.
+
+Words to know:
+- **Impediment**: a blocker beyond the team's own power to fix quickly.
+- **Escalation**: taking a problem to someone with more authority.
+- **Impediment backlog**: a visible list of blockers and their status.
+- **Cost of delay**: the money or time lost while a problem waits.
+
 ## What counts
 
 An impediment is anything slowing the team that it cannot resolve itself. The SM **causes the removal**, not always personally; solving everything breeds dependence.

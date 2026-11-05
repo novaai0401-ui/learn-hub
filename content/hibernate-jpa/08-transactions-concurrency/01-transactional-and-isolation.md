@@ -8,6 +8,22 @@ objectives:
   - Match isolation levels to the anomalies they prevent
 ---
 
+## Explain it like I'm 10
+
+@Transactional makes a method's database work all-or-nothing. This lesson covers how Spring does it with a proxy, which errors undo the work, what isolation levels prevent, a classic lost-update bug, and why long transactions hurt the connection pool.
+
+Think of two children editing the same drawing. Each takes a copy, adds a sun, and puts theirs back. The second one overwrites the first, and one sun is lost. Isolation levels decide how much each child can see of the other's work in progress.
+
+Tiny example: stock is 10. Two requests each read 10, subtract 1 and save 9. The answer should be 8. And a method that calls a slow web service inside a transaction keeps a database connection for 5 seconds; with a pool of 10, 10 such calls block everyone.
+
+**Words to know**
+- **@Transactional**: wraps a method in a transaction through a proxy.
+- **Rollback rules**: runtime errors roll back by default; checked errors do not.
+- **Propagation**: how a method joins or starts a transaction.
+- **Isolation level**: how much concurrent transactions see of each other.
+- **Lost update**: one change overwriting another unnoticed.
+- **HikariCP**: the connection pool lending database connections.
+
 ## What @Transactional does
 
 The Spring proxy opens a transaction, binds a connection and a persistence context to the thread, calls your method,

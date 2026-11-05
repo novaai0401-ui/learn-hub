@@ -8,6 +8,23 @@ objectives:
   - Know what replaces roots in 2026-07-28
 ---
 
+## Explain it like I'm 10
+
+**Roots** are the folders (or other locations) the app tells a server it is allowed to work in, like "only this project folder." A file server should stay inside them.
+
+Think of a babysitter told, "the kids may play in the living room and the backyard." Those are the roots. A good babysitter checks each room against that list before going in.
+
+Tiny example: the root is "/home/mia/project." A request for "/home/mia/project/notes.txt" is inside, so it is fine. A request for "/home/mia/project/../secrets.txt" looks inside but really points to "/home/mia/secrets.txt," so it must be refused. The check has to clean up the path first, then compare.
+
+Where the picture stops working: roots are information from the app, not a lock. The server has to enforce them itself, and real isolation needs a sandbox. Roots are also deprecated in 2026-07-28.
+
+Words to know:
+- **Root**: a URI marking a boundary the server should work within.
+- **roots/list**: the request a server sends to get the roots.
+- **Path containment**: checking a path really sits inside an allowed folder.
+- **Normalize / resolve**: turning a path into its true, simplest form.
+- **Symlink**: a shortcut file that points somewhere else.
+
 ## What roots are
 
 **Roots** tell a server which directories or URIs the user wants it to work within, typically the open

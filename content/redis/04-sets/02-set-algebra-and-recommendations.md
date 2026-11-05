@@ -8,6 +8,22 @@ objectives:
   - Explain the complexity and the *STORE variants used for caching results
 ---
 
+## Explain it like I'm 10
+
+Sets can be combined: what two sets share, everything in either, or what one has that the other does not. Redis does this on the server in a single command, which powers "mutual friends" and "you might also like".
+
+Think of two friends' sticker collections. Stickers both have is the intersection. Every sticker either has is the union. Stickers Ana has that Bo does not is the difference, which is what Bo might want to trade for.
+
+Tiny example: ana = {cat, dog, fox}, bo = {dog, owl}. SINTER gives {dog}. SUNION gives {cat, dog, fox, owl}. SDIFF ana bo gives {cat, fox}. SINTERSTORE saves the answer under a new key so you can cache it with a TTL.
+
+**Words to know**
+- **Intersection (SINTER)**: items in all the sets.
+- **Union (SUNION)**: items in any of the sets.
+- **Difference (SDIFF)**: items in the first set but not the others.
+- **STORE variants**: versions that save the result to a key.
+- **Recommendation**: suggesting things based on overlaps, like "liked by friends but not seen by you".
+- **Server-side**: the work happens inside Redis, saving network trips.
+
 ## Three operators
 
 ```redis run

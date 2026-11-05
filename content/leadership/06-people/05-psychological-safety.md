@@ -8,6 +8,23 @@ objectives:
   - Measure it roughly with a team survey and act on the result
 ---
 
+## Explain it like I'm 10
+
+Psychological safety is a team's shared belief that it is safe to speak up, ask a "silly" question, or admit a mistake without being punished or embarrassed. Research shows such teams learn and perform better.
+
+**Picture it:** a classroom where you can put your hand up and say "I do not understand" without anyone laughing. Pupils there ask more, so the teacher finds confusion early. It does not mean nobody is ever told their work needs fixing; high standards and safety go together.
+
+**Tiny example:** after a bug, a lead says, "Thanks for flagging it so fast. What made it easy to miss?" rather than "Who did this?" Next time, people report problems sooner.
+
+A rough survey asks people to agree or disagree with statements; some are worded the opposite way, so their scores are flipped before averaging.
+
+**Words to know:**
+- **Psychological safety**: feeling safe to take interpersonal risks in a team.
+- **Amy Edmondson**: the researcher who defined the term.
+- **Project Aristotle**: Google's study that found it was the top factor in effective teams.
+- **Interpersonal risk**: speaking up in a way that might make you look bad.
+- **Reverse scoring**: flipping the score of negatively worded survey items.
+
 ## Definition
 
 Amy Edmondson (Harvard, 1999) defined team psychological safety as a shared belief that **the team is safe for interpersonal risk-taking**: asking questions, admitting mistakes, disagreeing, proposing half-formed ideas, without fear of embarrassment or punishment.

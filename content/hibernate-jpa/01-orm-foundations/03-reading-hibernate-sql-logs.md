@@ -8,6 +8,22 @@ objectives:
   - Count statements per use case as the basic performance habit
 ---
 
+## Explain it like I'm 10
+
+Hibernate writes SQL for you, which hides what it is really doing. Turning on its logs shows every statement and the values sent with it. Counting statements per request is how you spot problems early.
+
+Think of a robot helper in a kitchen. It makes sandwiches when you ask, but you cannot see how many trips it makes to the fridge. Turning on the logs is like putting a camera on the fridge door: 1 trip is fine, 50 trips for one sandwich means something is wrong.
+
+Tiny example: changing one book's price inside a transaction should show exactly 2 statements: 1 select to load the book, then 1 update at commit. If a list of 4 books showed 1 select plus 4 more (one per book), that is the N+1 pattern. Aliases like b1_0 are just short table nicknames Hibernate picks.
+
+**Words to know**
+- **SQL log**: printed SQL statements the app sends.
+- **show_sql / org.hibernate.SQL**: settings that print statements.
+- **Bind parameter**: a value sent separately from the SQL, shown as a ? in the statement.
+- **Alias**: a short name for a table in a query.
+- **Statement count**: how many SQL statements ran for one action.
+- **N+1**: one query plus one per item, a common waste.
+
 ## Turning the lights on
 
 The workbench already sets:

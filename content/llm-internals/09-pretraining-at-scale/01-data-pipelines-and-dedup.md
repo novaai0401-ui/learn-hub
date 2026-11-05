@@ -8,6 +8,26 @@ objectives:
   - Explain why dedup and quality filtering improve models
 ---
 
+## Explain it like I'm 10
+
+Big models learn from a huge pile of text gathered from the web, books and code. Raw web pages are messy: menus, adverts, spam, copies of copies. So the text is cleaned before training: pull out the real words, sort by language, throw out junk, remove private details, remove copies, and decide how much of each kind (web, code, maths) to mix in.
+
+Think of washing vegetables before cooking. You cut off bad bits, remove stones, and do not want the same carrot in the pot fifty times.
+
+Copies matter because they waste effort, make the model parrot those passages word for word, and can sneak test questions into the training pile.
+
+Finding exact copies is easy: give every document a fingerprint and keep only the first of each. Finding near-copies is harder. MinHash gives each document a short summary so similar documents get similar summaries, and only those pairs are compared closely.
+
+Tiny example: "The cat sat." and "the  cat sat" become the same text after lowering the case and tidying spaces, so they share a fingerprint and one is dropped.
+
+Words to know:
+- **Deduplication**: removing repeated documents.
+- **Hash**: a short fingerprint computed from a piece of text.
+- **Shingles**: overlapping little runs of words taken from a document.
+- **Jaccard similarity**: shared shingles divided by all shingles of both documents.
+- **MinHash / LSH**: quick ways to spot likely near-copies without comparing every pair.
+- **Decontamination**: removing text that overlaps with test questions.
+
 ## From crawl to tokens
 
 A modern pretraining corpus (FineWeb 15T tokens, RedPajama, Dolma, the Llama 3 15T-token set) is built in stages:

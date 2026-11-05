@@ -9,6 +9,23 @@ objectives:
   - Audit a namespace's tenancy guardrails in JS
 ---
 
+## Explain it like I'm 10
+
+Multi-tenancy means several teams or customers sharing one cluster safely. Since they share the control plane and nodes, you need layers of guardrails so one tenant cannot see, slow down or break another.
+
+Think of a block of flats. Everyone shares the building, the lift and the water pipes. Each flat has its own lock (identity), walls (network), fair water supply (resources), building rules (policy), and its own meter (cost). Soft tenancy is flats for friendly families; hard tenancy is flats for strangers who may not be trustworthy, which needs much stronger walls.
+
+Tiny example: onboarding team "payments" creates a namespace with RBAC for the team, a default-deny NetworkPolicy, a ResourceQuota and LimitRange, the restricted Pod Security level, an API fairness FlowSchema and cost labels. For untrusted tenants you might use a virtual control plane per tenant or sandboxed runtimes.
+
+Words to know:
+- **Tenant**: a team or customer using shared infrastructure.
+- **Soft / hard tenancy**: trusted tenants / untrusted tenants.
+- **Namespace-per-tenant**: each tenant gets its own namespaces.
+- **Guardrail**: a control limiting what tenants can do.
+- **Virtual control plane**: a separate API server per tenant on shared nodes.
+- **Sandboxed runtime**: stronger container isolation, like gVisor or Kata.
+- **User namespaces**: root in a container is not root on the node.
+
 ## What tenants share
 
 A namespace scopes names, RBAC, quotas and NetworkPolicies. It does **not** separate:

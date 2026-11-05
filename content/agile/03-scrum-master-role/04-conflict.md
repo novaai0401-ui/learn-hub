@@ -8,6 +8,21 @@ objectives:
   - Mediate with a repeatable script
 ---
 
+## Explain it like I'm 10
+
+Conflict is disagreement between people. In a team it is normal and can be healthy, because it shows people care and see things differently. The Scrum Master helps keep conflict about ideas, not people, and picks the right way to handle each one.
+
+Think of two friends arguing about which game to play. That is fine and can lead to a better game. It becomes a problem when it turns into name-calling.
+
+Tiny example: two developers disagree on a design. Collaborating, finding an answer both like, suits a big choice. For a tiny choice, one simply giving way (accommodating) is quicker.
+
+Words to know:
+- **Conflict mode**: a style of handling conflict, from the Thomas-Kilmann model.
+- **Collaborating**: working for a solution everyone is happy with.
+- **Compromising**: each side gives up a bit.
+- **Avoiding, accommodating, competing**: stepping away, giving in, or pushing your way.
+- **Levels of conflict**: Speed Leas' scale from a simple problem to solve up to open hostility.
+
 ## Conflict is data
 
 Task conflict is healthy when safe; relationship conflict is corrosive. Lencioni's five dysfunctions: absence of trust, fear of conflict, lack of commitment, avoidance of accountability, inattention to results. Silence is usually fear, not harmony. Edmondson's **psychological safety** is the belief that speaking up will not be punished; Google's Project Aristotle found it the top factor in team effectiveness.

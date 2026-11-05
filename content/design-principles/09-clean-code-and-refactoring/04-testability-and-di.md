@@ -8,6 +8,23 @@ objectives:
   - Avoid over-mocking and testing implementation details
 ---
 
+## Explain it like I'm 10
+
+Testable code is code you can check automatically without real servers, real clocks or luck. You get there by passing in time, data access and randomness so tests can supply their own.
+
+**Picture it:** a practice fire drill uses a pretend alarm, not a real fire. To test a smoke detector, you use test spray, not a real blaze. The places where you can swap in pretend parts are called seams.
+
+**Tiny example:** a job that emails "We miss you" to users inactive for 30 days. If it reads the real clock, a real database and a real mailer, the test is slow and its answer changes every day. If all three are passed in, the test hands it a fixed date, a stub list of two users and a spy mailer, then checks that exactly those two emails were "sent".
+
+Test doubles come in kinds: a dummy just fills a slot, a stub returns set answers, a spy records calls, a mock checks it was called the right way, and a fake is a simple working version, like an in-memory database.
+
+**Words to know:**
+- **Seam**: a place where behaviour can be swapped without editing code.
+- **Test double**: any stand-in used in tests.
+- **Dummy / stub / spy / mock / fake**: the five kinds named above.
+- **Test pyramid**: many fast unit tests, fewer integration tests, few end-to-end tests.
+- **Over-mocking**: tests so tied to internals that they break on harmless changes.
+
 ## What makes code hard to test
 
 - `new` of collaborators inside methods (no seam)

@@ -8,6 +8,22 @@ objectives:
   - Say which kinds of work make Node a poor fit and why
 ---
 
+## Explain it like I'm 10
+
+Node.js lets you run JavaScript outside a web browser, usually on a server. It has three layers: V8, which runs the JavaScript; libuv, which handles waiting for files, network and timers; and bindings that connect the two. One JavaScript thread can serve thousands of visitors because it never sits waiting; it starts a job and moves on.
+
+Think of one very fast waiter in a big restaurant. They take an order, pass it to the kitchen, and serve the next table instead of standing by the stove. But if the waiter stops to peel a mountain of potatoes, every table waits.
+
+Example: 1,000 visitors each ask for a file. Node asks the system for all of them and replies as each file is ready. A loop that does heavy maths for 2 seconds, though, blocks all 1,000.
+
+**Words to know**
+- **Runtime**: the program that runs your code, providing built-in features.
+- **V8**: Google's JavaScript engine.
+- **libuv**: a C library providing the event loop and async input and output.
+- **Bindings**: glue code connecting JavaScript to C and C++ features.
+- **Single-threaded**: running your JavaScript on one thread at a time.
+- **Non-blocking I/O**: starting input or output without waiting for it to finish.
+
 > Cells in this track run in a browser Web Worker, which has no Node APIs (`fs`, `http`, `process`...). Real Node code is shown in static fences; the runnable cells are **faithful JavaScript models** of the mechanism, and each one says where it simplifies.
 
 ## Why Node exists

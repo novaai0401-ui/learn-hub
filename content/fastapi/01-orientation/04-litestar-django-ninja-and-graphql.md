@@ -8,6 +8,23 @@ objectives:
   - Implement the DataLoader batching idea and a REST alternative (sparse fieldsets)
 ---
 
+## Explain it like I'm 10
+
+FastAPI is not the only typed Python API framework. Litestar and Django Ninja are similar choices with different strengths. This lesson also shows GraphQL, a different style of API, running on top of FastAPI.
+
+Think of buying a bicycle. Three good bikes look alike but differ in gears and brakes, so you pick for your trips. GraphQL is like a restaurant where, instead of ordering from fixed set meals, you list exactly what you want on your plate.
+
+Tiny example: a GraphQL query asks for books with only their title and their author's name. Without care, fetching the author for 5 books makes 5 separate lookups. A DataLoader collects those requests (only 3 different authors) and makes 1 batched lookup. Query limits stop someone asking for a giant, deeply nested plate.
+
+**Words to know**
+- **Litestar**: a typed ASGI framework similar to FastAPI.
+- **Django Ninja**: a FastAPI-style API layer for Django.
+- **Dependency injection (DI)**: handing a function what it needs from outside.
+- **GraphQL**: an API style where the client chooses the fields it wants.
+- **Strawberry**: a Python GraphQL library that works with FastAPI.
+- **DataLoader**: batches many small lookups into one.
+- **Query limits**: caps on depth or cost of a GraphQL query.
+
 ## The three typed-API frameworks
 
 All three let you write a handler with type-hinted parameters and get validation plus an OpenAPI

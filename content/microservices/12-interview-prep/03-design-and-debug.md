@@ -7,6 +7,21 @@ objectives:
   - Debug from symptoms with signals
 ---
 
+## Explain it like I'm 10
+
+This lesson has one design exercise, a food order checkout system, followed by three production incidents to diagnose. It practises both building systems and finding problems in them.
+
+Think of a cooking competition with two rounds. First, plan a full meal for a busy restaurant. Second, the judges hand you three dishes that went wrong and ask what happened in the kitchen.
+
+Tiny example: the checkout design covers Orders, Restaurants, Payments and Delivery, with a saga for placing an order, idempotency keys for payments and an outbox for events. One debug case: some orders are charged twice after a deploy. The cause: a slow message consumer was rebalanced, the same messages were delivered again, and nothing checked for repeats. The fix is an inbox table plus an idempotency key.
+
+Words to know:
+- **System design**: planning components, data and interactions.
+- **Diagnosis**: finding the cause of a problem from evidence.
+- **Saga**: a series of steps with compensations.
+- **Outbox**: storing events in the database to publish reliably.
+- **Incident**: an unplanned problem affecting users.
+
 ## Design: food order checkout
 
 1. **Clarify:** 2k orders/s at peak, payment via a provider, inventory by restaurant.

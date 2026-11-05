@@ -8,6 +8,22 @@ objectives:
   - Apply the two-query pagination pattern
 ---
 
+## Explain it like I'm 10
+
+If a screen needs only a few fields, load only those into a small plain object, instead of full entities. And be careful when paging results that also fetch a collection, because Hibernate may load everything and page in memory.
+
+Think of ordering at a café. You want a coffee, not the whole menu with every ingredient list. A DTO is asking for just the coffee. Paging with a collection fetch is like asking for "the first 10 families, with all their children" when the waiter brings every family in the town and then counts 10.
+
+Tiny example: select new BookRow(b.title, a.name) from Book b join b.author a returns just 2 columns, skipping the isbn and the long blurb. A join fetch with setMaxResults(10) logs "firstResult/maxResults specified with collection fetch; applying in memory". The fix is to page the ids first, then fetch those 10.
+
+**Words to know**
+- **DTO (data transfer object)**: a simple object holding only needed fields.
+- **Projection**: selecting only some columns or values.
+- **Constructor expression**: select new ... in JPQL to build DTOs.
+- **Pagination**: returning results one page at a time.
+- **setFirstResult / setMaxResults**: offset and page size in JPA.
+- **In-memory paging**: loading all rows, then cutting the page in Java.
+
 ## DTO projections
 
 Read-only screens rarely need managed entities. A projection selects only the needed columns, creates no snapshots

@@ -9,6 +9,23 @@ objectives:
   - Simulate webhook ordering, failure policies and latency
 ---
 
+## Explain it like I'm 10
+
+Before the API server saves an object, admission controllers can change it or reject it. Webhooks let you add your own checks as outside services, and newer built-in policies written in CEL do the same without a separate service.
+
+Think of a school entry gate with two desks. At the first desk, a helper may add things to your bag, like a name tag (mutating). At the second, a guard checks your bag and may refuse entry (validating). If the guard's desk is empty and the rule says "nobody enters without a check", the whole school stops letting people in.
+
+Tiny example: a validating webhook rejects images not from registry.acme.example. Its failurePolicy is Fail and its service crashes: now no Pods can be created anywhere it applies, including in kube-system. Safer: exclude system namespaces, set a short timeout, or use a ValidatingAdmissionPolicy with the CEL rule "object.spec.containers.all(c, c.image.startsWith('registry.acme.example/'))".
+
+Words to know:
+- **Admission**: checks after authentication and authorisation, before saving.
+- **Mutating / validating**: may change / may only accept or reject.
+- **Webhook**: an HTTP service called by the API server.
+- **failurePolicy**: Fail or Ignore when the webhook cannot be reached.
+- **namespaceSelector / matchConditions**: limit which requests are sent.
+- **sideEffects / reinvocation**: whether it changes other things / whether it runs again after other mutations.
+- **ValidatingAdmissionPolicy / MutatingAdmissionPolicy**: in-process CEL policies.
+
 ## Where admission runs
 
 ```text

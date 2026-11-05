@@ -8,6 +8,23 @@ objectives:
   - Know the deprecation and the suggested migration
 ---
 
+## Explain it like I'm 10
+
+Usually the AI app calls the server. **Sampling** flips that: the server asks the app "could your AI model write something for me?" This lets a server use AI without holding its own AI account, and the app stays in charge of which model runs and what gets sent.
+
+Think of a helper in a craft class who needs a drawing. Instead of buying their own crayons, they ask the teacher, "can a student draw this?" The teacher can check the request, pick a student, look at the drawing, and decide whether to hand it over.
+
+Tiny example: a server asks "summarize these 3 reviews, prefer a cheap fast model." The app shows the person the request, they approve, the model writes "Mostly positive," and the person can review the reply before it goes back to the server.
+
+In the 2026-07-28 edition, sampling is deprecated; it still works for at least twelve months, but new servers should call an AI provider directly instead.
+
+Words to know:
+- **Sampling**: a server asking the client's model to generate text.
+- **sampling/createMessage**: the request that does this.
+- **modelPreferences**: hints about cost, speed and intelligence, not a hard choice.
+- **Human-in-the-loop**: a person reviews before something proceeds.
+- **Deprecated**: discouraged and planned for removal.
+
 ## The idea
 
 Sometimes a server needs an LLM mid-operation (summarize a diff, classify a ticket) but should not hold its

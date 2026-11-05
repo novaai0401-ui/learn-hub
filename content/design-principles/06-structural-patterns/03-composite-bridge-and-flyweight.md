@@ -8,6 +8,22 @@ objectives:
   - Split intrinsic and extrinsic state for flyweight
 ---
 
+## Explain it like I'm 10
+
+Three more structural patterns. Composite lets you treat a group and a single item the same way. Bridge separates two things that vary independently. Flyweight saves memory by sharing what many objects have in common.
+
+**Picture it:** composite: a folder can hold files or other folders, and "size" works on both. Bridge: a remote (abstraction) and a TV (implementation) can be mixed freely, any remote with any TV, instead of building one remote per TV. Flyweight: a forest in a game with 10,000 trees shares just three tree types (oak, pine, birch, each with its picture); each tree only stores its own position.
+
+**Tiny example:** a menu with items and sub-menus. Asking the top menu "how many items?" adds up children, which add up their children, until single items answer 1.
+
+**Words to know:**
+- **Composite**: a tree where leaves and groups share one interface.
+- **Leaf**: an item with no children.
+- **Bridge**: splitting an abstraction from its implementation so both can vary.
+- **Flyweight**: sharing common data among many objects.
+- **Intrinsic state**: shared, unchanging data, like the tree picture.
+- **Extrinsic state**: per-object data supplied from outside, like position.
+
 ## Composite
 
 Intent: compose objects into tree structures and let clients treat **individual objects and

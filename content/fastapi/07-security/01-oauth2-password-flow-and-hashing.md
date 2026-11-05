@@ -8,6 +8,23 @@ objectives:
   - Avoid user enumeration and timing leaks
 ---
 
+## Explain it like I'm 10
+
+Users log in by sending their username and password once, and get back a token to use after that. Passwords must be stored as slow, salted hashes, never as plain text. FastAPI's security helpers read tokens from requests, but you write the actual checks.
+
+Think of a theme park. At the gate, you show your ID once and get a wristband. On rides, staff just check the wristband. The park keeps a fingerprint of your ID, not a photocopy, so a stolen list is much less useful.
+
+Tiny example: POST /token with ana and password cat123. The server hashes cat123 with the stored salt, compares the result, and returns a token. Later requests send Authorization: Bearer token. A get_current_user dependency checks it and returns Ana. Comparisons use a timing-safe function so attackers cannot guess by measuring speed.
+
+**Words to know**
+- **OAuth2 password flow**: send credentials to a token endpoint to get a token.
+- **OAuth2PasswordBearer**: a FastAPI helper that reads the bearer token from the header.
+- **Bearer token**: a token sent in the Authorization header.
+- **Hash**: a one-way fingerprint.
+- **Salt**: random data mixed in before hashing.
+- **argon2 / bcrypt / PBKDF2**: slow password hashing methods.
+- **Timing-safe comparison**: comparing in constant time.
+
 ## What the security utilities do (and don't)
 
 `OAuth2PasswordBearer(tokenUrl="token")` is a **dependency that extracts a bearer token** from the

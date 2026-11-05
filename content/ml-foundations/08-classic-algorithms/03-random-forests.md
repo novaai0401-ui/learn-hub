@@ -8,6 +8,25 @@ objectives:
   - Use out-of-bag error and permutation importance
 ---
 
+## Explain it like I'm 10
+
+A random forest is many decision trees voting together. One tree is jumpy, changing a lot with small changes in the data, but averaging many different trees gives a steady, strong model.
+
+Story: guessing the sweets in a jar. One person can be far off; average 100 people's guesses and you are usually close, as long as they did not all copy one friend. Copying would make averaging useless.
+
+So a forest makes its trees different on purpose. Each tree gets a different **bootstrap** sample, a lucky dip of the data with replacement (some rows twice, others left out). And at each question a tree may only look at a few random features. Rows a tree never saw give a free practice test, the **out-of-bag** score.
+
+Tiny example: if each tree wobbles by 1.0 and trees are 30% alike, averaging 10 trees cuts the wobble to 0.37, and 1,000 trees to about 0.30, never below the 0.30 from their likeness.
+
+To explain a forest, scramble one feature and see how much the score drops (**permutation importance**); for one prediction, **SHAP** splits the answer fairly among the features.
+
+Words to know:
+
+- **Bagging**: training models on bootstrap samples and averaging.
+- **Bootstrap sample**: rows drawn with replacement; about 63% are distinct.
+- **max_features**: how many features each split may consider.
+- **Partial dependence**: average prediction as one feature changes.
+
 ```python setup
 import numpy as np
 def _best_split(X, y, feats):

@@ -8,6 +8,23 @@ objectives:
   - Compute afferent and efferent coupling and detect a cycle
 ---
 
+## Explain it like I'm 10
+
+Coupling is how much one part depends on another. Cohesion is how well the things inside one part belong together. Good services have low coupling and high cohesion, which gives teams autonomy to change and release on their own.
+
+Think of a group project. If every task needs you to wait for three other classmates, you are tightly coupled. If your own task is a neat set of related jobs, it is cohesive. The best groups give each person a clear chunk they can finish alone.
+
+Tiny example: service A calls B, B calls C, and C calls A: that is a cycle, so no one can change safely alone. A service that many others depend on, but which depends on nothing, is stable. One that depends on many but nobody depends on is unstable, which is fine for a leaf. You can count arrows to measure this.
+
+Words to know:
+- **Coupling**: how strongly parts depend on each other.
+- **Cohesion**: how closely related the contents of one part are.
+- **Autonomy**: a team or service's freedom to change and deploy alone.
+- **Dependency graph**: a picture of who depends on whom.
+- **Instability**: outgoing dependencies divided by all dependencies.
+- **Cycle**: a loop of dependencies.
+- **Temporal coupling**: needing another service to be up at the same time.
+
 ## Definitions
 
 * **Single responsibility:** one reason to change, meaning one business capability, not one function.

@@ -8,6 +8,21 @@ objectives:
   - Make nodes safe to re-run
 ---
 
+## Explain it like I'm 10
+
+Durable execution means a long job can crash halfway and pick up again without redoing everything or doing things twice by mistake.
+
+Picture building a big LEGO set with numbered bags. You finish bags 1 to 4, then dinner interrupts. Next time you start at bag 5, not bag 1. But if you were halfway through bag 5, you redo bag 5, so anything in that bag must be safe to do twice.
+
+Example: steps A and B run in parallel; A finishes, B crashes. On resume, A's finished work is kept and only B runs again.
+
+Words to know:
+- **Durable**: progress survives crashes and restarts.
+- **Resume**: continue a run from its last checkpoint.
+- **Durability mode**: how often and how safely saves are written (for example, after each step or only at exit).
+- **Idempotent**: safe to run twice with the same result, like setting a value instead of adding to it.
+- **Side effect**: something a step does outside the state, such as charging a card or sending an email.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

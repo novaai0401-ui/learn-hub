@@ -8,6 +8,25 @@ objectives:
   - Map each stage to its production component
 ---
 
+## Explain it like I'm 10
+
+A RAG system is a little assembly line with seven steps. Some steps happen ahead of time, when documents arrive. The rest happen every time someone asks a question, and those must be fast.
+
+Think of a school library. Ahead of time, the librarian collects books (load), cuts long ones into short note cards (chunk), gives each card a "topic address" (embed) and files the cards in a cabinet (index). When a student asks something, the librarian turns the question into the same kind of address, pulls the closest cards (retrieve), puts them on the desk with the question (prompt), and the student writes the answer (generate).
+
+Tiny example: the question "Can I undo deleting a workspace?" gets an address, the cabinet returns the 3 nearest cards, one says deleted workspaces can be restored for a while, and the answer quotes it.
+
+One rule matters: questions and cards must get addresses from the same system, or they cannot be compared, like mixing two different map grids.
+
+Words to know:
+- **Chunk**: a small piece cut from a document.
+- **Embedding**: a list of numbers that captures what a piece of text means.
+- **Embedding model**: the program that turns text into those numbers.
+- **Index**: a structure that stores embeddings so the nearest ones are found fast.
+- **Top-k**: the k best matches, for example the top 3.
+- **Offline / online path**: steps done ahead of time versus steps done per question.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

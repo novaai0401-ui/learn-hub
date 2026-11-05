@@ -8,6 +8,22 @@ objectives:
   - Discuss trade-offs at a senior/lead level, including team and delivery concerns
 ---
 
+## Explain it like I'm 10
+
+In a front-end design interview you are asked to plan a whole feature or app, not write one function. You clarify requirements, sketch the parts, decide where data comes from and lives, and talk about speed, errors, accessibility and how teams work on it. The lesson gives a timed framework and three worked designs.
+
+Think of planning a school fair. First ask how many people come and what stalls are needed, then draw a map, plan the money flow, and plan for rain.
+
+Example: a live operations dashboard. Questions: how many widgets, how fresh must data be? Plan: filters kept in the URL, server data in a query cache that live WebSocket messages patch, virtualized tables, and a Suspense and error boundary around each widget so one slow or broken widget does not blank the page.
+
+**Words to know**
+- **Requirements**: what the system must do and how well.
+- **Component tree**: how the UI breaks into parts.
+- **Data flow**: how data moves from the server to the screen and back.
+- **Real-time**: updates pushed immediately, often over WebSockets.
+- **Trade-off**: choosing one benefit at the cost of another.
+- **Component platform**: a shared library many teams build on.
+
 ## A framework (45 minutes)
 
 ```text

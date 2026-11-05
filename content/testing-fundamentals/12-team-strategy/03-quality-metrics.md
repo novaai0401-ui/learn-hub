@@ -7,6 +7,22 @@ objectives:
   - Avoid vanity metrics
 ---
 
+## Explain it like I'm 10
+
+Quality metrics are numbers that show how well a team is delivering good software. The useful ones measure outcomes, like how often bugs reach users, not activity, like how many tests were written. DORA metrics are a well-known set about speed and stability.
+
+It is like judging a football team. Counting how many practice drills they did is activity. Counting goals scored and let in is outcome. Only the second tells you if they are any good.
+
+Tiny example: 6 bugs were found by users last month in 30,000 lines of code, a defect density of 0.2 per 1,000 lines. Escaped defects, the ones found by users, fell from 10 to 6. Counting tests written would reward writing useless tests.
+
+Words to know:
+- Metric: a number that measures something.
+- Outcome: the real result for users.
+- Activity: effort spent, not results.
+- DORA metrics: classically deployment frequency, lead time, change failure rate and failed deployment recovery time, now joined by rework rate.
+- Escaped defect: a bug found after release.
+- Defect density: bugs per amount of code.
+
 ## Outcome over activity
 
 | Good | Why |

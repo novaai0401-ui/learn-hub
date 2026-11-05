@@ -8,6 +8,22 @@ objectives:
   - Choose between conditional edges and Command
 ---
 
+## Explain it like I'm 10
+
+Sometimes the next step depends on what just happened. A conditional edge is a fork in the road that looks at the state and picks a path. A Command lets a node change the state and pick the next step in one go.
+
+Picture a school hallway with a hall monitor. A conditional edge is the monitor reading your pass and pointing you left or right. A Command is you walking out of class already holding your note and your next room number.
+
+Example: a classifier writes `kind: "billing"`. The router sends billing questions to the billing node and everything else to the general node.
+
+Where the picture stops working: with a Command, the graph can only draw the possible paths if you also declare them.
+
+Words to know:
+- **Conditional edge**: an edge whose function looks at state and returns the next node name.
+- **Router**: the function that makes that choice.
+- **Command**: a node's return value that carries both an update and a "go to" target.
+- **goto**: the part of a Command that names the next node.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

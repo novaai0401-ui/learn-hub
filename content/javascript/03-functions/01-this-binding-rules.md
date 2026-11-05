@@ -8,6 +8,22 @@ objectives:
   - Predict this inside callbacks, nested functions and classes
 ---
 
+## Explain it like I'm 10
+
+Inside a function, the word this means "the thing I was called on". It is not fixed when you write the function; it is decided fresh each time someone calls it, by looking at how the call was written.
+
+Imagine a walkie-talkie that says "me" when you press talk. Who "me" is depends on who is holding it right now. Hand it to a friend and "me" is your friend.
+
+Example: dog.speak() makes this the dog. If you copy speak into a loose variable and call it on its own, nobody is holding it, so this becomes undefined (or the global object outside strict mode). You can also force a holder with call, or create a brand new holder with new.
+
+Where the picture stops working: arrow functions do not get their own "me" at all; they borrow this from the code around them.
+
+**Words to know**
+- **this**: a hidden value for "the object this call is about".
+- **Call site**: the exact place and way a function is called.
+- **Default / implicit / explicit / new binding**: the four rules that decide this, in priority order.
+- **Detached method**: a method pulled off its object, which loses its this.
+
 ## this is a hidden parameter
 
 `this` is **not** lexical scope. It is an implicit argument filled in by the way a function is *called*. Look at the call site and apply, in this priority order:

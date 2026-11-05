@@ -8,6 +8,22 @@ objectives:
   - Know the prebuilt middleware equivalent
 ---
 
+## Explain it like I'm 10
+
+When an AI wants to do something risky, like give a refund, you can make it wait for a person who can approve it, change it, or say no.
+
+Think of a kid asking to buy a toy online. A parent looks at the cart and can say yes, change the toy to a cheaper one, or say no and explain why.
+
+Example: an order was paid 80 EUR, but the AI asks to refund 800. The reviewer edits the amount to 80 and it runs. A looking-up tool never needs review, and refunds of 100 or less could be approved automatically without asking anyone.
+
+Words to know:
+- **Tool call**: the AI's request to run a tool with given inputs.
+- **Approve**: let the tool call run as it is.
+- **Edit**: change the inputs, then run it.
+- **Reject**: do not run it, and send a message back to the AI saying why.
+- **Review node**: a step that pauses with interrupt() for a human decision.
+- **Middleware**: prebuilt code in LangChain that adds this review step for you.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

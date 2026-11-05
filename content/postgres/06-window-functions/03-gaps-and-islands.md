@@ -8,6 +8,21 @@ objectives:
   - Find gaps with LEAD
 ---
 
+## Explain it like I'm 10
+
+"Gaps and islands" means finding runs of things in a row, like days in a row someone logged in, and the holes between them. There is a clever trick that turns this into an easy grouping.
+
+Think of a sticker calendar. You put a sticker on each day you practised piano: 1, 2, 3, then 6, 7. The stickers form two islands, and days 4 and 5 are a gap.
+
+Tiny example: number the stickered days in order as 1, 2, 3, 4, 5. Now subtract that number from the day: 1-1=0, 2-2=0, 3-3=0, 6-4=2, 7-5=2. Days in the same streak get the same answer, so grouping by it gives a streak of 3 and a streak of 2.
+
+**Words to know**
+- **Island**: a run of consecutive values with no break.
+- **Gap**: the missing values between islands.
+- **Streak**: an island measured in days or steps.
+- **row_number difference trick**: subtracting a row number from the value so each island shares one group key.
+- **Consecutive**: following one after another with no space.
+
 ## The trick
 
 ```sql setup

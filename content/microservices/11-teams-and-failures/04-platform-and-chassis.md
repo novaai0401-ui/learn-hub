@@ -8,6 +8,22 @@ objectives:
   - Reason about cost per service
 ---
 
+## Explain it like I'm 10
+
+When a company has many services, a platform team gives every team a well-paved road: templates, shared libraries and standard tools, so each new service starts with logging, metrics, health checks and security already built in.
+
+Think of a kit for building a new classroom. Instead of every teacher wiring their own lights and fire alarms, the school hands out a ready box with lights, alarms and a door lock that already work. Teachers can still decorate as they like.
+
+Tiny example: running "create-service orders" gives a repository with CI, a Dockerfile, a chassis library, and standard /healthz and /readyz endpoints. Service tiers decide how strict the rules are: tier 1 checkout must have on-call and SLOs; tier 3 internal tools can be lighter. Costs are tracked per service so teams see what they spend.
+
+Words to know:
+- **Golden path / paved road**: the recommended, supported way to build a service.
+- **Service template**: a starter project for new services.
+- **Chassis library**: shared code for logging, metrics, config and health.
+- **Health endpoints**: standard URLs reporting liveness and readiness.
+- **Service tier**: a level of importance that sets requirements.
+- **Platform team**: the team that builds and runs these shared tools.
+
 ## Paved roads
 
 Each new service repeats logging, metrics, health, config, tracing and CI. microservices.io calls the shared code a **Microservice chassis** and the copy-to-start repo a **Service Template**. A chassis is per language, which is part of why teams limit languages; a mesh moves network concerns out of it. **Externalized configuration** and a **Service deployment platform** are the neighbouring patterns.

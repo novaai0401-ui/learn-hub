@@ -8,6 +8,21 @@ objectives:
   - Describe the render/commit split at a high level
 ---
 
+## Explain it like I'm 10
+
+React is a library for building what people see and click on in an app. Instead of telling the screen step by step what to change, you describe what the screen should look like for the current data, and React works out the changes for you.
+
+Think of a scoreboard operator. Old style: "erase the 2, write a 3, move the arrow". React style: "the score is 3 to 1", and the operator makes the board match.
+
+Example: you have a counter with count 0 and a button. Clicking sets count to 1. You never touch the screen yourself; React sees the new count and updates the number shown.
+
+**Words to know**
+- **UI (user interface)**: the parts of an app people see and use.
+- **State**: data that can change over time, like the current count.
+- **Declarative**: describing the result you want, not the steps.
+- **Component**: a reusable piece of UI written as a function.
+- **DOM**: the browser's tree of page elements, which React updates for you.
+
 ## The problem
 
 Before React (2013), large UIs were mostly **imperative**: on every event you found DOM nodes and patched them (`$('#count').text(n)`). Every new feature added another path that could leave the DOM out of sync with the data. Two-way binding frameworks (Angular 1) fixed some of this but made data flow hard to trace.

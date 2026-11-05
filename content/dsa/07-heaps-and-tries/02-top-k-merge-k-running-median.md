@@ -8,6 +8,22 @@ objectives:
   - Maintain a running median with two balanced heaps
 ---
 
+## Explain it like I'm 10
+
+Heaps solve three classic jobs: finding the top k items, merging many sorted lists, and keeping track of the middle value as numbers stream in.
+
+**Picture it:** top k: a "top three" shelf that only has room for three trophies. Each new trophy is compared with the smallest one on the shelf; if it is bigger, swap them. Merge k: several sorted queues of children; repeatedly take whichever front child is shortest. Running median: two teams, short half and tall half, kept the same size, so the middle is always at the edge between them.
+
+**Tiny example:** numbers 5, 1, 9, 3 with k = 2. Shelf after all: [5, 9]. Running median of 5, 1, 9: after 5 it is 5; after 1 it is 3; after 9 it is 5.
+
+**Words to know:**
+- **Top-K**: the k largest or most frequent items.
+- **Size-k heap**: a heap capped at k items, giving O(n log k).
+- **K-way merge**: merging k sorted lists using a heap of their fronts.
+- **Running median**: the median updated after each new number.
+- **Two heaps**: a max-heap for the lower half and a min-heap for the upper half.
+- **Bucket sort**: grouping by count, an alternative for top-K frequency.
+
 ```js setup
 class PriorityQueue {
   constructor(cmp = (a, b) => a - b) { this.cmp = cmp; this.a = []; }

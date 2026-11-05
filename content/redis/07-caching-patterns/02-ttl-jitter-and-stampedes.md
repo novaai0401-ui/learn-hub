@@ -8,6 +8,23 @@ objectives:
   - Use a SET NX EX rebuild lock so only one client recomputes a hot key
 ---
 
+## Explain it like I'm 10
+
+If lots of cached items expire at the same moment, every request rushes to the database at once and can knock it over. This lesson shows small tricks to spread out the rush.
+
+Think of a school bell. If every class leaves at exactly 12:00, the corridor jams. If classes leave at slightly different times, everyone flows. Adding a little randomness to expiry times is jitter.
+
+Tiny example: 1,000 products all cached for exactly 60 seconds expire together. With jitter, each gets 60 plus or minus up to 10 seconds, so they expire across 20 seconds. For one very popular key, a rebuild lock lets just one request fetch fresh data while others briefly use the old copy.
+
+**Words to know**
+- **Stampede (thundering herd)**: many requests rebuilding the same missing cache at once.
+- **Avalanche**: many keys expiring together.
+- **Penetration**: repeated lookups for data that does not exist, skipping the cache every time.
+- **TTL jitter**: adding a random amount to each expiry.
+- **Rebuild lock**: only one caller refreshes; others wait or use stale data.
+- **Early refresh / stale-while-revalidate**: refresh before expiry, or serve old data while refreshing.
+- **Hot key**: a single key read so often it overloads one server.
+
 ## Three failure modes
 
 | Name | What happens | Fix |

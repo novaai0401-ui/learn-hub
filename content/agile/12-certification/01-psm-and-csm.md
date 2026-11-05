@@ -7,6 +7,21 @@ objectives:
   - Plan preparation
 ---
 
+## Explain it like I'm 10
+
+PSM and CSM are the two best-known Scrum Master certificates. PSM I, from Scrum.org, is a hard online exam with no course required. CSM, from Scrum Alliance, needs a two-day course and an easier test, and it must be renewed.
+
+Think of two driving tests. One lets you just sit a tough exam whenever you are ready. The other makes you take lessons first, then a simpler test, and you renew the licence every couple of years.
+
+Tiny example: PSM I has 80 questions and needs 85% to pass. 85% of 80 is 68, so you can get at most 12 wrong.
+
+Words to know:
+- **PSM I**: Professional Scrum Master level one, from Scrum.org.
+- **CSM**: Certified ScrumMaster, from Scrum Alliance.
+- **Pass mark**: the minimum score to pass.
+- **Renewal**: paying or earning credits to keep a certificate active.
+- **Scrum Guide**: the official short document both exams are based on.
+
 ## Compare
 
 | | PSM I (Scrum.org) | CSM (Scrum Alliance) |

@@ -8,6 +8,22 @@ objectives:
   - Explain lanes and how urgent updates interrupt transitions
 ---
 
+## Explain it like I'm 10
+
+Fiber is React's internal way of splitting rendering work into small pieces. Because work is split up, React can pause to let the browser handle a click or draw a frame, then continue. Lanes are priority labels, so urgent updates like typing go before less urgent ones like a big filtered list.
+
+Think of doing homework in small chunks. After each question you check if someone is calling you for dinner (urgent). If so, you go, and finish the homework later.
+
+Example: typing "a" into a search box updates the input straight away (urgent lane), while filtering 10,000 results happens in a lower lane and can be interrupted by the next keystroke.
+
+**Words to know**
+- **Fiber**: an internal object for one unit of work, roughly one component.
+- **Double buffering**: keeping the current tree and building a work-in-progress tree, then swapping.
+- **Work loop**: the loop that processes fibers one at a time.
+- **Yielding**: pausing work to let the browser do other things.
+- **Lane**: a priority bucket for updates.
+- **Interruptible rendering**: rendering that can be paused or discarded.
+
 ## Why Fiber
 
 The old "stack reconciler" (React 15 and earlier) rendered recursively; once started it could not stop, so a big update froze input. **Fiber** (React 16) re-implemented reconciliation as a loop over a linked data structure, so work can be split into units, paused, prioritised and resumed.

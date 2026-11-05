@@ -8,6 +8,24 @@ objectives:
   - Avoid the two classic Immer mistakes
 ---
 
+## Explain it like I'm 10
+
+Redux Toolkit's createSlice writes a lot of Redux boilerplate for you: give it a name, starting state and reducer functions, and it creates the reducer and action creators. Inside those reducers you can write code that looks like it changes state directly, because a library called Immer turns those changes into a fresh copy and leaves the original state untouched.
+
+Think of tracing paper. You scribble changes on the tracing sheet laid over the original drawing. At the end, Immer makes a new drawing with your changes, and the original is untouched.
+
+Example: in a todos slice, state.push(newTodo) looks like mutation, but Immer produces a new array and leaves the old one as it was. Todos you did not touch are reused, not copied.
+
+Where the picture stops working: you must either change the draft or return a new value, not both, and changes outside the reducer are not protected.
+
+**Words to know**
+- **Slice**: a piece of Redux state with its reducer and actions.
+- **createSlice**: generates a reducer and action creators.
+- **Action creator**: a function that builds an action object.
+- **Immer**: a library that turns "mutations" on a draft into immutable updates.
+- **Draft**: a proxy copy you can change safely.
+- **Copy-on-write**: copying an object only when it is actually changed.
+
 ## createSlice
 
 ```ts

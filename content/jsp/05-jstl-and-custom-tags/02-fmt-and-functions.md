@@ -8,6 +8,23 @@ objectives:
   - Use fn:length, fn:escapeXml, fn:contains and friends
 ---
 
+## Explain it like I'm 10
+
+People in different countries write numbers, money and dates differently. The fmt tags format them correctly for each visitor's language and region, and can pick translated text from files. The fn functions are small text helpers, like "how long is this?" or "does this contain that?".
+
+Think of a pen-pal club. Your friend in Germany writes 1.234,50 € for what you write as €1,234.50, and 5 March as 5.3. A good translator rewrites each letter the way the reader expects. Language files are like a phrasebook: look up "greeting" and get "Hello" or "Hallo".
+
+Tiny example: the number 1234.5 shows as 1,234.50 for an English (US) visitor and 1.234,50 for a German one. If there is no phrasebook for Swiss German, it falls back to the German one, then to the default. fn:length("pizza") gives 5; fn:toUpperCase("hi") gives HI.
+
+Words to know:
+- **Locale**: a language plus region, like en-US or de-DE, that decides formatting.
+- **fmt tags**: JSTL tags such as fmt:formatNumber, fmt:formatDate and fmt:message.
+- **Resource bundle**: a set of files holding translated text by key, one file per locale.
+- **Fallback**: trying a more general bundle when the exact one is missing.
+- **i18n**: short for internationalization, making an app work for many languages.
+- **fn functions**: JSTL string helpers like fn:length, fn:contains and fn:escapeXml.
+
+
 ## fmt: locale-aware formatting
 
 ```jsp

@@ -8,6 +8,22 @@ objectives:
   - Keep handlers aligned with the API
 ---
 
+## Explain it like I'm 10
+
+This lesson covers MSW beyond the basics: mocking in a real browser, GraphQL requests, handlers that remember changes, and keeping mocks honest so they match the real server.
+
+It is like a toy shop till used in a play. Sometimes it is in the classroom, sometimes on stage. It must remember what was bought, so stock goes down. And it must match a real till closely, or the children learn the wrong thing.
+
+Tiny example: a stateful handler starts with 5 items. A POST adds one, so the next GET returns 6. A paginated handler returns items 1 to 10 for page 1, and 11 to 20 for page 2. Typing mock replies from the API's OpenAPI description, and running a few tests against the real server, keeps them honest.
+
+Words to know:
+- Service worker: a browser script that can catch network requests.
+- GraphQL: a way to request exactly the data you need from one endpoint.
+- Stateful handler: a handler that remembers data between requests.
+- Pagination: splitting results into pages.
+- Schema: a description of the shape of data.
+- Mock drift: mocks slowly becoming different from the real server.
+
 ## Browser
 
 ```bash

@@ -8,6 +8,21 @@ objectives:
   - Explain why moving a published tag is harmful
 ---
 
+## Explain it like I'm 10
+
+A release is a named version of your software that people can download. In Git you mark it with a tag, and version numbers usually follow semantic versioning so the number itself tells people what kind of change it is.
+
+Think of book editions. Edition 2.0.0 means "big changes, old bookmarks may not work". 2.1.0 means "new chapters added, nothing removed". 2.1.1 means "only typos fixed". Once an edition is printed and sold, you never secretly change it; you print a new one.
+
+Tiny example: you fixed a bug after v1.4.0, so you tag "v1.4.1" with "git tag -a v1.4.1 -m 'fix login'" and "git push origin v1.4.1". On GitHub you then create a Release from that tag with auto-generated notes.
+
+Words to know:
+- **Semantic versioning**: MAJOR.MINOR.PATCH for breaking / feature / fix changes.
+- **Annotated tag**: a tag with author, date and message.
+- **Signed tag**: an annotated tag with a cryptographic signature.
+- **git describe**: names a commit by the nearest tag, like v1.4.1-3-gabc.
+- **GitHub Release**: a page tied to a tag, with notes and download files.
+
 ## Semantic versioning
 
 `MAJOR.MINOR.PATCH`: breaking change, backwards-compatible feature, bug fix. Pre-releases `1.4.0-rc.1`, build

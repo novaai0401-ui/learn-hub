@@ -8,6 +8,21 @@ objectives:
   - Explain hidden classes, inline caches and what deoptimizes code
 ---
 
+## Explain it like I'm 10
+
+Some code gets slow when data grows. Big-O is a way to describe how the work grows as the input grows: does doubling the list double the work, or make it four times bigger? Choosing the right tool, like a Set instead of a list for lookups, can turn slow code fast. JavaScript engines also have their own tricks that work best when objects keep a consistent shape.
+
+Think of finding a friend's name. Reading every page of a messy notebook takes longer the more names there are. A phone book index lets you jump straight to the name.
+
+Example: checking whether each of 1,000 numbers is in another list of 1,000 by scanning takes about a million steps. Putting the second list in a Set first takes about 2,000.
+
+**Words to know**
+- **Time complexity (Big-O)**: how the amount of work grows with input size, like O(n) or O(n^2).
+- **Hashing**: using a key to jump straight to a stored value, as Set and Map do.
+- **V8**: the JavaScript engine in Chrome and Node.
+- **Hidden class**: the engine's internal record of an object's shape.
+- **Inline cache**: the engine remembering where a property was last time to find it faster.
+
 ## Cost of common operations
 
 | Operation | Cost |

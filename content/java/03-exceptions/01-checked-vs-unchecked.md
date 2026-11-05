@@ -8,6 +8,24 @@ objectives:
   - Choose checked vs unchecked for an API and defend the choice
 ---
 
+## Explain it like I'm 10
+
+An exception is how a Java program shouts "something went wrong here!" and stops the normal path, so some other part of the program can deal with it. Java sorts these shouts into kinds, and some kinds you are forced to plan for.
+
+Think of a school trip form. Some problems are expected, like "it might rain", so the teacher wants a rain plan before the trip is allowed. Those are checked exceptions: the compiler refuses your program until you handle them or say "I will pass this on". Other problems come from mistakes, like forgetting your own lunch. Nobody makes you plan for those in advance. Those are unchecked exceptions. Disasters like the bus breaking down entirely are Errors; you do not fix those on the spot.
+
+Example: reading a settings file that is missing is checked (plan a fallback). Dividing 1 by a whole of 0 because of a bad input is unchecked (fix the code or the input).
+
+When passing on a new problem, attach the original as its "cause".
+
+Words to know:
+- **Exception**: an object describing a problem that interrupts normal flow.
+- **throw / catch**: raise a problem / handle it.
+- **Checked exception**: one the compiler forces you to catch or declare.
+- **Unchecked exception**: one from programming mistakes, not forced on you.
+- **Error**: a serious JVM problem, such as running out of memory.
+- **Cause**: the original exception kept inside a new one.
+
 ## The hierarchy
 
 ```

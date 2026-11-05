@@ -8,6 +8,28 @@ objectives:
   - Decide whether a difference between two systems is significant with a paired bootstrap
 ---
 
+## Explain it like I'm 10
+
+To improve search, you need scores that say how well it found the right documents. This lesson builds the standard scores by hand, and a way to tell whether a better score is real or just luck.
+
+Think of a treasure hunt where you may open 5 boxes. Did any box have treasure (hit)? How much of all the treasure did you find (recall)? How many opened boxes were empty (precision)? How soon did you find the first treasure (reciprocal rank)? Was the shiniest treasure found early (nDCG)?
+
+Tiny example: the right documents are d1, d2 and d3. Search returns d4, d1, d7, d2, d9.
+- At 2 results: recall is 1 out of 3, precision is 1 out of 2.
+- At 5 results: recall is 2 out of 3, precision is 2 out of 5.
+- The first right one is in position 2, so the reciprocal rank is 1/2.
+
+With only 15 test questions, one lucky question can make a system look better; a paired bootstrap checks whether a win holds up.
+
+Words to know:
+- **hit@k**: 1 if any right document is in the top k.
+- **recall@k**: the share of all right documents found in the top k.
+- **precision@k**: the share of the top k that are right.
+- **MRR**: the average of 1 divided by the position of the first right result.
+- **nDCG**: a score that values very relevant results more, and early positions more.
+- **Paired bootstrap**: resampling questions to check if a difference is real.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

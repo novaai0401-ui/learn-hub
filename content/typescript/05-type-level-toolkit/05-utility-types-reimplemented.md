@@ -8,6 +8,22 @@ objectives:
   - Pair each type with the runtime helper that fulfils it
 ---
 
+## Explain it like I'm 10
+
+TypeScript ships ready-made type tools: make all fields optional, required or read-only, keep or drop some fields, build a dictionary type, filter unions, get a function's return or input types, and unwrap promises. In this lesson you rebuild each one yourself, which shows how they really work.
+
+Think of a set of kitchen gadgets. Instead of just using the apple slicer, you learn to make one from a knife and a template, so you know exactly what it does.
+
+Example: Pick<User, "name"> keeps only name. Omit<User, "age"> drops age. ReturnType<() => number> is number. Awaited<Promise<string>> is string.
+
+**Words to know**
+- **Partial / Required / Readonly**: change modifiers on all fields.
+- **Pick / Omit**: keep or remove chosen fields.
+- **Record<K, V>**: an object type with keys K and values V.
+- **Exclude / Extract / NonNullable**: filter members out of or into a union.
+- **ReturnType / Parameters**: the output or inputs of a function type.
+- **Awaited**: the value inside a promise, unwrapped recursively.
+
 ## The object utilities
 
 ```typescript

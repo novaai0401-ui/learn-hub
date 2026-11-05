@@ -8,6 +8,24 @@ objectives:
   - State complexity as O(n log range)
 ---
 
+## Explain it like I'm 10
+
+Sometimes you binary search not on a list, but on the answer itself. If you can quickly check "is this answer good enough?", you can halve the range of possible answers.
+
+**Picture it:** a monkey must eat all banana piles within 8 hours, eating at a fixed speed. Too slow, she fails; faster always still works. So you guess a speed, check if it works in time, then try slower or faster. You do not try every speed.
+
+**Tiny example:** piles [3, 6, 7, 11], 8 hours. Speed 4: hours are 1, 2, 2, 3, total 8, which works. Speed 3: 1, 2, 3, 4 is 10 hours, too slow. So the slowest working speed is 4.
+
+The key is that "works" flips from no to yes only once as the answer grows, which is called monotonic.
+
+**Words to know:**
+- **Search space**: the range of possible answers.
+- **Feasibility check**: a function saying whether an answer works.
+- **Monotonic**: once true, stays true as the value grows.
+- **Minimise the maximum**: find the smallest possible largest part.
+- **Greedy check**: a simple pass, like filling each day as much as allowed.
+- **Integer square root**: the largest whole number whose square is at most n.
+
 ## The pattern
 
 When the question asks for the **minimum x such that feasible(x)**, and feasibility is monotonic (if x works, every larger x works too), binary search over x instead of over array indices.

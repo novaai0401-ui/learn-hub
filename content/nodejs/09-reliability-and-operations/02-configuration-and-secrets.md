@@ -8,6 +8,22 @@ objectives:
   - Handle Kubernetes Secrets, rotation and the NEXT_PUBLIC_ trap for front ends
 ---
 
+## Explain it like I'm 10
+
+Configuration is the settings an app needs, like port numbers and database addresses. A common rule says keep them outside the code, in environment variables, and check them all when the app starts so mistakes show up straight away. Secrets, like passwords and keys, need extra care: store them in a secure place, never in front-end code, and never in logs.
+
+Think of a recipe card that says "oven temperature: see the note on the fridge". You can change the note for each kitchen. The safe combination goes in a locked drawer, not on the fridge.
+
+Example: at startup the app checks PORT is a number and DATABASE_URL exists. If either is wrong, it lists every problem and exits instead of failing later. A logger replaces the password field with "[Redacted]". And anything in a NEXT_PUBLIC_ variable is baked into the browser code, so it is never a place for a secret.
+
+**Words to know**
+- **Twelve-factor config**: storing configuration in the environment.
+- **Environment variable**: a named value provided to the process.
+- **Startup validation**: checking config when the app starts.
+- **Secret**: sensitive config like a password or API key.
+- **Kubernetes Secret / vault**: secure stores for secrets.
+- **Redaction**: hiding sensitive values in logs.
+
 ## Principles
 
 * **Config is environment, code is the same artefact everywhere** (twelve-factor). One image promoted dev → staging → prod; only env differs.

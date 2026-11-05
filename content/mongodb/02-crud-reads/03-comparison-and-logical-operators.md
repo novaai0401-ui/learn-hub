@@ -8,6 +8,24 @@ objectives:
   - Know the type-comparison surprises of $ne and $nin
 ---
 
+## Explain it like I'm 10
+
+Equality is not always enough. You also need "bigger than", "one of these", "not this", and ways to join conditions with "and", "or" and "neither".
+
+**Picture it:** at a sweet shop you say, "show me sweets that cost more than 10p and less than 50p, and are either red or green." Each part is a little rule; together they narrow the shelf.
+
+**Tiny example:** prices 5, 20 and 60. "More than 10" gives 20 and 60. "In the list 5 or 60" gives 5 and 60. A surprise: "status is not active" also returns sweets that have no status label at all, because a missing label is not "active".
+
+Another surprise: comparing a number to the text "10" matches nothing, since MongoDB compares values of the same type.
+
+**Words to know:**
+- **$gt, $gte, $lt, $lte**: greater than, greater or equal, less than, less or equal.
+- **$eq / $ne**: equal / not equal.
+- **$in / $nin**: in a list of values / not in it.
+- **$and, $or, $nor**: all true, any true, none true.
+- **$not**: flip one condition.
+- **Implicit AND**: several fields in one filter must all match.
+
 ```mongo setup
 db.employees.insertMany([
   { _id: 1, name: "Ada", dept: "eng", salary: 120, level: 3, skills: ["go", "js"], address: { city: "London", country: "UK" }, start: ISODate("2019-02-01T00:00:00Z") },

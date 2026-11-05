@@ -8,6 +8,24 @@ objectives:
   - Use the 12 L d^2 approximation and the 6N FLOPs-per-token rule
 ---
 
+## Explain it like I'm 10
+
+This lesson snaps all the pieces together into a working GPT. Token numbers go in, each becomes an embedding plus a position note, then passes up through a stack of identical blocks (attention, then MLP, each adding to the whiteboard), gets one last normalising step, and finally turns into a score for every possible next token.
+
+Think of a factory line: raw material passes through the same kind of station many times, gets a final polish, and comes out as a next-token guess.
+
+We also learn to count the model's adjustable numbers. Each block has about 12 times the width squared of them, so a model with 12 layers of width 768 has about 85 million in its blocks, plus about 39 million in the token table: around 124 million in total.
+
+Tiny example: a brand-new model with 20 possible tokens should start with a loss of about the natural log of 20, roughly 3, because it is guessing evenly. If it starts much higher, something is broken.
+
+Words to know:
+- **Decoder-only**: a model that only predicts forward, using a causal mask.
+- **Block / layer**: one attention plus one MLP, with norms and residuals.
+- **LM head**: the final step that turns numbers into a score per vocabulary token.
+- **Parameters**: the learned numbers inside the model.
+- **6N rule**: training costs about 6 times the parameter count in operations per token.
+- **Sanity check**: a quick test that the numbers look as expected before training.
+
 ## The architecture
 
 ```text

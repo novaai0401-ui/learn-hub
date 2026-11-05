@@ -8,6 +8,22 @@ objectives:
   - Map a property name to its accessor the way java.beans.Introspector does
 ---
 
+## Explain it like I'm 10
+
+A JavaBean is just a simple Java class that follows a few naming rules: it has an empty constructor and gets and sets its values through methods named getName and setName. Because the rules are predictable, JSP tags can create beans, fill them from a form, and read their values, without you writing Java code in the page.
+
+Think of a labelled pencil case: every slot has a name tag, "pens", "rulers". Anyone can put things in or take them out just by reading the tags, without knowing how the case was made. The tags are the getters and setters.
+
+Tiny example: a form sends name = "Leo" and age = "9". The tag jsp:setProperty with property="*" finds setName and setAge and calls them, turning "9" into the number 9. Then jsp:getProperty name="age" prints 9. Filling everything automatically can be risky, so you might only allow name and age.
+
+Words to know:
+- **JavaBean**: a class with a no-argument constructor and get/set methods for its properties.
+- **Property**: a named value reached through a getter and setter, like name through getName.
+- **Standard actions**: built-in JSP tags such as jsp:useBean, jsp:setProperty, jsp:getProperty and jsp:forward.
+- **Scope**: where a bean lives and how long: page, request, session or application.
+- **Introspection**: Java looking at a class to discover its getters and setters by their names.
+
+
 ## The JavaBean conventions
 
 A JavaBean is a plain class that follows naming rules so tools can discover properties

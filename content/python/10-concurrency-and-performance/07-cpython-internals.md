@@ -10,6 +10,25 @@ objectives:
   - Explain when the GIL is released and what 3.13 free-threading and the JIT change
 ---
 
+## Explain it like I'm 10
+
+CPython is the main program that runs Python. This lesson looks under the bonnet: how values are stored, counted and freed, how code becomes small instructions, how frequent instructions get faster, how dicts and lists are laid out, and when the GIL lets other threads run.
+
+Think of a library where every book has a spine sticker showing how many people are borrowing it and what kind of book it is. When nobody borrows it, it goes straight back to storage; a cleaner finds books that only reference each other. Your code becomes a list of tiny steps for a robot librarian (bytecode), and if the robot keeps fetching the same kind of book from the same shelf, it learns a shortcut for that step.
+
+Tiny example: numbers -5 to 256 are ready-made, so two 256s are one object but two 257s may not be; compare numbers with ==, never is. A list appended to 100 times reallocates far fewer than 100 times, because it keeps spare room.
+
+Words to know:
+- **PyObject**: every value's base, with a refcount and type.
+- **Reference counting**: free when nothing points to it.
+- **Generational GC**: checks new objects often, old ones rarely.
+- **Interning**: one shared copy of common strings.
+- **Code object / frame**: compiled bytecode / one running call.
+- **Evaluation loop**: runs bytecode step by step.
+- **Specializing interpreter**: swaps in faster type-specific steps.
+- **pymalloc**: CPython's small-object allocator.
+- **JIT**: compiles hot code while running; experimental.
+
 ## The object model: everything is a `PyObject`
 
 In C, every Python object starts with the same header:

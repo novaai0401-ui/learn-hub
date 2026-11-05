@@ -8,6 +8,22 @@ objectives:
   - Handle Git Bash specifics (paths, CRLF, chmod)
 ---
 
+## Explain it like I'm 10
+
+Not every computer runs the same shell or the same tools. A script that works on your Linux laptop might break on a Mac, on Windows Git Bash, or where /bin/sh is a smaller shell. Portability means writing scripts that work everywhere you need.
+
+Think of sharing a recipe with friends abroad. Some kitchens have different ovens and measuring cups. If your recipe says "use my special mixer", it fails in their kitchen. POSIX is the common set of tools everyone is promised to have.
+
+Tiny example: [[ $a == b ]] works in bash but not in dash, which is /bin/sh on Ubuntu. sed -i works one way on Linux and needs an extra argument on Mac. Windows files may end lines with an extra hidden character that breaks scripts.
+
+Words to know:
+- **POSIX**: a standard describing a common shell and tools.
+- **dash**: a small, fast shell often used as /bin/sh.
+- **Bashism**: a feature only bash has.
+- **GNU vs BSD tools**: Linux and Mac versions of commands that behave differently.
+- **Git Bash**: bash for Windows, which converts paths.
+- **CRLF**: the Windows line ending, carriage return plus line feed.
+
 ## Which shell is /bin/sh?
 
 | System | `/bin/sh` | `bash` |

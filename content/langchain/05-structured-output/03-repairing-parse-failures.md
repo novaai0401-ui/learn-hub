@@ -8,6 +8,24 @@ objectives:
   - Decide when to fail loudly versus degrade
 ---
 
+## Explain it like I'm 10
+
+Sometimes the model's answer does not fit the shape you asked for. Instead of crashing, you can try again, show the model its mistake and ask it to fix it, switch to a different model, or give back a safe default. The trick is choosing which, and keeping a record of when it happens.
+
+Think of a spelling test. If a word is wrong, the teacher can ask again, point at the error ("you missed an e") so the child corrects it, ask another child, or write "skip" and move on.
+
+Tiny example: the model returns {"age": "nine"} but age must be a number. You send back "age must be an integer, you wrote 'nine'". The second try returns {"age": 9}. If two tries fail, a backup model is used.
+
+Where the picture stops working: re-asking costs extra time and money each round, so you cap the number of tries.
+
+Words to know:
+- **Validation error**: a message saying which part of the data broke the rules.
+- **Re-ask (fixing pattern)**: sending the error back to the model to correct.
+- **with_retry**: run a step again when it fails.
+- **with_fallbacks**: if a step fails, try a backup step.
+- **Degrade gracefully**: return a safe, reduced answer instead of crashing.
+- **Fail loudly**: stop and raise an error so the problem is noticed.
+
 ## The failure modes
 
 1. Not JSON at all (prose, apologies, truncated by `max_tokens`).

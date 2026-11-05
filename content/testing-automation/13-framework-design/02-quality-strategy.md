@@ -8,6 +8,23 @@ objectives:
   - Plan a migration without a big bang
 ---
 
+## Explain it like I'm 10
+
+A quality strategy is a team's plan for keeping software good: testing earlier, watching production, deciding who owns what, and changing an existing organisation step by step. It fits on one page.
+
+It is like a school's plan for safe trips: check plans early, watch the children during the trip, name who is responsible for each group, and bring in new rules gradually instead of all at once.
+
+Tiny example: a new release goes to a small group of users first, as a canary. The old version has 0.4 percent errors and a p95 of 200 milliseconds. If the canary's errors rise by more than half a point, or its p95 goes above 240, the gate rolls it back. Otherwise it is promoted. A slow old test suite is migrated one area at a time.
+
+Words to know:
+- Quality strategy: an overall plan for software quality.
+- Shift-left: testing earlier in development.
+- Shift-right: testing and monitoring in production.
+- Ownership: who is responsible for which tests.
+- Canary: releasing to a small group first.
+- Gate: an automatic go or no-go decision.
+- Migration: moving from an old setup to a new one gradually.
+
 ## Strategy on a page
 
 For each product area: risk, chosen test levels, owner, and non-functional coverage. Shift **left** (types, lint, unit, contract in PR) and **right** (canary, feature flags, synthetic checks, RUM, error tracking). Pre-production tests cannot find everything, so reduce the blast radius and detect quickly too.

@@ -8,6 +8,22 @@ objectives:
   - Read and fix the most common ShellCheck findings
 ---
 
+## Explain it like I'm 10
+
+When a script misbehaves, you need to see what it is really doing. Bash can print each command as it runs, tell you which line failed, and a separate tool called ShellCheck can spot many bugs before you even run the script.
+
+Think of a detective. set -x is like a camera that films every step. A good PS4 labels each frame with the file name, line number and function. An ERR trap is an alarm that goes off at the scene of the problem. ShellCheck is a friend who reads your plan beforehand and says "this bit will go wrong".
+
+Tiny example: bash -x myscript.sh shows lines like + cp a b as they run. bash -n myscript.sh only checks the grammar without running anything.
+
+Words to know:
+- **set -x (xtrace)**: prints each command before it runs.
+- **PS4**: the prefix printed before each traced line.
+- **bash -n**: checks syntax only.
+- **ERR trap**: code that runs when a command fails.
+- **FUNCNAME, BASH_LINENO, caller**: tell you which function and line you are in, for stack traces.
+- **ShellCheck**: a tool that reads scripts and warns about common bugs.
+
 ## set -x
 
 `set -x` (xtrace) prints each command **after expansion**, prefixed with `PS4` (default `+ `), to stderr. It shows

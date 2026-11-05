@@ -8,6 +8,23 @@ objectives:
   - Choose stable mobile locators
 ---
 
+## Explain it like I'm 10
+
+Appium is a tool that automates mobile apps on Android and iOS for testing. Your test talks to an Appium server, which uses a driver to control a phone or emulator. Mobile tests are often flaky, so they need care.
+
+It is like a remote-controlled robot hand pressing buttons on a phone. You tell the hand "tap Login", and a translator for that type of phone turns it into the right movement.
+
+Tiny example: capabilities tell Appium "Android, this app, this device". Appium 3 wants special capability names to start with "appium:", so "automationName" becomes "appium:automationName". The test taps the button with accessibility id "login" and checks the next screen.
+
+Words to know:
+- Appium: an open-source tool for mobile app automation.
+- Driver: a plugin that controls one platform, like Android.
+- Emulator or simulator: a pretend phone running on a computer.
+- Capabilities: settings describing the device and app.
+- WebDriver: the standard protocol Appium speaks.
+- Accessibility id: a stable label for finding elements.
+- Flakiness: tests that fail at random.
+
 ## Architecture
 
 Appium is a server speaking the W3C WebDriver protocol. A test client sends commands, and a **driver** translates them for the platform: **UiAutomator2** for Android, **XCUITest** for iOS. Language-neutral, and no app changes needed.

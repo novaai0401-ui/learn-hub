@@ -7,6 +7,21 @@ objectives:
   - Map symptoms to root causes covered across the track
 ---
 
+## Explain it like I'm 10
+
+Interviewers describe production problems and want to hear how you investigate. This lesson covers sudden slow spikes, memory growing until the container is killed, errors during deployments, a service hanging after many requests to a partner, crashes without stack traces, and a login endpoint overwhelmed by traffic, each with questions to ask, guesses to test and the fix.
+
+Think of a car mechanic. They ask when the noise happens, check the likely parts one by one, and only then replace something.
+
+Example: "502s during every deployment." Hypothesis: pods are killed while still receiving traffic. Fix: handle SIGTERM gracefully, add a short delay before closing, and set keep-alive timeouts correctly.
+
+**Words to know**
+- **p99 latency**: the time 99 percent of requests finish within.
+- **OOMKilled**: a container stopped for exceeding its memory limit.
+- **Hypothesis**: a testable guess about the cause.
+- **Connection pool exhaustion**: all pooled connections in use, so new requests wait.
+- **Triage**: deciding what to check first.
+
 Senior interviews are mostly "here is a symptom, what do you do?". A strong answer: clarify the symptom, say **what data you would look at**, give the **ranked hypotheses**, explain how to **confirm** one, then the fix and the **prevention**.
 
 ## Scenario 1: p99 latency spikes every few minutes

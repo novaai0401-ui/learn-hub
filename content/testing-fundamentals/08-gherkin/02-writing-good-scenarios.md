@@ -8,6 +8,22 @@ objectives:
   - Apply BRIEF
 ---
 
+## Explain it like I'm 10
+
+A good scenario describes what the user wants, not every click. It covers one behaviour, uses each keyword for its own job, and stays short. The BRIEF principles sum this up.
+
+It is like giving directions. Bad: "turn left, walk 40 steps, push the green door, climb 12 stairs". Good: "go to the library on the first floor". The first breaks whenever a door moves; the second still makes sense.
+
+Tiny example: bad, "Given I type sam into the box with id u1 and click button b7". Good, "Given Sam is logged in". Bad scenarios check five things; good ones check one, like "Then Sam sees the cart total of 20".
+
+Words to know:
+- Imperative style: describing each step and click.
+- Declarative style: describing the intent and outcome.
+- One behaviour: each scenario checks a single rule.
+- BRIEF: business language, real data, intention revealing, essential, focused, and brief.
+- Rewrite: improving a scenario without changing its meaning.
+- Incidental detail: information that does not matter to the rule.
+
 ## Imperative versus declarative
 
 ```gherkin

@@ -8,6 +8,21 @@ objectives:
   - Explain short-term memory in LangGraph terms
 ---
 
+## Explain it like I'm 10
+
+A thread is one ongoing conversation. Each thread has its own saved state, so the app remembers what you said earlier in that chat, but not what someone else said in theirs.
+
+Picture a notebook shelf at a tutoring center. Each student has their own labeled notebook. When Leo comes back, the tutor opens Leo's notebook and continues where they stopped. Priya's notebook is separate.
+
+Example: thread `leo-1` stores "my dog is Max". Asking "what is my dog's name?" in `leo-1` gives Max. Asking in thread `priya-1` gives no idea.
+
+Words to know:
+- **Thread**: one conversation with its own chain of saves.
+- **Thread id**: the label passed in config to pick the thread.
+- **Short-term memory**: what the app remembers within a single thread.
+- **Checkpointer**: what stores each thread's saves.
+- **Delete thread**: removing all saved data for one conversation.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

@@ -8,6 +8,22 @@ objectives:
   - Explain the opaque-cursor rules
 ---
 
+## Explain it like I'm 10
+
+When a list is very long, like 10,000 tools or files, the server sends it in pages. Each page ends with a bookmark called a **cursor**. To get the next page, the client hands the bookmark back. When there is no bookmark, you have reached the end.
+
+Think of reading a giant book in a library that only lets you borrow one chapter at a time. The librarian gives you a slip that says where to continue. You do not need to understand the slip; you just give it back.
+
+Tiny example: the client asks for the tool list. The server returns tools 1 to 50 and cursor "abc." The client asks again with "abc" and gets tools 51 to 100 and cursor "def." The third call returns tools 101 to 120 and no cursor, so it stops.
+
+Words to know:
+- **Pagination**: splitting a big result into pages.
+- **Cursor**: an opaque bookmark pointing at the next page.
+- **Opaque**: the client must not read, change or build it; only pass it back.
+- **nextCursor**: the field holding the cursor for the following page.
+- **Page size**: how many items per page, chosen by the server.
+- **Keyset**: a cursor style based on the last item seen, so inserts do not shift pages.
+
 ## The rules
 
 Paginated methods: `tools/list`, `resources/list`, `resources/templates/list`, `prompts/list`.

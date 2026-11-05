@@ -8,6 +8,22 @@ objectives:
   - Cast explicitly and understand integer division
 ---
 
+## Explain it like I'm 10
+
+CASE lets a query make choices: "if this, show that". Expressions do small sums and text changes inside a query, and casts turn one type into another, like text into a number.
+
+Think of a teacher putting stickers on homework: over 90 gets a gold star, over 70 gets silver, everyone else gets a smiley. That rule, applied row by row, is CASE.
+
+Tiny example: orders of 20, 150 and 600 coins get labels "small", "medium" and "large". Next, 7 divided by 2 gives 3 in Postgres when both are whole numbers, because whole-number division throws away the remainder. Casting one side to numeric first gives 3.5.
+
+**Words to know**
+- **CASE**: an if-then-else that produces a value inside a query.
+- **Expression**: anything that works out to a value, like price times 2.
+- **Cast**: converting a value to another type, written with :: in Postgres.
+- **Integer division**: dividing two whole numbers, which drops the fraction.
+- **Conditional aggregation**: adding up only the rows that match a condition, side by side in one query.
+- **String functions**: built-in helpers for text, like upper, length or trimming spaces.
+
 ## CASE is an expression, not a statement
 
 It returns a value anywhere an expression is allowed: in SELECT, WHERE, ORDER BY, even inside

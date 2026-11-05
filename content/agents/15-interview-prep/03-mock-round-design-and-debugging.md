@@ -8,6 +8,22 @@ objectives:
   - Reproduce, diagnose and fix looping and wrong-tool bugs
 ---
 
+## Explain it like I'm 10
+
+This lesson is a pretend interview. A strict interviewer asks about the agent loop and keeps pushing with follow-ups. Then you design a full customer-support agent step by step. Finally you fix two broken agents: one that never stops and one that picks the wrong tool.
+
+It is like a driving test with three parts. First the examiner quizzes you on the rules. Then you plan a whole route. Then they show you two cars with faults, and you find out why one will not stop and why the other keeps turning the wrong way.
+
+Tiny example: an agent loops forever because the harness hides the tool's error and returns an empty result, so the model never learns why and keeps retrying. Returning a clear error fixes it. The wrong-tool agent had one tool described only as "Gets data"; clearer descriptions fix it.
+
+Words to know:
+- Mock interview: a practice interview that copies the real thing.
+- Grill: asking hard follow-up questions one after another.
+- System design: planning the parts of a whole system and how they connect.
+- Debugging: finding and fixing why something goes wrong.
+- Reproduce: making a bug happen on purpose so you can study it.
+- Tool description: the text telling the model what a tool is for.
+
 ## Grill-me round: "Tell me about the agent loop"
 
 Answer each before reading the model answer. The interviewer keeps digging.

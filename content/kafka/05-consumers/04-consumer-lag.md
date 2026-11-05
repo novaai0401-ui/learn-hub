@@ -8,6 +8,22 @@ objectives:
   - Recognise lag patterns and their usual causes
 ---
 
+## Explain it like I'm 10
+
+Consumer lag is how far behind a consumer group is: the gap between the newest record in a partition and where the group has read to. Watching lag tells you whether your readers are keeping up.
+
+Think of a conveyor belt of sushi plates. The kitchen puts plates on, a diner takes them off. Lag is the number of plates waiting on the belt. If the diner eats slower than the kitchen cooks, the pile grows. If the diner has stopped eating entirely, the pile grows and nothing comes off at all: stuck, not just slow.
+
+Tiny example: log end offset 1,200, committed offset 1,000: lag is 200 records. Producers add 50 per second, the consumer handles 70 per second, so it gains 20 per second and catches up in about 10 seconds.
+
+Words to know:
+- **Lag (in offsets)**: log end offset minus committed offset.
+- **Lag (in time)**: how old the oldest unread record is.
+- **Log end offset**: the next offset to be written.
+- **Slow consumer**: lag grows but commits still move.
+- **Stuck consumer**: commits stop moving entirely.
+- **Catch-up time**: lag divided by (consume rate minus produce rate).
+
 ## Definitions
 
 * **Offset lag** per partition = log-end offset (strictly, the high watermark the consumer can see; for `read_committed`, the LSO) − committed offset.

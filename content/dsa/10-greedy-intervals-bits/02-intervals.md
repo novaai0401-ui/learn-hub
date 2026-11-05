@@ -8,6 +8,23 @@ objectives:
   - Count the rooms needed with a sweep line or a min-heap of end times
 ---
 
+## Explain it like I'm 10
+
+Interval problems are about ranges with a start and end, like meetings. The trick is usually to sort them, either by start or by end, then sweep through once.
+
+**Picture it:** a timetable of club meetings. To merge overlapping ones, sort by start time and join any meeting that starts before the previous one ends. To fit the most meetings in one room, keep choosing the one that finishes earliest, leaving the most time for the rest. To count how many rooms you need, walk through time adding one at each start and removing one at each end.
+
+**Tiny example:** meetings [1, 3], [2, 6], [8, 10]. Merged: [1, 6], [8, 10]. Rooms needed: at time 2, two meetings overlap, so 2 rooms.
+
+**Words to know:**
+- **Interval**: a range with a start and end.
+- **Overlap**: two intervals sharing some time.
+- **Merge intervals**: combine overlapping ranges.
+- **Interval scheduling**: pick the most non-overlapping intervals, by earliest end.
+- **Sweep line**: process start and end events in time order.
+- **Meeting rooms**: the minimum rooms for all meetings, the maximum overlap.
+- **Intersection**: the ranges two lists have in common.
+
 ## Two sort orders
 
 | Goal | Sort by | Why |

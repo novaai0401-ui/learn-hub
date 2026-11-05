@@ -8,6 +8,23 @@ objectives:
   - Apply the `object:id:field` naming convention and know why it matters for Cluster
 ---
 
+## Explain it like I'm 10
+
+Everything in Redis is stored under a name called a key. All keys live in one big flat list, with no folders. This lesson covers checking, deleting, renaming and finding keys safely.
+
+Think of a wall of lockers, each with a name tag. There are no rooms or hallways, just one long wall. People make it tidy by writing names like "user:7:profile", using colons as if they were folders.
+
+Tiny example: you store "user:1:name" and "user:2:name". EXISTS user:1:name says 1 (yes). DEL removes it right away; UNLINK removes the tag at once and clears the locker in the background, which helps for huge values. Asking KEYS for every name on a wall of a million lockers makes everyone wait; SCAN looks a few lockers at a time.
+
+**Words to know**
+- **Key**: the name under which a value is stored.
+- **Key space**: all the keys in a Redis database.
+- **Binary-safe**: keys and values can contain any bytes, not just letters.
+- **EXISTS / TYPE**: check if a key is there, and what kind of value it holds.
+- **DEL vs UNLINK**: delete now, or delete with the memory freed in the background.
+- **RENAME**: give a key a new name.
+- **KEYS vs SCAN**: list all matches at once (blocking), or step through them in small batches.
+
 ## Keys are flat strings
 
 Redis has **no namespaces, schemas or tables**. There are up to 16 numbered logical databases

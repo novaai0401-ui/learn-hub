@@ -9,6 +9,24 @@ objectives:
   - Snapshot, restore and clone volumes, and say what consistency you get
 ---
 
+## Explain it like I'm 10
+
+CSI is the standard way storage vendors plug their disks into Kubernetes. This lesson follows a disk's full journey, from request to being mounted in a container, and covers growing disks, changing their performance class, and taking snapshots and clones.
+
+Think of ordering a desk for a new classroom. The order form goes to the supplier (provisioner), the desk is delivered to the right building (attach), carried into the room and set up (mount), and the pupil can finally use it. A snapshot is a photo of everything on the desk at one moment, from which you can set up an identical desk later.
+
+Tiny example: a PVC triggers the external-provisioner to call the driver's CreateVolume. When the Pod lands on node-3, the attacher attaches the disk and the kubelet mounts it. A VolumeSnapshot of that PVC can be restored into a new PVC. The snapshot is crash-consistent: like pulling the plug, so an app may need to recover its files.
+
+Words to know:
+- **CSI driver**: the vendor's storage plug-in.
+- **Controller / node plug-in**: creates and attaches disks / mounts them on the node.
+- **Sidecars (external-provisioner, attacher, resizer, snapshotter)**: helpers that call the driver.
+- **Attach / mount**: connect the disk to the node / make it visible in the container.
+- **Volume expansion**: growing a disk.
+- **VolumeAttributesClass**: changing performance settings like IOPS.
+- **VolumeSnapshot / clone**: a point-in-time copy / a new volume copied from an existing one.
+- **Crash-consistent**: as if power was cut, not application-consistent.
+
 ## CSI architecture
 
 The [previous lesson](/learn/kubernetes/06-config-and-storage/02-volumes-pv-pvc) covered PV, PVC and StorageClass.

@@ -8,6 +8,22 @@ objectives:
   - Trace a function or range over time with log -L
 ---
 
+## Explain it like I'm 10
+
+Blame shows, for each line of a file, which commit last changed it, who made it and when. It is for understanding why code is the way it is, not for pointing fingers.
+
+Think of a shared class poster where each sticker has a tiny name tag and date. If you wonder "why is this sticker here?", you read its tag and ask that person, or read the note they left.
+
+Tiny example: line 12 of price.js says "discount = 0.1". "git blame -L 10,15 price.js" shows that commit 9ab3 by Raj changed it in March, with the message "reduce discount after audit". Now you know why.
+
+Words to know:
+- **Blame**: show the last commit that touched each line.
+- **-L**: look only at a range of lines or a function.
+- **-w**: ignore whitespace-only changes.
+- **-M / -C**: follow lines moved inside a file / copied from other files.
+- **.git-blame-ignore-revs**: a list of formatting-only commits to skip over.
+- **log -L**: show the full change history of a range of lines or a function.
+
 ## blame
 
 `git blame file` annotates each line with the last commit that changed it. It answers "which commit, which PR,

@@ -9,6 +9,22 @@ objectives:
   - Size, scale and upgrade delegates for many teams and clusters
 ---
 
+## Explain it like I'm 10
+
+This lesson digs into how Harness deploys to Kubernetes and OpenShift: two ways of handling Helm charts, the kinds of manifests supported, how its canary works step by step, how settings are overridden, and running many delegates.
+
+Think of delivering furniture. One way, the company unpacks the flat-pack kit and assembles each piece themselves (Harness renders Helm and applies it). The other, the kit's own instruction robot does it (native Helm). Overrides are like sticky notes changing colour or size, where the most specific note wins.
+
+Tiny example: service "shop" says replicas 2. The prod environment override says 4. A service-specific override for prod says 6. Overrides V2 picks 6, the most specific one. A Harness-managed canary creates a separate "shop-canary" deployment, verifies it, then deletes it before the primary rolls.
+
+Words to know:
+- **Kubernetes deployment type**: Harness renders manifests and applies them.
+- **Native Helm**: Harness runs Helm itself, keeping Helm release history.
+- **Manifest types**: plain K8s YAML, Helm, Kustomize, OpenShift templates.
+- **Overrides V2**: layered setting overrides by environment, service and infrastructure.
+- **Canary deployment object**: a temporary separate deployment for canary pods.
+- **Delegate at scale**: many delegates with selectors and auto-upgrade.
+
 ## Two ways to deploy a Helm chart
 
 A Harness service has a **deployment type**. For Kubernetes targets the two that matter are `Kubernetes` and `NativeHelm`. Both can take a Helm chart, which is the source of most confusion.

@@ -8,6 +8,21 @@ objectives:
   - Format numbers, currencies, dates and plurals with Intl
 ---
 
+## Explain it like I'm 10
+
+Normal JavaScript numbers lose exactness once whole numbers get huge, and they make small errors with fractions. BigInt is a separate kind of number for exact whole numbers of any size. For money, the safe habit is to count in the smallest unit, like cents. Intl is the built-in tool for showing numbers, prices and dates the way people in each country expect.
+
+Think of a calculator with a limited screen. Past a certain length it starts guessing the last digits. BigInt is a calculator with an endless paper roll.
+
+Example: split a $10 bill (1000 cents) between 3 friends: 334, 333 and 333 cents, which add back up to exactly 1000, so nothing is lost. Intl's US-dollar formatter then shows 1234.5 as "$1,234.50".
+
+**Words to know**
+- **Safe integer**: a whole number small enough to be stored exactly (up to 2^53 minus 1).
+- **BigInt**: an exact whole-number type written with an n, like 10n; it cannot mix directly with normal numbers.
+- **Minor units**: the smallest money unit, like cents or paise.
+- **Intl**: built-in formatting for numbers, currencies, dates and plurals by locale.
+- **Locale**: a language and region setting, like en-US.
+
 ## Beyond 2^53
 
 `Number` is an IEEE-754 double: integers are exact only up to `Number.MAX_SAFE_INTEGER` (2^53 − 1). Above that, distinct integers collide. This bites with 64-bit IDs from APIs (Twitter's snowflake IDs are why APIs send `id_str`).

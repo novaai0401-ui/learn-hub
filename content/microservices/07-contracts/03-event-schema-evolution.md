@@ -8,6 +8,23 @@ objectives:
   - Describe an event envelope
 ---
 
+## Explain it like I'm 10
+
+Events are harder to change than APIs because they are stored, replayed and read by consumers you may not know. A schema registry enforces compatibility rules, and the order in which you deploy producers and consumers matters.
+
+Think of a school newsletter that is kept in an archive for years. New readers may read old issues, and old subscribers may receive new issues. If you change the layout, both old and new readers must still understand every issue.
+
+Tiny example: the OrderPlaced schema is registered with "backward" compatibility. Adding an optional field with a default passes. Adding a new field with no default is rejected, because old events do not have it. With backward compatibility you deploy consumers first, then producers. CloudEvents adds a standard envelope with id, source, type and spec version (plus optional time) around the data.
+
+Words to know:
+- **Event schema**: the structure of an event's data.
+- **Schema registry**: a service storing schemas and checking compatibility.
+- **Compatibility mode**: backward, forward or full rules for changes.
+- **Deployment order**: which side to release first for a change.
+- **CloudEvents**: a standard envelope format for events.
+- **AsyncAPI**: a specification for documenting event-driven APIs.
+- **Envelope**: metadata wrapped around the event data.
+
 ## Why events are harder than APIs
 
 A log retains old messages, so consumers may read data written years ago, and producers do not know their consumers. Confluent Schema Registry enforces rules per subject; the default is `BACKWARD`.

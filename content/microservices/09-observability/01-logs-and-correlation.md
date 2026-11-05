@@ -8,6 +8,24 @@ objectives:
   - Know what must never be logged
 ---
 
+## Explain it like I'm 10
+
+Logs are records of what happened in each service. When one user request passes through many services, a shared correlation ID lets you find every log line for that request, even across message queues.
+
+Think of a parcel's tracking number. Every depot that handles it writes a line in its book with the same number. Later, you search all the books for that number and see the whole journey.
+
+Tiny example: a log line in JSON: {"time":"09:30:01","level":"error","service":"payments","trace_id":"abc123","msg":"card declined"}. The trace_id came in from the Orders service in a header and goes out in the next call and in the message's headers. Searching abc123 shows all five services' lines in order.
+
+A senior log policy says what to log, at which level, and what never to log, such as passwords.
+
+Words to know:
+- **Log**: a timestamped record of an event.
+- **Structured log**: a log line in a fixed format like JSON.
+- **Correlation ID / trace ID**: an ID shared across all records of one request.
+- **Propagation**: passing the ID along in headers and messages.
+- **Log level**: severity such as debug, info, warn or error.
+- **Three signals**: logs, metrics and traces.
+
 ## Three signals
 
 Logs say what happened, metrics say how much, traces say where. Unified by IDs.

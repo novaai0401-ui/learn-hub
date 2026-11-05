@@ -8,6 +8,23 @@ objectives:
   - Prefer copy constructors or copy factories, and know where clone is still fine (arrays)
 ---
 
+## Explain it like I'm 10
+
+Sometimes you want a copy of an object. There are two kinds. A shallow copy copies the top layer but still shares the inner parts. A deep copy copies the inner parts too, so the two are fully separate.
+
+Imagine photocopying a page that says "the team list is on the fridge". The copy also says "the list is on the fridge": both point to the same list. If someone adds a name to that list, both pages now lead to the longer list. That is shallow copying. A deep copy would also write out a brand-new team list for the copy.
+
+Example: team A has members [ana]. You clone it into team B and add bo to B. Because the copy was shallow, team A now shows [ana, bo] too.
+
+Java has a built-in clone method, but it is awkward and easy to get wrong. Most people write a copy constructor instead: "make a new team from this team", choosing exactly what to duplicate. Cloning plain arrays is still fine, though a grid's rows are still shared.
+
+Words to know:
+- **clone**: Java's built-in copy method for objects.
+- **Cloneable**: a marker that says an object allows clone.
+- **Shallow copy**: copies references, so inner objects are shared.
+- **Deep copy**: duplicates inner changeable objects too.
+- **Copy constructor**: a constructor that builds a new object from an existing one.
+
 ## How clone works
 
 `Object.clone()` is `protected` and **native**: it allocates a new object of the same runtime class

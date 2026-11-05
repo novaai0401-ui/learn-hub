@@ -8,6 +8,22 @@ objectives:
   - Use next(value), return(), yield* and for await
 ---
 
+## Explain it like I'm 10
+
+A generator is a function that can pause in the middle, hand back a value, and later continue right where it stopped. That makes it easy to produce a long, or even endless, series of values one at a time, only when someone asks.
+
+Think of reading a bedtime story in chapters. You read one chapter (yield), put a bookmark in, and stop. Tomorrow night you open at the bookmark and read the next one.
+
+Example: a counting generator yields 1, then pauses; ask again and it yields 2, then 3, forever. You can take just the first five without ever making an endless list.
+
+**Words to know**
+- **Generator function (function*)**: a function that returns a pausable generator object.
+- **yield**: pause and hand out a value; it can also receive a value back on resume.
+- **next()**: resume the generator until the next yield.
+- **Lazy**: values are produced only when needed.
+- **yield***: hand control to another generator or iterable until it finishes.
+- **Async generator**: a generator that can wait for promises, read with for await.
+
 ## Pausable functions
 
 Calling a `function*` runs nothing; it returns a generator object (an iterator *and* iterable). Each `next()` runs until the next `yield`.

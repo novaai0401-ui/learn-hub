@@ -8,6 +8,21 @@ objectives:
   - Avoid the "0 is a valid value" bug with ??
 ---
 
+## Explain it like I'm 10
+
+When JavaScript needs a yes or no, it can treat any value as one. A handful of "empty-ish" values count as no; everything else counts as yes. The words "and", "or" and "or-else-if-missing" then pick one of two values instead of just saying yes or no.
+
+Imagine a lunch line. "Or" means: take the first tray that has food on it. "And" means: only keep going if this tray has food, then take the next. "If missing" means: take the first tray unless it was never handed out at all.
+
+Example: a player's score is 0. "score or 10" gives 10, because 0 counts as empty. "score if-missing 10" (written ??) keeps the 0, because 0 is a real score, not a missing one.
+
+**Words to know**
+- **Truthy / falsy**: values that act like yes or no in a condition; there are exactly eight falsy values.
+- **Short-circuiting**: stopping early once the answer is known, without looking at the rest.
+- **&& and ||**: "and" and "or"; they return one of the actual values, not just true or false.
+- **?? (nullish coalescing)**: "use the right side only if the left is null or undefined".
+- **Logical assignment**: shorthand like ||= that assigns only when the condition holds.
+
 ## Exactly eight falsy values
 
 `false`, `0`, `-0`, `0n`, `""`, `null`, `undefined`, `NaN`. **Everything else is truthy** — including `"0"`, `"false"`, `[]`, `{}`, `function(){}`, `new Boolean(false)`, `-1`, `Infinity`.

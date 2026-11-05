@@ -7,6 +7,22 @@ objectives:
   - Show how they nest
 ---
 
+## Explain it like I'm 10
+
+TDD, BDD and ATDD are related ways of letting tests or examples lead development. TDD works at the code level for developers. BDD focuses on shared understanding of behaviour with the whole team. ATDD writes acceptance tests with the customer before building. They fit inside each other.
+
+It is like a building project. ATDD is the owner and builder agreeing "the house passes if it has three bedrooms and stays dry". BDD is everyone discussing examples in plain words. TDD is each builder checking every brick as they lay it.
+
+Tiny example: the acceptance test "a member gets 10 percent off" is agreed with the business. Developers then use TDD to write small tests for the discount function inside it.
+
+Words to know:
+- TDD: test-driven development, tests before code at the code level.
+- BDD: behaviour-driven development, shared examples of behaviour.
+- ATDD: acceptance test-driven development, acceptance tests agreed before building.
+- Acceptance test: a test of whether a feature meets the customer's need.
+- Specification by example: describing requirements with concrete examples.
+- Audience: who reads and uses the tests.
+
 ## The comparison
 
 | | TDD | ATDD | BDD |

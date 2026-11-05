@@ -8,6 +8,22 @@ objectives:
   - Compare batch fetching with join fetch
 ---
 
+## Explain it like I'm 10
+
+Another N+1 fix: instead of loading each item's children one at a time, Hibernate loads them for many items at once with an IN list, or with one subquery.
+
+Think of collecting library books for a class. Instead of fetching each child's book separately (30 trips), you carry a list of 10 names at a time (3 trips). Or you say "fetch the books for everyone in this class" in one trip.
+
+Tiny example: 30 authors, batch size 10. Loading their books takes 1 query for authors plus 3 queries, each with where author_id in (10 ids). With SUBSELECT, Hibernate runs 1 query for books where author_id in (the original authors query): 2 queries total.
+
+**Words to know**
+- **@BatchSize**: loads lazy associations for several owners in one query.
+- **default_batch_fetch_size**: a global batch setting.
+- **IN list**: a SQL condition matching any id in a list.
+- **FetchMode.SUBSELECT**: loads children for all owners using the original query as a subquery.
+- **Subquery**: a query inside another query.
+- **Trade-off**: batch is more predictable; subselect loads everything the first query found.
+
 ## The idea
 
 When the first lazy proxy or collection is touched, Hibernate looks at the other **uninitialized** ones of the same role

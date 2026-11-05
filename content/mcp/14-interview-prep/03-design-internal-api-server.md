@@ -8,6 +8,22 @@ objectives:
   - Prototype the tool layer and evaluate it with scripted tasks
 ---
 
+## Explain it like I'm 10
+
+In a design interview, you are asked to plan a system out loud. Here the task is: build an MCP server so AI apps can safely use a company's internal HR, ticketing and deployment tools. You clarify what is needed, pick a shape, design the tools, list the risks, and show how you would test it.
+
+Think of planning a school fair. First you ask questions: how many people, what budget? Then you decide the layout, pick the stalls, think about what could go wrong (rain, lost kids), and do a practice run.
+
+Tiny example: instead of one tool per ticket API endpoint, you offer about 5 task-shaped tools like "search_tickets" and "create_ticket." Staff sign in through company login, so each person's own permissions apply. Writes need human approval, and deploys also ask the user to confirm the environment. Then you run 10 scripted tasks and count how many the AI completes correctly.
+
+Words to know:
+- **System design**: planning the parts of a system and how they fit together.
+- **Clarifying questions**: questions asked first to pin down requirements.
+- **Prototype**: a small working version to test ideas.
+- **Evaluation harness**: code that runs test tasks and scores the results.
+- **Mitigation**: a step that reduces a risk.
+- **SSO**: single sign-on, one company login for many systems.
+
 ## The prompt
 
 "We have ~40 internal REST services (HR, ticketing, deployments, docs). Engineers use Claude Code and VS

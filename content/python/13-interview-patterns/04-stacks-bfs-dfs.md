@@ -8,6 +8,24 @@ objectives:
   - Run BFS/DFS on adjacency lists and grids, and topologically sort a DAG
 ---
 
+## Explain it like I'm 10
+
+Stacks take from the top (last in, first out); queues serve the front (first in, first out). With them you can match brackets, find the next bigger number, and explore maps and networks: breadth-first search spreads level by level, depth-first follows one path as deep as it goes.
+
+Think of a pile of plates: you take the top one. Think of the ice-cream van queue: first come, first served. BFS in a maze is ripples spreading one ring at a time, so the first time you reach the exit is by a shortest route. DFS is walking one corridor to its end before trying another.
+
+Tiny example: "{[()]}" is balanced because each closer matches the last opener; "([)]" is not. For 2, 1, 2, 4, 3 the next bigger numbers are 4, 2, 4, -1, -1. From A to F, BFS finds A, B, D, F. Ordering by dependencies puts utils before lib, before app, before tests.
+
+Words to know:
+- **Stack / queue**: last in first out (a list) / first in first out (a deque).
+- **Monotonic stack**: kept in increasing or decreasing order.
+- **Graph**: nodes joined by edges.
+- **Adjacency list**: each node's neighbours.
+- **BFS / DFS**: level by level / one path fully first.
+- **Visited set**: nodes already reached.
+- **Topological sort**: each task after what it depends on.
+- **DAG**: directed links, no cycles.
+
 ## Stacks: matching and monotonic
 
 ```python run

@@ -8,6 +8,22 @@ objectives:
   - Use frames for running totals and LAG/LEAD for period-over-period deltas
 ---
 
+## Explain it like I'm 10
+
+Window functions calculate across a group of related rows but, unlike GROUP BY, keep every row. You can rank rows, number them, keep a running total, or look at the previous or next row. PARTITION BY says which rows belong together and ORDER BY says their order.
+
+Think of a race results board. Every runner keeps their own line, but each line also shows their position in their age group and how far behind the runner ahead they were.
+
+Example: scores 90, 90, 80. ROW_NUMBER gives 1, 2, 3. RANK gives 1, 1, 3. DENSE_RANK gives 1, 1, 2. SUM(amount) OVER (ORDER BY day) gives a running total.
+
+**Words to know**
+- **Window function**: a function computed over a set of rows related to the current row.
+- **OVER**: the clause defining the window.
+- **PARTITION BY**: splits rows into groups for the window.
+- **ROW_NUMBER / RANK / DENSE_RANK**: numbering with different tie rules.
+- **Frame**: which rows around the current one are included, like ROWS BETWEEN.
+- **LAG / LEAD**: values from the previous / next row.
+
 ## Aggregates that keep the rows
 
 `GROUP BY` collapses rows; a window function computes over a set of related rows and keeps

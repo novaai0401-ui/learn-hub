@@ -8,6 +8,22 @@ objectives:
   - Know the version differences in when exit code runs
 ---
 
+## Explain it like I'm 10
+
+Some dependencies need to clean up after themselves, like closing a database session. A dependency with yield does setup, hands over the value, waits for the endpoint to finish, then runs the cleanup.
+
+Think of borrowing a library book. The librarian gives it to you (setup), you read it (your endpoint), and you must give it back (cleanup), even if you spilled juice on it. If you did spill juice, you must tell the librarian rather than hide it.
+
+Tiny example: get_db opens a session, yields it, then commits if all went well or rolls back if an error happened. If your cleanup code catches an error, it must raise it again, or FastAPI would think everything was fine. When exactly the cleanup runs (before or after the response is sent) has changed between FastAPI versions, so never let a background task use the request's session.
+
+**Words to know**
+- **yield dependency**: a dependency function that uses yield for setup and teardown.
+- **Setup / teardown**: work before using a resource, and cleanup after.
+- **Commit / rollback**: save database changes, or undo them.
+- **Re-raise**: throw an error again after handling part of it.
+- **Teardown order**: cleanups run in the reverse order of setup.
+- **Context manager**: a Python construct for setup and cleanup.
+
 ## The shape
 
 ```python

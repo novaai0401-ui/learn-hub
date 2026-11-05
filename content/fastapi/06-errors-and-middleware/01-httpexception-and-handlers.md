@@ -8,6 +8,22 @@ objectives:
   - Handle unexpected errors without leaking internals
 ---
 
+## Explain it like I'm 10
+
+When something goes wrong, you want to send the client a clear error with the right status code. HTTPException does that. Exception handlers let you turn your own error types into HTTP replies in one place.
+
+Think of a shop with a customer service desk. Instead of every shelf stacker explaining refunds differently, all problems go to the desk, which has a rule for each one: "out of stock" means "sorry, try next week".
+
+Tiny example: raise HTTPException(404, "Item not found"). Your bank code raises InsufficientFunds or NotFound, which are domain errors, and one handler for their parent class DomainError turns each into the right status code (422 or 404) with the same error shape. An unexpected crash becomes a plain 500 with no internal details, while the full error is logged privately.
+
+**Words to know**
+- **HTTPException**: an error that FastAPI turns into an HTTP response.
+- **Status code**: a number describing the result, like 404 or 500.
+- **Exception handler**: a function that converts an error type into a response.
+- **Domain error**: an error from your business rules, not from HTTP.
+- **Starlette HTTPException**: the lower-level version FastAPI's builds on; handlers should register for it to catch both.
+- **500**: an unexpected server error.
+
 ## `HTTPException`
 
 ```python run

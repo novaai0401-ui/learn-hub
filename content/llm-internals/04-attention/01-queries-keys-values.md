@@ -8,6 +8,25 @@ objectives:
   - Explain the roles of Q, K and V and the shapes involved
 ---
 
+## Explain it like I'm 10
+
+Attention is how each word gathers useful information from earlier words. The simplest version just averages all earlier words. The smart version lets each word decide which earlier words matter most.
+
+Imagine a classroom where every student holds three things. A **question** card: "what am I looking for?" A **name tag**: "here is what I am about." And a **notebook** of useful facts. A student compares their question with everyone's name tag. The better the match, the more of that notebook they copy and mix into their own.
+
+Tiny example: the word "it" in "the cat drank because it was thirsty" might match the name tag of "cat" strongly, so it copies mostly from "cat"'s notebook. Weights like 0.7 for "cat" and 0.3 spread over the rest always add up to 1.
+
+Rule: a word may only look at words before it, never peek ahead. That is the causal mask.
+
+Words to know:
+- **Query (Q)**: the question a token asks.
+- **Key (K)**: the label a token shows so others can find it.
+- **Value (V)**: the information a token passes on when someone attends to it.
+- **Dot product**: multiply two lists number by number and add up; a big result means a good match.
+- **Softmax**: turns match scores into weights that add up to 1.
+- **Causal mask**: hides future tokens so each token sees only the past.
+- **Self-attention / cross-attention**: Q, K and V from the same text, versus Q from one text and K, V from another.
+
 ## Step 1: let each token see the past by averaging
 
 The simplest way for position t to use context is to average the vectors at positions 0..t. With a

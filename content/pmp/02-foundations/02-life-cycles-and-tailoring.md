@@ -8,6 +8,21 @@ objectives:
   - Explain tailoring
 ---
 
+## Explain it like I'm 10
+
+A life cycle is the series of phases a project goes through. Predictive plans everything up front; adaptive, or agile, delivers in short cycles and adjusts; hybrid mixes both. Tailoring means choosing the right approach and level of process for each project.
+
+Think of building a treehouse. If you have exact plans and nothing will change, follow them start to finish. If you are not sure what your friends want, build one platform, ask them, then add more.
+
+Tiny example: a bridge has fixed requirements and high safety rules, so predictive suits it. A new phone app with unclear user needs suits adaptive. A project with fixed hardware but evolving software suits hybrid.
+
+Words to know:
+- **Predictive (waterfall)**: plan the whole thing early, then execute.
+- **Adaptive (agile)**: plan and deliver in small, repeated cycles.
+- **Iterative and incremental**: improving in rounds and delivering in pieces.
+- **Hybrid**: combining predictive and adaptive parts.
+- **Tailoring**: adjusting the approach to fit the project.
+
 ## The spectrum
 
 | Life cycle | Requirements | Delivery | Change |

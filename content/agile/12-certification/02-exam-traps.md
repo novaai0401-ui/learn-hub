@@ -6,6 +6,20 @@ objectives:
   - Answer tricky Guide questions precisely
 ---
 
+## Explain it like I'm 10
+
+Scrum exams use tricky wording to check that you know the Scrum Guide exactly, not just how your company does things. Common traps include who decides what, which events are required, and the exact words the guide uses.
+
+Think of a quiz question: "Who decides the order of the backlog: the team, the boss, or the Product Owner?" Many workplaces let a manager decide, but the rule book says Product Owner.
+
+Tiny example: "The Daily Scrum is for the Scrum Master to get status." False. It is for the Developers to inspect progress toward the Sprint Goal, and the Scrum Master does not even have to attend.
+
+Words to know:
+- **Exam trap**: a question designed to catch common misunderstandings.
+- **"Must" versus "should"**: rules versus suggestions, an important difference.
+- **Accountability**: who is answerable for something in Scrum.
+- **Scrum Guide 2020**: the version the exam follows.
+
 ## Traps
 
 - "The Scrum Master must attend the Daily Scrum": false.

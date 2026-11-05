@@ -8,6 +8,22 @@ objectives:
   - Compare the architecture with Playwright
 ---
 
+## Explain it like I'm 10
+
+Cypress is another popular tool for testing web apps in a browser. Its commands go into a queue and run one after another later, which surprises newcomers. This lesson sets it up, explains the queue and request intercepts, and compares it with Playwright.
+
+It is like writing a shopping list instead of shopping right away. Writing "buy milk" does not get you milk yet. If you try to pour milk while still writing the list, there is none.
+
+Tiny example: you write a command to get a heading, then try to save its text into a normal variable on the next line. The variable is empty, because the command has not run yet. You must use .then or an alias to wait for it.
+
+Words to know:
+- Cypress: a browser testing tool.
+- Command queue: Cypress's list of commands that run later in order.
+- Chain: commands linked one after another.
+- Alias: a saved name for a value to use later.
+- cy.intercept: Cypress's tool for catching network requests.
+- Playwright: another browser testing tool.
+
 ## Setup
 
 ```bash

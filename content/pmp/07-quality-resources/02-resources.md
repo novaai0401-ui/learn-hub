@@ -8,6 +8,23 @@ objectives:
   - Detect over-allocation
 ---
 
+## Explain it like I'm 10
+
+Resource management covers people and physical things like equipment. It includes planning who does what, building a strong team, motivating people, and handling team growth over time.
+
+Think of a school sports team. Decide positions, practise together, encourage players, and notice that the team will be awkward at first and work better later.
+
+Tiny example: in a RACI chart, each task should have exactly 1 person accountable. If "Test login" has 2 people marked accountable, that is a problem to fix.
+
+Words to know:
+- **RACI**: responsible, accountable, consulted, informed.
+- **Resource calendar**: when people or equipment are available.
+- **Tuckman's model**: forming, storming, norming, performing, adjourning.
+- **Maslow and Herzberg**: motivation theories about needs and job factors.
+- **Team charter**: the team's agreed rules and values.
+
+Where the picture stops working: teams do not always move through Tuckman's stages in order; a change can send them back to storming.
+
 ## Planning people and physical resources
 
 The **resource management plan** covers how you acquire, develop and release resources. The **RAM** maps work to people; **RACI** is the common form: Responsible does it, Accountable answers for it, Consulted gives input, Informed is told. One **A** per activity, always at least one R. A **resource histogram** shows load over time. Physical resources need care too: lead times, storage, and just-in-time deliveries.

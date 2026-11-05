@@ -8,6 +8,23 @@ objectives:
   - Choose a provider (Caffeine, Redis) and configure TTL
 ---
 
+## Explain it like I'm 10
+
+Caching remembers the answer to a slow method call so the next identical call is instant. Spring lets you add caching with annotations, and lets you choose where the cache lives.
+
+Think of a maths homework helper who writes every answer they work out on a sticky note. If someone asks "what is 12 times 12?" again, they read the note instead of working it out. If the question changes, the old note must be thrown away, or they will give a wrong answer.
+
+Tiny example: getPrice("pen") is marked @Cacheable. The first call takes 2 seconds and stores 3 coins. The next call returns 3 instantly. When the price changes, a method with @CacheEvict removes the note. Spring builds the cache key from the method's arguments unless you set one.
+
+**Words to know**
+- **Cache**: a store of saved results for reuse.
+- **@Cacheable**: use a cached result if present, otherwise run the method and store the result.
+- **@CachePut**: always run the method and update the cache.
+- **@CacheEvict**: remove entries from the cache.
+- **Cache key**: the label used to find a saved result.
+- **TTL**: how long an entry lives, set by the cache provider.
+- **Stale data / stampede**: an out-of-date result, and many callers rebuilding the same entry at once.
+
 ## Annotations
 
 ```java

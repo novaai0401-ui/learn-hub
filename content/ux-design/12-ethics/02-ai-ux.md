@@ -8,6 +8,23 @@ objectives:
   - Review AI-generated UI against a real standard
 ---
 
+## Explain it like I'm 10
+
+AI features can be wrong and sound sure of themselves. Designing them means showing uncertainty, helping people trust them the right amount, keeping humans in control, and making streamed answers accessible. Interfaces drafted by AI also need careful review.
+
+It is like a new helper in a library. They are often right but sometimes guess. A good helper says "I think it is on shelf 3, but please check", lets you choose, and never takes your books home without asking.
+
+Tiny example: an AI drafts an email reply. Show "Draft, please review" and an Edit button, not a Send button that sends at once. For a streaming answer, announce it to screen readers when done, not word by word. Low-autonomy features suggest; high-autonomy ones act, so they need more checks and an undo.
+
+Words to know:
+- AI feature: a product feature powered by an AI model.
+- Uncertainty: not being sure the answer is right.
+- Trust calibration: helping users trust AI as much as it deserves.
+- Human control: users can review, change or stop AI actions.
+- Autonomy: how much the AI does without asking.
+- Streaming: showing an answer word by word as it is generated.
+- Hallucination: an AI stating something false as fact.
+
 ## What changes
 
 A classic control is deterministic: same input, same result. An AI feature can be wrong in new ways, and confidently. Design for three

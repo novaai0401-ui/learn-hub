@@ -8,6 +8,22 @@ objectives:
   - Model chess pieces with polymorphic move generation, validation and undo via commands
 ---
 
+## Explain it like I'm 10
+
+Board games are favourite design questions because they share a shape: a game, a board, players, moves and rules. This lesson covers tic-tac-toe, snake and ladder, and chess.
+
+**Picture it:** a games cupboard where every box has a board, pieces, players taking turns and a rulebook. Learning that pattern once lets you design any of them. For chess, each piece type knows its own way of moving, like each character in a game having its own special move.
+
+**Tiny example:** tic-tac-toe win check in one step: keep a counter for each row, column and both diagonals. X adds 1, O subtracts 1. If any counter reaches 3 or minus 3, someone won, with no need to scan the board. For snake and ladder, pass the dice in so a test can use "always roll 6".
+
+**Words to know:**
+- **Game / Board / Player / Move**: the shared core classes.
+- **O(1) win check**: deciding a win in constant time per move.
+- **Injected dice**: a dice object passed in, so tests can fix its rolls.
+- **Move strategy**: each chess piece type computes its own legal moves.
+- **Command-based undo**: each move is an object that can be reversed.
+- **Legal move**: a move the rules allow.
+
 ## The shared skeleton
 
 All board-game prompts have the same shape. Get it on the whiteboard first, then specialise:

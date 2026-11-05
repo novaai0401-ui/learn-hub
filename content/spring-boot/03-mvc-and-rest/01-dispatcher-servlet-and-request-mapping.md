@@ -8,6 +8,23 @@ objectives:
   - Build an annotation-driven router with reflection
 ---
 
+## Explain it like I'm 10
+
+When a web request arrives, one front door in Spring MVC receives it, works out which of your methods should handle it, runs it, and sends back the answer.
+
+Think of a school reception desk. Every visitor comes to reception first. The receptionist reads "I need the music room, to drop off a violin" and sends them to the right room. Nobody wanders the corridors.
+
+Tiny example: GET /api/books/7 arrives. The front door checks its list, finds the method marked @GetMapping("/{id}") under /api/books, passes 7 in as id, and turns the returned book into JSON. GET /api/books/search goes to the search method instead, because an exact word beats a {variable}. A POST to /api/books/7, where only GET and DELETE exist, gets 405 Method Not Allowed; a path nobody knows gets 404.
+
+**Words to know**
+- **DispatcherServlet**: Spring MVC's front controller that receives every request.
+- **Front controller**: one entry point that routes all requests.
+- **Handler**: the method that deals with a request.
+- **Handler mapping**: the lookup from path and HTTP method to handler.
+- **@RequestMapping / @GetMapping**: annotations that bind a path and method to a handler.
+- **HTTP method**: the verb of a request, like GET, POST or DELETE.
+- **Path variable**: a part of the URL that changes, like {id}.
+
 ## The front controller
 
 Every request to a Spring MVC app hits **one servlet**: `DispatcherServlet` (Boot registers it at `/`). It does not

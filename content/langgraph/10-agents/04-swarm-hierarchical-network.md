@@ -8,6 +8,21 @@ objectives:
   - Pick an architecture for a given problem
 ---
 
+## Explain it like I'm 10
+
+There are other ways to organize many agents. In a swarm, there is no boss: agents pass the conversation to each other. In a hierarchy, bosses manage smaller teams. In a network, any agent can talk to any other.
+
+Think of a group of friends planning a party. Swarm: whoever knows the next bit takes over ("I'll handle food, now Sam does music"). Hierarchy: a class captain leads team leaders, each with helpers. Network: everyone talks to everyone in a big group chat.
+
+Example: a user talks to the sales agent, who hands off to the support agent. Next message, the user goes straight to support, because the app remembers the active agent.
+
+Words to know:
+- **Swarm**: agents hand off directly to each other, no central boss.
+- **Handoff tool**: a tool an agent calls to pass control to another agent.
+- **Active agent**: the agent currently talking to the user.
+- **Hierarchical**: supervisors managing teams, which may have their own supervisors.
+- **Network**: every agent can route to any other.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

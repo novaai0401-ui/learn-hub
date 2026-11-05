@@ -8,6 +8,23 @@ objectives:
   - Choose between tools for large-table change
 ---
 
+## Explain it like I'm 10
+
+An online migration changes a database while it is still serving users. The biggest danger is locks: some changes briefly freeze a table, and on a busy table even a short freeze can pile up thousands of waiting requests.
+
+Think of repainting a school corridor during the day. If you block the whole corridor, every class jams up. Instead, you paint small sections at a time, and you give up and try later if a crowd appears, rather than holding everyone back.
+
+Tiny example: adding an index normally blocks writes; "CREATE INDEX CONCURRENTLY" builds it without blocking. Setting lock_timeout to 2 seconds means a schema change gives up rather than queueing behind a long query. Copying 50 million rows is done in batches of 5,000 with short pauses. A NOT NULL rule is added at the end, after the data is already filled.
+
+Words to know:
+- **Online migration**: changing the schema without stopping the app.
+- **Lock**: a hold on a table that makes others wait.
+- **lock_timeout**: how long a statement waits for a lock before failing.
+- **Concurrent index**: an index built without blocking writes.
+- **Backfill**: filling a new column for existing rows.
+- **Batch**: a small chunk of rows processed at once.
+- **Online schema tools**: tools like gh-ost or pg-osc for big tables.
+
 ## Locks are the real danger
 
 Even a quick `ALTER TABLE` needs a strong lock in PostgreSQL. If a long query holds the table, the ALTER **queues**, and every later query queues behind it. A one-millisecond DDL causes an outage. So always set a short `lock_timeout` and retry.

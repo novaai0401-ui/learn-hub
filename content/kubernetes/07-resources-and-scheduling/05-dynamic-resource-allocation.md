@@ -9,6 +9,23 @@ objectives:
   - Simulate attribute-based allocation with a fallback request
 ---
 
+## Explain it like I'm 10
+
+Some apps need special hardware like GPUs. The older device plug-in method could only count devices ("give me 1 GPU"). Dynamic Resource Allocation lets Pods describe exactly what kind of device they need, and lets devices be shared.
+
+Think of booking a school computer. The old way: "give me any one computer". The new way: "give me a computer with at least 16 GB memory and a drawing tablet, and my partner and I will share it". The office has a list of every computer and its details, and finds one that matches.
+
+Tiny example: a node's driver publishes a ResourceSlice listing two GPUs: one with 40 GB, one with 80 GB. A ResourceClaim says "device class gpu, with memory at least 64 GB", written as a CEL expression. The scheduler allocates the 80 GB GPU and places the Pod on that node. Two containers in the Pod can share the same claim.
+
+Words to know:
+- **Device plug-in**: the older count-based device method.
+- **DRA**: Dynamic Resource Allocation.
+- **DeviceClass**: a category of devices and default selectors.
+- **ResourceSlice**: a driver's list of available devices and their attributes.
+- **ResourceClaim / ResourceClaimTemplate**: a request for devices / a template making one per Pod.
+- **CEL**: a small expression language used for device selection.
+- **Allocation**: the scheduler choosing specific devices for a claim.
+
 ## Device plugins and their limit
 
 Since 1.10, GPUs reach Pods through **device plugins**: a DaemonSet advertises an extended resource such as

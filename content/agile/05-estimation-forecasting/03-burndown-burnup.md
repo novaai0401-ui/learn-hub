@@ -7,6 +7,20 @@ objectives:
   - Read scope change from a burnup
 ---
 
+## Explain it like I'm 10
+
+Burndown and burnup charts show progress over time. A burndown starts with all the work and goes down toward zero. A burnup shows work done going up toward a total, and also shows if the total itself changes.
+
+Think of eating a bag of 20 sweets. A burndown counts sweets left: 20, 15, 10. A burnup counts sweets eaten: 0, 5, 10. If someone adds 5 more sweets to the bag, the burnup's top line rises so you can see it.
+
+Tiny example: you planned to finish 40 points in 10 days, so 4 per day. On day 5 the ideal line says 20 left, but 28 remain. You are 8 points above the line, about 2 days' worth of ideal progress.
+
+Words to know:
+- **Burndown chart**: remaining work over time.
+- **Burnup chart**: completed work and total scope over time.
+- **Ideal line**: the straight line of perfect, even progress.
+- **Scope change**: work added or removed, which a burnup shows clearly.
+
 ## Charts
 
 A **Sprint burndown** plots remaining work per day against an ideal straight line. A **release burnup** plots completed work with a separate scope line. Burnup is better when scope changes, since a burndown hides a scope increase as lost progress. Neither is required. The 2020 Guide names burn-downs, burn-ups and cumulative flows only as examples of practices for forecasting progress, and adds that they do not replace empiricism: what has already happened is what counts for forward-looking decisions.

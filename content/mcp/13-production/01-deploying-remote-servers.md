@@ -8,6 +8,23 @@ objectives:
   - Add rate limiting, idempotency and tracing
 ---
 
+## Explain it like I'm 10
+
+Deploying means putting your server on the internet so many people can use it at once. You usually run several copies behind a **load balancer**. If the server remembers each conversation (stateful), the same user must keep reaching the same copy. If it does not (stateless, as in 2026-07-28), any copy can answer.
+
+Think of a busy bakery with several counters. If each counter keeps your order on its own notepad, you must return to the same counter. If orders go on a shared screen, any counter can serve you.
+
+Tiny example: Mia sends two "create order" requests because her connection blipped. Both carry idempotency key "order-7," so the server creates only one order. Meanwhile a rate limit lets Ben make 10 calls a minute to a tool, and the eleventh is turned away.
+
+Words to know:
+- **Load balancer**: spreads requests across server copies.
+- **Sticky sessions**: routing a user to the same copy every time.
+- **Gateway**: a front door that handles auth, routing and limits.
+- **Rate limit**: a cap on requests per time period.
+- **Idempotency key**: an id so repeats of one request happen only once.
+- **Token bucket**: a rate-limit method where requests spend refilling tokens.
+- **OpenTelemetry**: a standard for traces, metrics and logs.
+
 ## Shapes
 
 | Shape | When |

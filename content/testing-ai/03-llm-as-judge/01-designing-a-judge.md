@@ -8,6 +8,23 @@ objectives:
   - Validate a judge on labelled data
 ---
 
+## Explain it like I'm 10
+
+Some answers cannot be checked with a simple rule, so you ask another AI model to grade them. That model is the judge. A good judge answers a clear yes or no question about one thing, explains its evidence first, and returns its verdict in a fixed format. You must also test the judge against people.
+
+It is like a referee in a game. A good referee watches one specific rule, says what they saw before blowing the whistle, and gives a clear signal. You check new referees by comparing their calls with experienced ones.
+
+Tiny example: the judge is asked "Does the answer mention the return address? Quote the line, then say PASS or FAIL." On 20 answers humans already labelled, it agrees on 18.
+
+Words to know:
+- LLM judge: an AI model used to grade outputs.
+- Rubric: the criteria the judge applies.
+- Binary: a yes or no answer, not a 1 to 10 score.
+- Criterion: one single thing being checked.
+- Structured verdict: an answer in a fixed format code can read.
+- Human labels: grades given by people, used as the reference.
+- Parse: read the judge's reply and extract the verdict safely.
+
 A judge is a model call that grades an output. The basics are in `agents` 12/02 and `rag` 12/03; this module goes further.
 
 ## Rules for a good judge

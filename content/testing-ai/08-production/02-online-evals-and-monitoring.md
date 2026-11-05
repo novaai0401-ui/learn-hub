@@ -8,6 +8,23 @@ objectives:
   - Close the production-to-dataset loop
 ---
 
+## Explain it like I'm 10
+
+After launch, you keep testing on real traffic. You score a sample of real conversations, watch signals from users like thumbs down or rephrasing, raise alerts when scores drop, and feed interesting failures back into your test set.
+
+It is like a restaurant after opening. The chef tastes a few plates from the kitchen each hour, watches for diners leaving food, and if two hours in a row look bad, rings the manager. Bad dishes become new things to practise.
+
+Tiny example: you score 5 percent of chats. The pass rate drops below 90 percent in two windows in a row, so an alert fires. If you deliberately sampled more complaint chats, you reweight them so the overall number is not too gloomy.
+
+Words to know:
+- Online eval: scoring live production traffic.
+- Trace: the record of one request through the system.
+- Sampling: scoring a portion instead of everything.
+- Implicit feedback: signals from user behaviour, not explicit ratings.
+- Alert: an automatic warning sent to people.
+- Window: a block of time, like one hour, that scores are grouped in.
+- Reweight: adjusting for a sample that over-represents some cases.
+
 Tracing basics are in `rag` 12/04, `agents` 11/03 and `langchain` 10/03. Here we focus on quality.
 
 | Signal | Type | Note |

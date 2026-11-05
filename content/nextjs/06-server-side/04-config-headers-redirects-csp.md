@@ -8,6 +8,22 @@ objectives:
   - Set up a strict CSP with a per-request nonce and explain why it forces dynamic rendering
 ---
 
+## Explain it like I'm 10
+
+The next.config file can add headers to responses, redirect old addresses to new ones, and rewrite addresses to serve different content. They run in a fixed order. The lesson also covers security headers and a Content-Security-Policy that uses a fresh random value on each request, so only your own scripts run.
+
+Think of a post office's rules. Redirect: "this address moved, go there". Rewrite: quietly delivering to a different box without telling you. Headers: stamps added to every parcel. A nonce is a secret password printed fresh on every single delivery, so only letters carrying today's exact password are accepted.
+
+Example: a permanent redirect from /blog/:slug to /news/:slug answers with a 308. A CSP with nonce "abc123" means only script tags carrying nonce="abc123" may run on that response.
+
+**Words to know**
+- **Headers**: extra information sent with a response.
+- **Redirect**: tells the browser to go to another URL.
+- **Rewrite**: serves a different path while keeping the URL shown.
+- **Security headers**: headers like HSTS and X-Content-Type-Options that harden a site.
+- **CSP (Content-Security-Policy)**: a header limiting which scripts and resources may load.
+- **Nonce**: a random one-time value allowing specific scripts; it makes pages dynamic.
+
 ## The three config hooks
 
 All three are async functions in `next.config.ts` that return arrays of rules with `source` (path-to-regexp style:

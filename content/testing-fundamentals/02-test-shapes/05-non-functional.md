@@ -8,6 +8,23 @@ objectives:
   - Layer security and accessibility checks
 ---
 
+## Explain it like I'm 10
+
+Non-functional tests check how well software works, not just whether it works. This lesson covers speed under load, security scanning, and accessibility, which means people with disabilities can use it.
+
+It is like testing a school bus. It is not enough that it drives. Can it carry 50 children at once? Does it lock properly? Can a child in a wheelchair get on?
+
+Tiny example: 100 requests take between 1 and 9 seconds. The average is 2 seconds, which sounds fine, but the slowest 5 percent take 8 seconds or more. Percentiles, like p95, show what unlucky users feel, which an average hides.
+
+Words to know:
+- Load test: testing at the expected number of users.
+- Stress test: pushing past normal limits to find the breaking point.
+- Soak test: running a normal load for a long time to find slow leaks.
+- Percentile: the value under which a given share of results fall; p95 means 95 percent.
+- Security scanning: automatic checks for known weaknesses.
+- Accessibility: making software usable by people with disabilities.
+- Nearest-rank: a simple way to pick a percentile from sorted values.
+
 ## Performance test types
 
 Grafana k6's guide names six, a useful shared vocabulary:

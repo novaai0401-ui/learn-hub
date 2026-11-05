@@ -8,6 +8,26 @@ objectives:
   - Choose an index family (Flat, IVF, HNSW, IVF-PQ, DiskANN) for a given scale and budget
 ---
 
+## Explain it like I'm 10
+
+Storing a billion long vectors takes terabytes of memory. Product quantization squeezes each vector into a short code, like describing a person with a few catalogue numbers instead of a full photo.
+
+Imagine describing outfits. Instead of a photo, you split each outfit into parts: hat, shirt, shoes. Each part has a catalogue of 256 styles. A person becomes three numbers, like "hat 12, shirt 200, shoes 7". To compare someone with a question, you look up each part in a small ready-made score table and add the scores.
+
+Tiny example: a vector of 768 numbers takes 3,072 bytes. Split into 96 parts, each stored as a one-byte catalogue number, it takes 96 bytes, 32 times smaller.
+
+Where the picture stops working: the catalogue style is only close to the real outfit, so rankings get fuzzy. The fix is to take the top 50 rough matches and re-check them with the full vectors.
+
+The lesson ends with a table comparing all index types by memory, speed, accuracy and ease of updates.
+
+Words to know:
+- **Product quantization (PQ)**: splitting vectors into parts and storing each part as a codebook id.
+- **Codebook**: the list of centre points for one part.
+- **ADC (asymmetric distance computation)**: comparing an exact query with compressed vectors using lookup tables.
+- **Re-ranking**: re-scoring the top candidates exactly.
+- **p50 / p95 / p99 latency**: the time within which 50, 95 or 99 percent of requests finish.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

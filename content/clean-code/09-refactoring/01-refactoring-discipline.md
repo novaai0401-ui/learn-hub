@@ -8,6 +8,21 @@ objectives:
   - Run an expand, migrate, contract change
 ---
 
+## Explain it like I'm 10
+
+Refactoring means changing the inside of code to make it cleaner without changing what it does from the outside. The discipline is doing it in small, safe steps, checking after each one that behaviour is still the same.
+
+Think of rearranging furniture in a room while guests are still using it. You move one chair at a time and make sure nobody falls over, rather than tipping everything out at once.
+
+Tiny example: before touching a report function, save its output for 3 sample inputs. After each tiny change, run it again; if any output differs by even one character, undo the last step.
+
+Words to know:
+- **Observable behaviour**: what callers, users and other systems can see; this must stay the same.
+- **Small steps**: changes so small that each is easy to check and undo.
+- **Golden check**: comparing new output against saved, known-good output.
+- **Parallel change (expand and contract)**: add the new way, move users over, then remove the old way.
+- **Refactor versus feature**: never mix the two in one step, or you cannot tell which broke things.
+
 ## Precisely what stays the same
 
 Refactoring keeps **observable behaviour** relied on by callers. That can include what you did not expect: error messages parsed by a client, ordering, timing, floating-point rounding (Hyrum's law: with enough users, every observable behaviour

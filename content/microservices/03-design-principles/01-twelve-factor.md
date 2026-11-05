@@ -8,6 +8,23 @@ objectives:
   - Implement graceful shutdown
 ---
 
+## Explain it like I'm 10
+
+The Twelve-Factor App is a list of twelve habits for building services that are easy to deploy, scale and run in the cloud. Each habit prevents a common problem.
+
+Think of twelve rules for running a food truck that can be cloned anywhere: keep the recipe in one book, list every ingredient you need, keep the address and prices on a card you can swap, never store food in the truck overnight, and be able to close the hatch quickly and cleanly.
+
+Tiny example: instead of hard-coding the database password, the service reads DATABASE_URL from an environment variable, so the same build runs in test and production. When it gets a stop signal, it finishes current requests and exits within seconds, so platforms can move it freely.
+
+Words to know:
+- **Codebase**: one code repository per app, deployed many times.
+- **Dependencies**: libraries the app declares explicitly.
+- **Config**: settings that vary by environment, stored in the environment.
+- **Backing service**: an attached resource like a database or queue.
+- **Stateless process**: keeps no local data between requests.
+- **Disposability**: starting fast and shutting down gracefully.
+- **Dev/prod parity**: keeping test and production as similar as possible.
+
 ## The factors
 
 | # | Factor | Why |

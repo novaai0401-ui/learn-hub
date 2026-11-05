@@ -8,6 +8,28 @@ objectives:
   - Implement sliding-window attention and compute its receptive field
 ---
 
+## Explain it like I'm 10
+
+Long texts make attention costly: every token compares itself with every other, making an enormous score grid. Normally it is written to the chip's main memory and read back several times, and that data movement is the slow part.
+
+**FlashAttention** works in small tiles inside the chip's tiny, super-fast memory and never writes the big grid out. The trick is a running total: take a few keys at a time, keep the best score so far and a running sum, and correct them when a bigger score appears. Same exact answer, faster, far less memory.
+
+Analogy: totalling a long receipt. Instead of copying every line to a whiteboard first, you keep a running total in your head.
+
+Other tricks:
+- **Sliding window**: each token sees only the last few thousand tokens; information still travels further through layers.
+- **Ring attention**: when one text is too big for one chip, chips pass key and value chunks around in a circle.
+
+Tiny example: scores 1, 3, then 2 give a running max of 1, 3, 3; when it jumps to 3, the earlier sum is shrunk to the new scale.
+
+Words to know:
+- **SRAM vs HBM**: small fast on-chip memory versus large slow main memory.
+- **Tiling**: splitting work into small blocks.
+- **Online softmax**: softmax computed piecewise with running values.
+- **Receptive field**: how far back information reaches.
+- **Context parallelism**: splitting one long sequence across chips.
+- **Lost in the middle**: models recall the start and end of long inputs better than the middle.
+
 ## The problem at long context
 
 Standard attention materialises the score matrix S (T x T per head) in GPU HBM, reads it back for softmax, writes

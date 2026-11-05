@@ -8,6 +8,22 @@ objectives:
   - Propose a fix and a guard (lint, test, monitoring) so it does not recur
 ---
 
+## Explain it like I'm 10
+
+Interviewers often describe a real bug and ask how you would find and fix it. This lesson walks through common React bugs: endless update loops, old data showing after a change, text appearing in the wrong row, timers stuck on old values, memory leaks, server and browser output not matching, slow typing, broken hooks after upgrades, and components re-rendering too often.
+
+Think of a doctor. They do not guess straight away; they ask questions, check symptoms, find the cause, then treat it.
+
+Example: "My counter in setInterval stops at 1." The interval captured count as 0, so it keeps setting 0 plus 1. Fix: use setCount(c => c + 1).
+
+**Words to know**
+- **Root cause**: the real reason behind a bug, not just its symptom.
+- **Infinite loop**: an update that triggers itself again and again.
+- **Stale closure**: a callback holding an outdated value.
+- **Hydration mismatch**: server HTML differs from the browser's first render.
+- **Invalid hook call**: often two copies of React or hooks called outside components.
+- **Reproduction**: a small example that shows the bug reliably.
+
 ## How to answer a debugging question
 
 1. Reproduce and narrow: which interaction, which component, every time or intermittently?

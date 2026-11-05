@@ -8,6 +8,25 @@ objectives:
   - Connect the numpy loop to PyTorch's training loop
 ---
 
+## Explain it like I'm 10
+
+Gradient descent finds good weights by taking many small downhill steps instead of using a one-shot formula. Almost every modern model, including huge neural networks, is trained this way.
+
+Picture a ball in a bowl. Gradient descent is a careful ball: at each step it measures which way is downhill and moves a little that way. The bottom of the bowl is where the error is smallest.
+
+Step size matters. It is called the **learning rate**. Tiny steps get there slowly. Sensible steps get there quickly. Huge steps leap over the bottom to the other side, higher than before, and can bounce right out of the bowl.
+
+Tiny example: points (0, 1), (1, 3), (2, 5), (3, 7) follow "1 plus 2 times x" exactly. Starting from 0 and 0 with learning rate 0.1, after 100 steps the weights become 1 and 2.
+
+Words to know:
+
+- **Learning rate**: how big each downhill step is.
+- **Update rule**: new weights = old weights minus learning rate times gradient.
+- **Converge / diverge**: settle at the bottom, or blow up to "not a number".
+- **Loss curve**: loss plotted per step, used to spot problems.
+- **Curvature (Hessian)**: how sharply the bowl bends; it limits the safe step size.
+- **Autograd**: a library feature, as in PyTorch, that computes gradients for you.
+
 ## The update rule
 
 Start from any `w`, then repeat:

@@ -8,6 +8,22 @@ objectives:
   - Describe BLPOP/BRPOP/BLMOVE semantics and timeouts
 ---
 
+## Explain it like I'm 10
+
+If a worker takes a job off a queue and then crashes, the job is lost. A reliable queue moves the job to a "being worked on" list first, so it can be recovered. Blocking pops let workers wait for jobs without asking over and over.
+
+Think of a homework tray. A careless helper grabs a sheet and drops it on the way. A careful helper moves the sheet to an "in progress" tray, and only bins it when done. If the helper goes home sick, the teacher sees the sheet in the tray and gives it to someone else.
+
+Tiny example: jobs holds [j1, j2]. LMOVE jobs processing LEFT RIGHT takes the oldest job, j1, off the front of jobs and puts it in processing, in one step. When done, LREM processing 1 j1 removes it. If the worker dies, j1 is still in processing, so a cleanup helper can move it back to retry. BLPOP jobs 5 waits up to 5 seconds for a job.
+
+**Words to know**
+- **Reliable queue**: a queue that does not lose jobs when workers crash.
+- **Processing list**: holds jobs currently being worked on.
+- **LMOVE / RPOPLPUSH**: atomically pop from one list and push onto another.
+- **Blocking pop (BLPOP, BLMOVE)**: wait until an item is available or a timeout passes.
+- **Polling**: asking again and again whether there is work.
+- **Stream**: a Redis log type with built-in acknowledgements, often better for serious queues.
+
 ## The problem with POP
 
 `LPOP` removes the job and returns it. If the worker crashes after the pop but before finishing, the

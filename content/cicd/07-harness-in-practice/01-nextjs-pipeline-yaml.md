@@ -8,6 +8,22 @@ objectives:
   - Validate pipeline structure with a JS checker
 ---
 
+## Explain it like I'm 10
+
+This lesson builds a full Harness pipeline for a Next.js web app, written in YAML: run tests with caching, build and scan a container image, then deploy to a QA environment and, after approval, to production on Kubernetes.
+
+Think of a toy factory line. Parts are checked (tests), assembled into a boxed toy (image), inspected for safety (scan), tried by a small test group (QA), signed off by a manager (approval), and shipped to shops (production). The same boxed toy goes all the way.
+
+Tiny example: CI stage on Kubernetes build infrastructure restores the npm cache, runs tests, builds the image with the standalone Dockerfile, and scans it. CD stage 1 deploys to QA with a rolling strategy. An approval stage waits for a lead. CD stage 2 deploys the same image digest to prod.
+
+Words to know:
+- **YAML**: the text format pipelines are written in.
+- **Build infrastructure**: where CI steps run, here a Kubernetes cluster.
+- **Cache step**: saves and restores files between runs.
+- **Image scan**: checks the image for known vulnerabilities.
+- **Standalone output**: Next.js mode producing a small server bundle.
+- **Structural validator**: a script checking the pipeline file has the right shape.
+
 ## The shape
 
 ```text

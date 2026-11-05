@@ -8,6 +8,24 @@ objectives:
   - Configure client-side LB in Python, Go, Java and Node, and pair it with Kubernetes headless Services
 ---
 
+## Explain it like I'm 10
+
+With client-side load balancing, the gRPC client itself learns all the server addresses and chooses one for each call. Different policies choose differently, such as always using the first server, or taking turns.
+
+Think of a pupil handing in homework to several teachers. With "pick first", you always give it to the first teacher who is in. With "round robin", you give the first piece to teacher A, the next to B, the next to C, then back to A. Other rules pick the teacher with the smallest pile.
+
+Tiny example: DNS for orders.svc returns three addresses. The resolver passes them to the policy, which opens a subchannel to each. round_robin sends calls 1, 2, 3, 4 to servers A, B, C, A. A Kubernetes headless Service returns every pod address rather than one virtual address, so this works.
+
+Re-resolving DNS from time to time lets the client discover new pods.
+
+Words to know:
+- **Name resolution**: turning a name into a list of addresses.
+- **Subchannel**: a connection to one server address.
+- **Picker**: the part that chooses a subchannel for each call.
+- **pick_first / round_robin**: use the first working server, or rotate through all.
+- **weighted_round_robin, least_request, ring_hash**: smarter policies by weight, load or key.
+- **Headless Service**: a Kubernetes Service that returns all pod IPs.
+
 ## The architecture
 
 ```text

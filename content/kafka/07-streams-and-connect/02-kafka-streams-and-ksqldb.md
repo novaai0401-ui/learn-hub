@@ -8,6 +8,23 @@ objectives:
   - Read a small Kafka Streams topology and its ksqlDB equivalent
 ---
 
+## Explain it like I'm 10
+
+Kafka Streams is a Java library for writing programs that read topics, transform or combine the data, and write results back to Kafka. ksqlDB lets you do similar things by writing SQL-like queries.
+
+The key idea is that a stream and a table are two views of the same thing. A stream is a bank statement: every deposit and withdrawal in order. A table is your current balance. Replay the statement and you get the balance; record every change of balance and you get a statement.
+
+Tiny example: stream of clicks (mia, home), (ben, shop), (mia, shop). A table of "latest page per user" is mia: shop, ben: shop. To join orders with customers by customer id, both topics must have the same number of partitions and the same keying, so matching keys meet in the same place.
+
+Words to know:
+- **Kafka Streams**: a library for stream processing apps.
+- **KStream**: a stream of independent events.
+- **KTable**: a table of latest value per key.
+- **GlobalKTable**: a table copied fully to every app instance.
+- **Co-partitioning**: same partition count and key scheme on both join sides.
+- **Repartition**: rewriting data with a new key into an internal topic.
+- **ksqlDB**: SQL queries that run as Streams applications.
+
 ## What Kafka Streams is
 
 A **Java library** (not a cluster) for stateful stream processing. Your app is a normal JVM service; scaling is just running more instances with the same `application.id`, which is also the consumer group id. Work is split into **stream tasks**, one per input partition (per sub-topology), and tasks are balanced across instances.

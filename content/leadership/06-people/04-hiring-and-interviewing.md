@@ -8,6 +8,22 @@ objectives:
   - Explain common biases in hiring and the mechanisms that reduce them
 ---
 
+## Explain it like I'm 10
+
+Leads help choose who joins the team. Doing it well means asking every candidate the same planned questions, writing down evidence, and checking yourself for unfair bias.
+
+**Picture it:** judging a cake contest. If one judge tastes chocolate cakes only and another just looks at the icing, the results are unfair. Fair judges agree on what to score, taste every cake the same way, write notes before chatting, and compare scores afterwards.
+
+**Tiny example:** a weak note says "great culture fit". A strong note says "explained the caching trade-off clearly, missed the invalidation case, recovered when prompted." Panel members score separately first, so one loud opinion does not sway everyone.
+
+**Words to know:**
+- **Structured interview**: the same questions and scoring guide for every candidate.
+- **Evidence-based feedback**: notes about what the candidate actually said or did.
+- **Bias**: unfair leaning, such as favouring people like yourself.
+- **Halo effect**: one strong point colouring the whole judgement.
+- **Calibration**: interviewers comparing scores so they judge consistently.
+- **Hiring bar**: the standard a candidate must meet.
+
 ## Why leads are asked about hiring
 
 At lead level you will design loops, train interviewers and make hire decisions. "How do you interview?" and "tell me about a hire that didn't work out" are common. Amazon frames this as *Hire and Develop the Best*: every hire should raise the bar.

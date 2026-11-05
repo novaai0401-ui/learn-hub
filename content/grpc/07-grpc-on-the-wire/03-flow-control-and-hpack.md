@@ -8,6 +8,23 @@ objectives:
   - Explain how HPACK's dynamic table evicts entries
 ---
 
+## Explain it like I'm 10
+
+Flow control stops a fast sender from overwhelming a slow receiver. HTTP/2 does this with credits: the receiver says how many more bytes it can take. This lesson also covers stream limits, a well-known attack, and how header compression remembers previous headers.
+
+Think of a lunch queue with tokens. The dinner lady gives you 3 plate tokens; you can only take 3 plates until she hands you more. If you eat slowly, you get tokens slowly, so the kitchen cannot pile plates on you. For headers, both sides keep a shared list of common phrases, so instead of saying the whole phrase again, you just say "phrase 62".
+
+Tiny example: the window starts at 65,535 bytes. The sender sends 60,000 and must stop near the limit until a WINDOW_UPDATE gives more credit. MAX_CONCURRENT_STREAMS might be 100, so the 101st call waits. Tuning the window to the network's bandwidth-delay product helps on long, fast links.
+
+Words to know:
+- **Flow control**: the receiver limiting how much data is in flight.
+- **Window / credit**: the number of bytes the sender may still send.
+- **WINDOW_UPDATE**: the frame that adds more credit.
+- **BDP**: bandwidth-delay product, how much data fills the network pipe.
+- **MAX_CONCURRENT_STREAMS**: the limit on open streams per connection.
+- **Rapid Reset**: an attack opening and cancelling streams very fast.
+- **HPACK dynamic table**: a shared memory of recent headers.
+
 ## Credit-based flow control
 
 The receiver starts each stream with a window (default 65,535 bytes; gRPC implementations raise it and use

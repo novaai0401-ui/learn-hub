@@ -8,6 +8,21 @@ objectives:
   - Spot the classic traps interviewers probe
 ---
 
+## Explain it like I'm 10
+
+This lesson is a fast review of the whole track: the costs of common structures and algorithms, plus one-line answers you should be able to give instantly.
+
+**Picture it:** a times-table test, but for algorithms. "Binary search?" "O(log n)." "Heap push?" "O(log n)." "Hash map lookup?" "O(1) on average." Saying them quickly frees your mind for the hard parts in a real interview.
+
+**Tiny example:** pattern matching drill: "longest substring without repeats" is sliding window. "Number of islands" is BFS or DFS on a grid. "Kth largest" is a heap or quickselect. "Course order" is topological sort.
+
+**Words to know:**
+- **Cheat sheet**: a compact list of key facts.
+- **Average vs worst case**: typical cost / cost in the unluckiest input.
+- **Amortised**: averaged over many operations.
+- **Pattern classifier**: matching a problem to its technique.
+- **Rapid-fire**: very short questions with short answers.
+
 ## Complexity cheat sheet
 
 | Structure / algorithm | Access/search | Insert | Delete | Notes |

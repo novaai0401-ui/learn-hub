@@ -8,6 +8,23 @@ objectives:
   - Explain when expressions are resolved and common failure modes
 ---
 
+## Explain it like I'm 10
+
+Harness lets pipeline fields be filled in three ways: a fixed value, a value asked for when the pipeline runs, or an expression that looks up a value from somewhere else. Expressions use the special <+...> syntax.
+
+Think of a class form. Some boxes are pre-printed ("School: Hill Park"). Some are left blank for each pupil to fill on the day (runtime input), maybe with a default and a list of allowed answers. Some say "copy from your report card" (expression), so the value is looked up automatically.
+
+Tiny example: field "replicas" is a runtime input with default 2 and allowed values 2, 3, 4. Field "image tag" is the expression <+pipeline.variables.tag>. A later step reads <+execution.steps.build.output.outputVariables.digest>. The trap: an expression referring to a step that has not run yet resolves to nothing.
+
+Words to know:
+- **Expression**: a lookup written as <+...>.
+- **Fixed value**: a value set in the YAML.
+- **Runtime input**: a value provided when the pipeline starts, written <+input>.
+- **Default / allowed values**: the value used if none is given / the permitted choices.
+- **Pipeline, stage and service variables**: named values at different levels.
+- **Output variable**: a value a step produces for later steps.
+- **Resolution order**: when and in what order expressions get their values.
+
 ## The expression syntax
 
 Harness expressions are written `<+...>` and resolved by the pipeline engine (based on JEXL, so method calls like `.toLowerCase()` and ternaries work). Common ones:

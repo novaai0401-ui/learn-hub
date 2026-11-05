@@ -8,6 +8,24 @@ objectives:
   - Check that an answer is grounded in retrieved evidence
 ---
 
+## Explain it like I'm 10
+
+RAG means looking things up before answering, so the model uses real documents instead of guessing. Classic RAG always does one search, then writes. Agentic RAG makes search a tool the agent controls: it decides whether to search, checks if what it found is useful, rewrites a bad search, tries again, and makes sure the answer is backed by the documents.
+
+Classic RAG is like a pupil who always copies from the first page the library computer shows. Agentic RAG is a pupil who reads that page, thinks "this is about prices, not logins", changes the search words, checks again, and only then writes, or says "I could not find it".
+
+Tiny example from the lesson: the question asks which plan has "SAML login". The first search finds pages about plans, but grading says none mention single sign-on. The agent rewrites "SAML" as "single sign-on SSO", searches again, and finds the Enterprise page.
+
+Words to know:
+- RAG: retrieval-augmented generation, fetching documents to help write an answer.
+- Retrieval: searching a store of documents for relevant pieces.
+- Query rewriting: changing the search words to get better results.
+- Grading: checking whether each found document is relevant.
+- Grounded: every claim in the answer is supported by the documents.
+- Corrective RAG: a design that checks retrieved documents and searches again if they are poor.
+
+Where the picture stops working: real systems grade with a model or judge, not by matching words like the lesson's toy code.
+
 ## Classic RAG vs agentic RAG
 
 Classic RAG is a **workflow**: embed the question, retrieve top-k, stuff them in, generate. It fails

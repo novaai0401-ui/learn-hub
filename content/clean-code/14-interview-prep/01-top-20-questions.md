@@ -6,6 +6,20 @@ objectives:
   - Answer with a position, a reason and a limit
 ---
 
+## Explain it like I'm 10
+
+This lesson collects the 20 clean-code questions interviewers ask most, with full answers. Each strong answer has the same three parts: a position, the reason for it, and the limit where it stops applying. Interviewers mainly look for that balance, not slogans.
+
+Think of a school oral exam. Saying "DRY is good" earns little. Saying "DRY means one source of truth for knowledge, but merging look-alike code can create a wrong abstraction, like when I..." earns full marks.
+
+Tiny example: the question "Is a long function bad?" A great answer: "Length is a hint; the real test is one job at one level. I'd split by level, unless it's a straight-line recipe that reads fine top to bottom."
+
+Words to know:
+- **Position, reason, limit**: what you think, why, and when it no longer holds.
+- **Senior answer**: one that shows judgment and context, not just rules.
+- **Follow-up**: the "why?" or "what if?" question an interviewer asks next.
+- **Missing part**: the piece of an answer, often the limit ("except when..."), that weak answers leave out.
+
 Good senior answers have three parts: **position, reason, limit**. Use this cell to practise the shape.
 
 ```typescript run

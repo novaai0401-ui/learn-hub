@@ -8,6 +8,27 @@ objectives:
   - Know when k-means fails and what to use instead
 ---
 
+## Explain it like I'm 10
+
+k-means sorts things into groups when nobody has said what the groups are. Shops use it to find kinds of customers; search systems use it to organise huge piles of data.
+
+Story: plant 3 flags on a crowded playground and say "stand by your nearest flag". Then move each flag to the middle of its crowd. Children check again, some swap to a now-closer flag, and you move the flags again. Soon nobody wants to swap. "Join the nearest flag" and "move the flag to the middle" are the whole algorithm.
+
+Where the flags start matters: two flags in one crowd can get stuck splitting it while another flag covers two crowds. So you spread the starting flags out (k-means++) and try several starts, keeping the tidiest.
+
+How many flags? More always make tighter groups, so look for where one more stops helping (the elbow), or use the silhouette score.
+
+Tiny example: a point averages 1 step from its own group and 4.5 from the next. Its silhouette is (4.5 - 1) / 4.5, about 0.78: clearly well placed.
+
+Words to know:
+
+- **Cluster / centroid**: a group, and its average point.
+- **Inertia**: total squared distance to centroids; smaller is tighter.
+- **Local minimum**: a result small moves cannot improve, though not the best.
+- **Silhouette**: how much closer a point is to its group than the next.
+- **Gaussian mixture / EM**: soft clustering with probabilities and different widths.
+- **Dendrogram**: the merge tree of hierarchical clustering.
+
 ## The algorithm (Lloyd's)
 
 Goal: split n points into k clusters minimizing **inertia**, the sum of squared distances from each

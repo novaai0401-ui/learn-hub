@@ -9,6 +9,23 @@ objectives:
   - Simulate path matching precedence
 ---
 
+## Explain it like I'm 10
+
+Services give apps an address inside the cluster. To let the outside world in by web address and path, you use Ingress, or its newer, more flexible replacement, the Gateway API.
+
+Think of a shopping centre. The main entrance (Gateway) is run by the centre's management (platform team). Each shop (app team) puts up its own sign saying "visitors for /shoes come to me" (HTTPRoute). The type of entrance, revolving door or sliding door, is the GatewayClass. With older Ingress, one big sign list was shared and much harder to divide between teams.
+
+Tiny example: an HTTPRoute sends shop.example.com/api to Service api and everything else to Service web. It can also send 90 percent to web-v1 and 10 percent to web-v2. Longer, more specific paths win over shorter ones. The popular ingress-nginx controller is being retired, which pushes teams towards Gateway API.
+
+Words to know:
+- **Ingress**: a resource defining HTTP routing rules into the cluster.
+- **Ingress controller**: the software that implements Ingress rules.
+- **TLS termination**: decrypting HTTPS at the entrance.
+- **Gateway API**: the newer, role-oriented routing API.
+- **GatewayClass / Gateway / HTTPRoute**: type of gateway / an instance / routing rules.
+- **Weighted routing**: splitting traffic by percentage.
+- **OpenShift Route**: OpenShift's own equivalent object.
+
 ## Ingress
 
 An **Ingress** is L7 (HTTP) routing config. It does nothing without an **Ingress controller** (NGINX, HAProxy,

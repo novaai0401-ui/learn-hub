@@ -8,6 +8,22 @@ objectives:
   - Choose between Maestro and Appium
 ---
 
+## Explain it like I'm 10
+
+Maestro is a simpler tool for testing mobile apps. You write flows in a plain YAML file, like "tap Login, type email", and Maestro waits automatically for things to appear. It is easier than Appium but more limited.
+
+It is like giving a babysitter a short list: "open the fridge, take out the milk, pour a glass". They wait for the fridge door to open before reaching in, without being told.
+
+Tiny example: a flow says launch app, tap on "Sign in", input text "sam@test.com", assert visible "Welcome". Tags like "smoke" let you run only the quick flows in CI.
+
+Words to know:
+- Maestro: a mobile UI testing tool using YAML flows.
+- Flow: a list of steps to perform.
+- YAML: a plain text format for structured data.
+- Built-in waiting: automatically waiting for elements.
+- Tag: a label to filter flows.
+- Appium: a more flexible but more complex mobile tool.
+
 ## Setup
 
 ```bash

@@ -8,6 +8,24 @@ objectives:
   - Design write policies, scoping and forgetting
 ---
 
+## Explain it like I'm 10
+
+Short-term memory disappears when a conversation ends. Long-term memory is stored outside the model, so an agent can remember facts, past events and ways of doing things next time.
+
+Think of three notebooks. One holds facts ("Riya is allergic to nuts"). One is a diary of what happened ("last Tuesday the delivery was late"). One holds recipes for how to do jobs. When a new question comes in, you look up the most relevant pages and read only those.
+
+Tiny example: the agent saved 3 notes. A user asks about "nut-free snacks". The search compares meanings and returns the allergy note first, because it is closest in meaning.
+
+Words to know:
+- Semantic memory: stored facts.
+- Episodic memory: stored past events or experiences.
+- Procedural memory: stored know-how, like rules or instructions.
+- Embedding: a list of numbers that captures what a piece of text means.
+- Vector memory: a store of embeddings searched by closeness of meaning.
+- Cosine similarity: a score of how alike two embeddings are.
+- Namespace: a label that keeps one user's memories apart from another's.
+- Write path and read path: how memories are saved, and how they are looked up.
+
 ## Three kinds of long-term memory
 
 | Kind | Stores | Example | Typical store |

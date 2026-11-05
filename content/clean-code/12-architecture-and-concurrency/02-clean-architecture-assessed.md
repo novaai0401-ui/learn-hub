@@ -8,6 +8,21 @@ objectives:
   - Judge when it is overkill
 ---
 
+## Explain it like I'm 10
+
+Clean architecture is a popular way of arranging code in rings: business rules in the middle, then use cases, then adapters, with frameworks and databases on the outside. It protects the core well, but it also adds files and layers, and for small or simple apps it can cost more than it saves.
+
+Think of an onion. The heart is protected by layers. For a precious heart that is great. For a tiny snack, peeling six layers is a waste of time.
+
+Tiny example: a 3-screen admin tool that just edits rows in a table might need 3 files. In full clean architecture it could need 15. For a complex banking rule that changes often, those layers earn their keep.
+
+Words to know:
+- **Ring / layer**: a level of code, with inner rings never knowing about outer ones.
+- **Entity**: a core business object with its rules.
+- **Use case**: one action the system does for a user, such as "place order".
+- **Adapter**: code translating between the core and an outside tool.
+- **Ceremony**: extra structure that adds work without adding value.
+
 ## The rings
 
 Entities (business rules), use cases (application flows), interface adapters, frameworks and drivers. The single rule: **source dependencies point inward**. It shares its core with hexagonal (ports and adapters) and onion; see [Hexagonal architecture](/learn/design-principles/10-api-design-and-ddd/04-hexagonal-architecture-acl-and-events).

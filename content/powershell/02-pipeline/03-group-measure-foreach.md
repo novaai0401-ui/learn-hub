@@ -8,6 +8,24 @@ objectives:
   - Choose between ForEach-Object, foreach and .ForEach()
 ---
 
+## Explain it like I'm 10
+
+Once objects are flowing, you often want to group them, count or total them, or change each one. This lesson covers Group-Object, Measure-Object and the three different ways to loop over items.
+
+Think of a class bake sale. You group the cakes by flavour (Group), count how many and add up the money (Measure), and put a price sticker on each cake (ForEach).
+
+Tiny example: three sales: chocolate 2, lemon 3, chocolate 4. Group-Object Flavour gives chocolate with 2 items and lemon with 1. Measure-Object Price -Sum gives 9. ForEach-Object { $_.Price * 2 } gives 4, 6 and 8.
+
+The foreach statement, the ForEach-Object command and the .ForEach() method all loop, but they differ in speed, memory and how they handle the pipeline.
+
+Words to know:
+- **Group-Object**: puts items into groups sharing a property value.
+- **Measure-Object**: counts and computes sum, average, minimum and maximum.
+- **ForEach-Object**: runs a block for each pipeline item.
+- **$\_ / $PSItem**: the current item inside a pipeline block.
+- **foreach statement**: a language loop over a collection already in memory.
+- **.ForEach()**: a method on collections that loops too.
+
 The hidden setup defines the same `$people` list as the previous lesson (Ana/Eng/120/34, Bo/Sales/80/41, Cy/Eng/150/29, Dee/Ops/95/41, Eli/Sales/70/25).
 
 ## Group-Object

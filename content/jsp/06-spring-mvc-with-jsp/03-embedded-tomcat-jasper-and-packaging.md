@@ -8,6 +8,23 @@ objectives:
   - Explain why Spring Boot recommends war packaging for JSP
 ---
 
+## Explain it like I'm 10
+
+Spring Boot apps usually come with a server built inside them, called embedded Tomcat. JSP needs extra pieces added: the part that compiles JSPs and the tag library. Java also renamed its web package names from "javax" to "jakarta", so old and new parts must match. And JSPs are happiest packed as a WAR file, not a single runnable JAR.
+
+Think of a lunchbox that comes with a built-in mini fridge. To make toast you still have to pack a toaster yourself. If your toaster uses old plugs and the box has new sockets, nothing works until the plugs match.
+
+Tiny example: the app needs the JSP compiler (Jasper) plus JSTL in their jakarta versions. Mixing a javax JSTL with Spring Boot 3 gives errors like "class not found". Packed as a WAR, pages under /WEB-INF/jsp are found normally; a runnable JAR does not even pack the JSP files in, so the page gives "404 not found".
+
+Words to know:
+- **Embedded Tomcat**: a Tomcat server bundled inside your application.
+- **Jasper**: Tomcat's JSP engine that translates and compiles JSP files.
+- **javax / jakarta**: the old and new package names for Java web APIs; Spring Boot 3 uses jakarta.
+- **WAR**: web application archive, the standard folder layout for web apps.
+- **Executable JAR**: one file you start with "java -jar", which does not suit JSPs.
+- **Graceful shutdown**: letting requests in progress finish before the server stops.
+
+
 ## Dependencies
 
 Spring Boot's `spring-boot-starter-web` embeds Tomcat **without** the JSP engine. You add Jasper

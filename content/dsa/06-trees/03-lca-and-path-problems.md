@@ -8,6 +8,24 @@ objectives:
   - Count downward paths with a target sum using prefix sums on the recursion path
 ---
 
+## Explain it like I'm 10
+
+The lowest common ancestor of two nodes is the deepest node that has both of them below it. Path problems ask about routes through a tree, like the biggest total along any path.
+
+**Picture it:** in a family tree, the lowest common ancestor of two cousins is their shared grandparent, the closest relative they both descend from. In a BST it is even easier: if both are smaller than you, go left; if both bigger, go right; otherwise you are it.
+
+**Tiny example:** a tree with root 1, children 2 and 3, and 2's children 4 and 5. The LCA of 4 and 5 is 2. The LCA of 4 and 3 is 1.
+
+For "how many downward paths add to 8?", keep running totals from the root, like prefix sums on a list. For many LCA questions, binary lifting stores each node's ancestors 1, 2, 4, 8 steps up, so you can jump quickly.
+
+**Words to know:**
+- **Ancestor**: a node above another on its path to the root.
+- **LCA**: lowest common ancestor.
+- **Path sum**: total of the values along a path.
+- **Maximum path sum**: the largest total along any path, which may bend at one node.
+- **Prefix sum on paths**: running totals from the root.
+- **Binary lifting**: storing ancestors at power-of-two distances.
+
 ```js setup
 class TreeNode { constructor(val, left = null, right = null) { this.val = val; this.left = left; this.right = right; } }
 function build(arr) {

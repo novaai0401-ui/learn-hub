@@ -9,6 +9,23 @@ objectives:
   - Author an exports map that works for Node, bundlers and TypeScript
 ---
 
+## Explain it like I'm 10
+
+When you write import "lodash", Node has to find the actual file. It looks in node_modules folders and reads the package's package.json. The exports field lists which files the package allows you to import, and can choose different files for import versus require. If a package ships both, you might accidentally load it twice.
+
+Think of a big apartment building. The address "lodash" gets you to the front desk. The exports field is the receptionist's list of which doors visitors may knock on, and which door depending on who is visiting.
+
+Example: exports says { "import": "./index.mjs", "require": "./index.cjs" }. import gets the .mjs file; require gets the .cjs file. Node checks the keys in the order they are written and takes the first one that matches, so order matters. A file not listed in exports cannot be imported at all. If both builds are used in one app, there are two separate copies and their state is not shared.
+
+**Words to know**
+- **Bare specifier**: an import name like "lodash" with no path.
+- **Resolution**: turning a specifier into a file path.
+- **exports field**: package.json map of public entry points.
+- **Conditions**: keys like import, require, node, default, matched in order.
+- **Subpath pattern**: exports entries like "./utils/*".
+- **imports field**: internal aliases starting with #.
+- **Dual-package hazard**: the same package loaded as both ESM and CJS.
+
 ## From specifier to file
 
 1. **Builtins**: `node:fs` (always prefer the `node:` prefix; some new modules such as `node:test` and `node:sqlite` exist **only** with it).

@@ -8,6 +8,22 @@ objectives:
   - Explain why element collections re-insert on change and how @OrderColumn helps
 ---
 
+## Explain it like I'm 10
+
+An element collection is a list or set of simple values, like a book's tags, stored in a side table that belongs to the owner. It is easy, but changing one item often makes Hibernate delete everything and write it all again.
+
+Think of a sticker sheet glued into a notebook. The stickers belong to that notebook only. Sometimes, to change one sticker, the helper peels off every sticker and sticks them all back on, with the change.
+
+Tiny example: Book "Clean Code" has tags {craft, java} in table book_tags (book_id, tag). Removing "craft" from this Set deletes just that one row, because the value is the key. But replacing the whole set with a new one, or editing a List with no order column, deletes all the book's rows and inserts them again. When each item needs its own id or changes often, make it a real child entity.
+
+**Words to know**
+- **@ElementCollection**: maps a collection of basic values or embeddables.
+- **Collection table**: the side table storing those values.
+- **@CollectionTable**: names that table and its join column.
+- **Set / List / Map**: unique values, ordered values, or key-value pairs.
+- **Delete-and-reinsert**: rewriting all rows when the collection changes.
+- **Child entity**: a separate entity with its own id and lifecycle.
+
 ## The mapping
 
 ```java

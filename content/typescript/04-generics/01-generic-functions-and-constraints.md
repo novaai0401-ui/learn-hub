@@ -8,6 +8,21 @@ objectives:
   - Avoid the "generic that should be a union" anti-pattern
 ---
 
+## Explain it like I'm 10
+
+A generic function has a type placeholder that is filled in each time you call it. This lets one function work with many types while still remembering which type went in, so it knows what comes out. A constraint limits the placeholder to types that have what you need.
+
+Think of a photocopier. Put in a drawing, out comes a drawing; put in a letter, out comes a letter. The machine is the same, but it keeps track of what kind of paper went in.
+
+Example: lastOf<T>(items: T[]): T | undefined. lastOf([1, 2, 3]) gives back a number; lastOf(["a"]) gives back a string. longest<T extends { length: number }> only accepts things with a length.
+
+**Words to know**
+- **Generic**: code with a type parameter filled in later.
+- **Type parameter**: the placeholder, usually written T.
+- **Constraint (extends)**: a rule that the type parameter must fit.
+- **Inference**: TypeScript working out T from the arguments.
+- **Type argument**: an explicit type you pass, like identity<number>(42).
+
 ## Why generics
 
 Without a type parameter you either lose information (`unknown` in, `unknown` out) or lie (`any`).

@@ -8,6 +8,26 @@ objectives:
   - Reach for partition, removeprefix and translate when they fit
 ---
 
+## Explain it like I'm 10
+
+Text comes with built-in tools for everyday jobs: chopping a sentence into words, gluing words together, trimming spaces, swapping parts, changing capitals, and asking "is this all digits?".
+
+Think of a craft table. Split is scissors: cut "alpha, beta, gamma" at each comma. Join is glue: stick x, y, z together with ", " between. Strip trims the ragged edges off a strip of paper.
+
+Tiny example: "  alpha, beta ,gamma  " cut at commas and trimmed gives alpha, beta, gamma. "timeout=30" split at the first equals sign gives "timeout" and "30". Looking for "an" in "banana" finds position 1; looking for "x" gives -1 with find but an error with index.
+
+Where the picture stops working: strip("abc") does not cut off the word "abc"; it trims any of a, b or c from both ends. Use removeprefix or removesuffix for a whole word.
+
+Words to know:
+- **split / join**: text to list / list to text.
+- **strip**: remove spaces or chosen characters from the ends.
+- **replace**: swap one piece of text for another.
+- **find / index**: locate text; -1 versus an error when missing.
+- **Predicate**: a yes-or-no question like isdigit.
+- **partition**: split once into before, separator, after.
+- **casefold**: a stronger lowercase for comparisons.
+- **translate**: swap or delete many characters via a table.
+
 ## split and join
 
 ```python run

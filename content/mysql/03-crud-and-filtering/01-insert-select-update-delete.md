@@ -8,6 +8,22 @@ objectives:
   - Update and delete with a WHERE clause and understand affected-row counts
 ---
 
+## Explain it like I'm 10
+
+Four basic commands do most of the work in a database. INSERT adds rows, SELECT reads them, UPDATE changes them, and DELETE removes them. You can add many rows at once, copy rows from a query, sort and page through results, and protect yourself from changing every row by accident.
+
+Think of a class register. Add a new pupil (insert), read the list (select), fix a spelling (update), remove a pupil who left (delete).
+
+Example: INSERT INTO pupils (name) VALUES ('Ana'), ('Leo'). SELECT name FROM pupils ORDER BY name LIMIT 1 gives Ana. UPDATE pupils SET name = 'Leo B' WHERE id = 2 changes one row. Forgetting the WHERE would change them all.
+
+**Words to know**
+- **CRUD**: create, read, update, delete.
+- **INSERT ... SELECT**: insert rows produced by a query.
+- **Projection**: choosing which columns to return.
+- **ORDER BY / LIMIT / OFFSET**: sorting / max rows / rows to skip.
+- **WHERE**: a filter for which rows are affected.
+- **Safe-update habit**: always checking the WHERE, often by running a SELECT first.
+
 ## Seed data
 
 ```sql setup

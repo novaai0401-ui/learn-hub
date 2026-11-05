@@ -8,6 +8,22 @@ objectives:
   - Recommend an approach for sharing code across repositories
 ---
 
+## Explain it like I'm 10
+
+Sometimes one project needs to include another project's code. Git offers two ways: submodules, which keep a pointer to an exact commit of the other repository, and subtrees, which copy the other project's files and history right into yours.
+
+Think of a school report that uses a map. A submodule is a sticky note saying "use the map from the library, edition 3, page 12": small, but everyone must fetch the map separately. A subtree is photocopying the map and gluing it into your report: bigger, but complete on its own.
+
+Tiny example: your app uses a shared "ui-kit" repository. With a submodule, your repo stores "ui-kit at commit 4f2a"; new teammates must run "git submodule update --init". With a subtree, ui-kit files just sit in a folder of your repo.
+
+Words to know:
+- **Submodule**: a nested repository pinned to one commit.
+- **Gitlink**: the special tree entry storing that pinned commit id.
+- **.gitmodules**: the file listing submodule paths and URLs.
+- **Subtree**: another project merged into a folder of your repo.
+- **Monorepo**: one repository holding many projects.
+- **Package manager**: a tool like npm that installs shared code as versioned packages.
+
 ## Submodules
 
 A submodule records **a specific commit** of another repository at a path. The superproject stores:

@@ -8,6 +8,29 @@ objectives:
   - Control tree overfitting with depth, min samples and pruning
 ---
 
+## Explain it like I'm 10
+
+A decision tree predicts by asking a chain of yes/no questions, like "Twenty Questions". It is easy to read and is the building block of the strongest models for spreadsheet-style data.
+
+Story: guessing an animal. "Feathers?" Yes. "Can it fly?" No. "Black and white?" Yes. Penguin! A tree learns which questions to ask, picking at each step the one that best sorts the answers into tidy groups.
+
+Tidiness is **impurity**. A basket of only apples is pure; half apples, half oranges is as messy as it gets. A good question splits one messy basket into two tidier ones.
+
+Tiny example: 3 apples and 3 oranges have Gini impurity 0.5. Splitting into {apple, apple, orange} and {orange, orange, apple} gives two baskets of about 0.44: a little tidier.
+
+Let a tree keep asking forever and it ends with one fruit per basket, memorising every quirk. Limiting depth or basket size prevents that.
+
+Where the picture stops working: the tree picks the best question one step at a time, so it can miss a question that looks useless now but pays off later.
+
+Words to know:
+
+- **Node / leaf**: a question point, and an end point with the prediction.
+- **Split / threshold**: a question like "is x at most 3?".
+- **Gini impurity / entropy**: two measures of messiness.
+- **Information gain**: how much a split reduces messiness.
+- **Greedy**: best step now, no planning ahead.
+- **Pruning**: cutting back branches that do not earn their keep.
+
 ## How a tree decides
 
 A decision tree asks yes/no questions (`petal_length <= 2.45?`) and routes the example down to a leaf

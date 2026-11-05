@@ -8,6 +8,22 @@ objectives:
   - Use PIPESTATUS and tee
 ---
 
+## Explain it like I'm 10
+
+A pipe joins two programs so the output of the first flows straight into the input of the second. All the programs in a pipeline run at the same time.
+
+Think of a line of children passing buckets of water. Each child starts as soon as buckets arrive; nobody waits for the whole job to finish. If the last child stops early, the earlier ones get told "nobody is catching any more" and stop too.
+
+Tiny example: cat log.txt | grep error | wc -l counts error lines. By default, the pipeline's result is only the last command's result, so if cat fails but wc works, the whole thing looks fine. Turning on pipefail fixes that.
+
+Words to know:
+- **Pipe (|)**: connects one program's output to the next one's input.
+- **Pipeline**: a chain of piped commands.
+- **pipefail**: makes the pipeline fail if any command in it fails.
+- **PIPESTATUS**: an array of every command's exit code from the last pipeline.
+- **SIGPIPE**: the signal a writer gets when the reader has gone away.
+- **Buffering**: holding output in chunks before passing it on.
+
 ## What a pipe is
 
 `a | b` asks the kernel for a **pipe** (a small in-memory buffer, 64 KiB on Linux), forks both processes, connects

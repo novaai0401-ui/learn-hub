@@ -8,6 +8,23 @@ objectives:
   - Avoid NPE and performance traps caused by wrappers
 ---
 
+## Explain it like I'm 10
+
+Some parts of Java, like lists, can only hold "objects", not plain numbers. So every plain number type has a wrapper: a little object that holds one number inside it. Java wraps and unwraps numbers for you automatically, which is handy but hides a few traps.
+
+Picture putting a coin into a small gift box so it can go on a shelf that only accepts boxes. To spend the coin, you take it back out. Java keeps a ready-made set of boxes for the small coins from -128 to 127 and hands out the same box each time; bigger coins always get a brand-new box.
+
+That is why asking "is this the very same box?" says yes for two boxes holding 127 but no for two boxes holding 128, even though both hold equal coins. The right question is "do they hold the same value?" And if the box is empty (nothing there at all) and you try to take the coin out, the program crashes.
+
+Example: a score board stores Mia = 5. Looking up Sam, who is not there, gives "nothing". Treating that nothing as a number fails.
+
+Words to know:
+- **Wrapper**: an object that holds one plain value, such as an Integer holding an int.
+- **Autoboxing**: Java putting a plain value into its wrapper for you.
+- **Unboxing**: Java taking the plain value back out.
+- **null**: "no object here at all".
+- **== versus equals**: same box versus same value inside.
+
 ## Why wrappers exist
 
 Generics and collections work only with reference types, so every primitive has a wrapper class:

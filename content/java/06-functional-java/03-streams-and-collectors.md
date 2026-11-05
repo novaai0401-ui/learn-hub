@@ -8,6 +8,26 @@ objectives:
   - Explain the pitfalls of parallel streams and side effects
 ---
 
+## Explain it like I'm 10
+
+A stream is a way to process a group of items as a pipeline of steps: keep some, change them, then gather the results. Collectors are the different ways of gathering at the end, like a list, a count or groups.
+
+Think of a factory conveyor belt. Items ride past stations: "keep only the even ones", "square them", "stop after two". Nothing moves until someone at the end presses "go" and asks for the result. Then items travel one at a time all the way along, so the belt can stop early once it has enough.
+
+Example: from 1 to 6, keep evens (2, 4, 6), square them (4, 16, 36), and keep the first two: [4, 16]. The belt never even squares 6.
+
+Collectors are like sorting bins at the end: group orders by customer, total the money per product, or split into "big" and "small" piles.
+
+Parallel streams put several workers on the belt. That only helps for big, simple jobs, and workers sharing one notebook scribble over each other. A belt runs only once.
+
+Words to know:
+- **Stream**: a one-time pipeline over a group of items.
+- **Intermediate operation**: a lazy step such as filter or map.
+- **Terminal operation**: the final step that starts the work, such as collect.
+- **Lazy**: does nothing until a result is asked for.
+- **Collector**: a rule for gathering results, such as groupingBy.
+- **reduce**: combine all items into one value, such as a sum.
+
 ## Pipelines are lazy
 
 A stream = **source → zero or more intermediate ops → one terminal op**. Intermediate ops

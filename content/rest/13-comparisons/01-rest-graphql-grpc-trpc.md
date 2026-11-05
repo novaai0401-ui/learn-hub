@@ -8,6 +8,25 @@ objectives:
   - Recommend a style for a scenario and defend it
 ---
 
+## Explain it like I'm 10
+
+REST, GraphQL, gRPC and tRPC are four popular ways for programs to talk. They can all do the same jobs, but they differ in how they describe data, cache, report errors, change over time, stream and work in browsers.
+
+Think of four ways to order food. REST is a menu of fixed dishes at fixed counters. GraphQL is telling one waiter exactly which items you want on your plate. gRPC is a kitchen hatch with a strict order form and very compact notes, great between kitchen staff. tRPC is talking directly to the chef because you both work in the same small kitchen and speak the same language.
+
+Tiny example: getting user 7's name. REST: GET /users/7. GraphQL: { user(id: 7) { name } }. gRPC: call GetUser with id 7 using a binary message. tRPC: call api.user.get(7) from TypeScript with shared types.
+
+gRPC messages are small because field names are sent as numbers, not words.
+
+Words to know:
+- **GraphQL**: a query language where clients choose the fields they want.
+- **gRPC**: a high-speed RPC framework using Protocol Buffers over HTTP/2.
+- **tRPC**: a TypeScript library that shares types between client and server.
+- **RPC**: remote procedure call, calling a function on another machine.
+- **Schema**: the formal description of data and operations.
+- **Protocol Buffers (protobuf)**: a compact binary data format.
+- **Resolver**: GraphQL code that fetches one field's value.
+
 ## One operation, four styles
 
 ```http

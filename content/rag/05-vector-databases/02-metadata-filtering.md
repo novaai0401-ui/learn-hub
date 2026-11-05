@@ -8,6 +8,28 @@ objectives:
   - Choose a filtering strategy by selectivity and know each database's behaviour
 ---
 
+## Explain it like I'm 10
+
+Most real searches come with a rule attached: only this customer's files, only billing documents, only things this person may see. Applying those rules to vector search is trickier than it sounds.
+
+Imagine looking for the 10 red marbles closest to you in a huge jar where only 3 out of 100 marbles are red.
+- **Post-filter**: grab the 10 nearest marbles, then throw away the non-red ones. You may end up with zero.
+- **Pre-filter**: first pick out every red marble, then find the nearest among them. Exact, but slow if most marbles are red.
+- **Filter-aware search**: walk through the jar as usual but only collect red ones. Works well, though with very rare colours you must walk a long way.
+
+Tiny example: with 400 vectors and a tag on only 3 percent of them, grabbing the 10 nearest and filtering usually leaves nothing. To expect 10 matches you would need to grab about 334.
+
+Good databases switch between these strategies depending on how rare the filter is.
+
+Words to know:
+- **Filter**: a rule on labels that results must satisfy.
+- **Selectivity**: what fraction of items pass the filter.
+- **Post-filtering / pre-filtering**: filtering after or before the vector search.
+- **Payload index**: an index on labels so filters are fast.
+- **Tenant**: one customer whose data must stay separate from others.
+- **ACL (access control list)**: the list of who may see something.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

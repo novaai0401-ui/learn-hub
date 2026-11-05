@@ -9,6 +9,22 @@ objectives:
   - Choose a source map setting for development and production
 ---
 
+## Explain it like I'm 10
+
+Four things that make bundles work well. The runtime is the small piece of code that loads modules. HMR swaps changed code into a running page during development. Content hashes let browsers cache files for a long time. Source maps link built code back to the original.
+
+**Picture it:** a library card catalogue (runtime) that knows where every book is. HMR is replacing one page of a book while someone is still reading the rest. Content hashes are like putting the date of printing on each book's spine: if the book changes, the spine changes, so the reader knows to get the new one. A source map is the translation key back to the author's handwriting.
+
+**Tiny example:** `main.a1b2.js` is cached for a year. You fix a bug; the file becomes `main.c3d4.js`, so browsers fetch it fresh, while untouched files keep their old names and stay cached.
+
+**Words to know:**
+- **Runtime**: webpack's module loading and chunk fetching code.
+- **HMR**: Hot Module Replacement, updating modules without a full reload.
+- **contenthash**: a hash of a file's content placed in its name.
+- **Long-term caching**: letting browsers keep files for a long time.
+- **Source map**: a file mapping built code to original source.
+- **devtool**: webpack's setting for the source map style.
+
 ## The runtime
 
 Every bundle ships a small runtime: `__webpack_require__`, the module cache, helpers for ESM interop (`.d`, `.r`, `.n`), the chunk loader (`.e`, JSONP or `import()`), `publicPath` (`.p`), and a **manifest** mapping chunk ids to their hashed filenames. That manifest is why the runtime's content changes whenever any async chunk changes.

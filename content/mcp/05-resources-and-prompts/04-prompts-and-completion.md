@@ -8,6 +8,23 @@ objectives:
   - Implement completion/complete for prompt arguments
 ---
 
+## Explain it like I'm 10
+
+A **prompt** in MCP is a ready-made message template a server offers, like "summarize this bug report." The person picks it, usually from a menu or a slash command, fills in a few details, and the server returns the finished messages to send to the AI. **Completion** helps fill those details by suggesting values as you type.
+
+Think of Mad Libs. The page already has the story; you fill in the blanks. Completion is a friend whispering suggestions while you write: "you typed 'ba', did you mean banana?"
+
+Tiny example: prompt "review_code" takes a required "language" and an optional "focus." Typing "py" for language, completion suggests "python." The server returns two messages: an instruction and the file contents attached as an embedded resource.
+
+Prompts are user-controlled: a person chooses them, not the model.
+
+Words to know:
+- **Prompt (MCP)**: a server-provided template that produces messages.
+- **prompts/list / prompts/get**: list available prompts, then fetch one with arguments.
+- **Argument**: a named value filled into the template, required or optional.
+- **Embedded resource**: resource contents included inside a message.
+- **completion/complete**: the request asking for suggested values for an argument.
+
 ## Prompts
 
 A prompt is a reusable, **user-invoked** template: the host shows it (often as a slash command such as

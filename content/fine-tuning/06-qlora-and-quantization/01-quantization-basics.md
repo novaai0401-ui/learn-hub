@@ -8,6 +8,23 @@ objectives:
   - Measure quantization error as bits and block size change
 ---
 
+## Explain it like I'm 10
+
+Models store billions of numbers, and each one normally takes 2 bytes. Quantization stores each number with fewer bits by rounding it to one of a small set of allowed values, plus a scale that says how big the steps are. The model gets much smaller, at the cost of a little rounding error.
+
+Think of a ruler with only a few marks. If the ruler goes from 0 to 10 with marks every 1, you round 3.4 to 3. Now imagine one giant value of 1,000 in the list: the ruler must stretch to 1,000, the marks get 100 apart, and all your small numbers round to 0. The fix is to give each small group of numbers its own ruler.
+
+Tiny example: numbers 0.3, -0.6, 0.9 in 3 bits (3 steps each side of zero). The biggest absolute value is 0.9, so the scale is 0.9 divided by 3, which is 0.3. So 0.3 becomes 1 step, -0.6 becomes -2 steps, and 0.9 becomes 3 steps.
+
+Words to know:
+- **Quantization**: storing numbers with fewer bits by rounding to a grid.
+- **Scale**: the size of one step on that grid.
+- **Absmax**: picking the scale from the biggest absolute value.
+- **Zero-point**: an offset that lets the grid cover an uneven range of values.
+- **Dequantize**: turn the small integers back into approximate real numbers.
+- **Outlier**: a value much larger than the rest.
+- **Blockwise**: giving every small block of values its own scale.
+
 ## Storing weights in fewer bits
 
 A bf16 weight takes 2 bytes. An 8B model is 16 GB in bf16, 8 GB in int8, about 4 GB in 4-bit. **Quantization** maps

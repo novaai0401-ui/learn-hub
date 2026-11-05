@@ -8,6 +8,23 @@ objectives:
   - Treat grids as implicit graphs, including multi-source BFS
 ---
 
+## Explain it like I'm 10
+
+A graph is a set of points joined by lines, like towns and roads. BFS and DFS are the two basic ways to explore it, and a grid is just a graph where each square connects to its neighbours.
+
+**Picture it:** ripples in a pond. Drop a stone and the ripple reaches nearby spots first, then further ones. That is BFS, and it finds the shortest number of steps. DFS is like exploring a cave by following one tunnel to its end before trying another.
+
+**Tiny example:** a map with 1 for land and 0 for water. Counting islands: each time you find unvisited land, count one island and explore all connected land so you do not count it again. Rotting oranges: every rotten orange starts a ripple at the same time, and the number of ripple rounds is the minutes needed.
+
+**Words to know:**
+- **Graph**: nodes connected by edges.
+- **Adjacency list**: for each node, a list of its neighbours.
+- **Adjacency matrix**: a grid saying whether each pair is connected.
+- **BFS**: breadth-first, level by level, using a queue.
+- **DFS**: depth-first, using recursion or a stack.
+- **Multi-source BFS**: BFS starting from several nodes at once.
+- **Unweighted shortest path**: fewest edges, found by BFS.
+
 ## Representations
 
 | | Adjacency list | Adjacency matrix |

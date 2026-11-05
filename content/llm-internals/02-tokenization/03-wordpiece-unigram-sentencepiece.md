@@ -8,6 +8,25 @@ objectives:
   - Explain SentencePiece's whitespace handling and why T5 and Llama 2 used it
 ---
 
+## Explain it like I'm 10
+
+BPE is not the only way to choose word pieces. This lesson meets three cousins.
+
+- **WordPiece** (used by BERT) also glues pairs, but prefers pairs whose parts rarely appear apart, not just common pairs. To chop a word it grabs the longest piece it knows from the left, then the next longest, and so on. If it gets stuck, the whole word becomes "unknown".
+- **Unigram** works the other way round. Start with a huge list of pieces, give each a likelihood, and throw away the least useful until the list is the right size. To chop a word, it considers all the ways and keeps the most likely one.
+- **SentencePiece** is a toolkit that runs BPE or Unigram straight on raw text, treating the space as an ordinary symbol. That helps languages that do not use spaces.
+
+Analogy: cutting a cake. WordPiece always cuts the biggest slice it can from the left. Unigram looks at every way to cut and picks the best overall.
+
+Tiny example: with pieces "play" and "##ing", WordPiece turns "playing" into "play" + "##ing".
+
+Words to know:
+- **`##` prefix**: marks a piece that continues a word rather than starting one.
+- **Greedy longest-match**: always take the longest known piece first.
+- **Viterbi**: a step-by-step method to find the single best way to split a word.
+- **Byte fallback**: spelling an unknown character as raw bytes instead of "unknown".
+- **`▁` symbol**: SentencePiece's visible stand-in for a space.
+
 ## WordPiece (BERT)
 
 WordPiece also merges pairs, but chooses the pair that most increases the training-data likelihood. In the

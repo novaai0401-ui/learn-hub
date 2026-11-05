@@ -8,6 +8,22 @@ objectives:
   - Choose deep dives that show senior depth and discuss trade-offs explicitly
 ---
 
+## Explain it like I'm 10
+
+In a system design interview, you are given a vague product, like "design a news feed", and must lead the discussion to a sensible design in about an hour. The interviewer wants you to steer.
+
+**Picture it:** a tour guide in a new city. A good guide asks what you want to see, plans a route, shows the big sights first, then takes you down one or two interesting side streets. A poor guide wanders and waits for you to choose every turn.
+
+**Tiny example:** "10 million daily users, each loading the feed 5 times a day" is 50 million loads a day. Divide by about 100,000 seconds in a day: about 500 per second on average. Peaks are often 2 to 3 times the average, so plan for about 1,000 to 1,500 per second. Then say what the number means for the design, such as whether you need a cache.
+
+**Words to know:**
+- **Requirements**: what the system must do (functional) and how well (non-functional).
+- **Back-of-envelope estimate**: quick rough maths about size and load.
+- **QPS**: queries per second.
+- **High-level design**: the main boxes and how they connect.
+- **Deep dive**: a detailed look at one tricky part.
+- **Trade-off**: the cost you accept for a benefit.
+
 ## You drive
 
 In a senior design round, the interviewer deliberately gives a vague prompt ("design a news feed", "design the front end of a collaborative doc editor") and waits to see whether you **create structure**. The single biggest senior signal is that you lead the conversation: announce a plan, keep time, and check in.

@@ -7,6 +7,21 @@ objectives:
   - Use records, streams, and sealed types in Java
 ---
 
+## Explain it like I'm 10
+
+The same clean-up ideas work in different languages, but each language has its own best tools for the job. Python has dataclasses and comprehensions; modern Java has records and streams. Learning both shows the idea is bigger than any one language.
+
+Think of tidying two different houses. One has drawers, the other has shelves. The goal, putting things where they belong, is the same, but you use what each house has.
+
+Tiny example: in Python, a dictionary `{"name": "Ana", "score": 9}` passed everywhere becomes `@dataclass class Player`. In Java, a class with 4 setters becomes `record Player(String name, int score)`.
+
+Words to know:
+- **Dataclass**: a Python shortcut for simple classes that hold data.
+- **Comprehension**: Python's one-line way to build a list from a loop.
+- **Record**: a Java type for immutable data with less boilerplate.
+- **Stream**: Java's way of chaining operations like filter and map over a collection.
+- **Mutable bean**: an old-style Java class full of getters and setters that anyone can change.
+
 ## Python: from loops and dicts to dataclasses
 
 ```python run

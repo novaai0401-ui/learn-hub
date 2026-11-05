@@ -8,6 +8,20 @@ objectives:
   - Disable distribution deliberately with a tuple wrapper
 ---
 
+## Explain it like I'm 10
+
+A conditional type is an if/else for types: if this type fits that shape, the result is one type, otherwise another. infer lets you pull a piece out of a type while matching, like grabbing what is inside a box. When the input is a union, the check runs on each member separately.
+
+Think of a sorting machine at a recycling plant. If an item is plastic, send it left; otherwise right. infer is the machine reading the label on the bottle as it passes.
+
+Example: IsString<T> = T extends string ? "yes" : "no". IsString<"hi"> is "yes". Unwrap<Promise<number>> using infer gives number. Given string | number, the check runs twice and gives "yes" | "no".
+
+**Words to know**
+- **Conditional type**: A extends B ? X : Y.
+- **infer**: declare a type variable captured during matching.
+- **Distributive**: a conditional type applied to each member of a union separately.
+- **Naked type parameter**: a bare T in the check, which triggers distribution.
+
 ## `A extends B ? X : Y`
 
 ```typescript run

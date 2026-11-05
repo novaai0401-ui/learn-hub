@@ -8,6 +8,25 @@ objectives:
   - Run Pester in CI with code coverage and NUnit/JUnit output
 ---
 
+## Explain it like I'm 10
+
+Pester is PowerShell's testing framework. You write small checks, like "this function should return 5", and Pester runs them and reports which pass and which fail. It can also fake commands so tests do not touch real systems.
+
+Think of a toy factory quality check. Each toy goes through checks: "wheels turn", "lights work". If testing the lights would use real batteries, you plug in a pretend battery instead. That pretend battery is a mock.
+
+Tiny example: Describe 'Add' { It 'adds 2 and 3' { Add 2 3 | Should -Be 5 } }. Running Invoke-Pester prints one passing test. Mock Remove-Item lets you test a cleanup function without deleting anything, then Should -Invoke Remove-Item -Times 1 checks it was called.
+
+Pester 5 first discovers tests, then runs them, which changes where setup code must go.
+
+Words to know:
+- **Pester**: the standard PowerShell test framework.
+- **Describe / Context / It**: group, sub-group, and single test.
+- **Should**: an assertion that checks a value.
+- **BeforeAll / BeforeEach**: setup code run once or before each test.
+- **Mock**: a fake version of a command for testing.
+- **TestDrive**: a temporary folder that tests can safely use.
+- **Discovery / run phase**: Pester's two passes over a test file.
+
 > Windows ships **Pester 3.4** inside Windows PowerShell 5.1, which has a different, incompatible syntax. Always `Install-PSResource Pester` (or `Install-Module Pester -Force -SkipPublisherCheck`) to get **Pester 5.x** and `Import-Module Pester -MinimumVersion 5.0`. Because the cell runner may have only the old in-box version, the runnable cells below use a ~40-line mini Pester written in PowerShell that implements the same `Describe`/`It`/`Should`/`Mock` ideas. The static fences are real Pester 5 code.
 
 ## Anatomy of a Pester 5 test file

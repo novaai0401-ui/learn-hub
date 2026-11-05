@@ -8,6 +8,22 @@ objectives:
   - Introduce TDD to a team
 ---
 
+## Explain it like I'm 10
+
+TDD is not always the best fit. When you are still exploring an idea, designing how something looks, or working in old code with no tests, writing tests first can slow you down or warp the design. This lesson looks at the evidence and gives an honest view.
+
+It is like planning every step of a walk in a map-less forest. If you do not yet know where you are going, wander first, then plan the path. And on an old house, you check the walls before following a fresh building plan.
+
+Tiny example: you are trying 3 ways to draw a chart to see which looks best. Writing tests first for all 3 wastes time; spike first, then test the winner. In legacy code, you first add tests that capture current behaviour before changing anything.
+
+Words to know:
+- Spike: a quick throwaway experiment to learn something.
+- Legacy code: existing code, often without tests.
+- Test-induced design damage: making code worse just to make it testable.
+- Characterisation test: a test that records what code does now.
+- Evidence: results from studies on whether TDD helps.
+- Fit: how well a practice suits a situation.
+
 ## Poor fits
 
 - **Exploration**: you do not yet know what to build. Spike, learn, discard, then drive.

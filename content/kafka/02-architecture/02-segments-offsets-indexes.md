@@ -8,6 +8,22 @@ objectives:
   - Explain segment rolling and why retention works per segment
 ---
 
+## Explain it like I'm 10
+
+On disk, each partition is not one giant file. Kafka chops it into segment files, and keeps small index files so it can jump quickly to any offset or time instead of reading from the start.
+
+Think of a long encyclopedia split into volumes A to C, D to F, and so on. Each volume's spine says the first word inside. To find "dolphin" you pick volume D to F, then use the index at the back that lists a few page numbers, like "D starts page 1, Do starts page 120", and flip close to it.
+
+Tiny example: a partition has segments starting at offsets 0, 1000 and 2000. To read offset 1500, Kafka opens the segment starting at 1000, checks the sparse index ("1480 is at byte 70,000"), jumps there and reads forward a few records.
+
+Words to know:
+- **Segment**: one file holding a range of a partition's records.
+- **Active segment**: the newest segment, still being written.
+- **Offset index**: maps some offsets to byte positions in the segment.
+- **Time index**: maps timestamps to offsets.
+- **Sparse index**: an index with entries only every so often, not for every record.
+- **Log end offset / committed offset**: the next offset to be written / where a group will resume.
+
 ## On disk
 
 Each partition replica is a directory `<topic>-<partition>` under `log.dirs`, containing **segments**. A segment is a set of files named by its **base offset** (the first offset it contains), zero-padded to 20 digits.

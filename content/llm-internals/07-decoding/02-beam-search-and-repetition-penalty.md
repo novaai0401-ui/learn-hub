@@ -8,6 +8,25 @@ objectives:
   - Implement repetition, frequency and presence penalties
 ---
 
+## Explain it like I'm 10
+
+Greedy decoding follows only one path. Beam search keeps several of the best partial sentences going at once and, at each step, extends all of them and keeps the best few. Sometimes a choice that looks worse now leads to a much better ending.
+
+Picture exploring a cave with three torches. Instead of always taking the brightest tunnel, you send a torch down each of the three most promising tunnels and keep the three best as you go.
+
+Tiny example: greedy picks A (0.5), then its best follower z (0.4): total 0.5 times 0.4 = 0.20. Beam search also keeps B (0.4), whose follower x has 0.9: total 0.36, a better sentence.
+
+Longer sentences always multiply in more chances below 1, so beam search is unfairly drawn to short answers; we divide by length to be fair. For chatting, beam search tends to sound bland, so sampling is used instead.
+
+Repetition penalties stop the model from saying the same thing over and over by lowering the score of tokens it has already used. Too much penalty hurts, since words like "the" and names need repeating.
+
+Words to know:
+- **Beam / beam width**: one kept candidate sentence / how many are kept.
+- **Length normalisation**: dividing a sentence's score by its length (to some power).
+- **Repetition penalty**: shrinking the score of any token already used.
+- **Frequency penalty**: lowering a token's score more for every time it has appeared.
+- **Presence penalty**: a one-time lowering for any token that has appeared at all.
+
 ## Beam search
 
 Greedy keeps one hypothesis. Beam search keeps the **B best partial sequences** by total log-probability: at each

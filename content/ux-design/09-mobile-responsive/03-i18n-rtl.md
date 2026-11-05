@@ -8,6 +8,23 @@ objectives:
   - Avoid locale assumptions in formats and names
 ---
 
+## Explain it like I'm 10
+
+Internationalisation means building a product so it works in many languages and regions. Text can get much longer when translated, some languages read right to left, and dates, numbers and money are written differently. Indian languages have their own scripts and needs.
+
+It is like a school notice board for a school with many languages. A label that fits in English may need twice the space in German. Arabic notices read from right to left, so the whole board flips. And dates may be written day first or month first.
+
+Tiny example: "Save" in English is 4 letters, but some translations are much longer, so buttons must grow. In Arabic or Hebrew, the back arrow points right. The number one lakh is written 1,00,000 in Indian format and 100,000 in US format.
+
+Words to know:
+- Internationalisation, or i18n: preparing a product for many languages and regions.
+- Localisation: adapting it for one specific language and region.
+- Locale: a language and region setting, like Hindi in India.
+- RTL: right-to-left scripts, like Arabic and Hebrew.
+- Text expansion: translated text becoming longer.
+- Logical properties: CSS like margin-inline-start that flips with direction.
+- Script: a writing system, like Devanagari.
+
 ## Design for the longest string
 
 English is short. Translated labels grow: short strings can double, and longer sentences commonly grow 30% or so. German, and many Indian languages in their native

@@ -8,6 +8,24 @@ objectives:
   - Explain what VACUUM, ANALYZE and autovacuum do and what bloat is
 ---
 
+## Explain it like I'm 10
+
+EXPLAIN shows Postgres's plan for running a query. EXPLAIN ANALYZE actually runs it and shows real times and row counts. VACUUM and ANALYZE are housekeeping that keep plans good and tables tidy.
+
+Think of planning a route to school. EXPLAIN is the map with the path drawn on it and a guess of how long it will take. EXPLAIN ANALYZE is walking it with a stopwatch. If the guess said 5 minutes but it took 40, the map was out of date. ANALYZE redraws the map; VACUUM sweeps up leftover litter.
+
+Tiny example: the plan guesses 40 rows but finds 4,000. A guess that far off (100 times) is the usual reason for a slow plan. In the lesson, counting one user's events reads 11 pages with a full scan, and only 3 after adding an index; BUFFERS shows those page counts.
+
+**Words to know**
+- **Query plan**: the steps Postgres chose to answer a query.
+- **Seq scan / index scan**: reading the whole table, or using an index.
+- **Nested loop, hash join, merge join**: three ways to combine tables.
+- **Estimate**: the planner's guess of how many rows a step returns.
+- **Statistics**: summaries of column values the planner uses to guess.
+- **VACUUM**: cleans up dead row versions.
+- **Bloat**: wasted space from dead rows.
+- **BUFFERS**: shows how many data pages a query touched.
+
 ## EXPLAIN vs EXPLAIN ANALYZE
 
 ```sql setup

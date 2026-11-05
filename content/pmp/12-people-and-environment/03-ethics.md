@@ -8,6 +8,22 @@ objectives:
   - Handle gifts and conflicts of interest
 ---
 
+## Explain it like I'm 10
+
+Ethics means doing what is right. PMI's Code of Ethics has four values: responsibility, respect, fairness and honesty. Some parts are must-do standards, others are ideals to aim for.
+
+Think of playing a board game. Following the rules, being kind, not cheating, and telling the truth keep the game fun for everyone.
+
+Tiny example: a supplier offers you a holiday trip while bidding for a contract. That is a conflict of interest. Fairness means declining and reporting it.
+
+Words to know:
+- **Code of Ethics and Professional Conduct**: PMI's rules for members.
+- **Responsibility**: owning decisions and their results.
+- **Respect**: treating people and resources well.
+- **Fairness**: making impartial decisions.
+- **Honesty**: telling the truth.
+- **Mandatory versus aspirational**: required behaviour versus ideals to strive for.
+
 ## Four values
 
 PMI's Code of Ethics rests on **responsibility, respect, fairness, honesty**. In practice: own mistakes, protect confidential data, disclose conflicts of interest, report violations through proper channels, follow laws even abroad, truthfully report status, and do not misstate your experience.

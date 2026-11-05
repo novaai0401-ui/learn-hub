@@ -8,6 +8,22 @@ objectives:
   - Recognize the lost-update race and know which Redis features avoid it
 ---
 
+## Explain it like I'm 10
+
+Redis can count for you. INCR adds 1 to a number and gives back the new value, safely, even when many people press it at once.
+
+Think of a tally counter clicker at a school gate. Each child entering clicks once. If instead every child had to read the number, add one in their head and write it down, two children at the same moment would both write "8" and one entry would be lost.
+
+Tiny example: views:home is 7. Two visitors arrive at once and both run INCR. Redis does one, then the other, so the answer is 9. If both apps had read 7 and written 8, you would wrongly get 8.
+
+**Words to know**
+- **INCR / DECR**: add or subtract 1.
+- **INCRBY / INCRBYFLOAT**: add any whole number, or a decimal.
+- **Atomic**: happens completely, with nothing else squeezing in halfway.
+- **Race condition**: a bug where two actions at the same time interfere.
+- **Read-modify-write**: read a value, change it in the app, write it back; unsafe without protection.
+- **Counter pattern**: using INCR for page views, IDs or limits.
+
 ## INCR family
 
 Strings that look like integers can be incremented in place. The key is created at 0 if absent,

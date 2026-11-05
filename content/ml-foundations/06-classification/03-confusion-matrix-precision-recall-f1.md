@@ -8,6 +8,30 @@ objectives:
   - Explain macro, micro and weighted averages
 ---
 
+## Explain it like I'm 10
+
+When a model says yes or no, there are four ways it can turn out, and counting them tells you far more than a single "percent correct".
+
+Story: a smoke alarm. It beeps for a fire (good), beeps at burnt toast (false alarm), stays silent in a fire (dangerous miss), or stays silent when all is fine (good). The 2-by-2 table of these counts is the **confusion matrix**.
+
+- **Precision**: when it beeps, how often is there really a fire?
+- **Recall**: of all real fires, how many did it beep for?
+- **F1**: one score that is high only when both are.
+
+Why not accuracy? If fires happen 1 day in 100, an alarm that never beeps is 99% "accurate" and useless. A jumpier alarm catches more fires (recall up) but beeps at more toast (precision down).
+
+Tiny example: 30 catches, 10 false alarms, 20 misses. Precision 30/40 = 0.75, recall 30/50 = 0.6, F1 about 0.67.
+
+Words to know:
+
+- **TP, FP, FN, TN**: true positive, false positive, false negative, true negative.
+- **Specificity**: share of real negatives correctly left alone.
+- **F-beta**: like F1, weighting recall more or less.
+- **Threshold**: the score above which the model says yes.
+- **Imbalanced classes**: one answer far rarer than the other.
+- **Class weights / resampling**: making rare examples count more.
+- **Macro / micro average**: per class equally, or pooled counts.
+
 ## The confusion matrix
 
 | | predicted positive | predicted negative |

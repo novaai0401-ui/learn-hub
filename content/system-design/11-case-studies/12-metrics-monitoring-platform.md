@@ -8,6 +8,24 @@ objectives:
   - Compute downsampled rollups and counter rates correctly, and evaluate alerts reliably
 ---
 
+## Explain it like I'm 10
+
+A metrics and monitoring platform collects numbers from thousands of computers every few seconds, like "requests per second" or "memory used", stores them cheaply, draws graphs, and sends alerts when something looks wrong.
+
+Think of a weather station network. Each station writes down temperature every 15 seconds. You cannot keep every reading forever, so after a few weeks you keep only the minute averages, and after a few months only the hourly ones. If someone labels each reading with every visitor's name, the notebook explodes, so labels must stay few. The alarm bell must still ring even if the big display screen is broken.
+
+Tiny example: a counter reads 10, 25, then the program restarts and reads 4, then 9. A drop means a restart, so the 4 counts from zero: the increase is 15 before the restart plus 9 after (4, then 5 more), so 24, not the -21 you would get by subtracting 25 from 4.
+
+Words to know:
+- **Metric**: a named number measured over time.
+- **Time series**: one metric with one set of labels, as a list of timestamped values.
+- **Label**: a key-value tag on a metric, like service="checkout".
+- **Cardinality**: how many distinct label combinations, so how many series.
+- **Push vs pull**: apps send metrics / the platform scrapes them.
+- **Downsampling (rollup)**: keeping summaries over longer intervals.
+- **Counter / gauge / histogram**: a number that only goes up / goes up and down / counts values into buckets.
+- **Gorilla compression**: storing small differences between values to save space.
+
 ## 1. Requirements
 
 **Functional.** Collect metrics (counters, gauges, histograms) from hosts, containers and applications; store them; query with a PromQL-like language for dashboards; evaluate alert rules and notify (pager, chat, email).

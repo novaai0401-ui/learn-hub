@@ -8,6 +8,23 @@ objectives:
   - Design a retry-topic and DLQ flow and state its ordering trade-off
 ---
 
+## Explain it like I'm 10
+
+A poison pill is one bad record that makes the consumer fail every time it tries to read it. Because a partition is read in order, that one record can block everything behind it. Retry topics and dead letter queues let you move bad records aside.
+
+Think of a lunch line where one student's card will not scan. If the cashier keeps trying forever, the whole line waits. Better: if it is a hiccup, try again shortly; if the card is truly broken, send the student to the office and serve the next person.
+
+Tiny example: record 88 has corrupted JSON. Retrying will never help, so it goes straight to "orders.dlq". Record 89 fails because a database is briefly down; it goes to "orders.retry-30s" and is tried again later.
+
+Where the picture stops working: moving records aside means later records for the same key may now be processed before the delayed one, breaking order unless you handle it.
+
+Words to know:
+- **Poison pill**: a record that always causes processing to fail.
+- **Transient failure**: temporary, may succeed on retry.
+- **Permanent failure**: will never succeed, such as bad data.
+- **Retry topic**: a topic holding records to try again after a delay.
+- **DLQ (dead letter queue)**: a topic for records given up on.
+
 ## The poison pill
 
 Kafka delivers a partition in order and your group commits offsets in order. If record 1,042 always throws (bad JSON, schema mismatch, a value that violates an invariant), the consumer retries it forever or crashes and restarts at 1,042. The partition is stuck and lag grows, while other partitions are fine. That "one partition lagging, offset not moving" pattern is the signature.

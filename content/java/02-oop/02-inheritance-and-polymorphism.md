@@ -8,6 +8,26 @@ objectives:
   - Recognise field hiding, static hiding and the dangers of deep hierarchies
 ---
 
+## Explain it like I'm 10
+
+Inheritance means a new class starts with an older class's abilities and then adds or changes some. Polymorphism means one instruction, like "make your sound", can do different things depending on what the object really is.
+
+Picture a pet shop. Every animal can "speak". A dog answers "woof" and a cat answers "meow". You can point at any animal and say "speak", and the real animal decides the answer while the program runs. That is overriding.
+
+Overloading is different: several tools share one name but take different inputs, like "cut paper" and "cut cake". Java picks which tool before the program runs, by looking at the label on the box you are holding, not at what is really inside.
+
+Example: a box labelled "Shape" holds a Circle. Asking it for its area runs the Circle's own area rule. But plain data fields, such as a name tag, are read from the label on the box, not from the real object.
+
+Often it is better to "have" a part than to "be" one: a car has an engine.
+
+Words to know:
+- **Inheritance (extends)**: a child class gets the parent class's fields and methods.
+- **Override**: a child replaces a parent method with its own version.
+- **Overload**: same method name, different inputs, chosen at compile time.
+- **Polymorphism**: one call, different behaviour per real object.
+- **final**: cannot be reassigned, extended or overridden.
+- **Composition**: building a class out of other objects it holds.
+
 ## Overriding: runtime dispatch on the actual object
 
 A subclass **overrides** a method by redefining it with the same signature. Which implementation

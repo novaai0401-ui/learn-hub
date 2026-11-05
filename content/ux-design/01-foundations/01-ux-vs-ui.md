@@ -8,6 +8,22 @@ objectives:
   - Explain the front-end lead's share of UX
 ---
 
+## Explain it like I'm 10
+
+UI, the user interface, is what you see and touch: buttons, colours, screens. UX, the user experience, is the whole journey: whether the product helps you do what you came for, easily and without stress. A great-looking app can still be a bad experience.
+
+It is like a restaurant. The UI is the menu design, the plates and the tables. The UX is everything: finding the place, getting a seat, ordering, the food, the bill, and whether you want to come back.
+
+Tiny example: a beautiful booking app hides the "cancel" button three screens deep. The UI is pretty, but the UX is poor. Jesse James Garrett splits UX into five layers, from the business goal at the bottom to the visual surface on top.
+
+Words to know:
+- UX: user experience, how it feels to use a product from start to finish.
+- UI: user interface, the visible parts you interact with.
+- Garrett's five planes: strategy, scope, structure, skeleton and surface.
+- Strategy: what users need and what the business wants.
+- Scope: which features and content are included.
+- Front-end lead: the engineer guiding how the interface is built.
+
 > Blocks labelled `html`, `css` and `tsx` in this track are read-only examples. Copy them into a local file or sandbox to try them. `js` cells run directly.
 
 ## The distinction

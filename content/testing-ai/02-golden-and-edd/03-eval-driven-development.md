@@ -8,6 +8,22 @@ objectives:
   - Recognise where the TDD analogy breaks
 ---
 
+## Explain it like I'm 10
+
+Eval-driven development means improving an AI system the way test-driven developers improve code. First look at real mistakes, write an eval that catches one, watch it fail, change the prompt, and keep the change only if the score improves.
+
+It is like coaching a footballer. You watch a match and notice they miss left-footed shots. You set up a drill for left-footed shots and count their score. Then you coach, and repeat the drill. Where the picture stops working: AI scores wobble from run to run, and if you tune only for one drill you can overfit and get worse elsewhere.
+
+Tiny example: you spot 4 wrong answers about refunds. You write an eval with those 4 cases; it scores 0 out of 4. You change the prompt; it now scores 4 out of 4, and the older cases still pass.
+
+Words to know:
+- Eval-driven development: building with evals as the guide, like test-driven development.
+- Error analysis: reading real failures to find patterns.
+- Red before green: the new eval should fail before the fix.
+- Prompt: the instructions given to the model.
+- Overfit: getting good at the test examples but not the real task.
+- TDD: test-driven development, writing a failing test before the code.
+
 ## The loop
 
 1. **Look at real outputs.** Read 50 to 100 traces and write down what went wrong in free text. Group the notes into failure categories. This **error analysis** stops you adopting generic metrics that measure nothing you care about.

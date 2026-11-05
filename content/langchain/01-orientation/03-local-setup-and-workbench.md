@@ -8,6 +8,23 @@ objectives:
   - Turn on LangSmith tracing with environment variables
 ---
 
+## Explain it like I'm 10
+
+Before you can build anything, you need the tools on your own computer, set up the same way every time. This lesson shows how to install exact versions of LangChain, tell it which AI model to use (a paid online one with a secret key, or a free one running on your laptop), and switch on a recorder that saves every step for later checking.
+
+It is like getting ready to bake: buy the exact flour the recipe names (not "some flour"), decide whether to use the shop's big oven or your home oven, and set a camera to film the baking so you can see where it went wrong.
+
+Tiny example: Sam installs exactly version 1.4.7 of langchain, sets one setting to "true" to switch on the recorder, and runs a test. If his key is missing, the app stops right away with a clear message instead of failing later.
+
+Words to know:
+- **Pinned version**: an exact version number written down so everyone installs the same thing.
+- **Provider**: a company that hosts AI models, like OpenAI or Anthropic.
+- **API key**: a secret password-like code that lets your app use a provider.
+- **Ollama**: a free program that runs models on your own computer.
+- **Environment variable**: a named setting your computer passes to programs.
+- **LangSmith tracing**: recording every step of a run so you can look at it later.
+- **Fail fast**: stop at the start when a setting is wrong.
+
 ## Install
 
 `workbench/ai-lab/langchain/` has a `requirements.txt` pinned to the versions current when this track was

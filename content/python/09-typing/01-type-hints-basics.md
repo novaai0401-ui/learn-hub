@@ -8,6 +8,25 @@ objectives:
   - Use cast, TYPE_CHECKING and get_type_hints
 ---
 
+## Explain it like I'm 10
+
+Type hints are notes in your code saying what kind of value goes where: "this is text", "this returns a whole number". Python ignores them while running; separate checking tools read them and warn you about mistakes beforehand.
+
+Think of labels on kitchen jars: sugar, salt, flour. Labels cannot stop someone pouring salt into the sugar jar, but a careful helper reading them would spot it before you bake. Hints are the labels; a type checker is the helper.
+
+Tiny example: greet is labelled "name is text, times is a whole number, returns text". greet("ann", 2) gives "hi ann, hi ann". greet(42) still runs, because Python ignores labels at run time, but a checker would complain. A function labelled "text or nothing" may return None for an empty list.
+
+Words to know:
+- **Type hint (annotation)**: a note on what type a value should be.
+- **Static type checker**: a tool like mypy that checks without running.
+- **X | None**: an X or nothing; also Optional.
+- **Union**: one of several types.
+- **Callable**: something you can call.
+- **Sequence / Iterable / Mapping**: broad collection shapes.
+- **Any / object**: no checking / anything, but check before use.
+- **Narrowing**: a test like isinstance that pins the exact type.
+- **cast / TYPE_CHECKING**: "trust me" / imports only for the checker.
+
 ## Hints are metadata, not checks
 
 CPython stores annotations but never enforces them. A static checker (mypy, pyright) reads them.

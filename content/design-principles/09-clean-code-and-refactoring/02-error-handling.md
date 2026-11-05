@@ -8,6 +8,22 @@ objectives:
   - Apply fail-fast validation at boundaries and preserve causes
 ---
 
+## Explain it like I'm 10
+
+Things go wrong: bad input, a server down, a missing file. Good error handling decides which problems are expected and returned as normal results, which are surprises and thrown, and never hides a failure silently.
+
+**Picture it:** a post office. A letter with no stamp is expected and simply returned to sender with a note. The sorting machine catching fire is a surprise and stops everything with an alarm. The worst thing is a clerk who quietly bins letters he cannot deliver.
+
+**Tiny example:** parsing an age from a form: "abc" is expected bad input, so return a result saying "invalid". Once parsed at the edge into a checked type, the rest of the code can trust it, which is "parse, don't validate". Catching an error and doing nothing is swallowing it.
+
+**Words to know:**
+- **Exception**: an error that is thrown and stops normal flow until caught.
+- **Result type**: a value that is either success with data or failure with a reason.
+- **Fail fast**: detect problems as early as possible.
+- **Boundary**: where outside data enters your code.
+- **Typed error**: an error with a specific class or code you can check.
+- **Swallowing**: catching an error and ignoring it.
+
 ## Two kinds of failure
 
 | | Expected / domain errors | Unexpected / programmer errors |

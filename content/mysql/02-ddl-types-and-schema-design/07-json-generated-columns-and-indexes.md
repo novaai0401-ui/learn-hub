@@ -9,6 +9,22 @@ objectives:
   - Decide when JSON is the wrong tool and a child table is better
 ---
 
+## Explain it like I'm 10
+
+MySQL can store JSON, which is handy for data whose shape varies. But searching inside JSON is slow unless you help. A generated column is a column calculated from others, for example a value pulled out of the JSON, and it can be indexed. You can also index an expression directly, or index every value of a JSON list. Sometimes plain tables are still the better choice.
+
+Think of a scrapbook where each page is different. To find all pages about dogs quickly, you add a tab on the edge saying "dog", worked out from the page, and sort by tabs.
+
+Example: a products table with attrs JSON like {"size": 42, "tags": [1, 5]}. A generated column size from attrs->>'$.size' with an index makes WHERE size BETWEEN 40 AND 50 fast. A plain WHERE on the JSON path would read every row.
+
+**Words to know**
+- **JSON column**: a column storing validated JSON documents.
+- **Generated column**: a column computed from an expression.
+- **VIRTUAL / STORED**: computed when read / saved on disk.
+- **Functional index**: an index on an expression.
+- **Multi-valued index**: an index on each element of a JSON array.
+- **->> operator**: extracts a JSON value as text.
+
 ## The JSON type
 
 MySQL 5.7.8+ has a native `JSON` type. It validates documents on write and stores them in a

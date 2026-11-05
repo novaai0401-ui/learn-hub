@@ -8,6 +8,22 @@ objectives:
   - Control telemetry cost
 ---
 
+## Explain it like I'm 10
+
+When an alert fires, you need a path from "something is wrong" to "this is the cause". Metrics show what is wrong, exemplars link a metric spike to a real trace, dependency maps show who calls whom, and profiles show which code is slow. Telemetry also costs money, which must be managed.
+
+Think of a doctor. A thermometer says "you have a fever" (metric). The doctor picks one example patient with that fever and runs a detailed scan (exemplar to trace). A body map shows which organs connect (dependency map). A close-up test finds the exact problem (profile).
+
+Tiny example: p99 latency jumps to 2 seconds. Clicking an exemplar on the graph opens trace xyz. The trace shows the inventory span took 1.8 seconds, and most of that is its own self time, not its children. A CPU profile of inventory then shows which function is burning that time. Logs filtered by the trace ID add the detail.
+
+Words to know:
+- **Telemetry**: data a system emits about itself.
+- **Exemplar**: a sample trace ID attached to a metric data point.
+- **Span status**: whether a span succeeded or errored.
+- **Dependency map**: a graph of services and their calls.
+- **Profile**: a measure of where code spends CPU or memory.
+- **Cardinality**: the number of distinct label values, a big driver of cost.
+
 ## The path of a diagnosis
 
 1. **Alert:** SLO burn on checkout.

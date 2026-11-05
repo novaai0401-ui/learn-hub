@@ -8,6 +8,26 @@ objectives:
   - Prevent mock drift with spec/autospec, and know when a fake is better
 ---
 
+## Explain it like I'm 10
+
+Mocking swaps a real helper, like an email sender or web connection, for a pretend one during a test. The pretend helper records how it was used and gives the answers you choose, so no real emails or internet are needed.
+
+Think of a fire drill. Nobody lights a real fire; a teacher holds up a sign saying "fire here" and watches what everyone does. A mock is the sign: it plays the part and remembers who did what. Patching is placing the sign where people actually look.
+
+Tiny example: a pretend repository says ann and bob are overdue; your code emails each "Pay up" via a pretend mailer. Then ask: called twice? Yes. Called with bob and "Pay up"? Yes. A pretend client can fail twice, then return "data", to test retries.
+
+Where the picture stops working: a plain mock accepts any name, even a typo, so a test can pass while real code breaks. A spec makes the mock match the real object.
+
+Words to know:
+- **Mock / MagicMock**: a pretend object / one that also supports len and friends.
+- **return_value**: what each call returns.
+- **side_effect**: an error to raise, answers in turn, or a function.
+- **patch**: replace a name temporarily, then restore.
+- **Where to patch**: where the name is looked up at run time.
+- **spec / autospec**: limit a mock to the real methods.
+- **Fake**: a simple working stand-in.
+- **pytest fixture**: a helper the runner prepares and hands in.
+
 ## Mock basics
 
 A `Mock` accepts any attribute access or call and records it.

@@ -8,6 +8,21 @@ objectives:
   - Read burn charts
 ---
 
+## Explain it like I'm 10
+
+Velocity measures how much work an agile team finishes per Sprint. Capacity adjusts for who is available. Burn charts show progress visually. AgileEVM applies earned value ideas to agile work.
+
+Think of reading a book. If you read 20 pages a night and have 100 pages left, you will finish in about 5 nights. A chart of pages left each night is a burndown.
+
+Tiny example: average velocity 25, backlog 200 points, so 8 Sprints. If 2 of 5 people are away, capacity is about 60%, so plan about 15 points.
+
+Words to know:
+- **Velocity**: story points finished per Sprint.
+- **Capacity**: available working time.
+- **Burndown chart**: work remaining over time.
+- **Burnup chart**: work completed and total scope over time.
+- **AgileEVM**: earned value measured with story points and releases.
+
 ## Maths
 
 **Velocity:** points finished per sprint, use a rolling average. Only done work counts. It is a team's forecasting tool, never a cross-team comparison. Sprints left = ceil(remaining / velocity). Capacity scale: velocity × available / normal person-days.

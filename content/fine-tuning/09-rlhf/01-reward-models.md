@@ -8,6 +8,24 @@ objectives:
   - Explain reward shift invariance, label noise and length bias
 ---
 
+## Explain it like I'm 10
+
+People find it hard to give an answer a score like "7 out of 10", but easy to say "this answer is better than that one". A reward model learns from many of these "A beats B" choices and turns them into a single score for any answer. That score is later used to train the assistant.
+
+Think of a cooking contest judged only by side-by-side tastings. After hundreds of pairs, you can work out a ranking for every dish. That ranking is what the reward model learns.
+
+Tiny example: if answer A scores 2 and answer B scores 0, the model says A wins about 88 times in 100. If both score 0, it is a coin flip, 50 in 100. Only the gap matters: adding 10 to both changes nothing.
+
+Where the picture stops working: if judges secretly prefer longer dishes, the reward model learns "longer is better", even when that is not what anyone wants.
+
+Words to know:
+- **Reward model**: a model that gives an answer a single score.
+- **Preference pair**: one prompt with a chosen (better) and rejected (worse) answer.
+- **Bradley-Terry model**: a formula turning a score gap into a probability of winning.
+- **Sigmoid**: an S-shaped curve squeezing any number into a value between 0 and 1.
+- **Shift invariance**: adding the same amount to all scores changes no outcome.
+- **RLHF**: reinforcement learning from human feedback, which uses this reward model.
+
 ## From comparisons to a score
 
 Humans are inconsistent at giving absolute scores ("7 out of 10") but fairly reliable at **comparisons** ("A is

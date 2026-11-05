@@ -7,6 +7,22 @@ objectives:
   - Know what may change during a Sprint
 ---
 
+## Explain it like I'm 10
+
+Scrum has five events. The Sprint is a fixed period, one month or less, that holds the other four: Sprint Planning, the Daily Scrum, the Sprint Review and the Sprint Retrospective. Each event is a chance to look at the work and adjust.
+
+Think of a school term. The term is the container. On day one you plan what to learn, each morning you check in briefly, at the end you show your work to parents, and then you talk about how to study better next term.
+
+Tiny example: in a one-month Sprint the time limits are up to 8 hours of planning, 15 minutes daily, up to 4 hours of review and up to 3 hours of retrospective. Shorter Sprints usually use shorter events.
+
+Words to know:
+- **Sprint**: a fixed-length cycle in which an Increment is made.
+- **Timebox**: a maximum length for an event.
+- **Sprint Planning**: deciding why, what and how for the Sprint.
+- **Daily Scrum**: a 15-minute check on progress toward the Sprint Goal.
+- **Sprint Review**: a working session with stakeholders to inspect the outcome and decide what comes next; not just a demo.
+- **Retrospective**: improving how the team works.
+
 ## The Sprint is the container
 
 Sprints are fixed-length, one month or less, and a new one starts immediately after the last. During a Sprint:

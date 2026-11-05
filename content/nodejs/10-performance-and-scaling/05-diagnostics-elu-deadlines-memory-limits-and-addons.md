@@ -10,6 +10,22 @@ objectives:
   - Explain Node-API, prebuilt binaries and the operational risks of native addons
 ---
 
+## Explain it like I'm 10
+
+Five advanced topics. diagnostics_channel lets monitoring tools listen to events inside libraries. Event-loop utilisation measures how busy the main thread is. AbortSignal helps set deadlines so slow work is cancelled. In containers, Node must be told how much memory it may use. Native addons let Node call compiled C or C++ code.
+
+Think of a factory. Sensors report what each machine is doing (diagnostics). A gauge shows what fraction of the day the main worker is busy (ELU). Every job has a "must finish by" sticker (deadline). The building has a weight limit (memory). Some jobs are sent to a specialist machine built in another language (addons).
+
+Example: ELU of 0.9 means the loop was busy 90 percent of the time, a sign it is near capacity even if CPU looks fine.
+
+**Words to know**
+- **diagnostics_channel**: a publish-subscribe API for internal diagnostic events.
+- **ELU (event-loop utilisation)**: fraction of time the loop is busy.
+- **perf_hooks**: Node's performance measurement module.
+- **AbortSignal.timeout / any**: a signal that aborts after a time / when any of several abort.
+- **cgroup**: the Linux feature that limits a container's memory and CPU.
+- **Node-API**: a stable interface for native addons.
+
 ## diagnostics_channel
 
 `node:diagnostics_channel` is a synchronous, in-process pub/sub for **diagnostic** data. Libraries publish named events; APM agents, OpenTelemetry instrumentations and your own code subscribe. Publishing to a channel with no subscribers costs almost nothing (`channel.hasSubscribers` lets you skip building the message).

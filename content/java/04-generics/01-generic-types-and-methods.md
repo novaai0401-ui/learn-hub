@@ -8,6 +8,24 @@ objectives:
   - Explain what the compiler checks that raw types do not
 ---
 
+## Explain it like I'm 10
+
+Generics let you write one container or one helper that works for many kinds of things, while Java still checks that you only put the right kind in. You write the kind in angle brackets, like a list of Strings.
+
+Think of labelled storage jars. A jar labelled "marbles" will refuse a sock at the door. Without labels, anything goes in, and you only find the sock much later when you reach in expecting a marble. Generics are the labels, and Java checks them before the program runs.
+
+You can also say "this jar is for anything that can be compared", so a helper can safely ask "which one is bigger?" That is a bounded type.
+
+Example: a Box of String holds "hello" and gives back a String, no guessing. A helper "max" works on [3, 9, 4] giving 9, and on ["pear", "apple", "zebra"] giving "zebra", because numbers and words both know how to compare themselves.
+
+Words to know:
+- **Generic type**: a class with a type slot, such as Box of T.
+- **Type parameter (T)**: the placeholder for the real type you pick later.
+- **Generic method**: a method with its own type slot.
+- **Bounded type**: a type slot limited to certain kinds, such as "must be Comparable".
+- **Raw type**: using a generic class without a label, which turns the checks off.
+- **Compile time**: when Java checks your code, before it runs.
+
 ## Why generics
 
 Before Java 5, collections held `Object`, so every read needed a cast and a wrong element blew up

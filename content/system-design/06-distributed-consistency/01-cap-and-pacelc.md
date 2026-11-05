@@ -8,6 +8,24 @@ objectives:
   - Reason about what your design does during a partition
 ---
 
+## Explain it like I'm 10
+
+CAP is a rule about copies of data on different machines. If the network between them breaks, each machine must choose: keep answering with what it has (and maybe be out of date), or refuse to answer until it can be sure. PACELC adds that even on a normal day, being perfectly up to date costs extra waiting.
+
+Picture two shops of the same bakery sharing one cake count by phone. The phone line goes dead. A customer asks shop B for the last cake. Shop B can sell it (available, but shop A might sell it too) or say "sorry, I cannot check right now" (consistent, but unhelpful). On a normal day, phoning before every sale is safe but slower.
+
+Tiny example: three replicas, the network splits them 2 and 1. A system needing a majority of 2 keeps writing on the side with 2 and refuses writes on the lonely side.
+
+Words to know:
+- **Partition**: a network break that splits machines into groups that cannot talk.
+- **Consistency (in CAP)**: every read sees the latest write, as if there were one copy.
+- **Availability (in CAP)**: every working machine still answers.
+- **CP / AP**: choosing consistency / availability during a partition.
+- **PACELC**: during a Partition choose A or C; Else choose Latency or Consistency.
+- **Linearizability**: the strongest "one copy, real time" kind of consistency.
+
+Where the picture stops working: CAP is not "pick any two of three"; partitions happen anyway, so the choice is only what to do when one occurs.
+
 ## CAP, precisely
 
 Brewer's conjecture (2000), proved by Gilbert and Lynch (2002): in an asynchronous network that can **partition**, a system cannot provide both

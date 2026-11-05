@@ -8,6 +8,21 @@ objectives:
   - Avoid anchoring
 ---
 
+## Explain it like I'm 10
+
+Estimation means guessing how big a piece of work is. Agile teams usually compare items to each other rather than counting hours, because people are better at "this is twice that" than at exact times. Planning poker is a game for estimating together.
+
+Think of guessing how heavy boxes are. You might not know a box is 7 kilograms, but you can tell it's about twice as heavy as another.
+
+Tiny example: everyone shows a card at once: 3, 5, 5, 13. The person with 13 explains a hidden risk, everyone re-votes, and they settle on 8.
+
+Words to know:
+- **Relative estimation**: sizing items by comparison.
+- **Story points**: a unit for relative size, effort and uncertainty.
+- **Planning poker**: everyone reveals estimates at once, then discusses differences.
+- **Fibonacci-like scale**: 1, 2, 3, 5, 8, 13, with growing gaps for growing uncertainty.
+- **Anchoring**: being swayed by the first number heard, which revealing at once avoids.
+
 ## Why relative
 
 People are poor at absolute estimates and better at comparison. A **story point** combines effort, complexity and uncertainty relative to a reference story. The modified Fibonacci scale (1, 2, 3, 5, 8, 13, 20, 40) has gaps growing with uncertainty. Scrum does not require any of this; #NoEstimates teams use counts of items.

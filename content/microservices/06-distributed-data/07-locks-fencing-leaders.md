@@ -8,6 +8,23 @@ objectives:
   - Build a reconciliation job
 ---
 
+## Explain it like I'm 10
+
+A distributed lock tries to make sure only one worker does a job at a time. But a worker can pause, lose its lock without knowing, and then keep writing. Fencing tokens and conditional writes stop such a stale worker from doing damage.
+
+Think of a "talking stick" in class: only the holder may speak. If the holder falls asleep, the teacher gives a new stick to someone else. When the sleeper wakes, they still think they hold the stick. To stop confusion, each stick has a number, and the board only accepts writing from the highest number seen.
+
+Tiny example: worker A gets lock with token 33, then freezes. The lock lease expires and worker B gets token 34 and writes. A wakes and tries to write with 33. Storage rejects it, because 33 is lower than 34. A regular reconciliation job also checks for and repairs any mismatches.
+
+Words to know:
+- **Distributed lock**: a lock shared between many machines.
+- **Lease**: a lock that automatically expires after a time.
+- **Fencing token**: an increasing number given with each lock.
+- **Stale worker**: a worker acting on an expired lock.
+- **Leader election**: choosing one node to be in charge.
+- **Conditional write**: a write that succeeds only if a condition holds.
+- **Reconciliation job**: a process that finds and fixes inconsistencies.
+
 ## The problem
 
 A distributed lock is really a **lease**, as a holder can crash. But a holder can also pause (GC, VM freeze), wake after expiry, and write while another holder runs. Timeouts cannot prevent this. Martin Kleppmann's answer: a **fencing token**, a number that rises with each grant. The storage rejects any write with a token lower than the highest it has seen.

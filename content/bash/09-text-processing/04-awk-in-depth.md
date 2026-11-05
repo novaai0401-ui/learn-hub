@@ -8,6 +8,22 @@ objectives:
   - Decide between grep, sed, awk and a real language
 ---
 
+## Explain it like I'm 10
+
+Once you know awk's basics, its arrays let you group and total data, join two files, and reshape text, all in one small program. This lesson goes deeper and also helps you choose between grep, sed, awk and a real programming language.
+
+Think of a teacher counting votes with a tally sheet. Each time a name is read out, the teacher adds a mark next to it. At the end, the sheet shows totals for every name. awk's arrays are that tally sheet.
+
+Tiny example: lines "red", "blue", "red". awk '{ n[$1]++ } END { for (c in n) print c, n[c] }' prints red 2 and blue 1. Reading a small file first and then a big one lets you join them, like matching student IDs to names.
+
+Words to know:
+- **Associative array**: awk's map from keys to values, used for group-by.
+- **NR==FNR**: a trick that is true only while reading the first file.
+- **split, sub, gsub, substr**: built-in text functions.
+- **Range pattern**: lines from one match to another.
+- **getline**: reads extra input by hand; easy to misuse.
+- **Numeric vs string comparison**: awk decides which by how values look.
+
 ## Group-by with arrays
 
 awk arrays are associative (string keys). `for (k in a)` order is unspecified, so sort afterwards (or use gawk's

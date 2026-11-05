@@ -8,6 +8,22 @@ objectives:
   - Describe leader election on broker failure and the role of leader epochs
 ---
 
+## Explain it like I'm 10
+
+To survive a broker crashing, Kafka keeps several copies of each partition. One copy is the leader, which takes writes; the others are followers, which keep asking the leader for new records. The followers that are fully caught up form the in-sync replica set.
+
+Think of a teacher writing on the board while two classmates copy into their notebooks. Classmates who are keeping up are "in sync". If one falls far behind or falls asleep, they are moved off the in-sync list until they catch up. If the teacher leaves, one of the in-sync classmates takes over at the board.
+
+Tiny example: partition 0 has replicas on brokers 1, 2 and 3, with 1 as leader. Broker 3 stops fetching for 30 seconds, so the ISR shrinks to {1, 2}. Broker 1 crashes; broker 2, being in sync, becomes leader.
+
+Words to know:
+- **Replica**: one copy of a partition.
+- **Leader**: the replica that handles reads and writes.
+- **Follower**: a replica that fetches from the leader to stay current.
+- **Pull-based replication**: followers ask for data rather than being pushed it.
+- **ISR (in-sync replicas)**: replicas caught up closely enough with the leader.
+- **Leader election**: choosing a new leader when the old one fails.
+
 ## Pull-based replication
 
 Each partition has one **leader** replica and RF-1 **followers**. Followers act like special consumers: they send `Fetch` requests to the leader with their current log end offset, append what they get, and fetch again. The leader learns each follower's position from those fetch offsets.

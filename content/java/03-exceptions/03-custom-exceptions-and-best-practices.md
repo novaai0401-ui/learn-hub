@@ -8,6 +8,25 @@ objectives:
   - Apply fail-fast, exception translation and the "throw early, catch late" rule
 ---
 
+## Explain it like I'm 10
+
+Java has many ready-made problem types, but sometimes you want your own, with a clear name and useful details attached, such as "not enough money, short by 40 cents". These are custom exceptions. This lesson also covers good habits for using exceptions well.
+
+Think of a hospital. A general "patient is unwell" note is not very helpful. A note that says "broken arm, left side, room 12" lets the right doctor act fast. A custom exception is that detailed note, and a family of related notes (all "payment problems") lets one desk handle them all or a specialist handle one kind.
+
+Example: charging order o2 with 10 cents when it costs 50 throws "insufficient funds, short by 40".
+
+Exceptions are slow to create, because Java writes down the whole trail of method calls that led there. So do not use them for normal, expected answers, such as "is this text a number?". Return a plain answer instead.
+
+Good habits: check inputs early, handle problems where you can fix them, and keep the original cause.
+
+Words to know:
+- **Custom exception**: your own exception class, usually with extra detail fields.
+- **Stack trace**: the recorded list of method calls that led to the problem.
+- **Fail fast**: reject bad input right at the start.
+- **Exception translation**: turning a low-level problem into one that makes sense at your level.
+- **Interrupt**: a signal asking a thread to stop; restore it if you catch it.
+
 ## Designing a custom exception
 
 Extend `RuntimeException` (unchecked) or `Exception` (checked). Always provide the standard

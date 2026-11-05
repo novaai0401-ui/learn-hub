@@ -8,6 +8,21 @@ objectives:
   - Spot and avoid the common wrong answers
 ---
 
+## Explain it like I'm 10
+
+This lesson trains speed and depth. First come forty quick questions you should answer in a sentence. Then come mock interviews where one topic is chased through five harder follow-ups, the way a strict senior interviewer does.
+
+Think of football practice. Rapid fire is passing drills: short, fast, again and again. The grill-me round is a scrimmage, where the coach keeps changing the situation: "Now the defender is faster. Now it is raining. What do you do?"
+
+Tiny example: "Explain rebase." You answer "replays commits onto a new base". Follow-up: "Are they the same commits?" No, new ids. "Then what happens to a teammate who had the old ones?" Their history diverges, which is why we do not rebase shared branches. Each follow-up goes one layer deeper.
+
+Words to know:
+- **Rapid fire**: short questions needing one-line answers.
+- **Grill-me round**: one topic, many follow-ups getting harder.
+- **Follow-up**: a question that tests whether you understand your last answer.
+- **Flaky test**: a test that sometimes passes and sometimes fails without code changes.
+- **Common wrong answer**: an answer that sounds right but fails under follow-up.
+
 ## Rapid fire (answer before reading)
 
 | # | Question | Answer |

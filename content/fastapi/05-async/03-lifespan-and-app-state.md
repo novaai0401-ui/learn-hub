@@ -8,6 +8,23 @@ objectives:
   - Run lifespan in tests, and understand per-worker semantics
 ---
 
+## Explain it like I'm 10
+
+Some things should be created once when the app starts and closed when it stops, like a database pool. The lifespan function does exactly that.
+
+Think of a school day. In the morning, the caretaker unlocks the doors and switches on the heating. All day, classes use the building. In the evening, the caretaker switches everything off and locks up. Lifespan is the caretaker's routine.
+
+Tiny example: lifespan creates one httpx client at startup and stores it, yields while the app runs, then closes the client at shutdown. Endpoints get the client through a dependency. Old code used @app.on_event("startup"), which is now deprecated. Tests that use TestClient as a context manager also run the lifespan.
+
+**Words to know**
+- **Lifespan**: an async context manager for startup and shutdown work.
+- **Startup / shutdown**: when the app begins and ends.
+- **on_event**: the older, deprecated way to register startup and shutdown hooks.
+- **app.state**: a place to store shared objects on the app.
+- **Lifespan state**: a dictionary yielded by lifespan and available on each request.
+- **Connection pool**: reusable connections created once.
+- **Deprecated**: still works but should be replaced.
+
 ## Lifespan replaces `on_event`
 
 `@app.on_event("startup")` and `("shutdown")` are **deprecated** (since FastAPI 0.93 / Starlette 0.26,

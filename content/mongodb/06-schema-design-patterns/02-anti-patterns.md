@@ -8,6 +8,22 @@ objectives:
   - Propose the fix
 ---
 
+## Explain it like I'm 10
+
+Anti-patterns are shapes that look fine early on but hurt later. Knowing them lets you spot trouble in a design review.
+
+**Picture it:** a scrapbook where you glue every birthday card ever received onto page one. It works for a year, then the page tears (unbounded array). Making a separate scrapbook for every friend means a shelf of 10,000 thin books (too many collections). Keeping the heavy photo album in your school bag means carrying it every day even when you only need a pencil (bloated documents).
+
+**Tiny example:** a post that embeds every comment. With 100 comments it is fine. With 200,000 it nears the 16 MB limit and every read drags them all. Moving comments to their own collection with a post id fixes it.
+
+**Words to know:**
+- **Unbounded array**: a list that can grow without limit.
+- **Bloated document**: a document carrying much more than reads usually need.
+- **Working set**: the data and indexes your app touches often, which should fit in memory.
+- **Unnecessary index**: an index nothing uses that still slows writes.
+- **Collation**: comparison rules, such as case-insensitive, that an index can use.
+- **Case-insensitive regex**: a pattern search that cannot use an index efficiently.
+
 ```mongo setup
 db.authors.insertOne({ _id: 1, name: "Ann", followers: [101, 102, 103, 104, 105] });
 db.follows.insertMany([

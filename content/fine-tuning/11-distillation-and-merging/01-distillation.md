@@ -8,6 +8,24 @@ objectives:
   - Distinguish logit, sequence-level and on-policy distillation of LLMs
 ---
 
+## Explain it like I'm 10
+
+Distillation is a big, clever model teaching a small model. Instead of only telling the small model the right answer, the big one shares how confident it is about every option. Those soft hints carry extra information, so the small model learns more from each example.
+
+Think of a teacher marking a guess about an animal photo. A plain answer key says "dog, full stop". A good teacher says "it is a dog, it looks a bit like a wolf, and nothing like a fish". That extra hint teaches you which animals are similar, even from very few photos.
+
+Tiny example: the teacher says dog 70%, wolf 25%, fish 5%. The student learns to copy all three numbers, not just "dog". A temperature setting softens them further, so the small 5% becomes easier to notice.
+
+Words to know:
+- **Teacher**: the large model whose outputs are copied.
+- **Student**: the smaller model being trained to imitate the teacher.
+- **Soft targets**: the teacher's full set of probabilities, not just the top answer.
+- **Hard labels**: only the single correct answer.
+- **Temperature**: a setting that flattens probabilities so small ones show more.
+- **Logits**: the raw scores before they are turned into probabilities.
+- **Sequence-level distillation**: training the student on the teacher's written answers.
+- **On-policy distillation**: the teacher corrects answers the student itself wrote.
+
 ## Soft targets
 
 Hinton et al. (2015): a trained **teacher**'s full output distribution carries "dark knowledge": that a picture of a 2

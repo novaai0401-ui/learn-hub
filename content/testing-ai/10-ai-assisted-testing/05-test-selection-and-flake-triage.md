@@ -8,6 +8,22 @@ objectives:
   - Say what evidence supports these techniques
 ---
 
+## Explain it like I'm 10
+
+Big projects have so many tests that running them all on every change is slow. Predictive test selection uses past results to run the tests most likely to fail first. Flake triage sorts tests that fail at random from tests that are truly broken.
+
+It is like a teacher with little time to check homework. They look first at pupils who often make mistakes on this kind of question. And when a pupil's answer is wrong only some days on the same question, the teacher suspects a wobbly calculator, not the pupil.
+
+Tiny example: you have time for 3 of 10 tests. History says tests A, D and G failed most often when these files changed, so run those. A test that passed then failed then passed on the same code is likely flaky.
+
+Words to know:
+- Test selection: choosing which tests to run.
+- Predictive: using past data to estimate what will happen.
+- CI history: the record of past test runs.
+- Budget: the time or number of tests you can afford.
+- Flaky test: a test that passes and fails without any code change.
+- Triage: sorting failures into flaky or real.
+
 > **Status: established at large companies** for test selection, through ML on CI history rather than LLMs. LLM-based flake repair is emerging.
 
 ## Predictive test selection

@@ -9,6 +9,24 @@ objectives:
   - Carry visual grouping into semantics, so it survives without vision
 ---
 
+## Explain it like I'm 10
+
+Gestalt principles describe how our eyes group things automatically. Things close together, looking alike, or inside the same box seem to belong together. Designers use this to show structure without words. The grouping must also exist in the code, so screen reader users get it too.
+
+It is like seating at a party. Guests sitting close together look like friends. Everyone in red shirts looks like a team. A rug under one group makes them look like one circle.
+
+Tiny example: a form has a label 8 pixels above its box and 32 pixels below the previous box. The label clearly belongs to the box below. If the gaps were equal, people would not know which box it labels. In code, a fieldset with a legend groups related fields for screen readers.
+
+Words to know:
+- Gestalt: a school of psychology about how we see wholes.
+- Proximity: close things seem related.
+- Similarity: things that look alike seem related.
+- Common region: things inside a shared border seem related.
+- Continuity: we follow smooth lines and paths.
+- Closure: we fill in gaps to see whole shapes.
+- Assistive technology: tools like screen readers that help disabled users.
+- Design token: a named design value, like a spacing size.
+
 ## Where this comes from
 
 Gestalt psychology began in Germany around 1910 to 1923 with Wertheimer, Koffka and Köhler. Their claim: we perceive

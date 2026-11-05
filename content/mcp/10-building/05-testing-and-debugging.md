@@ -8,6 +8,22 @@ objectives:
   - Debug the common failure modes quickly
 ---
 
+## Explain it like I'm 10
+
+Testing means checking your server does the right thing before real people use it. Debugging means finding out why it does not. This lesson covers the **MCP Inspector** (a tool for poking a server by hand), automatic tests that run with no network, and tricks for watching the messages fly by.
+
+Think of fixing a toy walkie-talkie. First you press the buttons yourself and listen (the Inspector). Then you build a test stand that presses every button the same way each time (automated tests). If something is still odd, you listen in on the channel to hear each message (a wire tracer).
+
+Tiny example: a test connects a client to the server in memory, lists tools, calls "add" with 2 and 3, and checks the answer is 5. It runs in under a second and gives the same result every time.
+
+Words to know:
+- **MCP Inspector**: an official tool to connect to a server and try its features.
+- **In-memory test**: client and server connected inside one program, no network.
+- **Deterministic**: gives the same result every run.
+- **Conformance**: following the spec's rules exactly.
+- **Wire tracing**: recording every raw message sent and received.
+- **stderr**: the stream where server logs should go.
+
 ## MCP Inspector
 
 The official interactive debugger (a web UI plus a proxy):

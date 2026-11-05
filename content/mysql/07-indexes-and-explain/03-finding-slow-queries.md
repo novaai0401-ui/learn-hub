@@ -9,6 +9,23 @@ objectives:
   - Remove Using filesort / Using temporary with the right index
 ---
 
+## Explain it like I'm 10
+
+Fixing slow databases starts with finding which queries are slow. MySQL can log slow queries, and built-in performance tables summarise which query shapes cost the most. Then you look at the plan with EXPLAIN, and EXPLAIN ANALYZE actually runs the query and times each step. You add or change an index and measure again.
+
+Think of a traffic jam. First find which road is jammed (slow log), then watch where cars actually stop (EXPLAIN ANALYZE), then add a lane (index) and check traffic flows.
+
+Example: finding customer 7's latest 10 orders takes 412 ms, because MySQL scans 1 million rows and then sorts them ("Using filesort"). After adding an index on (customer_id, created_at), it reads just 10 rows already in order and takes 0.09 ms.
+
+**Words to know**
+- **Slow query log**: a log of queries slower than a threshold.
+- **performance_schema / sys schema**: built-in instrumentation and friendly views on it.
+- **Digest**: a query shape with literal values removed.
+- **pt-query-digest**: a tool that summarises query logs.
+- **EXPLAIN ANALYZE**: runs a query and reports actual timings per step.
+- **Using filesort / Using temporary**: extra sorting / temporary table steps.
+- **Histogram / hint**: column value statistics / directives to steer the optimiser.
+
 ## The workflow
 
 1. **Find** the queries that cost the most in total (frequency x latency), not just the slowest one.

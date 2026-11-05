@@ -8,6 +8,21 @@ objectives:
   - Navigate the rest of the track
 ---
 
+## Explain it like I'm 10
+
+Node ships a new major version twice a year: even numbers in April, odd numbers in October. Even-numbered ones become long-term support (LTS) versions that get security fixes for about 30 months; odd ones are short previews. Newer versions also have built-in tools that used to need extra packages, like a test runner and a file watcher. This lesson also lists what you should know first and how the track is laid out.
+
+Think of a phone's operating system. Some versions get security updates for years (LTS), others are short-lived previews. Each update adds apps you no longer need to download separately.
+
+Example: Node 22 and 24 are LTS lines (Node 20 reached end of life in April 2026). Instead of installing nodemon, you can run node --watch app.js, and node --test runs tests with no extra package. You pin the version in .nvmrc, the engines field and the Docker image so they cannot drift.
+
+**Words to know**
+- **LTS (Long-Term Support)**: a version maintained with fixes for an extended period.
+- **Current release**: the newest line before it becomes LTS.
+- **Flag**: a command-line option like --watch.
+- **Built-in module**: functionality shipped with Node, like node:test.
+- **Prerequisite**: something you should know before starting.
+
 ## Prerequisites
 
 You should be comfortable with modern JavaScript: closures, prototypes, promises and `async/await`, and the browser event loop. The JavaScript track's async module covers those, and its lesson [Node.js event loop: phases, libuv, nextTick and backpressure](/learn/javascript/07-async/06-node-event-loop-libuv-and-streams) is the starting point for module 02 here. This track does **not** repeat that lesson; it goes deeper.

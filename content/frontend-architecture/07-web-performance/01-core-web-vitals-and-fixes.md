@@ -8,6 +8,22 @@ objectives:
   - Break LCP into sub-parts and INP into phases and map each to fixes
 ---
 
+## Explain it like I'm 10
+
+Core Web Vitals are three Google measurements of how a page feels to real users: how fast the main content appears, how quickly the page responds to taps, and how much things jump around.
+
+**Picture it:** visiting a shop. LCP is how long until the main display is lit up. INP is how long the shopkeeper takes to respond when you ring the bell. CLS is how much the shelves shuffle around while you are reaching for something.
+
+**Tiny example:** good scores, at the 75th percentile of visits: LCP at most 2.5 seconds, INP at most 200 milliseconds, CLS at most 0.1. If your hero image appears at 3.1 seconds, you might preload it and serve a smaller size. If a banner pushes text down, reserving its space fixes CLS.
+
+**Words to know:**
+- **LCP**: Largest Contentful Paint, when the biggest visible element appears.
+- **INP**: Interaction to Next Paint, the delay from a tap to the next screen update.
+- **CLS**: Cumulative Layout Shift, a score for unexpected movement.
+- **75th percentile (p75)**: the value 75 percent of visits are at or better than.
+- **Long task**: main-thread work over 50 ms that blocks responses.
+- **Session window**: a burst of shifts grouped together for CLS.
+
 The JavaScript track introduced the metrics and the PerformanceObserver API. Here we go into how they are computed and what you change to move them.
 
 ## Thresholds

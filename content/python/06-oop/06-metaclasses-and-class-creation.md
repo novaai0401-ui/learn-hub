@@ -8,6 +8,25 @@ objectives:
   - Know what a metaclass can do that __init_subclass__ cannot, and the simpler alternatives
 ---
 
+## Explain it like I'm 10
+
+Classes are objects too, and something has to build them. This lesson shows the steps Python takes for a class statement and the hooks to step in: one for "every time someone subclasses me", and metaclasses, the blueprints for classes.
+
+Think of a toy factory. Toys are instances, the mould is the class, and a metaclass is the machine that makes moulds. Usually you only need a sign on the mould: "whenever someone copies this mould, write its name in the catalogue" (__init_subclass__). Only rarely do you rebuild the mould-making machine.
+
+Tiny example: Csv and Json inherit from Plugin and land in a catalogue automatically, so you can look up "json-v2" and run it. A Singleton metaclass makes Config() always return the same object. type("Rect", ...) builds a class by hand, just as a class statement would.
+
+Words to know:
+- **Metaclass**: the class of a class; type is the default.
+- **type(name, bases, namespace)**: builds a class directly.
+- **Namespace**: the names defined in a class body.
+- **__init_subclass__**: a base-class hook run for each new subclass.
+- **Registry**: a catalogue of classes by name.
+- **Metaclass __new__ / __call__**: shape the class / control instance creation.
+- **Singleton**: a class with only one instance.
+- **__class_getitem__**: makes list[int] work.
+- **Class decorator**: changes one class after it is made.
+
 ## A class statement is a function call
 
 `class Foo(Base): body` roughly does:

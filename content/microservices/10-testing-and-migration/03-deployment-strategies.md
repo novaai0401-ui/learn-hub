@@ -8,6 +8,23 @@ objectives:
   - Separate deploy from release
 ---
 
+## Explain it like I'm 10
+
+There are several ways to release a new version safely. Rolling updates replace copies a few at a time, blue-green switches all traffic between two full environments, and canary releases send a small share of traffic first. Feature flags and GitOps add more control.
+
+Think of changing the tyres on a team of buses. Rolling: change one bus at a time while others keep running. Blue-green: have a whole second fleet ready and swap every passenger at once, with the old fleet waiting in case. Canary: put a few passengers on the new bus first and watch closely.
+
+Tiny example: on Kubernetes, a rolling update of 10 pods, with the 25 percent defaults, may start up to 3 extra new pods and take down at most 2 old ones at a time. A canary sends 5 percent, then 25, then 100. A feature flag keeps new checkout code turned off until you flip it for 1 percent of users. Because old and new versions run side by side, they must both work with the same database and messages.
+
+Words to know:
+- **Rolling update**: gradually replacing old instances.
+- **Blue-green deployment**: two full environments and an instant switch.
+- **Canary release**: sending a small share of traffic to the new version.
+- **Feature flag**: a switch that turns code on or off at runtime.
+- **GitOps**: managing deployments by changing files in Git.
+- **Compatible rollout**: old and new versions coexisting safely.
+- **Rollback**: returning to the previous version.
+
 ## Strategies
 
 | Strategy | Rollback | Cost | Risk |

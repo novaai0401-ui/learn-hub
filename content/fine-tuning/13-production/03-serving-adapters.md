@@ -8,6 +8,24 @@ objectives:
   - Configure multi-LoRA serving in vLLM
 ---
 
+## Explain it like I'm 10
+
+After fine-tuning, the model has to answer real users. With LoRA you can merge the adapter into the base for speed, or keep many small adapters next to one shared base and pick the right one for each request. Clever servers handle requests for different adapters in the same batch.
+
+Think of one coffee machine with many flavour syrups. Every cup gets the same espresso (the shared base, the expensive part). Each customer gets a different small squirt of syrup (their adapter). You do not need a separate coffee machine per flavour.
+
+Tiny example: three requests arrive, for adapters "legal", "medical" and "legal". The server does the big shared calculation once for all three, then adds the small legal piece to requests 1 and 3 and the medical piece to request 2.
+
+Where the picture stops working: a syrup made for one espresso does not work with another; an adapter only fits the exact base model it was trained on.
+
+Words to know:
+- **Serving**: running a model to answer requests.
+- **Merged serving**: folding the adapter into the base so it is a normal model.
+- **Hot-swapping**: changing which adapter is loaded without restarting.
+- **Multi-LoRA batching**: serving requests for different adapters in one batch.
+- **vLLM**: a popular fast serving engine that supports many LoRA adapters.
+- **Canary release**: sending a small share of traffic to a new version first.
+
 ## Options
 
 | Strategy | When | Cost |

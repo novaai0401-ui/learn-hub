@@ -8,6 +8,26 @@ objectives:
   - Read Envers revision tables
 ---
 
+## Explain it like I'm 10
+
+Three ways to keep track of data. Auditing fills in who created or changed a row and when. Soft delete hides rows instead of erasing them. Envers keeps a full history of every version.
+
+Think of a class library.
+- **Auditing**: the inside cover says "added by Ms Lee on Monday, last borrowed by Ana on Friday".
+- **Soft delete**: a lost book gets a "missing" sticker and is hidden from the shelf list, but its record stays.
+- **Envers**: a photocopy of the record is kept every time it changes, so you can see what it looked like last month.
+
+Tiny example: saving a Book sets createdDate and createdBy to "ana". Deleting it runs update books set deleted = true. Envers writes a row to books_aud with a revision number for each change.
+
+**Words to know**
+- **@CreatedDate / @LastModifiedBy**: fields Spring Data fills automatically.
+- **AuditorAware**: tells Spring Data who the current user is.
+- **Soft delete**: marking a row deleted instead of removing it.
+- **@SQLDelete**: replaces the delete SQL with your own, like an update.
+- **@SQLRestriction**: adds a condition to every query, such as deleted = false.
+- **Envers**: Hibernate module storing entity history.
+- **Revision**: one numbered change set in the history.
+
 ## Spring Data auditing
 
 ```java

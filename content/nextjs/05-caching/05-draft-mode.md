@@ -8,6 +8,21 @@ objectives:
   - Branch data fetching on isEnabled when the CMS has a separate draft API
 ---
 
+## Explain it like I'm 10
+
+Draft Mode lets a content editor see unpublished changes from a content system on the real site, while everyone else still sees the published, cached version. Turning it on sets a special cookie that makes Next.js skip caching for that browser only. It needs a secure way to turn on and off.
+
+Think of a theatre's dress rehearsal. The director can watch the new version on the real stage, while the public still sees the current show.
+
+Example: an editor clicks "Preview" in the CMS, which visits /api/draft?secret=... . If the secret matches, draft mode turns on and the page fetches draft content. Visitors without the cookie see the cached page.
+
+**Words to know**
+- **Draft Mode**: a per-browser mode that bypasses caches for previews.
+- **CMS**: a content management system where editors write content.
+- **draftMode()**: the Next.js function to enable, disable or check draft mode.
+- **Bypass cookie**: the cookie that marks a draft session.
+- **Secret token**: a shared value so only the CMS can enable previews.
+
 ## What it does
 
 Static and cached pages are great until an editor wants to see an **unpublished** article on the real site.

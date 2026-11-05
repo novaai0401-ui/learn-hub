@@ -8,6 +8,21 @@ objectives:
   - Spot version-dependent answers and say so
 ---
 
+## Explain it like I'm 10
+
+This lesson has two drills. **Rapid fire** is forty quick questions you answer in one sentence each, to build speed. **Grill me** is a mock interview that keeps asking "and why?" five levels deep on one topic, like Streamable HTTP or authorization, until you hit the edge of what you know.
+
+Think of sports training. Rapid fire is quick passing drills to warm up. Grill me is a coach following one move and asking "what if the defender does this? And then this?" until you have a plan for every case.
+
+Tiny example: Level 1: "What is Streamable HTTP?" Level 2: "Why would the server stream its reply?" Level 3: "The stream dies after 40 seconds behind a proxy. Why?" Level 4: "The retry might bill twice. How do you stop that?" Each level digs one step deeper. Many good answers start with "it depends on the edition."
+
+Words to know:
+- **Rapid fire**: short questions answered quickly.
+- **Drill-down**: following one topic deeper with each question.
+- **Mock interview**: a practice round that copies the real thing.
+- **Self-check quiz**: questions you can mark yourself.
+- **Version-aware**: an answer that says which spec edition it applies to.
+
 ## Rapid fire
 
 | # | Question | Answer |

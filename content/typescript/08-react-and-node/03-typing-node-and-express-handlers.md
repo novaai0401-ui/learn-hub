@@ -8,6 +8,21 @@ objectives:
   - Type middleware pipelines and environment configuration
 ---
 
+## Explain it like I'm 10
+
+On the server, Express handlers receive a request and send a response. TypeScript can describe what is in the request's URL parameters, body and query string, and what the response sends. Middleware that adds fields, like a logged-in user, can be typed too, along with error handling and environment settings.
+
+Think of a restaurant order slip. It says which table (params), what dish (body), and any extras (query). A waiter (middleware) can staple a "VIP" tag before it reaches the kitchen.
+
+Example: Request<{ id: string }> makes req.params.id a string. An auth middleware adds req.user so later handlers can read it safely.
+
+**Words to know**
+- **Handler**: a function that responds to a request.
+- **Request / Response generics**: type parameters for params, response body, request body and query.
+- **Middleware**: a function that runs before handlers, possibly adding data.
+- **Query string**: key=value pairs after ? in a URL.
+- **Environment config**: settings read from environment variables, ideally validated.
+
 ## Express handler generics (static)
 
 ```typescript

@@ -8,6 +8,25 @@ objectives:
   - Implement a server-side fragment composer with per-fragment timeouts and fallbacks
 ---
 
+## Explain it like I'm 10
+
+Once a site is split into pieces, something has to put them together on the page. That can happen when building, on the server, at the edge, or in the browser, each with different trade-offs.
+
+**Picture it:** making a photo collage. You could glue all photos onto one board before the party (build time). You could have a helper arrange them as each guest arrives (server). Or each guest could pin their own photo up when they come in (client). Glued boards are solid but must be redone for any change; pinning is flexible but messier.
+
+**Tiny example:** a server asks the header, product, recommendations and footer services for their HTML, all at once. Recommendations needs 300 ms, but the server waits only 50 ms, so it shows a "popular items" fallback instead; the footer fails, so it gets an empty fallback. The page is ready in about 50 ms, not 300.
+
+Iframes isolate completely but feel clunky; Web Components wrap pieces as custom HTML tags.
+
+**Words to know:**
+- **Composition**: assembling MFEs into one page.
+- **Build-time integration**: MFEs installed as packages and bundled together.
+- **Server-side / edge composition**: assembling HTML on a server or CDN.
+- **Client-side composition**: loading pieces in the browser, such as with Module Federation.
+- **Import map**: a browser feature mapping module names to URLs.
+- **single-spa**: a framework that mounts and unmounts apps in the browser.
+- **Fragment**: a piece of HTML from one service.
+
 ## The spectrum
 
 | Approach | Where composed | Independent deploy | Runtime cost | Isolation | Notes |

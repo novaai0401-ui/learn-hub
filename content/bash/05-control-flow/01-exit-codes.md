@@ -8,6 +8,24 @@ objectives:
   - Capture $? before it is overwritten
 ---
 
+## Explain it like I'm 10
+
+Every command finishes with a number that says how it went. Zero means "all good"; any other number means some kind of problem. Scripts use these numbers to decide what to do next.
+
+Think of a delivery driver who returns with a card. A blank card means "delivered". Any number on it explains what went wrong: 1 for "general problem", 127 for "address not found". There is only one way to succeed but many ways to fail, which is why success is zero.
+
+Tiny example: ls real-folder gives 0. ls missing-folder gives 2. You can join commands: make && echo done prints done only if make returned 0.
+
+The card is replaced by every new command, so read it straight away.
+
+Words to know:
+- **Exit code**: the number a command returns when it ends.
+- **$?**: the exit code of the last command.
+- **&&**: run the next command only if the last one succeeded.
+- **||**: run the next command only if the last one failed.
+- **!**: flip success into failure and back.
+- **128+n**: the code used when a program was stopped by signal number n.
+
 ## Truth in the shell
 
 Every command returns an integer 0 to 255. **0 is success (true)**; anything else is failure (false). It is the

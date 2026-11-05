@@ -8,6 +8,24 @@ objectives:
   - Recognise these patterns in the JDK and Spring
 ---
 
+## Explain it like I'm 10
+
+These are two behaviour patterns. Strategy means "swap the method of doing something without changing the code that uses it". Observer means "let many listeners hear about an event without the sender knowing who they are".
+
+Strategy is like a video game where you choose a character's attack style: sword, bow or magic. The game just says "attack", and the chosen style decides what happens. In shopping, the checkout just says "price this item", and the chosen price plan decides: regular, member with 10 percent off, or VIP.
+
+Observer is like a school newsletter. Parents sign up, and every time there is news, the school sends it to everyone on the list. Parents can unsubscribe. Two things can go wrong: if a parent moves away but never unsubscribes, the school keeps their details forever (a leak), and if one letter bounces, the school should still send the rest.
+
+Example: a cart of 100 and 50 costs 150 for a regular shopper and 135 for a member.
+
+Words to know:
+- **Strategy pattern**: choosing an algorithm by plugging in an object or lambda.
+- **Observer pattern**: a subject notifying a list of subscribers about events.
+- **Subject / observer**: the one sending news / the ones receiving it.
+- **Listener**: another name for an observer.
+- **Unsubscribe**: removing a listener so it no longer gets events.
+- **Lapsed listener**: a listener never removed, which causes a memory leak.
+
 ## Strategy
 
 Encapsulate interchangeable algorithms behind one interface and choose at runtime. In modern

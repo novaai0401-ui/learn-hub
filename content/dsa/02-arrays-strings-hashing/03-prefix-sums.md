@@ -8,6 +8,24 @@ objectives:
   - Solve product-except-self without division in O(1) extra space
 ---
 
+## Explain it like I'm 10
+
+A prefix sum is a running total. Once you have it, you can find the total of any stretch of the list instantly by subtracting two running totals.
+
+**Picture it:** a long road with mile markers that show the total distance from the start. To know the distance from marker 3 to marker 7, you subtract the two numbers. You do not need to walk it.
+
+**Tiny example:** list [3, 1, 4, 2]. Running totals: 0, 3, 4, 8, 10. The sum of items 2 to 4 (1, 4, 2) is 10 minus 3 = 7.
+
+Combined with a map that counts how often each running total has appeared, you can count how many stretches add up to a target in one pass. The same idea works on a grid, and with multiplication to get "product of everything except me" without dividing.
+
+**Words to know:**
+- **Prefix sum**: the sum of all items up to a position.
+- **Range query**: asking for the total of a stretch.
+- **Subarray**: a contiguous piece of an array.
+- **Hash map**: a fast lookup table from keys to values.
+- **2D prefix sum**: running totals over rows and columns for rectangle sums.
+- **Prefix product**: a running product, used left and right of each item.
+
 ## The idea
 
 `P[i]` is the sum of the first i elements, with `P[0] = 0`. Then `sum(a[l..r]) = P[r+1] - P[l]`. Building it costs O(n). After that, each query is O(1).

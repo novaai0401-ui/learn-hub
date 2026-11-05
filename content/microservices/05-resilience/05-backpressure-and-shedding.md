@@ -8,6 +8,23 @@ objectives:
   - Design priority-based shedding
 ---
 
+## Explain it like I'm 10
+
+Backpressure is how a busy system tells callers to slow down. Without limits, queues grow without end, and waiting time explodes as a system gets close to full. Bounded queues, priorities and adaptive limits keep things under control.
+
+Think of a supermarket checkout. When only a few shoppers arrive, the queue is short. As the cashier gets close to being busy all the time, the queue suddenly becomes very long, even though only a few more shoppers came. A sign saying "this queue is full, please use another" is backpressure.
+
+Tiny example: if one job takes 1 second, at 50 percent busy a request spends about 2 seconds in the system. At 90 percent it is about 10 seconds. At 99 percent, about 100. A bounded queue of 100 items rejects the 101st immediately rather than letting everyone wait. Adaptive concurrency lowers the allowed parallel calls when latency rises.
+
+Words to know:
+- **Backpressure**: a signal for producers to slow down.
+- **Bounded queue**: a queue with a maximum length.
+- **Utilisation**: how busy a resource is, as a percentage.
+- **Queueing delay**: time spent waiting before work starts.
+- **Priority**: serving important requests first.
+- **Adaptive concurrency**: adjusting allowed parallel work based on measured latency.
+- **Load shedding**: rejecting work when overloaded.
+
 ## Why it matters
 
 **Backpressure** tells the sender to slow down. **Load shedding** refuses work. Both accept that capacity is finite. An unbounded queue only turns overload into latency, then into memory exhaustion; and work that waits past the client's timeout is pure waste, as the server finishes an answer nobody reads.

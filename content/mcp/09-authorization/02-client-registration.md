@@ -8,6 +8,22 @@ objectives:
   - Apply the registration priority and issuer-keyed credential storage
 ---
 
+## Explain it like I'm 10
+
+Before a sign-in service gives out tokens, it wants to know which app is asking. That app needs an ID, called a client_id. But in MCP, an app may meet a sign-in service it has never seen before. This lesson covers three ways to get an ID: being added ahead of time, publishing your details at a web address, or signing up on the spot.
+
+Think of visiting a new school as a guest. The office might already have your name on a list (pre-registration). Or you hand them a badge that links to a page about you that they can check (CIMD). Or you fill in a visitor form at the desk (dynamic registration).
+
+Tiny example: app "NoteBot" hosts a small file at "https://notebot.example/client.json" with its name and allowed return addresses. NoteBot uses that web address as its client_id. The sign-in service fetches it, checks it, and continues.
+
+Words to know:
+- **client_id**: the identifier an authorization server knows an app by.
+- **Pre-registration**: setting up the app with the service in advance.
+- **CIMD (Client ID Metadata Document)**: a web-hosted file describing the app, whose URL is the client_id.
+- **DCR (Dynamic Client Registration)**: an app registering itself automatically.
+- **Redirect URI**: where the sign-in service sends the user back afterwards.
+- **Issuer**: the identity of an authorization server.
+
 ## The problem
 
 Classic OAuth assumes a developer registers an app with each provider ahead of time. In MCP, any client

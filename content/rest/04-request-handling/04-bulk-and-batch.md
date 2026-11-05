@@ -8,6 +8,23 @@ objectives:
   - Set limits and make bulk writes retry-safe
 ---
 
+## Explain it like I'm 10
+
+Sometimes clients need to create or update many things at once. A bulk endpoint handles many items of one kind in one request. A batch endpoint wraps several different requests in one envelope. Either way, you must decide what happens if some items fail.
+
+Think of posting letters. Bulk is handing over a stack of 50 birthday cards to the same post office counter. Batch is a big envelope holding a card, a parcel slip and a bill payment, each a different job. If 3 of the 50 cards have bad addresses, do you send the other 47 (partial success) or return the whole stack (atomic)?
+
+Tiny example: POST /contacts:batchCreate with 3 contacts returns 207 Multi-Status listing contact 1 created, contact 2 invalid email, contact 3 created. Limits stop someone sending a million items at once.
+
+Words to know:
+- **Bulk endpoint**: one request acting on many items of the same type.
+- **Batch**: one request carrying several separate requests.
+- **Atomic**: all succeed or none do.
+- **Partial success**: some items succeed while others fail.
+- **Per-item result**: a status for each item.
+- **207 Multi-Status**: a code meaning "see each item's own result".
+- **Idempotency**: safe repeats, which bulk requests also need.
+
 ## Two different things
 
 * **Bulk**: one operation over many items of the same type. `POST /contacts:batchCreate` (Google AIP-233),

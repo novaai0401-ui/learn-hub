@@ -8,6 +8,26 @@ objectives:
   - Design a saga with compensating actions, choreographed or orchestrated
 ---
 
+## Explain it like I'm 10
+
+These three patterns are ways to organise systems around events. Event sourcing stores every change as an event instead of only the latest state. CQRS keeps separate models for writing and for reading. Sagas coordinate a task that spans several services without one big shared transaction.
+
+Event sourcing: like a bank passbook that lists every deposit and withdrawal; your balance is worked out by adding them up.
+
+CQRS: like a library where one desk handles returns (writes) and a different, well-organised catalogue answers questions (reads).
+
+Sagas: like booking a holiday: flight, then hotel, then car. If the car fails, you cancel the hotel and the flight, step by step.
+
+Tiny example: events Deposited 50, Withdrew 20, Deposited 10 give balance 40. A read model keeps "balance = 40" ready to show instantly.
+
+Words to know:
+- **Event sourcing**: state rebuilt from a stored sequence of events.
+- **CQRS**: Command Query Responsibility Segregation, separate write and read models.
+- **Read model / projection**: a view built from events for fast queries.
+- **Saga**: a series of local steps with compensating undo steps.
+- **Choreography / orchestration**: services react to each other's events / a coordinator directs steps.
+- **Compensating action**: a step that undoes an earlier step.
+
 ## Event sourcing
 
 State is not stored; it is **derived** by folding an ordered list of events per aggregate: `state = events.reduce(apply, initial)`. Benefits: full audit, temporal queries, rebuildable read models. Costs: schema evolution of old events forever, snapshots for long streams, and the need for per-aggregate optimistic concurrency ("append event version 8 only if current version is 7").

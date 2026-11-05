@@ -8,6 +8,24 @@ objectives:
   - Name advanced retrieval patterns and when each helps
 ---
 
+## Explain it like I'm 10
+
+A retriever is anything that takes a question and returns relevant documents. A vector store can become one, and it can then join a chain like any other step. There are different ways to choose results: just the closest ones, or close ones that are also different from each other so you do not get five copies of the same fact.
+
+Imagine choosing books for a report on whales. The five most "whale-y" books might all be the same picture book. A smarter pick takes one on whale food, one on whale songs and one on migration: still about whales, but each adds something new.
+
+Tiny example: two searches return lists [A, B, C] and [B, D]. Combining by rank puts B first, since it ranked well in both.
+
+Words to know:
+- **Retriever**: a Runnable that turns a question into a list of Documents.
+- **as_retriever**: turns a vector store into a retriever.
+- **MMR (maximal marginal relevance)**: picks results that are relevant but not repeats.
+- **Score threshold**: only return documents above a minimum similarity score.
+- **Multi-query**: asking the question several ways and merging the results.
+- **Parent-document retrieval**: search small chunks but return their bigger parent text.
+- **Hybrid search**: mixing keyword search with meaning search.
+- **Reranking / reciprocal rank fusion**: re-ordering or merging result lists by rank.
+
 ## A retriever is a Runnable from a string to documents
 
 `BaseRetriever` (langchain_core.retrievers) takes a query string and returns `list[Document]`. Vector

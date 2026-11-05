@@ -8,6 +8,23 @@ objectives:
   - Keep the test database isolated
 ---
 
+## Explain it like I'm 10
+
+Supertest lets you send real HTTP requests to your Express server inside the test process, without you starting it on a fixed port. Supertest quietly picks a free port itself, so test files never clash. You then check the status code and response. This lesson also covers giving tests a real database safely.
+
+It is like testing a shop's counter by walking up to it, rather than reading the shop's rule book. You ask for an item and check what you get.
+
+Tiny example: send a POST to /users with email "a@x.test". Expect status 201 and a body with that email. Send no email and expect 400. Each test runs against a clean test database, so a user made in one test is not seen by another.
+
+Words to know:
+- Supertest: a library for testing HTTP servers in-process.
+- Express: a popular Node.js web framework.
+- HTTP: the protocol web browsers and servers use.
+- In-process: running inside the same program as the test.
+- Status code: a number showing the result of a request.
+- Test database: a separate database used only for tests.
+- Transaction rollback: undoing database changes after each test.
+
 ## Setup
 
 ```bash

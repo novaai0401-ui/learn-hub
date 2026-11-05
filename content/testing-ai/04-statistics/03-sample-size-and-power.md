@@ -8,6 +8,22 @@ objectives:
   - Choose between more cases and more repeats
 ---
 
+## Explain it like I'm 10
+
+How many test cases do you need? Enough to measure the score precisely, and enough to notice if a change made things worse. Power is the chance your test will notice a real change of a given size.
+
+It is like spotting whether a coin is unfair. If it lands heads 60 percent of the time, ten flips will not tell you; a few hundred probably will. Smaller differences need many more flips.
+
+Tiny example: to notice a drop from 90 percent to 85 percent, you need hundreds of cases, not 20. Testing both versions on the same cases helps, because you only need to watch the cases that changed. Running each case several times helps less than adding new cases.
+
+Words to know:
+- Sample size: how many cases you test.
+- Power: the chance of detecting a real difference.
+- Effect size: how big the change is.
+- Regression: something getting worse after a change.
+- Repeats: running the same case several times.
+- Pairing: testing both versions on the same cases to cut noise.
+
 ## To estimate a rate
 
 Margin of error e at rate p: n = z² p(1-p) / e². For p = 0.9, e = 0.03: 3.84 × 0.09 / 0.0009 ≈ 385. To halve the margin you need **four times** the cases.

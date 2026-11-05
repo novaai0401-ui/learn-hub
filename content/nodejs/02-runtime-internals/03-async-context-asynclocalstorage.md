@@ -8,6 +8,21 @@ objectives:
   - Recognise context loss and the cost model
 ---
 
+## Explain it like I'm 10
+
+A server handles many requests at once, jumping between them while each waits. Sometimes you want every log line to carry its own request's ID without passing that ID through every function. AsyncLocalStorage keeps a value that follows one request through all its waiting steps.
+
+Think of a coat-check ticket clipped to your sleeve. Whatever room you wander into during the party, staff can glance at your sleeve and know your number without asking.
+
+Example: request A has id 7 and request B has id 8. Both await a database call. When each logs afterwards, A's log shows 7 and B's shows 8, even though they ran interleaved.
+
+**Words to know**
+- **Async context**: data tied to one logical chain of async operations.
+- **AsyncLocalStorage**: Node's API to store and read such context.
+- **run(store, fn)**: starts a context for everything fn triggers.
+- **getStore()**: reads the current context.
+- **Context loss**: when some code, like a custom queue, breaks the chain and the value disappears.
+
 ## The problem
 
 In a thread-per-request server (Spring, for example) a `ThreadLocal` holds the current request's trace ID. Node has one thread serving interleaved requests, so a global variable would be overwritten by the next request between two `await`s. You need context that follows the **async call chain**, not the thread.

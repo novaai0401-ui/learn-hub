@@ -8,6 +8,22 @@ objectives:
   - Name the five values and show each under pressure
 ---
 
+## Explain it like I'm 10
+
+Scrum is a lightweight framework for teams to deliver value in short cycles called Sprints. It rests on empiricism, which means deciding based on what you observe, and on lean thinking. Three pillars and five values hold it up.
+
+Think of learning to ride a bike. You do not read a manual; you try, watch what happens, and adjust. Scrum makes that "try, look, adjust" a regular habit for a team.
+
+Tiny example: each Sprint the team shows what it built (transparency), looks at feedback (inspection), and changes the plan (adaptation).
+
+Words to know:
+- **Empiricism**: knowledge comes from experience and observation.
+- **Transparency**: the work and progress are visible to everyone involved.
+- **Inspection**: regularly checking the work and progress.
+- **Adaptation**: changing course when inspection shows a problem.
+- **Five values**: commitment, focus, openness, respect and courage.
+- **Framework**: a basic structure you fill in, not a full method.
+
 ## What Scrum is
 
 The Guide calls Scrum a lightweight framework that helps people, teams and organisations generate value through adaptive solutions for complex problems. It is purposefully incomplete: it prescribes no story points, stand-up questions or charts. It rests on **empiricism** (knowledge comes from experience and decisions from observation) and **lean thinking** (reduce waste, focus on essentials).

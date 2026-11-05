@@ -8,6 +8,22 @@ objectives:
   - Reason about encode/decode CPU cost instead of quoting a blanket "x times faster"
 ---
 
+## Explain it like I'm 10
+
+Protobuf messages are usually smaller than the same data in JSON. This lesson measures how much smaller, explains why, looks at what compression changes, and shows that speed depends on the library you use.
+
+Think of sending a class list. JSON writes "name": "Ana", "age": 10 for every pupil, repeating the labels each time. Protobuf writes "1: Ana, 2: 10", using tiny numbers instead of labels and compact numbers instead of digits as text.
+
+Tiny example: {"id": 150, "name": "Rex"} is about 24 bytes in JSON. In protobuf it is about 8 bytes. After gzip compression, the gap shrinks, because compression is good at squeezing repeated labels. CPU time depends on the implementation: a well-optimised JSON library can beat a slow protobuf one.
+
+Words to know:
+- **Payload size**: how many bytes a message takes.
+- **Field name overhead**: bytes spent repeating names in JSON.
+- **Compression**: shrinking data, for example with gzip.
+- **CPU cost**: processor time to encode and decode.
+- **Implementation**: the specific library doing the work.
+- **Benchmark**: a careful measurement of speed or size.
+
 ## Where the bytes go
 
 JSON repeats every **field name** in every object, writes numbers as decimal text, quotes strings, and needs

@@ -8,6 +8,24 @@ objectives:
   - Use @{u} in commands and scripts
 ---
 
+## Explain it like I'm 10
+
+A tracking branch is your local branch linked to a branch on the remote, so Git can tell you how far apart they are: how many commits you have that it lacks (ahead) and how many it has that you lack (behind).
+
+Think of two pen pals each keeping a numbered diary. If yours has entries 1 to 7 and your pen pal has 1 to 5 plus two different ones, you are "2 ahead and 2 behind": you have diverged.
+
+Tiny example: "git status -sb" shows "main...origin/main [ahead 3, behind 1]". You have three commits to push and one to pull. "git branch -vv" lists this for every branch.
+
+Where the picture stops working: these counts compare against your last fetch, not the live server, so fetch first for fresh numbers.
+
+Words to know:
+- **Upstream**: the remote branch your local branch tracks.
+- **@{u}**: short name for the upstream branch.
+- **@{push}**: the branch you would push to.
+- **Ahead / behind**: commits only you have / only the remote has.
+- **Diverged**: both ahead and behind at once.
+- **push.autoSetupRemote**: a setting that sets the upstream on first push.
+
 ## Upstream
 
 A local branch can have an **upstream** (tracking) branch: `branch.<name>.remote` and `branch.<name>.merge` in

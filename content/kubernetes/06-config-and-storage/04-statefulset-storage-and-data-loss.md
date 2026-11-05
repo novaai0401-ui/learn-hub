@@ -9,6 +9,23 @@ objectives:
   - Set retention and reclaim policies that cannot destroy production data by accident
 ---
 
+## Explain it like I'm 10
+
+StatefulSets create one disk per Pod from a template. This lesson explains how those disks get their names, why the template cannot simply be edited, how to resize anyway, and the everyday actions that can quietly delete data or give a Pod an empty disk.
+
+Think of name-labelled lockers: "data-db-0", "data-db-1". A new pupil called db-1 gets the locker labelled db-1, whatever is inside. If you rename the class, new pupils look for lockers with the new name, find none, and get brand-new empty ones; the old lockers and their contents sit untouched elsewhere.
+
+Tiny example: you change the StatefulSet's volumeClaimTemplate size from 10 Gi to 20 Gi; the API refuses, because it is immutable. Instead you resize each PVC directly, then recreate the StatefulSet with "--cascade=orphan" so Pods keep running. Danger: if reclaim policy is Delete and the retention policy deletes PVCs on scale-down, scaling from 3 to 2 deletes db-2's data.
+
+Words to know:
+- **volumeClaimTemplates**: the template generating PVCs.
+- **PVC naming**: template name plus Pod name, such as data-db-0.
+- **Immutable field**: a field that cannot be changed after creation.
+- **Orphan delete**: deleting the controller but leaving its Pods.
+- **persistentVolumeClaimRetentionPolicy**: keep or delete PVCs on delete or scale-down.
+- **Reclaim policy**: whether the disk is deleted when the PVC goes.
+- **Adoption**: a new Pod reusing an existing PVC with the matching name.
+
 ## How volumeClaimTemplates work
 
 For a StatefulSet `pg` with template `data`, the controller creates PVC **`data-pg-<ordinal>`** before creating Pod

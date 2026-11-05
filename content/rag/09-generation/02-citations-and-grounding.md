@@ -8,6 +8,26 @@ objectives:
   - Know the provider-native citation APIs and structured-output patterns
 ---
 
+## Explain it like I'm 10
+
+A citation tells you which source each part of an answer came from, so you can check it. Grounding means the answer only says things the sources really support. This lesson makes answers checkable and teaches the system to stay quiet when it has nothing good.
+
+Think of a school report. A good one has footnotes, and a teacher can open each book and check the page. A cheeky student might add a footnote to a book that does not actually say that, so the teacher has to check, not just count footnotes.
+
+Tiny example: the answer says "Pro costs 20 dollars [d10]", but page d10 says 25. The words match but the number is wrong, so an exact number check catches it. Another answer says "Pro includes unlimited projects [Starter page]": the claim is true, but the cited page is about Starter, and a simple word match misses that.
+
+Also: if search finds nothing good, the cheapest way to avoid making things up is not to answer at all.
+
+Words to know:
+- **Citation**: a pointer from a claim to its source.
+- **Grounding**: keeping answers tied to the sources.
+- **Claim**: one statement inside an answer.
+- **Faithfulness**: the share of claims that the cited sources support.
+- **NLI (natural language inference)**: a model that judges whether one text supports another.
+- **Abstention threshold**: the confidence score below which the system says "I don't know".
+- **Span citation**: a citation that points to exact character positions in a source.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

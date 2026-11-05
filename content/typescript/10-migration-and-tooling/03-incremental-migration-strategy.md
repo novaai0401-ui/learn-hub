@@ -8,6 +8,20 @@ objectives:
   - Measure progress and avoid any-leakage
 ---
 
+## Explain it like I'm 10
+
+Moving a large JavaScript codebase to strict TypeScript all at once is risky. A good plan goes step by step: switch on TypeScript gently, type the edges where data comes in and goes out first, then turn up strictness bit by bit while counting the remaining "any" types so they only go down.
+
+Think of cleaning a very messy house. You do not empty everything at once. You do the front door first, then one room at a time, and keep a chart that only ever goes up.
+
+Example: start with allowJs and a type-check step in CI. Convert small files that import no other JS first, and type the API client early. Then switch on noImplicitAny, then strictNullChecks, and fail CI if the count of any types or suppression comments goes up.
+
+**Words to know**
+- **Incremental migration**: converting gradually while the app keeps working.
+- **Boundary**: places where data enters or leaves, like APIs.
+- **Ratcheting**: tightening a rule step by step and never letting it loosen.
+- **any-leakage**: one any spreading untyped values to other code.
+
 ## A playbook that works
 
 1. **Toolchain first.** Add `typescript`, a tsconfig with `allowJs`, `checkJs: false`, `noEmit`, and

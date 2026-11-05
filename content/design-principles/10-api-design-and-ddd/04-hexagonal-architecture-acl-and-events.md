@@ -9,6 +9,23 @@ objectives:
   - Decide when an extension point pays for itself
 ---
 
+## Explain it like I'm 10
+
+Hexagonal architecture (also called ports and adapters, or clean architecture) keeps business rules in the centre and pushes databases, web frameworks and other systems to the outside. The key rule: the inside never depends on the outside.
+
+**Picture it:** a games console. The console (core) has ports. Controllers, TVs and headsets (adapters) plug into those ports. You can swap a controller without opening the console. An anti-corruption layer is a translator at the border who converts a foreign system's odd words into your own.
+
+**Tiny example:** a "place order" use case needs "a place to save orders" (a port). In production a database adapter fills it; in tests an in-memory one does. An old CRM sends `TYP: "B2"` and a credit limit as the text "12,500.50"; the translator turns them into your `segment: "business"` and a number of cents, and refuses codes it does not know. An in-process event bus lets "order placed" trigger a confirmation email and loyalty points without the order code knowing they exist.
+
+**Words to know:**
+- **Port**: an interface the core defines.
+- **Adapter**: code that connects a port to real technology.
+- **Dependency rule**: dependencies point inward, toward the core.
+- **Use case**: one action the application performs.
+- **ACL**: anti-corruption layer, translating another model into yours.
+- **Event bus**: in-process publish and subscribe.
+- **Over-engineering**: layers that cost more than they help.
+
 ## Three names, one rule
 
 | Style | Author | Picture |

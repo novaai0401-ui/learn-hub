@@ -8,6 +8,22 @@ objectives:
   - Explain how LATS adds MCTS, environment feedback and reflection
 ---
 
+## Explain it like I'm 10
+
+Normally a model follows one line of thinking. Tree of Thoughts tries several possible next ideas at each step, scores them, keeps the best few, and explores from there. It can find better answers, but it costs many more model calls.
+
+It is like working through a maze with friends. At each fork you send people down a few paths, they shout back how promising each looks, and you only keep following the most hopeful two. LATS is a smarter version that also tries things out for real and learns which branches pay off.
+
+Tiny example: at step one you make 3 ideas and keep the best 2. Each of those makes 3 more, so 6, and you keep the best 2 again. Two steps already cost 9 idea-makings instead of 2.
+
+Words to know:
+- Tree of Thoughts: searching over many possible reasoning steps instead of one chain.
+- Beam search: at each level, keep only the top few candidates.
+- Value function: a way of scoring how promising a partial idea is.
+- Backtracking: going back to an earlier fork after a dead end.
+- Monte Carlo tree search: exploring by trying many paths and keeping score of which ones win.
+- LATS: a method that uses tree search with real actions and feedback for agents.
+
 ## From a chain to a tree
 
 Chain-of-thought commits to one line of reasoning. **Tree of Thoughts** (Yao et al. 2023) treats each

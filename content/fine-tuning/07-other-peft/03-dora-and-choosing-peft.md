@@ -8,6 +8,22 @@ objectives:
   - Choose between LoRA, QLoRA, DoRA, IA3, prompt tuning and full fine-tuning
 ---
 
+## Explain it like I'm 10
+
+Every column of a weight matrix is like an arrow: it has a length and a direction. DoRA trains these two things separately: the length gets its own simple number, and LoRA changes only the direction. The second half of this lesson is a guide to picking the right cheap method for your situation.
+
+Think of an arrow on a map. You can turn it to point somewhere new, and you can make it longer or shorter. Plain LoRA tends to change both together in a fixed way. DoRA has one hand for turning and another hand for stretching, which can be closer to how full training behaves.
+
+Tiny example: an arrow going 3 steps right and 4 steps up has length 5. Its direction is "0.6 right, 0.8 up". DoRA stores 5 as the magnitude and the direction separately, and can stretch it to length 6 without turning it.
+
+Words to know:
+- **Magnitude**: the length of a column of a weight matrix.
+- **Direction**: which way the column points, with length set to 1.
+- **Column norm**: the formula for that length.
+- **DoRA**: weight-decomposed LoRA, which learns magnitude separately from a LoRA-based direction.
+- **Orthogonal**: at right angles; the direction's gradient only turns, it never stretches.
+- **Choosing a PEFT method**: matching LoRA, QLoRA, DoRA, IA3, prompt tuning or full training to memory, data and quality needs.
+
 ## The decomposition
 
 DoRA (Liu et al., 2024) writes each weight matrix as **magnitude times direction**, column by column:

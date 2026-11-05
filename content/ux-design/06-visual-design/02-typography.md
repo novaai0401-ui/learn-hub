@@ -8,6 +8,23 @@ objectives:
   - Explain why type sizes belong in rem
 ---
 
+## Explain it like I'm 10
+
+Typography is how text is set: which font, what sizes, line spacing and line length. Good typography makes reading comfortable. This lesson also covers loading fonts without slowing the page, and sizing text so it respects the user's settings.
+
+It is like writing on a school board. Big clear headings, normal-sized lines with space between them, and not stretching lines from one wall to the other, because the reader's eyes get lost going back.
+
+Tiny example: body text 16 pixels, with line height 1.5, so 24 pixels between lines. Lines of about 45 to 75 characters. A type scale multiplies sizes by 1.25: 16, 20, 25, 31. Using rem means if a user sets the browser font bigger, your text grows too.
+
+Words to know:
+- Typography: the arrangement and style of text.
+- Type scale: a set of font sizes in a steady ratio.
+- Line height: space from one line to the next.
+- Measure: the length of a line of text.
+- rem: a CSS unit relative to the root font size.
+- Font loading: how the browser fetches fonts.
+- FOUT: flash of unstyled text, showing a fallback font before the real one loads.
+
 ## Essentials
 
 - **Body size** 16px or more for most reading. Size in `rem` so user font preferences work.

@@ -8,6 +8,22 @@ objectives:
   - State the max.in.flight.requests.per.connection rules for ordering
 ---
 
+## Explain it like I'm 10
+
+If a send seems to fail, the producer retries. Without protection, a retry can create a duplicate, or two batches can arrive out of order. Idempotence fixes both: the broker recognises a resend and ignores the copy.
+
+Think of numbering your homework pages 1, 2, 3 with your student number on top. If you hand in page 2 twice because you were unsure the teacher got it, the teacher sees "student 7, page 2, already have it" and drops the copy. If page 3 arrives before page 2, the teacher knows something is missing and waits.
+
+Tiny example: producer id 501 sends batch sequence 4. The acknowledgment is lost, so it resends sequence 4. The broker already has 4 from producer 501, so it just says "ok" again: no duplicate.
+
+Words to know:
+- **Retry**: sending again after a failure or timeout.
+- **Idempotent**: doing it twice has the same effect as once.
+- **Producer ID (PID)**: an id the broker gives each producer session.
+- **Sequence number**: a counter per partition on each batch.
+- **In-flight requests**: batches sent but not yet acknowledged; up to 5 keep order with idempotence.
+- **enable.idempotence**: the setting that turns this on (default true in newer clients).
+
 ## The two retry bugs
 
 Without idempotence, a retry can:

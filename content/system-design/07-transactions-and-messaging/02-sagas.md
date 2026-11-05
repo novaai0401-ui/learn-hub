@@ -8,6 +8,23 @@ objectives:
   - Handle the lack of isolation with semantic locks and pivot transactions
 ---
 
+## Explain it like I'm 10
+
+A saga is a way to do a long job that touches several services without one giant all-or-nothing lock. You do the steps one by one, and if a later step fails, you run "undo" steps for the ones already done.
+
+Think of planning a trip. You book the train, then the hotel, then the museum tickets. If the museum is sold out, you do not pretend nothing happened; you cancel the hotel and then the train, in reverse order. Cancelling is a new action (a refund), not a magic rewind.
+
+Tiny example: order steps are create order, reserve stock, check the card. If the card is declined, the saga puts the stock back, then cancels the order. If an undo message is sent twice by mistake, it must still only undo once (one refund, not two).
+
+Words to know:
+- **Saga**: a sequence of local steps, each with an undo, instead of one big transaction.
+- **Compensation**: the step that undoes an earlier step's effect, like a refund.
+- **Orchestration**: one central coordinator tells each service what to do next.
+- **Choreography**: services react to each other's events with no central boss.
+- **Pivot step**: the point of no return; after it the saga must finish.
+- **Idempotent**: safe to run twice with the same result as once.
+- **Isolation**: others not seeing half-finished work, which sagas do not give you for free.
+
 ## What a saga is
 
 A **saga** is a sequence of local transactions T1..Tn; if Tk fails, run compensations Ck-1..C1 in reverse. Compensations are **semantic undo** (refund, release reservation), not rollback: the intermediate states were visible.

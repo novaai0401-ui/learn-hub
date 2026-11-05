@@ -8,6 +8,25 @@ objectives:
   - Explain variance (why list[int] isn't list[float])
 ---
 
+## Explain it like I'm 10
+
+Generics let one piece of code work with many types while remembering which type it is handling. Put whole numbers into a generic box and the checker knows whole numbers come out, not just "something".
+
+Think of a vending-machine slot that can hold crisps, chocolate or juice, one kind at a time. A smart machine remembers "this slot holds juice", so it never promises crisps from it. A type variable, often called T, is that "whatever this slot holds" label.
+
+Tiny example: first([1, 2]) is known to give a whole number and first("ab") text, from one function. A Stack[int] tells the checker only ints may go in (Python itself does not stop you). biggest(3, 7) gives 7 and works for anything comparable. Puzzle: a list of ints is not accepted where a list of floats is wanted, because the receiver could add 1.5 and spoil it; a read-only sequence is fine.
+
+Words to know:
+- **Generic**: works across types while tracking which one.
+- **TypeVar (T)**: a placeholder for one consistent type.
+- **Generic class**: a class with a placeholder, like Stack[int].
+- **Bound**: limits T to a type and its subtypes.
+- **Constrained TypeVar**: exactly one of a few listed types.
+- **Variance**: whether a box of a narrow type counts as a box of a wider type.
+- **Invariant / covariant / contravariant**: never / yes when read-only / reversed for inputs.
+- **@overload**: lists call shapes and return types.
+- **ParamSpec**: lets decorators keep parameter lists.
+
 ## Why generics
 
 `def first(xs: list) -> object` loses information. A **type variable** links input and output.

@@ -8,6 +8,21 @@ objectives:
   - Integrate agile with stage gates
 ---
 
+## Explain it like I'm 10
+
+Agile teams prioritise work to deliver the most value first. Methods include MoSCoW and weighted shortest job first. Flow methods like Kanban manage continuous work, and hybrid projects mix agile and predictive under one governance.
+
+Think of homework night. Do the urgent, important tasks first, keep only a few started at once, and use a calendar for the big project due next month.
+
+Tiny example: WSJF is cost of delay divided by job size. Job A has cost of delay 20 and size 5, scoring 4. Job B has 30 and 10, scoring 3. Do A first.
+
+Words to know:
+- **MoSCoW**: must have, should have, could have, won't have this time.
+- **WSJF**: weighted shortest job first.
+- **Cost of delay**: value lost by waiting.
+- **Kanban**: visual flow with work-in-progress limits.
+- **Hybrid governance**: one oversight approach covering mixed methods.
+
 ## Prioritizing
 
 **MoSCoW:** must, should, could, won't this time. **Kano:** basics, performance, delighters. **WSJF:** cost of delay / job size. **MVP:** smallest thing that tests the value.

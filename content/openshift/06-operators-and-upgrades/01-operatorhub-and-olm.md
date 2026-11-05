@@ -9,6 +9,24 @@ objectives:
   - Know what OLM v1 (ClusterExtension) changes
 ---
 
+## Explain it like I'm 10
+
+OperatorHub is the app store for operators in OpenShift, and the Operator Lifecycle Manager (OLM) is the system that installs them and keeps them updated. This lesson names the objects involved and how upgrades are approved.
+
+Think of a phone's app store. The catalog lists available apps (CatalogSource). You subscribe to an app and choose a channel, like "stable" or "beta" (Subscription). When an update appears, the store makes an install plan, which you can let happen automatically or approve by hand. The installed app's details sheet is the ClusterServiceVersion.
+
+Tiny example: you subscribe to an operator on channel "stable" with manual approval. Version 2.3 appears; an InstallPlan is created but waits. You approve, OLM installs 2.3 and the CSV shows "Succeeded".
+
+Words to know:
+- **Cluster operator**: a built-in operator that runs the platform.
+- **Add-on operator**: an optional operator you install.
+- **CatalogSource**: a catalog of available operators.
+- **Subscription**: your request to install and track an operator on a channel.
+- **InstallPlan**: the concrete list of what will be installed.
+- **ClusterServiceVersion (CSV)**: metadata describing one operator version.
+- **OperatorGroup**: which namespaces an operator watches.
+- **OLM v1**: a newer, simpler OLM design.
+
 ## Cluster operators vs add-on operators
 
 * **Cluster operators** (module 01) are part of the release payload and managed by the CVO.

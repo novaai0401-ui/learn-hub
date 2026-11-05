@@ -8,6 +8,24 @@ objectives:
   - Protect the core with a virtual waiting room and keep the seat map fast but eventually consistent
 ---
 
+## Explain it like I'm 10
+
+This case study designs a ticket booking site for huge concert sales. The number one rule: never sell the same seat to two people, even when a million fans arrive in the first minute.
+
+Think of a cinema with paper seat tags. When you pick a seat, the usher hangs your name on it for 10 minutes while you pay (a hold). If your time runs out, the next person can take it. The usher only hangs a tag if the seat is free at that exact moment, so two people cannot grab it at once. Outside, a queue line with numbered wristbands lets people in at a steady pace instead of a stampede (the waiting room).
+
+Tiny example: seat A7 is free. Lily and Omar click it at the same instant. The rule "mark HELD only if still AVAILABLE" lets Lily's update win; Omar's changes zero rows, so he is told to pick another seat.
+
+Words to know:
+- **Hold**: a temporary reservation that expires after a few minutes.
+- **Conditional write**: an update that only applies if the current value matches a condition.
+- **Check-then-act race**: two users both check "free" before either writes, so both think they won.
+- **Fencing (hold id)**: tying a confirm to the exact hold, so an expired hold cannot confirm.
+- **Idempotency key**: a unique id so a retried request does not create a second hold or booking.
+- **Virtual waiting room**: a queue in front of the site that admits users at a safe rate.
+- **Hot partition**: one event's data receiving almost all the writes.
+- **Stale read**: data that might be a second or two out of date, fine for the seat map.
+
 ## 1. Requirements
 
 **Functional.** Browse events, view a seat map, pick seats, hold them for a few minutes while paying, confirm the booking, receive tickets. General admission (a count) and reserved seating (named seats) both exist.

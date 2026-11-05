@@ -8,6 +8,22 @@ objectives:
   - Test multiple roles in one test
 ---
 
+## Explain it like I'm 10
+
+Logging in through the screen in every test is slow. Instead you log in once, save the browser's login state to a file, and load it in each test. You also handle different user roles and give parallel tests their own accounts.
+
+It is like a wristband at a theme park. You queue once at the entrance, get a band, and then walk straight onto rides instead of queuing at the gate each time.
+
+Tiny example: a setup step logs in as admin and saves cookies to admin.json. All admin tests start already logged in. With 4 workers changing account settings, each worker gets its own account, user 1 to user 4, so they do not overwrite each other.
+
+Words to know:
+- Authentication: proving who you are, like logging in.
+- storageState: Playwright's saved cookies and local storage.
+- Cookie: a small piece of data the browser keeps for a site.
+- Role: a type of user, like admin or viewer.
+- Setup project: a step that runs before tests to prepare state.
+- Per-worker account: a separate login for each parallel worker.
+
 ## Do not log in through the UI in every test
 
 Log in once in a **setup project**, save cookies and localStorage to a file, and start every test from that state.

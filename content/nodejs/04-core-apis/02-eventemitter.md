@@ -9,6 +9,22 @@ objectives:
   - Use events.once and events.on to bridge emitters and promises
 ---
 
+## Explain it like I'm 10
+
+An EventEmitter lets parts of a program say "this happened" and other parts listen. Many Node features, like servers and streams, are built on it. The lesson builds one, then covers the traps: emitting runs listeners immediately, an "error" event with no listener crashes the program, and forgetting to remove listeners wastes memory.
+
+Think of a school bell. When it rings (emit), every class listening reacts straight away, in order. If the fire alarm rings and nobody is assigned to respond, the whole school is evacuated (crash).
+
+Example: emitter.on("order", fn) then emitter.emit("order", 5) calls fn(5) immediately, before the next line runs. once runs a listener only one time.
+
+**Words to know**
+- **EventEmitter**: Node's class for named events.
+- **on / once / off**: add a listener / add a one-time listener / remove one.
+- **emit**: trigger an event, calling listeners synchronously.
+- **"error" event**: special; with no listener it throws.
+- **Listener leak**: listeners piling up; Node warns past 10 by default.
+- **events.once**: a promise that resolves when an event fires.
+
 `EventEmitter` (`node:events`) is the base of streams, `http.Server`, sockets, `process` and child processes. Knowing its exact semantics explains half of Node's surprising behaviour.
 
 ## Semantics to reproduce

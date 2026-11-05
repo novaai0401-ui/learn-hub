@@ -8,6 +8,24 @@ objectives:
   - Self-test with a deterministic quiz runner
 ---
 
+## Explain it like I'm 10
+
+This lesson is a fast review of the whole Kubernetes track: thirty short senior-level questions, each with a one-line answer, and a self-quiz drill.
+
+Think of flash cards before a test. Each card asks one thing, and you should answer in one sentence without looking. The ones where you hesitate show you which lessons to revisit.
+
+Tiny example: "What does a readiness probe failure do?" It removes the Pod from Service endpoints, without restarting it. "What QoS class is evicted first?" BestEffort. "Why might a Pod stay Pending?" No node passes the filters, for example not enough CPU or an untolerated taint.
+
+Words to know (quick reminders):
+- **Control plane**: API server, etcd, scheduler, controllers.
+- **Reconcile loop**: compare desired and actual state, then fix.
+- **Probes**: startup, liveness and readiness checks.
+- **Requests / limits**: reserved / maximum resources.
+- **Service / EndpointSlice**: stable address / list of ready Pods.
+- **HPA**: scales replicas from usage.
+- **RBAC**: who can do what.
+- **GitOps**: Git-driven reconciliation.
+
 ## How to use this
 
 Cover the answer, say yours out loud in under 20 seconds, then compare. Interviewers at senior level want the

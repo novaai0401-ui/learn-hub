@@ -8,6 +8,24 @@ objectives:
   - Use case for portable pattern matching
 ---
 
+## Explain it like I'm 10
+
+A case statement compares one value against several patterns and runs the block for the first one that matches. It is a tidy way to replace a long chain of "if this, else if that".
+
+Think of a sorting machine at the post office. A letter comes in and the machine checks the label: "starts with London? box 1. Paris or Rome? box 2. Anything else? box 3." It stops at the first box that fits.
+
+Tiny example: case $answer in y|yes) echo ok ;; n|no) echo bye ;; *) echo what? ;; esac. If answer is yes, it prints ok.
+
+The patterns are file-style patterns, not regular expressions. Newer bash can also "fall through" to the next block on purpose.
+
+Words to know:
+- **case / esac**: the start and end of a case statement.
+- **Pattern**: a glob like *.txt or y|yes that the value is checked against.
+- **;;**: end of a block; stop checking.
+- **;& and ;;&**: fall into the next block, or keep testing further patterns.
+- **\***: a catch-all pattern that matches anything.
+- **Portable**: works in plain POSIX sh, not only bash.
+
 ## Syntax
 
 ```bash

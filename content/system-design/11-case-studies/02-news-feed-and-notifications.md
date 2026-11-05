@@ -8,6 +8,24 @@ objectives:
   - Design a notification pipeline with templates, preferences, priorities and delivery tracking
 ---
 
+## Explain it like I'm 10
+
+This case study covers two common designs: a news feed (the home timeline of posts from people you follow) and a notification service (sending push, email, SMS and in-app alerts).
+
+Think of a school newsletter. One way is to photocopy every article into each student's mailbox as soon as it is written (fan-out on write): reading is instant but copying is a lot of work. Another is to make each student walk around and collect articles when they want to read (fan-out on read). For a famous author whom millions of students follow, copying into every mailbox is too slow, so students fetch her articles themselves when they read, while everyone else's articles are still copied (the hybrid).
+
+Tiny example: Mia has 3 followers, so her post goes into 3 timelines. A celebrity with 10 million followers is not copied; followers merge her latest posts when they open the app.
+
+Words to know:
+- **Timeline / feed**: the list of posts shown to a user.
+- **Fan-out on write (push)**: copying a post id into every follower's timeline at post time.
+- **Fan-out on read (pull)**: gathering posts from followed accounts at read time.
+- **Hybrid fan-out**: push for most users, pull for very popular ones.
+- **Hydrate**: turning a list of ids into full objects to display.
+- **Channel**: one way of notifying, such as push, email or SMS.
+- **Quiet hours**: times when non-urgent notifications are held back.
+- **Dedupe**: making sure the same notification is not sent twice.
+
 ## News feed
 
 **Requirements.** Post, follow, home timeline (reverse chronological or ranked), 300M DAU, timeline p99 < 300 ms, eventual consistency (seconds) OK, celebrities with 100M followers.

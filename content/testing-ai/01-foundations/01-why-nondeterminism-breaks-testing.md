@@ -8,6 +8,22 @@ objectives:
   - Explain why a rate, not one sample, is the unit of evidence
 ---
 
+## Explain it like I'm 10
+
+A normal test assumes that the same input always gives the same output, so one run tells you pass or fail. AI models can give a different answer each time, so one run proves little. Instead you run many times and measure how often it works.
+
+It is like testing a new basketball player. One shot going in does not prove they are good, and one miss does not prove they are bad. You watch twenty shots and say "they score 15 out of 20".
+
+Tiny example: a chatbot answers a question correctly 9 times out of 10. A single test run passes 90 percent of the time and fails the rest, so the test looks random. Retrying failures until they pass would hide that 1 in 10 users gets a wrong answer.
+
+Words to know:
+- Nondeterminism: the same input can give different outputs.
+- Assertion: a line in a test that checks one expected fact.
+- Deterministic: always gives the same output for the same input.
+- Pass rate: the share of runs that succeed.
+- Retry: running a failed test again, which can make the pass rate look better than it is.
+- LLM: a large language model, the AI that reads and writes text.
+
 ## What a classic test assumes
 
 `assert add(2, 2) == 4` rests on three silent assumptions:

@@ -8,6 +8,23 @@ objectives:
   - Explain why a missing await produces a false pass
 ---
 
+## Explain it like I'm 10
+
+Tools like Vitest and Jest give you describe, it, expect and hooks. This lesson builds those yourself, so you see they are simple. A runner first collects all the tests, then runs them one by one and reports.
+
+It is like a teacher planning a quiz. First they write all the questions on a list. Only after the list is complete do they ask each question and mark the answers.
+
+Tiny example: a test starts some work that finishes later but does not wait for it. The runner thinks the test finished with no error, so it reports a pass, even though the check fails a moment later. That is a false pass. Waiting for the work, or returning it, fixes it.
+
+Words to know:
+- Test runner: a program that runs tests and reports results.
+- describe: groups related tests.
+- it: defines one test.
+- expect: makes a check and throws if it fails.
+- Hook: code that runs before or after tests.
+- Collection phase: the runner gathering all tests before running.
+- False pass: a test that passes even though the code is wrong.
+
 ## Two phases
 
 Every runner (Vitest, Jest, Playwright Test, Mocha) works in two phases:

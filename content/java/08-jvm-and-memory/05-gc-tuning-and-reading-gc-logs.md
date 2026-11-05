@@ -9,6 +9,24 @@ objectives:
   - Apply a methodical tuning process instead of flag cargo-culting
 ---
 
+## Explain it like I'm 10
+
+Java has several garbage collectors: some finish the most work overall, some keep every pause tiny. Tuning means picking one and setting a few dials. GC logs are the diary the collector writes, so you can see how it is doing.
+
+Cleaning a school: you can close it for one long weekly clean (lots done, long pause), or have cleaners work during lessons so classes stop only for a moment. G1, Java's usual collector, splits the school into many small rooms and cleans the messiest rooms first.
+
+The diary says "before 336, after 152, out of 512": memory used before and after a clean, out of the total. Good cleans free a lot quickly. A full clean that takes over a second and frees almost nothing is a warning: the rooms hold things people still need, meaning a leak or a building that is too small. Next, look at what is in the rooms; do not twist more dials.
+
+Example: 508 to 490 out of 512 frees only 18, less than a tenth.
+
+Words to know:
+- **Collector**: one GC strategy, such as G1 or ZGC.
+- **Pause**: time the program stops for the GC.
+- **Region**: one of G1's small equal heap chunks.
+- **Mixed collection**: a G1 clean of young plus the messiest old regions.
+- **Humongous object**: a very large object taking whole regions.
+- **Full GC**: a long whole-heap clean, usually trouble.
+
 ## Choosing a collector
 
 | Need | Collector | Flag |

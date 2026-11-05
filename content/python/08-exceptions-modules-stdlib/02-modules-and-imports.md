@@ -8,6 +8,24 @@ objectives:
   - Diagnose circular imports
 ---
 
+## Explain it like I'm 10
+
+A module is a Python file you can borrow code from; a package is a folder of modules. Python loads each module only once and then reuses it, which matters more than you might think.
+
+Think of a school library. The first time anyone asks for the big dictionary, the librarian fetches it from the store room and puts it on the front desk. After that, everyone gets the same copy from the desk. That desk is Python's module cache.
+
+Tiny example: a module prints "executing mymod" when loaded. Import it twice and you see the message once, and both names point at the same module, so its counter goes 1 then 2. A file can ask "am I run directly, or borrowed?" and only start its main job when run directly. If two modules import each other at the top, one finds the other half loaded: a circular import.
+
+Words to know:
+- **import**: loads a module and names it.
+- **Package**: a folder of modules, often with __init__.py.
+- **sys.modules**: the cache of loaded modules.
+- **sys.path**: folders Python searches.
+- **__name__ == "__main__"**: true only when run directly.
+- **Relative import**: a dot means "a neighbour in my package".
+- **Circular import**: modules importing each other and getting stuck.
+- **__all__**: what a star import brings in.
+
 ## What `import x` does
 
 1. Look in `sys.modules` (the cache). If found, bind the name and stop.

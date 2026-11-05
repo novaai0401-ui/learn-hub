@@ -8,6 +8,22 @@ objectives:
   - Explain how useSelector subscribes and when it re-renders
 ---
 
+## Explain it like I'm 10
+
+Redux is a way to keep an app's shared state in one place. The state is read-only; to change it you send an action describing what happened, and a pure function called a reducer returns the new state. Components subscribe to the store and re-render when the parts they use change.
+
+Think of a class diary kept by the teacher. Nobody writes in it directly. You hand in a note ("Sam brought a plant"), and the teacher writes the new entry following fixed rules.
+
+Example: state { count: 0 }. dispatch({ type: "increment" }) runs the reducer, which returns { count: 1 }. Subscribers are told and read the new state.
+
+**Words to know**
+- **Store**: the object holding the whole state, with getState, dispatch and subscribe.
+- **Single source of truth**: one store for shared state.
+- **Action**: a plain object with a type describing what happened.
+- **Reducer**: a pure function (state, action) to new state.
+- **combineReducers**: joins several reducers, each managing one slice.
+- **react-redux**: the library connecting the store to React components.
+
 ## The three principles
 
 1. **Single source of truth**: the whole app state lives in one store object.

@@ -8,6 +8,22 @@ objectives:
   - Triage from the outside in (route -> service -> pod -> node -> platform)
 ---
 
+## Explain it like I'm 10
+
+This lesson is a quick reference for the most common OpenShift problems: what you see, what usually causes it, and which commands prove it.
+
+Think of a car's warning light guide in the glovebox. Each light has a picture, a likely cause and what to check: oil light, check the oil level; battery light, check the alternator. You do not guess; you follow the guide.
+
+Tiny example: symptom "pod stuck in CreateContainerConfigError" points to a missing Secret or ConfigMap; confirm with "oc describe pod". Symptom "route shows 503" points to no endpoints; confirm with "oc get endpoints". Symptom "forbidden: unable to validate against any SCC" points to the pod asking for root; confirm with "oc get pod -o yaml" and check the securityContext.
+
+Words to know:
+- **Symptom**: what you observe, such as a status or error page.
+- **ImagePullBackOff**: repeated failure to download an image.
+- **CrashLoopBackOff**: a container that keeps crashing and restarting.
+- **SCC denial**: a pod rejected by security constraints.
+- **Quota rejection**: a pod refused because the project is full.
+- **oc describe / oc logs / oc debug / oc adm must-gather**: inspect an object / read logs / open a debug shell / collect diagnostics.
+
 ## Symptom table
 
 | Symptom | Where you see it | Most likely OpenShift-specific cause | Confirm with |

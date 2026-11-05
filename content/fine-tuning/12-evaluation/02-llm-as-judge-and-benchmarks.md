@@ -8,6 +8,23 @@ objectives:
   - Compute judge-human agreement and know the standard benchmarks
 ---
 
+## Explain it like I'm 10
+
+For open-ended answers like essays or chat replies, there is no single correct answer to check against. So we ask a strong AI model to act as a judge, with clear rules. Judges have biases, so we test and correct them, and we check how often they agree with people. Benchmarks are shared standard tests.
+
+Think of a talent show judge. They may prefer whoever performs first, or whoever sings longest, or singers from their own town. A fair show swaps the running order, uses several judges, and checks the judges against a panel of audience members.
+
+Tiny example: a judge and a person each label 10 answers good or bad, and agree on 8. That sounds great, but if both say "good" about 70% of the time, they would agree quite often just by chance. Cohen's kappa adjusts for that, and here it comes out only moderate, about 0.52.
+
+Words to know:
+- **LLM-as-judge**: using a language model to grade or compare answers.
+- **Pairwise judging**: asking which of two answers is better.
+- **Rubric**: written scoring rules for the judge.
+- **Position bias**: preferring an answer because of where it appears.
+- **Verbosity bias**: preferring longer answers.
+- **Cohen's kappa**: agreement between two raters, corrected for chance.
+- **Benchmark**: a public, standard test set such as MMLU or GSM8K.
+
 ## LLM-as-judge
 
 For open-ended outputs, a strong model grades responses with a rubric. Zheng et al. (2023, MT-Bench and Chatbot Arena)

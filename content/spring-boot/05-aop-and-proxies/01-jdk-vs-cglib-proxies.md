@@ -8,6 +8,23 @@ objectives:
   - List what a proxy cannot intercept (final, private, static, self-calls)
 ---
 
+## Explain it like I'm 10
+
+Spring often does not hand you your object directly. It hands you a stand-in, called a proxy, that adds extra behaviour like starting a transaction, then passes the call to your real object.
+
+Think of a celebrity with a personal assistant. You call the assistant, who checks the diary, then puts you through. You think you are talking to the celebrity, but every call goes through the assistant first.
+
+Tiny example: you call orderService.place(). The proxy opens a transaction, calls the real place(), then commits. There are two ways to build it. A JDK proxy pretends to be the same interface. A CGLIB proxy is a generated subclass of your class, so it cannot override final or private methods, and those calls get no extra behaviour.
+
+**Words to know**
+- **Proxy**: an object that stands in for another and adds behaviour around calls.
+- **AOP (aspect-oriented programming)**: adding shared behaviour, like logging, around many methods.
+- **JDK dynamic proxy**: a proxy built from an interface.
+- **CGLIB proxy**: a proxy built as a subclass of the class.
+- **Interface**: a list of methods a class promises to provide.
+- **Intercept**: catch a call so extra code can run before and after.
+- **final**: a Java keyword that stops a method being overridden.
+
 ## The proxy is the bean
 
 When a bean needs cross-cutting behaviour (`@Transactional`, `@Cacheable`, `@Async`, `@PreAuthorize`, an `@Aspect`), a

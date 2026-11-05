@@ -8,6 +8,24 @@ objectives:
   - Prevent stampedes with request coalescing, early refresh and jittered TTLs
 ---
 
+## Explain it like I'm 10
+
+A cache is only useful if its copies are correct and if the right things stay in it. Invalidation is removing copies that went out of date. Eviction is choosing what to throw out when the cache is full. Stampedes are what happens when a popular copy disappears and everyone rushes to the database at once.
+
+Think of a fridge. Milk has a use-by date (a TTL). When the fridge is full, you throw out what you have not touched for longest (LRU) or what you rarely use (LFU). And if the whole family finds the milk gone at the same moment, you do not want five people running to the shop; one goes and the others wait.
+
+Tiny example: a cache holds 2 items. You use A, then B, then A again, then add C. B was used least recently, so B is thrown out.
+
+Words to know:
+- **Invalidation**: removing or replacing cached data that is no longer correct.
+- **TTL**: time to live, how long an entry stays before it expires.
+- **Eviction**: removing entries to make room.
+- **LRU**: least recently used, throw out what was touched longest ago.
+- **LFU**: least frequently used, throw out what is used least often.
+- **Cache stampede**: many requests missing at once and overwhelming the database.
+- **Request coalescing**: letting one request fetch while the others wait for its answer.
+- **Hot key**: one cache entry that gets a huge share of traffic.
+
 ## Invalidation options
 
 | Approach | How | Trade-off |

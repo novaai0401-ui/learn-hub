@@ -8,6 +8,24 @@ objectives:
   - Handle lack of isolation
 ---
 
+## Explain it like I'm 10
+
+A saga is a way to do a multi-step business process across services without a distributed transaction. Each step commits on its own, and if a later step fails, earlier steps are undone with compensating actions. In orchestration, one central coordinator drives the steps.
+
+Think of planning a holiday through a travel agent. The agent books the flight, then the hotel, then the car. If the car cannot be booked, the agent cancels the hotel and the flight. The agent keeps a checklist of where things are.
+
+Tiny example: an order saga: reserve stock, charge card, schedule delivery. If charging fails, the orchestrator calls "release stock". While the saga is in progress the order is marked PENDING, so other steps treat it carefully. That marker is a semantic lock.
+
+Where the picture stops working: a compensation is a new action, not a time machine; a sent email cannot be unsent, so it needs a follow-up email instead.
+
+Words to know:
+- **Saga**: a sequence of local transactions with compensations.
+- **Orchestration**: a central coordinator directs each step.
+- **Compensation**: an action that undoes the effect of an earlier step.
+- **State machine**: the saga's states and allowed transitions.
+- **Semantic lock**: a status flag marking data as in progress.
+- **Countermeasure**: a technique to reduce problems from lack of isolation.
+
 ## Saga
 
 A sequence of local transactions, each with a **compensating** action undoing it semantically (a refund, not a delete). From Garcia-Molina and Salem, 1987; popularised for microservices by Chris Richardson.

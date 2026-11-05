@@ -8,6 +8,24 @@ objectives:
   - Explain logger hierarchy and why libraries shouldn't call basicConfig
 ---
 
+## Explain it like I'm 10
+
+Two tools. pathlib treats file and folder locations as objects instead of fiddly text, and makes reading and writing files easy. logging lets a program keep a diary of what it does, labelled by importance, so you choose which notes to see and where they go.
+
+For paths, think of a postal address: country, city, street, house. pathlib knows the parts, so you can ask for the house name or change just the street. For logging, think of a ship's logbook where each entry has an importance level; the captain decides which levels get written and whether they go in the book, on a screen, or both.
+
+Tiny example: /srv/app/logs/server.log.gz has name "server.log.gz", stem "server.log" and suffix ".gz". A logger set to warnings and above skips "starting" (info) but writes "slow query" (warning) and "failed" (error).
+
+Words to know:
+- **pathlib / Path**: the module / the object for a location.
+- **name / stem / suffix / parent**: last part / without ending / ending / folder above.
+- **glob**: find files matching a pattern like *.txt.
+- **Encoding**: how text becomes bytes; use UTF-8.
+- **Logger**: what your code sends messages to.
+- **Handler / Formatter**: where messages go / how they look.
+- **Level**: importance, from DEBUG to CRITICAL.
+- **Propagate**: pass messages up to parent loggers.
+
 ## pathlib: paths as objects
 
 `PurePosixPath` does pure string manipulation (same output on every OS); `Path` touches the

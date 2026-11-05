@@ -8,6 +8,21 @@ objectives:
   - Use sprout and wrap to add behaviour
 ---
 
+## Explain it like I'm 10
+
+A seam is a place where you can change what code does without editing that code, so you can test it. Old code often reaches straight into databases, clocks and networks, making it hard to test. Breaking those dependencies at seams lets you test and change safely.
+
+Think of a lamp wired straight into the wall versus one with a plug. With a plug you can unplug it and test it on a battery. A seam is like adding a plug.
+
+Tiny example: `sendBill()` calls the real email server. Pass the email sender in as a parameter instead, and in a test you hand in a fake that just counts messages: 1 sent, check passed.
+
+Words to know:
+- **Seam**: a spot where behaviour can be swapped without editing the code there.
+- **Dependency**: something your code needs, like a database or a clock.
+- **Extract and override**: move the awkward call into its own method, then override it in a test subclass.
+- **Sprout / wrap**: add new behaviour in a new tested function instead of inside the messy one.
+- **Parameterize constructor**: pass a dependency in when the object is created.
+
 ## Seams
 
 A **seam** is a place where behaviour can change without editing that place. The **enabling point** is where you pick which behaviour. Common seams: parameters, constructor injection, module mocks, subclass overrides.

@@ -8,6 +8,25 @@ objectives:
   - Distinguish StackOverflowError from the OutOfMemoryError variants
 ---
 
+## Explain it like I'm 10
+
+A running Java program splits its memory into areas with different jobs. The big two are the stack, a small private notepad for each thread, and the heap, a big shared room where all objects live.
+
+Each student in a school has a notepad (the stack). Starting a task adds a fresh page with scribbles for that task; finishing tears it off. The shared art room (the heap) holds the actual projects. A page can say "my project is on table 4", but the project sits in the art room.
+
+Start tasks inside tasks forever and the notepad runs out of pages: StackOverflowError. Fill the art room and there is no space left: OutOfMemoryError. A separate cupboard (metaspace) stores the plans for each kind of object.
+
+Example: a method given the number 5 adds 1 to its own copy; the caller still has 5. A method given "table 4" can add glitter to that project, and everyone sees it.
+
+Where the picture stops working: the JIT can notice a small object never leaves one task and skip putting it in the art room at all.
+
+Words to know:
+- **Stack**: per-thread memory for each call's local variables.
+- **Heap**: shared memory holding all objects.
+- **Reference**: a value pointing to an object on the heap.
+- **Metaspace**: memory for class information.
+- **Escape analysis**: the JIT checking whether an object leaves its method.
+
 ## Runtime data areas
 
 | Area | Per | Holds | Failure |

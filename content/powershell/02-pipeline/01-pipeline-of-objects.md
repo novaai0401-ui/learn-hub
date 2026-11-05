@@ -8,6 +8,22 @@ objectives:
   - Name the six output streams and redirect them
 ---
 
+## Explain it like I'm 10
+
+The pipeline is the "|" symbol joining commands. In PowerShell it passes objects one at a time, so the next command can start working before the first one is finished. PowerShell also decides which parameter each object should fill.
+
+Think of a factory belt carrying toy cars one by one. The next worker paints each car as it arrives, without waiting for the whole batch. If the worker has two hands, "car" and "colour label", the belt decides which hand gets the item based on what it is, or based on the label stuck on it.
+
+Tiny example: Get-Service | Where-Object Status -eq Running | Stop-Service. Each running service object flows along and fills Stop-Service's input. If a command outputs an array of 3 things, the belt "unrolls" it into 3 separate items.
+
+Words to know:
+- **Pipeline**: a chain of commands joined by |.
+- **Streaming**: passing items one at a time.
+- **Unrolling**: splitting a collection into its items on the pipeline.
+- **ByValue binding**: matching an incoming object to a parameter by its type.
+- **ByPropertyName binding**: matching by a property name that equals the parameter name.
+- **Streams**: the six output channels, such as Success, Error, Warning and Verbose.
+
 ## Streaming, one object at a time
 
 `A | B | C` does not run A to completion and hand a list to B. Each object A **emits** goes through B and C immediately. That is why `Get-ChildItem -Recurse | Select-Object -First 1` stops early (since PowerShell 3, `Select-Object -First` stops the upstream commands), and why memory stays flat on huge inputs.

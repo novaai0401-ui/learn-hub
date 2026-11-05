@@ -8,6 +8,23 @@ objectives:
   - Recite the Servlet version timeline including HTTP/2 push and the Jakarta rename
 ---
 
+## Explain it like I'm 10
+
+Libraries you add to a web app often need their own servlets or filters. Long ago you had to copy their setup into your one main settings file by hand. Since Servlet 3.0, a library can bring its own little settings piece, or a small start-up program, and the container finds and plugs it in automatically when the app starts.
+
+Think of a LEGO set where each add-on pack comes with its own instruction page. You do not rewrite the main booklet; the builder collects every pack's page and follows them in a sensible order.
+
+Tiny example: your app uses library A and library B. A brings a fragment saying "add my LoggingFilter". B says "run me after A". At start-up the container reads your main file, then A's piece, then B's piece, and plugs everything in.
+
+Words to know:
+- **Pluggability**: libraries registering their own parts without you editing the main config.
+- **web-fragment.xml**: a mini settings file inside a library jar.
+- **ServletContainerInitializer**: a small class the container runs at start-up so a library can register things in code.
+- **Ordering**: rules (absolute or relative "before/after") deciding which fragments are applied first.
+- **Servlet version**: the edition of the Servlet rules, such as 3.0, 4.0, 5.0 or 6.1; each adds features.
+- **jar**: a zipped bundle of Java classes, like a library.
+
+
 ## Why pluggability exists
 
 Before Servlet 3.0, every framework told you to paste its servlet and filter into **your**

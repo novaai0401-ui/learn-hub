@@ -8,6 +8,24 @@ objectives:
   - Write the client retry loop with a round limit
 ---
 
+## Explain it like I'm 10
+
+In the 2026 edition, servers no longer interrupt with questions of their own. Instead, if a tool needs more information, it replies "I need input first" along with what it needs and a sealed note about where it left off. The client gathers the answers and sends the whole request again, note included.
+
+Think of a teacher grading homework who returns it with "please add your name" and a stamped sticky note saying "page 2 already checked." You add your name and hand it back with the note, so the teacher can carry on.
+
+Tiny example: "book_table" needs a time. The server returns "input required: time" and a sealed state. The client asks Mia, she says 7pm, and the client resends the request with the answer and the state. The second time, the server books the table.
+
+Where the picture stops working: the client could fiddle with the note, so the server must sign it and check who, which request and when it expires. It could still be reused, so one-time actions need a server-side check. The client, not the server, limits the rounds.
+
+Words to know:
+- **MRTR**: multi round-trip requests.
+- **InputRequiredResult**: a result saying more input is needed.
+- **inputRequests / inputResponses**: the questions and the answers.
+- **requestState**: the server's saved progress, carried by the client.
+- **HMAC**: a secret-key signature that shows data was not changed.
+- **Replay**: reusing an old valid message to trick a server.
+
 ## Why MRTR
 
 Server-initiated requests (sampling, elicitation, roots) required the server to **hold a suspended request**

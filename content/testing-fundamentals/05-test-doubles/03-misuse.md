@@ -8,6 +8,22 @@ objectives:
   - Replace mock-heavy tests
 ---
 
+## Explain it like I'm 10
+
+Test doubles are useful, but used badly they make tests that pass while the real program is broken. This lesson lists the common mistakes, like replacing too much, faking libraries you do not own, and tests that only check the fake against itself.
+
+It is like practising a fire drill with a pretend fire alarm that you also wired to always ring. The drill goes perfectly, but you never learn whether the real alarm works.
+
+Tiny example: a test fakes the database to return a user, then checks the code returned that same user. It passes. In real life the query has a typo and crashes. The test only proved the fake returns what you told it to, called a tautological test. Counting how many doubles each test uses can flag over-mocking.
+
+Words to know:
+- Over-mocking: replacing so many parts that nothing real is tested.
+- Mock what you own: only fake your own interfaces, not outside libraries.
+- Tautological test: a test that can only pass because it repeats its own setup.
+- Brittle test: one that breaks when harmless details change.
+- Adapter: your own thin wrapper around an outside library.
+- Mock ratio: the share of collaborators replaced by doubles.
+
 ## The classic failure: tests pass, production breaks
 
 ```typescript run

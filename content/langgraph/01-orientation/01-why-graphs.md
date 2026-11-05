@@ -8,6 +8,23 @@ objectives:
   - Decide when not to use LangGraph
 ---
 
+## Explain it like I'm 10
+
+An AI app is a set of steps: ask the model, maybe use a tool, check the answer, maybe try again. LangGraph lets you draw those steps as a map, so you can see every path and control where the app goes next.
+
+Think of a board game. A chain is a straight track: square 1, 2, 3, done. An agent loop is "roll again until you win", with no board at all. A graph is a real board with arrows, forks and loops, and a referee who saves the game after every move.
+
+Example: Mia's homework helper reads a question, then either looks something up or answers directly, then checks the answer and loops back at most 2 times.
+
+Where the picture stops working: a graph is not always better; for a simple straight job, a chain is the right tool.
+
+Words to know:
+- **LLM**: a large language model, the AI that reads and writes text.
+- **Chain**: steps that always run in the same fixed order.
+- **Agent loop**: the model keeps choosing its next action until it decides to stop.
+- **Graph**: steps (nodes) joined by arrows (edges), allowing branches and loops.
+- **LangGraph**: a library for building AI apps as graphs, with saving and pausing built in.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

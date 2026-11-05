@@ -8,6 +8,21 @@ objectives:
   - Handle hard executive questions and requests for commitment
 ---
 
+## Explain it like I'm 10
+
+Executives are busy and read the start of a message most carefully. So you put the conclusion first, then the reasons, then details only if they want them.
+
+**Picture it:** telling your parent about a school trip. Starting with "the bus was yellow and we left at nine" loses them. Starting with "I need you to sign this by Friday, and it costs ten pounds" gets action. Then you can explain the museum.
+
+**Tiny example:** "Bottom line: we will launch two weeks late, on 14 March, unless we drop offline mode. I recommend dropping it. Details below." If asked something you do not know, say "I do not know; I will find out by Thursday" rather than guessing.
+
+**Words to know:**
+- **BLUF**: Bottom Line Up Front; lead with the conclusion or request.
+- **Pyramid principle**: start with the main point, then supporting points, then details.
+- **One-page update**: a short written summary of status, risks and asks.
+- **Ask**: the specific decision or help you need.
+- **Executive**: a senior leader responsible for a large area.
+
 ## Executives read the first sentence
 
 Executives switch context every 30 minutes and decide with partial attention. Two related techniques:

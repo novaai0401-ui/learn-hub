@@ -9,6 +9,24 @@ objectives:
   - Validate a manifest the way the API server does, as a JS simulation
 ---
 
+## Explain it like I'm 10
+
+Everything in Kubernetes is an object written in the same shape: what kind of thing it is, its name and tags, what you want (spec), and what is actually happening (status). Labels and selectors let objects find each other.
+
+Think of a library card for every item. Each card says the type (book, DVD), its title and shelf (metadata), what the library wants ("keep 3 copies"), and the current state ("2 on shelf, 1 lent out"). Coloured stickers on cards (labels) let you say "find every item with a blue sticker" (selector).
+
+Tiny example: a Deployment has kind "Deployment", name "shop", label "app: shop", spec "replicas: 3", and status "readyReplicas: 2". A Service with selector "app: shop" finds the pods carrying that label. "kubectl apply -f shop.yaml" sends the whole wanted description; that is declarative.
+
+Words to know:
+- **apiVersion / kind**: which API group and type the object belongs to.
+- **metadata**: name, namespace, labels and annotations.
+- **spec**: the desired state you write.
+- **status**: the actual state the system reports.
+- **Label / selector**: a key-value tag / a query matching tags.
+- **Annotation**: extra notes for tools, not used for selection.
+- **Namespace**: a named area that groups objects.
+- **Imperative vs declarative**: give commands / describe the end result.
+
 ## Every object has the same shape
 
 ```yaml

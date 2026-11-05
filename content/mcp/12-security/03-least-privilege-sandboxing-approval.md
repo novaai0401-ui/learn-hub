@@ -8,6 +8,22 @@ objectives:
   - Implement an approval policy with allowlists and audit
 ---
 
+## Explain it like I'm 10
+
+Even good tools can be misused, so we limit the damage. **Least privilege** means giving each piece only the powers it truly needs. **Sandboxing** means running a server in a closed box so it cannot touch the rest of the computer. **Human approval** means a person says yes before risky actions. An **audit log** records what happened.
+
+Think of a kid helping in the kitchen. They get a butter knife, not a chef's knife (least privilege). They work at their own small table (sandbox). They ask before turning on the oven (approval). And you write down what was baked (audit).
+
+Tiny example: a "fetch web page" tool is asked for "http://169.254.169.254/," a hidden internal address cloud servers use for secrets. The policy blocks private addresses. A "delete_repo" call needs Mia's okay; "read_file" in the allowlist runs freely.
+
+Words to know:
+- **Least privilege**: the smallest set of permissions that still does the job.
+- **Sandbox**: an isolated environment with restricted access.
+- **SSRF (server-side request forgery)**: tricking a server into fetching internal addresses.
+- **Allowlist**: a list of things explicitly permitted.
+- **Approval gate**: a check that pauses for human confirmation.
+- **Audit log**: a record of actions for later review.
+
 ## Least privilege, three layers
 
 | Layer | Control |

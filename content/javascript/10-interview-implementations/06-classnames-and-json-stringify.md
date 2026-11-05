@@ -8,6 +8,24 @@ objectives:
   - Detect cycles and BigInt the way the native serializer does
 ---
 
+## Explain it like I'm 10
+
+Two utilities to rebuild. classnames builds a string of CSS class names from a mix of inputs, keeping only the ones that are switched on. JSON.stringify turns data into JSON text, following many exact rules about what to include, skip, or refuse.
+
+Think of packing a school bag from a checklist. classnames is: "pencil yes, ruler no, books yes" becomes "pencil books". JSON.stringify is a strict packer who knows which items fit in the box, which get swapped for "null", and which are left out.
+
+Example: classnames("btn", { active: true, hidden: false }) gives "btn active". JSON.stringify({ a: undefined, b: 2 }) gives {"b":2}, because undefined is skipped.
+
+Where the picture stops working: if an object contains itself, the real stringify throws an error rather than packing forever, so your version must detect that.
+
+**Words to know**
+- **classnames**: a helper that joins truthy class names into one string.
+- **Serializer**: code that turns data into text.
+- **toJSON**: a method an object can provide to choose how it is serialized.
+- **Non-finite number**: NaN or Infinity, which JSON writes as null.
+- **Cycle detection**: noticing an object that refers back to itself.
+- **BigInt**: a big-integer type that JSON.stringify refuses with an error.
+
 ## Why these two
 
 Both are in the GreatFrontEnd and BigFrontEnd question banks, and both test the same thing: can you write a recursive walk over arbitrary input and get every edge case from the spec right? `classnames` is the warm-up (React code uses it everywhere). `JSON.stringify` is the senior version, because the rules differ between top level, arrays and objects.

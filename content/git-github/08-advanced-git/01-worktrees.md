@@ -8,6 +8,21 @@ objectives:
   - Choose worktrees over stash or a second clone
 ---
 
+## Explain it like I'm 10
+
+A worktree is an extra folder that shows a different branch of the same repository, so you can work on two things at once without stashing or cloning again.
+
+Imagine one big toy box (the repository) and two play mats (folders). On one mat you build a castle (your feature). On the other you quickly fix a broken car (a hotfix). Both mats use toys from the same box, so nothing is copied twice.
+
+Tiny example: you are mid-feature in ~/app. "git worktree add ../app-hotfix main" makes a second folder on main. You fix the bug there, commit, push, then "git worktree remove ../app-hotfix". Your feature folder was never touched. This is also how several AI agents can work on separate branches at the same time.
+
+Words to know:
+- **Worktree**: an extra working folder attached to one repository.
+- **Main worktree**: the original folder with the .git directory.
+- **Linked worktree**: an added folder that shares the same history.
+- **Branch lock**: one branch can be checked out in only one worktree at a time.
+- **prune**: clean up records of worktree folders that were deleted.
+
 ## One repository, many checkouts
 
 `git worktree add <path> <branch>` creates another working directory attached to the **same** `.git` object

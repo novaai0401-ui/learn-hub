@@ -8,6 +8,24 @@ objectives:
   - Convert recursion to an explicit stack when depth is unbounded
 ---
 
+## Explain it like I'm 10
+
+Recursion is when a function solves a problem by calling itself on a smaller version. Each call waits on a stack until the smaller one finishes.
+
+**Picture it:** Russian nesting dolls. To find the tiniest doll, you open one, and inside is a smaller doll to open the same way. When you reach the smallest doll (the base case), you stop and start closing them back up. If there are too many dolls, your table runs out of room: in JavaScript that is a stack overflow.
+
+**Tiny example:** Tower of Hanoi with 3 discs takes 7 moves; with n discs, 2 to the n minus 1. Flattening [1, [2, [3]]] to depth 1 gives [1, 2, [3]].
+
+You can always turn recursion into a loop with your own stack, which avoids the depth limit.
+
+**Words to know:**
+- **Recursion**: a function calling itself.
+- **Base case**: the input simple enough to answer directly.
+- **Recursive case**: the step that shrinks the problem and calls again.
+- **Call stack**: the list of calls waiting to finish.
+- **Stack overflow**: running out of call-stack space.
+- **Iterative**: using loops instead of self-calls.
+
 ## Three questions for every recursive function
 
 1. **Base case.** What input is trivially solved?

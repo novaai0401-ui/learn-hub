@@ -8,6 +8,27 @@ objectives:
   - Derive MSE as Gaussian MLE
 ---
 
+## Explain it like I'm 10
+
+These ideas measure surprise, and they give us the scoring rule that trains almost every classifier and chatbot.
+
+- **Entropy**: a friend who always picks vanilla never surprises you (low entropy); one who picks randomly from 4 flavours always surprises you a bit (high). Entropy is average surprise.
+- **Cross-entropy**: your surprise when you believe one thing and reality is another. As a loss, it punishes being confidently wrong.
+- **KL divergence**: the extra surprise from believing the wrong thing instead of the truth. It is zero only when belief matches reality, and differs depending on which way round you measure.
+- **Maximum likelihood**: pick the explanation that makes what you saw most likely. Seven heads in 10 flips suggests a heads chance of 7 in 10.
+
+Tiny example: the answer is "dog". Saying dog with 80% costs about 0.22; saying dog with 1% costs about 4.6.
+
+Words to know:
+
+- **Surprise**: minus the log of a probability; rarer is more surprising.
+- **Nats / bits**: units of surprise, from natural log or log base 2.
+- **One-hot label**: 1 for the right class, 0 elsewhere.
+- **Likelihood**: how probable the data is under given parameters.
+- **NLL**: negative log-likelihood, the quantity we minimize.
+- **MSE**: mean squared error, which is maximum likelihood under bell-curve noise.
+- **MAP**: maximum likelihood plus a prior belief.
+
 ## Entropy: average surprise
 
 The **surprise** of an event with probability p is `-log p` (rare events are surprising). **Entropy**

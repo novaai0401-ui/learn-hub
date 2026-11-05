@@ -8,6 +8,22 @@ objectives:
   - Explain value delivery
 ---
 
+## Explain it like I'm 10
+
+Principles are big guiding ideas about how a project manager should behave, like caring for stakeholders and focusing on value. Performance domains are areas of activity, like planning or delivery, that must work together. They guide judgment rather than being step-by-step rules.
+
+Think of a school's values ("be kind, be curious") and its subjects (maths, art). The values guide how you act in every subject.
+
+Tiny example: a project manager learns of a slip. The principle "lead accountably" says to tell the sponsor as soon as it is known, not to wait. And if the market moves so the benefit is gone, "focus on value" says to recommend stopping.
+
+Words to know:
+- **Principle**: a basic rule for good behaviour and decisions.
+- **Performance domain**: a group of related activities needed for project success.
+- **Lead accountably**: owning decisions and sharing bad news early; one of the six Eighth Edition principles.
+- **Output, outcome, benefit**: what you deliver, what changes for people, and the gain that results.
+- **Value**: the benefit the project creates.
+- **Stakeholder**: anyone affected by or able to affect the project.
+
 ## Principles guide behaviour
 
 Principles are not procedures. Applied:

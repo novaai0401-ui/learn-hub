@@ -8,6 +8,28 @@ objectives:
   - Reproduce the shape of Anthropic's contextual retrieval results on a toy corpus
 ---
 
+## Explain it like I'm 10
+
+When a document is cut into pieces, a piece often forgets where it came from. "Logs are kept for 14 days." Whose logs? This lesson adds a little "where I am from" note to each piece before it is indexed.
+
+Imagine cutting a class photo into small squares. One square shows a face, but you no longer know which class or year it was. Writing "Class 5B, 2024" on the back of every square fixes that.
+
+Two ways to write that note:
+- **Template header**: stick on the document title and section, like "Orbital handbook > Data retention".
+- **Contextual retrieval**: an AI reads the whole document and writes a sentence or two about where the piece fits.
+
+A third, cheaper idea, late chunking, lets an embedding model read the whole document first and then make each piece's vector, so the pieces carry some context without an extra AI call.
+
+Tiny example: three products (Nimbus, Orbital, Atlas) have look-alike pieces: "Application logs are kept for 14 days", "...90 days", "...30 days", none naming its product. Without notes, an Orbital logs question is a coin toss; with them, Orbital wins.
+
+Words to know:
+- **Contextual chunk header**: title and section path added to a chunk.
+- **Contextual retrieval**: AI-written context added to each chunk before indexing.
+- **Contextual BM25 / embeddings**: keyword and vector indexes built on chunk plus context.
+- **Prompt caching**: reusing the repeated document part of many AI calls cheaply.
+- **Late chunking**: embedding the whole document first, then splitting its word vectors into chunks.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

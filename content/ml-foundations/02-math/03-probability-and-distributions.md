@@ -8,6 +8,27 @@ objectives:
   - Apply Bayes' rule, including the base-rate trap
 ---
 
+## Explain it like I'm 10
+
+Probability is the maths of "how likely". Models rarely say "definitely a cat"; they say "80% cat". To train and judge them you must talk about chances clearly.
+
+A bag holds 7 red and 3 blue marbles, so the chance of red is 7 in 10. A **distribution** is the full description of the bag: every outcome and its chance.
+
+Tiny example: a fair die. The **expectation** (long-run average) is (1+2+3+4+5+6) / 6 = 3.5. You never roll 3.5, but over many rolls the average lands there.
+
+**Bayes' rule** updates a belief after a clue. A test for a rare illness is very accurate, but only 1 in 100 people are ill. Of 1,000 people, about 10 are ill and test positive, but about 50 healthy people also test positive by mistake. So a positive result means only about 1 chance in 6 of being ill.
+
+Words to know:
+
+- **Random variable**: a quantity set by chance, like a die roll.
+- **Expectation**: the probability-weighted average.
+- **Variance / standard deviation**: how spread out values are.
+- **Bernoulli / categorical**: one yes/no flip, or one pick from several options.
+- **Gaussian / uniform**: the bell curve, and "every value in a range equally likely".
+- **Conditional probability**: the chance of A given B happened.
+- **Prior / posterior**: belief before and after the evidence.
+- **Central limit theorem**: averages of many independent random things form a bell curve.
+
 ## Random variables, expectation, variance
 
 A random variable takes values with given probabilities. **Expectation** `E[X] = Σ x p(x)` is the

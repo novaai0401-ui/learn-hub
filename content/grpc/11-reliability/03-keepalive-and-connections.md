@@ -8,6 +8,23 @@ objectives:
   - Use max connection age and GOAWAY to rebalance and drain servers gracefully
 ---
 
+## Explain it like I'm 10
+
+A gRPC channel is a long-lived connection that can be idle, connecting, ready or broken. This lesson covers how channels reconnect, how keepalive pings check that a quiet connection is still alive, and how servers close connections politely.
+
+Think of a phone line kept open between two offices. If nobody speaks for a while, someone says "still there?" every so often (keepalive). If you ask too often, the other office gets annoyed and hangs up. When an office is closing for the night, it says "finish what you are saying, but start no new calls" before hanging up.
+
+Tiny example: keepalive time 60 seconds sends a ping after a minute of silence. If the server only allows one ping every 5 minutes, it replies GOAWAY with too_many_pings. A max connection age of 30 minutes makes servers send GOAWAY so clients reconnect and spread across new servers.
+
+Words to know:
+- **Connectivity state**: IDLE, CONNECTING, READY, TRANSIENT_FAILURE or SHUTDOWN.
+- **Reconnect backoff**: waiting longer between reconnect attempts.
+- **wait-for-ready**: queue calls until the channel is ready instead of failing fast.
+- **Keepalive ping**: a small message proving the connection still works.
+- **too_many_pings**: the server's complaint when pings come too often.
+- **Max connection idle / age**: limits after which a server closes a connection.
+- **GOAWAY**: the HTTP/2 frame for a graceful shutdown.
+
 ## Connectivity states
 
 A channel (and each subchannel) moves through `IDLE -> CONNECTING -> READY`, falls to `TRANSIENT_FAILURE` when a

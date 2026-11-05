@@ -8,6 +8,23 @@ objectives:
   - Run it in CI with retries and traces
 ---
 
+## Explain it like I'm 10
+
+Playwright is a tool that controls real web browsers so tests can click, type and check pages like a user. This lesson installs it, writes a first test, explains its main commands, and runs it in CI.
+
+It is like a robot that sits at a computer for you. You tell it "open the shop, click Buy, check the basket says 1", and it does that in Chrome, Firefox and Safari's engine.
+
+Tiny example: a test opens the home page, clicks the link "Sign in", and checks the heading says "Welcome back". The config file sets the base address and which browsers to use, and in CI a failed test is retried, and the retry records a trace you can replay.
+
+Words to know:
+- Playwright: a library for automating browsers.
+- Browser engine: the core of a browser, like Chromium, Firefox or WebKit.
+- Test file: a file of tests.
+- Config: the settings file.
+- CI: continuous integration, automatic checks on every change.
+- Headless: running a browser without showing a window.
+- Trace: a recording of a test run for debugging.
+
 ## Architecture
 
 Playwright drives browsers over a persistent connection (the Chrome DevTools Protocol for Chromium, patched protocols for Firefox and

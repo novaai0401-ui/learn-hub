@@ -8,6 +8,22 @@ objectives:
   - Self-assess with a scoring rubric
 ---
 
+## Explain it like I'm 10
+
+Open-ended design questions ask you to sketch the classes for something like undo/redo or a feature-flag library. This lesson gives model outlines and a timed way to practise.
+
+**Picture it:** an art class where the teacher says "design a treehouse" and gives you 40 minutes. A strong pupil first asks a few questions, sketches the main parts, picks a few clever tricks, checks what happens if more friends visit, and stops on time.
+
+**Tiny example:** undo/redo for a drawing app: each action is a command with do and undo, kept on an undo stack; undoing moves it to a redo stack. A key-value store with transactions: "begin" opens a new layer of changes, "rollback" throws that layer away, and "commit" merges it down, which also works when transactions are nested.
+
+**Words to know:**
+- **Open-ended prompt**: a design question with many acceptable answers.
+- **Rubric**: how interviewers score the design.
+- **Undo / redo stack**: lists of commands that can be reversed or re-applied.
+- **Feature flag**: a switch that turns a feature on or off without redeploying.
+- **Schema-driven form**: a form built from a data description of its fields.
+- **Nested transaction**: a transaction started inside another.
+
 ## The rubric interviewers use (roughly)
 
 | Dimension | Strong signal |

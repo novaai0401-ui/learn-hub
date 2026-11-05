@@ -10,6 +10,22 @@ objectives:
   - Exploit and fix prototype pollution in a deep-merge utility
 ---
 
+## Explain it like I'm 10
+
+Websites can be attacked through the browser. In XSS an attacker sneaks their own script into your page. In CSRF another site tricks the browser into sending a request with your logged-in cookies. Defences include escaping what you display, cookie settings, a page policy listing allowed script sources, and understanding the browser's rules for cross-site requests. A sneaky JavaScript-only bug, prototype pollution, lets attackers change behaviour shared by all objects.
+
+Think of a class noticeboard. XSS is someone pinning a note that says "everyone give me your lunch money" and the board reading it out as if the teacher wrote it. CSRF is a stranger handing you a signed permission slip you did not mean to sign.
+
+Example: a comment saying "<script>steal()</script>" must be shown as plain text, not run.
+
+**Words to know**
+- **XSS (cross-site scripting)**: attacker script running inside your site.
+- **CSRF (cross-site request forgery)**: another site making the browser send authenticated requests.
+- **SameSite cookie**: a setting that stops cookies being sent on cross-site requests.
+- **CSP (Content-Security-Policy)**: a header listing which scripts and sources may run.
+- **CORS**: browser rules for when a page may read responses from another origin.
+- **Prototype pollution**: injecting properties into Object.prototype so every object inherits them.
+
 ## XSS: running the attacker's script in your origin
 
 Cross-site scripting means attacker-controlled data is interpreted as **code** in your page. Once it runs, it has your origin: it reads non-HttpOnly cookies, `localStorage`, calls your APIs with the user's session, and rewrites the page.

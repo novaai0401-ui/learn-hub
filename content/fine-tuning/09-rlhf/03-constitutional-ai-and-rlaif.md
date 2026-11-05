@@ -8,6 +8,24 @@ objectives:
   - Weigh the benefits and risks of RLAIF versus human feedback
 ---
 
+## Explain it like I'm 10
+
+Getting people to compare thousands of answers is slow and costly, and reading harmful content is unpleasant for them. Constitutional AI writes down a short list of principles, then asks an AI model to check answers against those principles, fix them, and pick the better of two answers. Humans write the rules; the AI does most of the labelling.
+
+Think of a school with a written code of conduct. Instead of a teacher marking every essay, students check their own drafts against the code ("Was I kind? Was I honest?"), rewrite them, and also judge which of two classmates' drafts follows the code better. The teacher only spot-checks.
+
+Tiny example: a principle says "do not insult the user". A draft says "That is a silly question, but the answer is 4". The critic flags the insult, the reviser rewrites it to "The answer is 4", and the clean version becomes training data.
+
+Where the picture stops working: an AI critic shares the model's own blind spots, so humans must still check a sample.
+
+Words to know:
+- **Constitution**: a short list of written principles in plain language.
+- **Critique and revise**: the model points out problems in an answer, then rewrites it.
+- **AI feedback**: labels produced by a model instead of a person.
+- **RLAIF**: reinforcement learning (or DPO) from AI-generated preferences.
+- **Red-team prompt**: a question designed to tempt the model into bad behaviour.
+- **LLM judge**: a language model asked to compare or grade answers.
+
 ## The idea
 
 Human preference labels are slow, expensive and inconsistent, and labelling harmful content harms the labellers.

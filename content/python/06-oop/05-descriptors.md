@@ -8,6 +8,24 @@ objectives:
   - Re-implement property and explain how functions become bound methods
 ---
 
+## Explain it like I'm 10
+
+A descriptor is the hidden machinery behind properties and methods: an object stored on a class that steps in whenever someone reads, sets or deletes a certain attribute on an instance.
+
+Think of a receptionist in front of a special locker. Ask for "qty" on an order and the receptionist fetches it, checking the rules first, like "must be more than zero". One receptionist serves every order, so each order's value must go in that order's own locker, not the receptionist's pocket.
+
+Tiny example: an Order with qty 3 and price 10 gives 30; setting qty to 0 is refused. Writing g.hello makes the function hand back a "bound method" with g filled in as self, so calling it with "ana" gives "hi ana". Lookup order: a receptionist that handles setting wins first, then the instance's own storage, then a read-only receptionist or plain class value.
+
+Words to know:
+- **Descriptor**: a class-level object controlling an attribute.
+- **__get__ / __set__ / __delete__**: run on read / set / delete.
+- **__set_name__**: tells it its attribute name at class creation.
+- **Data descriptor**: has __set__ or __delete__; beats instance storage.
+- **Non-data descriptor**: only __get__; instance storage can hide it.
+- **Instance __dict__**: an object's own attribute storage.
+- **Bound method**: a function with its object attached as self.
+- **cached_property**: computes once, stores on the instance.
+
 ## The protocol
 
 A **descriptor** is any object that defines `__get__`, `__set__` or `__delete__` and is stored as

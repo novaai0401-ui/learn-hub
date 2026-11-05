@@ -8,6 +8,25 @@ objectives:
   - Interpret matchedCount and modifiedCount
 ---
 
+## Explain it like I'm 10
+
+Updating means changing documents that already exist. You say which ones (a filter) and what to change (operators like "set this", "add 1 to that").
+
+**Picture it:** a shopkeeper's stock book. "For the line marked apples, add 5 to the count" is an update. Doing it as one move matters: if two helpers each read "10", add 5, and write "15", one addition is lost. Saying "add 5" directly avoids that.
+
+**Tiny example:** stock 1. The rule "subtract 1 only if stock is more than 0" safely sells the last apple, and a second buyer finds nothing matches, so stock never goes below zero.
+
+The result tells you how many matched and how many actually changed; setting a value to what it already was matches but does not change.
+
+**Words to know:**
+- **updateOne / updateMany**: change the first match, or every match.
+- **$set / $unset**: write a field / remove it.
+- **$inc / $mul**: add to / multiply a number.
+- **$min / $max**: replace only if the new value is smaller / bigger.
+- **$rename**: change a field's name.
+- **matchedCount / modifiedCount**: matched the filter / really changed.
+- **Lost update**: one writer silently overwriting another's change.
+
 ```mongo setup
 db.products.insertMany([
   { _id: 1, sku: "KB-01", name: "Keyboard", price: 50, stock: 10, tags: ["input"] },

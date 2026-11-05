@@ -8,6 +8,21 @@ objectives:
   - Write an import rule checker
 ---
 
+## Explain it like I'm 10
+
+In a program, parts depend on other parts. The rule is that dependencies should point toward the stable, important core, the business rules, and never from the core out to details like databases or screens. Then changing a detail does not shake the core.
+
+Think of a power socket. Your lamp depends on the socket's standard shape, not on which power station made the electricity. You can swap power companies and the lamp still works.
+
+Tiny example: the `Invoice` rule says total equals items plus tax. If it imports the database library directly, switching databases means rewriting the rule. If it depends on a small `InvoiceStore` interface, only one adapter changes.
+
+Words to know:
+- **Dependency**: code that uses or imports other code.
+- **Stable core**: the rules that change least and matter most.
+- **Dependency inversion**: the core defines an interface and the outer details implement it.
+- **Layer**: a group of code at one level, such as domain, application, or infrastructure.
+- **Layer rule checker**: a tool that fails the build when a dependency points the wrong way.
+
 DIP itself is in [ISP and DIP](/learn/design-principles/02-solid/04-interface-segregation-and-dependency-inversion). Here: applying it across a codebase.
 
 ## The principle

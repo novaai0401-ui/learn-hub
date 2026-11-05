@@ -8,6 +8,22 @@ objectives:
   - Run in parallel
 ---
 
+## Explain it like I'm 10
+
+Cucumber also runs on Java. Step definitions are methods marked with annotations, the JUnit Platform runs them, and dependency injection shares objects between step classes. Data tables can be turned into lists of objects, and scenarios can run in parallel.
+
+It is like the same play performed in a different country. The script is the same, but the stage crew speak Java and follow local rules.
+
+Tiny example: a method marked "Given I have {int} items" receives 3. A table of two rows, "apple, 10" and "pear, 20", becomes a list of two item objects with names and prices. Running in parallel, each scenario gets its own fresh objects so they do not clash.
+
+Words to know:
+- JVM: the Java virtual machine, which runs Java programs.
+- Annotation: a label in Java code, written with an at sign, that adds meaning.
+- JUnit Platform: the system that runs Java tests.
+- Dependency injection: giving objects what they need from outside instead of creating it inside.
+- DataTable: Cucumber's type for tables in steps.
+- Parallel runs: running several scenarios at the same time.
+
 ## Steps
 
 ```java

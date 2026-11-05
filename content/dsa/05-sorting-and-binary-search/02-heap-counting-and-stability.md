@@ -8,6 +8,24 @@ objectives:
   - Explain stability and JavaScript sort semantics (ES2019 stable, string default)
 ---
 
+## Explain it like I'm 10
+
+More sorting methods. Heapsort uses a heap to pull out the biggest item repeatedly. Counting sort and radix sort avoid comparisons for small whole numbers. Stability is whether equal items keep their original order.
+
+**Picture it:** counting sort is like sorting marbles by colour: count how many of each colour, then lay them out. No marble is compared with another. Stability: if two pupils both score 80 and Ana was listed before Ben, a stable sort keeps Ana before Ben.
+
+**Tiny example:** colours [2, 0, 1, 2, 0]. Count: two 0s, one 1, two 2s. Output [0, 0, 1, 2, 2]. The Dutch national flag method does this in one pass with three markers: low, middle and high.
+
+JavaScript's built-in sort is stable in modern engines, and sorts as text unless you give it a compare function, so [10, 9] stays in that order without one.
+
+**Words to know:**
+- **Heapsort**: in-place O(n log n) sort using a heap.
+- **Counting sort**: counts occurrences of each small key.
+- **Radix sort**: sorts digit by digit using a stable sort.
+- **Stable sort**: equal keys keep their original order.
+- **Comparator**: a function telling sort which of two items comes first.
+- **Dutch national flag**: three-way partition into low, middle and high.
+
 ## Heapsort
 
 Build a max-heap in place (O(n) bottom-up heapify), then repeatedly swap the root to the end and sift down. **O(n log n) worst case, O(1) extra space, not stable**, with poor cache locality, which is why it's slower than quicksort in practice.

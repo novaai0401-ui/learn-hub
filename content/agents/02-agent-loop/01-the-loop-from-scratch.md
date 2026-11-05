@@ -8,6 +8,21 @@ objectives:
   - Read a trajectory trace
 ---
 
+## Explain it like I'm 10
+
+Under every agent framework there is one small loop. Ask the model what to do, do what it asked, tell it the result, and ask again, until the model says "I am done".
+
+It is like a cook following a helper who reads the recipe. The helper says "chop the onions". The cook chops and says "done, here they are". The helper says "now fry them". This goes on until the helper says "serve it". The cook does the work; the helper only decides.
+
+Tiny example: you ask "What is 12 times 3, plus 4?" Turn one, the model asks for the multiply tool with 12 and 3. Your code returns 36. Turn two, it asks for add with 36 and 4. Your code returns 40. Turn three, it says "The answer is 40" and asks for nothing, so the loop stops.
+
+Words to know:
+- Turn: one round of asking the model and getting its reply.
+- Tool call: the model's request that your code run a named function with given inputs.
+- Tool result: what the function returned, sent back to the model.
+- Message list: the growing record of everything said so far.
+- Trace: a printed log of each step so you can see what happened.
+
 ## The loop, in words
 
 ```text

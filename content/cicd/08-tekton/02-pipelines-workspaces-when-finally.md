@@ -8,6 +8,23 @@ objectives:
   - Simulate Tekton's scheduling semantics
 ---
 
+## Explain it like I'm 10
+
+A Tekton Pipeline links Tasks together into a graph. Workspaces are shared folders Tasks use to pass files. "when" conditions can skip Tasks, and "finally" Tasks always run at the end to clean up or report.
+
+Think of making a sandwich lunch with friends. One friend fetches bread (clone), two others butter and slice cheese at the same time (lint and test), and the last assembles (build) once both are done. They all share one kitchen counter (workspace). If there is no cheese today, the cheese step is skipped (when). Whatever happens, someone wipes the counter at the end (finally).
+
+Tiny example: clone writes code into workspace "source". lint and test both run after clone. build uses "runAfter: [lint, test]". deploy has "when: branch in [main]". The finally task "notify" reads the overall status and posts a message. The shared PVC needs the right access mode if Tasks run on different nodes.
+
+Words to know:
+- **Pipeline**: Tasks connected into a DAG.
+- **runAfter**: explicit ordering between Tasks.
+- **Result reference**: using another Task's result, which also creates order.
+- **Workspace**: shared storage declared by Tasks and bound by the run.
+- **PVC / access mode**: a storage claim / whether many nodes may mount it.
+- **when expression**: a condition to run or skip a Task.
+- **finally**: Tasks run after all others, success or failure.
+
 ## A pipeline for a Next.js app
 
 ```yaml

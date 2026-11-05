@@ -9,6 +9,23 @@ objectives:
   - Use lockfiles, overrides and dedupe deliberately
 ---
 
+## Explain it like I'm 10
+
+Packages use version numbers with a meaning, called semver, so you can tell whether an update is safe. Peer dependencies are libraries a package expects you to provide yourself, like React for a React component library.
+
+**Picture it:** a board game with expansion packs. Version 2.3.1: the 1 changes for small fixes, the 3 for new cards that still work with the old game, the 2 for a new edition that needs new rules. A peer dependency is an expansion pack saying "you must already own the base game"; it does not ship its own copy.
+
+**Tiny example:** `^1.4.0` accepts any 1.x from 1.4.0 up, but not 2.0.0. `~1.4.0` accepts only 1.4.x. For versions starting with 0, caret is stricter: `^0.3.0` allows only 0.3.x. A lockfile records exactly which versions were installed, so every machine gets the same ones.
+
+**Words to know:**
+- **Semver**: MAJOR.MINOR.PATCH versioning.
+- **Caret (^)**: allow minor and patch updates.
+- **Tilde (~)**: allow patch updates only.
+- **Lockfile**: the exact installed versions.
+- **dependencies / devDependencies**: needed at runtime / only for building and testing.
+- **peerDependencies**: must be provided by the app using the package.
+- **npm / pnpm / Yarn**: package managers with different install strategies.
+
 ## Semver
 
 `MAJOR.MINOR.PATCH[-prerelease][+build]`: bump MAJOR for breaking changes, MINOR for backwards-compatible features, PATCH for fixes. `0.y.z` is "anything may change"; many libraries treat 0.MINOR as the breaking position, which is why ranges handle 0.x specially.

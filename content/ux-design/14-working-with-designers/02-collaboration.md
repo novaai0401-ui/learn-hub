@@ -8,6 +8,22 @@ objectives:
   - Offer trade-offs in place of "no"
 ---
 
+## Explain it like I'm 10
+
+Designers and developers work best as partners, not as a hand-over line. This lesson covers working side by side, handling disagreements, giving useful feedback in critiques, and pushing back on technical grounds politely and with options.
+
+It is like two friends building a treehouse. One draws the plan, one knows which branches can hold weight. They talk often. If a plan will not work, the builder says "this branch is too thin, but we could build it here instead".
+
+Tiny example: a design asks for a heavy blur effect on every card. A developer explains it would make scrolling slow on cheaper phones, shows a quick test, and suggests a lighter shadow that looks similar. In critique, you say "the price is hard to find" rather than "I do not like it".
+
+Words to know:
+- Collaboration: working together toward a shared goal.
+- Pairing: two people working on the same thing at the same time.
+- Critique: a structured review of design work.
+- Feedback: comments on work, ideally specific and kind.
+- Technical pushback: raising engineering concerns with alternatives.
+- Trade-off: gaining one thing by giving up some of another.
+
 ## Working model
 
 Triad: PM, designer, engineering lead shape work together. Hold kick-offs with engineering, weekly design reviews, and pair on tricky interaction.

@@ -8,6 +8,23 @@ objectives:
   - Explain why runners isolate failures
 ---
 
+## Explain it like I'm 10
+
+A test runner is the program that finds your tests, runs them, and reports what passed and failed. This lesson builds a small one from scratch, so the tools you use every day stop being magic.
+
+It is like a teacher running a spelling test. They group questions into sections, read each one, set up the room before and tidy after, wait for slow answers, and at the end write up the scores.
+
+Tiny example: you register two tests in a group called "maths". One checks 2 plus 2 is 4, and passes. One checks 2 times 2 is 5, and throws an error. The runner catches that error, keeps going, and prints "1 passed, 1 failed". A timeout stops a test that hangs forever.
+
+Words to know:
+- Test runner: a program that runs tests and reports results.
+- describe: a function that groups related tests.
+- it: a function that defines one test.
+- Hook: code that runs before or after tests, like setup or cleanup.
+- Async: code that finishes later, such as waiting for a network reply.
+- Isolation: each test not affecting the others.
+- only and skip: flags to run just one test or leave one out.
+
 ## How a runner works
 
 Every xUnit-style runner has two phases:

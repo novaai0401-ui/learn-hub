@@ -9,6 +9,22 @@ objectives:
   - Choose the RED/USE metrics and Node runtime metrics worth alerting on
 ---
 
+## Explain it like I'm 10
+
+Logs are messages a program writes about what it is doing. Structured logs are written as JSON so tools can search them. pino is a fast logger for Node. OpenTelemetry goes further: traces follow one request across many services, made of timed steps, and metrics count things over time. A trace ID passed between services ties it all together.
+
+Think of a parcel tracking system. Each scan writes a line: where, when, what. The tracking number (trace ID) links all scans of one parcel across many depots.
+
+Example: a log line { level: "info", msg: "order placed", orderId: 7, traceId: "abc" }. Searching traceId abc shows the request passed the gateway in 5 ms, the orders service in 40 ms and the database in 30 ms.
+
+**Words to know**
+- **Structured logging**: logging fields as JSON instead of free text.
+- **Log level**: severity like debug, info, warn, error.
+- **Child logger**: a logger with extra fields attached to every line.
+- **OpenTelemetry**: a standard for traces, metrics and logs.
+- **Trace / span**: a whole request's journey / one timed step.
+- **traceparent**: the W3C header that carries trace context between services.
+
 ## Structured logs
 
 Logs are for machines first: one JSON object per line on stdout, collected by the platform (Fluent Bit, Vector, the OpenShift logging stack) into Loki/Elastic/Splunk/Datadog. The app never manages files or rotation.

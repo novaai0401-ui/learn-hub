@@ -8,6 +8,21 @@ objectives:
   - Use adapter selectors and explain why they keep renders cheap
 ---
 
+## Explain it like I'm 10
+
+Server data often arrives nested: posts containing authors containing more data. Storing it that way means the same author is copied in many places. Normalising stores each kind of thing once, in a table keyed by id, plus a list of ids for order. createEntityAdapter gives ready-made functions to add, update, remove and select these items.
+
+Think of a school register. Instead of writing a pupil's full details on every class list, you keep one record per pupil by ID, and class lists just contain IDs.
+
+Example: { ids: [1, 2], entities: { 1: { id: 1, name: "Ana" }, 2: { id: 2, name: "Leo" } } }. Updating Ana means changing one entry, and every list that refers to id 1 sees it.
+
+**Words to know**
+- **Normalisation**: storing each entity once, referenced by id.
+- **Entity**: one record, like a user or a post.
+- **ids / entities**: the ordered list of ids and the lookup table.
+- **createEntityAdapter**: generates CRUD reducers and selectors for this shape.
+- **CRUD**: create, read, update, delete.
+
 ## Why normalise
 
 API responses are nested: a post contains its author and comments, comments contain authors. Storing them as-is duplicates the same user in many places; updating a name means finding every copy, and lookups are O(n).

@@ -7,6 +7,22 @@ objectives:
   - Run an app critique out loud
 ---
 
+## Explain it like I'm 10
+
+In a portfolio round, you present UX work you did as an engineer: the problem, your role, choices, and results. In a critique round, you review a live product out loud and suggest improvements with reasons.
+
+It is like show-and-tell at school, then being a fair judge at a science fair. First you explain your own project clearly. Then you look at someone else's and say what works, what does not, and why, kindly and with evidence.
+
+Tiny example: portfolio, "Checkout errors were high. I added inline validation and kept typed data. Errors dropped from 18 to 7 percent." Critique, "The search button has low contrast, so people may miss it; I would raise it to at least 4.5 to 1."
+
+Words to know:
+- Portfolio: a collection of your past work.
+- Case study: a story of one project from problem to result.
+- Critique: a structured review of a design.
+- Impact: the measurable result of your work.
+- Heuristic: a rule of thumb used to judge usability.
+- Evidence: data or observation backing a claim.
+
 ## Portfolio round
 
 Sessions commonly last 30 to 60 minutes. Pick two projects showing different strengths. Structure:

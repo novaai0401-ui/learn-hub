@@ -8,6 +8,22 @@ objectives:
   - Avoid the gateway becoming a bottleneck or a business-logic monolith
 ---
 
+## Explain it like I'm 10
+
+A reverse proxy is a server that stands in front of your real servers and handles the common chores for them. An API gateway is a reverse proxy with extra API chores, like checking who you are and how often you may call.
+
+Picture the front desk of a big office building. Visitors never walk straight to a desk. The receptionist checks your badge, makes sure you are not visiting too often, and then sends you to the right floor based on who you came to see. The receptionist should not start doing the accountants' work, or the desk becomes a bottleneck.
+
+Tiny example: a request for /api/orders/export matches both the /api/orders rule and the /api/orders/export rule. The gateway picks the longest matching rule, so it goes to the export service.
+
+Words to know:
+- **Reverse proxy**: a server in front of others that forwards requests to them.
+- **API gateway**: a reverse proxy that also handles login checks, rate limits and routing for APIs.
+- **Ingress**: the Kubernetes way to route outside traffic into the cluster.
+- **Service mesh**: small proxies beside every service that handle traffic between services.
+- **North-south vs east-west**: traffic coming into the system versus traffic between internal services.
+- **Retry storm**: many layers each retrying, multiplying the load.
+
 ## Who does what
 
 | Component | Role |

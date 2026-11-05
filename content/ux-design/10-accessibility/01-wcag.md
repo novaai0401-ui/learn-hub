@@ -8,6 +8,23 @@ objectives:
   - Plan testing beyond automated scanners
 ---
 
+## Explain it like I'm 10
+
+WCAG, the Web Content Accessibility Guidelines, is the main standard for making websites usable by disabled people. It is built on four ideas: perceivable, operable, understandable and robust. It has levels A, AA and AAA, and version 2.2 added new checks.
+
+It is like a building code for ramps, lifts, signs and handrails, but for websites. A building must meet a certain level to pass inspection, and most laws ask for the middle level.
+
+Tiny example: an image needs text describing it, which is perceivable. Everything must work with a keyboard, which is operable. Error messages must be clear, which is understandable. Code must work with screen readers, which is robust. WCAG 2.2 added things like minimum target sizes and not hiding the focused item.
+
+Words to know:
+- WCAG: the main web accessibility guidelines.
+- POUR: perceivable, operable, understandable, robust.
+- Success criterion: one testable rule.
+- Conformance level: A, AA or AAA, from basic to strictest.
+- Audit: a careful check of a site against the rules.
+- Assistive technology: tools like screen readers and switches.
+- Screen reader: software that reads the screen aloud.
+
 ## Structure
 
 WCAG has four principles (**POUR**): perceivable, operable, understandable, robust. Under them sit guidelines, then testable success

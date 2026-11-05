@@ -8,6 +8,22 @@ objectives:
   - Simulate the module pattern and CJS caching to understand live vs copied bindings
 ---
 
+## Explain it like I'm 10
+
+Big programs are split into files called modules, which share code with each other. JavaScript has two module systems. CommonJS (the older Node way) loads files while the program runs and hands over a copy of what was exported. ES modules (the modern standard) are planned out before running and share live links to the exported names.
+
+Think of sharing a scoreboard. CommonJS is like taking a photo of the scoreboard: you keep the score as it was. ES modules are like a live screen on your wall showing the real scoreboard, always current.
+
+Example: module A exports count = 0 and a function to add one. With ES modules, after calling it, importers see 1. With CommonJS, a count you copied out with const { count } = require(...) still shows 0.
+
+**Words to know**
+- **Module**: a file that keeps its own scope and exports what others may use.
+- **CommonJS (require / module.exports)**: Node's original, dynamic module system.
+- **ESM (import / export)**: the standard, static module system.
+- **Live binding**: an imported name that always reflects the exporter's current value.
+- **Tree shaking**: removing unused exports at build time, possible because ESM is static.
+- **Circular dependency**: two modules that import each other.
+
 > The cells in this app run in an isolated worker and **cannot** `import` or `require`. The module syntax below is static; the runnable cells simulate the semantics.
 
 ## Side by side

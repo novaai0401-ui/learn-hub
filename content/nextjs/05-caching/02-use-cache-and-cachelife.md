@@ -8,6 +8,22 @@ objectives:
   - Choose a cacheLife profile and explain stale, revalidate and expire
 ---
 
+## Explain it like I'm 10
+
+In Next 16 with Cache Components, you mark a function or component with "use cache" to remember its result. The cache key is built from its inputs, so different inputs give different cached results. cacheLife sets how long the result is fresh and when it must be thrown away, and cacheTag labels it so it can be cleared later.
+
+Think of a sticker on a lunch box: "made Monday, good until Wednesday, throw out Friday". The label "pasta" lets the cook clear all pasta boxes at once.
+
+Example: getProduct(7) with "use cache" stores the result under a key including 7. getProduct(8) is a separate entry. cacheTag("product-7") lets you invalidate it after an edit.
+
+**Words to know**
+- **"use cache"**: a directive that caches a function or component's output.
+- **Cache key**: inputs and context that identify a cached entry.
+- **cacheLife**: sets stale, revalidate and expire times.
+- **stale / revalidate / expire**: client reuse time / background refresh time / hard removal time.
+- **cacheTag**: labels entries for targeted invalidation.
+- **private / remote variants**: caches per user, or in a shared remote store.
+
 ## The directive
 
 With `cacheComponents: true` (16), `"use cache"` at the top of an async function, component or file caches

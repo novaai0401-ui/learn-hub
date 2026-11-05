@@ -8,6 +8,23 @@ objectives:
   - Explain the handler lifecycle (new instance per use)
 ---
 
+## Explain it like I'm 10
+
+Sometimes the ready-made tags are not enough and you want your own, like <my:greeting name="Sam"/>. You can write a small Java class that does the work, plus a description file listing the tag's name and allowed settings. Or, more simply, you can write a tag file, which is a little JSP snippet that becomes a tag with no Java at all.
+
+Think of making your own custom stamp. One way is ordering it from a stamp maker with a form describing it (Java class plus description file). The easy way is carving it yourself out of a potato (a tag file): quick, good enough for many jobs.
+
+Tiny example: <my:upper>hello world</my:upper> runs the inside text, gets "hello world", and prints "HELLO WORLD". If you write <lh:repeat> but leave out its required times setting, the translator refuses to build the page, so the first visit gets an error instead of the page, before any of your tag code runs.
+
+Words to know:
+- **Custom tag**: a tag you define yourself for use in JSP pages.
+- **SimpleTagSupport**: the base Java class you extend to write a tag handler.
+- **Tag handler**: the class whose doTag method runs when the tag is used.
+- **TLD**: tag library descriptor, an XML file listing tags, their classes and attributes.
+- **JspFragment**: the tag's body, held so the handler can run it zero, one or many times.
+- **Tag file**: a .tag file written like JSP that works as a tag without Java or a TLD.
+
+
 ## SimpleTagSupport
 
 The JSP 2.0 "simple" tag API replaced the classic `TagSupport` state machine

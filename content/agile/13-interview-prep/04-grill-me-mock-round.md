@@ -7,6 +7,21 @@ objectives:
   - Design an agile adoption
 ---
 
+## Explain it like I'm 10
+
+This is a mock interview with deep follow-up chains on topics like the Definition of Done and self-management, plus a big design question: how to bring agile to a 200-person bank. It trains you to stay calm and clear as questions get harder.
+
+Think of a sports coach throwing harder balls each round. Practice under pressure makes the real match feel easier.
+
+Tiny example: "How would you start agile at a bank?" A good start: "Find a sponsor, pilot with 2 or 3 value-stream teams, build compliance into the Definition of Done through automation, measure flow and outcomes, then expand."
+
+Words to know:
+- **Follow-up chain**: question after question digging deeper.
+- **Self-management**: the team deciding how to do its work.
+- **Pilot**: a small first trial before rolling out widely.
+- **Compliance**: rules a regulated company, like a bank, must follow.
+- **Readiness**: how prepared an organisation is for change.
+
 ## The chain
 
 Answer aloud, then read.

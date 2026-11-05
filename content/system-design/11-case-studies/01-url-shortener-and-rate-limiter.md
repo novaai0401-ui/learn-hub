@@ -8,6 +8,24 @@ objectives:
   - Design a multi-tenant distributed rate limiter
 ---
 
+## Explain it like I'm 10
+
+This case study designs two classic systems. A URL shortener turns a long web address into a short code that redirects back. A distributed rate limiter caps how many requests each customer can make, even across many servers.
+
+Think of a coat check. You hand over a long coat (the URL) and get a small numbered ticket (the short code). Later, showing the ticket gets your coat back (the redirect). To hand out tickets fast without fighting over one counter, each attendant takes a stack of 1,000 numbered tickets in advance. The rate limiter is the bouncer making sure nobody uses the coat check 200 times a minute.
+
+Tiny example: with 62 possible characters (a to z, A to Z, 0 to 9), 7 characters give about 3.5 trillion different codes, plenty for 100 million new links a month for years.
+
+Words to know:
+- **Short code**: the small id at the end of a short link.
+- **Redirect (301/302)**: an HTTP answer that sends the browser to another URL; 301 is cached, 302 is not.
+- **Base62**: writing numbers with 62 letters and digits.
+- **ID generation**: the method for creating unique ids.
+- **Snowflake ID**: a 64-bit id built from time, machine number and a counter.
+- **Rate limiter**: caps requests per key per time period.
+- **Lua script (in Redis)**: a small program Redis runs as one uninterrupted step.
+- **Fail open**: allowing requests when the limiter itself is down.
+
 ## URL shortener
 
 **Requirements.** Create short link (optional custom alias, expiry), redirect, basic click analytics. 100M new links/month, 100:1 reads, p99 redirect < 50 ms, links never collide, 99.99% redirect availability.

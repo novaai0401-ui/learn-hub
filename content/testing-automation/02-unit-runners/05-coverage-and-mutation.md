@@ -8,6 +8,24 @@ objectives:
   - Explain mutation score and run a small mutation test
 ---
 
+## Explain it like I'm 10
+
+Coverage measures how much of your code ran during tests. It shows gaps, but running a line is not the same as checking it. Mutation testing goes further: it adds tiny bugs and checks whether your tests notice.
+
+It is like a teacher ticking every page you turned in a book. You could turn every page without reading. A better check is a surprise question on page 30.
+
+Tiny example: "if price over 100, discount". A test with price 150 runs every line, 100 percent line coverage, but only one of two branches. A mutant changes "over 100" to "100 or over". If no test uses exactly 100, the mutant survives.
+
+Words to know:
+- Coverage: share of code run by tests.
+- Statement or line coverage: lines that ran.
+- Branch coverage: each side of each decision taken.
+- Function coverage: functions that were called.
+- V8 and Istanbul: two ways tools measure coverage.
+- Mutant: code with a small deliberate bug.
+- Killed mutant: one that a test caught.
+- Equivalent mutant: a change that behaves exactly the same.
+
 ## What coverage measures
 
 | Metric | Question |

@@ -8,6 +8,24 @@ objectives:
   - Explain the tie-breaking and determinism concerns
 ---
 
+## Explain it like I'm 10
+
+Byte-pair encoding, or BPE, is a recipe for building a tokenizer's list of pieces. Start with single letters. Find the two neighbours that sit together most often, glue them into one new piece, and write that glue step down. Repeat until you have as many pieces as you want.
+
+It is like a class making nicknames. Two kids always seen together, Sam and Max, get a team name, "SamMax". Next round, maybe "SamMax" is always with Lee, so they become "SamMaxLee". The ordered list of team-ups is the whole tokenizer.
+
+Tiny example: in "newest, widest, newest", "e" and "s" sit together a lot, so they become "es". Then "es" and "t" become "est". Now a new word like "lowest" can be read as "low" + "est", even though "lowest" was never seen.
+
+To chop new text, replay the glue steps in the order they were learned, earliest first.
+
+Words to know:
+- **BPE (byte-pair encoding)**: build pieces by repeatedly gluing the most common neighbouring pair.
+- **Merge**: one glue step, turning two pieces into one.
+- **Merge rank**: a merge's position in the list; lower rank means learned earlier and applied first.
+- **End-of-word marker (`</w>`)**: a tag showing a piece sits at the end of a word.
+- **Tie-breaking**: a fixed rule for choosing between equally common pairs, so results are always the same.
+- **Encoding**: turning new text into pieces using the learned merges.
+
 ## The algorithm
 
 BPE (Sennrich et al. 2016, borrowed from a 1994 compression algorithm) builds a vocabulary bottom-up:

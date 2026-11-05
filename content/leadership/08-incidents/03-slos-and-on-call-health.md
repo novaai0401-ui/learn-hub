@@ -8,6 +8,22 @@ objectives:
   - Measure and improve on-call load
 ---
 
+## Explain it like I'm 10
+
+An SLO is a target for how reliable a service should be. The small amount of failure the target allows is the error budget. It settles arguments about whether to ship new features or fix reliability.
+
+**Picture it:** your parents say you can be late for dinner twice a month. Being late twice is fine; that is your budget. If you have already been late twice by the 10th, you must be on time for the rest of the month. On-call is like taking turns being the one who answers the door at night; it should be shared fairly so nobody is exhausted.
+
+**Tiny example:** an SLO of 99.9 percent successful requests over 30 days. With 1,000,000 requests, 1,000 failures are allowed. If 800 have failed by day 15, 80 percent of the budget is used, so the team slows risky releases.
+
+**Words to know:**
+- **SLI**: Service Level Indicator, the measured number, such as success rate.
+- **SLO**: Service Level Objective, the target for that number.
+- **SLA**: Service Level Agreement, a contract with penalties.
+- **Error budget**: allowed failures, 100 percent minus the SLO.
+- **On-call**: being the person paged when something breaks.
+- **Toil**: repetitive manual work that should be automated.
+
 ## SLI, SLO, SLA
 
 | Term | Meaning | Example |

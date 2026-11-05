@@ -8,6 +8,22 @@ objectives:
   - Use the 2.x artifacts
 ---
 
+## Explain it like I'm 10
+
+Testcontainers starts real services, like a database, inside Docker containers for your tests, then throws them away. You test against the real thing instead of a fake, which catches more bugs.
+
+It is like practising cooking in a real kitchen that appears when you need it and vanishes when you are done, instead of pretending with a toy kitchen.
+
+Tiny example: a test starts a PostgreSQL container, runs the app's queries against it, and checks the results. A new container for every test is cleanest but slowest. One per test class is a middle choice. One shared container for the whole run is fastest, but you must clean its data between tests. Version 2 renamed some package coordinates, so imports must be updated.
+
+Words to know:
+- Testcontainers: a library that runs real dependencies in containers for tests.
+- Docker: software that runs apps in isolated containers.
+- Container: a lightweight isolated environment for running software.
+- Dependency: a service your app needs, like a database.
+- Lifecycle: when a container starts and stops.
+- Coordinates: the group and artifact names used to fetch a library.
+
 ## Why
 
 An H2 test proves that your code works on H2. Testcontainers starts the real Postgres, Kafka or Redis in Docker for the test and removes it after, with a sidecar called Ryuk cleaning up even after a crash. Needs a Docker-compatible runtime. Libraries exist for Java, Node, Python, Go and .NET.

@@ -8,6 +8,25 @@ objectives:
   - Generate boilerplate with @dataclass and know its options
 ---
 
+## Explain it like I'm 10
+
+Three class helpers. A property looks like plain data but quietly runs a check or calculation when read or set. Class methods and static methods do not need a particular instance. A dataclass writes the boring setup code for classes that mostly hold data.
+
+Think of a thermostat. You read "temperature" like a number, but behind the dial a guard refuses anything below absolute zero, and a second dial works out Fahrenheit for you. That is a property. A dataclass is a printed form: list the boxes and it comes with instructions for filling, showing and comparing.
+
+Tiny example: 100 Celsius reads as 212 Fahrenheit; setting -300 is refused. Point.from_str("3,4") is another way to build a point. A frozen Version(1, 2) cannot change, and versions sort by major then minor.
+
+Words to know:
+- **Property**: a method used like a plain attribute.
+- **Getter / setter**: runs on reading / changing it.
+- **Validation**: checking a value before storing it.
+- **classmethod**: receives the class; often an alternate constructor.
+- **staticmethod**: a plain function kept in a class.
+- **dataclass**: writes __init__, __repr__ and __eq__ from fields.
+- **frozen**: unchangeable after creation.
+- **default_factory**: a fresh default, like a new list, per instance.
+- **__post_init__**: extra setup after the generated __init__.
+
 ## @property: attribute syntax, method behavior
 
 Start with plain attributes. When you later need validation or a computed value, switch to a

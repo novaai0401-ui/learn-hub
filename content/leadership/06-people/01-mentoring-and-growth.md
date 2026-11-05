@@ -8,6 +8,22 @@ objectives:
   - Tell a mentoring story that shows the mentee's outcome, not your effort
 ---
 
+## Explain it like I'm 10
+
+Helping others grow is part of a lead's job. There are three different ways to help, and good leads pick the right one for the person and the moment.
+
+**Picture it:** learning to ride a bike. A mentor tells you how they learned and gives tips. A coach asks questions like "what do you think made you wobble?" so you work it out. A sponsor says to the race organiser, "let her ride in the big race, she is ready."
+
+**Tiny example:** a mid-level engineer wants to become senior. Using the career ladder, you agree two gaps: leading a design and mentoring someone. You give them a small design to lead, review it together, then put their name forward to present it.
+
+**Words to know:**
+- **Mentoring**: sharing your experience and advice.
+- **Coaching**: asking questions so the person finds their own answer.
+- **Sponsorship**: using your influence to create opportunities for someone.
+- **Career ladder**: the written expectations for each level.
+- **Growth plan**: agreed goals and actions to reach the next level.
+- **Stretch assignment**: work slightly beyond someone's current level.
+
 ## Three different things
 
 | Mode | You... | Example |

@@ -8,6 +8,22 @@ objectives:
   - Compare offers with a weighted scorecard that reflects your priorities
 ---
 
+## Explain it like I'm 10
+
+A job offer is more than a salary. You should understand shares, the level you are hired at, what you will actually own, and whether the team is healthy.
+
+**Picture it:** choosing between two summer camps. One gives more pocket money, but the other has the activities you love, kind leaders, and lets you lead a group. Writing down what matters and scoring each camp helps you compare fairly.
+
+**Tiny example:** 4,000 shares vesting over four years with a one-year cliff. You get nothing for 12 months, then 1,000 shares at the one-year mark, then about 83 shares each month after. Leave at month 11 and you get zero.
+
+**Words to know:**
+- **Equity**: ownership in the company, as shares or options.
+- **Vesting**: earning your shares over time.
+- **Cliff**: the period before any shares vest.
+- **RSU / option**: shares granted outright / the right to buy shares at a set price.
+- **Level and scope**: your official seniority and what you would own.
+- **Scorecard**: a weighted list of factors used to compare offers.
+
 > General information, not financial advice. Equity taxation differs by country and grant type; check with a qualified advisor.
 
 ## Equity basics

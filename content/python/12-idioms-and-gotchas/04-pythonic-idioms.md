@@ -8,6 +8,24 @@ objectives:
   - Recognize over-clever one-liners in code review
 ---
 
+## Explain it like I'm 10
+
+"Pythonic" means writing code the way experienced Python programmers expect: short, clear, using built-in tools that already exist. Reviewers look for these habits, and warn against code too clever to read.
+
+Think of giving directions. You could say "one step, one step, one step..." or just "walk to the end of the road". Idioms are the second kind: loop over items directly instead of counting positions, swap two values in one go, ask "is any true?" instead of setting a flag by hand.
+
+Tiny example: print "1. ann: 90" and "2. bob: 72" by walking names and scores together with numbering from 1. Swap with a, b = b, a. Split 1, 2, 3, 4, 5 into first 1, middle [2, 3, 4] and last 5. A dict of pricing rules replaces a chain of ifs: member pays 72.0 for 80, staff 40.0.
+
+Words to know:
+- **Idiom**: the usual, natural way to write something.
+- **enumerate**: positions alongside items.
+- **zip(strict=True)**: pairs items; complains if lengths differ.
+- **any / all**: at least one true / all true.
+- **EAFP**: try it and handle failure.
+- **Sentinel**: a unique "not provided" marker when None is a real value.
+- **Strategy**: choosing behaviour by passing or looking up a function.
+- **Registry**: a dict recording functions or classes by name.
+
 ## Before and after
 
 | Instead of | Write |

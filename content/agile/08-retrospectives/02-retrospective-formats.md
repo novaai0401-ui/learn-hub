@@ -7,6 +7,21 @@ objectives:
   - Combat retro fatigue
 ---
 
+## Explain it like I'm 10
+
+A retrospective format is a structured activity that helps a team share thoughts. Changing formats keeps retrospectives fresh and helps uncover different kinds of problems.
+
+Think of a class discussion. Sometimes everyone writes on sticky notes; sometimes you draw a sailboat with the wind pushing you forward and anchors holding you back. Different games bring out different ideas.
+
+Tiny example: 12 sticky notes go up. The team groups them into 3 themes, "testing", "meetings" and "tools", and votes on which theme to tackle.
+
+Words to know:
+- **Start, stop, continue**: what to begin, quit and keep doing.
+- **Sailboat**: drawing wind (helps), anchors (slows), rocks (risks).
+- **4Ls**: liked, learned, lacked, longed for.
+- **Affinity grouping**: clustering similar notes into themes.
+- **Timeline**: plotting events and feelings over the Sprint.
+
 ## Formats
 
 | Format | Use for |

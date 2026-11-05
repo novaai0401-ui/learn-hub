@@ -8,6 +8,22 @@ objectives:
   - Build a gate with pass, fail and inconclusive
 ---
 
+## Explain it like I'm 10
+
+The bootstrap is a way to estimate uncertainty for almost any score without hard formulas. You build many pretend test sets by picking cases from your real set at random, with repeats allowed, and see how much the score moves. A gate then decides: pass, fail, or not sure yet.
+
+It is like checking how steady a class average is. Pull names out of a hat, putting each name back after, make a new pretend class of the same size, and work out its average. Do it 1,000 times. The spread of those averages shows the wobble.
+
+Tiny example: a new prompt beats the old one by 3 points. You compare both prompts on the same cases, resampling the same cases for both. The range of the gain is from 1 to 5 points, all above zero, so the gate says pass. If it were from minus 1 to 7, it says unsure.
+
+Words to know:
+- Bootstrap: resampling your data with replacement to measure uncertainty.
+- Percentile: the value below which a given share of results fall.
+- Paired: comparing two versions on the exact same cases.
+- CI gate: a release check based on a confidence interval.
+- Inconclusive: not enough evidence either way.
+- Block bootstrap: resampling whole groups so related cases stay together.
+
 ## The idea
 
 Formulas exist for proportions, not for "mean of a judge score over a clustered dataset". The **bootstrap** treats your sample as a stand-in for the population: resample with replacement, recompute the metric, and read the spread. It assumes the sample is representative and that the statistic is reasonably smooth. It handles means well and extreme quantiles (p99 on small n) poorly.

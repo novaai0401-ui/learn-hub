@@ -8,6 +8,22 @@ objectives:
   - Analyse a bundle from stats data (stat vs parsed vs gzip size, duplicates, module reasons) and turn findings into fixes
 ---
 
+## Explain it like I'm 10
+
+Webpack has many source map styles, each a different balance of build speed and accuracy. Bundle analysis means looking inside your output to find what is making it big.
+
+**Picture it:** maps of a city. A quick sketch is fast to draw but only shows streets (cheap). A detailed map shows every house but takes longer (full). You might keep the detailed map in a locked drawer for your own staff only (hidden). Bundle analysis is tipping out your school bag to see why it is so heavy, and finding three copies of the same book.
+
+**Tiny example:** a production build uses a hidden source map, uploaded to the error tracker but not linked from public files. The analyser shows lodash bundled twice, once at the top level and once nested inside a charts library; aligning versions so the package manager can dedupe removes one copy.
+
+**Words to know:**
+- **devtool**: webpack's source map setting.
+- **eval / cheap / module / inline / hidden / nosources**: words combined to describe a style's speed and detail.
+- **Fidelity**: how precisely errors map back to original lines and columns.
+- **stats.json**: webpack's detailed report of the build.
+- **Duplicate package**: the same library bundled more than once.
+- **Why is this here**: tracing which import pulled a module in.
+
 ## The devtool grammar
 
 Every value of `devtool` follows one pattern:

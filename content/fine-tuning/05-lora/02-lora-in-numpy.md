@@ -8,6 +8,23 @@ objectives:
   - Measure the rank / quality / forgetting trade-off and the "adapter off" guarantee
 ---
 
+## Explain it like I'm 10
+
+In this lesson we build LoRA by hand and train it on the toy model. The key question is: when the model makes a mistake, how much should each of the two small LoRA pieces change? We work out that rule, check it carefully, and then compare small and large LoRA sizes against changing the whole matrix.
+
+Think of a car with a removable roof rack. You never drill into the car itself; you only adjust the rack. A tiny rack carries little, a bigger rack carries more. And when you take the rack off, the car is exactly as it was when it left the factory.
+
+Tiny example: a LoRA of rank 1 is a rack with one bar; it cannot hold the fox-and-hen task well. Rank 8 does much better. After all that training, switching the adapter off gives exactly the same scores the base model had at the start.
+
+Where the picture stops working: with the rack on, the model can still forget old skills, sometimes more than full training would, so you must measure it.
+
+Words to know:
+- **Adapter**: the small trainable add-on (here, the A and B matrices).
+- **Chain rule**: the maths rule for passing blame backwards through steps that are multiplied together.
+- **Gradient check**: nudging a number slightly to confirm the calculated gradient is right.
+- **Frozen**: not allowed to change during training.
+- **Rank**: the size of the adapter's middle dimension; it sets its capacity.
+
 ## The gradients
 
 With `W = W₀ + s·A B` (lab convention, `x @ W`; `s = α/r`) and `G = ∂L/∂W` (what ordinary backprop gives for the

@@ -6,6 +6,22 @@ objectives:
   - Recall definitions and numbers under time pressure
 ---
 
+## Explain it like I'm 10
+
+This lesson is a fast drill: short questions on definitions, numbers and tools, each with a one-line answer. Then there are quick calculations to practise.
+
+It is like times-table practice before a maths test. You answer quickly over and over until the facts come without thinking, so in the interview your attention can go to the hard questions.
+
+Tiny example: "Zero failures in 300 runs, what is the likely worst failure rate?" Quick answer: about 3 divided by 300, which is 1 percent. "What does p95 mean?" Quick answer: 95 percent of requests are faster than this.
+
+Words to know:
+- Rapid-fire: many short questions answered quickly.
+- Definition: a short, exact meaning of a term.
+- p95: the value that 95 percent of measurements fall under.
+- Confidence interval: a range likely to contain the true value.
+- Pass rate: the share of cases that succeed.
+- Kappa: agreement between graders after removing chance.
+
 | Question | Answer |
 |---|---|
 | Rule of three | 0 failures in n: upper bound about 3/n |

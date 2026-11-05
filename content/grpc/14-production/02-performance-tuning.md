@@ -8,6 +8,23 @@ objectives:
   - Find the usual performance bottlenecks in gRPC services
 ---
 
+## Explain it like I'm 10
+
+gRPC is fast by default, but a few big levers make the most difference: reusing channels, sizing messages sensibly, choosing compression wisely, picking streaming or unary calls, tuning flow-control windows and limiting concurrency.
+
+Think of running a school bus service. Keep the buses running instead of buying a new bus for each trip (channel reuse). Do not try to fit the whole school on one bus (message size limits). Folding coats makes room but takes time (compression). One bus doing a round trip all day can beat many separate trips (streaming).
+
+Tiny example: creating a new channel per call adds DNS, a TCP handshake, a TLS handshake and HTTP/2 setup, several network round trips, before every call. Reusing one channel pays that once. A default maximum message of 4 MB blocks giant replies; paging is often better than raising it. A cost model adds network time, encode time and server time to predict latency.
+
+Words to know:
+- **Channel reuse**: keeping one connection for many calls.
+- **Message size limit**: the largest message allowed, 4 MB by default to receive.
+- **Compression trade-off**: smaller bytes in exchange for CPU time.
+- **Streaming vs unary**: one long call with many messages, or many short calls.
+- **Flow-control window**: how much data may be in flight.
+- **Concurrency limit**: the maximum number of calls at the same time.
+- **Latency cost model**: adding up each step's time to estimate total delay.
+
 ## The big levers
 
 1. **Reuse channels.** A new channel costs DNS, a TCP handshake (1 RTT), a TLS 1.3 handshake (1 RTT), the HTTP/2

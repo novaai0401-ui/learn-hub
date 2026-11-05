@@ -8,6 +8,22 @@ objectives:
   - Handle external change and AI use
 ---
 
+## Explain it like I'm 10
+
+Projects sit inside a business world of rules, laws and change. Governance sets who decides what. Compliance means following laws and standards. The external environment includes markets and regulations, and organisational change helps people adopt what projects create. Sustainability and AI are newer concerns.
+
+Think of a school club. The head teacher sets the rules (governance), the club must follow safety laws (compliance), and new government rules might change what clubs can do (external environment).
+
+Tiny example: a new privacy law appears mid-project. You check the impact, escalate through governance, update the plan, and make sure the team complies.
+
+Words to know:
+- **Governance**: the structure and rules for decisions and oversight.
+- **Compliance**: meeting legal and regulatory requirements.
+- **Escalation**: raising issues to the right authority level.
+- **External environment**: markets, laws and forces outside the project.
+- **Organizational change management**: helping people adopt new ways.
+- **Sustainability**: considering environmental and social effects.
+
 ## Governance
 
 Roles, decision rights, gates, escalation thresholds, success metrics, using **organizational process assets**. **Enterprise environmental factors** are external or internal conditions you do not directly control, such as law or culture.

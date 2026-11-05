@@ -8,6 +8,22 @@ objectives:
   - Run PowerShell steps in common CI/CD systems
 ---
 
+## Explain it like I'm 10
+
+CI/CD systems automatically build, test and deploy code. PowerShell scripts that run there must follow a few rules: fail with the right exit code, handle outside programs carefully, log clearly, and never leak secrets.
+
+Think of a relay race. Each runner (pipeline step) must clearly hand over the baton or clearly drop it. If a runner trips but still waves "all fine", the team keeps running towards a wrong finish. A script must say "I failed" with a non-zero exit code.
+
+Tiny example: after running git, check $LASTEXITCODE; if it is not 0, write an error and exit 1. In GitHub Actions a step can use shell: pwsh. A small script can bump a version from 1.2.3 to 1.2.4 and group changelog lines by type.
+
+Words to know:
+- **CI/CD**: continuous integration and delivery, automatic build, test and deploy.
+- **Pipeline (CI)**: a series of automated steps, different from the PowerShell pipeline.
+- **Exit code**: the number a script returns; 0 means success.
+- **Native command**: an outside program like git or dotnet.
+- **Secret**: a password or token that must be hidden in logs.
+- **GitHub Actions, Azure Pipelines, Tekton, Harness**: popular CI/CD systems.
+
 ## The pipeline-safe script contract
 
 1. **Non-interactive**: no `Read-Host`, `Get-Credential` prompts or confirmation prompts; run with `-NoProfile -NonInteractive`.

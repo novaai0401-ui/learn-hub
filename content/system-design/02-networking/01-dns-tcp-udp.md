@@ -8,6 +8,24 @@ objectives:
   - Compare TCP and UDP and know which protocols ride on each
 ---
 
+## Explain it like I'm 10
+
+Computers find each other by number addresses, but people use names like shop.com. DNS is the system that turns a name into a number. Once a computer knows the address, TCP or UDP carries the actual messages.
+
+DNS is like a phone book. You look up "Grandma" and get her number, and you jot it on a sticky note so you do not have to look again for a while. That sticky note is a cache, and how long you keep it is the TTL. TCP is like a phone call: you say hello, the other side says hello back, and if a word gets lost you ask again. UDP is like throwing postcards: fast, no hello, but some may never arrive.
+
+Tiny example: you look up shop.com and get 10.0.0.7 with a TTL of 60 seconds. For the next minute you reuse that answer; after that you ask again.
+
+Words to know:
+- **IP address**: the number address of a computer on a network.
+- **DNS**: the internet's phone book that turns names into IP addresses.
+- **TTL**: how long an answer may be reused before asking again.
+- **Resolver**: the helper that does the looking-up for you and caches answers.
+- **TCP**: a protocol that makes sure every byte arrives, in order.
+- **UDP**: a protocol that sends small packets with no guarantee they arrive.
+- **Handshake**: the hello messages exchanged before a TCP connection can send data.
+- **Head-of-line blocking**: one lost piece holding up everything behind it.
+
 ## DNS resolution
 
 ```text

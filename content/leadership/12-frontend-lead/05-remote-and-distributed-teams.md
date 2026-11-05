@@ -8,6 +8,21 @@ objectives:
   - Avoid the proximity-bias and "headquarters team" failure modes
 ---
 
+## Explain it like I'm 10
+
+When a team works across cities and time zones, people cannot just tap a shoulder. Strong remote leads write things down, use shared working hours wisely, and make sure nobody is left out.
+
+**Picture it:** pen pals in three countries building a story together. They cannot all talk at once, so each writes clearly what they did and what the next person should do. They pick the one hour a day when everyone is awake for a quick call, and they rotate it so the same person is not always up at midnight.
+
+**Tiny example:** London (on GMT) works 9 to 17. Bangalore is 5.5 hours ahead and works 9 to 18 local, which is 3:30 to 12:30 London time. The overlap is London 9:00 to 12:30, three and a half hours. New York (5 hours behind London) overlaps London from 14:00 to 17:00, but never Bangalore, so the whole team has no shared hour.
+
+**Words to know:**
+- **Async-first**: defaulting to written updates instead of meetings.
+- **Time-zone overlap**: hours when teams are working at the same time.
+- **Handoff**: passing work to the next team as their day starts.
+- **Inclusion**: making sure everyone can take part fairly.
+- **Meeting rotation**: changing meeting times so inconvenience is shared.
+
 ## What a strong answer contains
 
 Weak: "We use Slack and have a daily stand-up." Strong answers name **mechanisms**:

@@ -8,6 +8,23 @@ objectives:
   - Predict the SQL of persist, merge and remove
 ---
 
+## Explain it like I'm 10
+
+Every entity is in one of four states: brand new, being watched by Hibernate, no longer watched, or marked for deletion. Methods like persist, merge, remove and detach move objects between states and decide which SQL runs.
+
+Think of a classroom teacher keeping an eye on pupils. A new pupil not yet on the register is transient. A pupil in class is managed: the teacher notices everything they do. A pupil who went home is detached. A pupil leaving the school is removed.
+
+Tiny example: new Book("Holes") is transient. persist makes it managed and an INSERT runs at flush. After the transaction, it is detached. merge(detachedBook) copies its values onto a managed copy and returns that copy; your old object stays detached. find loads the row now; getReference may hand back a placeholder and only load when used.
+
+**Words to know**
+- **Persistence context**: the set of entities Hibernate is tracking.
+- **Transient / managed / detached / removed**: the four entity states.
+- **persist**: make a new entity managed.
+- **merge**: copy a detached entity's state onto a managed one.
+- **remove / detach**: schedule deletion, or stop tracking.
+- **find vs getReference**: load now, or return a lazy proxy.
+- **save / update / saveOrUpdate**: older Hibernate Session methods.
+
 ## Four states
 
 | State | In persistence context? | Has a row? | Example |

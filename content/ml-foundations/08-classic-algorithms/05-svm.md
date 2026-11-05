@@ -8,6 +8,27 @@ objectives:
   - Explain the kernel trick and the effect of C and gamma
 ---
 
+## Explain it like I'm 10
+
+A support vector machine draws the dividing line between two groups that stays as far as possible from both. Only the points nearest the border matter.
+
+Story: on a playground, the red team stands on one side and blue on the other. Many painted lines would separate them, but the safest leaves the widest empty road between the teams. The children right at the road's edge are the **support vectors**; move anyone else and the line stays put.
+
+If a few children stand on the wrong side, you can allow some mistakes for a wider road. The setting **C** decides how strict: big C, few mistakes, narrow road; small C, a wider road with more mistakes.
+
+**The kernel trick**: if red stands in a circle inside blue, no straight line works. Lift the inner children onto a platform and a flat sheet slides between them. A kernel does that lifting mathematically, without building the extra dimension.
+
+Tiny example: a +1 example scored 0.3 has hinge loss 1 - 0.3 = 0.7; scored 2.0, the loss is 0.
+
+Words to know:
+
+- **Margin**: the road's width.
+- **Hinge loss**: zero once a point is past the margin.
+- **C**: how heavily violations are punished.
+- **Kernel**: a similarity acting like a dot product in a bigger hidden space.
+- **RBF / gamma**: a "nearby means similar" kernel; bigger gamma, wigglier boundary.
+- **Dual form**: the problem written with one weight per training point.
+
 ## Maximum margin
 
 Many lines separate two classes; the SVM picks the one with the **widest margin**, the distance to the

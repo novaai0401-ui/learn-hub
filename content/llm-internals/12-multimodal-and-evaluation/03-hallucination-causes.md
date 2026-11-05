@@ -8,6 +8,29 @@ objectives:
   - Pick mitigations for a given product and explain their limits
 ---
 
+## Explain it like I'm 10
+
+A hallucination is a model confidently saying something false or made up, like inventing a book that does not exist. It is not a random glitch; it follows from how models are trained and graded.
+
+- The model learns what text **looks like**, not what is true. A made-up reference with a believable author and year looks like a real one.
+- Facts seen only once in training are hard to remember.
+- Tests usually give zero for "I don't know" but a chance of points for a guess, so models learn to always guess.
+- Once a wrong token is picked, the model keeps building on it.
+
+Analogy: a multiple-choice exam with no penalty for wrong answers. Guessing is always smart, even with no idea.
+
+Tiny example: a model knows 60 out of 100 answers. If it guesses the other 40 and a quarter of the guesses are lucky, it scores 70 by guessing versus 60 by abstaining. If each wrong answer costs a point, guessing scores 40 and abstaining 60.
+
+Fixes include looking things up in real documents, using tools like calculators, and rewarding honest "I don't know".
+
+Words to know:
+- **Hallucination**: fluent, confident output that is false or unsupported.
+- **Calibration**: confidence matching reality; at 80 percent confidence, being right 80 percent of the time.
+- **ECE (expected calibration error)**: the average gap between confidence and accuracy.
+- **Abstain**: decline to answer.
+- **RAG (retrieval-augmented generation)**: fetching relevant documents and answering from them.
+- **Sycophancy**: telling people what they seem to want to hear.
+
 ## What it is
 
 A hallucination is fluent, confident output that is unsupported or false: an invented citation, API, number or

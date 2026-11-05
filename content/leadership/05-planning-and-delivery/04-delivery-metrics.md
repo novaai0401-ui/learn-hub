@@ -8,6 +8,25 @@ objectives:
   - Explain Goodhart's law and the healthy ways to use team metrics
 ---
 
+## Explain it like I'm 10
+
+Teams measure how well they deliver software with a few well-known numbers. They help spot problems, but if people are judged on them, the numbers can be gamed.
+
+**Picture it:** a bakery tracks how often it brings out fresh bread, how long from mixing to shelf, how often a batch is burnt, and how fast it replaces a burnt batch. Those are useful. But if the manager rewards "most batches", bakers might make tiny loaves to look busy.
+
+**Tiny example:** in a week the team deployed 10 times, 2 of which caused problems. Change failure rate is 2 of 10, which is 20 percent. If those two problems took 30 and 90 minutes to fix, the median recovery time is 60 minutes.
+
+**Words to know:**
+- **DORA metrics**: delivery measures from the DevOps Research and Assessment group; the classic "four keys", five since the 2024 report.
+- **Deployment frequency**: how often you release to production.
+- **Change lead time**: time from commit to running in production.
+- **Change fail rate**: share of deployments that need immediate fixing, like a rollback.
+- **Failed deployment recovery time**: how long to recover from a bad deploy (once called MTTR).
+- **Deployment rework rate**: share of deploys made only to fix a production incident.
+- **Median**: the middle value; used so one slow outlier does not distort the number.
+- **Cycle time**: time from starting work to finishing it.
+- **Goodhart's law**: when a measure becomes a target, it stops being a good measure.
+
 ## The DORA metrics
 
 DORA (DevOps Research and Assessment, now part of Google Cloud; *Accelerate*, Forsgren, Humble and Kim, 2018) found a small set of software delivery metrics that predict organizational performance. The original "four keys" were deployment frequency, lead time, change fail rate and time to restore (MTTR). The set has changed since: MTTR was renamed **failed deployment recovery time** in 2023, and the 2024 report added a fifth metric, **deployment rework rate**, and regrouped all five as *throughput* and *instability*. dora.dev (2025) lists:

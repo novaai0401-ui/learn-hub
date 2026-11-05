@@ -8,6 +8,21 @@ objectives:
   - Choose between route handlers, Server Actions and a separate backend
 ---
 
+## Explain it like I'm 10
+
+A route handler is a file named route.ts that answers web requests directly, like a small API. You write functions named after the request method, such as GET or POST, using the standard web Request and Response objects. You use them for things like webhooks or public APIs, where a Server Action is not the right fit.
+
+Think of a shop's back door for deliveries. Customers come through the front (pages), but suppliers knock at the back door with a specific delivery note (request method).
+
+Example: app/api/hello/route.ts exports GET that returns Response.json({ msg: "hi" }). Visiting /api/hello returns that JSON. A POST to it gets "method not allowed" unless you add POST.
+
+**Words to know**
+- **Route handler**: route.ts exporting HTTP method functions.
+- **HTTP method**: GET, POST, PUT, DELETE and so on.
+- **Request / Response**: the standard web objects for incoming and outgoing data.
+- **Webhook**: a request another service sends you when something happens.
+- **Caching per version**: GET handlers were cached by default in 14 but not in 15 and later.
+
 ## Basics
 
 ```ts

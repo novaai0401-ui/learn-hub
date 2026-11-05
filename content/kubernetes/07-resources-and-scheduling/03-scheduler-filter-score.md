@@ -9,6 +9,23 @@ objectives:
   - Implement a filter/score scheduler over a node list
 ---
 
+## Explain it like I'm 10
+
+The scheduler decides which node each new Pod runs on. It first filters out nodes that cannot fit the Pod at all, then scores the rest and picks the best.
+
+Think of seating a new pupil. First, cross out tables that are full, do not have a left-handed desk if needed, or are in the wrong classroom (filter). Then, among the tables left, give points: near friends, near the board, balanced numbers (score). The highest score wins.
+
+Tiny example: a Pod requests 2 CPU. Node A has 1 CPU free: filtered out. Node B has 3 free, node C has 6 free. Scoring prefers spreading load, so C scores higher and wins. If every node is filtered out, the Pod stays Pending, and its events say why, like "0/5 nodes are available: 3 Insufficient cpu, 2 node(s) had untolerated taint".
+
+Words to know:
+- **Scheduling queue**: Pods waiting to be placed.
+- **Filter**: remove nodes that cannot run the Pod.
+- **Score**: rank the remaining nodes.
+- **Reserve / bind**: hold resources / record the chosen node.
+- **Plug-in**: a module providing a filter or score rule.
+- **Pending**: a Pod not yet placed on any node.
+- **FailedScheduling event**: the message explaining why.
+
 ## The scheduling cycle
 
 ```text

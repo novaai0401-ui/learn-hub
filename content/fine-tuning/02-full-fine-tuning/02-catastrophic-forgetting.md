@@ -8,6 +8,21 @@ objectives:
   - Explain why it happens in terms of shared weights
 ---
 
+## Explain it like I'm 10
+
+When you teach a model something new, it can quietly lose something old. This is called catastrophic forgetting, and it happens because the same internal numbers are used for both jobs. Training only looks at the new task, so it happily overwrites numbers the old task needed.
+
+Think of a small whiteboard shared by two classes. The afternoon class needs space, so they rub out the morning class's notes. Nobody was told to protect them. A bigger whiteboard means less rubbing out, but it still happens if the afternoon class writes for hours.
+
+Tiny example: our toy model knows cats and dogs. We train it on foxes and hens. Its fox score gets better fast and then stops improving, but its cat score keeps getting worse the longer we train. Training faster (a bigger learning rate) makes the cat score drop even more.
+
+Words to know:
+- **Catastrophic forgetting**: losing old skills when a network is trained on new data.
+- **Gain**: how much the new-task score improved.
+- **Epoch**: one full pass over the training data.
+- **Plateau**: the point where a score stops improving even though training continues.
+- **Regression suite**: a set of tests that checks old skills did not get worse.
+
 ## Definition
 
 **Catastrophic forgetting** (McCloskey and Cohen, 1989) is the loss of previously learned behaviour when a

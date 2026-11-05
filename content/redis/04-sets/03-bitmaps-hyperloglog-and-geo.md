@@ -9,6 +9,24 @@ objectives:
   - Choose between an exact set, a bitmap and a HyperLogLog by memory and accuracy
 ---
 
+## Explain it like I'm 10
+
+This lesson covers three special tools for big numbers of things.
+
+- **Bitmaps**: a long row of light switches, one per user. Switch 7 on means user 7 visited today. A million users fit in about 125 kilobytes.
+- **HyperLogLog**: a clever guesser that estimates "how many different visitors?" using only about 12 kilobytes, with a typical error under 1 percent (about 0.81 percent). It cannot tell you who they were.
+- **Geo**: stores places by map position and finds those within a distance, like "cafes within 2 km".
+
+Tiny example: users 1, 3 and 3 visit. A bitmap counts 2 switches on. HyperLogLog estimates 2. GEOSEARCH from school finds the park 1 km away but not the beach 30 km away.
+
+**Words to know**
+- **Bit**: a single 0 or 1.
+- **SETBIT / BITCOUNT**: turn one bit on or off, and count bits that are on.
+- **BITOP**: combine bitmaps, like AND for "active both days".
+- **HyperLogLog (PFADD, PFCOUNT)**: approximate distinct counting in tiny fixed memory.
+- **Geo index (GEOADD, GEOSEARCH)**: places stored as positions inside a sorted set.
+- **Exact set**: still best when you need the real list of members.
+
 These three are not separate storage engines. A **bitmap** is a string addressed bit by bit. A
 **HyperLogLog** is a string holding a special sketch. A **geo index** is a sorted set whose score is a
 52-bit geohash. Their value is memory: you can count 100 million users in a few KB or MB instead of GB.

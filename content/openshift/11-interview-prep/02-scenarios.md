@@ -8,6 +8,21 @@ objectives:
   - Show verification steps, not just the fix
 ---
 
+## Explain it like I'm 10
+
+This lesson gives eight realistic OpenShift problems an interviewer might describe, with the reasoning they want to hear and a runnable incident walk-through.
+
+Think of a detective game. You get a clue ("users see 'Application is not available'"), and you must say which questions you would ask and which evidence you would check, step by step, rather than just guessing the answer.
+
+Tiny example: "After an upgrade, a team's pods will not start: 'unable to validate against any security context constraint'." You ask what changed, then check the pod's securityContext and which SCCs its service account can use. You find the image runs as root and they had relied on "anyuid" that was removed. Fix: rebuild the image for arbitrary UIDs rather than granting more privilege.
+
+Words to know:
+- **Scenario**: a described production problem.
+- **Evidence**: output from commands, logs and events.
+- **Root cause**: the main reason behind the problem.
+- **Least privilege**: granting only the permissions truly needed.
+- **Incident walk-through**: replaying the steps of solving an incident.
+
 ## Scenarios
 
 **1. "We migrated our Node app from EKS and it CrashLoops with EACCES."**

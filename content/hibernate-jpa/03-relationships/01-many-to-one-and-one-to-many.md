@@ -8,6 +8,22 @@ objectives:
   - Describe the extra join table / extra UPDATEs a unidirectional @OneToMany causes
 ---
 
+## Explain it like I'm 10
+
+Many books can belong to one author. In the database, each book row stores its author's id. In Java, you can map that link from the book side, the author side, or both, and one side must own it.
+
+Think of a class photo list. Each child's card says "my teacher is Mrs Lee". The teacher might keep her own list of children, but that is only a copy; the real truth is written on each child's card.
+
+Tiny example: books has a column author_id. Book has @ManyToOne Author author: this side owns the link. Author has @OneToMany(mappedBy = "author") List<Book> books: a mirror. Adding a book only to author.books and not setting book.author saves nothing. A one-to-many with no mappedBy makes Hibernate use an extra join table and extra statements.
+
+**Words to know**
+- **@ManyToOne**: many of this entity point to one of another.
+- **@OneToMany**: one entity has many of another.
+- **Foreign key**: a column pointing to another table's primary key.
+- **Owning side**: the side whose field Hibernate uses to write the foreign key.
+- **mappedBy**: marks the inverse side and names the owning field.
+- **Bidirectional / unidirectional**: mapped on both sides, or only one.
+
 ## The relational truth
 
 A one-to-many is **always** a foreign key on the *many* table. There is nothing on the *one* side. JPA mirrors this:

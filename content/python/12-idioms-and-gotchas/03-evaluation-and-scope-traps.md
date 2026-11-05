@@ -8,6 +8,24 @@ objectives:
   - Know when generator expressions evaluate eagerly
 ---
 
+## Explain it like I'm 10
+
+Some expressions do not behave as they read. "and" and "or" return one of the actual values. 1 < 2 < 3 checks both comparisons. Names in a class body are invisible to loops written inside it. Parts of a generator are looked up at different times.
+
+Think of a recipe saying "use butter or margarine". The answer is not "yes"; it is the butter if you have it, otherwise the margarine. That is "or". For timing, think of a shopping list: you write the shop name now, but learn the prices later at the till. A generator grabs its first list straight away and everything else later.
+
+Tiny example: 0 or "default" gives "default"; 3 and 4 gives 4. A generator over data, made before data becomes 7, 8, still uses 1, 2, 3. But a multiplier inside it is read later, so changing mult to 100 changes the results.
+
+Words to know:
+- **Short-circuit**: stop once the answer is known.
+- **Operand**: a value an operator works on.
+- **Chained comparison**: a < b < c means a < b and b < c.
+- **Class scope**: names defined directly in a class body.
+- **Comprehension scope**: a comprehension's private name area.
+- **Eager / lazy**: worked out now / later.
+- **except ... as err**: err is deleted after the block.
+- **Late binding**: a lambda reads variables when it runs.
+
 ## and / or return operands, not booleans
 
 ```python run

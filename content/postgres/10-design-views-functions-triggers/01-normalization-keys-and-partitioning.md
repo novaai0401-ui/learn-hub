@@ -8,6 +8,22 @@ objectives:
   - Create range-partitioned tables and explain partition pruning
 ---
 
+## Explain it like I'm 10
+
+Good table design stores each fact in one place so it can never disagree with itself. Keys identify rows. Soft deletes hide rows instead of erasing them. Partitioning splits one huge table into smaller pieces.
+
+Think of a class list. If each child's address is written on every homework sheet, changing it means fixing 50 sheets, and you will miss one. Keep the address once on the class list, and homework just refers to the child. Partitioning is like keeping one folder per school year instead of one giant folder.
+
+Tiny example: orders that repeat the customer's name are split into customers and orders. In a measurements table split by month, a January 2024 row automatically lands in the January partition and a February row in the February one, and a query for February only reads that piece.
+
+**Words to know**
+- **Normalization**: designing tables so each fact is stored once.
+- **Natural key**: an ID from the real world, like an email.
+- **Surrogate key**: a made-up ID, like 1, 2, 3.
+- **Soft delete**: marking a row as deleted instead of removing it.
+- **Partitioning**: splitting a table into child tables by a rule, like date.
+- **Partition pruning**: skipping partitions a query cannot need.
+
 ## Why normalize
 
 ```sql setup

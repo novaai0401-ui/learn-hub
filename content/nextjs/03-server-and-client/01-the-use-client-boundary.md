@@ -8,6 +8,21 @@ objectives:
   - Predict which modules end up in the browser bundle
 ---
 
+## Explain it like I'm 10
+
+In the App Router, components run on the server by default. They can read data directly and send only their result to the browser. When a component needs clicks, state or browser features, you mark its file with "use client". That marks a doorway: that file and everything it imports are also sent to the browser.
+
+Think of a restaurant kitchen with a serving hatch. Food cooked in the kitchen (server) comes out ready. "use client" marks the hatch: anything handed through it, plus all its parts, goes out to the dining room (browser).
+
+Example: page.tsx (server) renders <LikeButton />, whose file starts with "use client". The page's code stays on the server; LikeButton and its imports go in the browser bundle.
+
+**Words to know**
+- **Server Component**: the default; runs only on the server.
+- **Client Component**: runs in the browser too; can use state and events.
+- **"use client"**: a directive marking a client entry point.
+- **Boundary**: where the module graph switches from server to client.
+- **Client bundle**: the JavaScript downloaded by the browser.
+
 ## Defaults
 
 In `app/`, every component is a **Server Component** unless it is imported (directly or transitively) from

@@ -8,6 +8,24 @@ objectives:
   - Chain exceptions with raise ... from and read __cause__/__context__
 ---
 
+## Explain it like I'm 10
+
+An exception is Python saying "something went wrong and I cannot carry on normally". Your code can catch it, deal with it and keep going. You can also invent your own clearly named kinds of problem.
+
+Think of a school fire-drill plan. "Try" is the normal lesson. "Except" is the plan for a specific alarm: fire alarm, go to the field. "Else" happens only if the lesson finished with no alarm. "Finally" happens either way, like switching off the lights.
+
+Tiny example: turning "42" into a number works, so else prints "parsed 42". Turning "x" into a number fails, so except handles it. Both times finally runs. Dividing by zero can be reported as "div by zero" instead of crashing, and a new error can say "I was caused by that one".
+
+Words to know:
+- **raise**: signal a problem.
+- **try / except**: run code and catch chosen problems.
+- **else / finally**: runs if nothing failed / always runs.
+- **Exception hierarchy**: the family tree of error types.
+- **Custom exception**: your own named error class.
+- **Chaining (raise ... from)**: links a new error to its cause.
+- **ExceptionGroup / except***: several errors bundled together / caught by type.
+- **EAFP**: try it and handle failure, instead of checking first.
+
 ## The full try statement
 
 ```python run

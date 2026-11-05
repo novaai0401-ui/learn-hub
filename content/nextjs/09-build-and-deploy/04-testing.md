@@ -8,6 +8,21 @@ objectives:
   - Mock fetch, the Next cache APIs, request APIs and server-only correctly
 ---
 
+## Explain it like I'm 10
+
+Testing a Next.js app means checking small pieces on their own and the whole thing working together. Most tests should be fast unit tests. Server Actions, route handlers and simple (non-async) server components are just functions, so you can call them in tests, but you must replace Next.js features that only exist inside a running server, like reading cookies or the cache. Async server components are not supported by these test renderers, so they are covered by end-to-end tests.
+
+Think of testing a car's parts on a workbench. You can test the engine without the whole car, but you need a fake fuel line to plug in.
+
+Example: call a route handler's GET with a test Request and check the Response is 200 with { ok: true }. Mock next/headers so cookies() returns a fake session.
+
+**Words to know**
+- **Unit test**: tests one function or component alone.
+- **Test pyramid**: many unit tests, fewer integration, fewest end-to-end.
+- **Mock**: a fake replacement for a real dependency.
+- **next/headers / next/cache**: Next.js modules that need mocking in tests.
+- **Async Server Component**: a component that is an async function returning JSX.
+
 ## The test pyramid for the App Router
 
 | Code | Tool | Notes |

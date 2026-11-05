@@ -8,6 +8,23 @@ objectives:
   - Choose between derived queries, @Query, projections and Specifications
 ---
 
+## Explain it like I'm 10
+
+With Spring Data, you write only an interface saying what data methods you want, and Spring creates the working code for you. It even reads method names like "findByAuthor" and turns them into database queries.
+
+Think of a magic librarian. You hand them a card that says "find books by author, sorted by title", and they understand it without you explaining how to search the shelves.
+
+Tiny example: interface BookRepository extends JpaRepository<Book, Long> gives you save, findById and delete for free. Adding findByAuthor(String author) makes Spring build a query that looks for that author, and a typo like findByAuthr stops the app at startup. For something complicated, you write the query yourself with @Query. Paging asks for "page 2, 20 per page".
+
+**Words to know**
+- **Repository**: an object that saves and loads data for one type.
+- **Spring Data**: generates repository code from interfaces.
+- **JpaRepository**: a ready-made interface with common data methods.
+- **Derived query**: a query built from a method name.
+- **@Query**: lets you write the query by hand.
+- **Projection**: returning only some fields instead of the whole object.
+- **Paging**: getting results one page at a time.
+
 ## An interface is enough
 
 ```java

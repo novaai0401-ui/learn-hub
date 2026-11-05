@@ -8,6 +8,24 @@ objectives:
   - Implement and simulate graceful shutdown for Node and Spring Boot, including the Kubernetes sequence
 ---
 
+## Explain it like I'm 10
+
+When a container is asked to stop, it gets a polite signal first and a forced kill later. The main program, process 1, must handle that signal and finish its work. Process 1 has special rules, so it often needs help.
+
+Think of closing time at a library. First the bell rings: "Please finish up" (SIGTERM). People return books and leave. Ten seconds later, the lights go off whether you are done or not (SIGKILL). The head librarian, process 1, must actually listen for the bell; by default, process 1 ignores it unless the program sets up handling.
+
+Tiny example: docker stop sends SIGTERM, then SIGKILL after 10 seconds. A Node app catches SIGTERM, stops accepting new requests, finishes the 3 in progress, then exits. Without tini or --init, child processes that finish can become zombies nobody cleans up.
+
+**Words to know**
+- **Signal**: a system message to a process.
+- **SIGTERM**: a polite request to stop.
+- **SIGKILL**: an immediate kill that cannot be caught.
+- **PID 1**: the first process in the container, with special signal rules.
+- **Zombie process**: a finished process whose exit was not collected.
+- **tini / --init**: a tiny init process that forwards signals and reaps zombies.
+- **Graceful shutdown**: finishing in-flight work before exiting.
+- **preStop / readiness**: Kubernetes hooks that stop traffic before shutdown.
+
 ## PID 1 is special
 
 1. **Default signal actions do not apply.** The kernel does not deliver a signal to PID 1 of a namespace unless that

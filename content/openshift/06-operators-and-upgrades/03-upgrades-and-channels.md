@@ -9,6 +9,22 @@ objectives:
   - List the pre-upgrade checks a senior engineer runs
 ---
 
+## Explain it like I'm 10
+
+Upgrading an OpenShift cluster is handled by the Cluster Version Operator, which follows a map of safe upgrade paths. You choose a channel that decides how new and how tested the versions you are offered are.
+
+Think of a train map. Not every station connects directly; you must follow the lines Red Hat has tested. Channels are like timetables: "candidate" shows trains still being tested, "fast" shows new trains, "stable" shows trains that have run for a while, and "eus" shows special long-life routes that let you jump between long-supported stations.
+
+Tiny example: on 4.18 in the eus-4.20 channel, you want 4.20. You pause the worker pool, upgrade the control plane through 4.19 to 4.20, then unpause workers so they reboot only once. Before starting, check that all cluster operators are healthy and no deprecated APIs are still in use.
+
+Words to know:
+- **CVO**: the operator that performs platform upgrades.
+- **Channel**: a stream of offered versions: candidate, fast, stable, eus.
+- **Update graph**: the map of tested upgrade paths.
+- **EUS**: Extended Update Support, long-life even-numbered releases.
+- **MachineConfigPool pausing**: holding node reboots until later.
+- **Pre-upgrade checks**: health and compatibility checks done first.
+
 ## Channels
 
 | Channel | Content |

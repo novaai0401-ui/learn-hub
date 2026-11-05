@@ -8,6 +8,21 @@ objectives:
   - Use @ts-expect-error vs @ts-ignore responsibly
 ---
 
+## Explain it like I'm 10
+
+You can get TypeScript's checking on plain JavaScript files without renaming them. Special comments, called JSDoc, describe types, and compiler switches let TypeScript read and check JS files. This helps a team move a big project to TypeScript gradually.
+
+Think of adding labels to jars in a pantry before buying new matching jars. The food stays the same; you just start describing it.
+
+Example: a comment saying @param {number} a above a function in a .js file, plus // @ts-check at the top, makes calling it with "5" show an error.
+
+**Words to know**
+- **JSDoc**: structured comments that can carry type information.
+- **allowJs**: lets TypeScript include JavaScript files.
+- **checkJs / @ts-check**: type-check JavaScript files, project-wide or per file.
+- **@typedef / @template**: JSDoc tags to name a type / declare a generic.
+- **Suppression**: comments like @ts-ignore or @ts-expect-error that silence an error.
+
 ## The switches
 
 ```json

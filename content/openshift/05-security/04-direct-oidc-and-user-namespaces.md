@@ -9,6 +9,23 @@ objectives:
   - Explain user namespaces, hostUsers false and the restricted-v3 SCC
 ---
 
+## Explain it like I'm 10
+
+Newer OpenShift versions let you skip the built-in login server and have the cluster trust an external identity provider directly through a standard called OIDC. This lesson also covers user namespaces, a safety feature where "root inside the container" is not root on the machine.
+
+Think of a cinema that used to print its own tickets after checking your ID. Now it simply accepts tickets from a trusted booking website, reading the name and groups printed on them. A spare key is kept in a safe for emergencies if the website is down. Separately, user namespaces are like a play crown: you are king inside the play, but not in real life.
+
+Tiny example: a token says email ana@acme.example and groups ["shop-devs"]. A claim mapping with the prefix "corp:" turns this into user "corp:ana@acme.example" in group "corp:shop-devs", so the names cannot clash with built-in ones. A pod with user namespaces and restricted-v3 runs as root inside but as an unprivileged user on the node.
+
+Words to know:
+- **OIDC**: OpenID Connect, a standard for login tokens.
+- **External OIDC provider**: a service like Entra ID or Keycloak issuing tokens.
+- **Claim**: a fact inside a token, like email or groups.
+- **Claim mapping**: rules turning claims into usernames and groups.
+- **Break-glass access**: emergency admin access if the provider fails.
+- **User namespace**: maps container users to different host users.
+- **restricted-v3**: an SCC designed for user-namespace pods.
+
 ## Two ways to log in
 
 | | Built-in OAuth server (default) | Direct authentication (`type: OIDC`) |

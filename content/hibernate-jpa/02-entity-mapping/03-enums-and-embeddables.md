@@ -8,6 +8,22 @@ objectives:
   - Know how an embeddable's nullness is handled
 ---
 
+## Explain it like I'm 10
+
+Enums are fixed lists of choices, like order status. You can store them as numbers or as words, and numbers can break if someone reorders the list. Embeddables are small value objects, like an address, stored inside the owner's table.
+
+Think of a traffic light coded 0, 1, 2 for red, amber, green. If someone adds "flashing" at the start, every old 0 now means flashing, not red. Storing the word "RED" avoids that. An embeddable is a pencil case's compartment: it has its own shape, but it lives in the same bag, not a separate one.
+
+Tiny example: Status {NEW, PAID}. With ORDINAL, PAID is stored as 1; insert CANCELLED in the middle and PAID becomes 2 while old rows still say 1. With STRING, the row says "PAID". An Address with street and city becomes columns street and city in the customer table.
+
+**Words to know**
+- **Enum**: a Java type with a fixed set of named values.
+- **EnumType.ORDINAL**: stores the position number.
+- **EnumType.STRING**: stores the name.
+- **Value object**: an object defined by its values, without its own identity.
+- **@Embeddable / @Embedded**: define a value object, and use it inside an entity.
+- **@AttributeOverride**: rename embedded columns, for example for two addresses.
+
 ## Enums
 
 ```java

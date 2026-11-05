@@ -8,6 +8,22 @@ objectives:
   - Explain function.length and the arguments object
 ---
 
+## Explain it like I'm 10
+
+Arrow functions are a shorter way to write a function, but they are not just shorter: they skip some features ordinary functions have, most importantly their own this. The lesson also covers the inputs a function receives, called parameters, including default values and "collect the rest" lists.
+
+Think of a helper who always uses whatever is already on the table rather than bringing their own tools. An arrow function uses the this of the code around it.
+
+Example: a function makeTea(cups = 1) uses 1 if you do not say how many. A function sum(...nums) collects any number of inputs, so sum(2, 3, 4) sees the list 2, 3, 4 and returns 9.
+
+**Words to know**
+- **Arrow function**: a compact function written with =>; it has no own this, arguments, prototype, and cannot be used with new.
+- **Parameter**: a named input slot in a function's definition.
+- **Default parameter**: a value used when the caller leaves an input out.
+- **Rest parameter**: ...name, which collects remaining inputs into a list.
+- **Arity**: how many inputs a function expects (function.length).
+- **arguments**: an old list-like object holding all inputs to a normal function.
+
 ## Arrows are not just shorter
 
 An arrow function has **no own**: `this`, `arguments`, `super`, `new.target`. It cannot be a constructor (`new` throws) and has no `prototype` property. Everything it "has" comes lexically from the enclosing function.

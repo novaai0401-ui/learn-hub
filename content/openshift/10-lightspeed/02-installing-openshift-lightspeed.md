@@ -9,6 +9,23 @@ objectives:
   - Choose between hosted and self-hosted models
 ---
 
+## Explain it like I'm 10
+
+This lesson installs OpenShift Lightspeed: add its operator, give it credentials for a language model provider, and configure it with one custom resource. It also covers controlling what data leaves the cluster.
+
+Think of hiring a helper who phones an expert for advice. You give the helper the expert's phone number and a password (the provider and credentials secret). You tell the helper to cross out private names before reading your question aloud (query filters), and decide whether the helper may keep notes to improve the service (data collection).
+
+Tiny example: you install the operator, create a secret with an API key, and an OLSConfig pointing to an OpenAI-compatible provider. A query filter replaces any IP address with "<IP>" before the question is sent. You add your team's own runbooks as extra knowledge.
+
+Words to know:
+- **Operator**: installs and manages Lightspeed.
+- **Provider**: the service hosting the language model, such as Azure OpenAI or watsonx.
+- **Credentials secret**: a Kubernetes secret holding the provider key.
+- **OLSConfig**: the custom resource configuring Lightspeed.
+- **Query filter**: a rule that rewrites sensitive text before sending.
+- **Data collection**: optional sending of feedback and transcripts to Red Hat.
+- **BYO knowledge**: adding your own documents for retrieval.
+
 ## Install: operator plus provider configuration
 
 Steps from the OpenShift Lightspeed 1.0 docs:

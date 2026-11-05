@@ -8,6 +8,24 @@ objectives:
   - Choose between local, hosted and in-process MCP integration
 ---
 
+## Explain it like I'm 10
+
+Many people build AI agents with frameworks like LangChain, the OpenAI Agents SDK or the Claude Agent SDK. Each has an adapter that connects to MCP servers and turns their tools into tools the framework understands, so you do not hand-write that glue. Claude's API also has a connector that can reach remote MCP servers for you.
+
+Think of a travel plug adapter. Your laptop plug (an MCP tool) does not fit a foreign socket (the framework's tool format). The adapter makes it fit without changing the laptop.
+
+Tiny example: you connect a "github" server and a "jira" server to one agent. The adapter lists both servers' tools, adds prefixes like "github_" and "jira_" so names do not clash, filters out risky ones you do not want, and gives the rest to the agent.
+
+Where the picture stops working: unlike a plug adapter, these adapters also make choices, like where the connection runs (your machine, the provider's cloud, or the same program).
+
+Words to know:
+- **Agent framework**: a library for building AI agents with tools and loops.
+- **Adapter**: code that converts MCP tools into a framework's tool type.
+- **Prefixing**: adding a server name to tool names to avoid clashes.
+- **Filtering**: allowing only chosen tools through.
+- **MCP connector**: a provider feature that calls remote MCP servers on your behalf.
+- **In-process**: running inside the same program, with no separate server.
+
 ## What every adapter does
 
 1. Start or connect a client per server (stdio, Streamable HTTP).

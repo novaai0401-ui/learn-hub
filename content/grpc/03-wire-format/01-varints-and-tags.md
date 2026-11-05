@@ -8,6 +8,25 @@ objectives:
   - Explain why negative int32 values cost 10 bytes
 ---
 
+## Explain it like I'm 10
+
+On the wire, a protobuf message is a list of records. Each record starts with a tag saying which field it is and how its value is stored. Numbers are written as varints, which use fewer bytes for small numbers.
+
+Think of writing numbers on small cards that hold 7 digits each. If a number fits on one card, you use one card. If not, you put a "more cards follow" sticker on it and carry on with the next card. Small numbers, which are most common, use just one card.
+
+Tiny example: field 1 holding 150 is sent as the bytes 08 96 01. The 08 is the tag: field number 1 shifted left three places, combined with wire type 0 (varint). Then 150 needs two 7-bit groups: 96 (with the "more" bit set) and 01.
+
+Field numbers 1 to 15 fit in a one-byte tag; bigger ones need more.
+
+Words to know:
+- **Wire format**: the exact bytes sent over the network.
+- **Record**: one field's tag and value on the wire.
+- **Tag**: the field number and wire type packed together.
+- **Wire type**: how the value is stored, such as varint or length-delimited.
+- **Varint**: a variable-length number using 7 bits per byte.
+- **Continuation bit**: the top bit saying another byte follows.
+- **Byte**: 8 bits, written as two hex digits like 96.
+
 ## A message is a list of records
 
 A serialized message is just **records** back to back, in no required order:

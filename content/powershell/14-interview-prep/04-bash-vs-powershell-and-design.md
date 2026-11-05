@@ -8,6 +8,23 @@ objectives:
   - Design a maintainable PowerShell automation codebase
 ---
 
+## Explain it like I'm 10
+
+Many teams use both bash and PowerShell. This lesson compares how each one thinks, translates common tasks between them, explains when to choose which, and walks through two design questions about team-scale automation.
+
+Think of two languages for giving directions. Bash gives directions as written notes you have to read and cut up. PowerShell hands over a map with labelled places. Both get you there; which is easier depends on where you are going and who is coming with you.
+
+Tiny example: "top 3 biggest files". In bash you list, sort by a column and take the head. In PowerShell: Get-ChildItem | Sort-Object Length -Descending | Select-Object -First 3. Same task, text versus objects.
+
+The design questions cover building a shared module for a team and deploying a website to 20 servers without downtime.
+
+Words to know:
+- **Mental model**: the basic idea of how a tool thinks.
+- **Text pipeline vs object pipeline**: passing lines of text versus passing objects.
+- **Translation table**: matching commands across the two shells.
+- **Zero-downtime deploy**: updating servers without users seeing an outage.
+- **IIS**: Microsoft's web server.
+
 ## Mental model
 
 | | bash | PowerShell |

@@ -8,6 +8,22 @@ objectives:
   - Compare gh-ost and pt-osc and run a chunked delete
 ---
 
+## Explain it like I'm 10
+
+Changing a big table's structure while the app is live can lock the table and stop everything. MySQL has different ways to make changes: some only change metadata instantly, some rebuild in place, some copy the whole table. Tools like gh-ost and pt-online-schema-change copy tables gradually without long locks. And when changing millions of rows, you do it in small batches.
+
+Think of repainting a busy school corridor. You do not close it all day; you paint one strip at a time while people walk on the rest, or set up a fresh corridor alongside and switch over.
+
+Example: adding a column with ALGORITHM=INSTANT takes milliseconds. Updating 10 million rows is done 5,000 at a time with short pauses, so replicas and other queries keep up.
+
+**Words to know**
+- **Schema change**: altering a table's structure.
+- **ALGORITHM=INSTANT / INPLACE / COPY**: metadata only / rebuild in place / full copy.
+- **LOCK**: how much concurrent access is allowed during the change.
+- **Metadata lock**: a lock on a table's definition; a waiting ALTER can block all new queries behind it.
+- **gh-ost / pt-online-schema-change**: tools for online table changes using a shadow table.
+- **Batching**: changing rows in small chunks.
+
 ## ALGORITHM and LOCK
 
 ```sql

@@ -8,6 +8,26 @@ objectives:
   - Explain why execution policy and obfuscation are not controls
 ---
 
+## Explain it like I'm 10
+
+PowerShell is powerful, so attackers like it too. This lesson covers code injection through Invoke-Expression, safe alternatives, restricted language modes, Windows defences like AMSI, logging, and code signing.
+
+Think of a school where any note handed to the teacher is read out and obeyed. If a pupil writes their own note saying "and cancel homework", that is injection. Safer schools only accept notes from a fixed list of forms, check signatures, and keep a record of every note read aloud.
+
+Tiny example: Invoke-Expression "Get-Item $userInput" is dangerous: if userInput is "x; Remove-Item C:\data", both commands run. Get-Item -LiteralPath $userInput only ever treats it as a path.
+
+Logging every script block lets defenders see what really ran, even if it was hidden or encoded.
+
+Words to know:
+- **Injection**: tricking code into running attacker-supplied commands.
+- **Invoke-Expression**: runs a string as code; risky with outside input.
+- **Constrained Language Mode**: a restricted mode that blocks risky features.
+- **WDAC / AppLocker**: Windows tools that control which code may run.
+- **AMSI**: an interface letting antivirus scan scripts before they run.
+- **Script block logging / transcription**: recording code and session output.
+- **Code signing**: a digital signature proving who wrote a script.
+- **Downgrade attack**: using old PowerShell 2.0 to avoid newer defences.
+
 ## Injection: Invoke-Expression and friends
 
 `Invoke-Expression` (`iex`) parses a **string as code**. Any user-controlled data in that string can run arbitrary commands. The same applies to `[scriptblock]::Create($text)`, `$ExecutionContext.InvokeCommand.ExpandString($text)`, `Add-Type` with interpolated source, and building `cmd /c` or `bash -c` strings.

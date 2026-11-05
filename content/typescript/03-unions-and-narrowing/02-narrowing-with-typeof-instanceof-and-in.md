@@ -8,6 +8,23 @@ objectives:
   - Avoid the classic traps (typeof null, truthiness of 0 and "")
 ---
 
+## Explain it like I'm 10
+
+When a value could be several types, you check at runtime with an if, and TypeScript follows along, so inside the if it knows the exact type. This is called narrowing. TypeScript understands several kinds of checks, and the lesson shows where its tracking stops.
+
+Think of sorting post. "Is it a parcel or a letter?" Once you put it in the parcel pile, everyone working on that pile knows it is a parcel.
+
+Example: if (typeof x === "number") then x is a number inside; else it is a string. if (e instanceof HttpError) lets you read e.status. if ("radius" in s) tells a circle apart from a rectangle.
+
+Where the picture stops working: if you check a let variable and then use it inside a callback that runs later, TypeScript may forget the check, because the variable could have been reassigned by then. Copying it into a const first fixes that.
+
+**Words to know**
+- **Control-flow analysis**: TypeScript tracking types through ifs, returns and assignments.
+- **typeof guard**: checks a primitive kind, like "string".
+- **instanceof guard**: checks whether an object was made by a class.
+- **in guard**: checks whether an object has a property.
+- **Truthiness check**: if (x), which also removes 0 and "", sometimes by mistake.
+
 ## Control-flow analysis
 
 TypeScript tracks the type of each reference **per code path**. A runtime check in a condition

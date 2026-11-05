@@ -8,6 +8,22 @@ objectives:
   - Argue against over-engineering with evidence
 ---
 
+## Explain it like I'm 10
+
+Interviewers often show you some code and ask, "What would you say in review?" You must name the problem, the principle it breaks, the fix, and what the fix costs. Sometimes the best answer is "do not add a pattern".
+
+**Picture it:** a teacher hands you a classmate's essay. Good feedback names the problem ("this paragraph is doing three jobs"), why it matters, how to fix it, and also notices when the essay is fine and just needs a full stop, not a rewrite.
+
+**Tiny example:** a 900-line checkout hook mixing fetching, validation and analytics: split by reason to change. A pull request adding a factory, a builder and a strategy for one simple form: too much, keep it simple. Tests that became flaky after adding a cache: the cache is shared global state, so inject it.
+
+**Words to know:**
+- **Code review**: reading and commenting on a change before merge.
+- **Smell**: a sign of a deeper problem.
+- **Pattern-happy**: using patterns where they are not needed.
+- **Flaky test**: a test that sometimes passes, sometimes fails, without code changes.
+- **Write-through cache**: writes go to the cache and the store at the same time.
+- **Memory leak**: memory that keeps growing because nothing releases it.
+
 ## Scenario 1: the 900-line `useCheckout` hook
 
 Symptoms: it fetches cart, prices, shipping options and user; holds 14 `useState`s; contains tax

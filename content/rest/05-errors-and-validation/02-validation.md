@@ -8,6 +8,23 @@ objectives:
   - Decide how strict to be with unknown fields and types
 ---
 
+## Explain it like I'm 10
+
+Validation means checking that a request makes sense before acting on it. There are layers: is it readable at all, does it have the right shape, and does it follow the business rules? A good API reports every problem at once, clearly.
+
+Think of handing in a school trip form. First: is it even a form, not a crumpled napkin? Second: are all boxes filled in the right way, like a date in the date box? Third: does it follow the rules, like "the trip must be after today"? A kind teacher circles every mistake at once, not one per visit.
+
+Tiny example: a body that is not valid JSON gets 400. A body with "age": "ten" or a missing email gets 422 with a list: /age must be a number, /email is required. An unknown field, like a typo "quantitiy": 3, is often rejected on writes, which catches typos and sneaky extra fields; some APIs ignore unknown fields instead, to make upgrades easier.
+
+Words to know:
+- **Validation**: checking input before using it.
+- **Syntax**: whether the data can be read at all.
+- **Schema**: the expected shape, fields and types.
+- **Business rule**: a real-world rule, like stock must be available.
+- **400 vs 422**: unreadable request, versus readable but invalid.
+- **JSON Pointer**: a path naming a field, like /email.
+- **Pydantic**: a Python library FastAPI uses to validate data.
+
 ## Three layers
 
 | Layer | Example failure | Typical status |

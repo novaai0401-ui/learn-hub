@@ -8,6 +8,22 @@ objectives:
   - Know what JSON.stringify drops or throws on
 ---
 
+## Explain it like I'm 10
+
+Dates are tricky because the same moment looks different in different time zones, and JavaScript's Date has some old quirks, like counting months from 0. JSON is the plain-text format used to send data around; it only understands a few simple types, so other things must be converted on the way out and rebuilt on the way in.
+
+Think of mailing a toy castle. JSON is the flat box: you take the castle apart, write instructions, and the other person rebuilds it. Some pieces, like a working clock, do not fit and get left out unless you add special instructions.
+
+Example: new Date(2024, 0, 15) is 15 January, because month 0 is January. Turning a Date into JSON gives a text like "2024-01-15T...", and you need a reviver to turn it back into a Date.
+
+**Words to know**
+- **UTC**: the world's reference time, with no time zone offset.
+- **Time zone**: a region's local clock offset from UTC.
+- **JSON**: a text format for objects, lists, strings, numbers, true/false and null.
+- **Replacer**: a function that changes values while turning data into JSON.
+- **Reviver**: a function that rebuilds values while reading JSON.
+- **toJSON**: a method an object can have to control how it is saved to JSON.
+
 ## Date essentials
 
 A `Date` is a single number: milliseconds since 1970-01-01T00:00:00Z. Getters like `getHours()` interpret it in the **local** time zone; `getUTCHours()` in UTC. Months are **0-based**, days of month 1-based.

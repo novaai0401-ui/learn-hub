@@ -8,6 +8,23 @@ objectives:
   - Explain why bulk UPDATE/DELETE leave the persistence context stale
 ---
 
+## Explain it like I'm 10
+
+JPQL is a query language that talks about your Java entities and fields instead of tables and columns. Hibernate translates it into SQL. Bulk updates written in JPQL go straight to the database and skip the objects Hibernate is tracking.
+
+Think of asking a translator, "Find books by Roald Dahl". You use your words (entities, fields), and they speak to the database in its words (tables, columns).
+
+Tiny example: select b from Book b where b.author.name = :name becomes SQL with a join between books and authors, made from the path b.author. The :name is a parameter, set to "Roald Dahl". A bulk update that gives old books a 10% discount changes rows directly, so a Book already loaded in memory still shows the old price until you clear or refresh.
+
+**Words to know**
+- **JPQL**: Java Persistence Query Language.
+- **Entity name**: the class name used in JPQL, not the table name.
+- **Path navigation**: following links like b.author.name.
+- **Implicit join**: a join Hibernate adds because of a path.
+- **Named parameter**: :name placeholder filled at runtime.
+- **Aggregate**: count, sum, avg and similar.
+- **Bulk update**: an update or delete query affecting many rows at once.
+
 ## Entities, not tables
 
 JPQL talks about entity names and attributes: `select b from Book b where b.author.name = :n`.

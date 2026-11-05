@@ -8,6 +8,22 @@ objectives:
   - Pass shell values in with -v instead of quoting tricks
 ---
 
+## Explain it like I'm 10
+
+awk is a small language for text that comes in rows and columns, like a log or a CSV file. Each line is a row, and each word on it is a numbered column.
+
+Think of a teacher with a pile of report cards. For every card, the teacher looks for a rule ("score above 8") and, if it matches, does an action ("read out the name"). There can also be a "before the pile" step, like saying hello, and an "after the pile" step, like announcing the total.
+
+Tiny example: with lines "Ana 9" and "Leo 6", awk '$2 > 8 { print $1 }' prints Ana. awk '{ sum += $2 } END { print sum }' prints 15.
+
+Words to know:
+- **Record**: one line of input, called $0.
+- **Field**: one column, called $1, $2 and so on.
+- **NF / NR**: number of fields on this line, and line number so far.
+- **FS / OFS (-F)**: the input and output column separators.
+- **BEGIN / END**: blocks that run before and after all lines.
+- **-v**: passes a shell variable into awk safely.
+
 ## The model
 
 awk reads input **record by record** (lines by default), splits each into **fields**, and for each rule

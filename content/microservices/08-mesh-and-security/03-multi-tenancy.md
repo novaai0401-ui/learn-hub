@@ -8,6 +8,22 @@ objectives:
   - Compare RBAC, ABAC and relationship-based authorisation
 ---
 
+## Explain it like I'm 10
+
+A multi-tenant system serves many customers, called tenants, from shared software. You must keep each tenant's data separate, stop one busy tenant from slowing others, and decide who may do what.
+
+Think of a block of flats. In a "silo" model each family gets its own house. In a "pool" model they share one building but have locked flats. In a "bridge" model they share the front door and stairs, but each family gets its own floor. One very noisy family should not keep everyone else awake.
+
+Tiny example: every request carries tenant_id 7. Every database query adds "where tenant_id = 7", or the database applies row-level security to do it automatically. A per-tenant rate limit stops tenant 9 using all capacity. Authorisation can be by role (admin) or by relationship (owner of this document).
+
+Words to know:
+- **Tenant**: one customer organisation using a shared system.
+- **Silo / pool / bridge**: a whole stack per tenant, shared rows marked with tenant_id, or a shared app with a separate schema or database per tenant.
+- **Tenant context**: the tenant ID carried with each request.
+- **Noisy neighbour**: one tenant hurting others' performance.
+- **Row-level security**: database rules limiting rows by tenant.
+- **RBAC / ReBAC**: role-based and relationship-based authorisation.
+
 ## Isolation models
 
 | Model | Data | Isolation | Cost |

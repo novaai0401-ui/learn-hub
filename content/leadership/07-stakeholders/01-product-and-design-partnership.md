@@ -8,6 +8,22 @@ objectives:
   - Report status honestly with a RAG model and a path to green
 ---
 
+## Explain it like I'm 10
+
+An engineering lead works closely with a product manager and a designer. The three together, called the trio, decide what to build and how. Good partnership means involving engineering early and being honest about progress.
+
+**Picture it:** planning a school play. The director decides the story (product), the costume maker decides the look (design), and the stage builder works out what can really be built (engineering). If the builder only hears the plan the night before, the flying dragon will not happen.
+
+**Tiny example:** a status update says "Amber: the payment provider's test account is late. Path to green: we build against a mock this week and switch on Monday if access arrives by Friday."
+
+**Words to know:**
+- **Product trio**: product manager, designer and engineering lead working together.
+- **Product manager**: decides what to build and why.
+- **Scope negotiation**: agreeing what is in or out to fit time and effort.
+- **RAG status**: Red, Amber, Green signal for project health.
+- **Path to green**: the concrete plan to get a project back on track.
+- **Watermelon status**: green outside, red inside; a dishonest report.
+
 ## The trio
 
 Modern product teams are often led by a **trio**: product manager, designer and engineering lead (Marty Cagan's *Inspired* and Teresa Torres's *Continuous Discovery Habits* both use this model).

@@ -8,6 +8,22 @@ objectives:
   - Control time with fake timers and build a fake clock
 ---
 
+## Explain it like I'm 10
+
+This lesson covers three tools for controlling tests. Module mocking swaps a whole imported file for a fake one. Spies watch calls to a function. Fake timers let you move time forward without waiting.
+
+It is like rehearsing a play. You swap the real orchestra for a recording, someone notes each time an actor speaks, and you can skip the 10-minute interval by pressing fast-forward.
+
+Tiny example: code waits 5 seconds and then saves. With fake timers, you tell the clock to advance 5 seconds and the save happens straight away. A module mock is moved to the top of the file automatically, called hoisting, so it is ready before the real file loads.
+
+Words to know:
+- Module: a file of code you import.
+- Module mock: replacing an imported module with a fake.
+- vi.mock: Vitest's function for module mocking.
+- Hoisting: moving code to the top so it runs first.
+- Spy: a function that records its calls.
+- Fake timers: a pretend clock tests can move forward.
+
 ## Three tools
 
 | Tool | Use |

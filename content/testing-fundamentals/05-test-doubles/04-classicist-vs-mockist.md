@@ -8,6 +8,22 @@ objectives:
   - Describe a pragmatic blend
 ---
 
+## Explain it like I'm 10
+
+There are two schools of thought about unit tests. Classicists, also called the Detroit school, test a small group of real objects together and only fake slow or outside things. Mockists, the London school, test one object at a time and replace all its helpers with mocks.
+
+It is like testing a bicycle. A classicist tests the pedals, chain and wheel together and checks the bike moves. A mockist tests the pedals alone, checking they pulled on a pretend chain the right way. Both find bugs, but in different ways.
+
+Tiny example: an order takes items from the inventory. You split the inventory's take method into check and then decrement. The classicist test still passes, because the stock still ends at the right number. The mockist test, which expected a call to take, breaks, even though the behaviour is fine. But when the inventory itself has a bug, mockist tests point straight at it, while classicist failures spread.
+
+Words to know:
+- Classicist or Detroit school: uses real collaborators where practical.
+- Mockist or London school: isolates each object with mocks.
+- Unit: the piece under test, defined differently by each school.
+- Collaborator: another object the tested one uses.
+- Isolation: separating the tested code from others.
+- Blend: using each style where it fits best.
+
 ## Two definitions of isolation
 
 | | Classicist (Detroit, Chicago) | Mockist (London) |

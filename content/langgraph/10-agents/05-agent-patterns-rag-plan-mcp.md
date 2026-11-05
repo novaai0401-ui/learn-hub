@@ -8,6 +8,21 @@ objectives:
   - Load MCP tools into an agent and know the production risks
 ---
 
+## Explain it like I'm 10
+
+Some agent designs come up again and again. Agentic RAG looks things up, checks if the results are good, and searches again if not. Plan-and-execute writes a plan first, then does each step. MCP is a standard way to plug outside tools in. Deep Agents is a ready harness for long, many-step jobs.
+
+Think of a school project. RAG: go to the library, check if the books help, try a better search if not. Plan-and-execute: write a to-do list, then tick items off. MCP: a universal plug so any gadget fits your socket. Deep Agents: a full study kit with a planner and a notebook.
+
+Example: "how do I get my money back" finds nothing useful. The agent rewrites it to "refunds processed", searches again, finds the refunds page, then answers. If 2 tries still find nothing, it says "I am not sure" instead of looping.
+
+Words to know:
+- **RAG**: retrieval-augmented generation, looking up documents to help answer.
+- **Grade**: judging whether retrieved documents are relevant.
+- **Plan-and-execute**: make a step list first, then run each step.
+- **MCP**: Model Context Protocol, a standard for offering tools to AI apps.
+- **Deep Agents**: a LangChain harness with planning, files and sub-agents built in.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

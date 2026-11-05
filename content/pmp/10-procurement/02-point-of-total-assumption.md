@@ -7,6 +7,21 @@ objectives:
   - Explain seller profit around PTA
 ---
 
+## Explain it like I'm 10
+
+In a fixed-price-incentive contract, there is a point where cost overruns stop being shared and the seller pays every extra dollar. This is called the point of total assumption, or PTA.
+
+Think of sharing pizza costs with a friend. You split extra costs, until a limit. Beyond it, your friend pays all extra.
+
+Tiny example: target cost 100, target price 110, ceiling 120, buyer share 70%. PTA is ceiling minus target price, divided by buyer share, plus target cost. That is 10 divided by 0.7, about 14.3, plus 100, giving about 114.3. Above that cost, the seller pays it all.
+
+Words to know:
+- **FPIF**: fixed price incentive fee contract.
+- **Target cost and target price**: expected cost, and cost plus target profit.
+- **Ceiling price**: the most the buyer will pay.
+- **Share ratio**: how overruns or savings are split between buyer and seller.
+- **Point of total assumption**: the cost where the seller absorbs all overruns.
+
 ## Where it comes from
 
 An FPIF contract has a target cost, target fee, share ratio and ceiling price. Up to some cost, overruns are shared. Past that, the ceiling binds and every extra unit is the seller's. That cost is the **point of total assumption**.

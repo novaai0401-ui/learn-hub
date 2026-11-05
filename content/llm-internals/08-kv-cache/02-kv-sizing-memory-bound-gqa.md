@@ -8,6 +8,27 @@ objectives:
   - Implement grouped-query attention and compute its cache saving
 ---
 
+## Explain it like I'm 10
+
+The KV cache can get huge: for big models and long chats it can take more memory than the model itself. This lesson shows how to work out its size, why generating text is slowed by memory rather than by maths, and how newer designs shrink the cache.
+
+Why memory is the bottleneck: for every single new token, the chip must read every weight from memory. Picture a super-fast chef who must walk to a far-away pantry for every ingredient of every dish. The chef's speed hardly matters; the walking does. Cooking for 32 people per trip is nearly as quick as for one, which is why serving many users together (batching) is so effective.
+
+Shrinking the cache:
+- **MQA**: all heads share one set of keys and values.
+- **GQA**: small groups of heads share, a middle ground.
+- **MLA**: store one small compressed summary per token and rebuild keys and values from it.
+
+Tiny example: a model whose cache uses 128 KB per token, serving 16 chats of 8,192 tokens, needs about 16 GB just for the cache.
+
+Words to know:
+- **HBM / memory bandwidth**: the chip's main memory, and how fast it can be read.
+- **Arithmetic intensity**: maths operations done per byte read.
+- **Memory-bound / compute-bound**: limited by reading data versus by doing maths.
+- **Roofline**: a picture showing which limit applies at a given intensity.
+- **Latent**: a small compressed set of numbers standing for something bigger.
+- **Weight absorption**: merging two weight grids so the full keys never need rebuilding.
+
 ## The sizing formula
 
 ```text

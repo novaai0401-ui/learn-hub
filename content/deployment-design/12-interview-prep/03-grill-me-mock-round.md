@@ -7,6 +7,21 @@ objectives:
   - Spot the trap in each challenge
 ---
 
+## Explain it like I'm 10
+
+This lesson is a mock interview. One deployment scenario is pushed through a series of harder and harder follow-up questions, the way a strict senior interviewer would.
+
+Think of a chess coach who keeps changing the board. "You moved your knight. Now I take your bishop. Now your king is in check. What now?" Each answer must hold up against the next challenge.
+
+Tiny example: "How would you roll out a new payment service?" You say canary at 5 percent. Follow-up: "Which metrics?" Error rate, latency and payment success rate. "What if the canary only gets 200 requests an hour?" Then thresholds are noisy; extend the step or compare against a baseline with a statistical test. "And the database?" Expand-contract so both versions work together.
+
+Words to know:
+- **Mock round**: a practice interview.
+- **Follow-up**: a question testing the depth of your last answer.
+- **Trade-off**: a gain that costs something else.
+- **Baseline**: the old version used for comparison.
+- **Escape hatch**: a fast way out, like a kill switch flag or rollback.
+
 **Opening:** "You own a checkout API. How do you deploy a change that renames `amount` to `amount_cents`?"
 
 1. *Candidate:* expand/contract. **Grill:** "Which version writes what during the rollout?" New version writes both, reads old until backfill finishes.

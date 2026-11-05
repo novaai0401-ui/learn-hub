@@ -8,6 +8,21 @@ objectives:
   - Explain the TDZ and why typeof is not safe inside it
 ---
 
+## Explain it like I'm 10
+
+Before JavaScript runs your code, it reads it once to find every name you declare and sets up space for them. That is why some things can be used before the line where you wrote them. But let and const are set up in a locked state, so touching them too early is an error.
+
+Imagine a teacher who reads the class list before the lesson. Function names get a seat and their full homework ready. var names get a seat with an empty desk. let and const names get a seat with a "do not touch yet" sign until their line is reached.
+
+Example: calling sayHi() on line 1 works if sayHi is a function declaration further down. Reading score on line 1 when "let score = 5" is on line 3 throws an error.
+
+**Words to know**
+- **Hoisting**: the effect of names being set up before the code runs, so they seem to move to the top.
+- **Creation phase**: the first pass where the engine registers all declarations.
+- **Execution phase**: the second pass where lines actually run in order.
+- **TDZ (temporal dead zone)**: the time between entering a block and reaching a let or const line, when the name exists but cannot be used.
+- **Function expression**: a function stored in a variable; only the variable is hoisted, not the function.
+
 ## Hoisting is a consequence, not a feature
 
 Before a scope executes, the engine **scans it for declarations** and registers them in the environment record. Then execution begins. "Hoisting" is just the visible effect of that two-phase model:

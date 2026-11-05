@@ -8,6 +8,23 @@ objectives:
   - Explain the skip-list + hash-table implementation and tie-breaking rules
 ---
 
+## Explain it like I'm 10
+
+A sorted set is like a set where every member also carries a score, and Redis keeps them in order by score. It is the classic way to build a game leaderboard.
+
+Think of a class sticker chart that rearranges itself. Whenever someone earns stars, their name slides to the right place automatically, so the top of the chart is always the leader.
+
+Tiny example: ZADD board 50 Ana 80 Bo 65 Cy. ZRANGE board 0 -1 REV gives Bo, Cy, Ana. ZINCRBY board 20 Ana makes Ana 70, so she moves above Cy. ZREVRANK board Bo says 0, meaning first place. ZREM removes a player.
+
+**Words to know**
+- **Sorted set (zset)**: unique members, each with a number score, kept in order.
+- **Score**: the number used to sort, a floating-point value.
+- **ZADD**: add members with scores.
+- **ZINCRBY**: add to a member's score.
+- **ZRANK / ZREVRANK**: position from lowest or from highest, starting at 0.
+- **ZRANGE ... REV**: list members, highest first.
+- **O(log N)**: the time grows very slowly as the set grows, so even big boards are fast.
+
 ## The structure
 
 A sorted set (zset) maps each unique **member** to a **score** (a double). Members are kept ordered

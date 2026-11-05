@@ -8,6 +8,23 @@ objectives:
   - Know the track layout and prerequisites
 ---
 
+## Explain it like I'm 10
+
+There are several popular Python web frameworks. Interviewers like to ask how FastAPI compares with Flask and Django REST Framework, and when you would pick each one.
+
+Think of three kinds of kitchen. Flask is a small kitchen with basic tools: you add what you need. Django REST Framework is a huge restaurant kitchen that comes with everything, including the dining room, the menu and staff rules. FastAPI is a modern kitchen where labels on every jar check ingredients automatically and the recipe book writes itself.
+
+Tiny example: the same "create a user with an email" endpoint. In Flask you read the JSON and check for the email yourself. In DRF you write a serializer and a view class. In FastAPI a small model with `email: str` does the checking, a missing email gets a 422 error automatically, and the docs appear for free.
+
+**Words to know**
+- **Framework**: a toolkit that gives your program its structure.
+- **Flask**: a small, flexible Python web framework.
+- **Django**: a large framework with an ORM, admin pages and more.
+- **DRF**: Django REST Framework, Django's add-on for APIs.
+- **Serializer**: code that turns objects into JSON and checks input.
+- **Async support**: the ability to handle waiting without blocking.
+- **Batteries included**: comes with most features built in.
+
 ## The comparison interviewers want
 
 | | FastAPI | Flask | Django REST Framework |

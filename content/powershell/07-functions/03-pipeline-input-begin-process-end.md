@@ -8,6 +8,24 @@ objectives:
   - Support both pipeline and -Parameter array input correctly
 ---
 
+## Explain it like I'm 10
+
+A function can accept items from the pipeline, handling each one as it arrives. It does this with three blocks: begin runs once at the start, process runs for every item, and end runs once at the finish.
+
+Think of a teacher marking a stack of tests. Begin: get the red pen. Process: mark each test as it is handed over. End: write the class average on the board. Being handed tests one by one is different from being handed the whole stack in one go, and a good function handles both.
+
+Tiny example: function Double { param([Parameter(ValueFromPipeline)]$n) process { $n * 2 } }. 1,2,3 | Double prints 2, 4, 6. Without the process block, only the last item would be used.
+
+A filter is a shortcut for a function that only has a process block.
+
+Words to know:
+- **Pipeline input**: values arriving through |.
+- **ValueFromPipeline / ByPropertyName**: ways a parameter accepts pipeline items.
+- **begin / process / end**: blocks for setup, each item, and finishing.
+- **clean**: a PowerShell 7.3 block for cleanup that always runs.
+- **$input**: an enumerator of all pipeline input.
+- **filter**: a function that is all process block.
+
 ## The three blocks
 
 | Block | Runs | Typical use |

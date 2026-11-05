@@ -8,6 +8,20 @@ objectives:
   - Combine them to type config objects, lookups and derived unions
 ---
 
+## Explain it like I'm 10
+
+These three tools let types talk about other types and values. keyof gives the list of field names of a type. Indexed access gets the type of one field. typeof, in a type position, copies the type of an existing value.
+
+Think of a toy box with a label on each compartment. keyof reads all the labels. Indexed access asks "what kind of toy goes in the 'cars' compartment?". typeof looks at a real box and makes a matching empty label set.
+
+Example: type User = { name: string; age: number }. keyof User is "name" | "age". User["age"] is number. If const settings = { dark: true }, then typeof settings is { dark: boolean }.
+
+**Words to know**
+- **keyof**: the union of a type's property names.
+- **Indexed access type (T[K])**: the type of property K in T.
+- **typeof (type position)**: the type of a value, used in a type.
+- **Utility type**: a reusable type built from these tools, like Pick.
+
 ## `keyof` – the union of property names
 
 ```typescript run

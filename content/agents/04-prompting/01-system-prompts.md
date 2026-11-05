@@ -8,6 +8,24 @@ objectives:
   - Avoid the common failure modes (vague, over-specified, contradictory)
 ---
 
+## Explain it like I'm 10
+
+A system prompt is the set of standing instructions given to the model before the user says anything. For an agent it must explain the job, the tools, the rules, and when to stop, because the model will act on its own for many steps.
+
+It is like the note you leave a babysitter. It says who they are looking after, what they may and may not do, who to phone, and when bedtime is. A note that only says "be good" is too vague; a note with a hundred tiny rules is too much to follow. Aim for the right level.
+
+Tiny example: "You are a support agent for Acme. Call get_account first. Refunds over 100 dollars need request_approval. If two searches fail, explain what you tried and escalate. Finish by calling final_answer."
+
+Where the picture stops working: a babysitter usually obeys the note, but a model only usually does. A rule that must never be broken, like the 100 dollar limit, also has to be checked by your code.
+
+Words to know:
+- System prompt: instructions the model reads first, before the conversation.
+- Role: who the model is meant to be in this job.
+- Constraint: a rule about what must not happen.
+- Altitude: how detailed the instructions are, from too vague to too fussy.
+- Linter: a small program that checks text for missing or bad parts.
+- Stopping rule: a line that says when the agent's work is done.
+
 ## What a chat prompt lacks
 
 A chatbot prompt sets tone. An **agent** prompt is an operating manual for an autonomous loop. It must

@@ -8,6 +8,22 @@ objectives:
   - Defend trade-offs under follow-up questions
 ---
 
+## Explain it like I'm 10
+
+This lesson answers a big design question: "Set up Git, code review and CI/CD for a team of 40 engineers." It shows how to think out loud, choose trade-offs and write the actual configuration.
+
+Think of planning a school sports day for 400 children. You first ask questions (How many fields? Any rain plan?). Then you pick a schedule, assign referees, set rules for who can enter the track, and plan what happens if one event runs late. A design interview follows the same steps.
+
+Tiny example: you choose trunk-based development with short branches, a ruleset on main requiring one review, CODEOWNERS and passing checks, a merge queue, CI that only tests the parts that changed, and a pipeline that builds one artifact and promotes it from staging to production. Then you simulate: if the test job fails, the deploy job never runs.
+
+Words to know:
+- **Clarifying questions**: questions asked before designing, about size and constraints.
+- **Ruleset**: GitHub rules protecting a branch.
+- **Affected-only CI**: testing only the projects a change touches.
+- **Build once, promote**: deploy the same built artifact through every environment.
+- **Merge queue**: a queue that tests PRs together before merging.
+- **Rollout metrics**: numbers like deploy frequency and failure rate used to judge the process.
+
 ## The prompt
 
 "You lead a 40-engineer team (5 squads) building a web product (React/Next.js front end, Node services) in a

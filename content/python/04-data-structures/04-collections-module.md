@@ -8,6 +8,23 @@ objectives:
   - Define lightweight records with namedtuple
 ---
 
+## Explain it like I'm 10
+
+The collections module is a toolbox of containers that do common jobs better than plain lists and dicts: counting, grouping, queues, named records, ordered caches and layered settings.
+
+Picture a classroom shelf. A tally counter clicks for each thing it sees (Counter). A sorting tray grows a new slot when needed (defaultdict). A tube of tennis balls opens at both ends (deque). A form has labelled boxes (namedtuple). A queue where whoever was used last moves to the back (OrderedDict). A stack of see-through sheets read top sheet first (ChainMap).
+
+Tiny example: "mississippi" counts i 4, s 4, p 2, m 1. Grouping fruit by first letter puts apple and avocado under a. A deque with room for 3 that receives 0 to 5 keeps only 3, 4, 5.
+
+Words to know:
+- **Counter**: counts things; missing ones count as 0.
+- **defaultdict**: makes a starting value for missing keys.
+- **deque / maxlen**: a double-ended queue / its size limit.
+- **namedtuple**: a tuple whose positions have names.
+- **OrderedDict**: a dict with order tools like move_to_end.
+- **LRU cache**: drops the least recently used item when full.
+- **ChainMap**: searches several dicts as if they were one.
+
 ## Counter: a multiset
 
 ```python run

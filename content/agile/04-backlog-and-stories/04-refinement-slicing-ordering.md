@@ -8,6 +8,21 @@ objectives:
   - Order items using cost of delay
 ---
 
+## Explain it like I'm 10
+
+Refinement is the ongoing work of adding detail, estimates and order to backlog items. Slicing means cutting big items into thin pieces that still deliver value. Ordering decides what comes first, often by looking at value and how costly it is to wait.
+
+Think of a pizza. You slice it so everyone gets a full slice with crust, cheese and topping, not one person getting only crust. Good slices cut through every layer.
+
+Tiny example: job A is worth 10 a week and takes 1 week; job B is worth 4 a week and takes 2 weeks. Doing A first keeps the total cost of waiting lower.
+
+Words to know:
+- **Refinement**: clarifying and splitting upcoming backlog items.
+- **Vertical slice**: a small piece of a feature that goes through all layers and works end to end.
+- **Cost of delay**: value lost each week a thing is not delivered.
+- **WSJF**: "weighted shortest job first", cost of delay divided by duration.
+- **Ordering**: the Product Owner's sequence of the backlog.
+
 ## Refinement
 
 Breaking down items and adding detail. It is an ongoing activity, not a Scrum event. The older Guide's "no more than 10% of capacity" is gone from 2020, though many teams keep it as a rule of thumb. The backlog should be **DEEP**: Detailed appropriately, Estimated, Emergent, Prioritized.

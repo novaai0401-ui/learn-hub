@@ -9,6 +9,24 @@ objectives:
   - Explain KEDA ScaledObjects and scale-to-zero
 ---
 
+## Explain it like I'm 10
+
+The HPA can be tuned so it does not scale up and down too nervously. It can also scale on metrics other than CPU, such as queue length. KEDA extends this to event sources and can even scale an app down to zero.
+
+Think of a lifeguard team at a pool. When a crowd arrives, more lifeguards come quickly. But when the crowd thins, the manager waits 5 minutes before sending anyone home, in case it was just a short gap. That waiting time is a stabilization window. Without it, lifeguards would be called and sent home again and again (flapping).
+
+Tiny example: scaleDown stabilizationWindowSeconds 300 and a policy "remove at most 10 percent per minute". scaleUp allows doubling every 15 seconds. A Prometheus adapter exposes "requests per second" for the HPA. KEDA watches a Kafka topic's lag and scales a consumer from 0 to 8 Pods when messages appear, and back to 0 when idle.
+
+Words to know:
+- **behavior**: the HPA section configuring scaling speed.
+- **Stabilization window**: how long to look back before scaling, to avoid flapping.
+- **Scaling policy**: limits like "at most N Pods or P percent per period".
+- **Flapping**: scaling up and down repeatedly.
+- **Custom / external metrics**: metrics from inside / outside the cluster.
+- **Metrics adapter**: exposes Prometheus metrics to the HPA.
+- **KEDA**: Kubernetes Event-Driven Autoscaling.
+- **Scale to zero**: running no Pods when there is no work.
+
 ## Behavior
 
 ```yaml

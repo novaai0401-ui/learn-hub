@@ -8,6 +8,24 @@ objectives:
   - Apply 2D DP to grid path counting and minimum path sum
 ---
 
+## Explain it like I'm 10
+
+The knapsack problem asks: with a bag that holds limited weight, which items should you pack to get the most value? Grid DP counts or scores paths across a grid.
+
+**Picture it:** packing a school bag that holds 5 kilograms. Each item has a weight and a "how useful" score. For each item you decide: take it or leave it, and you remember the best score for every bag size so far.
+
+**Tiny example:** items weight 1 value 1, weight 3 value 4, weight 4 value 5; bag 4. Best is the weight-1 plus weight-3 items, value 5, tied with the single weight-4 item. On a 3 by 3 grid moving only right or down, there are 6 paths from corner to corner; each square's count is the square above plus the square to the left.
+
+When squeezing the table to one row for 0/1 knapsack, loop capacity from high to low, so each item is used at most once.
+
+**Words to know:**
+- **0/1 knapsack**: each item taken once or not at all.
+- **Unbounded knapsack**: items may be taken many times.
+- **Capacity**: the bag's weight limit.
+- **Partition equal subset sum**: can the numbers be split into two halves with equal sums.
+- **Grid DP**: filling a table that matches the grid.
+- **Obstacle**: a blocked square with zero paths through it.
+
 ## 0/1 knapsack
 
 There are n items with weight wᵢ and value vᵢ, and a capacity W. Each item is used at most once. Maximise the value.

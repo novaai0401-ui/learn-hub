@@ -8,6 +8,21 @@ objectives:
   - Give a balanced view of TDD
 ---
 
+## Explain it like I'm 10
+
+Test-driven development, or TDD, means writing a failing test first, then the smallest code to make it pass, then tidying up. Repeating this small loop grows working code with tests already in place.
+
+Think of a treasure hunt where you write the next clue before hiding the treasure. You know exactly what "found it" looks like before you start digging.
+
+Tiny example: write a test that `fizzbuzz(3)` gives "Fizz". It fails. Add just enough code to return "Fizz" for 3. Next test: 5 gives "Buzz". Little by little the full rule appears.
+
+Words to know:
+- **Red, green, refactor**: failing test, passing code, then clean up.
+- **Kata**: a small practice problem done again and again to build skill.
+- **Classicist (Detroit) style**: test real objects working together.
+- **Mockist (London) style**: test one object with fakes for its partners.
+- **Limits**: TDD helps less for exploring unknown problems or tuning visual design.
+
 ## The loop
 
 1. **Red**: write a small failing test, and see it fail.

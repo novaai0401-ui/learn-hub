@@ -8,6 +8,23 @@ objectives:
   - Compute p75 per segment and spot regressions hidden by aggregates
 ---
 
+## Explain it like I'm 10
+
+There are two ways to measure speed. Lab tests run a page on a controlled machine. Real-user monitoring, or RUM, measures what actual visitors experience. You need both.
+
+**Picture it:** testing a bike. In a lab, you ride on a treadmill with the same settings every time, so you can compare changes fairly. On the road, real riders face hills, wind and traffic. The lab tells you why; the road tells you what people really feel.
+
+**Tiny example:** Lighthouse gives a page a great score on its test machine, but real Chrome users' data says LCP is poor, because real phones and networks are slower. After a release, the p75 for all visits even gets a little better, because most visits are on desktop. Splitting by device shows mobile users actually got much slower. That is why you always split the data.
+
+**Words to know:**
+- **Lab data**: measurements in a controlled environment.
+- **Field data / RUM**: measurements from real users.
+- **Lighthouse / WebPageTest**: popular lab tools.
+- **CrUX**: Chrome User Experience Report, Google's public field data.
+- **Attribution**: details on what caused a slow metric, like which element.
+- **Percentile**: the value a given share of visits are at or below.
+- **Segmentation**: splitting data by device, region, page and so on.
+
 ## Two kinds of data
 
 | | Lab (synthetic) | Field (RUM) |

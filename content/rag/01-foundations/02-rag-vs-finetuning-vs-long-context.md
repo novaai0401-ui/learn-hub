@@ -8,6 +8,23 @@ objectives:
   - Explain why long context does not make retrieval obsolete
 ---
 
+## Explain it like I'm 10
+
+There are three ways to help a chatbot answer about your stuff. You can let it look things up (RAG), you can train it some more (fine-tuning), or you can paste everything into the question every time (long context). Each is good at different jobs, and choosing well saves a lot of money.
+
+Imagine a new helper at a library. Giving them a catalogue so they can find the right book is RAG. Sending them on a course so they speak politely and use library words is fine-tuning: it changes how they talk, not which facts they can reliably recall. Making them read every book before each question is long context: fine for a tiny shelf, slow and costly for a big library.
+
+Tiny example: a handbook is 400,000 tokens. Pasting it all costs about 400,000 tokens per question. Looking up 5 short pieces costs maybe 2,000 tokens. Over 1,000 questions, that gap is huge.
+
+Words to know:
+- **Token**: a small piece of a word; models count and charge by tokens.
+- **Fine-tuning**: training an existing model a bit more on your own examples.
+- **Context window**: the most text a model can read in one go.
+- **Prompt caching**: the provider remembers a repeated beginning of your prompt so later calls cost less.
+- **TTL (time to live)**: how long that remembered part is kept before it expires.
+- **RAFT**: fine-tuning a model specifically to answer well from looked-up passages.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

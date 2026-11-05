@@ -8,6 +8,23 @@ objectives:
   - Test zoom, reflow and text spacing
 ---
 
+## Explain it like I'm 10
+
+Inclusive design means designing for the full range of people, not just meeting a checklist. Needs can be permanent, like having one arm, temporary, like a broken arm, or situational, like holding a baby. Users can also set preferences, like less motion or bigger text, and your site should respect them.
+
+It is like making a playground. A ramp helps a child in a wheelchair, a child with a broken leg, and a parent with a pram. And if a child says the spinning ride makes them dizzy, you give them a calm swing instead.
+
+Tiny example: a user turns on "reduce motion" in their phone settings. The prefers-reduced-motion media query sees this, and your page swaps big sliding animations for simple fades. Zooming to 200 percent must not cut off text.
+
+Words to know:
+- Inclusive design: designing for a wide range of people and situations.
+- Permanent, temporary, situational: kinds of needs.
+- Cognitive accessibility: making content easy to understand and remember.
+- Media query: CSS that reacts to device or user settings.
+- prefers-reduced-motion: a setting for less animation.
+- prefers-color-scheme: a setting for light or dark mode.
+- Zoom and reflow: content still working when enlarged.
+
 ## Beyond compliance
 
 Microsoft's Inclusive Design **persona spectrum**: one arm is permanent, a broken arm temporary, holding a baby situational. Design for the constraint and more people benefit, so captions help in a noisy train.

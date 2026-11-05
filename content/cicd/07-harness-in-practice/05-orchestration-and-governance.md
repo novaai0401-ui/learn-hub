@@ -9,6 +9,22 @@ objectives:
   - Write and place OPA policies on pipelines with the right event and severity
 ---
 
+## Explain it like I'm 10
+
+When many pipelines run in a big company, they need coordination and rules. This lesson covers chaining pipelines, making them wait for each other, stopping two from changing the same thing at once, following formal change approval, and automatic policy checks.
+
+Think of a busy railway. Trains connect at stations (chaining). Two trains wait at a meeting point until both arrive (barrier). Only one train may use a single-track bridge at a time; others queue (resource constraint). The railway office must stamp each new timetable (change management), and an inspector checks every train follows the safety rules (policy).
+
+Tiny example: pipelines A and B both deploy to "prod-eu". A resource constraint makes B wait until A is done. Before deploying, a ServiceNow change ticket is created and must be approved. An OPA policy denies any pipeline that deploys to prod without an approval stage.
+
+Words to know:
+- **Pipeline chaining**: one pipeline running another as a stage.
+- **Barrier**: a sync point stages wait at together.
+- **Resource constraint**: only one deployment to the same infrastructure at a time.
+- **Queue step**: an explicit queue for a named resource.
+- **Change management**: formal approval of production changes.
+- **OPA / Rego**: Open Policy Agent and its policy language.
+
 ## Pipeline chaining
 
 A **Pipeline stage** (`type: Pipeline`) runs another pipeline as one stage of a parent pipeline. Teams use it to compose a CI pipeline owned by the app team with a deploy pipeline owned by the platform team.

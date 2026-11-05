@@ -8,6 +8,20 @@ objectives:
   - Spot the trap in each question
 ---
 
+## Explain it like I'm 10
+
+This lesson is quick-fire practice: forty short REST questions with crisp one-line answers, grouped by topic, plus small code cells where you predict the output of tools built earlier in the track.
+
+Think of times-table practice. You do not explain multiplication every time; you just answer "7 times 8? 56!" quickly. That speed frees your mind for the harder questions later in the interview.
+
+Tiny example: "Is DELETE idempotent?" Yes. "What does 304 mean?" Not modified, use your cached copy. "What header carries a rate-limit wait?" Retry-After. A predict-the-output cell runs the merge patch function from earlier and asks what {"tags":["a","b"]} becomes after the patch {"tags":["c"]} (the whole list is replaced).
+
+Words to know:
+- **Rapid fire**: short questions with fast, one-line answers.
+- **Predict the output**: guessing what a piece of code prints before running it.
+- **Crisp answer**: short, exact and correct.
+- **From-scratch pieces**: small tools built earlier in this track, such as parsers and limiters.
+
 Cover the answer column and go fast.
 
 ## HTTP

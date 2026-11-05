@@ -8,6 +8,21 @@ objectives:
   - Choose between RTK Query, TanStack Query, Zustand, Jotai and Context for a given app
 ---
 
+## Explain it like I'm 10
+
+Data from a server is different from data the app owns. Server data can go out of date, needs loading and error states, and is often shared. Tools like RTK Query and React Query fetch it, cache it, and refetch it when needed. For app-owned state there are lighter tools like Zustand and Jotai, or plain React state.
+
+Think of a library versus your own notebook. Library books (server data) belong elsewhere, might be updated, and you borrow copies. Your notebook (client data) is yours to scribble in.
+
+Example: two components both call useGetPostsQuery(). RTK Query sends one request and shares the cached list. When the addPost mutation finishes, it invalidates the "Post LIST" tag, so the list is fetched again for anyone still showing it.
+
+**Words to know**
+- **Server state**: data owned by a server, cached on the client.
+- **Client state**: data owned by the app, like a modal being open.
+- **Cache**: stored results reused instead of refetching.
+- **Tag invalidation**: marking cached data as stale by label so it refetches.
+- **Zustand / Jotai**: small state libraries using stores and atoms.
+
 ## Classify state first
 
 | Kind | Examples | Best home |

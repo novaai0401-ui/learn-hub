@@ -9,6 +9,24 @@ objectives:
   - Enforce boundaries between packages with tags and lint rules
 ---
 
+## Explain it like I'm 10
+
+A monorepo keeps many projects in one repository. Tools like Nx and Turborepo work out which tasks depend on which, skip work they have already done, and only build what a change affects.
+
+**Picture it:** a school's homework system. Maths homework must be done before the physics homework that uses it. If you already did the maths and nothing in it changed, you show the saved answer instead of redoing it. And if only the art project changed, nobody re-checks the maths at all.
+
+**Tiny example:** packages `ui`, `utils` and `web`, where `web` uses both. Changing only `utils` means rebuilding `utils` and `web`, not `ui`. If a teammate already built `utils` with the same inputs, a remote cache hands you their result in seconds.
+
+**Words to know:**
+- **Monorepo**: one repository holding many projects.
+- **Workspace**: a package manager feature linking local packages together.
+- **Project graph**: which packages depend on which.
+- **Task graph**: which tasks must run before which.
+- **Computation cache**: saved task outputs keyed by a hash of inputs.
+- **Remote cache**: a shared cache for the whole team and CI.
+- **Affected**: projects touched by a change.
+- **Module boundaries**: rules about which packages may import which.
+
 ## Why a monorepo
 
 | | Monorepo | Polyrepo |

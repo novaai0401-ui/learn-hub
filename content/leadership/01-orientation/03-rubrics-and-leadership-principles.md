@@ -8,6 +8,23 @@ objectives:
   - Explain what "strong hire" evidence looks like versus "lean no hire"
 ---
 
+## Explain it like I'm 10
+
+Interviewers do not score your answers by gut feeling alone. They use a rubric, a written list of what good looks like. Knowing common rubric points helps you tell stories that tick the boxes.
+
+**Picture it:** a school talent show where judges have a score sheet: confidence, skill, originality, teamwork. A brilliant act that ignores two of those rows still scores lower than a good act that covers all four.
+
+**Tiny example:** a story about fixing a bug might show "ownership" and "dive deep" but not "earn trust". Adding one sentence about how you kept your manager informed could cover a third row.
+
+Amazon publishes 16 Leadership Principles, such as Customer Obsession and Ownership. Even if you are not interviewing at Amazon, they make a handy checklist of qualities most companies look for.
+
+**Words to know:**
+- **Rubric**: a written scoring guide with levels for each skill.
+- **Dimension**: one row of the rubric, like communication or impact.
+- **Leadership Principles**: Amazon's 16 named values used in its interviews.
+- **Bar raiser**: an Amazon interviewer whose job is to keep hiring standards high.
+- **Coverage**: how many rubric points your set of stories touches.
+
 ## What a rubric looks like
 
 Behavioral rounds are increasingly **structured**: the interviewer has a list of questions and a rubric with anchored levels per dimension. A typical row:

@@ -8,6 +8,24 @@ objectives:
   - Shut a pool down correctly and handle interruption
 ---
 
+## Explain it like I'm 10
+
+A thread is one line of work inside a program; several threads let a program do several jobs at once. Making a new thread for every small job is wasteful, so Java offers thread pools: a fixed team of workers taking jobs from a waiting list.
+
+Think of a restaurant kitchen. Hiring a new cook per order would be silly. Instead three cooks share an order rail. Each order you pin up gives you a ticket stub (a Future) to collect the dish later, or to learn it got burnt.
+
+Example: five orders ask for the squares of 1 to 5. Three cooks share the work, and the collected dishes add up to 55.
+
+At closing time you say "no new orders, finish what is pinned up" (shutdown). Asking a cook to stop is polite, not forced: you tap them on the shoulder (interrupt) and they stop at a sensible moment. And a waiting list with no size limit can, on a busy night, grow until the kitchen runs out of room.
+
+Words to know:
+- **Thread**: one independent path of work in a program.
+- **Runnable / Callable**: a job with no result / a job that returns one.
+- **ExecutorService (thread pool)**: reusable worker threads plus a job queue.
+- **Future**: a ticket for a result that may not be ready yet.
+- **join**: wait for a thread to finish.
+- **Interrupt**: a polite request for a thread to stop.
+
 ## Threads
 
 A `Thread` runs a `Runnable`. `start()` creates a new OS thread and calls `run()` on it; calling

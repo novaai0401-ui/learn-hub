@@ -8,6 +8,21 @@ objectives:
   - Propose concrete, compatible fixes
 ---
 
+## Explain it like I'm 10
+
+Reviewing an API means reading its design and pointing out problems, from serious ones like security holes to small ones like inconsistent names. This lesson gives you a deliberately bad API to review, a model review, the fixed design, and an automatic reviewer to finish.
+
+Think of marking a classmate's essay. Some mistakes are big, like copying someone else's work. Some are medium, like a paragraph in the wrong order. Some are small, like a spelling slip. A good marker groups them so the big ones are fixed first.
+
+Tiny example: the bad API uses GET /api/order/delete?id=42 (an unsafe action behind a safe method), returns 200 with {"success": false} (wrong status), and lets clients send "total": 0 when updating an order (mass assignment: the price must be computed by the server). Fixes: a proper DELETE or a cancellation resource, real 4xx codes with Problem Details, and an input schema that does not accept total.
+
+Words to know:
+- **API review**: checking a design against good practice.
+- **Severity**: how serious a problem is, such as critical, major or minor.
+- **Model review**: an example answer showing what a strong review covers.
+- **Automated reviewer**: code that checks a design for known problems.
+- **Mass assignment**: letting clients set fields they should not control.
+
 ## The API under review
 
 Give yourself ten minutes. Write down every problem before reading the review.

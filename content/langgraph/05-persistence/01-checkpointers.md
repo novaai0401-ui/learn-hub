@@ -8,6 +8,23 @@ objectives:
   - Choose and configure a production saver
 ---
 
+## Explain it like I'm 10
+
+A checkpointer saves the state after every round of the graph. That is what lets a graph pause, resume, remember a conversation, or recover after a crash.
+
+Think of save points in a video game. After each level, the game writes your progress to the memory card. If the power cuts out, you load the last save instead of starting over.
+
+Example: a two-step graph saves 4 times: the raw input, the input applied, after step 1, and after step 2. You can ask for the latest one and see the values plus which step would run next (nothing, once it has finished).
+
+Where the picture stops working: saves hold real user data, and if you switch on the pickle fallback, loading a save could run code, so protect and trust your saves.
+
+Words to know:
+- **Persistence**: keeping data after the program stops.
+- **Checkpointer**: the component that writes and reads saves.
+- **Checkpoint**: one saved state.
+- **StateSnapshot**: a view of a checkpoint: values, the next nodes, config and metadata.
+- **Serializer**: code that turns state into bytes and back.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

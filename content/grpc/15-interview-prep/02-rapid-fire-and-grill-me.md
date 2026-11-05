@@ -8,6 +8,20 @@ objectives:
   - Spot the subtle wrong answers interviewers listen for
 ---
 
+## Explain it like I'm 10
+
+This lesson is two kinds of practice. Rapid fire: thirty quick questions with one-line answers. Grill me: a mock interview where each answer leads to a harder question, from tiny wire details to large-scale load balancing.
+
+Think of sports training. Rapid fire is quick passing drills. The grill is a coach who keeps adding a defender each time you get past one, until you find your limit.
+
+Tiny example: rapid fire asks "What wire type is a string?" Answer: length-delimited, type 2. The grill might start at "How are integers encoded?", then go to "Why are negative int32 values 10 bytes?", then "What would you use instead?", then "How would you change an existing field safely?".
+
+Words to know:
+- **Rapid fire**: short questions with fast answers.
+- **Grill me**: a chain of escalating follow-up questions.
+- **Escalating**: each question going one level deeper.
+- **Varint to xDS**: the range from wire-level encoding to control-plane load balancing.
+
 ## Rapid fire
 
 ```python run

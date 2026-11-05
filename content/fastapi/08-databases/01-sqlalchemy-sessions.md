@@ -8,6 +8,24 @@ objectives:
   - Choose sync or async SQLAlchemy and avoid the usual async pitfalls
 ---
 
+## Explain it like I'm 10
+
+To talk to a database from FastAPI, you usually use SQLAlchemy. An engine knows how to connect and keeps a pool of connections. A session is a short work period for one request: load, change, then commit or roll back.
+
+Think of a library. The engine is the library building with its reading desks (the pool). A session is one visit: you borrow a desk, do your work, and leave. Each visitor gets their own visit; they do not share one.
+
+Tiny example: a get_session dependency creates a session, yields it to the endpoint, commits if all went well, rolls back on error, and closes it. With expire_on_commit=False, objects can still be read after commit without another trip to the database. A repository class keeps queries out of endpoints.
+
+**Words to know**
+- **SQLAlchemy**: Python's most popular database toolkit and ORM.
+- **Engine**: the object that knows how to connect and owns the pool.
+- **Connection pool**: reusable open connections.
+- **Session**: a unit of work tracking objects and transactions.
+- **Async session**: a session used with await.
+- **async_sessionmaker**: a factory that makes sessions with the same settings.
+- **expire_on_commit**: whether objects are reloaded after commit.
+- **Repository pattern**: a class that hides data access behind methods.
+
 ## Lifetimes
 
 | Object | Lifetime | Created |

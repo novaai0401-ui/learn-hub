@@ -8,6 +8,24 @@ objectives:
   - Reconcile internal records with external settlement files
 ---
 
+## Explain it like I'm 10
+
+This case study builds two systems. A distributed cache spreads fast in-memory storage across many machines. A payment system charges customers through an outside payment provider without ever charging twice or losing a payment.
+
+The cache is like many lockers along a school corridor, where a rule tells you which locker holds which item; if one locker breaks, its items move to the neighbour and must be refetched. The payment ledger is like a careful class treasurer's notebook: every coin that moves is written twice, once where it left and once where it went, and mistakes are fixed by adding new lines, never by rubbing out old ones.
+
+Tiny example: a 100 coin order is recorded as 100 owed by the customer, 97 owed to the shop and 3 kept as the platform fee. Both sides add up to 100.
+
+Words to know:
+- **Distributed cache**: an in-memory store split across many machines.
+- **Hash slot**: one of a fixed set of buckets keys are mapped to.
+- **Eviction**: removing entries when memory is full.
+- **PSP**: payment service provider, the outside company that moves the money.
+- **Double-entry ledger**: a record where every movement has equal debits and credits.
+- **Idempotency key**: a unique id so a retried charge is not applied twice.
+- **Reconciliation**: comparing your records with the provider's report to find mismatches.
+- **UNKNOWN state**: a payment whose result is unclear because the call timed out.
+
 ## Distributed cache
 
 **Requirements.** GET/SET/DEL with TTL, 10M ops/s, sub-ms p99 in-region, 50 TB of memory, tolerate node loss, eviction when full.

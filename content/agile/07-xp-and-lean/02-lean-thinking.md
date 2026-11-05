@@ -8,6 +8,21 @@ objectives:
   - Find a bottleneck in a value stream
 ---
 
+## Explain it like I'm 10
+
+Lean thinking is about delivering value while cutting out waste, things that use time but add no value for the customer. It came from Toyota and focuses on flow, learning, and improving step by step.
+
+Think of a school morning. Brushing teeth adds value. Searching 10 minutes for lost shoes is waste. Putting shoes by the door every night removes it.
+
+Tiny example: a value stream map shows a feature took 30 days, but only 3 days were real work. The rest was waiting for approval and handoffs. Fixing approvals saves more than coding faster.
+
+Words to know:
+- **Waste**: anything that does not add value, like waiting or rework.
+- **Value stream map (VSM)**: a picture of every step from idea to customer, with times.
+- **Kaizen**: continuous small improvement.
+- **Pull**: produce only what is needed when it is needed.
+- **Poppendiecks**: authors who translated lean ideas into software.
+
 ## Lean
 
 From the Toyota Production System. The Poppendiecks' seven principles: **eliminate waste, amplify learning, decide as late as possible, deliver as fast as possible, empower the team, build integrity in, see the whole.**

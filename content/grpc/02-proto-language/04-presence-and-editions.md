@@ -8,6 +8,25 @@ objectives:
   - Read an Editions file and map its features back to proto2 and proto3 behaviour
 ---
 
+## Explain it like I'm 10
+
+Presence is the question "was this field set, or is it just zero?". By default, proto3 cannot tell the difference for simple fields. This lesson shows how "optional" fixes that, and how the new Editions system replaces syntax versions with switchable features.
+
+Think of a quiz score box. If the box says 0, did the pupil score zero, or did nobody fill it in? With implicit presence, you cannot tell. With explicit presence, there is an extra tick box: "filled in: yes".
+
+Tiny example: int32 lives = 1; set to 0 is not sent, so the reader sees 0 and cannot know it was set. optional int32 lives = 1; set to 0 is sent, and the reader can check has_lives(), which is true.
+
+Editions, such as 2023 and 2024, let a file pick behaviours one by one, like "fields have explicit presence", rather than choosing proto2 or proto3 as a whole.
+
+Words to know:
+- **Presence**: whether a field was explicitly set.
+- **Implicit presence**: zero and unset look the same.
+- **Explicit presence**: the reader can tell zero from unset.
+- **optional (proto3)**: a keyword turning on explicit presence.
+- **has_ method**: generated code to check presence.
+- **Editions**: a newer way to version proto files using features.
+- **Feature**: one named behaviour setting within an edition.
+
 ## Presence
 
 | Field kind | Presence | Is a default value serialized? | `has_` method? |

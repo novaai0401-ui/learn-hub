@@ -8,6 +8,22 @@ objectives:
   - Use parsers for arguments
 ---
 
+## Explain it like I'm 10
+
+pytest-bdd lets you run Gherkin scenarios inside pytest, the popular Python test tool. Steps are Python functions marked with decorators, and pytest's fixtures share data between steps.
+
+It is like plugging a new game cartridge into a console you already own. You keep the familiar controls of pytest and add the ability to play Gherkin scenarios.
+
+Tiny example: a step "Given a cart with 2 items" is a function marked with a Given decorator. It sets target_fixture to "cart", so it returns the cart and later steps can ask for "cart" by name. A parser turns "2" into a number. An outline runs the same scenario for 1, 2 and 5 items.
+
+Words to know:
+- pytest: a widely used Python testing tool.
+- Decorator: a label above a function, written with an at sign, that changes how it is used.
+- Fixture: a pytest function that provides setup data to tests.
+- target_fixture: a setting that stores a step's return value as a named fixture.
+- Parser: a rule for turning step text into values.
+- Outline: a scenario template run for each row of examples.
+
 ## API
 
 ```python

@@ -8,6 +8,21 @@ objectives:
   - Decide between a prebuilt and a custom graph
 ---
 
+## Explain it like I'm 10
+
+You do not always need to build an agent by hand. LangGraph and LangChain ship ready-made pieces: an agent builder, a tool runner node, and a router that decides "tools again, or done?".
+
+Think of a LEGO kit versus loose bricks. The kit gives you a car that is quick to build and works well. Loose bricks let you build any shape, but take more effort.
+
+Example: give the prebuilt agent a model and 2 tools, and it loops on its own. A hidden user id like `u42` can be passed to a tool without the AI ever seeing or choosing it.
+
+Words to know:
+- **Prebuilt agent**: a ready-made ReAct agent you configure instead of wiring.
+- **ToolNode**: a node that runs the tool calls in the latest AI message.
+- **tools_condition**: a router that goes to tools if the AI asked for one, otherwise ends.
+- **Injected argument**: a tool input filled from state or runtime, hidden from the AI.
+- **Custom graph**: a hand-built graph for when the prebuilt does not fit.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

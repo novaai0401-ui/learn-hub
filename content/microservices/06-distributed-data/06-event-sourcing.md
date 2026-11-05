@@ -8,6 +8,23 @@ objectives:
   - Discuss versioning and erasure
 ---
 
+## Explain it like I'm 10
+
+Event sourcing stores every change as an event in an append-only list, instead of only storing the current state. The current state is worked out by replaying the events from the start.
+
+Think of a bank statement. Instead of just writing "balance: £30", it lists every deposit and withdrawal. Adding them up gives the balance, and you can see exactly how you got there. To save time, you can note "balance on 1 March: £20" and only add later lines.
+
+Tiny example: events Deposited 50, Withdrew 30, Deposited 10. Folding them gives a balance of 30. A snapshot at event 2 stores 20, so you only replay event 3. If two writers both expect to add event 4, only one succeeds; the other must reload and try again. When old events have an outdated shape, an upcaster converts them on read. Personal data needs care, because events are never edited.
+
+Words to know:
+- **Event sourcing**: storing state as a sequence of events.
+- **Event store**: the append-only list of events.
+- **Fold / replay**: applying events in order to compute state.
+- **Snapshot**: a saved state so replay can start later.
+- **Optimistic concurrency**: appending only if the expected version matches.
+- **Upcasting**: converting old event versions into the new shape.
+- **GDPR / crypto-shredding**: privacy law, and deleting a key to make stored personal data unreadable.
+
 ## Idea
 
 The log of events is the source of truth, and current state is a left fold. You get audit and time travel. You pay in schema evolution, unfamiliar queries, and hard deletion.

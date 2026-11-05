@@ -8,6 +8,23 @@ objectives:
   - Model problems as states with transitions (buy/sell/cooldown)
 ---
 
+## Explain it like I'm 10
+
+Interval DP solves a problem for every stretch of a sequence, small stretches first. State-machine DP tracks which "mode" you are in at each step, like holding a share or not.
+
+**Picture it:** interval DP: to find the best way to eat a row of sweets, you first solve every pair, then every three in a row, and build up to the whole row. State-machine DP: each day you are in one of a few moods, like "holding", "just sold, must rest", or "free", and each mood has rules for tomorrow.
+
+**Tiny example:** the longest palindrome in "babad" is "bab", found by expanding around each centre. Stock prices [1, 2, 3, 0, 2] with a one-day rest after selling: buy 1, sell 2, rest, buy 0, sell 2, total profit 3.
+
+**Words to know:**
+- **Interval DP**: DP over ranges i to j.
+- **Palindrome**: reads the same both ways.
+- **Expand around centre**: grow outward from each middle point.
+- **Burst balloons**: choose the order to pop balloons for maximum coins, solved by picking the last one popped in each range.
+- **Matrix-chain order**: choosing the best order to multiply matrices.
+- **State machine**: a set of states with allowed moves between them.
+- **Cooldown**: a forced rest day after selling.
+
 ## Interval DP
 
 The state is a range `[i, j]`, and the answer for a range is built from smaller ranges inside it. **Fill in increasing order of length**, or with i descending and j ascending, so the sub-ranges are ready when needed. Typical cost: O(n²) states × O(n) split points = **O(n³)**.

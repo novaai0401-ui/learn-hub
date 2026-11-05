@@ -8,6 +8,22 @@ objectives:
   - Locate where bundlers, CDNs and the browser each make the app fast or slow
 ---
 
+## Explain it like I'm 10
+
+This lesson follows front-end code on its whole journey, from the files a developer writes to pixels on a user's screen, and shows where each later topic fits.
+
+**Picture it:** making a cake for a shop. You write a recipe (source code), translate it into steps the kitchen understands (compile), mix everything into a few trays (bundle), deliver them to shops near customers (CDN), and finally the customer unboxes and eats it (the browser downloads, runs and draws the page). Every step can be slow or fast.
+
+**Tiny example:** a TypeScript file is turned into JavaScript, combined with others into a 200 KB bundle, compressed to about 60 KB, cached near the user, downloaded, parsed and run, and then the page paints. Shrinking any step makes the page appear sooner.
+
+**Words to know:**
+- **Source code**: what developers write, such as TypeScript and CSS.
+- **Compile / transpile**: convert code into a form browsers run.
+- **Bundle**: one or a few files combining many modules.
+- **CDN**: content delivery network, servers near users that serve files.
+- **Parse**: the browser reading code before running it.
+- **Paint**: drawing pixels on the screen.
+
 ## The pipeline
 
 ```text

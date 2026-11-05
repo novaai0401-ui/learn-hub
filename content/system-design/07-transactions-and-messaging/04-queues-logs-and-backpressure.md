@@ -8,6 +8,24 @@ objectives:
   - Apply backpressure, DLQs and consumer lag monitoring
 ---
 
+## Explain it like I'm 10
+
+Messaging lets one part of a system hand work or news to another without waiting. A queue hands out jobs and removes them when done; a log keeps a long record that many readers can read at their own pace. Backpressure is what you do when work arrives faster than it can be handled.
+
+A queue is like a pile of homework handed out to helpers: once someone finishes a sheet, it is gone. A log is like a class diary: entries stay, and each reader keeps a bookmark, so a new student can read from page one. Backpressure is the teacher saying "slow down, I'm still marking" instead of letting the pile grow forever.
+
+Tiny example: a reader handles message 2 but crashes before moving its bookmark. On restart it reads message 2 again, so it must notice "already done" and skip it.
+
+Words to know:
+- **Message queue**: hands each message to one consumer, then deletes it.
+- **Log**: an append-only list of messages kept for a time, read by offset.
+- **Offset**: a reader's bookmark position in a log.
+- **Partition**: one ordered lane of a log; order is only kept within a lane.
+- **At-most-once / at-least-once / exactly-once**: may lose / may duplicate / neither.
+- **Dead-letter queue**: where messages that keep failing are parked for a human.
+- **Backpressure**: pushing back on producers when consumers cannot keep up.
+- **Consumer lag**: how far behind a reader is.
+
 ## Queue vs log
 
 | | Message queue (RabbitMQ, SQS, ActiveMQ) | Log (Kafka, Pulsar, Kinesis) |

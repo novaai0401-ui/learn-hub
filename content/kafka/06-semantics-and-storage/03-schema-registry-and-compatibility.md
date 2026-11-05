@@ -8,6 +8,22 @@ objectives:
   - Choose the correct client upgrade order for each mode
 ---
 
+## Explain it like I'm 10
+
+Kafka just stores bytes; it does not know what is inside. A schema is a written description of a record's shape, and Schema Registry is a shared service where producers and consumers agree on those shapes and check that changes will not break each other.
+
+Think of a form at a school office: name, class, age. If one day the form adds "favourite colour", old readers can still read the forms, ignoring the new box. If the form suddenly removes "name", readers expecting it break. The registry is the office manager who checks each new version of the form before allowing it.
+
+Tiny example: version 1 of "User" has name and age. Version 2 adds email with a default value. Under backward compatibility the registry accepts it. Adding a new field "phone" with no default would be rejected, because new readers could not fill it in when reading old records. On the wire each record carries a tiny schema id so the reader can fetch the right form.
+
+Words to know:
+- **Schema**: a definition of fields and types.
+- **Schema Registry**: a service storing schemas and versions.
+- **Serializer / deserializer**: turns objects into bytes / back into objects.
+- **Avro / Protobuf / JSON Schema**: three schema formats.
+- **Backward / forward / full compatibility**: new readers read old data / old readers read new data / both.
+- **Schema id**: the number written in each record pointing to its schema.
+
 ## Why
 
 Kafka stores bytes. Producers and consumers are deployed independently, often by different teams. Without a contract, one producer renaming a field breaks every consumer at 3 a.m. A **schema registry** (Confluent Schema Registry, Apicurio Registry on Red Hat / Strimzi stacks, AWS Glue Schema Registry) stores versioned schemas and enforces **compatibility** when a new version is registered.

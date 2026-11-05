@@ -7,6 +7,21 @@ objectives:
   - Apply each INVEST letter
 ---
 
+## Explain it like I'm 10
+
+A user story is a short description of something a user wants, written from their point of view. It is a reminder to have a conversation, not a full specification. INVEST is a checklist for good stories.
+
+Think of a note on the fridge: "As a hungry kid, I want a snack I can grab myself, so I don't wait for Mum." It tells who, what and why, and starts a talk about which snack.
+
+Tiny example: "As a shopper, I want to save my cart, so I can finish later." Too big? Split it: "save cart on this device" first, "sync across devices" later.
+
+Words to know:
+- **User story**: who wants what and why, in plain words.
+- **INVEST**: independent, negotiable, valuable, estimable, small, testable.
+- **Three Cs**: card, conversation, confirmation.
+- **Epic**: a big story that needs splitting.
+- **Bill Wake**: the person who coined the INVEST checklist.
+
 ## What a story is
 
 A story is a promise of a conversation, not a mini-spec. Ron Jeffries' three Cs: **Card** (a short statement), **Conversation** (the detail), **Confirmation** (acceptance tests). A common template, which Scrum does not require:

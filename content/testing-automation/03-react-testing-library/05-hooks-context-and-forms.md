@@ -8,6 +8,24 @@ objectives:
   - Test error boundaries and portals
 ---
 
+## Explain it like I'm 10
+
+Many components need things around them to work, like a theme, a logged-in user, or a router. A custom render wraps them in those providers for tests. renderHook tests a hook on its own, though often it is better to test the component that uses it.
+
+It is like testing a lamp. It needs a socket and a plug to work. Instead of wiring each lamp by hand, you build one test socket and plug every lamp into it.
+
+Tiny example: a profile card reads the user from a context. A custom render wraps it with a provider giving the user "Asha", so the card shows "Hi Asha". A counter hook that steps by 2 is tested with renderHook: call increment inside act, then check the count is 2.
+
+Words to know:
+- Provider: a component that supplies shared values to children.
+- Context: React's way to share values without passing them down by hand.
+- Custom render: a render function that adds providers automatically.
+- Hook: a reusable function for state and effects in React.
+- renderHook: a helper to test a hook outside a component.
+- Reducer: a function that computes new state from old state and an action.
+- Portal: rendering an element outside its parent, like a modal.
+- Error boundary: a component that catches rendering errors in its children.
+
 ## Custom render
 
 Most components need providers: theme, router, query client, store. Wrap them once.

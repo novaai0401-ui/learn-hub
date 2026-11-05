@@ -8,6 +8,22 @@ objectives:
   - Build a route table with a filter chain
 ---
 
+## Explain it like I'm 10
+
+An API gateway is the front door to many services, handling shared jobs like login checks and routing. A backend-for-frontend, or BFF, is a small server shaped for one type of client, such as the mobile app, which gathers data from several services in one go.
+
+Think of a hotel reception. Everyone enters there, shows ID and is pointed to the right floor. A BFF is like a personal assistant for one guest who fetches breakfast, the newspaper and the weather, and brings them all on one tray.
+
+Tiny example: the phone app calls GET /home on the mobile BFF. The BFF checks the token, then calls Profile, Orders and Offers at the same time, waits for all three, and returns one small JSON answer. If Offers is slow, it returns the rest with an empty offers list rather than failing.
+
+Words to know:
+- **API gateway**: a single entry point for clients.
+- **Edge concerns**: shared work at the front door: auth, TLS, rate limits and routing.
+- **BFF**: backend-for-frontend, a server for one client type.
+- **Aggregation**: combining several calls into one response.
+- **Parallel calls**: making several requests at the same time.
+- **Graceful degradation**: returning partial results when one part fails.
+
 ## API gateway
 
 Single entry point: routing, TLS termination, authentication, rate limits, CORS, request IDs, sometimes aggregation. Products: Spring Cloud Gateway, Kong, Envoy Gateway, cloud gateways. Kubernetes' **Gateway API** is the successor to Ingress.

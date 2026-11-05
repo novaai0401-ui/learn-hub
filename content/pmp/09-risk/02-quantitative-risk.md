@@ -8,6 +8,21 @@ objectives:
   - Interpret a simulation percentile
 ---
 
+## Explain it like I'm 10
+
+Quantitative risk analysis uses numbers to measure risk effects. Expected monetary value multiplies probability by impact. Decision trees compare choices with risks, and simulations show many possible outcomes.
+
+Think of a game where a coin flip wins you 10 dollars on heads and nothing on tails. On average, each flip is worth 5 dollars. That average is expected value.
+
+Tiny example: a 20% chance of losing 5,000 has an expected value of minus 1,000. A 10% chance of gaining 2,000 adds plus 200. Together the expected value is minus 800, so a contingency of about 800 covers them on average.
+
+Words to know:
+- **Expected monetary value (EMV)**: probability times impact.
+- **Decision tree**: a diagram of choices and chance events with their values.
+- **Monte Carlo simulation**: running many random trials to see likely results.
+- **Sensitivity analysis**: finding which risks affect the result most.
+- **Tornado diagram**: a chart showing sensitivity, longest bars first.
+
 ## Expected monetary value
 
 **EMV** = probability × impact, with threats negative and opportunities positive. Summing EMVs gives a defensible first figure for contingency. EMV describes a long-run average. Any single risk will cost either zero or its full impact, so a catastrophic risk with a low EMV still needs a response.

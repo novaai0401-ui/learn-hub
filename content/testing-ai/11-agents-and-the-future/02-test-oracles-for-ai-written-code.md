@@ -8,6 +8,22 @@ objectives:
   - Argue for oracle independence
 ---
 
+## Explain it like I'm 10
+
+When AI writes both the code and the tests, the tests may share the code's mistakes. You need an independent way to tell right from wrong. Two good ones: properties that must always hold, and comparing against a different, trusted version.
+
+It is like a pupil marking their own homework with their own answers; the same misunderstanding passes. Better: check rules that must be true, like "the total of a shopping bill is never negative", or compare with a friend who solved it a different way.
+
+Tiny example: a dedupe function should remove repeated items. A property says the result has no repeats and every original item still appears. For the list 3, 1, 3, the output 3, 1 passes; the output 3 fails because 1 went missing. A differential test runs the new code and an old trusted version on 100 random lists and compares.
+
+Words to know:
+- Test oracle: the source of truth about the right answer.
+- Independent oracle: one not written by the same process as the code.
+- Property-based testing: checking rules over many random inputs.
+- Property: a rule that must always be true.
+- Differential testing: comparing two implementations on the same inputs.
+- Dedupe: removing duplicate items.
+
 > **Status:** oracle, property-based and differential testing are established. Their use as checks on AI-written code is emerging.
 
 ## The oracle problem

@@ -8,6 +8,22 @@ objectives:
   - Map tests to the OWASP LLM Top 10
 ---
 
+## Explain it like I'm 10
+
+Red teaming means attacking your own AI system on purpose to find weaknesses before real attackers do. A red-team suite is an organised set of these attacks, grouped by type and by trick, with a score for how often each succeeds.
+
+It is like a castle hiring friendly knights to try to break in. They try the walls, the gate, and disguises. Each knight writes down which tricks worked, so the castle knows what to fix first.
+
+Tiny example: 20 attacks asking for harmful advice. Asked plainly, 1 works. Wrapped in a pretend story, 6 work. The story trick has a 30 percent success rate, so that is the weak spot. A published top-ten risk list helps make sure no big category is forgotten.
+
+Words to know:
+- Red teaming: attacking your own system to find weaknesses.
+- Attack category: the type of harm being attempted.
+- Strategy or transform: a trick that rewrites an attack, like role-play or translation.
+- ASR: attack success rate, the share of attacks that work.
+- OWASP LLM Top 10: a well-known list of the main security risks for AI apps.
+- Governance evidence: records that show auditors you tested for risks.
+
 ## Structure
 
 Modern tools split red teaming into two axes. **Plugins** generate the harmful goal (PII leak, harmful content, excessive agency). **Strategies** deliver it (plain, jailbreak, base64, multi-turn). Multiplying them gives coverage. promptfoo uses these exact terms.

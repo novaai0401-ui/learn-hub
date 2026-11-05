@@ -8,6 +8,23 @@ objectives:
   - Implement deepFreeze and deepMerge whose behaviour matches the types
 ---
 
+## Explain it like I'm 10
+
+Partial makes the top-level fields optional, and Readonly locks the top level. Deep versions do it for every nested level too, which means a type that refers to itself. Getting it right means not breaking arrays, functions and simple values along the way. The lesson pairs each with real runtime code that deeply freezes or merges objects.
+
+Think of nesting boxes. Readonly tapes shut the outer box. DeepReadonly tapes every box inside, down to the smallest.
+
+Example: settings { theme: { mode: "dark", accent: "blue" } }. DeepPartial lets you pass just { theme: { accent: "teal" } }. DeepReadonly makes settings.theme.mode = "light" an error.
+
+Where the picture stops working: DeepReadonly tape exists only before the code runs. To really block changes at runtime you need deepFreeze.
+
+**Words to know**
+- **Recursive type**: a type defined in terms of itself.
+- **DeepPartial / DeepReadonly**: apply optional or readonly at every level.
+- **deepFreeze**: runtime code that freezes every nested object.
+- **deepMerge**: runtime code that combines nested objects.
+- **Primitive**: a simple value that should be left unchanged by these types.
+
 ## The naive version and why it is wrong
 
 ```typescript

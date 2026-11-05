@@ -8,6 +8,22 @@ objectives:
   - Argue surrogate vs natural keys and when to denormalise
 ---
 
+## Explain it like I'm 10
+
+Normalisation means organising tables so each fact is stored only once. That avoids errors where one copy gets updated and another does not. You split a big messy table into smaller related ones. Sometimes you deliberately copy data back for speed, called denormalising. The lesson also covers choosing IDs and handling "deleted" rows.
+
+Think of a class contact list where every pupil row repeats the teacher's phone number. If the teacher changes number, you must fix 30 rows and might miss one. Store the teacher once and point to them.
+
+Example: orders (id, customer_name, customer_email, product, price) becomes customers, products and orders tables. Changing a customer's email is one update. A link table handles products in many orders.
+
+**Words to know**
+- **Normalisation (1NF, 2NF, 3NF)**: stages of removing repetition and dependencies.
+- **Redundancy**: the same fact stored more than once.
+- **Many-to-many**: a relationship modelled with a link table.
+- **Surrogate key / natural key**: an invented id / a real-world unique value like an email.
+- **Denormalisation**: deliberately duplicating data for performance.
+- **Soft delete**: marking a row deleted instead of removing it.
+
 ## Why normalise
 
 Normalisation removes redundancy so that each fact lives in exactly one place. The symptoms of

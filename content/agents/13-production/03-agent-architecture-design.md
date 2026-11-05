@@ -8,6 +8,22 @@ objectives:
   - Present trade-offs explicitly (autonomy, cost, latency, safety)
 ---
 
+## Explain it like I'm 10
+
+When you design an agent system, in an interview or at work, it helps to follow the same checklist every time: what the job is, the least freedom the agent needs, which tools it needs and how risky each is, how it remembers, how it stays safe and reliable, and how you test and run it.
+
+It is like planning a school trip. You decide where you are going, how much the pupils may wander alone, what equipment you bring and which items need a teacher's permission, how you keep track of everyone, and how you will know the trip went well.
+
+Tiny example from the lesson: tools are sorted into tiers. "kb_search" reads public help pages and runs freely. "get_order" reads private data, so it runs only for the current user. "add_note" changes something that can be undone, so it runs but is logged. "refund" moves money and cannot be undone, so it needs approval. "run_sql" is never given to the agent at all.
+
+Words to know:
+- Architecture: the overall design of how parts fit together.
+- Requirements: what the system must do and how well.
+- Autonomy level: how much the agent decides on its own.
+- Risk tier: a group of tools with similar danger levels.
+- Control flow: who decides the order of steps, code or model.
+- Trade-off: gaining one good thing by giving up some of another.
+
 ## The method (use it in every design interview)
 
 1. **Clarify the job**: users, tasks, volume, latency target, success definition, what "wrong" costs.

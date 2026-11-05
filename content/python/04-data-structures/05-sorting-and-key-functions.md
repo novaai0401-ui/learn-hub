@@ -8,6 +8,23 @@ objectives:
   - Explain why key= is preferred over cmp and what Timsort costs
 ---
 
+## Explain it like I'm 10
+
+Sorting puts things in order, smallest to biggest or A to Z. Python can sort almost anything, and you can say exactly what to sort by: length, score, name, or several at once.
+
+Imagine lining your class up for a photo, by height or by birthday. Saying "sort by height" is the key function. Two children of equal height stay in the order they were already standing; that is a stable sort. So you can sort by name first, then by height, and same-height children end up in name order.
+
+Tiny example: zoe 80, adam 95, mia 80, bo 70, sorted by score high to low then name, gives adam, mia, zoe, bo. Sorting file10, file2, file1 as text puts file10 before file2; a "natural" key that reads the digits as numbers fixes it.
+
+Words to know:
+- **sorted() / list.sort()**: a new sorted list / sort in place, returning None.
+- **Key function**: turns each item into what gets compared.
+- **Stable sort**: equal items keep their order.
+- **Timsort**: Python's sorting method.
+- **Tuple key**: sort by several things in priority order.
+- **itemgetter / attrgetter**: ready-made keys that pick a field.
+- **total_ordering**: fills in all comparisons from == and <.
+
 ## sorted() vs list.sort()
 
 `sorted(iterable)` returns a new list from any iterable. `list.sort()` sorts in place, returns

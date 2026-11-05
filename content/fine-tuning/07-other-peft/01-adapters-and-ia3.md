@@ -8,6 +8,22 @@ objectives:
   - Compare parameter counts and inference cost with LoRA
 ---
 
+## Explain it like I'm 10
+
+LoRA is not the only way to adapt a model cheaply. Bottleneck adapters add a tiny extra layer inside each block. IA3 is even smaller: it learns one volume knob per signal, turning some internal signals up and others down.
+
+Think of a sound system. A bottleneck adapter is an extra effects box plugged into the cable between two speakers: flexible, but the sound must always pass through it, which adds a delay. IA3 is a set of volume knobs on existing channels: very cheap, and it cannot invent a new instrument, only make existing ones louder or quieter.
+
+Tiny example: our toy model has 32 hidden signals. IA3 learns just 32 numbers, one multiplier each. Setting a knob to 2 doubles that signal, 0.5 halves it. That helps on fox sentences a lot, but not as much as LoRA.
+
+Words to know:
+- **Bottleneck adapter**: a small down-then-up layer added after a part of each block.
+- **Residual connection**: adding a layer's input back to its output, so the adapter can start as "do nothing".
+- **Inference latency**: how long the model takes to answer.
+- **IA3**: learned vectors that multiply activations element by element.
+- **Elementwise**: applied separately to each number in a list.
+- **Merge**: folding the add-on into existing weights; possible for IA3 and LoRA, not for bottleneck adapters.
+
 ## Bottleneck adapters (Houlsby et al., 2019)
 
 The first popular PEFT method inserts a small MLP **after** sub-layers of each transformer block:

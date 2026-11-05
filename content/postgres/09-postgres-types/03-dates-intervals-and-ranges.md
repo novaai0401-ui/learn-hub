@@ -8,6 +8,22 @@ objectives:
   - Query and constrain ranges with &&, @> and EXCLUDE
 ---
 
+## Explain it like I'm 10
+
+Dates are tricky: months differ in length, time zones shift, and clocks change. Postgres has types for dates, lengths of time, and ranges, plus a way to stop two bookings overlapping.
+
+Think of booking the school hall. Each booking has a start and end. An interval is "2 hours". A range is "from 3 o'clock to 5 o'clock". An exclusion constraint is the caretaker saying "no two bookings may overlap", and refusing the second one.
+
+Tiny example: an invoice due on 1 March is overdue if today is past it. Adding one month to 31 January gives 28 or 29 February, not 3 March. Booking 3 to 5 and then 4 to 6 in the same room fails.
+
+**Words to know**
+- **date / timestamp**: a calendar day, or a day plus time.
+- **timestamptz**: a timestamp stored as an exact moment, shown in your time zone.
+- **interval**: a length of time, like 3 days.
+- **date_trunc**: rounds a time down to a period, like the start of the month.
+- **Range type**: a value holding a start and end, like tstzrange.
+- **Exclusion constraint**: rejects rows that overlap an existing row.
+
 ## Date and interval arithmetic
 
 ```sql setup

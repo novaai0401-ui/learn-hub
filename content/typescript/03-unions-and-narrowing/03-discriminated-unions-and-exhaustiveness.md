@@ -8,6 +8,21 @@ objectives:
   - Enforce exhaustiveness with assertNever and the satisfies trick
 ---
 
+## Explain it like I'm 10
+
+A discriminated union is a set of object shapes that each carry a label field saying which shape it is. Checking that label tells TypeScript exactly what other fields exist. And by using the never type, you can make TypeScript complain if you forget to handle one of the shapes.
+
+Think of coloured envelopes: red ones contain a bill, blue ones a birthday card. Look at the colour and you know what is inside. If a new green envelope is added, a good checklist reminds you to handle it.
+
+Example: a loading screen's state is { status: "loading" }, { status: "success", data } or { status: "error", error }. In a switch on status, only the "success" case can use data. Add a new action type to a reducer and forget to handle it, and the never check (assertNever) fails to compile.
+
+**Words to know**
+- **Discriminant (tag)**: a shared literal field like status, type or kind that identifies the variant.
+- **Variant**: one of the shapes in the union.
+- **Exhaustiveness**: handling every variant.
+- **never**: the type with no values; reaching it means a case was missed.
+- **Switch narrowing**: TypeScript narrowing the type inside each case.
+
 ## The pattern
 
 Each variant carries a **literal discriminant** (`kind`, `type`, `status`…). Checking it narrows the

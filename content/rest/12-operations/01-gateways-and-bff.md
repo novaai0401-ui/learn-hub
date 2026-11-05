@@ -8,6 +8,23 @@ objectives:
   - Build a BFF that aggregates services concurrently
 ---
 
+## Explain it like I'm 10
+
+An API gateway is a front door that sits before your services. It handles shared jobs like routing, checking tokens, rate limits and encryption, so each service does not have to. A backend-for-frontend (BFF) is a small server built just for one app, such as the mobile app.
+
+Think of a big school's reception desk. Everyone signs in there, gets checked, and is pointed to the right room. Reception does not teach lessons, though: putting teaching in reception would make it slow and messy. A BFF is like a helper who collects everything one particular class needs from several rooms and brings it in one tray.
+
+Tiny example: GET /api/orders/7 arrives at the gateway, which checks the token, counts it against the rate limit and forwards it to the orders service. The mobile BFF calls orders, users and shipping and returns one small combined answer.
+
+Words to know:
+- **API gateway**: a shared entry point in front of services.
+- **Routing**: sending each request to the right service.
+- **TLS termination**: decrypting HTTPS at the gateway.
+- **Transformation**: changing requests or responses on the way through.
+- **Policy pipeline**: a series of checks each request passes through.
+- **BFF**: backend-for-frontend, a server tailored to one client app.
+- **Aggregation**: combining several calls into one response.
+
 ## Gateway responsibilities
 
 An API gateway is the single entry point in front of services:

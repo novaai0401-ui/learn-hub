@@ -8,6 +8,22 @@ objectives:
   - Stop tracking a committed file and clean untracked files safely
 ---
 
+## Explain it like I'm 10
+
+A .gitignore file is a list of things Git should pretend not to see, like build output, log files and secret settings, so they never get saved by accident.
+
+Think of a "do not pack" list for a school trip: no pet hamster, no TV. When you pack quickly by grabbing everything, the list keeps those items out. But if the hamster is already in the bag, writing it on the list does not take it out; you must remove it yourself.
+
+Tiny example: you add "node_modules/" and "*.log" to .gitignore. Now "git status" no longer shows those. But config.env was committed last week, so ignoring it does nothing until you run "git rm --cached config.env" to stop tracking it.
+
+Words to know:
+- **Ignore pattern**: a rule like "*.log" that matches file names to hide.
+- **Negation**: a rule starting with "!" that un-ignores something.
+- **check-ignore -v**: a command that tells you which rule ignored a file.
+- **Exclude file**: a private ignore list for one repository or for your computer.
+- **Tracked file**: a file Git is already saving in history.
+- **git clean**: a command that deletes untracked files from your folder.
+
 ## Rules
 
 | Pattern | Matches |

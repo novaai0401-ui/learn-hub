@@ -8,6 +8,22 @@ objectives:
   - Explain token passthrough and the correct alternatives
 ---
 
+## Explain it like I'm 10
+
+When a server gets a token, it must check it carefully: who issued it, is it meant for this server, has it expired, and does it allow this action? If the token lacks a permission, the server can ask the client to come back with more (step-up). And a server must never forward the token it received to some other service.
+
+Think of a cinema ticket. The usher checks: is it from this cinema, for this film, for today, and does it include the 3D upgrade? If you want 3D but only paid for 2D, you go back and upgrade. And the usher never uses your ticket to get into another cinema.
+
+Tiny example: Mia's token allows "read" for server A. She asks A to delete a file. A replies "insufficient scope, need write." The client asks Mia to approve "write" and retries with the new token.
+
+Words to know:
+- **Audience**: who a token is meant for.
+- **Scope**: a named permission, such as "read" or "write."
+- **Expiry**: the time after which the token is no longer valid.
+- **Step-up authorization**: getting a token with more scopes when needed.
+- **Token passthrough**: forwarding a received token to another service, which is forbidden.
+- **Token exchange**: swapping for a new token meant for the downstream service.
+
 ## What the server checks
 
 On **every** HTTP request (tokens go in every request, never in the query string):

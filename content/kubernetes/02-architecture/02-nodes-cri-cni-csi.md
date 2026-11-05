@@ -9,6 +9,24 @@ objectives:
   - Know why dockershim was removed in 1.24 and what that changed
 ---
 
+## Explain it like I'm 10
+
+A node is a worker computer that actually runs your containers. On each node, the kubelet takes orders from the control plane and uses plug-ins to start containers, connect them to the network and attach storage.
+
+Think of a kitchen in a restaurant chain. The head chef on site (kubelet) gets orders from head office. The chef uses three kinds of standard equipment that any brand can supply, as long as it fits the standard plug: an oven (container runtime), the water and gas pipes (network), and the fridge (storage).
+
+Tiny example: a Pod is assigned to node-2. The kubelet asks the container runtime (containerd) to create a sandbox, the "pause" container that holds the Pod's network. The network plug-in gives it IP 10.1.2.7. The storage plug-in mounts its disk. Then the app containers start.
+
+Words to know:
+- **Node**: one worker machine.
+- **kubelet**: the node agent that runs and reports on Pods.
+- **Container runtime**: software that runs containers, like containerd or CRI-O.
+- **CRI**: Container Runtime Interface, the plug for runtimes.
+- **CNI**: Container Network Interface, the plug for networking.
+- **CSI**: Container Storage Interface, the plug for storage.
+- **Pause container / Pod sandbox**: a tiny container that holds the Pod's shared network.
+- **kube-proxy**: the component that implements Service networking on each node.
+
 ## What runs on a node
 
 ```text

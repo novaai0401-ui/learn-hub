@@ -8,6 +8,22 @@ objectives:
   - Explain consistent (snapshot) reads vs locking reads under MVCC
 ---
 
+## Explain it like I'm 10
+
+A transaction is a group of changes that succeed or fail together. ACID describes the promises a database makes about them. Isolation levels decide how much transactions running at the same time can see of each other's unfinished work. InnoDB keeps old versions of rows so each transaction can read a consistent snapshot.
+
+Think of moving money between two piggy banks. Taking 5 out of one and putting 5 into the other must both happen, or neither. While you are halfway, someone counting the money should not see 5 missing.
+
+Example: a transfer does UPDATE A minus 5, UPDATE B plus 5, then COMMIT. If the server crashes in between, both changes are undone. Under REPEATABLE READ, your SELECTs keep seeing the same snapshot until you commit.
+
+**Words to know**
+- **Transaction**: a unit of work committed or rolled back as a whole.
+- **ACID**: atomicity, consistency, isolation, durability.
+- **Autocommit**: each statement is its own transaction by default.
+- **Isolation level**: READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ, SERIALIZABLE.
+- **Anomaly**: dirty read, non-repeatable read or phantom.
+- **MVCC**: multi-version concurrency control using snapshots.
+
 ## Transactions
 
 A transaction groups statements into one atomic unit: **A**tomic (all or nothing, via undo

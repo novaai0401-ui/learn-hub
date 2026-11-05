@@ -8,6 +8,23 @@ objectives:
   - Propagate context (MDC, SecurityContext) with a TaskDecorator
 ---
 
+## Explain it like I'm 10
+
+@Async lets a method run in the background, on another thread, so the caller does not wait. Spring hands the job to a pool of workers called an executor.
+
+Think of a restaurant. The waiter takes your order and passes the ticket to the kitchen, then goes to serve someone else. The waiter does not stand at the stove. The kitchen has a set number of cooks; too many tickets and they queue.
+
+Tiny example: sendEmail() is @Async and returns a CompletableFuture. The web request finishes in 20 ms while the email sends in the background. Starting three lookups at once and joining them takes as long as the slowest, not the sum. But the background thread does not carry the caller's transaction or logged-in user.
+
+**Words to know**
+- **@Async**: runs a method on another thread through a proxy.
+- **Thread**: an independent line of execution.
+- **TaskExecutor / thread pool**: a set of worker threads that run tasks.
+- **CompletableFuture**: a value that will be ready later.
+- **Fan-out and join**: start several tasks at once and wait for all.
+- **Pool size / queue**: how many workers, and how many waiting tasks.
+- **Security context / MDC**: per-thread data about the user and logging, which does not cross threads by default.
+
 ## Basics
 
 ```java

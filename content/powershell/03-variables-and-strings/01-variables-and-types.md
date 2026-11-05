@@ -8,6 +8,25 @@ objectives:
   - Use the important automatic variables and handle $null safely
 ---
 
+## Explain it like I'm 10
+
+A variable is a named box starting with $. PowerShell lets a box hold any type of thing, but you can also lock it to one type. When two different types meet, the one on the left usually decides how they combine.
+
+Think of labelled boxes. A plain box takes anything. A box marked "numbers only" turns whatever you put in into a number if it can, and complains if it cannot. When you add two things, the first box decides the rules: a number plus text tries to make a number; text plus a number makes longer text.
+
+Tiny example: 1 + "2" gives 3. "1" + 2 gives 12. [int]$age = "10" stores the number 10. $null means "nothing in the box".
+
+PowerShell also fills some boxes itself, such as $PSVersionTable and $_.
+
+Words to know:
+- **Variable**: a named value, written with $, like $name.
+- **Type**: what kind of value it is, such as int, string or array.
+- **Type constraint**: a [type] label that forces a variable's type.
+- **Cast**: converting a value to another type.
+- **Type accelerator**: a short name like [int] for a longer .NET type.
+- **$null**: the "no value" value.
+- **Automatic variable**: a variable PowerShell sets for you.
+
 ## Variables
 
 A variable is `$name`. Names are case-insensitive, no declaration is needed, and any value of any type can go in.

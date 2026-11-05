@@ -8,6 +8,21 @@ objectives:
   - Practise identifying a pattern from code
 ---
 
+## Explain it like I'm 10
+
+This lesson is a fast review: short questions on principles and patterns, each answered in a sentence or two, the way a senior candidate would, with the trade-off included.
+
+**Picture it:** a quick-fire quiz round on a game show. You get "decorator or proxy?" and must answer fast, then add one line of "why". Pairs that sound alike are the trickiest, so you practise telling them apart.
+
+**Tiny example:** "Adapter or facade?" Adapter changes one interface to fit another; facade simplifies a whole subsystem. "Strategy or state?" Strategy is chosen by the caller; state changes itself as events happen. "What principle does adding a new class instead of editing a switch follow?" Open/Closed.
+
+**Words to know:**
+- **Rapid-fire**: very short questions and answers.
+- **Confusable pair**: two patterns or principles that are easy to mix up.
+- **Trade-off**: what a choice costs as well as what it gains.
+- **Spot the pattern**: naming the pattern a code snippet uses.
+- **Classify the change**: saying which principle a change helps or breaks.
+
 Answer aloud before reading each answer. A good senior answer names the **intent**, a **real
 example** and the **cost**.
 

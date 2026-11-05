@@ -8,6 +8,25 @@ objectives:
   - Write a numerically stable softmax and log-softmax
 ---
 
+## Explain it like I'm 10
+
+This lesson covers three safety rules that keep attention working.
+
+- **Divide by the square root of the size.** When you add up many multiplied numbers, the total tends to get big. Big scores make softmax put nearly all the weight on one word, and then learning stalls. Dividing by the square root of the list length shrinks scores back to a sensible size.
+- **Mask before softmax.** To hide future words, we set their scores to "minus infinity" before softmax, so they get weight zero and the rest still add up to 1. Zeroing them afterwards would leave the weights adding up to less than 1.
+- **Do softmax safely.** Computers overflow on huge numbers like e to the 1000. Subtracting the biggest score first gives the same answer without blowing up.
+
+Analogy: a microphone with the volume too high just screeches. Turning the gain down lets you hear every voice.
+
+Tiny example: scores 1000, 1001 and 1002 become minus 2, minus 1 and 0 after subtracting the biggest (1002). Softmax gives exactly the same weights as before, with no overflow.
+
+Words to know:
+- **Variance**: how spread out numbers are.
+- **Saturated softmax**: one weight near 1 and the rest near 0, so gradients almost vanish.
+- **Padding mask**: hides filler tokens added to make sequences the same length.
+- **Log-softmax / log-sum-exp**: a safe way to compute the logarithm of softmax in one step.
+- **NaN**: "not a number", the broken result of something like 0 divided by 0.
+
 ## Why divide by sqrt(dk)?
 
 If the components of q and k are independent with mean 0 and variance 1, then `q . k = sum_i q_i k_i` is a sum

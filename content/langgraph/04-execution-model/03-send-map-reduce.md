@@ -8,6 +8,21 @@ objectives:
   - Reduce results and bound the fan-out
 ---
 
+## Explain it like I'm 10
+
+Sometimes you do not know how many parallel jobs you need until the run starts, like "summarize every document", and the number of documents changes. Send lets a node launch one copy of a step per item, each with its own input.
+
+Picture a teacher with a stack of essays. She hands one essay to each helper (map), each helper writes a one-line summary, and she collects all the lines into one report (reduce). Tomorrow there may be 3 essays or 30.
+
+Example: 3 documents means 3 Sends to the `summarize` node. Each returns one summary, and a reducer adds them to a list of 3.
+
+Words to know:
+- **Send**: an object saying "run this node with this specific input".
+- **Map**: do the same job on each item separately.
+- **Reduce**: combine all the results into one.
+- **Map-reduce**: the two steps together.
+- **Dynamic fan-out**: the number of parallel branches is decided at run time.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

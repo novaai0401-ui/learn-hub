@@ -9,6 +9,24 @@ objectives:
   - Size memory for JVM and Node.js containers correctly
 ---
 
+## Explain it like I'm 10
+
+Each container can say how much CPU and memory it needs (request) and the most it may use (limit). Requests decide where it can be placed; limits are enforced while it runs. CPU over the limit gets slowed down; memory over the limit gets the container killed.
+
+Think of a school trip bus. Each pupil books a seat (request), so the bus is never overbooked. The limit is how much luggage each pupil may bring. Extra bags of "CPU" can be squashed and slowed; but if someone tries to fit more "memory" than allowed, they are taken off the bus.
+
+Tiny example: request 250m CPU and 512 Mi memory, limit 1 CPU and 512 Mi. Using more than 1 CPU means throttling, so responses slow down. Using 600 Mi means an OOM kill, exit code 137. Equal requests and limits for everything give the Guaranteed QoS class, evicted last under pressure. A JVM must be told to keep its heap well under the memory limit.
+
+Words to know:
+- **Request**: amount reserved for scheduling.
+- **Limit**: maximum allowed at runtime.
+- **m (millicores)**: thousandths of a CPU.
+- **Compressible / incompressible**: CPU can be slowed / memory cannot be shared back.
+- **Throttling**: CPU slowed after using its quota.
+- **OOMKilled**: killed for exceeding memory.
+- **QoS class**: Guaranteed, Burstable or BestEffort.
+- **Eviction**: removing Pods when a node runs short.
+
 ## Requests vs limits
 
 ```yaml

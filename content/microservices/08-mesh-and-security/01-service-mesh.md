@@ -8,6 +8,23 @@ objectives:
   - Decide whether a mesh is needed
 ---
 
+## Explain it like I'm 10
+
+A service mesh is a layer of networking helpers that sits beside your services and handles shared jobs such as encryption, retries, timeouts and metrics, without changing application code. It brings power, but also cost and complexity.
+
+Think of giving every classroom its own receptionist. The receptionist checks visitors' IDs, keeps a log, and redirects visitors if a room is closed. Teachers just teach. But you now pay many receptionists, and they need managing.
+
+Tiny example: in a sidecar mesh, each pod has an extra proxy container. When Orders calls Payments, the call goes Orders to its proxy, across the network encrypted with mTLS, to Payments' proxy, then Payments. Ambient mode uses shared proxies per node instead of one per pod, which saves resources.
+
+Words to know:
+- **Service mesh**: infrastructure that manages service-to-service traffic.
+- **Sidecar**: a helper container running beside each service.
+- **Ambient mode**: a mesh design with shared node-level proxies instead of sidecars.
+- **Data plane**: the proxies that carry traffic.
+- **Control plane**: the component that configures the proxies.
+- **mTLS**: mutual TLS, encryption with identity on both sides.
+- **Istio / Linkerd**: popular service mesh products.
+
 ## What it is
 
 A mesh moves retries, timeouts, mTLS, traffic splitting and telemetry out of application libraries.

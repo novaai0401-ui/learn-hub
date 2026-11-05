@@ -8,6 +8,22 @@ objectives:
   - Assign each Next feature to a test level
 ---
 
+## Explain it like I'm 10
+
+Next.js App Router has Server Components, which run on the server, and Client Components, which run in the browser. Normal unit test tools can test Client Components and plain logic, but async Server Components and the full page need a real browser test.
+
+It is like a restaurant. You can test the chef's recipe in a test kitchen, but to see the whole dinner service, with waiters and real tables, you need to open the restaurant.
+
+Tiny example: a Server Component fetches a product and formats its price. You pull the formatting into a plain function and unit test that 1999 becomes "19.99". The full page with data loading is tested with Playwright.
+
+Words to know:
+- Next.js: a React framework for web apps.
+- App Router: Next.js's newer routing system.
+- Server Component: a React component that runs only on the server.
+- Client Component: a component that runs in the browser.
+- Async component: a component that awaits data before rendering.
+- Extract logic: moving code into a plain function to test it easily.
+
 ## Setup
 
 From the Next.js docs:

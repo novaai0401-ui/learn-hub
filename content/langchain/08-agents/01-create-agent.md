@@ -8,6 +8,23 @@ objectives:
   - Keep a conversation across turns with a checkpointer and thread_id
 ---
 
+## Explain it like I'm 10
+
+create_agent builds a ready-made helper that can think and use tools. Inside, it is a loop with two stations: the model station (decide what to do) and the tools station (do it). It goes back and forth until the model gives a final answer. It can also remember a conversation if you give it a notebook and a conversation id.
+
+Think of a detective with assistants. The detective thinks, sends an assistant to check something, reads the report, thinks again, and finally announces the answer. The case file is kept in a drawer labelled with the case number, so tomorrow the detective can carry on.
+
+Tiny example: "Weather in Paris?" The model asks get_weather("Paris"), the tool says "18 C", the model replies "It is 18 C in Paris". Next turn, with the same thread id, "And tomorrow?" still knows it means Paris.
+
+Words to know:
+- **create_agent**: the LangChain function that builds an agent.
+- **Node**: one station in a LangGraph loop, such as the model node or tools node.
+- **State**: the data the agent carries, mainly the list of messages.
+- **structured_response**: the agent's final answer as a filled-in form, if you asked for one.
+- **Checkpointer**: storage that saves the state after each step.
+- **thread_id**: the id of one conversation, used to load its saved state.
+- **AgentExecutor**: the older agent class that create_agent replaced.
+
 ## The API
 
 ```python

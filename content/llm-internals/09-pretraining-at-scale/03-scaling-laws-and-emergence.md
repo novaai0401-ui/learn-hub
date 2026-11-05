@@ -8,6 +8,27 @@ objectives:
   - Explain the emergent abilities debate with a simulation
 ---
 
+## Explain it like I'm 10
+
+Make a model bigger, give it more text, or spend more computing, and its error shrinks smoothly and predictably. So you can train small models, draw the line, and predict a huge one before building it.
+
+The Chinchilla study asked: with a fixed budget, should you buy a bigger brain or more reading? Answer: grow both together, about 20 tokens (word pieces) of reading for every model number. Earlier giant models were big brains that had not read enough.
+
+Analogy: a student with fixed study hours. Skim a huge textbook, or read a smaller one thoroughly? Chinchilla says balance the two.
+
+But if millions will use the model, train a smaller one on far more text: it is cheaper every time someone uses it.
+
+Tiny example: a 70-billion-number model at 20 tokens each wants about 1.4 trillion tokens of text.
+
+"Emergent abilities" are skills that seem to appear suddenly at a certain size. Some suddenness comes from all-or-nothing scoring: if a 5-step answer only counts when every step is right, steady improvement on each step looks like a sudden jump.
+
+Words to know:
+- **Scaling law**: a formula linking size, data and compute to loss.
+- **Power law**: a curve that becomes a straight line on log-log graph paper.
+- **Compute-optimal**: the best split of model size and data for a fixed budget.
+- **Over-training**: training a small model on extra data on purpose to make it cheap to run.
+- **Emergence**: a skill appearing abruptly as models grow.
+
 ## Power laws
 
 Kaplan et al. (OpenAI, 2020) found test loss follows smooth power laws in parameters N, data D and compute C over

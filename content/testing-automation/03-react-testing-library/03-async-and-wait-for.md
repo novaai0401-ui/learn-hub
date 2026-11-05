@@ -8,6 +8,22 @@ objectives:
   - Fix the common async mistakes
 ---
 
+## Explain it like I'm 10
+
+Some things on screen appear later, like data loaded from a server. waitFor keeps re-trying a check for a short time until it passes or time runs out. act is React's way of making sure updates finish before you check.
+
+It is like waiting for toast. You do not check once and say "no toast, broken". You peek every few seconds until it pops up, and give up only after a sensible time.
+
+Tiny example: after clicking "Load", a list shows "3 items" about half a second later. waitFor checks every 50 milliseconds for up to 1 second and passes once the text appears. Putting a click inside waitFor is wrong, because it would click again on every retry.
+
+Words to know:
+- Async: happening later, not right away.
+- waitFor: a helper that retries a check until it passes or times out.
+- Retry loop: repeating an attempt on a schedule.
+- Timeout: the longest time to keep trying.
+- act: a React helper that flushes updates before assertions.
+- findBy: a query that waits for an element to appear.
+
 ## Why retry?
 
 Effects, promises and transitions finish after the event. A test must wait for a *condition*, never for a duration.

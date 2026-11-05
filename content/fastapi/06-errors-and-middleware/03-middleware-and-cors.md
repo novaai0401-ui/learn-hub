@@ -8,6 +8,24 @@ objectives:
   - Configure CORS correctly for a SPA front-end, including credentials
 ---
 
+## Explain it like I'm 10
+
+Middleware wraps every request and response, so you can add things like timing, request ids or security headers in one place. CORS settings decide whether web pages from other sites can call your API.
+
+Think of a parcel going through a sorting office. Every parcel passes the same stations: weigh it, stamp it, scan it. The last station added is the outermost one, closest to the door. CORS is a list saying which other towns may send parcels to this office.
+
+Tiny example: a timing middleware adds a header like server-timing: app;dur=12.0 to every response. A request id is stored in a contextvar so every log line in that request shows it. A page on app.example.com calling api.example.com triggers a preflight, and CORS middleware answers "allowed".
+
+**Words to know**
+- **Middleware**: code that runs around every request.
+- **@app.middleware("http")**: the simple decorator form.
+- **Pure ASGI middleware**: a lower-level, faster form that works with streaming.
+- **Ordering**: the last middleware added runs first on the way in.
+- **contextvars**: per-request storage that works with async.
+- **CORS**: browser rules for calls between different origins.
+- **Preflight**: an OPTIONS request asking permission before the real one.
+- **Credentials**: cookies or auth headers; with them, the allowed origin cannot be "*".
+
 ## Two ways to write middleware
 
 ```python run

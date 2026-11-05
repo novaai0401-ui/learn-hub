@@ -7,6 +7,23 @@ objectives:
   - Defend trade-offs on base images, build tooling, security gates and promotion
 ---
 
+## Explain it like I'm 10
+
+Senior interviews ask you to design container practices for a whole organisation, like standards for many apps, a shared base image programme, or a build-once pipeline. This lesson gives model answers.
+
+Think of planning school uniforms for a whole district. You set a standard that works for every school, provide one approved shirt everyone builds on (a golden base image), and when the shirt design changes, you plan how every school gets the new one without chaos.
+
+Tiny example: 40 micro-frontends and 15 Spring services on OpenShift all build from two golden base images. When the base gets a security fix, every app is rebuilt automatically. Image pull time on 400 nodes is cut by using shared base layers, so most layers are already cached on each node.
+
+**Words to know**
+- **Container standard**: shared rules for building and running containers.
+- **Golden base image**: an approved, maintained base image all teams use.
+- **Build once, promote**: build one image and move the same digest through environments.
+- **Pull time**: how long a node takes to download an image.
+- **Layer sharing**: images reusing the same base layers, so nodes download them once.
+- **Micro-frontend**: a front-end split into parts owned by different teams.
+- **Fleet**: a large group of servers or clusters.
+
 ## How to answer
 
 1. Clarify scale and constraints (number of apps, OpenShift vs EKS, regulated?).

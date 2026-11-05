@@ -8,6 +8,23 @@ objectives:
   - Implement date-pinned versions with a chain of response transforms
 ---
 
+## Explain it like I'm 10
+
+APIs change over time, but existing clients must keep working. Versioning is how an API offers new behaviour without breaking old users. There are several ways to say which version you want.
+
+Think of a board game that gets new rules. You can print "Edition 2" on the box (a version in the address), put a sticker inside (a header), or let each family keep playing by the rules from the year they bought it (date-pinned versions). The best plan is to add new things in ways old players can simply ignore, so you rarely need a new edition at all.
+
+Tiny example: /v2/orders puts the version in the path. API-Version: 2026-11-05 picks a dated version. A Stripe-style server stores data in the newest shape and runs small "transform" steps to turn answers back into older shapes for old clients.
+
+Words to know:
+- **Version**: a named set of API behaviours.
+- **Breaking change**: a change that makes existing clients fail.
+- **URI versioning**: the version in the path, like /v2.
+- **Header versioning**: the version in a request header.
+- **Media-type versioning**: the version inside the Accept format.
+- **Date-based versioning**: choosing behaviour by a release date.
+- **Transform**: code that converts between version shapes.
+
 ## First: avoid needing versions
 
 Most change can be **additive** and therefore non-breaking (next lesson). A new major version is a

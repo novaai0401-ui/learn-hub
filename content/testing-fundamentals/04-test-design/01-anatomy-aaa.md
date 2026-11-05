@@ -8,6 +8,22 @@ objectives:
   - Apply the FIRST properties
 ---
 
+## Explain it like I'm 10
+
+A good test has three parts: set things up, do the one action, and check the result. That is called arrange, act, assert. Good tests also have clear names, run fast and independently, and test what the code does, not how it does it inside.
+
+It is like a science experiment. First you set out the equipment, then you do one thing, like adding vinegar to baking soda, then you look at what happened. You write the title so anyone can tell what the experiment shows.
+
+Tiny example: arrange a cart with 2 apples at 10 each. Act: apply a 10 percent discount. Assert: total is 18. Named "applies 10 percent discount to cart total". A parametrised test runs the same steps for many rows, like 0, 10 and 50 percent.
+
+Words to know:
+- Arrange, act, assert: the three phases of a test.
+- Given-when-then: the same three phases in plain-language form.
+- FIRST: fast, independent, repeatable, self-validating, timely.
+- Behaviour: what the code does from the outside.
+- Implementation: how the code does it inside.
+- Parametrised test: one test run with many input rows.
+
 ## Three phases
 
 ```typescript run

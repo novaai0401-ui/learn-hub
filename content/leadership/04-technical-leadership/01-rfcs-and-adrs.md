@@ -8,6 +8,22 @@ objectives:
   - Run an RFC review that converges instead of stalling
 ---
 
+## Explain it like I'm 10
+
+Before building something big, teams write down the plan and invite comments. That document is an RFC. After a decision is made, a short note recording what was decided and why is an ADR.
+
+**Picture it:** planning a class trip. The planning letter that says "here are three places we could go, costs and travel times, please send comments by Friday" is like an RFC. The single page pinned on the noticeboard saying "we chose the museum because it is cheapest and indoors" is like an ADR. Next year, nobody has to wonder why.
+
+**Tiny example:** ADR 12: "Use Module Federation to compose our micro-frontends." Context: five teams, separate releases. Decision: runtime composition. Consequences: shared dependency versions must be managed. Status: accepted.
+
+**Words to know:**
+- **RFC**: Request for Comments, a design proposal opened for review.
+- **ADR**: Architecture Decision Record, a short note of one decision.
+- **Context / Decision / Consequences**: the three core ADR sections.
+- **Status**: proposed, accepted, deprecated or superseded.
+- **Superseded**: replaced by a newer decision.
+- **Review**: collecting feedback and resolving open questions before deciding.
+
 ## RFC vs ADR
 
 | | RFC / design doc | ADR |

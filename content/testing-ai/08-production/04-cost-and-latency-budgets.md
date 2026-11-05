@@ -8,6 +8,22 @@ objectives:
   - Test for runaway loops
 ---
 
+## Explain it like I'm 10
+
+AI features cost money per use and can be slow. A budget sets limits, like cost per task or how long most users wait, and tests fail when the limit is broken, just like a broken feature.
+
+It is like pocket money for a school trip: 100 rupees per child, and the bus must leave by 3 pm. If lunch costs 130, or the bus leaves at 4, the trip plan fails, even if everyone had fun.
+
+Tiny example: 100 requests. 95 finish within 2 seconds and 5 take 6 seconds. The p95 is 2 seconds, inside the budget. The first word appears after 0.4 seconds. One task uses three model calls costing 1, 2 and 2 cents, so 5 cents per task.
+
+Words to know:
+- Budget: an agreed limit on cost or time.
+- Cost per task: the total spend to finish one user's job.
+- Latency: how long a user waits.
+- p95: the time within which 95 percent of requests finish.
+- TTFT: time to first token, how long until the first word appears.
+- Budget gate: a test that fails when a limit is broken.
+
 Optimisation techniques are in `agents` 11/04. Here, budgets become tests.
 
 **Budget per task, not per call.** An agent makes many calls, and retries count. Track input, cached and output tokens, because providers price them differently, and check the current price list rather than hardcoding it.

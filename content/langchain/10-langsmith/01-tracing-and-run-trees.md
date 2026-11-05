@@ -8,6 +8,25 @@ objectives:
   - "Control what is sent: sampling, masking, metadata"
 ---
 
+## Explain it like I'm 10
+
+LangSmith is a service that records everything your AI app does: each step, what went in, what came out, how long it took, how many tokens it used and any errors. One request becomes a trace, shaped like a family tree of steps. You can also record plain Python functions, and choose what not to send.
+
+It is like a flight's black box recorder, but you can open it any time. The whole flight is the trace; take-off, cruising and landing are its steps, and each step can have smaller steps inside.
+
+Tiny example: a RAG request is one trace. Under it: "retrieve" (0.2 seconds), "prompt" (0.01 seconds), "model" (1.5 seconds, 300 tokens), "parser". Adding the model tokens gives the trace's total. You might record only 10% of requests and hide emails.
+
+Words to know:
+- **LangSmith**: LangChain's platform for tracing, testing and monitoring.
+- **Project**: a folder that groups traces.
+- **Trace**: the full record of one request.
+- **Run**: one step inside a trace; runs nest inside each other.
+- **Run tree**: the tree of runs in a trace.
+- **Run type**: what kind of step it was, such as llm, chain, tool or retriever.
+- **@traceable**: a decorator that records a plain Python function.
+- **Sampling**: recording only some requests.
+- **Masking**: hiding sensitive data before it is sent.
+
 ## The data model
 
 * **Project**: a bucket of traces (one per app and environment).

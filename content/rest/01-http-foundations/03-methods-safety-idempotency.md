@@ -8,6 +8,23 @@ objectives:
   - Choose PUT vs PATCH vs POST correctly
 ---
 
+## Explain it like I'm 10
+
+Each HTTP request has a method, like GET or POST, that says what kind of action you want. Some methods promise to be "safe" (they do not change anything) or "idempotent" (doing them twice has the same effect as once). Those promises decide when it is okay to retry.
+
+Think of a light switch with two buttons. "Turn the light ON" is idempotent: pressing it twice still leaves the light on. "Toggle the light" is not: pressing twice puts it back off. Simply looking at the light is safe: it changes nothing.
+
+Tiny example: GET /cart is safe. PUT /cart/item/7 with quantity 2 is idempotent: sending it three times still leaves quantity 2. POST /orders is neither: sending it three times can create three orders, so a blind retry is risky.
+
+Words to know:
+- **Method (verb)**: the action, like GET, HEAD, POST, PUT, PATCH, DELETE or OPTIONS.
+- **Safe**: the client does not ask for any change on the server.
+- **Idempotent**: repeating the request has the same intended effect as sending it once.
+- **PUT**: replace a resource with the one sent.
+- **PATCH**: change part of a resource.
+- **POST**: send data for the server to process, often to create something.
+- **Retry**: sending a request again after a failure.
+
 ## The definitions (RFC 9110 section 9.2)
 
 * **Safe**: the client does not request any state change. The server may log, count or cache, but the

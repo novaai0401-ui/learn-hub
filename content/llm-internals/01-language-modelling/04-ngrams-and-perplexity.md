@@ -8,6 +8,25 @@ objectives:
   - Explain how Bengio's neural LM escaped the curse of dimensionality
 ---
 
+## Explain it like I'm 10
+
+To guess better, look further back: two, three or four letters, not one. That is an n-gram model. But longer memory means more combinations, and most never appear in your text, so they have no tallies.
+
+Picture a library with a shelf per possible two-letter start, then per three-letter start. The shelves multiply so fast most stay empty. A smart trick is to ask several helpers: the "look back two" helper, the "look back one" helper and the "how common is this letter" helper, and blend their answers.
+
+Tiny example: blend 60 percent of the long-memory guess, 30 percent of the short-memory guess and 10 percent of the plain-frequency guess. If the long helper has never seen this case, the other two still answer sensibly.
+
+Neural models escape empty shelves by giving similar words similar number codes, so what they learn about "cat" also helps with "dog".
+
+Words to know:
+- **N-gram**: a model that looks at the previous n minus 1 tokens.
+- **Sparsity**: most possible combinations never appear, so their counts are zero.
+- **Interpolation**: mixing several models' guesses with fixed weights that add to 1.
+- **Backoff**: use the long-memory model when it has data, otherwise fall back to a shorter one.
+- **Kneser-Ney**: classic smoothing that also counts how many different words a word follows.
+- **Perplexity**: the average "number of choices" the model feels it has; only fair to compare with the same tokenizer.
+- **Embedding**: a list of numbers standing for a word, so similar words get similar lists.
+
 ## Longer context, more zeros
 
 An n-gram model conditions on the previous n-1 tokens. More context means sharper predictions on training data

@@ -8,6 +8,23 @@ objectives:
   - Explain why hooks are not a security boundary
 ---
 
+## Explain it like I'm 10
+
+Hooks are small scripts Git runs automatically at certain moments, like just before a commit or just before a push. Teams use them to catch mistakes early, such as bad formatting or a missing ticket number.
+
+Think of a door that beeps "Did you take your keys?" when you leave. Helpful, but you can walk out anyway. Hooks are like that beep: anyone can skip them. The real lock is at the school gate, which is CI, the server-side checks that everyone must pass.
+
+Tiny example: a pre-commit hook runs the linter. If it finds an error it exits with a non-zero code and the commit is stopped. A commit-msg hook rejects messages that do not start with "feat:" or "fix:".
+
+Words to know:
+- **Hook**: a script Git runs at a specific event.
+- **pre-commit / commit-msg / pre-push**: hooks before commit, after writing the message, before pushing.
+- **core.hooksPath**: a setting pointing Git to a shared hooks folder.
+- **pre-commit framework / Husky**: tools that install and manage hooks for a team.
+- **Server-side hook**: a hook that runs on the server when a push arrives.
+- **--no-verify**: a flag that skips client hooks.
+- **CI**: automated checks on a server that cannot be skipped.
+
 ## What a hook is
 
 An executable file in `.git/hooks/` (or the directory in `core.hooksPath`) named after an event. Git runs it at that

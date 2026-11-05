@@ -8,6 +8,21 @@ objectives:
   - Recognise the cases where fine-tuning is the right first move
 ---
 
+## Explain it like I'm 10
+
+Imagine a very clever helper who has read a huge library but works for you for the first time. There are three ways to get better answers from it, and each one fixes a different problem. You can give it clearer instructions, you can hand it the right page to read before it answers, or you can train it until a new habit sticks.
+
+Think of a new waiter. Telling him "always say the specials first" is prompting. Handing him today's menu card is retrieval: the menu changes every day, so you would never make him memorise it. Practising with him for a week until he carries plates the house way is fine-tuning: it changes how he behaves, not what he knows.
+
+Tiny example: the helper keeps quoting last month's prices (hand it the new price list), and it keeps answering in long essays when you need a short form (train the habit).
+
+Words to know:
+- **Prompting**: changing the instructions and examples you send with each question.
+- **RAG (retrieval-augmented generation)**: searching your own documents and pasting the useful bits in before the model answers.
+- **Fine-tuning**: training the model a little more so its internal numbers (its weights) change.
+- **Weights**: the millions of numbers inside a model that decide what it says.
+- **Eval set**: a fixed list of test questions with known good answers, used to measure progress.
+
 ## Three knobs, three different things they change
 
 A deployed language model produces `p(output | weights, context)`. Every adaptation technique changes one

@@ -8,6 +8,21 @@ objectives:
   - Preserve context with error causes
 ---
 
+## Explain it like I'm 10
+
+An error is something going wrong while a program runs: a missing file, a bad input, a network cut. Handling errors well means deciding which ones can be fixed, which should be reported, and which should stop the program right away. Hiding errors makes bugs invisible until they become disasters.
+
+Think of a smoke alarm. Taking the battery out stops the beeping, but the fire is still there. Swallowing an error is taking the battery out.
+
+Tiny example: `catch (e) { log(e) }` then carrying on means a failed payment looks successful. Better: add a note like "charging order 42 failed", keep the original error attached, and let it travel up to code that can tell the user.
+
+Words to know:
+- **Exception**: an error that jumps out of normal flow until something catches it.
+- **Result type**: a return value that is either "ok with data" or "failed with a reason".
+- **Swallowing**: catching an error and doing nothing useful with it.
+- **Cause chain**: wrapping an error with context while keeping the original inside.
+- **Fail fast**: stop at the first sign of a broken assumption instead of limping on.
+
 A first pass is in [Error handling](/learn/design-principles/09-clean-code-and-refactoring/02-error-handling). This lesson focuses on choosing a strategy.
 
 ## Classify first

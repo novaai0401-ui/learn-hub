@@ -6,6 +6,22 @@ objectives:
   - Answer concisely under time pressure
 ---
 
+## Explain it like I'm 10
+
+This lesson is a quick-fire drill: forty short questions from across the deployment design track, each with a one or two sentence answer.
+
+Think of times-tables practice. You already know how multiplication works; the drill makes the answers come out instantly, so in a real test you can spend your thinking time on the hard problems.
+
+Tiny example: "What does maxUnavailable control?" How many copies may be not ready during a rolling update. "What is a burn rate of 1?" Using the error budget exactly over the whole window. "Why build once?" So the thing you tested is exactly the thing you run. If any answer takes more than a few seconds, go back to that lesson.
+
+Words to know (quick reminders):
+- **maxSurge / maxUnavailable**: extra copies allowed / missing copies allowed.
+- **Canary analysis**: deciding statistically whether the new version is worse.
+- **Feature flag**: a runtime switch for behaviour.
+- **Readiness / liveness**: ready for traffic / still alive.
+- **Burn rate**: speed of using the error budget.
+- **Drift**: reality differing from declared state.
+
 | # | Question | Answer |
 |---|---|---|
 | 1 | Immutable infra? | Replace, never patch |

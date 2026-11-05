@@ -8,6 +8,24 @@ objectives:
   - Implement a block-table KV allocator and measure fragmentation, sharing and preemption
 ---
 
+## Explain it like I'm 10
+
+A model server gets many requests at random times, some short, some long. Serving many at once is nearly free, so the question is how to group them.
+
+**Static batching** waits for a group, then runs until the longest one finishes, like a bus that will not leave until the last passenger arrives at their stop, while new passengers wait outside. **Continuous batching** lets passengers get off and on at every stop, so seats stay full.
+
+The other problem is memory for each request's KV cache. Old servers reserved one big contiguous space per request, sized for the longest possible answer, wasting most of it. **PagedAttention** (from vLLM) splits memory into small fixed blocks of 16 tokens and hands them out as needed, like a library lending out shelves one at a time. A small table remembers which blocks belong to which request. Requests with the same opening text can even share blocks.
+
+Tiny example: a request of 40 tokens needs 3 blocks of 16 (48 slots), wasting only 8 slots instead of thousands.
+
+Words to know:
+- **Continuous batching**: re-forming the batch at every generation step.
+- **Block / block table**: a fixed-size chunk of KV memory / the map from a request's chunks to real memory.
+- **Fragmentation**: memory reserved or left in gaps but not used.
+- **Prefix caching**: reusing stored KV blocks for shared starting text.
+- **Preemption**: pausing a request to free memory.
+- **TTFT / TPOT**: time to first token / time per output token.
+
 ## The serving problem
 
 Requests arrive at random times with different prompt and output lengths. Decode is memory-bound, so throughput

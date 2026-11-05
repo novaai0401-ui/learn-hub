@@ -9,6 +9,22 @@ objectives:
   - Implement a ReplicaSet reconcile loop with adoption and deletion ranking
 ---
 
+## Explain it like I'm 10
+
+Kubernetes works through control loops: small programs that keep comparing what you asked for with what really exists, and act to close the gap. They also track which objects own which, so cleaning up a parent cleans up its children.
+
+Think of a thermostat. You set 21 degrees. It keeps checking the room and turns the heater on or off. It does not need to know why the room got cold; it just looks at the current temperature. That is "level-triggered".
+
+Tiny example: a ReplicaSet wants 3 Pods and sees 2. It creates 1. Someone deletes 1; it creates another. If you delete the ReplicaSet, its Pods have an ownerReference pointing to it, so the garbage collector deletes them too. If two controllers update the same object at once, the second gets a conflict because the resourceVersion has changed, and must retry with fresh data.
+
+Words to know:
+- **Control loop / controller**: code that reconciles desired and actual state.
+- **Level-triggered**: acting on current state, not individual events.
+- **Watch / informer**: a stream of changes / a cached, watched copy of objects.
+- **ownerReference**: a link from a child object to its owner.
+- **Garbage collection**: deleting children whose owner is gone.
+- **resourceVersion**: a version number used to detect conflicting updates.
+
 ## Control loops
 
 Every controller is the same loop:

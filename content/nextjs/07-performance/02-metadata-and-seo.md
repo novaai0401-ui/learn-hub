@@ -8,6 +8,23 @@ objectives:
   - Generate sitemap, robots and Open Graph images with file conventions
 ---
 
+## Explain it like I'm 10
+
+Metadata is information about a page, like its title and description, that search engines and social apps read. Next.js lets you set it statically or work it out from data, and it merges down from layouts to pages. Special files can produce a sitemap, robots rules and share images. All of this helps people find your site.
+
+Think of the label on a jar: name, ingredients, a picture. Shoppers (search engines) read the label, not the contents.
+
+Example: the root layout sets a title template "%s · LearnHub"; a blog post's generateMetadata sets the title "My post" from data, so the final title is "My post · LearnHub". Careful: if the page sets its own openGraph, it replaces the layout's whole openGraph object.
+
+**Words to know**
+- **Metadata**: data about a page, like title, description, and Open Graph tags.
+- **generateMetadata**: a function computing metadata from params or data.
+- **Metadata merging**: child segments overriding or extending parent metadata.
+- **sitemap / robots**: files telling search engines which pages exist and which to crawl.
+- **OG image**: the preview image shown when a link is shared.
+- **Structured data**: JSON-LD describing content for search engines.
+- **SEO**: search engine optimisation.
+
 ## Metadata API
 
 ```tsx

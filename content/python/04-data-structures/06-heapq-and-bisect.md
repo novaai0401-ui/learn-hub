@@ -8,6 +8,24 @@ objectives:
   - Use bisect for O(log n) search and insertion into sorted lists
 ---
 
+## Explain it like I'm 10
+
+Two tools here. A heap always keeps the smallest item on top, so you can quickly grab the next most important thing. Bisect finds where something belongs in an already sorted list by checking the middle and halving the search.
+
+For a heap, think of a hospital waiting room where the nurse always calls the most urgent patient next. The room is never fully sorted; the nurse only needs the most urgent person. For bisect, think of finding a word in a printed dictionary: open in the middle, decide earlier or later, and halve again.
+
+Tiny example: push 5, 1, 8, 3. The top is 1; take it and the top becomes 3. In sorted 1, 3, 3, 5, 8, bisect says 4 belongs at position 3, and counts the two 3s in a couple of steps.
+
+Words to know:
+- **Heap**: an arrangement with the smallest item first.
+- **Priority queue**: the most important item leaves first.
+- **heappush / heappop / heapify**: add / take the smallest / turn a list into a heap.
+- **Max-heap**: biggest on top; in Python, flip the signs.
+- **Top-k**: the k biggest or smallest items.
+- **Binary search**: find a spot by halving a sorted list.
+- **bisect_left / bisect_right**: the spot before / after equal items.
+- **insort**: insert while keeping the list sorted.
+
 ## heapq: a binary min-heap on a plain list
 
 `heapq` provides functions, not a class. The list is kept as a heap where `h[0]` is always the

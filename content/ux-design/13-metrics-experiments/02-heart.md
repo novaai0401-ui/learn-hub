@@ -8,6 +8,22 @@ objectives:
   - Distinguish vanity and guardrail metrics
 ---
 
+## Explain it like I'm 10
+
+HEART is Google's framework for choosing UX measurements. It covers Happiness, Engagement, Adoption, Retention and Task success. For each, you set a goal, choose a signal that shows progress, and turn it into a metric.
+
+It is like checking whether a new school library works. Are pupils happy with it? Do they visit often? Are new pupils starting to use it? Do they keep coming back? Can they find books?
+
+Tiny example: goal, "people find recipes easily". Signal, "they search and open a recipe". Metric, "share of searches followed by opening a recipe within 30 seconds", currently 62 percent. That is task success. Retention could be "share of users returning next week".
+
+Words to know:
+- HEART: happiness, engagement, adoption, retention, task success.
+- Goal: what you want to achieve.
+- Signal: a user action that shows progress toward the goal.
+- Metric: a number you track over time.
+- Adoption: new users starting to use something.
+- Retention: users who keep coming back.
+
 ## HEART
 
 Rodden, Hutchinson and Fu (Google, CHI 2010):

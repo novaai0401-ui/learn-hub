@@ -8,6 +8,24 @@ objectives:
   - Explain why sets are unordered and use frozenset as a dict key
 ---
 
+## Explain it like I'm 10
+
+A set is a bag where each thing appears once. It answers "is this in here?" very quickly, removes repeats, and compares groups: what they share, and what only one has.
+
+Imagine two friends' sticker collections as sets. You can instantly see the stickers they both have, the ones only Alice has, and the combined collection. A second copy of a sticker changes nothing, because sets never hold doubles.
+
+Tiny example: 3, 1, 2, 3, 1 becomes just 1, 2, 3. Alice knows bob, cy, dee and eve; Bob knows cy, eve and fay. Shared: cy and eve. Only Alice's: bob and dee. Sets have no fixed order, so sort before printing, and remember that empty curly brackets make an empty dict, not a set.
+
+Words to know:
+- **Set**: an unordered collection of unique items.
+- **Membership test (in)**: is this item present?
+- **Union (|)**: everything in either.
+- **Intersection (&)**: only what is in both.
+- **Difference (-)**: in the first but not the second.
+- **Symmetric difference (^)**: in exactly one.
+- **Deduplicate**: remove repeats.
+- **frozenset**: an unchangeable set that can be a dict key.
+
 ## A set is a dict without values
 
 Sets are hash tables of unique hashable elements: O(1) average `add`, `remove`, `in`. They are

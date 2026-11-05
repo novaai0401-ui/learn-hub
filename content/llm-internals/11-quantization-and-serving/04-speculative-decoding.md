@@ -8,6 +8,24 @@ objectives:
   - Compute the expected tokens per target call from the acceptance rate
 ---
 
+## Explain it like I'm 10
+
+A big model is slow mainly because each step reads all its weights for just one token. Checking several tokens in one step costs about the same as making one, so in speculative decoding a small, fast draft model guesses a few tokens ahead and the big model checks them at once.
+
+Analogy: a junior writer drafts the next few words of a letter; the senior editor reads them in one go, keeps those they agree with, and at the first word they would not have written, crosses it out, writes their own, and the junior restarts there.
+
+The clever part is the checking rule. Each guess is accepted with a probability set by how much the big model likes it compared with the small one. If rejected, a replacement is drawn in a corrected way. So the final text follows exactly the big model's own chances: only faster, not worse.
+
+Tiny example: if the big model accepts each guess 80 percent of the time and the draft guesses 4 tokens, each check yields about 3.4 tokens on average, not 1.
+
+Words to know:
+- **Draft model**: the small, fast model proposing tokens.
+- **Target model**: the big model whose output we want.
+- **Verification pass**: one big-model step scoring all drafted tokens.
+- **Rejection sampling**: accepting or rejecting a sample with a calculated chance so the result follows the target.
+- **Residual distribution**: the corrected chances for picking a replacement after a rejection.
+- **Acceptance rate**: how often drafts are kept.
+
 ## The idea
 
 Decode is memory-bound: one target forward reads all weights to produce one token, leaving compute idle. A forward

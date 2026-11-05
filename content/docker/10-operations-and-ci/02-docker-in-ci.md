@@ -8,6 +8,23 @@ objectives:
   - Lay out a pipeline that builds once, scans, signs and promotes by digest
 ---
 
+## Explain it like I'm 10
+
+CI pipelines build and push images automatically on every change. There are different ways to build inside a CI job, ways to cache so builds are fast, and ways to build for several CPU types at once.
+
+Think of a school bake sale where pupils bake in the school kitchen. Docker-in-Docker is building a mini kitchen inside the kitchen. Socket mounting is borrowing the main oven, which means you could mess with everyone's food. Daemonless builders are portable ovens you bring yourself. A cache is keeping leftover dough in the fridge for next week.
+
+Tiny example: GitHub Actions builds with buildx, using a registry cache so unchanged layers are reused, and produces images for amd64 and arm64 in one go. On OpenShift, a Tekton task uses Buildah, needing no privileged daemon, then pushes the image, and Harness deploys the same digest.
+
+**Words to know**
+- **CI pipeline**: automated steps that build, test and publish on each change.
+- **DinD (Docker-in-Docker)**: running a Docker daemon inside a CI container.
+- **Socket mounting**: giving the job access to the host's Docker daemon, which is risky.
+- **Daemonless builder**: tools like Buildah or Kaniko that build without a daemon.
+- **buildx**: Docker's CLI for BuildKit, including multi-arch builds.
+- **Multi-arch**: images for several CPU types, like amd64 and arm64.
+- **Tekton / Harness**: CI and CD tools used with OpenShift.
+
 ## Ways to build in CI
 
 | Approach | How | Risk / trade-off |

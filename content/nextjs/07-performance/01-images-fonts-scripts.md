@@ -8,6 +8,22 @@ objectives:
   - Pick a next/script strategy for each third-party script
 ---
 
+## Explain it like I'm 10
+
+Images, fonts and scripts are often what make pages slow or jumpy. Next.js has three helpers. next/image serves images in the right size and format and saves space so the page does not jump. next/font downloads fonts at build time and avoids layout shifts. next/script controls when third-party scripts load.
+
+Think of packing for a trip. Bring the right size of clothes (image sizes), pack them in advance (fonts at build time), and only unpack the beach gear when you reach the beach (scripts loaded later).
+
+Example: a 4000-pixel photo is shown in a 400-pixel slot on a phone with a 2x screen. The browser needs about 800 pixels, so from the widths next/image offers it picks the 828-pixel version instead of the huge file.
+
+**Words to know**
+- **next/image**: optimised image component with sizes and lazy loading.
+- **srcset / sizes**: lists of image widths and hints for which to use.
+- **next/font**: self-hosted fonts with size-adjusted fallbacks.
+- **next/script**: loads scripts with strategies like afterInteractive or lazyOnload.
+- **LCP**: Largest Contentful Paint, when the main content appears.
+- **CLS**: Cumulative Layout Shift, how much the page jumps around.
+
 ## next/image
 
 What it does: serves resized, modern-format (AVIF/WebP) images from `/_next/image` on demand, generates

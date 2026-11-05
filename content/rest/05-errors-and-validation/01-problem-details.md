@@ -8,6 +8,23 @@ objectives:
   - Design machine-readable error identifiers that clients can branch on
 ---
 
+## Explain it like I'm 10
+
+When something goes wrong, an API should explain it in a consistent shape, so client code can handle every error the same way. Problem Details is a standard JSON format for that.
+
+Think of a school sick note. Every note has the same boxes: what kind of problem, a short title, what happened, which pupil. Teachers learn to read the boxes quickly. If every parent wrote a free-style letter, teachers would have to puzzle each one out.
+
+Tiny example: {"type":"https://api.example.com/problems/out-of-stock","title":"Item out of stock","status":409,"detail":"Only 2 left","instance":"/orders/42"}. You can add extra fields, like "available": 2. You never include passwords, stack traces or internal server details.
+
+Words to know:
+- **Problem Details**: a standard JSON error format, media type application/problem+json.
+- **type**: a URI that names the kind of problem.
+- **title**: a short human summary of that kind of problem.
+- **status**: the HTTP status code.
+- **detail / instance**: what happened this time, and where.
+- **Extension member**: an extra field you add for your own needs.
+- **Stack trace**: internal code details that should never be shown to clients.
+
 ## Why a standard error format
 
 Every API invents `{"error": ...}`, `{"message": ...}`, `{"errors": [...]}`. Clients then write one

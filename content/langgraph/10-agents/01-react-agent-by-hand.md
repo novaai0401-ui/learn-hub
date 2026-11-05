@@ -8,6 +8,22 @@ objectives:
   - Bound the loop and produce a structured final answer
 ---
 
+## Explain it like I'm 10
+
+An agent is an AI that thinks, uses a tool, looks at the result, and repeats until it can answer. ReAct is the name for this "reason, then act" loop. Here you build it from scratch as a graph.
+
+Think of a detective. She thinks "I should check the fingerprints", sends them to the lab (tool), reads the report, thinks again, and keeps going until she can name the culprit.
+
+Example: "What is 12 times 7 plus 3?" The AI calls `multiply(12, 7)`, gets 84, calls `add(84, 3)`, gets 87, then answers "87". That is 2 tool rounds, then a stop.
+
+Words to know:
+- **Agent**: an AI that chooses its own next actions.
+- **ReAct**: reason and act, the loop of thinking and tool use.
+- **Tool**: a function the AI can ask to run, like a calculator or search.
+- **Tool node**: the graph step that runs the requested tools.
+- **Iteration cap**: a limit on how many loops the agent may do.
+- **Structured answer**: a final answer in a fixed format, like a form with fields.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

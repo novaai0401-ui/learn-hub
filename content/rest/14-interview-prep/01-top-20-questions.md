@@ -8,6 +8,22 @@ objectives:
   - Self-test with a scored drill
 ---
 
+## Explain it like I'm 10
+
+This lesson lists the twenty REST and API design questions interviewers ask most, each with a senior answer, the follow-up they are likely to ask next, and a pointer to the lesson that proves it.
+
+Think of revising for a spelling test with the twenty words most likely to come up. If you know those really well, including the tricky follow-ups like "spell it in a sentence", you can handle almost anything the teacher picks.
+
+Tiny example: "PUT or PATCH?" A short answer: PUT replaces, PATCH changes part. The senior answer adds that PUT is idempotent, PATCH may not be, and names merge patch and JSON Patch. The follow-up: "How would you make PATCH safe to retry?" Answer: use If-Match with an ETag or an idempotency key.
+
+A self-check drill at the end helps you practise answering out loud.
+
+Words to know:
+- **Senior answer**: covers the why, the trade-offs and the edge cases.
+- **Follow-up**: the next, harder question an interviewer asks.
+- **Self-check drill**: practising answers without looking.
+- **Trade-off**: gaining one benefit by giving up another.
+
 Read the question, answer out loud, then compare. Each answer ends with the **follow-up** a good
 interviewer asks next.
 

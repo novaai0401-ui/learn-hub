@@ -8,6 +8,23 @@ objectives:
   - Use $regex and $expr correctly and know their index implications
 ---
 
+## Explain it like I'm 10
+
+Some questions are about whether a field exists, what kind of value it holds, what is inside a list, or how two fields compare. This lesson covers those operators.
+
+**Picture it:** you search a toy box. "Toys that have a label at all." "Toys whose label is a number." "Boxes that hold both a red car and a blue car." "One single car that is both red and big." That last one is special: without saying "one single car", a red small car plus a blue big car would wrongly count.
+
+**Tiny example:** reviews [ {stars 5, by Ana}, {stars 2, by Ben} ]. Asking "stars 5 and by Ben" with separate conditions matches this document, because different reviews satisfy each part. Wrapping both in one element match finds nothing, which is correct.
+
+**Words to know:**
+- **$exists**: does this field appear at all.
+- **$type**: is the value a string, number, date and so on.
+- **$all**: the array contains every listed value.
+- **$size**: the array has exactly this many items.
+- **$elemMatch**: one single array element must meet all the conditions.
+- **$regex**: match text by a pattern; only ones anchored at the start can use an index well.
+- **$expr**: use calculations, such as comparing two fields of the same document.
+
 ```mongo setup
 db.employees.insertMany([
   { _id: 1, name: "Ada", dept: "eng", salary: 120, level: 3, skills: ["go", "js"], address: { city: "London", country: "UK" }, start: ISODate("2019-02-01T00:00:00Z") },

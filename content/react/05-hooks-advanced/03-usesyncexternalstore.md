@@ -8,6 +8,22 @@ objectives:
   - Avoid the infinite-loop bug of uncached snapshots
 ---
 
+## Explain it like I'm 10
+
+Some data lives outside React, like a store library or the browser's online status. useSyncExternalStore is the safe way to read it. Because React can now pause in the middle of rendering, different parts of the screen could otherwise read different versions of the data and disagree; that is called tearing.
+
+Think of a class reading the scoreboard during a match. If half the class looks before a goal and half after, their reports disagree. The hook makes sure everyone in one render looks at the same moment.
+
+Example: a store holds count 1. During a paused render it changes to 2. Without the hook, one component shows 1 and another shows 2. With it, React notices and re-renders consistently.
+
+**Words to know**
+- **External store**: state kept outside React.
+- **Subscribe**: register a callback to be told when the store changes.
+- **Snapshot**: the current value read from the store; must return the same object if nothing changed.
+- **Tearing**: different parts of the UI showing different versions of the same data.
+- **Selector**: a function picking part of the store's state.
+- **Server snapshot**: the value to use during server rendering.
+
 ## The problem: tearing
 
 During a concurrent (yielding) render, an external mutable store can change between rendering component A and component B. A reads the old value, B the new: the UI shows two versions of the "same" data at once. This is **tearing**. React state cannot tear because React controls it; a plain global, Redux store or `window.innerWidth` can.

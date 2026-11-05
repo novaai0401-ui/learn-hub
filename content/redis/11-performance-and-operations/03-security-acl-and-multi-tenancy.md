@@ -9,6 +9,24 @@ objectives:
   - Design tenant isolation with prefixes and ACLs, and explain why SELECT databases are discouraged
 ---
 
+## Explain it like I'm 10
+
+Redis is often left unprotected by mistake. This lesson locks it down: user accounts with limited permissions, passwords, encrypted connections, blocking dangerous commands, and keeping different customers' data apart.
+
+Think of a school office. Only staff with badges get in (AUTH). Each badge opens only certain rooms (ACL). Conversations through the door are in a code (TLS). The shredder is locked away (dangerous commands). Each class has its own labelled shelf (key prefixes).
+
+Tiny example: a user "reporter" may only run GET on keys starting with report:. Trying FLUSHALL fails with a permission error. Tenant 7's keys all start with t7:, and an ACL rule limits that tenant's user to t7:*.
+
+**Words to know**
+- **Threat model**: the list of things you are protecting against.
+- **ACL**: access control list, rules for what each user may do.
+- **AUTH**: logging in with a user name and password.
+- **TLS**: encryption of network traffic.
+- **Protected mode**: refuses outside connections when no password is set.
+- **Dangerous commands**: commands like FLUSHALL or KEYS that can wipe or freeze data.
+- **Multi-tenancy**: serving many customers from one system.
+- **SELECT databases**: numbered databases in one server; not a security boundary, and not supported in Cluster.
+
 ## The threat model
 
 Redis was designed for trusted networks. An unauthenticated instance on a public IP is compromised within

@@ -8,6 +8,23 @@ objectives:
   - Apply a monotonic stack to next-greater-element problems in O(n)
 ---
 
+## Explain it like I'm 10
+
+A stack is a pile where you add and remove only at the top: last in, first out. A monotonic stack is a stack kept in sorted order, which is great for "next bigger thing" questions.
+
+**Picture it:** a stack of plates: you take the top one. For brackets, every opening bracket is a plate; a closing bracket must match the top plate, or the brackets are wrong. For the monotonic version, imagine children in a queue waiting to see over a wall; when a taller child arrives, every shorter child in front is now blocked, so they leave the stack with their answer: "the next taller one is this child".
+
+**Tiny example:** daily temperatures [70, 72, 68, 75]. Day 1 waits 1 day for a warmer one (72). Day 2 waits 2 days (75). Day 3 waits 1 day. Day 4 has none, so 0.
+
+**Words to know:**
+- **Stack**: last in, first out.
+- **Push / pop**: add to the top / remove from the top.
+- **LIFO**: last in, first out.
+- **Min stack**: a stack that can also report its smallest item instantly.
+- **Monotonic stack**: a stack kept always increasing or always decreasing.
+- **Next greater element**: the first later item that is larger.
+- **Histogram**: bars of different heights; find the largest rectangle under them.
+
 ## Stack basics
 
 In JavaScript an array is the stack: `push` and `pop` are amortized O(1). Stacks model **nesting** (brackets, HTML tags, call frames), **undo**, and **deferred work** (iterative DFS).

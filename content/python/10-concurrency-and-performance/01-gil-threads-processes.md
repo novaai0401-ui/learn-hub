@@ -8,6 +8,24 @@ objectives:
   - Reason about race conditions and locks
 ---
 
+## Explain it like I'm 10
+
+Sometimes you want many jobs done at once. Threads are workers sharing one workspace; processes are separate workers with their own workspaces. In standard Python a rule called the GIL lets only one thread run Python code at a time, which decides which tool fits.
+
+Think of a kitchen with one special stirring spoon, and only the cook holding it may stir. If jobs are mostly waiting (water boiling, a delivery), several cooks in one kitchen work well: whoever waits hands the spoon over. If every job needs constant stirring, extra cooks do not help; you need separate kitchens, each with its own spoon. Those are processes.
+
+Tiny example: fetching 50 web pages is mostly waiting, so threads or asyncio suit it. Resizing 10,000 images in pure Python is all stirring, so use processes. Two threads adding 1 to a counter of 0 can both read 0 and both write 1; a lock fixes it.
+
+Words to know:
+- **Thread / process**: a worker sharing memory / a separate program.
+- **GIL**: one thread runs Python code at a time.
+- **I/O-bound / CPU-bound**: mostly waiting / mostly calculating.
+- **Thread / process pool**: a ready-made team of workers.
+- **Pickling**: packing data to send to another process.
+- **Race condition**: the result depends on who goes first.
+- **Lock**: lets one worker in at a time.
+- **Free-threaded build**: an optional Python without the GIL.
+
 > **Browser note.** This course runs on Pyodide (WebAssembly), which cannot start OS threads or
 > processes. Threading and multiprocessing code below is shown as static snippets; runnable cells
 > simulate the ideas deterministically.

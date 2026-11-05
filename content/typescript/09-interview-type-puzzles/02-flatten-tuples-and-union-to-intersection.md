@@ -8,6 +8,20 @@ objectives:
   - Explain how UnionToIntersection exploits contravariant inference
 ---
 
+## Explain it like I'm 10
+
+Puzzles where you calculate with tuple types, like getting the length, the last item, reversing, or flattening nested tuples, all done by the type checker. A trickier one turns a union ("this or that") into an intersection ("this and that") using the fact that function inputs flip direction.
+
+Think of stacking blocks with instructions only. "Take the first block off, put it at the end of a new tower, repeat" reverses a tower without ever touching the blocks.
+
+Example: Reverse<[1, 2, 3]> is [3, 2, 1]. Flatten<[1, [2, [3]]]> is [1, 2, 3]. UnionToIntersection<{a: 1} | {b: 2}> is {a: 1} & {b: 2}.
+
+**Words to know**
+- **Tuple type**: a fixed-length list type.
+- **Variadic tuple**: spreading tuples inside tuples, like [...A, ...B].
+- **Recursive conditional type**: a conditional type that calls itself.
+- **Contravariance**: function parameter positions flip assignability, which turns unions into intersections when inferred.
+
 ## Tuple basics at the type level
 
 ```typescript run

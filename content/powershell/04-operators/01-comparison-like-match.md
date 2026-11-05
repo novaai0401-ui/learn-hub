@@ -8,6 +8,22 @@ objectives:
   - Predict scalar vs collection results
 ---
 
+## Explain it like I'm 10
+
+PowerShell compares values with words like -eq (equals) and -gt (greater than) instead of symbols. -like matches simple wildcard patterns, and -match uses regular expressions. By default, comparisons ignore upper and lower case.
+
+Think of a games referee with different rule books. -eq asks "exactly the same?". -like asks "does it fit this simple stencil, like starts with A?". -match asks "can you find this detailed pattern anywhere inside?". When you hand the referee a whole team instead of one player, the referee returns the players who pass, not a yes or no.
+
+Tiny example: 'Apple' -eq 'apple' is True. 'Apple' -like 'A*' is True. 'order-42' -match '\d+' is True and $Matches[0] is 42. 1,2,3 -gt 1 returns 2 and 3.
+
+Words to know:
+- **Comparison operator**: -eq, -ne, -gt, -lt, -ge, -le.
+- **Case-insensitive**: treating A and a the same; add c, like -ceq, to make it strict.
+- **Wildcard**: \* for anything, ? for one character.
+- **Regular expression**: a pattern language for text.
+- **$Matches**: a hashtable with the parts found by -match.
+- **Collection operand**: an array on the left, which turns a test into a filter.
+
 ## Comparison operators
 
 PowerShell uses words, not symbols, because `>` and `<` are redirection.

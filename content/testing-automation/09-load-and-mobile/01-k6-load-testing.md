@@ -8,6 +8,24 @@ objectives:
   - Explain open and closed models and coordinated omission
 ---
 
+## Explain it like I'm 10
+
+k6 is a tool that pretends to be many users at once, to see how your server copes. You write scenarios, set thresholds like "95 percent of requests under half a second", and k6 tells you if they pass.
+
+It is like testing a new school canteen by sending all classes at lunchtime at once. Does the queue stay short? Does the till crash? A closed model keeps a fixed number of pupils going round. An open model sends new pupils at a set rate no matter how slow the queue is, which is closer to real traffic.
+
+Tiny example: 50 virtual users for 2 minutes. 95 percent of requests finish under 250 milliseconds, the threshold is 300, so it passes and k6 exits with success. An average of 200 can hide that some users wait 3 seconds.
+
+Words to know:
+- Load test: checking performance under expected traffic.
+- k6: a load testing tool scripted in JavaScript.
+- Virtual user: a simulated user.
+- Scenario: a defined pattern of load.
+- Threshold: a pass or fail rule for a metric.
+- Open model: new arrivals at a fixed rate.
+- Closed model: a fixed number of users looping.
+- Percentile: the value under which a given share of results fall.
+
 ## Setup
 
 k6 (2.3 at the time of writing) is a Go binary running JavaScript (not Node). Since v0.57 `k6 run script.ts` works directly: it uses esbuild to strip types and does no type checking, so run `tsc --noEmit` with `@types/k6` for safety. Install it with your package manager (`winget install k6`, `brew install k6`) or use the Docker image `grafana/k6`.

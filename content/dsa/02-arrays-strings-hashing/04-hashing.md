@@ -8,6 +8,24 @@ objectives:
   - Solve Two Sum, anagram grouping and longest consecutive sequence in O(n)
 ---
 
+## Explain it like I'm 10
+
+A hash table lets you store and find things by a key almost instantly. It does this by turning the key into a number that says which slot to look in.
+
+**Picture it:** a cloakroom. You hand over your coat and get ticket number 42; later, the attendant goes straight to hook 42. Sometimes two coats get the same hook number, and the attendant hangs them together and checks both. If too many coats pile up, the cloakroom gets more hooks.
+
+**Tiny example:** Two Sum: numbers [2, 7, 11], target 9. See 2, remember "I need 7". See 7, the table says 7 is wanted, so 2 and 7 is the answer, in one pass.
+
+Grouping words that are anagrams works the same way: sort each word's letters to make a key, so "tea" and "eat" both become "aet".
+
+**Words to know:**
+- **Hash function**: turns a key into a slot number.
+- **Bucket / slot**: a place in the table.
+- **Collision**: two keys landing in the same slot.
+- **Load factor**: how full the table is; when high, it resizes.
+- **Map**: JavaScript's built-in hash table, safe for any key type and keeping insertion order.
+- **Frequency count**: counting how often each value appears.
+
 ## How a hash table works
 
 A hash function maps a key to an integer, and `index = hash % capacity` picks a bucket. Two keys can land in the same bucket, which is a **collision**. There are two strategies:

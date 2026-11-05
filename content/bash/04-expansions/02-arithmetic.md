@@ -8,6 +8,24 @@ objectives:
   - Do floating-point math with awk
 ---
 
+## Explain it like I'm 10
+
+Bash can do simple maths with whole numbers using double brackets. It cannot handle decimals on its own, so for those you call a helper like awk or bc.
+
+Think of a counting abacus: it is quick and great for whole beads, but you cannot slide half a bead. For fractions you walk to the calculator on the teacher's desk.
+
+Tiny example: $(( 7 + 5 )) gives 12. $(( 7 / 2 )) gives 3, not 3.5, because the leftover is dropped. A number with a leading zero, like 08, is read as base 8 and causes an error, a classic trap with dates.
+
+There is also a form that does maths as a test: (( count > 3 )) succeeds or fails. When the result is zero it "fails", which can stop a strict script by surprise.
+
+Words to know:
+- **$(( ))**: maths that turns into a number in your command.
+- **(( ))**: maths used as a command that succeeds or fails.
+- **Integer**: a whole number with no decimal part.
+- **Base**: number system, such as 10, 8 (octal) or 16 (hex).
+- **Overflow**: when a number grows too big and wraps around.
+- **bc / awk**: helper programs that can do decimal maths.
+
 ## Two forms
 
 - `$(( expr ))` is an **expansion**: it is replaced by the result (a string of digits).

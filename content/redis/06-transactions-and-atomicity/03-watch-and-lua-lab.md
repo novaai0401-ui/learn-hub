@@ -8,6 +8,26 @@ objectives:
   - Implement the token-bucket arithmetic a Lua rate limiter runs per request
 ---
 
+## Explain it like I'm 10
+
+This practice lesson rebuilds three safety patterns in JavaScript, because the browser tool cannot run them for real: WATCH with retries, a safe lock release script, and a token bucket rate limiter.
+
+Think of practising a fire drill with chalk lines on the playground instead of a real fire. The steps are exactly the same, so you learn them properly.
+
+- **WATCH**: like a version sticker on a jar; if the number changed since you looked, start again.
+- **Lock release**: only the child holding the matching ticket may hand back the classroom key. A numbered "fence" ticket also lets the cupboard refuse a late child with an old, lower number.
+- **Token bucket**: a jar that refills with 1 token per second, up to 3; each request takes one token, and an empty jar means "wait".
+
+Tiny example: with a bucket of 3, four requests at the same moment let 3 through and refuse the fourth. One second later, one token has dripped back, so the next request is allowed.
+
+**Words to know**
+- **Version check**: comparing a counter to see if something changed.
+- **Retry loop**: trying again after a conflict.
+- **Compare-and-delete**: delete a key only if it still holds your value.
+- **Token bucket**: a rate limiter that allows short bursts and refills steadily.
+- **Refill rate**: how fast tokens come back.
+- **Model**: code that copies the server's rules.
+
 ## Why this lab is in JavaScript
 
 The redis-cli emulator in this course does **not** implement `WATCH`, `EVAL`, `EVALSHA` or `FCALL`.

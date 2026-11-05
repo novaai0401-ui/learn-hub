@@ -8,6 +8,24 @@ objectives:
   - Use connascence to argue which coupling to remove first
 ---
 
+## Explain it like I'm 10
+
+Coupling is how much one part of code depends on another. Cohesion is how well the things inside one part belong together. Good design aims for low coupling and high cohesion.
+
+**Picture it:** a pencil case where pens are with pens and rulers with rulers is cohesive. If your pencil only works when tied to your friend's rubber, that is tight coupling: you cannot move one without the other.
+
+**Tiny example:** a function that takes a "mode" flag and behaves completely differently for each value is control coupling: the caller is steering its insides. Splitting it into two functions removes that. Passing a whole user object when only the email is needed is stamp coupling; pass just the email.
+
+Connascence is a way to rank coupling, from mild (agreeing on a name) to strong (agreeing on the order of arguments or on timing).
+
+**Words to know:**
+- **Coupling**: dependence between modules.
+- **Cohesion**: how related a module's contents are.
+- **Separation of concerns**: keeping different jobs, like data and display, in different places.
+- **Connascence**: two parts that must change together.
+- **Control coupling**: passing flags that choose another module's behaviour.
+- **Stamp coupling**: passing a large structure when a small part is used.
+
 ## Two forces
 
 - **Coupling**: how much one module must know about another. Measure: if I change A, how many other

@@ -8,6 +8,22 @@ objectives:
   - Choose between an abstract class and an interface
 ---
 
+## Explain it like I'm 10
+
+Object-oriented programming builds programs from objects that hold data and the actions on it. Four big ideas, the "pillars", describe how that is done well.
+
+**Picture it:** a TV remote. You press buttons without seeing the wires (abstraction). You cannot poke the battery level directly to a silly number (encapsulation). A fancy remote is a kind of remote and still has all the basic buttons (inheritance). The "power" button works on a TV, a radio or a fan, each doing its own thing (polymorphism).
+
+**Tiny example:** a bank account keeps its balance private, and the only way to change it is deposit or withdraw, which refuse to let the balance go below zero. That rule is an invariant the object protects.
+
+**Words to know:**
+- **Encapsulation**: hiding an object's data so only its own methods can change it.
+- **Abstraction**: showing what something does, hiding how.
+- **Inheritance**: one class reusing and extending another.
+- **Polymorphism**: one call doing different things depending on the object.
+- **Invariant**: a rule that must always be true, like "balance is never negative".
+- **Interface / abstract class**: a type that lists methods to implement / a partly built base class.
+
 ## Encapsulation: protect invariants
 
 Encapsulation is not "make fields private". It is **keeping an object's invariants true** by

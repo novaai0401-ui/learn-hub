@@ -8,6 +8,24 @@ objectives:
   - Know the standard Linux directories and what Git Bash maps them to
 ---
 
+## Explain it like I'm 10
+
+All the files on a Linux or Mac computer live in one big tree that starts at a single root, written "/". Moving around and naming files is the first skill you need.
+
+Think of a giant building. The front door is "/". A full address like "/home/ana/notes.txt" is like "front door, then hall home, then room ana, then the drawer notes". A short address like "notes.txt" means "from the room I am standing in now". Two dots means "the room just outside this one".
+
+Tiny example: you are in /home/ana. Typing cd .. takes you to /home. Typing cd - jumps back to where you just were, like a "go back" button.
+
+Copying, moving and deleting are easy, but deleting has no recycle bin here, so care matters.
+
+Words to know:
+- **Root**: the top of the tree, written /.
+- **Absolute path**: a full address starting from /.
+- **Relative path**: an address starting from where you are now.
+- **Working directory**: the folder you are currently "in".
+- **pushd / popd**: commands that remember folders on a stack so you can return to them.
+- **Hidden file**: a file whose name starts with a dot, not shown by default.
+
 ## One tree
 
 Unix has a single root `/`. Disks are **mounted** somewhere inside it. Paths:

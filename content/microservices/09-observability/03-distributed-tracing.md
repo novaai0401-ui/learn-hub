@@ -8,6 +8,23 @@ objectives:
   - Compare head and tail sampling
 ---
 
+## Explain it like I'm 10
+
+A distributed trace shows the full journey of one request through many services, as a tree of timed steps. It reveals where time is spent and where errors start.
+
+Think of a relay race recorded with a stopwatch for every runner. The whole race is the trace; each runner's leg is a span. You can see that runner three took twice as long as the others, and that the baton was dropped in leg four.
+
+Tiny example: a checkout trace of 420 ms has spans: gateway 420 ms, orders 400 ms, inventory 40 ms, payments 330 ms, and inside payments, bank call 300 ms. The slow part is clearly the bank. The traceparent header carries the trace ID and parent span ID between services. Sampling keeps, say, 10 percent of traces, plus all slow or failed ones.
+
+Words to know:
+- **Trace**: the record of one request across services.
+- **Span**: one timed operation within a trace.
+- **Parent / child span**: a step and the steps it called.
+- **traceparent**: the W3C header that carries trace context.
+- **Sampling**: keeping only some traces to control cost.
+- **OpenTelemetry**: the standard for producing traces, metrics and logs.
+- **Collector**: a service that receives, processes and forwards telemetry.
+
 ## Model
 
 A **trace** is a tree of **spans**. W3C header:

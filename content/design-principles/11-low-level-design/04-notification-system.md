@@ -8,6 +8,24 @@ objectives:
   - Explain where each pattern earns its place and how the design scales
 ---
 
+## Explain it like I'm 10
+
+A notification system sends messages to users by email, text, push and so on. It is a popular design question because it uses many patterns at once.
+
+**Picture it:** a school office sending letters home. Each family chooses how they like to hear: letter, text or email. The office uses one template ("Dear {name}, trip on {date}") and fills it in. If the text fails, it waits a bit and tries again, waiting longer each time, and keeps a list so no family gets the same note twice.
+
+**Tiny example:** a retry with backoff: the longest wait doubles each time, 100 ms, then 200, 400, 800, but never more than 1,000. With "full jitter" the actual wait is a random amount between 0 and that limit, so thousands of retries do not all fire at once. Only temporary failures are retried; a broken device token goes straight to a "dead letter" list.
+
+**Words to know:**
+- **Channel**: a way to deliver, like email, SMS or push.
+- **Strategy**: each channel as a swappable sender.
+- **Adapter**: wraps each provider's own API into one shape.
+- **Template**: a message with placeholders filled per user.
+- **Preference**: a user's chosen channels and quiet hours.
+- **Exponential backoff**: doubling the wait between retries.
+- **Jitter**: random variation added to waits.
+- **Idempotency**: making sure a repeat send does not deliver twice.
+
 ## 1. Requirements
 
 Functional: send notifications triggered by domain events (order shipped, password reset) through

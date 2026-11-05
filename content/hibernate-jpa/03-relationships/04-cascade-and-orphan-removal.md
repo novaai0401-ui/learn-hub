@@ -8,6 +8,22 @@ objectives:
   - Decide between ORM-level and database-level cascading deletes
 ---
 
+## Explain it like I'm 10
+
+Cascade means "when I do something to the parent, do it to the children too", like saving or deleting. Orphan removal means "if a child is taken out of the parent's list, delete it".
+
+Think of a backpack and its contents. Cascading persist is "when I pack the backpack into the car, the contents come too". Cascading remove is "when I throw the backpack away, its contents go too". Orphan removal is "if I take a sandwich out and do not put it anywhere, it goes in the bin".
+
+Tiny example: saving an Order with 2 Lines and CascadeType.PERSIST inserts 1 order and 2 lines. Removing one line from order.lines with orphanRemoval deletes that line. ON DELETE CASCADE in the database does the delete itself, without Hibernate loading each child.
+
+**Words to know**
+- **Cascade**: copying an EntityManager operation from parent to children.
+- **CascadeType**: which operations cascade: PERSIST, MERGE, REMOVE, REFRESH, DETACH or ALL.
+- **orphanRemoval**: deletes children removed from the collection.
+- **Orphan**: a child no longer attached to a parent.
+- **ON DELETE CASCADE**: a database rule deleting child rows with the parent.
+- **EntityManager**: the JPA object that saves, finds and removes entities.
+
 ## Cascade = "apply this EntityManager operation to the children too"
 
 | CascadeType | Propagates | Typical |

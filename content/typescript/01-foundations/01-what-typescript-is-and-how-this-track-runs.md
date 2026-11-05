@@ -8,6 +8,23 @@ objectives:
   - Know that this browser runtime does not type-check and how to check locally
 ---
 
+## Explain it like I'm 10
+
+TypeScript is JavaScript with labels that say what kind of value each thing should hold. A checker reads those labels before the code runs and warns you about mistakes, like passing a word where a number was expected. Then the labels are removed and plain JavaScript runs.
+
+Think of a spell-checker on homework. It underlines mistakes while you write, but the teacher only ever receives the plain essay; the red lines are not handed in.
+
+Example: you write add(a: number, b: number) and then call add(2, "3"). The checker complains before anything runs. In the final JavaScript, the ": number" labels are gone.
+
+Where the picture stops working: because the labels are erased, they cannot check data that arrives while the program runs, like a server response.
+
+**Words to know**
+- **Type**: a description of what kind of values something may hold.
+- **Static checker**: a tool that finds mistakes by reading code, not running it.
+- **Type erasure**: removing types when turning TypeScript into JavaScript.
+- **Inference**: TypeScript working out a type by itself from the code.
+- **Annotation**: a type you write explicitly, like ": number".
+
 ## TypeScript is JavaScript plus a static checker
 
 TypeScript adds a **type layer** on top of JavaScript. The compiler (`tsc`) reads the types, reports

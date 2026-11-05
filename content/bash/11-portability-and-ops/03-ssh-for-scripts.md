@@ -8,6 +8,23 @@ objectives:
   - Fan a command out to many hosts safely
 ---
 
+## Explain it like I'm 10
+
+SSH lets you log in to another computer securely and run commands there. In scripts, SSH must run without questions, time out cleanly, and pass commands across without mangling them.
+
+Think of sending instructions by courier to a distant office. Your own post room reads the letter first, then the far office reads it again. If you do not seal it carefully, both rooms may "fill in blanks", and the instruction arrives changed. That is the double-quoting problem.
+
+Tiny example: ssh web1 "df -h" runs df on web1. ssh -o BatchMode=yes web1 uptime fails fast instead of waiting for a password. rsync copies only changed files to a server.
+
+Words to know:
+- **SSH key**: a pair of files that proves who you are without a password.
+- **ssh-agent**: a helper that keeps your unlocked key in memory.
+- **~/.ssh/config**: a file of shortcuts and settings for hosts.
+- **BatchMode**: never ask the user questions.
+- **scp / rsync**: tools for copying files over SSH.
+- **Port forwarding / jump host**: sending traffic through SSH, or hopping through one server to reach another.
+- **Host key checking**: confirming the server is the one you expect.
+
 There is no SSH server here, so commands are shown statically, and the quoting behaviour is demonstrated by running
 the exact string a remote shell would receive through `bash -c`.
 

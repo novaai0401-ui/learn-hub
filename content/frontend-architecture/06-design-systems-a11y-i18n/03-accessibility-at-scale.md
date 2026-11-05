@@ -9,6 +9,23 @@ objectives:
   - Explain what automated tools catch and what needs manual and assistive-technology testing
 ---
 
+## Explain it like I'm 10
+
+Accessibility means everyone can use a site, including people who use screen readers, keyboards only, or need high contrast. At a big company, the trick is to build it into shared components and checks, not leave it to each team.
+
+**Picture it:** a school building. It is far easier to include ramps, wide doors and clear signs in the plans than to add them to every classroom later. If the shared door design is accessible, every classroom gets it for free.
+
+**Tiny example:** grey text #767676 on white has a contrast ratio of about 4.54 to 1, just meeting the normal-text minimum. A lighter grey like #999 is only about 2.8 to 1 and fails. An automated check in CI flags it, but tools catch only some problems; a person still needs to test with a keyboard and screen reader.
+
+**Words to know:**
+- **Accessibility (a11y)**: usability for people with disabilities.
+- **WCAG 2.2**: the Web Content Accessibility Guidelines.
+- **AA level**: the common legal target in WCAG.
+- **Screen reader**: software that reads the page aloud.
+- **Contrast ratio**: brightness difference between text and background.
+- **ARIA**: attributes that describe roles and states to assistive tech.
+- **Automated check**: a tool like axe that finds some issues.
+
 ## Standards and drivers
 
 - **WCAG 2.2** (W3C Recommendation, October 2023) at **level AA** is the usual target. It added criteria such as Focus Not Obscured (2.4.11), Target Size Minimum of 24 by 24 CSS px (2.5.8), Dragging Movements (2.5.7), Accessible Authentication (3.3.8) and Redundant Entry (3.3.7), and removed 4.1.1 Parsing.

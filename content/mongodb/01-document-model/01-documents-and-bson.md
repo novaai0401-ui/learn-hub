@@ -8,6 +8,23 @@ objectives:
   - Name the BSON types that behave differently from JSON
 ---
 
+## Explain it like I'm 10
+
+MongoDB is a database that stores each record as one self-contained bundle of named facts, instead of splitting it across many tables. That makes it quick to save and load things that belong together, like a user and their addresses.
+
+**Picture it:** a school keeps one folder per pupil. Inside each folder is a filled-in form: name, age, a list of clubs. All folders sit in one drawer labelled "pupils". You pull one folder and you have the whole pupil.
+
+**Tiny example:** a folder might say name "Asha", age 10, clubs "chess" and "art". Another folder in the same drawer may have an extra line, like a nickname, and that is allowed.
+
+Where the picture stops working: a real folder can hold any amount of paper, but one MongoDB record has a hard size cap of 16 MB.
+
+**Words to know:**
+- **Document**: one record, a set of named fields and their values.
+- **Collection**: a group of documents, like the drawer.
+- **Database**: a group of collections.
+- **BSON**: the compact binary form MongoDB saves documents in, with extra types such as dates.
+- **Dot notation**: writing a path like `address.city` to reach a field inside a field.
+
 ## A document is a typed, ordered JSON-like object
 
 MongoDB stores **documents**: field/value pairs serialized as **BSON** (Binary JSON). A document lives in a

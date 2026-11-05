@@ -8,6 +8,23 @@ objectives:
   - Wire errors for assistive technology
 ---
 
+## Explain it like I'm 10
+
+Errors will happen, so design them well. A good error message says what went wrong and how to fix it, in plain words, next to the problem. Better still, prevent errors. And make sure screen reader users hear about errors too.
+
+It is like a helpful teacher. Instead of writing "Wrong!" on your work, they write "You forgot to carry the 1 in the second line." Even better, they give you squared paper so your columns line up and mistakes are less likely.
+
+Tiny example: bad, "Error 422". Good, "Card number must be 16 digits. You entered 15." Keep what the user typed. Move focus to the first error, and announce it for screen readers.
+
+Words to know:
+- Error message: text explaining a problem.
+- Prevention: design that stops mistakes happening.
+- Recovery: helping the user fix the problem.
+- Constraint: a limit that stops invalid input.
+- Live region: an area screen readers announce when it changes.
+- Focus: which element is active for keyboard input.
+- aria-describedby: links an error message to its field for screen readers.
+
 ## A good error message
 
 Says what happened, why, and what to do, in user language, without blame. Near the problem.

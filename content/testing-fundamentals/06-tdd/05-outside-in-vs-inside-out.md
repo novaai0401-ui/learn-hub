@@ -8,6 +8,22 @@ objectives:
   - Choose a direction
 ---
 
+## Explain it like I'm 10
+
+There are two directions for TDD. Inside-out starts with small pieces and builds up. Outside-in starts from a test of the whole feature as a user sees it, then works inward, writing smaller tests for each piece it needs. That outer test plus inner tests is the double loop.
+
+It is like building a house. Inside-out: make bricks, then walls, then rooms, and hope it becomes the house you wanted. Outside-in: first draw the finished house and agree it with the owner, then build each part it needs. A walking skeleton is a bare frame of every room, so everything is connected from day one.
+
+Tiny example: the outer acceptance test "a user can add a book to the cart" fails. Inner tests drive the cart class, then the price lookup. When they pass, the acceptance test goes green.
+
+Words to know:
+- Inside-out: building from the smallest parts upward.
+- Outside-in: starting from the user-facing behaviour.
+- Double loop: an outer acceptance test and inner unit tests.
+- Acceptance test: a test of the feature as the user needs it.
+- Walking skeleton: the thinnest version connecting every layer end to end.
+- Classicist and mockist: test styles that often match inside-out and outside-in.
+
 ## Inside-out
 
 Begin with the core domain (price calculation), grow outward to services and controllers. Good when the domain is the risk. Danger: building objects nobody ends up needing (speculation) and a late integration surprise.

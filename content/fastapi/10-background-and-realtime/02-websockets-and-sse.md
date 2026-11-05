@@ -8,6 +8,22 @@ objectives:
   - Choose between WebSockets, SSE and polling, and scale them past one process
 ---
 
+## Explain it like I'm 10
+
+Normal web requests are question and answer. Sometimes the server needs to push updates live, like chat messages or scores. WebSockets keep a two-way line open. Server-sent events are a simpler one-way stream from server to client.
+
+Think of a walkie-talkie versus a radio station. A WebSocket is a walkie-talkie: both sides can talk any time. SSE is a radio station: the server broadcasts, and listeners just tune in.
+
+Tiny example: a chat endpoint accepts a WebSocket, checks the token during the handshake, and sends "hello Ana". A connection manager keeps a list of connected sockets. With 4 server processes, each has only its own list, so messages are shared through Redis pub/sub. SSE streams "score: 2-1" lines with StreamingResponse.
+
+**Words to know**
+- **WebSocket**: a long-lived, two-way connection.
+- **Handshake**: the first exchange that opens the connection; a good place to check auth.
+- **Connection manager**: code tracking open connections.
+- **Redis pub/sub**: Redis messaging that shares messages between processes.
+- **SSE (server-sent events)**: a one-way stream of text events over HTTP.
+- **StreamingResponse**: a FastAPI response that sends data in pieces.
+
 ## A WebSocket endpoint
 
 ```python

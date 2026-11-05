@@ -8,6 +8,21 @@ objectives:
   - Implement useFetch that aborts or ignores stale responses
 ---
 
+## Explain it like I'm 10
+
+A custom hook is your own function, named starting with "use", that combines built-in hooks so several components can reuse the same logic. This lesson builds one that waits until a value stops changing, and one that fetches data and cancels old requests when a newer one starts.
+
+Think of a recipe you write once and share with friends. Each friend cooks their own copy in their own kitchen; they do not share the same pot.
+
+Example: typing "c", "ca", "cat" quickly. useDebounce waits until you pause and gives "cat". useFetch then requests "cat" and cancels any older request, so a slow "ca" reply cannot overwrite the "cat" results.
+
+**Words to know**
+- **Custom hook**: a reusable function that calls other hooks.
+- **Debounce**: wait for changes to stop for a set time before acting.
+- **AbortController**: a tool to cancel a fetch.
+- **Race condition**: a bug where an older, slower result arrives after a newer one.
+- **Separate state per caller**: each component using a hook gets its own copy of the state.
+
 ## What a custom hook is
 
 A function whose name starts with `use` and that calls other hooks. It shares **logic**, not state: each component calling `useOnline()` gets its own state. The `use` prefix lets the linter apply the rules of hooks.

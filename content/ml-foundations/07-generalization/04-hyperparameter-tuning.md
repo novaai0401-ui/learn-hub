@@ -8,6 +8,27 @@ objectives:
   - Describe Bayesian optimization and successive halving
 ---
 
+## Explain it like I'm 10
+
+**Hyperparameters** are settings you choose before training, like the learning rate or how deep a tree may grow. The model learns its own weights; tuning is the search for good settings.
+
+Story: baking cookies, you can change oven temperature and baking time. Trying every combination from a short list is **grid search**; picking random combinations is **random search**. If only temperature really matters, a 3-by-3 grid tests just 3 temperatures in 9 bakes, while 9 random bakes test 9. That is why random search usually wins.
+
+**Bayesian optimization** is a baker who keeps notes and guesses where the best recipe probably is before each try. **Successive halving** is a bake-off: start many recipes on a tiny batch, keep the best half, give them a bigger batch, repeat until one remains.
+
+Tiny example: 8 recipes, keep 4, then 2, then 1; the winner may be a slow starter that improved most.
+
+Where the picture stops working: a bake-off can also throw out a slow starter that would have won with more time.
+
+Words to know:
+
+- **Parameter / hyperparameter**: learned by the model, versus chosen by you.
+- **Grid / random search**: every listed combination, or random samples.
+- **Log-uniform**: sampling so 0.001, 0.01 and 0.1 ranges are equally likely.
+- **Surrogate model**: the notes predicting which settings will score well.
+- **Hyperband**: several bake-offs with different starting budgets.
+- **Seed**: the starting value for randomness.
+
 ## Parameters vs hyperparameters
 
 **Parameters** are learned by training (weights). **Hyperparameters** are set before training and

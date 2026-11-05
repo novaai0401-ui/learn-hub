@@ -8,6 +8,22 @@ objectives:
   - Test custom hooks and components that use a Redux store
 ---
 
+## Explain it like I'm 10
+
+React Testing Library tests components the way a person uses them: find a button by its visible name, click it, and check what appears. It avoids testing internal details, so tests keep passing when you refactor. Jest or Vitest run the tests; MSW pretends to be the server.
+
+Think of testing a vending machine. You do not open it up to check the wiring. You press B3 and check a snack comes out.
+
+Example: render <Counter />, find the button named "Add", click it with user-event, and expect the text "Count: 1" to be on screen.
+
+**Words to know**
+- **Test runner (Jest / Vitest)**: runs tests and reports results.
+- **Query**: a way to find elements, like getByRole or findByText.
+- **Query priority**: prefer queries that match how users find things, such as role and label.
+- **user-event**: simulates real user interactions like typing and clicking.
+- **Async query (findBy)**: waits for an element to appear.
+- **MSW (Mock Service Worker)**: intercepts network requests in tests with fake responses.
+
 ## Philosophy
 
 "The more your tests resemble the way your software is used, the more confidence they can give you." Test what the user sees and does, not internal state, hook calls or component instances. Enzyme-style shallow rendering is dead (no React 18+ adapter).

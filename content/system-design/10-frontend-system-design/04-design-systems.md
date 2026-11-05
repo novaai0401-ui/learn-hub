@@ -8,6 +8,24 @@ objectives:
   - Version, distribute and govern a design system across teams
 ---
 
+## Explain it like I'm 10
+
+A design system is a shared kit of styles and ready-made components (buttons, dialogs, inputs) that many teams use, so every screen looks and behaves the same. At scale it also needs rules for versioning, accessibility and how teams contribute.
+
+Think of a LEGO set. The bricks come in standard colours and sizes (tokens), and the bigger pieces snap together in known ways (components). Because every builder uses the same bricks, models from different kids fit together. If the factory changes a brick shape, it must warn everyone first and give them an easy way to switch.
+
+Tiny example: normal text must have a contrast ratio of at least 4.5 to 1 against its background. Near-black text on an off-white surface scores about 17 to 1 and passes; a light grey on white scores only about 2.5 to 1 and fails.
+
+Words to know:
+- **Design token**: a named design value, like a colour or spacing size.
+- **Semantic token**: a token named by purpose ("danger text") rather than raw value ("red 600").
+- **Component API**: the props and parts a component offers to developers.
+- **Composition**: building components from smaller parts instead of many options.
+- **Accessibility (a11y)**: making UI usable by everyone, including keyboard and screen-reader users.
+- **Semver**: version numbers that signal breaking changes, features and fixes.
+- **Codemod**: a script that updates code automatically to a new API.
+- **Contrast ratio**: how different text and background brightness are.
+
 ## Layers
 
 ```text

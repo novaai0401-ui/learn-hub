@@ -8,6 +8,21 @@ objectives:
   - Implement a client fallback chain across eras
 ---
 
+## Explain it like I'm 10
+
+Before Streamable HTTP, the first web version of MCP (2024-11-05) used two addresses: one long-open stream where the server sent messages, and a separate address where the client posted its messages. It worked, but it was clumsy, so it was replaced. Some old servers still use it, so new clients often try the new way first and fall back to the old.
+
+Think of a walkie-talkie with two channels: you listen on channel 1 and talk on channel 2. At the start, channel 1 tells you "talk to me on channel 2 at this address." That message is the endpoint event.
+
+Tiny example: a client POSTs to "/mcp." If the server answers with an error such as "not found," the client tries the old way: it sends a GET to the same address expecting a stream, waits for the endpoint event saying "/messages?session=42," and posts its messages there.
+
+Words to know:
+- **HTTP+SSE transport**: the deprecated two-endpoint web transport.
+- **Endpoint event**: the first stream message telling the client where to post.
+- **Fallback**: trying an older method when the newer one fails.
+- **Backwards compatibility**: new software still working with old software.
+- **Long-lived connection**: a connection kept open to receive messages over time.
+
 ## HTTP+SSE (2024-11-05, deprecated since 2025-03-26)
 
 Two endpoints:

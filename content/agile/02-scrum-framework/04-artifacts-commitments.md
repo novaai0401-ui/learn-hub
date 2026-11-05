@@ -8,6 +8,22 @@ objectives:
   - Summarize the 2020 changes
 ---
 
+## Explain it like I'm 10
+
+Scrum has three artifacts, the things that make the work visible, and each comes with a commitment that gives it a clear target. The Product Backlog has the Product Goal, the Sprint Backlog has the Sprint Goal, and the Increment has the Definition of Done.
+
+Think of a holiday. The big wish list of places is the Product Backlog, with "see the coast" as the goal. Today's plan is the Sprint Backlog, with "reach the lighthouse" as today's goal. A finished day trip is the Increment, and "done" means everyone got back safe and saw it.
+
+Tiny example: 5 items were worked on, but only 3 meet the Definition of Done. Only those 3 are part of the Increment; the other 2 go back to the Product Backlog.
+
+Words to know:
+- **Artifact**: something that shows the work or value.
+- **Product Goal**: the long-term target for the product.
+- **Sprint Goal**: the single objective for this Sprint.
+- **Increment**: a usable step toward the Product Goal.
+- **Definition of Done**: the quality bar an item must meet to count.
+- **2020 Scrum Guide**: the version that added these commitments.
+
 ## The pairs
 
 | Artifact | Commitment | Job |

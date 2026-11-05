@@ -9,6 +9,23 @@ objectives:
   - Choose between Helm and Kustomize, or combine them
 ---
 
+## Explain it like I'm 10
+
+Kustomize customises Kubernetes YAML without templates. You keep a plain base, then overlays for each environment that patch only what differs, such as replica count or image tag.
+
+Think of a school uniform. Everyone has the same base uniform. Each house adds its own badge and tie colour on top (overlay). You never redraw the whole uniform; you only describe the differences.
+
+Tiny example: base has a Deployment with 1 replica and image shop:latest. The prod overlay sets replicas 4 and image shop:1.9. A strategic merge patch on containers matches by container name, so it changes just the "shop" container. A configMapGenerator makes "shop-config-7h2k9", with a hash suffix that changes when contents change, forcing Pods to roll.
+
+Words to know:
+- **Base**: shared, common manifests.
+- **Overlay**: environment-specific changes on top of a base.
+- **kustomization.yaml**: the file listing resources and changes.
+- **Strategic merge patch**: a patch that understands lists like containers by name.
+- **JSON 6902 patch**: precise add, replace or remove operations by path.
+- **Generator**: creates ConfigMaps or Secrets with hash suffixes.
+- **Transformer**: changes fields across resources, like images or replicas.
+
 ## Layout
 
 ```text

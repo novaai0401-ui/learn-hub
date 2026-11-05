@@ -8,6 +8,23 @@ objectives:
   - Open, use and close custom descriptors with exec
 ---
 
+## Explain it like I'm 10
+
+Every program has three standard channels: one for input, one for normal output, and one for error messages. Redirection lets you plug those channels into files instead of the screen.
+
+Think of a kitchen with three hatches: number 0 is where ingredients come in, number 1 is where plates go out, number 2 is where complaints go. You can point hatch 1 at a box (a file) and hatch 2 at the bin. "2>&1" means "send complaints wherever plates are going right now", so the order you write things matters.
+
+Tiny example: ls > list.txt saves the list. ls missing 2> errors.txt saves only the error. cmd > out.txt 2>&1 saves both. Sending output to /dev/null throws it away.
+
+Words to know:
+- **File descriptor**: a numbered channel a program reads or writes.
+- **stdin, stdout, stderr**: channels 0, 1 and 2.
+- **> and >>**: write to a file, replacing it or adding to the end.
+- **<**: read input from a file.
+- **2>&1**: copy where channel 1 points into channel 2.
+- **/dev/null**: a special file that swallows anything written to it.
+- **noclobber**: a setting that stops > overwriting existing files.
+
 ## The fd table
 
 Every process has a table of open **file descriptors**. By convention:

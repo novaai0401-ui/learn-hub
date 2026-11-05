@@ -7,6 +7,22 @@ objectives:
   - Argue a coverage policy
 ---
 
+## Explain it like I'm 10
+
+High coverage only tells you code ran during tests, not that it was checked. A test can run every line and assert nothing. Coverage is best used to find code with no tests at all, not as a score to chase.
+
+It is like a teacher who checks you opened every page of the book. You could flip every page without reading any. And if the school rewards page-flipping, pupils will flip faster, not read more. That is Goodhart's law.
+
+Tiny example: a test calls a function and checks nothing; coverage is 100 percent and the test can never fail. A good policy: new or changed lines in each change must be covered, called diff coverage, instead of forcing the whole project to a magic number.
+
+Words to know:
+- Coverage: the share of code that ran during tests.
+- Assertion: a check that the result is right.
+- Goodhart's law: when a measure becomes a target, it stops being a good measure.
+- Coverage policy: a team rule about coverage.
+- Diff coverage: coverage of only the lines changed in a commit.
+- Untested code: code no test ever ran.
+
 ## Coverage shows what was not tested
 
 Coverage measures execution, not verification. Low coverage reliably tells you of gaps. High coverage tells you little.

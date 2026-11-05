@@ -8,6 +8,23 @@ objectives:
   - Detect, quarantine and fix flaky tests using run history
 ---
 
+## Explain it like I'm 10
+
+A testing strategy decides how many of each kind of test to write and what each must prove. Playwright is a tool that drives a real browser to test the whole app like a user would.
+
+**Picture it:** checking a bicycle. You test each part alone, like the brakes (unit tests). You test parts working together, like gears and chain (integration tests). Then you ride it round the block (end-to-end tests). Rides are slow, so you do fewer, but they catch what part tests miss.
+
+**Tiny example:** a Playwright test clicks the button whose role is "button" and name is "Pay", then waits for "Thank you" to appear. It does not sleep for a fixed 2 seconds; it waits automatically until the text shows. A test that passes 9 times out of 10 is flaky and must be fixed or quarantined.
+
+**Words to know:**
+- **Unit / integration / end-to-end test**: one piece / pieces together / the whole app.
+- **Test pyramid / trophy**: many unit tests / more weight on integration tests.
+- **Testing Library**: tools encouraging tests that use the page like a user.
+- **Locator**: Playwright's way to find elements, ideally by role and name.
+- **Auto-waiting**: waiting until an element is ready before acting.
+- **Flaky test**: passes and fails without code changes.
+- **Sharding**: splitting tests across machines.
+
 ## Shapes and what each layer proves
 
 - **Pyramid** (many unit, some integration, few e2e): cheap fast feedback, from back-end tradition.

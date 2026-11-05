@@ -8,6 +8,23 @@ objectives:
   - Hook ApplicationRunner and lifecycle events correctly
 ---
 
+## Explain it like I'm 10
+
+Actuator adds ready-made web pages that tell you about your running app: is it healthy, what settings is it using, what are its numbers. Health is built by combining checks of each part.
+
+Think of a car dashboard. A light for oil, one for battery, one for tyres. If any important light is red, the overall "car OK" light goes red too. Some checks say "is the engine running at all?" and others say "is it ready to drive passengers?"
+
+Tiny example: the database check says UP and the disk check says DOWN. /actuator/health then reports DOWN overall. Liveness says "the app is not stuck"; readiness says "send me traffic". During startup, the app can be alive but not yet ready.
+
+**Words to know**
+- **Actuator**: Spring Boot's module for monitoring and management endpoints.
+- **Endpoint**: a URL that returns information, like /actuator/health.
+- **Health indicator**: one check, such as the database connection.
+- **Composite health**: an overall status made from several checks.
+- **Liveness**: is the app running and not stuck?
+- **Readiness**: is the app ready to accept requests?
+- **Application events**: signals like "started" or "ready" that code can react to.
+
 ## Actuator
 
 `spring-boot-starter-actuator` adds production endpoints under `/actuator`:

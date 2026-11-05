@@ -8,6 +8,22 @@ objectives:
   - Handle errors in async code and at the global level
 ---
 
+## Explain it like I'm 10
+
+Errors happen: missing files, bad input, servers that do not answer. Good error handling means throwing clear, specific errors, catching them where you can do something useful, and making sure nothing slips through unnoticed, including in async code.
+
+Think of a smoke alarm system. Each room's alarm says which room and why (a specific error type with a cause). A guard decides what to do. A "finally" step always switches the lights back on, fire or no fire.
+
+Example: validate({ age: -1 }) throws a ValidationError for the field "age" saying "age must be >= 0". The caller checks "is this a ValidationError?", prints a clear message, and passes any other kind of error on. When a JSON.parse failure is wrapped in a new HttpError, the original error rides along as its cause, so no clue is lost.
+
+**Words to know**
+- **throw / try / catch**: raise an error / run risky code / handle an error.
+- **finally**: a block that always runs after try and catch; a return in it overrides others.
+- **Error subclass**: your own error type built on Error, like ValidationError.
+- **cause**: a property linking an error to the earlier error that triggered it.
+- **Unhandled rejection**: a failed promise that nobody caught.
+- **Result type**: returning success or failure as a value instead of throwing.
+
 ## Error objects
 
 Built-ins: `Error`, `TypeError` (wrong type, calling non-function), `RangeError` (invalid length, recursion depth), `ReferenceError` (undeclared or TDZ), `SyntaxError` (parse, `JSON.parse`), `AggregateError` (`Promise.any`). Always throw `Error` instances, not strings: only errors carry a `stack`.

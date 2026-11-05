@@ -8,6 +8,21 @@ objectives:
   - Build a serialization checker for props and Server Action arguments
 ---
 
+## Explain it like I'm 10
+
+When a server component passes data to a client component, the data has to travel over the network, so it must be turned into a form that can be sent. Plain values, lists and objects are fine; things like ordinary functions or class instances cannot be sent. The same idea applies in reverse to arguments sent to Server Actions.
+
+Think of posting a parcel. You can post letters, photos and toys. You cannot post a running tap or a live goldfish.
+
+Example: passing { name: "Ana", joined: new Date() } works, because dates are supported. Passing onClick={() => alert("hi")} from a server component fails, because a normal function cannot be sent.
+
+**Words to know**
+- **Serialization**: turning a value into data that can be sent and rebuilt.
+- **Serializable**: a value that can be serialized.
+- **Props boundary**: data passed from Server to Client Components.
+- **Server Action**: a server function the client can call; its arguments must also be serializable.
+- **Promise prop**: a promise passed down and read on the client with use.
+
 ## Props from Server to Client Components
 
 Props passed from a Server Component to a Client Component are serialized into the RSC payload. React

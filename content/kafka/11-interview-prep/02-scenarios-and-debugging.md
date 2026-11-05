@@ -8,6 +8,22 @@ objectives:
   - Replay an incident timeline and identify the root cause
 ---
 
+## Explain it like I'm 10
+
+This lesson walks through real production problems the way an interviewer would: duplicates, lost messages, growing lag, out-of-order events, endless rebalances and stuck readers. For each you learn what to ask, what evidence to gather, and the fix.
+
+Think of being a doctor. A patient says "my stomach hurts". You do not guess straight away; you ask questions, look at test results, and then decide. In Kafka, the "tests" are configs, metrics and logs.
+
+Tiny example: "We see duplicate orders." Questions: is the producer idempotent? Does the consumer commit after processing? Did a rebalance happen? Evidence: logs show a rebalance at 10:02, and the consumer commits after processing. Diagnosis: at-least-once replay after the rebalance. Fix: make the order insert idempotent using the order id.
+
+Words to know:
+- **Scenario**: a described production problem.
+- **Evidence**: configs, metrics, logs that confirm a cause.
+- **Duplicate / loss**: a record processed twice / never processed.
+- **Out of order**: records for one key processed in the wrong sequence.
+- **Stuck read_committed consumer**: blocked by an open transaction that never finished.
+- **Incident replay**: re-running a failure timeline to understand it.
+
 ## How to answer
 
 1. Clarify the symptom and scope (one partition? one group? since when? after a deploy?).

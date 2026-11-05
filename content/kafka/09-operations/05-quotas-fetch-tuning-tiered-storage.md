@@ -8,6 +8,25 @@ objectives:
   - Enable tiered storage and state its limits
 ---
 
+## Explain it like I'm 10
+
+This lesson covers three tuning tools. Quotas stop one noisy app from hogging the cluster. Fetch settings let consumers choose between quick answers and bigger, more efficient reads. Tiered storage moves old data to cheap remote storage.
+
+Quotas: like a playground rule that each child gets the slide for at most five turns a minute, so no one blocks everyone else.
+
+Fetch tuning: a waiter can bring each dish as soon as it is ready (low latency) or wait until the whole table's order is ready (better efficiency).
+
+Tiered storage: recent toys stay in your room; old toys go to the attic but can still be fetched.
+
+Tiny example: client "reports" is limited to 10 MB per second; when it goes faster, the broker delays its responses. A consumer sets fetch.min.bytes to 64 KB and fetch.max.wait.ms to 200, getting bigger batches. A topic keeps 1 day on local disk and 90 days in object storage.
+
+Words to know:
+- **Quota**: a limit on bytes or request time per client.
+- **Throttling**: slowing a client that exceeds its quota.
+- **fetch.min.bytes / fetch.max.wait.ms**: minimum data to wait for / longest wait.
+- **Tiered storage**: older segments kept in remote storage like S3.
+- **Local retention**: how much stays on broker disks.
+
 ## Client quotas
 
 On a shared cluster, one runaway producer can saturate a broker's network for every tenant. **Quotas** cap usage per `user`, per `client-id`, or per both, and the limit applies **per broker**.

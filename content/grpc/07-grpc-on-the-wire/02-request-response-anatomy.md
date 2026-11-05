@@ -8,6 +8,23 @@ objectives:
   - Explain why gRPC needs HTTP trailers and what Trailers-Only means
 ---
 
+## Explain it like I'm 10
+
+A gRPC call is an HTTP/2 exchange with a specific set of headers. The request names the method, the reply sends data, and the final result, success or error, arrives in trailers at the very end.
+
+Think of sending a parcel with a note on the front saying where it goes and how long the sender will wait. The reply comes back as a parcel, and only at the end is a signed slip: "all went well" or "something failed, here is why". That slip arrives after the contents, which is why proxies must not throw it away.
+
+Tiny example: the request has :method POST, :path /shop.Orders/GetOrder, content-type application/grpc and grpc-timeout 500m (500 milliseconds). The response sends headers, the message, then trailers with grpc-status 0 (OK). If the call fails at once, the server can send only trailers, called Trailers-Only.
+
+Words to know:
+- **Pseudo-header**: special HTTP/2 headers starting with ":", like :path.
+- **:path**: the method name, as /package.Service/Method.
+- **grpc-timeout**: how long the client will wait, like 500m.
+- **Trailers**: headers sent after the body.
+- **grpc-status / grpc-message**: the result code and an optional message.
+- **Trailers-Only**: a response with no body, just the final status.
+- **Percent-encoding**: escaping special characters in grpc-message.
+
 ## A unary call on the wire
 
 ```text

@@ -9,6 +9,23 @@ objectives:
   - Write an autoscaling/v2 HPA
 ---
 
+## Explain it like I'm 10
+
+The Horizontal Pod Autoscaler adds or removes copies of your app based on how busy they are. It uses a simple formula: current copies times current usage divided by target usage, rounded up.
+
+Think of a café that wants each cashier to serve about 6 customers a minute. If 4 cashiers are each serving 9, the manager calculates 4 times 9 divided by 6 = 6 cashiers needed, and calls in 2 more. If the numbers are only slightly off, the manager does nothing, to avoid constant changes.
+
+Tiny example: 4 Pods, CPU target 50 percent of requests, current average 75 percent. Desired = ceil(4 times 75 divided by 50) = 6. If current were 52 percent, the ratio 1.04 is within the 0.1 tolerance, so no change. Usage is measured against requests, so a Pod with no CPU request cannot be scaled on CPU percentage.
+
+Words to know:
+- **HPA**: HorizontalPodAutoscaler, changes the replica count.
+- **Target utilisation**: the average usage the HPA aims for.
+- **Utilisation**: usage divided by request.
+- **Tolerance**: a 10 percent band where no scaling happens.
+- **ceil**: round up to the next whole number.
+- **metrics-server**: the component providing CPU and memory usage.
+- **Multiple metrics**: the HPA takes the highest result among them.
+
 ## The HPA object
 
 ```yaml

@@ -9,6 +9,23 @@ objectives:
   - Design a promotion flow from CI to staging to prod
 ---
 
+## Explain it like I'm 10
+
+GitOps means Git holds the desired state of your cluster, and an agent in the cluster keeps pulling from Git and correcting anything that does not match. Argo CD and Flux are the main tools.
+
+Think of a garden plan pinned to the shed and a gardener who checks the garden against it every few minutes. If a plant is missing, the gardener plants it; if a weed appears, it is removed. To change the garden, you change the plan.
+
+Tiny example: CI (Tekton or Harness) builds image 1.9 and opens a PR changing the tag in the config repo. After merge, Argo CD sees Git says 1.9 while the cluster runs 1.8 and syncs. Someone edits replicas by hand to 10; Argo CD detects drift and, with self-heal on, sets it back to Git's value. Promotion to prod is another PR to the prod folder.
+
+Words to know:
+- **GitOps**: Git as source of truth, reconciled automatically.
+- **OpenGitOps principles**: declarative, versioned, pulled, continuously reconciled.
+- **Argo CD Application**: links a repo path to a cluster destination.
+- **Sync policy / self-heal**: automatic syncing / reverting manual changes.
+- **Flux Kustomization / HelmRelease**: Flux objects for Kustomize and Helm.
+- **Drift**: cluster state differing from Git.
+- **Sync wave**: ordering resources during a sync.
+
 ## Principles (OpenGitOps)
 
 1. **Declarative:** the desired state is described declaratively.

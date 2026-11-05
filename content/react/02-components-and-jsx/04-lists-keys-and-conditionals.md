@@ -8,6 +8,21 @@ objectives:
   - Choose between ternary, && and early return for conditionals
 ---
 
+## Explain it like I'm 10
+
+To show a list, you turn each item of data into an element. Each item needs a key, a stable name, so React can tell which item is which when the list changes. You can also show or hide parts depending on conditions, and that choice can keep or reset a component's state.
+
+Think of name tags at a party. If guests swap seats, name tags let you know who is who. Without them (or using seat numbers), you might give Sam's drink to Ana.
+
+Example: a shopping list (Milk, Eggs, Bread) where each row has its own text box. You type "2 litres" in the Milk row, then delete Milk. With position keys, Eggs moves into position 0 and takes over Milk's old row, so Eggs now shows "2 litres". Using each item's own id as the key fixes it.
+
+**Words to know**
+- **map**: turning each array item into an element.
+- **key**: a stable, unique identifier for a list item.
+- **Index key**: using the position as key; breaks when items move or are removed.
+- **Conditional rendering**: showing elements based on a condition.
+- **State reset**: a component losing its state because React treats it as new.
+
 ## Lists
 
 ```tsx

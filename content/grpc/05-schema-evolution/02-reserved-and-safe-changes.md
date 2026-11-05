@@ -8,6 +8,21 @@ objectives:
   - Implement the core of a breaking-change detector
 ---
 
+## Explain it like I'm 10
+
+When you remove a field, you must mark its number and name as reserved so nobody reuses them. Bigger changes, like changing a type, are done in safe steps. Enums and services have their own rules for changing safely.
+
+Think of a retired football shirt number. When a famous player leaves, the club hangs the number up so nobody else wears it and causes confusion. To swap a player's position, the club first adds the new position, lets everyone get used to it, then removes the old one.
+
+Tiny example: deleting field 4, "fax", means writing reserved 4; reserved "fax";. To change string price = 4 into a Money message: add Money price_v2 = 7, write both for a while, move readers over, stop writing price, then reserve 4 and "price". A small detector compares old and new schemas and flags dangerous changes.
+
+Words to know:
+- **reserved**: marks field numbers or names as permanently unusable.
+- **Deprecation**: marking a field as going away, with [deprecated = true].
+- **Expand and contract**: add the new field, migrate, then remove the old one.
+- **Enum evolution**: safely adding or retiring enum values.
+- **Breaking-change detector**: a tool that compares schema versions for unsafe edits.
+
 ## Deleting a field correctly
 
 ```protobuf

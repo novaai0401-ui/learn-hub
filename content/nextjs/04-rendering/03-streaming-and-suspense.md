@@ -8,6 +8,21 @@ objectives:
   - Model the flush timeline of a page with several boundaries
 ---
 
+## Explain it like I'm 10
+
+Streaming means the server sends the page in pieces: fast parts first, slow parts later. Suspense boundaries, and loading files, mark which parts can arrive later, with a placeholder shown in the meantime. Users see something useful sooner instead of a blank screen.
+
+Think of a restaurant bringing bread and drinks first while the main course cooks, instead of making you wait for everything at once.
+
+Example: a product page's header is ready at once, the price needs 80 ms and the reviews 900 ms. With a Suspense boundary around each, the browser sees the header and skeletons straight away, the price appears at about 80 ms and the reviews at about 900 ms. Without streaming, nothing arrives until the slowest part is done.
+
+**Words to know**
+- **Streaming**: sending HTML in chunks over one response.
+- **Suspense boundary**: a wrapper with a fallback for slow children.
+- **loading.tsx**: a file that creates a Suspense boundary for a route segment.
+- **Flush**: sending a chunk of HTML to the browser.
+- **TTFB**: time to first byte, how soon the server starts responding.
+
 ## Why stream
 
 A dynamic page without streaming waits for its **slowest** query before sending a byte. With streaming,

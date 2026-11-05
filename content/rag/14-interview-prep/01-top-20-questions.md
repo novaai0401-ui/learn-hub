@@ -8,6 +8,25 @@ objectives:
   - Anticipate the follow-up behind each question
 ---
 
+## Explain it like I'm 10
+
+This lesson collects the 20 RAG questions that come up in almost every interview, with strong answers and the follow-up questions interviewers use to dig deeper. It also has a scoreboard of every search trick from this track, so you can back up claims with numbers.
+
+Think of revising for a big exam with a list of the questions that appear every year. You practise answering each one clearly, then imagine the examiner asking "and why?" so you are ready for the next step.
+
+Tiny example: if asked "how do you know hybrid search helps?", you do not say "everyone uses it". You say: "On the same test questions, keyword search alone scored X, meaning search alone scored Y, and the merged version scored higher than both, and here are the questions it fixed."
+
+The scoreboard shows the general pattern: hybrid beats either search alone, and a reranker is the strongest single addition when the right pages are already among the candidates.
+
+Words to know:
+- **Leaderboard**: a table comparing techniques on the same test.
+- **MRR**: a score for how high the first correct result appears.
+- **Recall@3**: the share of needed documents found in the top 3.
+- **Follow-up question**: the interviewer's next probe after your first answer.
+- **Ablation**: removing one part to measure what it contributed.
+- **Latency budget**: the most time a request is allowed to take.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

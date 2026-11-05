@@ -8,6 +8,20 @@ objectives:
   - Use Uppercase, Lowercase, Capitalize, Uncapitalize
 ---
 
+## Explain it like I'm 10
+
+Template literal types build and take apart text at the type level. You can say "a string that starts with 'on' then an event name", or "a number followed by 'px'". TypeScript also has helpers to change the case of text types.
+
+Think of fridge magnet letters with fixed slots: "on" + ___. Only words that fit the slot pattern are allowed.
+
+Example: type EventName = `on${"Click" | "Hover"}` gives "onClick" | "onHover". A route "/user/:id" can be parsed so TypeScript knows the parameter is called id.
+
+**Words to know**
+- **Template literal type**: a string type written with backticks and ${} placeholders.
+- **Intrinsic string helpers**: Uppercase, Lowercase, Capitalize, Uncapitalize.
+- **Parsing with infer**: matching a pattern to extract parts of a string type.
+- **Union expansion**: placeholders with unions produce every combination.
+
 ## Composing strings at the type level
 
 ```typescript run

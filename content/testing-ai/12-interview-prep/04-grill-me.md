@@ -6,6 +6,25 @@ objectives:
   - Survive chained follow-ups
 ---
 
+## Explain it like I'm 10
+
+This lesson is a pretend interview with a strict interviewer. Each answer gets a harder follow-up, so you practise defending your reasoning, not just reciting facts.
+
+It is like a spelling bee where every correct word earns a harder one. You practise staying calm, saying what you know, saying what you would check, and admitting what you do not know.
+
+Tiny example: "Your score went from 88 to 90. Ship?" You ask how many cases, and whether the dataset and judge are the same. "50 cases." Then the range of the gain almost surely includes zero, so you look at the cases that flipped. "4 got better, 3 got worse." That is noise, so you do not claim a win. The exercise works out that verdict with a McNemar test.
+
+Words to know:
+- Mock round: a practice interview.
+- Follow-up: a harder question that builds on your answer.
+- Golden set: trusted examples with expected answers.
+- Judge: an AI model used to grade outputs.
+- Human labels: grades given by people, used as the reference.
+- Flips: cases where the old and new versions disagree.
+- McNemar test: a test that uses only the flipped cases.
+- Confidence interval: a range likely to contain the true value.
+- Verdict: the decision you reach, such as ship, do not ship, or not proven.
+
 Answer aloud before reading on.
 
 **Round 1.** *"Your eval went from 88 to 90. Ship?"*

@@ -8,6 +8,24 @@ objectives:
   - Implement a contract check that tolerates additive provider changes
 ---
 
+## Explain it like I'm 10
+
+Visual testing takes screenshots and compares them with approved ones to catch unexpected look changes. Contract testing checks that two separately built pieces still agree on the shape of the data they exchange.
+
+**Picture it:** visual testing is a "spot the difference" puzzle between yesterday's and today's drawing. Tiny smudges are ignored by allowing a small threshold. Contract testing is a pen-pal agreement: "my letters will always have a date, a greeting and a signature." Each side checks its own letters against that agreement before sending.
+
+**Tiny example:** a button's colour change shows 2 percent of pixels changed, above a 0.1 percent threshold, so the test flags it for review. The checkout front end expects `{ total: number }` from the server. A contract test fails on the server side if a developer renames it to `amount`.
+
+**Words to know:**
+- **Visual regression test**: comparing screenshots to a baseline.
+- **Baseline**: the approved reference image.
+- **Threshold**: how much difference is allowed.
+- **Anti-aliasing**: edge smoothing that creates tiny pixel differences.
+- **Contract test**: checks both sides of an interface agree.
+- **Consumer-driven**: the user of an API writes the expectations.
+- **Pact**: a popular contract testing tool.
+- **BFF**: backend-for-frontend, a server API made for one front end.
+
 ## Visual regression
 
 A visual test renders a story or page, takes a screenshot and compares it to an approved baseline. Tools: Playwright `toHaveScreenshot()`, Chromatic (Storybook), Percy, Applitools (AI-assisted matching), Loki, BackstopJS.

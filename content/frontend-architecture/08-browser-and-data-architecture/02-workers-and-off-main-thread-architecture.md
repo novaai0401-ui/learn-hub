@@ -8,6 +8,23 @@ objectives:
   - Size and schedule a worker pool and reason about serialisation cost
 ---
 
+## Explain it like I'm 10
+
+Web workers let you run JavaScript on a separate thread, so heavy work does not freeze the page. Different kinds of workers suit different jobs, and talking between threads has a cost.
+
+**Picture it:** a restaurant where only one waiter talks to customers. If the waiter also cooks, customers wait. So cooks work in the kitchen and pass dishes through a hatch. The hatch takes a moment each time, so you pass whole dishes, not one pea at a time.
+
+**Tiny example:** parsing a huge JSON file on the main thread freezes the page. Moving it to a worker keeps scrolling smooth; the worker sends back the result. The Comlink pattern tags each message with an id so calling the worker feels like calling a normal async function. Messages are copied, so keep big data inside the worker. A pool of about one worker per spare CPU core can share a queue of jobs.
+
+**Words to know:**
+- **Thread**: a separate path of execution.
+- **Dedicated worker**: a worker for one page.
+- **Shared worker**: one worker used by several tabs.
+- **Service worker**: a network proxy worker, not for heavy computing.
+- **Worklet**: a tiny worker for audio or painting.
+- **postMessage**: how threads send data; it is copied unless transferred.
+- **OffscreenCanvas**: drawing on a canvas from a worker.
+
 Worker basics (structured clone, transferables, SharedArrayBuffer and COOP/COEP) are in the JavaScript track's *Rendering pipeline, performance APIs and Web Workers* lesson. Here: how to use them architecturally.
 
 ## Which worker

@@ -8,6 +8,26 @@ objectives:
   - Choose between throw, Write-Error and ThrowTerminatingError
 ---
 
+## Explain it like I'm 10
+
+try, catch and finally are how a script handles serious errors. try runs the risky code, catch deals with a problem, and finally always runs, so it is perfect for cleaning up. throw creates an error on purpose.
+
+Think of trying a new skateboard trick. try: attempt it. catch: if you fall, put on a plaster. finally: no matter what, put the board back in the shed. You can also have different plasters for different falls, like knee or elbow.
+
+Tiny example: try { Get-Item missing.txt -ErrorAction Stop } catch [System.Management.Automation.ItemNotFoundException] { 'not found' } finally { 'done' } prints not found then done.
+
+Native programs like git do not throw PowerShell errors; you must check their exit code yourself.
+
+Words to know:
+- **try**: the block of code that might fail.
+- **catch**: runs when a terminating error happens, optionally for one exception type.
+- **finally**: always runs after try and catch.
+- **throw**: raises a terminating error.
+- **Write-Error**: reports a non-terminating error.
+- **Rethrow**: passing a caught error onward with throw.
+- **trap**: an older way to handle errors for a whole scope.
+- **Exit code ($LASTEXITCODE)**: a native program's result number.
+
 ## try / catch / finally
 
 ```powershell run

@@ -8,6 +8,28 @@ objectives:
   - Use a learning-rate range test and gradient clipping
 ---
 
+## Explain it like I'm 10
+
+The learning rate is the size of each learning step, and it is the most important setting to get right. A **schedule** changes it during training instead of keeping it fixed.
+
+Think of parking a car: drive fast to reach the car park, then slow down to stop neatly in the space. Full speed all the way and you overshoot. Schedules do the same: big steps early, small steps late.
+
+**Warmup** is starting gently on a frosty morning: at the beginning everything is random, and one huge step can send the model somewhere it never recovers from.
+
+**Gradient clipping** is a speed limiter: if a step would be dangerously large, shrink it to a safe size but keep its direction.
+
+Tiny example: warm up over 4 steps (0.25, 0.5, 0.75, 1.0), then shrink evenly to 0 by step 12.
+
+Words to know:
+
+- **Schedule**: a plan for the learning rate over time.
+- **Step decay**: cut the rate by a fixed factor every so often.
+- **Cosine annealing**: lower the rate along a smooth half-wave curve.
+- **Warmup**: start tiny and ramp up.
+- **One-cycle**: rise to a peak, then fall below the start.
+- **LR range test**: try rising rates to find where the loss blows up, then pick well below that.
+- **Gradient clipping**: capping the overall gradient size.
+
 ## The most important hyperparameter
 
 If you can tune one thing, tune the learning rate. A good recipe: try values on a log scale

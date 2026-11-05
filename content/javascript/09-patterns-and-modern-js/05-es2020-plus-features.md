@@ -8,6 +8,22 @@ objectives:
   - Spot the precedence and short-circuit gotchas
 ---
 
+## Explain it like I'm 10
+
+JavaScript gets new features every year. This lesson collects the most useful recent ones: safely reading deep properties that might not exist, choosing defaults only when a value is truly missing, short ways to assign conditionally, and handy methods for reading lists and grouping items.
+
+Think of opening nested boxes to find a toy. Optional chaining is peeking carefully: if any box is missing, you just say "nothing here" instead of tripping over.
+
+Example: user?.address?.city gives undefined instead of crashing when address is missing. count ?? 10 keeps a count of 0 but replaces a missing one with 10. list.at(-1) gets the last item.
+
+**Words to know**
+- **Optional chaining (?.)**: stop and return undefined if the left side is null or undefined.
+- **Nullish coalescing (??)**: use the right side only if the left is null or undefined.
+- **Logical assignment (||=, &&=, ??=)**: assign only when the matching condition holds.
+- **Object.hasOwn**: a safe check that an object has its own property.
+- **groupBy**: split a list into groups by a key.
+- **Top-level await**: using await directly at the top of a module.
+
 ## At a glance
 
 | Year | Feature | Replaces |

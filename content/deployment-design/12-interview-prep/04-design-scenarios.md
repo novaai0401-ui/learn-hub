@@ -7,6 +7,22 @@ objectives:
   - Quantify the decisions
 ---
 
+## Explain it like I'm 10
+
+This lesson works through big design questions step by step: a deployment platform for many services, a disaster recovery plan for a money ledger that may lose no data, and handling a sudden tenfold traffic spike in a shop.
+
+Think of planning a city's bus network. You first ask how many people, where they travel and at what times. Then you design routes, spare buses and what happens when a road closes. Each choice has a cost, and you explain why it is worth it.
+
+Tiny example: for the ledger, RPO 0 means no confirmed payment can ever be lost, so writes must be confirmed in two places before saying "done" (synchronous replication). RTO 15 minutes means a standby must be ready to take over quickly, with practised failover. For the retail spike, autoscaling is too slow in 30 seconds, so you pre-scale before the sale starts and shed less important features.
+
+Words to know:
+- **Platform**: shared tooling many teams use to deploy.
+- **Ledger**: a record of financial transactions.
+- **Synchronous replication**: a write is confirmed only after copies are saved.
+- **Failover**: switching to a standby system.
+- **Pre-scaling**: adding capacity before expected load.
+- **Load shedding**: dropping less important work to protect the core.
+
 ## Scenario 1: deployment platform for 200 services
 
 **Clarify**: Kubernetes? regions? compliance? current frequency and failure rate?

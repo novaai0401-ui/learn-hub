@@ -8,6 +8,26 @@ objectives:
   - Explain the 2026-07-28 changes (no sessions, Mcp-Method/Mcp-Name, no resumability)
 ---
 
+## Explain it like I'm 10
+
+**Streamable HTTP** is how MCP talks to a server over the web. There is one address (one endpoint). The client sends each message with a POST, and the server either replies with a single answer or with a stream of messages that ends with the answer.
+
+Think of mailing questions to one post office box. Sometimes one letter comes back. Sometimes a series of postcards arrives, "working on it," "nearly there," and then the final letter.
+
+Tiny example: the client POSTs a tool call to "/mcp." A quick tool replies with plain JSON. A slow tool replies with a stream: two progress messages, then the result.
+
+Older editions gave each client a session number in a header (Mcp-Session-Id). The 2026-07-28 edition removed sessions and added headers naming the method so gateways can route without opening the body.
+
+Where the picture stops working: unlike a post box, the server must check where each request really came from (the Origin header), or a web page could trick your browser into calling a local server.
+
+Words to know:
+- **Endpoint**: a single URL the server listens on.
+- **POST / GET**: HTTP ways to send data or to request a stream.
+- **SSE (server-sent events)**: a format for a server to stream messages over HTTP.
+- **Mcp-Session-Id**: the legacy header carrying a session id.
+- **Origin**: a header saying which website made the request.
+- **Accept header**: tells the server which reply formats the client understands.
+
 ## The shape
 
 The server exposes **one endpoint path** (for example `https://api.example.com/mcp`) supporting POST (and,

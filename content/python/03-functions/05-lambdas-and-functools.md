@@ -8,6 +8,24 @@ objectives:
   - Dispatch on type with singledispatch
 ---
 
+## Explain it like I'm 10
+
+A lambda is a tiny one-line function with no name, handy for a quick rule like "sort by the second item". The functools toolbox adds helpers: pre-filling inputs, folding a list into one answer, remembering past answers, and picking a version by the type you pass.
+
+Think of a kitchen. A lambda is a sticky note with one instruction. Partial is a blender already set to "smoothie", so you only add fruit. Reduce is rolling a snowball over the snow bit by bit. A cache is a notebook of sums you have already done.
+
+Tiny example: power with exp pre-filled as 2 becomes square, so square(5) is 25. Reducing 1, 2, 3, 4 with add goes 3, 6, 10. With a cache, the 80th Fibonacci number takes a blink.
+
+Words to know:
+- **lambda**: a nameless one-expression function.
+- **Higher-order function**: takes or returns functions.
+- **partial**: a new function with some arguments filled in.
+- **reduce**: combines a list into one value step by step.
+- **operator module**: named functions for symbols like +.
+- **lru_cache / cache**: stores results of past calls.
+- **singledispatch**: picks a version by the first argument's type.
+- **cmp_to_key**: turns a compare function into a sort key.
+
 ## lambda: a single-expression function
 
 A lambda is an anonymous function whose body is one expression; it has no statements, no

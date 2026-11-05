@@ -8,6 +8,23 @@ objectives:
   - Compare text ReAct with native tool calling
 ---
 
+## Explain it like I'm 10
+
+Models often do better when they work through a problem step by step instead of blurting out an answer. Chain-of-thought means writing the reasoning out first. ReAct goes further: think, take an action, look at what came back, then think again.
+
+It is like solving a maths word problem at school. Chain-of-thought is showing your working on paper. ReAct is like a detective: "I think the cat is in the garden, so I will look there. I looked, and it is not there. So now I think it is under the bed."
+
+Tiny example: Thought: "I need today's price." Action: search "apple price". Observation: "40 rupees". Thought: "Three apples is 120." Answer: "120 rupees."
+
+Words to know:
+- Chain-of-thought: writing out reasoning steps before the answer.
+- ReAct: short for reason plus act, a loop of thought, action and observation.
+- Observation: what the agent sees after its action.
+- Parser: code that reads the model's text and pulls out the action to run.
+- Stop sequence: a word that tells the model to stop writing so your code can act.
+- Self-consistency: asking several times and taking the most common answer.
+- Native tool calling: a built-in, structured way to request tools, replacing text parsing.
+
 ## Chain-of-thought (CoT)
 
 Asking a model to reason step by step before answering (Wei et al. 2022, "Let's think step by step" in

@@ -8,6 +8,23 @@ objectives:
   - Rebuild aggregate state from an event stream with snapshots
 ---
 
+## Explain it like I'm 10
+
+In an event-driven system, services announce facts like "an order was placed" and others react. CQRS keeps the part that changes data separate from the parts that answer questions. Event sourcing stores the list of everything that happened, and works out the current state from that list.
+
+Think of a bank passbook. Instead of only writing "balance: 30", it lists every deposit and withdrawal; replay them and you get the balance (event sourcing). The teller window that takes deposits is separate from the big screen showing balances (CQRS), and the screen may update a moment late.
+
+Tiny example: events are "order 1 placed by Zoe", "order 2 placed by Zoe", "order 1 cancelled". Replaying them, Zoe has 1 open order.
+
+Words to know:
+- **Event**: a fact that already happened, named in the past tense.
+- **Command**: a request to do something, which may be refused.
+- **CQRS**: separate models for writing (commands) and reading (queries).
+- **Read model (projection)**: a view built from events, shaped for queries.
+- **Event sourcing**: storing the event list as the source of truth.
+- **Snapshot**: a saved state partway through so you need not replay from the start.
+- **Eventually consistent**: the read side catches up after a short delay.
+
 ## Kinds of event-driven
 
 (Martin Fowler's taxonomy)

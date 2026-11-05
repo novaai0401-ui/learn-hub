@@ -8,6 +8,21 @@ objectives:
   - Explain event delegation at the root (React 17+), synthetic events and the capture/bubble order with native listeners
 ---
 
+## Explain it like I'm 10
+
+Before hooks, React components were often classes with special methods that run at certain moments: when first shown, after updates, and before removal. Interviews still ask about them. React also wraps browser events in its own event objects and listens at the top of the app rather than on every element.
+
+Think of a pet's life: arriving home (mount), daily check-ups (update), and saying goodbye (unmount). Each stage has its own checklist method.
+
+Example: componentDidMount fetches data once when shown; the hook version is useEffect with an empty dependency list. A click on a button is caught by one listener at the app root, and React works out which component should get it.
+
+**Words to know**
+- **Class component**: a component written as a class with a render method.
+- **Lifecycle method**: a method called at a stage, like componentDidMount.
+- **Error boundary**: a class component that catches errors from children while rendering.
+- **Synthetic event**: React's wrapper around a browser event.
+- **Event delegation**: listening on one parent (the root container) for many children's events.
+
 ## Why classes still come up
 
 New code uses function components, but large codebases still have class components, error boundaries **must** be classes, and interviewers use lifecycles to test whether you understand render vs commit.

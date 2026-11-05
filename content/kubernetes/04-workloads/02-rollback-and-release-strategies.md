@@ -9,6 +9,22 @@ objectives:
   - Simulate revision history and undo
 ---
 
+## Explain it like I'm 10
+
+This lesson covers the commands for watching and undoing rollouts, how "undo" really works, and how to do blue-green and canary releases, either with plain Deployments or with a tool called Argo Rollouts.
+
+Think of a recipe book where every version of the recipe is kept. "Undo" does not erase today's recipe; it copies an older recipe onto a new page and uses that. So your history grows by one page.
+
+Tiny example: revision 3 of shop is broken. "kubectl rollout undo deployment/shop" re-applies revision 2's Pod template, which becomes revision 4. A canary with plain Deployments: run 9 Pods of v1 and 1 of v2 behind one Service, giving about 10 percent traffic to v2. Argo Rollouts can split exact percentages and run automatic analysis.
+
+Words to know:
+- **rollout status / history / undo / pause / resume**: commands to watch and control rollouts.
+- **Revision**: a numbered version of a Deployment's Pod template.
+- **change-cause**: an annotation recording why a revision was made.
+- **Blue-green**: two full versions, switch traffic at once.
+- **Canary**: a small share of traffic to the new version first.
+- **Argo Rollouts**: a controller providing advanced rollout strategies.
+
 ## The commands
 
 ```bash

@@ -6,6 +6,20 @@ objectives:
   - Answer the top 20 fluently
 ---
 
+## Explain it like I'm 10
+
+This lesson collects the 20 agile and Scrum questions interviewers ask most, with strong answers. Good answers explain what something is, why it exists, and a real example of using it, not just rules learned by heart.
+
+Think of explaining a board game to a friend. Saying "you roll the dice" is fine. Saying why the rule exists and a time it made the game fun shows real understanding.
+
+Tiny example: "What is the Scrum Master's job?" A strong answer: "Make the team effective with Scrum: coach self-management, remove impediments, and help the organisation. Last year I..."
+
+Words to know:
+- **Top questions**: the ones asked most often.
+- **Matching exercise**: pairing questions with key ideas.
+- **Example-backed answer**: an answer supported by real experience.
+- **Follow-up**: the next question that tests depth.
+
 Say each answer aloud in under a minute, then take the follow-up.
 
 1. **What is Agile?** A mindset, defined by four values and twelve principles, for delivering value in complex work through short feedback loops. Scrum, Kanban and XP are ways to apply it.

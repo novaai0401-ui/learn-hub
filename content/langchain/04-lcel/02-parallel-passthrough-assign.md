@@ -8,6 +8,22 @@ objectives:
   - Add computed keys with RunnablePassthrough.assign and choose with pick
 ---
 
+## Explain it like I'm 10
+
+Sometimes you want one input sent to several steps at once, then all their answers collected together. Sometimes you want to keep the original input as you go, so a later step can still see it. These tools do just that: one runs branches side by side, one passes the input along untouched, and one adds a new answer while keeping the rest.
+
+Imagine giving the same photo to three friends: one counts people, one names the colours, one guesses the place. You get back a card with three answers. Passthrough is a friend who just hands the photo back. Assign is clipping a sticky note onto the photo without covering it.
+
+Tiny example: input "the cat sat". Parallel gives {"words": 3, "upper": "THE CAT SAT"}. Assign on {"q": "hi"} adding length gives {"q": "hi", "length": 2}.
+
+Words to know:
+- **RunnableParallel**: runs several steps on the same input and returns a dictionary of their outputs.
+- **Dictionary (dict)**: a set of named values, like {"words": 3}.
+- **RunnablePassthrough**: a step that returns its input unchanged.
+- **assign**: adds new keys to a dictionary and keeps the existing ones.
+- **pick**: keeps only some keys from a dictionary.
+- **itemgetter**: a small helper that pulls one key out of a dictionary.
+
 ## RunnableParallel
 
 `RunnableParallel({"a": r1, "b": r2})` (or a dict literal next to a Runnable) gives **the same input** to

@@ -8,6 +8,23 @@ objectives:
   - Explain how hosts surface resources and why they are application-controlled
 ---
 
+## Explain it like I'm 10
+
+A **resource** is a piece of information a server makes available to read, like a file, a database row, or a settings page. Each one has an address called a URI. The app lists what is available and reads the ones it wants to show the AI.
+
+Think of a library catalogue. Each book has a call number (the URI), a title and a type, like "picture book" or "audio CD." You look in the catalogue, then fetch the item from the shelf.
+
+Tiny example: the server lists "file:///notes/todo.txt" (text) and "file:///photos/cat.png" (an image). Reading the first gives back plain text; reading the second gives back the image as an encoded blob.
+
+Resources are application-controlled: the app or the person decides which ones go to the model, unlike tools, which the model picks.
+
+Words to know:
+- **Resource**: readable data a server exposes.
+- **URI**: an address string like "file:///a.txt" that names a resource.
+- **Scheme**: the part before the colon, like "file" or "https."
+- **MIME type**: a label such as "text/plain" or "image/png" saying what kind of data it is.
+- **Blob**: binary data encoded as text (base64) so it fits in JSON.
+
 ## The Resource object
 
 ```json

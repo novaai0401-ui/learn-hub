@@ -8,6 +8,21 @@ objectives:
   - Explain defer=True and uneven branch lengths
 ---
 
+## Explain it like I'm 10
+
+A graph can split into several branches that run at the same time, then come back together. Coming back together correctly is the tricky part.
+
+Think of three friends going to different shops for a picnic: one buys bread, one fruit, one juice. The picnic should start once, after all three are back. If you say "start the picnic whenever any friend arrives", it might start three times.
+
+Example: START splits into `a` and `b`. Then `a` leads to `c`, and both `c` and `b` lead to `x`. Branch `b` is one round long, branch `a` then `c` is two. With two plain edges, `x` runs in round 2 (after `b`) and again in round 3 (after `c`), so the log reads a, b, x, c, x. With one waiting edge from `c` and `b` together, `x` runs once, in round 3.
+
+Words to know:
+- **Fan-out**: one node leading to several nodes that run in parallel.
+- **Fan-in**: several nodes leading back to one node.
+- **Join**: an edge that makes a node wait until all listed nodes have finished.
+- **Branch**: one path in a split.
+- **Deterministic merge**: combining parallel results so the order is the same every run.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

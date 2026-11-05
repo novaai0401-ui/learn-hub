@@ -9,6 +9,24 @@ objectives:
   - Correlate front-end telemetry with back-end traces while respecting privacy
 ---
 
+## Explain it like I'm 10
+
+Observability means being able to see what is going wrong for real users: errors, slowness and their causes. For front ends that includes catching errors in the browser and turning confusing built code back into readable source lines.
+
+**Picture it:** a teacher collects notes from pupils saying "I got stuck on question 4". But the notes are written in shorthand. A source map is the key that turns "q4 l1 c3092" back into "Chapter 2, line 17". Grouping notes with the same problem shows which question most pupils struggle with.
+
+**Tiny example:** an error "Cannot read properties of undefined" at `main.js:1:3092`. With the source map uploaded for release 1.4.2, the tracker shows `Cart.tsx line 17`. Errors from scripts on other domains show only "Script error." unless loaded with the right cross-origin settings.
+
+**Words to know:**
+- **Observability**: understanding a system from its outputs.
+- **window.onerror / unhandledrejection**: browser events for errors and failed promises.
+- **Error boundary**: a React component catching render errors.
+- **Grouping**: combining identical errors into one issue.
+- **Release**: the version tag attached to errors.
+- **VLQ**: the compact number encoding in source maps.
+- **Sampling**: collecting only some events to save cost.
+- **PII**: personal information that must not be sent.
+
 ## Capturing errors
 
 | Source | Hook |

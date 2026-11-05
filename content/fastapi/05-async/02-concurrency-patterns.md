@@ -8,6 +8,23 @@ objectives:
   - Reuse one AsyncClient and explain why per-request clients hurt
 ---
 
+## Explain it like I'm 10
+
+Async code can do several waiting jobs at the same time, like calling three other services at once. This lesson covers how to start them together, set time limits, cap how many run at once, handle some failing, and stop when the client leaves.
+
+Think of sending three friends to three shops at the same time instead of one after another. You give each a time limit, you do not send more friends than the car holds, and if one shop is shut, you still use what the others bought.
+
+Tiny example: three calls taking 1, 2 and 3 seconds finish in about 3 seconds with gather, not 6. A semaphore of 2 lets only 2 run at once. A timeout of 2 seconds cancels the slow one and returns a fallback. One shared httpx client reuses connections instead of opening new ones every request.
+
+**Words to know**
+- **Concurrency**: making progress on several tasks during the same time.
+- **asyncio.gather / TaskGroup**: run several coroutines at once and wait for all.
+- **Timeout**: the longest you will wait.
+- **Semaphore**: a counter limiting how many tasks run at once.
+- **Partial failure**: some tasks fail while others succeed.
+- **httpx.AsyncClient**: an async HTTP client with connection pooling.
+- **Cancellation**: stopping a task, for example when the client disconnects.
+
 ## Fan-out with `gather`
 
 A product page aggregating three services should take max(latencies), not their sum. The downstream

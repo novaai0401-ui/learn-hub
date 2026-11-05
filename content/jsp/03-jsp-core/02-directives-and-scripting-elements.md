@@ -8,6 +8,22 @@ objectives:
   - Argue the case against scriptlets and know how to enforce the ban
 ---
 
+## Explain it like I'm 10
+
+A JSP page has special marks mixed into its HTML. Directives are instructions to the translator, like "this page uses UTF-8" or "paste in that other file". Scripting elements let you drop raw Java into the page. Doing that used to be common, but it makes pages messy and buggy, so today we use simpler tags and expressions instead.
+
+Think of a school play script. Notes in the margin for the stage crew ("lights dim here") are like directives: they are not spoken on stage. Lines written for actors are the page content. Letting each actor ad-lib whole scenes is like scriptlets: possible, but chaos.
+
+Tiny example: <%! int count = 0; %> puts count on the single shared servlet, so every visitor bumps the same number: Ana sees 1, Ben sees 2. <% int count = 0; %> is a fresh local each time, so everyone sees 1.
+
+Words to know:
+- **Directive**: a <%@ ... %> instruction for the translator: page, include or taglib.
+- **Scriptlet**: a block of Java code <% ... %> that runs inside the request method.
+- **Declaration**: <%! ... %>, which adds a field or method to the generated servlet class.
+- **Expression**: <%= ... %>, which prints the value of a piece of Java.
+- **EL and JSTL**: the cleaner modern replacements, a small expression language and a tag library.
+
+
 ## Directives: instructions to the translator
 
 ```jsp

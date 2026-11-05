@@ -9,6 +9,23 @@ objectives:
   - Allocate cluster cost to namespaces including idle capacity
 ---
 
+## Explain it like I'm 10
+
+Running Kubernetes costs money, mainly for the computers in the cluster. This lesson shows where the money goes and the main ways to spend less without hurting reliability.
+
+Think of booking tables at a restaurant for a party. If you book 20 seats but only 8 friends come, you still pay for 20 (requests far above usage). Booking a huge room that is half empty is idle capacity. Squeezing guests onto fewer tables is bin-packing. Cheap last-minute tables that might be taken back are spot instances.
+
+Tiny example: a service requests 2 CPU but uses 0.3: rightsizing to 0.5 frees 1.5 CPU per Pod. Across 40 Pods that is 60 CPU, several nodes. Scaling non-production workloads to zero at night and at weekends often saves about a third of non-production spend. Labels like "team" let you show each team its own bill.
+
+Words to know:
+- **Requests vs usage**: what is reserved / what is used.
+- **Slack**: reserved but unused capacity.
+- **Idle capacity**: node capacity nobody has requested.
+- **Rightsizing**: setting requests close to real usage.
+- **Bin-packing / consolidation**: fitting Pods onto fewer nodes.
+- **Spot instances**: cheaper machines that can be reclaimed.
+- **Cost allocation**: splitting the bill by team or app.
+
 ## Where the money goes
 
 You pay for **nodes**, and nodes are sized by **requests**: the scheduler packs by requests, autoscalers add nodes for

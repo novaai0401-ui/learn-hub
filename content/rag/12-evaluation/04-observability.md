@@ -8,6 +8,27 @@ objectives:
   - Know the tools (OpenTelemetry GenAI conventions, Langfuse, LangSmith, Phoenix) and what to alert on
 ---
 
+## Explain it like I'm 10
+
+Observability means recording what happened inside each request, so when an answer is wrong you can see which step went wrong. It also means watching numbers over time so you notice problems before users complain.
+
+Think of a parcel tracking page. It shows each stop: picked up, sorted, on the van, delivered, with times. If a parcel is late, you see exactly where it got stuck. A RAG trace does the same for one question: rewrite, search, rerank, write the answer.
+
+Tiny example: a trace shows the search found the right page but the reranker pushed it to position 4, and only the top 3 were sent. That points to the reranker, not the AI writer.
+
+Useful numbers to watch: how often search finds nothing, how often answers say "I don't know", how often answers include citations, cost per question, and slow-request times.
+
+Be careful not to store private data in logs.
+
+Words to know:
+- **Trace**: the full record of one request.
+- **Span**: one step inside a trace, with its timing and details.
+- **Attribute**: a detail saved on a span, like the ids returned.
+- **p95 latency**: the time that 95 percent of requests finish within.
+- **Citation rate**: share of answers that include citations.
+- **Online eval**: grading a sample of real production answers.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

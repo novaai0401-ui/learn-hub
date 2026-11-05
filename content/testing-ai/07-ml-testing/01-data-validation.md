@@ -8,6 +8,23 @@ objectives:
   - Detect leakage with a simple test
 ---
 
+## Explain it like I'm 10
+
+A machine learning model is only as good as its data. Data validation checks that the data has the right columns, sensible values, and a similar spread to before. It also checks that training data and live data match, and that no answer is hiding inside the inputs.
+
+It is like checking ingredients before cooking. Is it flour, not salt? Is the milk fresh? Is today's batch like last week's? And did someone accidentally leave the finished cake in the mixing bowl, so the recipe seems to work perfectly?
+
+Tiny example: ages should be 0 to 120, but one row says 250. A column called "refund_issued" predicts "will ask for refund" almost perfectly, a sign of leakage because it is only known afterwards.
+
+Words to know:
+- Data validation: automatic checks on data quality.
+- Schema: the expected columns and their types.
+- Distribution: how values are spread out.
+- Training data: the data the model learned from.
+- Serving data: the data the model sees when used for real.
+- Skew: a difference between training and serving data.
+- Label leakage: the answer sneaking into the inputs.
+
 Google's "Data Validation for Machine Learning" (Breck et al., 2019) and the "ML Test Score" treat data as code that needs tests: bad data is a leading cause of ML failures, and it raises no exception.
 
 | Check | Catches |

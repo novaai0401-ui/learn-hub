@@ -8,6 +8,23 @@ objectives:
   - State time and space complexity for each solution
 ---
 
+## Explain it like I'm 10
+
+Many list and word puzzles are solved fast with two moving "fingers" instead of checking every pair. Two pointers start at both ends, or one reads while one writes. A sliding window is a stretch that grows on one side and shrinks on the other as you move along.
+
+Think of children lined up by height, and you want two whose heights add to a target. Put one finger on the shortest and one on the tallest. Too small a total? Move the left finger up. Too big? Move the right one down. A sliding window is a magnifying glass sliding along a sentence, looking only at the letters under it.
+
+Tiny example: in 1, 3, 4, 6, 9, 11, a total of 13 is found at 4 and 9. For three in a row of 2, 1, 5, 1, 3, 2, the best total is 9, found by adding the newcomer and subtracting the leaver. The longest no-repeat stretch of "abcabcbb" is 3. Where the picture stops working: the both-ends trick needs sorted data.
+
+Words to know:
+- **Pointer**: a position you move along a list.
+- **Read / write pointers**: one scans, one marks where to keep items.
+- **Sliding window**: a moving stretch of consecutive items.
+- **Fixed / variable window**: one size / grows and shrinks.
+- **Contiguous**: next to each other, no gaps.
+- **Brute force**: trying every possibility.
+- **Time / space complexity**: how time / memory grows with input.
+
 ## Pattern 1: pointers from both ends
 
 On **sorted** input, compare the pair at `lo`/`hi` and move the pointer that brings you closer.

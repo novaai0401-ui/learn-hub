@@ -8,6 +8,28 @@ objectives:
   - Measure how chunk size and overlap change retrieval hit rate and context cost
 ---
 
+## Explain it like I'm 10
+
+Chunking means cutting long documents into smaller pieces before we search them. One summary of a whole 20-page document matches nothing well, so we cut it up and search the pieces instead.
+
+Think of cutting a pizza. Huge slices carry lots of toppings you did not ask for. Tiny slices are precise, but a cut might split a pepperoni in half. Chunking is choosing a good slice size and deciding where to cut.
+
+Four ways to cut:
+- **Fixed size**: every piece is, say, 150 letters long, even if that splits a word.
+- **Overlap**: each piece repeats the end of the previous one, so a sentence on the cut line survives whole somewhere.
+- **Sentence**: cut only between sentences.
+- **Recursive**: try big breaks first (sections, then paragraphs, then sentences) and cut smaller only when a piece is still too big.
+
+Tiny example: "It expires after 1 hour" alone loses what "it" is. A chunk that also holds the sentence before it tells you the reset link expires after 1 hour.
+
+Words to know:
+- **Chunk**: one piece of a document.
+- **Overlap**: text shared between neighbouring chunks.
+- **Token**: a small word piece; models measure limits in tokens, not letters.
+- **Tokenizer**: the tool that splits text into tokens.
+- **Hit rate**: how often the full answer lands inside one of the returned chunks.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

@@ -8,6 +8,23 @@ objectives:
   - Use attributes for binary files, diffs, merges and archives
 ---
 
+## Explain it like I'm 10
+
+Different computers end lines of text differently: Windows uses two invisible characters (CRLF), Mac and Linux use one (LF). If a team mixes them, every line can look "changed" even when nobody changed it. A .gitattributes file tells Git exactly how to handle each kind of file.
+
+Imagine pen pals in two countries, one writing dates as day/month and the other month/day. Without an agreed rule, every letter seems to contain wrong dates. .gitattributes is the agreed rule written in the shared folder, so it applies to everyone.
+
+Tiny example: you add "* text=auto" and "*.sh text eol=lf" and "*.png binary". Now Git stores text with LF, shell scripts always check out with LF so they run on Linux, and images are never altered.
+
+Words to know:
+- **CRLF / LF**: two-character Windows line ending / one-character Unix ending.
+- **core.autocrlf**: a personal setting for converting line endings.
+- **text / eol attributes**: per-file rules saved in the repo.
+- **--renormalize**: re-store existing files using the new rules.
+- **ls-files --eol**: show the line endings of each file.
+- **Diff / merge driver**: custom programs for comparing or merging a file type.
+- **export-ignore**: leave a file out of generated archives.
+
 ## The problem
 
 Windows tools traditionally write `CRLF` (`\r\n`), macOS/Linux write `LF`. If both get committed, diffs show every

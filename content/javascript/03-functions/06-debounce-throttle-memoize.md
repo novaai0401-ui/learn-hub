@@ -8,6 +8,22 @@ objectives:
   - Test time-based code with injected fake timers
 ---
 
+## Explain it like I'm 10
+
+These are three wrappers that change how often a function really runs. Debounce waits until things go quiet, then runs once. Throttle runs at most once in each time window. Memoize remembers answers so repeated questions are answered instantly from memory.
+
+Picture an elevator. Debounce is the door that waits until nobody has pressed the button for a few seconds before closing. Throttle is a turnstile that lets one person through per second no matter how many push. Memoize is a student who wrote down the answer to 7 times 8 and just reads it next time.
+
+Example: a search box. Without debounce, typing "cat" sends 3 searches. With a 300 ms debounce, it sends one search for "cat" after you stop typing.
+
+**Words to know**
+- **Higher-order function**: a function that takes or returns another function.
+- **Debounce**: run only after calls have stopped for a set time (trailing) or at the first call (leading).
+- **Throttle**: run at most once per time window.
+- **Memoize**: cache results by input so repeat calls are instant.
+- **Cache key**: the label used to look up a remembered answer.
+- **Fake clock**: a pretend timer used in tests so time can be moved forward on command.
+
 ## A fake clock
 
 Real timers make tests flaky and this platform's output must be deterministic. Inject the clock, exactly as Jest's `useFakeTimers` or a `scheduler` parameter would.

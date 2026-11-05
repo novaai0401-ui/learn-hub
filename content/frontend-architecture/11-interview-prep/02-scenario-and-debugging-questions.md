@@ -8,6 +8,22 @@ objectives:
   - Structure answers as hypothesis, evidence, fix, prevention
 ---
 
+## Explain it like I'm 10
+
+Interviewers often describe a real-looking problem, like "the page got slow after last week's release", and ask how you would find and fix it. They want to see calm reasoning from symptom to cause.
+
+**Picture it:** a doctor's visit. The patient says "my tummy hurts". A good doctor asks when it started, what changed, checks a few likely causes in order, and only then prescribes. They do not guess the rarest illness first.
+
+**Tiny example:** symptom: "invalid hook call" after adding a micro-frontend. Likely cause: two copies of React. Check: is React shared as a singleton? Fix: configure sharing and remove the extra copy. Another: bundle jumped 300 KB. Check the bundle analyser; a full library was imported instead of one function.
+
+**Words to know:**
+- **Symptom**: what users or monitors observe.
+- **Root cause**: the underlying reason.
+- **Triage**: checking likely causes in a sensible order.
+- **Hypothesis**: a guess you can test.
+- **Regression**: something that worked before and now does not.
+- **Mitigation**: a quick action to reduce harm while fixing.
+
 Answer each scenario with four parts: **hypotheses** (ranked), **evidence** you would collect to tell them apart, the **fix**, and the **prevention** so it does not recur. Interviewers grade the process as much as the answer.
 
 ## Scenarios

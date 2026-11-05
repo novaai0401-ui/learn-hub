@@ -8,6 +8,23 @@ objectives:
   - Compare multi-region modes
 ---
 
+## Explain it like I'm 10
+
+Cell-based architecture splits a system into many independent copies, called cells, each serving a slice of customers. If one cell fails, only its customers are affected. Running in several regions adds protection against whole data centres failing.
+
+Think of a big school split into houses, each with its own teachers, rooms and dinner hall. If the dinner hall in one house floods, only that house eats sandwiches; the others carry on. A cell router at the front gate knows which house each pupil belongs to.
+
+Tiny example: 1,000 customers split across 10 cells of 100. A bad deploy to cell 3 affects 10 percent of customers, not all. Shuffle sharding gives each customer a random pair of servers out of many, so two customers rarely share the exact same pair, and one bad customer harms very few others. Active-active regions both serve traffic all the time.
+
+Words to know:
+- **Cell**: an independent, complete copy of the service stack serving some customers.
+- **Cell router**: the thin layer that sends each customer to their cell.
+- **Blast radius**: how many customers one failure affects.
+- **Shuffle sharding**: giving each customer a random small subset of resources.
+- **Region**: a separate geographic data-centre location.
+- **Active-active**: several regions serving live traffic at once.
+- **Control plane independence**: the serving path keeps working even if management systems fail.
+
 ## Cell-based architecture
 
 AWS's guidance: a **cell** is a complete, independent instance of the workload, sharing no state with others, serving a subset of traffic chosen by a partition key such as customer ID. Three parts:

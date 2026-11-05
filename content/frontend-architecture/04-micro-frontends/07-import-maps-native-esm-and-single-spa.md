@@ -8,6 +8,24 @@ objectives:
   - Trace single-spa's application states through load, bootstrap, mount and unmount as the URL changes, including failure states
 ---
 
+## Explain it like I'm 10
+
+Browsers can now load JavaScript modules by themselves. Import maps tell the browser where each named module lives, which is enough to build micro-frontends without a special bundler feature. single-spa manages when each app starts and stops.
+
+**Picture it:** an address book on the fridge. When a note says "call Grandma", you look up Grandma's number. Changing the number in the book changes every call without rewriting the notes. single-spa is a stage manager deciding which act is on stage, bringing it on, and taking it off when the scene changes.
+
+**Tiny example:** an import map says `"@shop/cart"` is at `/cart/v3.js`. Every `import "@shop/cart"` now loads v3. To test v4, a developer overrides just that entry in their own browser. single-spa activates the cart app when the URL starts with `/cart`, mounting it, and unmounts it when you leave.
+
+**Words to know:**
+- **Native ES modules**: the browser's own `import` support.
+- **Import map**: JSON mapping bare module names to URLs.
+- **Scopes**: import-map rules that apply only to certain paths.
+- **es-module-shims**: a polyfill adding import-map features to browsers.
+- **single-spa**: a micro-frontend orchestrator.
+- **Lifecycle**: bootstrap, mount and unmount functions.
+- **Activity function**: decides when an app should be active.
+- **Parcel**: a single-spa component mounted manually.
+
 ## Native ES modules as the integration layer
 
 Module Federation needs a federation-aware runtime in every build. The alternative is to let the **browser's own module loader** do the composition: each MFE is built as an ES module (`output.module` / `library.type: "module"` in webpack, the default in Vite/Rolldown), deployed to an immutable URL, and the page's **import map** says which URL a bare specifier means.

@@ -8,6 +8,22 @@ objectives:
   - Use process substitution with diff, comm, paste and tee
 ---
 
+## Explain it like I'm 10
+
+Sometimes bash runs commands in a copy of itself, called a subshell. Changes made in the copy, such as setting a variable, disappear when the copy ends. Knowing when copies happen explains some confusing bugs.
+
+Think of doing homework on a photocopy of your notebook. You can scribble freely, but when you throw the copy away, your real notebook is unchanged. Round brackets ( ) make a photocopy; curly braces { } just group work in the real notebook.
+
+Tiny example: count=0; echo hi | while read x; do count=1; done; echo $count prints 0, because the loop ran in a copy. Feeding the loop with a redirect instead keeps it in your shell.
+
+Process substitution, <( cmd ), lets a command that wants a file name read another command's output instead.
+
+Words to know:
+- **Subshell**: a copy of the shell that runs commands separately.
+- **( ) vs { }**: group in a copy, or group in the current shell.
+- **lastpipe**: a setting that runs the last pipe stage in the current shell.
+- **Process substitution**: <( ) or >( ), which look like file names but connect to commands.
+
 ## ( ) vs { }
 
 | | `( list )` | `{ list; }` |

@@ -8,6 +8,23 @@ objectives:
   - Name session guarantees
 ---
 
+## Explain it like I'm 10
+
+A distributed transaction tries to make changes in several databases all succeed or all fail together. The classic method, two-phase commit, works but is slow and fragile, so microservices usually avoid it. CAP and PACELC describe the trade-offs any distributed data system faces.
+
+Think of a wedding. The official asks each person "do you agree?" (phase one). Only if both say yes do they declare "you are married" (phase two). If the official faints between the two steps, everyone is stuck waiting, unsure what happened.
+
+Tiny example: moving £10 from a bank in one service to a wallet in another. With two-phase commit, a coordinator asks both "can you commit?", both lock the money, then the coordinator says "commit". If it crashes in between, both stay locked. CAP says that during a network split you must choose: stay consistent or stay available.
+
+Words to know:
+- **Transaction**: a group of changes that all happen or none happen.
+- **Two-phase commit (2PC)**: a prepare step then a commit step, run by a coordinator.
+- **Coordinator**: the party that drives 2PC.
+- **CAP theorem**: during a partition, choose consistency or availability.
+- **Partition**: a network split between parts of a system.
+- **PACELC**: adds that even without partitions you trade latency against consistency.
+- **Consistency model**: the rules for what reads can see, such as strong or eventual.
+
 ## 2PC
 
 A coordinator asks all participants to **prepare** (vote, hold locks, durably log). If all say yes it tells them to **commit**, otherwise abort. Weakness: if the coordinator dies after prepare, participants hold locks and cannot decide. It also needs XA support across all stores; Kafka and many NoSQL stores do not join an XA transaction. Throughput suffers from held locks. Hence sagas. Three-phase commit reduces blocking only under assumptions (no partitions) that real networks break, so nobody ships it; consensus-backed commit (Spanner) is the real answer.

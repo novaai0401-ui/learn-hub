@@ -8,6 +8,24 @@ objectives:
   - Handle bursty schedules, missed runs and retries with at-least-once semantics and idempotent jobs
 ---
 
+## Explain it like I'm 10
+
+A distributed task scheduler is "cron at scale": it starts millions of jobs at the right times, like "every hour" or "at 9 am Tuesday", using many machines, without skipping runs or running the same job twice at once.
+
+Think of a school bell system with a hall monitor. The monitor (dispatcher) watches the clock and, when a bell is due, puts a task card in a tray. Helpers (workers) take a card and sign it out for 30 seconds, waving every few seconds to say "still working". If a helper disappears, the sign-out runs out and someone else takes the card. Each new sign-out gets a higher number, so a helper who wakes up late with an old number is ignored.
+
+Tiny example: thousands of jobs want to run at exactly 10:00:00. Jobs that do not care about the exact second get spread over 10:00:00 to 10:00:30 so the machines are not swamped.
+
+Words to know:
+- **Cron expression**: a short text rule for repeating times, like "every hour".
+- **Dispatcher**: the part that decides a run is due and queues it.
+- **Worker**: the part that actually executes jobs.
+- **Lease**: a time-limited claim on a job that must be renewed.
+- **Fencing token**: a rising number that blocks a worker with an outdated claim.
+- **Misfire policy**: what to do about runs missed while the scheduler was down.
+- **Idempotent job**: a job that is safe to run more than once.
+- **Jitter**: a small random delay to spread work out.
+
 ## 1. Requirements
 
 **Functional.** Register jobs with a cron expression or a one-off time, a payload (which handler, arguments), a timeout, a retry policy. Pause, resume, delete, trigger now. See run history and logs per job.

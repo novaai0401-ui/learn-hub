@@ -8,6 +8,22 @@ objectives:
   - Explain utf8mb4, collation suffixes and case-insensitive comparison
 ---
 
+## Explain it like I'm 10
+
+MySQL has several types for dates and times; some store the clock time as written, others convert it based on time zones. ENUM restricts a column to a fixed list of words but has traps when the list changes. Character sets decide which characters can be stored, and collation decides how text is compared and sorted, for example whether "a" equals "A".
+
+Think of writing a party time on an invitation. DATETIME is writing "3 pm" on the card. TIMESTAMP is writing "3 pm London time" and having it shown as local time for each guest.
+
+Example: with a case-insensitive collation, WHERE name = 'ana' finds "Ana". Old utf8 cannot store emoji; utf8mb4 can.
+
+**Words to know**
+- **DATETIME**: a date and time stored as written, without time zone conversion.
+- **TIMESTAMP**: stored in UTC and converted using the session time zone; limited range.
+- **ENUM**: a column limited to listed string values, stored as numbers.
+- **Character set**: which characters can be stored, like utf8mb4.
+- **Collation**: rules for comparing and sorting text.
+- **Case-insensitive (_ci)**: collation where "a" and "A" compare equal.
+
 ## Temporal types
 
 | Type | Bytes | Range | Time zone |

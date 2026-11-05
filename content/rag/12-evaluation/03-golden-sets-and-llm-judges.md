@@ -8,6 +8,26 @@ objectives:
   - Calibrate an LLM judge with agreement and Cohen's kappa and know the judge biases
 ---
 
+## Explain it like I'm 10
+
+A golden set is a fixed list of test questions with known good answers and the documents that hold them. Without it, every change is just an opinion. This lesson shows how to build one and how to use an AI as a grader without being fooled.
+
+Think of a spelling test the teacher keeps in a drawer. The same list is used every week, so you can tell whether the class is really improving. The best words come from mistakes children really made, not just ones the teacher made up.
+
+Using an AI judge is like a helper teacher marking tests. You first check its marking against the real teacher's. Helpers have habits: some prefer longer answers, some prefer whichever answer they read first.
+
+Tiny example: the human and the AI judge agree on 17 out of 20 answers, which is 85 percent. But the judge says "pass" much more often, so many agreements are luck. A fairer score called kappa comes out around 0.67, and the judge let 3 of 8 bad answers through.
+
+Words to know:
+- **Golden set**: a versioned list of test questions with answers and sources.
+- **Stratify**: group questions by type and score each group.
+- **Synthetic question**: one written by an AI from a document.
+- **LLM-as-judge**: using an AI model to grade outputs.
+- **Position / verbosity bias**: preferring the first-shown or the longer answer.
+- **Cohen's kappa**: agreement corrected for agreement expected by chance.
+- **Calibration**: checking a judge against human labels.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

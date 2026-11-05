@@ -8,6 +8,23 @@ objectives:
   - Choose rolls over frames as a design result
 ---
 
+## Explain it like I'm 10
+
+This kata uses TDD to build a ten-pin bowling scorer. It is famous because, partway through, the design has to change before the next test can pass, which teaches you to refactor first.
+
+Bowling rules in short: a game has 10 frames. In each you get up to two rolls to knock down 10 pins. A spare is all 10 in two rolls, and scores 10 plus the next roll. A strike is all 10 in one roll, and scores 10 plus the next two rolls. The tenth frame gives bonus rolls.
+
+Tiny example: all rolls hit nothing, so the score is 0. All rolls hit 1 pin, so 20 rolls make 20. A spare of 5 and 5, then a 3, gives that frame 13. A perfect game of twelve strikes scores 300.
+
+Words to know:
+- Frame: one turn, up to two rolls.
+- Roll: one throw of the ball.
+- Spare: all 10 pins in two rolls of a frame.
+- Strike: all 10 pins in the first roll.
+- Bonus: extra points from following rolls.
+- Refactor first: changing the design before adding the next feature.
+- Validation: rejecting impossible rolls, like 11 pins.
+
 ## Rules
 
 Ten frames; a spare scores 10 plus the next roll; a strike scores 10 plus the next two; the tenth frame gets bonus rolls. A perfect game is 300.

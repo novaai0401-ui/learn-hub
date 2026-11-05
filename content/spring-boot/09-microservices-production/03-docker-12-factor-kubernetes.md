@@ -8,6 +8,23 @@ objectives:
   - Map 12-factor config to Spring's property sources in Kubernetes
 ---
 
+## Explain it like I'm 10
+
+To run a Spring app in the cloud, you package it into a container image, give it its settings from outside, and make sure Java behaves well inside the container's limits. You can also make it start faster.
+
+Think of a lunchbox. The image is the packed box: food in layers so you only repack the layer that changed. The 12-factor rule says the box does not include the recipe card for each school; each school sticks its own note on top (environment variables). Java must know the box size, or it will try to eat more than fits.
+
+Tiny example: a container with 2 GB memory. By default Java takes only 25 percent of that for its heap, which wastes space, so you set -XX:MaxRAMPercentage to about 60-75 percent. Go too high (say 90) and thread stacks and other memory no longer fit, and the pod is killed. The database password comes from a Kubernetes Secret, not from the image.
+
+**Words to know**
+- **Container image**: a packaged app with everything it needs to run.
+- **Layered jar**: a jar split so dependencies and your code are separate image layers.
+- **Buildpacks**: tools that build images without a Dockerfile.
+- **12-factor app**: a set of rules for cloud apps, like config in the environment.
+- **ConfigMap / Secret**: Kubernetes objects for settings and for sensitive values.
+- **Heap**: memory Java uses for objects.
+- **CDS / AOT / native image**: ways to start faster by precomputing work.
+
 ## Building the image
 
 ```bash

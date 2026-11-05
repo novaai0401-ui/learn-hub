@@ -9,6 +9,25 @@ objectives:
   - Place each feature on the 4.0 to 4.3 release timeline
 ---
 
+## Explain it like I'm 10
+
+This lesson covers the newest Kafka improvements a senior candidate should know: safer leader election, sturdier transactions, a queue-style way to read topics, and a new rebalance protocol for Kafka Streams.
+
+Eligible leader replicas: like keeping a list of substitute teachers who definitely saw the latest lesson, so a sub who missed it is never put in charge.
+
+Transactions hardening: like a referee checking each trade's ticket number every time, so a late, confused message from an old trade cannot sneak in.
+
+Share groups: like a box of homework sheets where any helper can grab the next sheet and must say "done" for each one; no fixed seat per helper.
+
+Tiny example: a share group with 10 workers reads one partition together, each record acknowledged separately, so more workers than partitions can help.
+
+Words to know:
+- **KIP**: Kafka Improvement Proposal, the numbered design document for a change.
+- **ELR (eligible leader replicas)**: replicas known safe to become leader even after leaving the ISR.
+- **KIP-890**: transactions made more robust against stray late writes.
+- **Share group (KIP-932)**: queue-like consumption with per-record acknowledgment.
+- **KIP-1071**: a broker-driven rebalance protocol for Kafka Streams.
+
 ## Why this lesson exists
 
 Interviewers for senior roles in 2026 expect you to know what Kafka 4.x changed, not only ZooKeeper's removal. Status by release, taken from the official upgrade notes:

@@ -9,6 +9,22 @@ objectives:
   - Simulate container start and stop ordering
 ---
 
+## Explain it like I'm 10
+
+A Pod can have helper containers. Init containers run one by one before the main app, to prepare things. Sidecars run alongside the main app for its whole life, for jobs like shipping logs or proxying traffic.
+
+Think of a school play. Before the show, stagehands set up the stage one task at a time: lights, then props (init containers). During the show, the sound engineer works alongside the actors the whole time (sidecar). The sound engineer must be ready before the actors start, and should keep working until the actors leave.
+
+Tiny example: init container "wait-for-db" loops until the database answers, then exits. A native sidecar "log-agent" is an init container with restartPolicy Always: it starts first and keeps running. The main app starts after. On shutdown, the app stops first and the sidecar last, so no final logs are lost.
+
+Words to know:
+- **Init container**: runs to completion before app containers start.
+- **Sidecar**: a helper container running alongside the main app.
+- **Native sidecar**: an init container with restartPolicy Always.
+- **Startup order**: init containers in order, then sidecars ready, then app.
+- **Shutdown order**: app containers stop before native sidecars.
+- **Shared volume**: storage containers in a Pod can both use.
+
 ## When containers share a Pod
 
 Put containers in one Pod only when they **must share a lifecycle, network or files**: a log shipper reading the app's

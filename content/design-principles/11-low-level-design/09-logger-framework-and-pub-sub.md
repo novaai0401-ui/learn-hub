@@ -8,6 +8,24 @@ objectives:
   - Explain back-pressure, ordering and delivery guarantees in both designs
 ---
 
+## Explain it like I'm 10
+
+Two infrastructure design questions. A logging framework records what a program does, at different importance levels and to different places. A pub/sub system lets senders publish messages to topics and receivers subscribe to them.
+
+**Picture it:** a logger is a school diary system: some notes are "info", some "warning", some "emergency". Each classroom can choose to only record warnings and above, and notes can go to a notebook, a noticeboard or the head's office. Pub/sub is a set of noticeboards by topic; each reader keeps a bookmark of the last notice they read.
+
+**Tiny example:** logger "app.http" has no level set, so it uses its parent "app", which is set to WARN; its INFO message "GET /orders" is dropped, but an ERROR gets through. In pub/sub, a subscriber that has read messages 0, 1 and 2 keeps its bookmark (offset) at 3, so it carries on from message 3, and a new subscriber can choose to replay from 0. Messages that keep failing go to a dead-letter queue.
+
+**Words to know:**
+- **Log level**: importance, such as DEBUG, INFO, WARN, ERROR.
+- **Appender**: where logs are written.
+- **Formatter**: how a log line looks.
+- **Hierarchical logger**: child loggers inherit settings from parents.
+- **Topic**: a named channel of messages.
+- **Offset**: a subscriber's position in a topic.
+- **Consumer group**: subscribers sharing the work.
+- **Dead-letter queue**: where failed messages are parked.
+
 ## Logger framework
 
 ### 1. Requirements

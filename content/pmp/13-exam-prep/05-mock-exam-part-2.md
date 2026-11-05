@@ -7,6 +7,21 @@ objectives:
   - Review each miss by naming why the best answer beats the runner-up
 ---
 
+## Explain it like I'm 10
+
+This is part 2 of the 6-part mock exam: 30 more original questions with a scorer and explained answers. The case is Meridian Bank, which must move its payments platform to a new system before a regulator's fixed date 11 months away. The database switch-over is planned the traditional way, while the customer screens are built in sprints.
+
+Think of a race with a finish line nobody can move. You cannot change the date, so you change what you carry: keep the must-haves and leave the nice-to-haves for later.
+
+Tiny example: question 11 has 6 stakeholders, and 4 more join. Channels go from 6 times 5 divided by 2, which is 15, to 10 times 9 divided by 2, which is 45. The answer is the increase, 30, not the new total. Other questions cover a retiring expert who alone knows the scripts, a sponsor asking you to soften a red status, bullying, earned value, a point of total assumption, and WSJF.
+
+Words to know:
+- **Regulator**: an official body whose rules a bank must follow.
+- **Cutover**: the moment you switch from the old system to the new one.
+- **Communication channels**: n times (n minus 1), divided by 2.
+- **Point of total assumption**: in a fixed-price-incentive contract, the cost at which the seller pays all further overruns.
+- **WSJF**: weighted shortest job first, cost of delay divided by job size.
+
 All questions are original, written for this track. Across the six parts the mix follows PMI's July 2026 outline: about 40% predictive and 60% agile or hybrid, and about 33% People, 41% Process and 26% Business Environment. Each part opens with a case set. Later parts include shorter recall checks too, so this is practice for judgement and pacing, not a calibrated pass predictor. All items here are single-answer; the real exam adds multiple response, matching and other formats. Allow 40 minutes per part.
 
 > **Case.** Meridian Bank must migrate its payments platform before a regulator's fixed date in 11 months. The database cutover is predictive; customer-facing screens are built by three Scrum teams. The chart shows the last four sprints for Team A.

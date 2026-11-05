@@ -8,6 +8,24 @@ objectives:
   - Implement inverted dropout and explain train vs eval mode
 ---
 
+## Explain it like I'm 10
+
+Three everyday tools for honest scores and less overfitting.
+
+- **Cross-validation**: with little data, one practice quiz is a noisy test. Cut the data into 5 slices; train on 4, quiz on the fifth, and rotate until every slice has been the quiz once, like every child taking a turn as quizmaster. Average the scores. For time-based data, only ever quiz on the future. If those scores also pick your settings, the best one is too rosy; **nested** cross-validation wraps another round around the choosing.
+- **Early stopping**: practising piano helps, until you start memorising your own mistakes. Check the quiz score after each round, remember your best, and stop once it has not improved for a few rounds, returning to that best version.
+- **Dropout**: in training, randomly sit some team members out each play, so nobody relies on one star. Survivors' outputs are scaled up so the total stays the same. In the real match everyone plays.
+
+Tiny example: quiz losses 1.0, 0.8, 0.7, 0.72, 0.69, 0.71, 0.70. Number the rounds 0, 1, 2 and so on, as the code does. Best is round 4 (0.69); rounds 5 and 6 fail to beat it, so with patience 2 you stop at round 6 and restore round 4.
+
+Words to know:
+
+- **Fold**: one slice in cross-validation.
+- **Stratified / group / time-series split**: keep class shares, keep a person together, respect time order.
+- **Patience**: non-improving rounds allowed before stopping.
+- **Inverted dropout**: scaling survivors up in training so testing needs no change.
+- **Train / eval mode**: dropout switched on or off.
+
 ## k-fold cross-validation
 
 Split the data into k folds. Train k times, each time validating on a different fold, and average.

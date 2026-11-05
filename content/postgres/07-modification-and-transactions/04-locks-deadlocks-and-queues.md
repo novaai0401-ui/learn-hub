@@ -8,6 +8,23 @@ objectives:
   - Explain deadlock detection and how lock ordering prevents it
 ---
 
+## Explain it like I'm 10
+
+When two people change the same row at once, someone's change can be lost. Locks make others wait their turn. Deadlocks happen when two people wait for each other forever. SKIP LOCKED lets workers grab different jobs without waiting.
+
+Think of two children each holding one end of a skipping rope and refusing to let go until the other does. That is a deadlock; Postgres spots it and makes one let go. A job queue is a pile of chores where each child takes a chore nobody else is holding.
+
+Tiny example: jobs 1, 2, 3 waiting. Worker A locks job 1. Worker B, using SKIP LOCKED, takes job 2 instead of waiting.
+
+**Words to know**
+- **Lock**: a hold on a row so others must wait to change it.
+- **SELECT FOR UPDATE**: read rows and lock them for changing.
+- **Pessimistic locking**: lock first, then change.
+- **Optimistic locking**: do not lock; check a version number at save time and fail if it moved.
+- **Lost update**: one change silently overwrites another.
+- **Deadlock**: two transactions each waiting for a lock the other holds.
+- **SKIP LOCKED**: skip rows someone else has locked.
+
 ## Pessimistic locking: SELECT ... FOR UPDATE
 
 ```sql setup

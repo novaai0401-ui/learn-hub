@@ -8,6 +8,24 @@ objectives:
   - Split text with re.split and keep delimiters
 ---
 
+## Explain it like I'm 10
+
+Once a regex finds something, you often want only certain parts, like the year from a date, or you want to swap matches for something else. Groups mark the parts to keep; substitution rewrites text using them.
+
+Think of a stencil "____-__-__" that matches a date, with brackets round each blank meaning "remember what was here". Then you write a new sentence from what you remembered, in any order, turning "2024-03-09" into "09/03/2024".
+
+Tiny example: from "due 2024-03-09", group 1 is 2024, group 2 is 03, group 3 is 09; named groups let you ask for "year". Replacing each number in "3 apples, 10 pears" with double itself gives "6 apples, 20 pears". A lookahead peeks ahead without taking: find a number only if " dollars" follows.
+
+Words to know:
+- **Group**: brackets that remember the matched part.
+- **Named group**: a group referred to by name.
+- **Non-capturing group**: (?:...) groups without remembering.
+- **Backreference**: \1 means "what group 1 matched".
+- **re.sub**: replace matches with text or a function's result.
+- **re.split**: cut text wherever the pattern matches.
+- **Lookahead / lookbehind**: check what follows / precedes without including it.
+- **groupdict**: named groups as a dict.
+
 ## Groups
 
 ```python run

@@ -8,6 +8,25 @@ objectives:
   - Walk a spec programmatically
 ---
 
+## Explain it like I'm 10
+
+OpenAPI is a standard file format that describes an API: its addresses, inputs, outputs, errors and security. Tools read the file to make documentation, client code, tests and mock servers.
+
+Think of the instruction booklet in a Lego box. It lists every piece, every step and what the model looks like at the end. Anyone can build the model from the booklet alone, and robots could even check whether a built model matches it.
+
+Tiny example: a tiny OpenAPI file says: path /pets/{id}, method get, parameter id is a string, response 200 returns a Pet with name and age, response 404 returns a Problem. FastAPI can generate this file automatically from your Python code.
+
+Version 3.1 lines up fully with JSON Schema, the standard way to describe data shapes.
+
+Words to know:
+- **OpenAPI**: a standard format for describing HTTP APIs.
+- **Path / operation**: an address, and one method on it.
+- **Parameter / requestBody / response**: inputs in the URL or headers, the body sent, and the replies.
+- **Components**: reusable pieces like shared schemas.
+- **Security scheme**: how clients authenticate.
+- **JSON Schema 2020-12**: the standard language for data shapes used in 3.1.
+- **Webhooks (in OpenAPI)**: a section describing calls the API makes to you.
+
 ## What it is
 
 OpenAPI (formerly Swagger) is a machine-readable description of an HTTP API. From one document you get

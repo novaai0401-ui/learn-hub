@@ -8,6 +8,21 @@ objectives:
   - Translate MySQL date functions to their SQLite equivalents and back
 ---
 
+## Explain it like I'm 10
+
+CASE lets a query choose a value based on conditions, like an if/else. SQL also has functions for working with text, such as joining or cutting it, and for dates, such as adding days or finding the month. MySQL and SQLite spell some of these differently.
+
+Think of a teacher marking tests. If the score is 90 or more, write "A"; if 70 or more, "B"; otherwise "C". That is CASE.
+
+Example: CASE WHEN score >= 90 THEN 'A' WHEN score >= 70 THEN 'B' ELSE 'C' END. CONCAT('Ana', ' ', 'Lee') gives "Ana Lee". In MySQL, DATE_ADD('2024-01-30', INTERVAL 2 DAY) gives 2024-02-01.
+
+**Words to know**
+- **Searched CASE**: CASE WHEN condition THEN value.
+- **Simple CASE**: CASE column WHEN value THEN result.
+- **String function**: like CONCAT, SUBSTRING, UPPER, TRIM.
+- **Date function**: like DATE_ADD, DATEDIFF, DATE_FORMAT.
+- **Dialect**: database-specific SQL spelling, here MySQL versus SQLite.
+
 ## CASE
 
 `CASE` is an expression, so it works anywhere a value does: `SELECT`, `WHERE`, `ORDER BY`,

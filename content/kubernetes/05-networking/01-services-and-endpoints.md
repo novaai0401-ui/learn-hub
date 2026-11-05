@@ -9,6 +9,23 @@ objectives:
   - Simulate selector matching with readiness and named ports
 ---
 
+## Explain it like I'm 10
+
+Pods come and go and their addresses change. A Service gives a group of Pods one stable name and address, and keeps an up-to-date list of the Pods behind it that are ready.
+
+Think of a school's main phone number. Teachers come and go and their desk phones change, but parents always dial the same number, and the switchboard forwards the call to a teacher who is free right now.
+
+Tiny example: Service "shop" with selector "app: shop", port 80 and targetPort 8080. Three Pods carry that label; two are ready. The EndpointSlice lists those two addresses on 8080. Calling shop:80 reaches one of them. A NodePort type also opens a port on every node, and a LoadBalancer type asks the cloud for a public address.
+
+Words to know:
+- **Service**: a stable address for a set of Pods.
+- **ClusterIP**: an internal-only virtual IP (the default).
+- **NodePort / LoadBalancer**: open a port on every node / get a cloud load balancer.
+- **ExternalName**: a DNS alias to an outside name.
+- **Headless Service**: no virtual IP; DNS returns Pod IPs directly.
+- **port / targetPort**: the Service port / the container port.
+- **EndpointSlice**: the list of ready Pod addresses behind a Service.
+
 ## Why Services
 
 Pod IPs change on every reschedule. A **Service** gives a stable virtual IP (ClusterIP) and DNS name in front of a

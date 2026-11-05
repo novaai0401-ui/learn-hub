@@ -8,6 +8,22 @@ objectives:
   - List the four ways to get per-request balancing
 ---
 
+## Explain it like I'm 10
+
+Many load balancers share out connections, not individual requests. Because gRPC sends all its calls over one long-lived connection, such a balancer can send every call from a client to the same server, while other servers sit idle.
+
+Think of a school with four dinner ladies. The doorman sends each class to one dinner lady when it arrives. If one huge class arrives first and stays all lunchtime, that one dinner lady serves everyone in it, while the others wait. New dinner ladies who start halfway through get nobody.
+
+Tiny example: three client pods each open one connection through a Kubernetes ClusterIP Service to six server pods. Only three server pods ever get traffic. Scaling up to ten server pods changes nothing, because the existing connections stay pinned. Fixes include client-side balancing, a proxy that balances per request, or limiting connection age.
+
+Words to know:
+- **Load balancer**: spreads work across several servers.
+- **L4 (layer 4)**: works at the connection level, without reading requests.
+- **L7 (layer 7)**: understands individual requests, such as HTTP/2 streams.
+- **Connection pinning**: all calls on a connection going to one server.
+- **ClusterIP**: a Kubernetes Service that balances connections.
+- **NLB**: a cloud network load balancer working at layer 4.
+
 ## The mismatch
 
 An **L4** load balancer (TCP/UDP: AWS NLB, kube-proxy behind a Kubernetes ClusterIP Service, IPVS) picks a backend

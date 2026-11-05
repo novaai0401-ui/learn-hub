@@ -8,6 +8,21 @@ objectives:
   - Detect consecutive streaks with the gaps-and-islands trick
 ---
 
+## Explain it like I'm 10
+
+Interviews often include the same SQL puzzles: find the second or Nth highest value, find and delete duplicate rows, and find streaks of consecutive days. Each has a neat pattern worth knowing.
+
+Think of a class sports chart. Who came second? Who is on the list twice by mistake? Which children ran on three days in a row?
+
+Example: salaries 100, 90, 90, 80. The second highest distinct salary is 90. DENSE_RANK gives 100 rank 1, 90 rank 2, 80 rank 3, so filter rank = 2. For streaks, subtract a row number from each date; consecutive days get the same result, forming one "island".
+
+**Words to know**
+- **Nth highest**: often solved with DENSE_RANK or LIMIT with OFFSET.
+- **Duplicate rows**: rows sharing the same key values.
+- **Gaps and islands**: finding runs of consecutive values.
+- **DENSE_RANK**: ranks rows so ties share a rank and no numbers are skipped.
+- **Window function**: a calculation across related rows, keeping each row.
+
 ```sql setup
 CREATE TABLE emp (id INTEGER PRIMARY KEY, name TEXT NOT NULL, dept TEXT NOT NULL, salary INTEGER NOT NULL);
 INSERT INTO emp VALUES

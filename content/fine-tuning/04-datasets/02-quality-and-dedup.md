@@ -8,6 +8,23 @@ objectives:
   - Implement MinHash to estimate Jaccard similarity and find near-duplicates
 ---
 
+## Explain it like I'm 10
+
+A model copies whatever its examples do, mistakes included. So a small pile of clean, varied, correct examples usually beats a mountain of messy ones. Part of cleaning is removing duplicates, both exact copies and near-copies that say almost the same thing.
+
+Think of a cooking class. If half the recipe cards have typos and ten cards are the same pancake recipe, students learn the typos and make a lot of pancakes. Better to have a hundred good, different cards.
+
+Tiny example: "Reset password for user 123" and "Reset password for user 456" are not identical, so a simple copy check keeps both. A near-duplicate check compares their overlapping word groups, sees they share most of them, and keeps only one.
+
+Words to know:
+- **Quality filter**: a rule that drops bad examples (too short, broken, boilerplate).
+- **Deduplication**: removing repeated examples.
+- **Normalise**: tidy text (lowercase, single spaces) before comparing.
+- **Shingle / n-gram**: a run of n words in a row, used as a building block for comparing texts.
+- **Jaccard similarity**: shared pieces divided by all distinct pieces of two texts; 1 means identical.
+- **MinHash**: a short fingerprint of a text that lets you estimate Jaccard similarity cheaply.
+- **LSH**: a bucketing trick so only likely look-alikes get compared.
+
 ## Quality over quantity
 
 The model imitates the data. Every typo, wrong answer, refusal on a harmless request or inconsistent format in

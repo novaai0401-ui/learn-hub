@@ -8,6 +8,25 @@ objectives:
   - Avoid Optional fields, parameters and get() without a check
 ---
 
+## Explain it like I'm 10
+
+Sometimes a method has no answer to give, like looking up a user who does not exist. Optional is a little box that either holds the answer or is clearly empty, so whoever receives it has to think about the empty case instead of being surprised.
+
+Think of a lunchbox that might be empty. Instead of reaching in blindly and grabbing air, you say: "if there is a sandwich, cut it in half; if not, use the spare apple". You can chain steps: open the box, take the sandwich, take the filling, and if any step finds nothing, you get the spare.
+
+Example: user 1 has the email ada@x.com, so the steps give the domain "x.com". User 2 has no email and user 3 does not exist, so both give "no-domain".
+
+One subtle point: "or else this spare" always prepares the spare, even when the box is full. "Or else get a spare" only prepares it when needed, which matters if the spare is expensive to make.
+
+Optional is meant for answers coming back from methods, not for storing in fields or passing in as inputs.
+
+Words to know:
+- **Optional**: a box that holds one value or is empty.
+- **map**: change the value inside if there is one.
+- **flatMap**: like map, when the step already returns an Optional.
+- **filter**: keep the value only if it passes a test.
+- **orElse / orElseGet**: the fallback value / a fallback made only when needed.
+
 ## Purpose
 
 `Optional<T>` is a **return type** that says "there may be no result" so callers cannot forget the

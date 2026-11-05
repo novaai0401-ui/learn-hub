@@ -8,6 +8,22 @@ objectives:
   - Build a minimal registry-based container in plain Java
 ---
 
+## Explain it like I'm 10
+
+A real program is made of many objects that need each other: a shop service needs a price list, which needs a database. Somebody has to build them in the right order and hand each one what it needs. Spring is a helper, called a container, that does that building for you.
+
+Think of a school play. Each actor needs a costume and props. Instead of every actor hunting for their own, a stage manager prepares everything and hands it over before the curtain rises. The actors just act. That flip, where the manager hands things to you instead of you fetching them, is "inversion of control".
+
+Tiny example: OrderService needs a PriceList. Without a container, you write new PriceList() yourself inside OrderService. With one, OrderService just says "I need a PriceList", and the container builds one and passes it in.
+
+**Words to know**
+- **Object graph**: all the objects in a program and who needs whom.
+- **Dependency**: an object that another object needs to work.
+- **Container**: the part of Spring that creates and connects objects.
+- **Bean**: an object the container creates and manages.
+- **Inversion of control (IoC)**: the framework controls creating and wiring objects, not your code.
+- **Dependency injection (DI)**: handing an object its dependencies from outside.
+
 ## The problem: who builds the object graph?
 
 A real service has dependencies, which have dependencies. Without a framework, *somebody* has to

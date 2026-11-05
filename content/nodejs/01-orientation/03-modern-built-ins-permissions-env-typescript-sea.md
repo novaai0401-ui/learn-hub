@@ -10,6 +10,22 @@ objectives:
   - Describe single executable applications and when to use them
 ---
 
+## Explain it like I'm 10
+
+Recent Node versions added many features that seniors should know. A node: prefix clearly marks built-in modules. Node can read .env files itself, restart on file changes, run TypeScript by stripping the types, limit what a program may access, and even bundle an app into a single executable file.
+
+Think of a new kitchen that comes with a built-in timer, a fridge that reads the shopping list, and safety locks on cupboards, so you no longer need to buy those separately.
+
+Example: node --env-file=.env app.js loads PORT=3000 into process.env, but a value already set by the real environment wins. Start a script with --permission and no --allow-fs-write, and writing to disk throws ERR_ACCESS_DENIED. Where the picture stops working: the cupboard locks are not a real safe. In Node 24 the network is not locked at all, so a bad package could still send your secrets away.
+
+**Words to know**
+- **node: specifier**: a prefix like node:fs that always means the built-in module.
+- **--env-file**: a flag that loads environment variables from a file.
+- **--watch**: restarts the program when files change.
+- **Type stripping**: removing TypeScript type annotations so Node can run the file; it does not type-check.
+- **Permission model**: flags that restrict file system, child process or worker access.
+- **SEA (single executable application)**: an app packed with Node into one executable.
+
 The previous lesson listed these features in a table. Interviewers ask follow-ups: "what does `--env-file` do with `${VAR}`?", "does the permission model stop a malicious dependency?", "why does `node app.ts` reject my enum?". This lesson answers those. Every claim below was checked against Node 24.
 
 ## The `node:` protocol

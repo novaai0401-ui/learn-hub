@@ -7,6 +7,21 @@ objectives:
   - Separate per-story criteria from the DoD
 ---
 
+## Explain it like I'm 10
+
+Acceptance criteria are the conditions a story must meet to be accepted. They make "done for this story" clear, so the team and the Product Owner agree before work starts. A common style writes them as given, when, then.
+
+Think of a cake order: "Given it's Sam's birthday, when the cake arrives, then it has 8 candles and says 'Happy Birthday Sam'." Now everyone knows exactly what to check.
+
+Tiny example: "Given my basket has 2 items, when I remove 1, then the total shows 1 item." A tester can check that in seconds.
+
+Words to know:
+- **Acceptance criteria**: story-specific rules for accepting the work.
+- **Given, when, then**: starting situation, action, expected result.
+- **Gherkin**: a format for writing given-when-then steps that tools can run.
+- **Scenario**: one example case of the behaviour.
+- **Definition of Done**: the general quality bar for all items, separate from story criteria.
+
 ## Criteria
 
 Acceptance criteria are specific conditions for one story, agreed with the PO and team before work starts. Two styles:

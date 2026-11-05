@@ -8,6 +8,24 @@ objectives:
   - Discuss layering, modular monolith vs microservices, and API evolution
 ---
 
+## Explain it like I'm 10
+
+Senior interviews ask you to design parts of a system. This lesson answers three: a payment API that is safe to retry, saving an order and announcing it reliably, and how to organise code into clear modules.
+
+- **Safe retries**: like a shop that writes your order number on a receipt; if you ask again with the same number, they show the same receipt instead of charging twice.
+- **Outbox**: like writing "send letter to Grandma" in your diary at the same moment you do your homework, then a helper posts the letters from the diary. Nothing is forgotten if you are interrupted.
+- **Boundaries**: each module is a room with a door; others use the door, not the window.
+
+Tiny example: POST /payments with key k1 charges 10 once; a retry with k1 returns the stored result. The order row and an OrderPlaced outbox row are saved in one transaction; a relay later publishes it to Kafka.
+
+**Words to know**
+- **Idempotency key**: a unique id that makes retries safe.
+- **Transactional outbox**: an events table written in the same transaction as the data.
+- **Relay**: a process that publishes outbox rows to a message system.
+- **Kafka**: a messaging system for event streams.
+- **Dual write**: writing to two systems separately, which can half-fail.
+- **Module boundary**: the edge that separates one part of the code from another.
+
 ## Prompt 1: "Clients retry POST /payments on timeout. Make it safe."
 
 * Client sends `Idempotency-Key: <uuid>`. Server stores `(key, request hash, status, response)` in a table with a unique constraint,

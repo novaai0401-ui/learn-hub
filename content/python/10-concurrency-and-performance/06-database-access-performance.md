@@ -8,6 +8,24 @@ objectives:
   - Size connection pools and know the async pooling pitfalls
 ---
 
+## Explain it like I'm 10
+
+Programs fetch data from databases, and every trip takes time. A common mistake, N+1, is one trip for a list and then an extra trip for each item. This lesson shows how to spot it, fetch everything in one or two trips, and reuse connections.
+
+Think of party shopping. The N+1 way is one trip for the guest list, then one trip per guest for their snack: 11 trips for 10 guests. The smart way is the list trip plus one trip with everyone's snacks: 2 trips. A connection pool is keeping the car warmed up in the driveway instead of building a car for every trip.
+
+Tiny example: 3 authors and their books. Authors, then books author by author, makes 4 queries. Authors, then all their books at once with an "IN" list, makes 2 queries with the same answer.
+
+Words to know:
+- **Query**: one request to the database.
+- **N+1 problem**: one query for a list, plus one per item.
+- **JOIN / IN**: combine tables / ask for many ids at once.
+- **ORM**: lets you use rows as Python objects.
+- **Eager loading**: fetching related data up front (selectinload, joinedload).
+- **Session**: one unit of work, per request or task.
+- **Connection pool**: open connections kept ready.
+- **Async driver**: a database library that does not block asyncio.
+
 ## The N+1 problem
 
 Load N parents with one query, then lazily load each parent's children with one query each:

@@ -8,6 +8,24 @@ objectives:
   - Apply the three cases of the master theorem
 ---
 
+## Explain it like I'm 10
+
+Sometimes an operation is usually cheap but occasionally expensive. Amortised cost is the average over a long run. A recurrence is a formula describing how much work a recursive function does in terms of smaller copies of itself.
+
+**Picture it:** a piggy bank that fills up. Most days you drop a coin in, one step. When it is full you buy a bank twice as big and move every coin across, which is slow. But because each new bank is double the size, those big moves happen rarely, so on average each coin costs only a few steps.
+
+**Tiny example:** splitting a pile of 8 cards in half, sorting each half, then merging: halves of 4, then 2, then 1. That is 3 levels of splitting, each level touching all 8 cards, so about 8 times 3 is 24 steps, which is n log n.
+
+The master theorem is a shortcut for solving such "split into pieces" formulas.
+
+**Words to know:**
+- **Amortised cost**: average cost per operation over many operations.
+- **Dynamic array**: a list that grows by doubling its storage.
+- **Two-stack queue**: a queue made from two stacks, amortised O(1).
+- **Recurrence**: a formula like T(n) = 2T(n/2) + n.
+- **Recursion tree**: a picture of all the recursive calls and their work.
+- **Master theorem**: a rule for solving common divide-and-conquer recurrences.
+
 ## Amortized cost
 
 An operation is **amortized O(1)** if any sequence of m operations costs O(m) in total, even though a single operation is occasionally expensive. This is not an average over random inputs. It is a worst-case guarantee over a sequence.

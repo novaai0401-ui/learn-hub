@@ -8,6 +8,21 @@ objectives:
   - Delete rows matching another table with DELETE ... USING
 ---
 
+## Explain it like I'm 10
+
+When you change data, you often want to see what changed. RETURNING hands back the rows you just inserted, updated or deleted. UPDATE FROM and DELETE USING let you change rows based on another table.
+
+Think of a teacher swapping old books for new ones from a list. Instead of swapping and then walking around again to check, the teacher writes down each change at the moment it happens. That note is RETURNING.
+
+Tiny example: a price_updates list says "pen becomes 3, cap becomes 2". UPDATE products FROM price_updates changes both and RETURNING shows the two new rows. DELETE USING removes every product found in the discontinued list, here the ink.
+
+**Words to know**
+- **RETURNING**: makes INSERT, UPDATE or DELETE return the affected rows.
+- **UPDATE ... FROM**: updates rows by joining with another table.
+- **DELETE ... USING**: deletes rows that match rows in another table.
+- **Round trip**: one message to the database and back; fewer is faster.
+- **Affected rows**: the rows a statement actually changed.
+
 ## RETURNING
 
 ```sql setup

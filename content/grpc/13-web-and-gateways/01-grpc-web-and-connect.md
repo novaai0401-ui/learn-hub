@@ -8,6 +8,22 @@ objectives:
   - Choose between gRPC-Web with a proxy and Connect
 ---
 
+## Explain it like I'm 10
+
+Web browsers cannot speak native gRPC, mainly because browser code cannot read HTTP trailers or control HTTP/2 framing. gRPC-Web is a small change to the protocol that browsers can handle, and Connect is a framework that serves gRPC, gRPC-Web and plain HTTP with JSON from the same code.
+
+Think of a family where Grandma cannot read the small print at the bottom of letters. So the family writes that last note on the main page instead. That is gRPC-Web: the final status, normally in trailers, is moved into the body.
+
+Tiny example: the browser calls /shop.Orders/GetOrder with content-type application/grpc-web. Envoy's grpc_web filter translates it into real gRPC for the server. With Connect, the same handler can also answer a curl POST with JSON. CORS settings are needed because the browser page and API may be on different origins.
+
+Words to know:
+- **gRPC-Web**: a browser-friendly variant of gRPC.
+- **Trailers**: headers sent after the body, which browsers cannot read.
+- **grpc-web-text**: a base64 text form of gRPC-Web.
+- **Envoy grpc_web filter**: a proxy feature that translates gRPC-Web to gRPC.
+- **Connect**: a protocol and library family that supports gRPC, gRPC-Web and HTTP/JSON.
+- **CORS**: browser rules for calling another origin.
+
 ## Why browsers cannot speak gRPC
 
 Browser `fetch` and XHR do not expose HTTP/2 framing, cannot force HTTP/2, and do not give JavaScript access to

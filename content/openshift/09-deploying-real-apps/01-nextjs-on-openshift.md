@@ -9,6 +9,22 @@ objectives:
   - Avoid the common failures (127.0.0.1 binding, .next/cache permissions, image optimisation)
 ---
 
+## Explain it like I'm 10
+
+This lesson puts a real Next.js web app on OpenShift: building a small, secure image that works with OpenShift's random user ids, then creating the objects that run it and expose it to users.
+
+Think of packing for a trip in a small suitcase. You cook the meal at home (build stage), then pack only the finished food, not the pots and pans (runtime stage). You also make sure anyone in the family can open the suitcase, not just you, because the hotel hands it to a random porter (the arbitrary user).
+
+Tiny example: stage 1 runs "npm ci" and "next build" with standalone output. Stage 2 copies only the standalone server and static files, sets group 0 permissions, and runs "node server.js" on port 8080 with HOSTNAME=0.0.0.0 so the router can reach it. A Deployment, a Service on port 8080 and an edge Route expose it, with readiness and liveness probes on a health path.
+
+Words to know:
+- **Next.js**: a React framework for web apps with server rendering.
+- **Standalone output**: a Next.js build mode producing a minimal server.
+- **Multi-stage Dockerfile**: separate build and runtime stages for a small image.
+- **Arbitrary UID**: OpenShift's random user id for containers.
+- **Runtime config**: settings read when the app starts, not baked at build time.
+- **Probe**: a health check used by the platform.
+
 ## The Dockerfile
 
 ```dockerfile

@@ -7,6 +7,21 @@ objectives:
   - Recognise when a strategy gives false comfort
 ---
 
+## Explain it like I'm 10
+
+There is no single best way to deploy. This lesson gives a step-by-step way to choose, based on questions like: can old and new versions run together, how much traffic is there, how much spare capacity do you have, does the app store data, and how bad would a failure be?
+
+Think of choosing how to cross a river. If it is shallow, just walk (recreate). If you have a spare boat, build the new bridge beside the old one and switch (blue-green). If the water is deep and you are unsure, send one brave scout first (canary). Your choice depends on the river, the boats and how precious the cargo is.
+
+Tiny example: an online shop with heavy traffic, versions compatible, spare capacity limited: choose a canary with automated analysis. A batch job that runs nightly and cannot have two copies at once: recreate. A payment service with high risk and spare capacity: blue-green plus canary.
+
+Words to know:
+- **Compatibility**: whether old and new versions can safely run together.
+- **Capacity**: spare servers or resources available.
+- **Stateful**: an app that keeps important data or sessions.
+- **Risk**: how costly a failure would be.
+- **Decision procedure**: an ordered set of questions leading to a choice.
+
 Interviewers do not want the name of a strategy. They want the constraints that lead there. Ask these in order:
 
 1. **Can two versions coexist?** If not: recreate or blue-green.

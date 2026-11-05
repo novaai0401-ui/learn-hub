@@ -8,6 +8,21 @@ objectives:
   - Choose the right equality for null checks, NaN checks and deep comparison
 ---
 
+## Explain it like I'm 10
+
+Asking "are these two things the same?" sounds easy, but JavaScript has three different ways to ask it, and they disagree in a few corners. One way converts types before comparing, one refuses to convert, and one is even stricter about two odd numbers.
+
+Imagine three referees checking if two players wear the same shirt. The relaxed referee says a red shirt and a "red" label count as a match. The strict referee wants the exact same thing. The super-strict referee also notices tiny details the strict one ignores.
+
+Example: the number 1 and the text "1" are equal to the relaxed referee but not to the strict one. And two lunchboxes that look identical are still not "the same" lunchbox; only the very same box counts.
+
+**Words to know**
+- **== (loose equality)**: compares after converting types when they differ.
+- **=== (strict equality)**: compares without any conversion; different types are never equal.
+- **Object.is**: like ===, but treats NaN as equal to itself and +0 and -0 as different.
+- **Identity**: for objects, being equal means being the exact same object.
+- **Deep equality**: comparing two objects by their contents, piece by piece.
+
 ## Three equality operators
 
 | Operator | Coerces? | `NaN === NaN` | `+0 vs -0` | Use |

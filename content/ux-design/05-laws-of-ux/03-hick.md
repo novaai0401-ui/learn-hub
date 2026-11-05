@@ -8,6 +8,22 @@ objectives:
   - Know the limits of choice overload
 ---
 
+## Explain it like I'm 10
+
+Hick's law says that the more choices you have, the longer it takes to decide, but the time grows slowly, not in direct proportion. It matters most when choices are unfamiliar and equal. For well-known lists, like alphabetical ones, people scan quickly.
+
+It is like an ice-cream shop. Three flavours: quick choice. Thirty: slower, but not ten times slower. And if you always pick chocolate, the number of flavours hardly matters.
+
+Tiny example: decision time grows with the logarithm of the number of choices plus one. Going from 1 to 3 choices doubles the term; going from 3 to 7 adds the same step again, so each doubling of choices adds a fixed bit of time. Surprise: one menu of 16 is quicker by this maths than two menus of 4. Grouping helps only when it lets people scan faster, which Hick's law does not measure.
+
+Words to know:
+- Hick's law, or Hick-Hyman law: decision time grows with the log of the number of choices.
+- Choice: one option a user can pick.
+- Logarithm: a slowly growing maths function.
+- Progressive disclosure: showing basic options first, more on request.
+- Chunking: grouping items into meaningful sets.
+- Familiarity: how well users already know the options.
+
 ## The law
 
 ```text

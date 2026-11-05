@@ -8,6 +8,23 @@ objectives:
   - Use a mediator to remove many-to-many coupling
 ---
 
+## Explain it like I'm 10
+
+Observer lets something announce changes to anyone who signed up, without knowing who they are. Mediator puts one coordinator in the middle so many parts talk through it instead of all to each other.
+
+**Picture it:** observer: a YouTube channel. You subscribe, and when a new video comes out you are told. The channel does not know you personally. Mediator: an air traffic controller. Planes do not radio each other; they all talk to the tower.
+
+**Tiny example:** a "login" event with two subscribers: an audit log and a welcome message. If one of them throws an error, the other should still get told, so each call is protected. A checkout mediator is the tower: when the country changes, it updates the tax rate and resets shipping, so the fields never talk to each other directly. A listener that forgets to unsubscribe keeps the page alive in memory, a common leak.
+
+**Words to know:**
+- **Observer / subscriber**: something that wants to be told about changes.
+- **Subject / publisher**: the thing that announces changes.
+- **Subscribe / unsubscribe**: sign up / stop listening.
+- **once**: a listener that removes itself after one call.
+- **Error isolation**: one failing listener does not stop others.
+- **Mediator**: a central object that coordinates many others.
+- **Memory leak**: memory that is never freed because something still points to it.
+
 ## Observer
 
 Intent: define a one-to-many dependency so that when the **subject** changes, all **observers** are

@@ -9,6 +9,23 @@ objectives:
   - Choose between logical (pg_dump) and physical (pg_basebackup + WAL archive) backups and describe a PITR restore
 ---
 
+## Explain it like I'm 10
+
+Before Postgres changes data files, it writes a note of the change to a log on disk. If power fails, it replays the log and nothing committed is lost. Checkpoints flush data files so the log can be trimmed. Backups protect against bigger disasters.
+
+Think of a diary you write in pen before rearranging your room. If you get interrupted, you read the diary and finish the job exactly. Now and then you tidy fully and tear out old diary pages (checkpoint).
+
+Tiny example: you commit "Ana pays 10". The note hits the log on disk first. A crash a second later still keeps the payment. Point-in-time recovery lets you rebuild the database as it was at 10:59, just before a mistake at 11:00.
+
+**Words to know**
+- **WAL (write-ahead log)**: the log of changes written before data files.
+- **Checkpoint**: a moment when all changed pages are written to data files.
+- **Durability**: committed data survives crashes.
+- **synchronous_commit**: whether a commit waits for the log to reach disk.
+- **pg_dump**: a logical backup, as SQL or an archive.
+- **pg_basebackup**: a physical copy of the data files.
+- **PITR**: restoring to any chosen moment by replaying archived WAL.
+
 ## The write-ahead rule
 
 ```sql setup

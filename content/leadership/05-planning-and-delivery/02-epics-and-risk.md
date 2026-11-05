@@ -8,6 +8,22 @@ objectives:
   - Score and rank risks by probability and impact, and pick a response
 ---
 
+## Explain it like I'm 10
+
+An epic is a big piece of work. To deliver it well you cut it into small working pieces, find which tasks hold up others, and keep a list of things that could go wrong.
+
+**Picture it:** building a toy car. Instead of making all the wheels, then all the bodies, then all the motors, you make one tiny car that rolls, then improve it. Some steps must wait for others, like painting after the body is built; the longest chain of these is what decides when you finish. And you jot down "the glue might run out" with a plan.
+
+**Tiny example:** tasks A (2 days) then B (3 days), and separately C (4 days); D needs both B and C. The chains are A-B-D and C-D. A plus B is 5, longer than C's 4, so A-B-D is the critical path.
+
+**Words to know:**
+- **Epic**: a large body of work made of many smaller items.
+- **Vertical slice**: a small piece that works end to end for a user.
+- **Dependency**: a task that must wait for another.
+- **Critical path**: the longest chain of dependent tasks; it sets the finish date.
+- **Risk register**: a list of risks with likelihood, impact, owner and response.
+- **Exposure**: likelihood times impact.
+
 ## Vertical slices, not layers
 
 A **horizontal** breakdown ("build the API, then the state layer, then the UI") delivers nothing usable until the end and hides integration risk. A **vertical slice** cuts through every layer for a narrow piece of behavior, so each slice can be demoed, tested and often shipped behind a flag.

@@ -8,6 +8,23 @@ objectives:
   - Explain the idea behind HPACK and flow control
 ---
 
+## Explain it like I'm 10
+
+gRPC rides on HTTP/2, a newer version of the web's protocol. HTTP/2 lets many requests share one connection at the same time, by cutting each message into small labelled pieces called frames.
+
+Think of one big conveyor belt between two buildings. Instead of waiting for one long parcel to finish travelling, every parcel is cut into small boxes, each labelled with its parcel number. Boxes from different parcels share the belt and are put back together at the other end. Headers are written in a shorthand both sides remember, so repeats are tiny.
+
+Tiny example: three calls, A, B and C, run at once on one connection. The frames go A1, B1, A2, C1, B2. Each frame header says "I belong to stream 3" or "stream 5". Flow control means the receiver says "I can take 64 more kilobytes", so a fast sender cannot flood a slow reader.
+
+Words to know:
+- **HTTP/2**: a binary version of HTTP that multiplexes requests.
+- **Connection**: one network link between client and server.
+- **Stream**: one request and its response inside a connection.
+- **Frame**: a small labelled chunk of a stream.
+- **Multiplexing**: many streams sharing one connection at once.
+- **HPACK**: HTTP/2's header compression.
+- **Flow control**: the receiver limiting how much data may be sent to it.
+
 ## Why not HTTP/1.1?
 
 HTTP/1.1 runs one request at a time per connection; a slow response blocks everything queued behind it

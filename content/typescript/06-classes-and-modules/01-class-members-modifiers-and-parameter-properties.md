@@ -8,6 +8,21 @@ objectives:
   - Explain why TS private is compile-time only while #private is enforced at runtime
 ---
 
+## Explain it like I'm 10
+
+TypeScript adds labels to class members saying who may use them: anyone, only the class, or the class and its children, plus read-only. It also has a shortcut to declare and fill a field straight from the constructor's inputs. Note these labels are checks only; JavaScript's own # private fields are truly hidden at runtime.
+
+Think of a house. Public rooms anyone can visit; private rooms only the family; protected rooms the family and the grandchildren. But TypeScript's sign on the door is just a sign; # private is a real lock.
+
+Example: constructor(private name: string) creates and sets this.name in one go. Outside code writing user.name gets a compile error.
+
+**Words to know**
+- **public / private / protected**: who may access a member.
+- **readonly**: cannot be changed after construction.
+- **Parameter property**: a constructor parameter with a modifier that becomes a field.
+- **#private**: JavaScript's runtime-enforced private field.
+- **static**: belongs to the class, not each instance.
+
 ## Modifiers are compile-time checks
 
 ```typescript run

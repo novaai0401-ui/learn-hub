@@ -8,6 +8,21 @@ objectives:
   - Use definition of done
 ---
 
+## Explain it like I'm 10
+
+Validate scope means the customer formally accepts finished deliverables. Control scope means watching for and managing changes to scope. Scope creep is when extra work sneaks in without approval.
+
+Think of a homework project. Validating is your teacher checking and accepting it. Scope creep is your friend saying "just add one more drawing" again and again until it is twice the work.
+
+Tiny example: the plan had 50 features; you are now building 58, and 8 were never approved. That gap of 8 is scope creep and must go through change control.
+
+Words to know:
+- **Validate scope**: customer acceptance of deliverables.
+- **Control quality**: checking correctness inside the team, usually before validation.
+- **Control scope**: monitoring scope and managing changes.
+- **Scope creep**: uncontrolled growth in scope.
+- **Gold plating**: the team adding extras nobody asked for.
+
 ## Two gates
 
 **Control quality** (verification, internal: is it built right?) comes before **validate scope** (customer acceptance: is it the right thing?). Output: accepted deliverables, or change requests.

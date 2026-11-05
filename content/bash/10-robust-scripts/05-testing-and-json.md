@@ -8,6 +8,22 @@ objectives:
   - Read and build JSON with jq safely, and know when to leave bash
 ---
 
+## Explain it like I'm 10
+
+Scripts deserve tests too. To test a script you split it into small functions you can call one by one. This lesson also shows jq, the right tool for reading JSON data instead of guessing with grep.
+
+Think of checking a toy robot. You do not only switch it on and hope; you test each arm and leg on its own. A "source guard" is a switch that lets you load the robot's parts without making it walk off the table.
+
+Tiny example: a function add() { echo $(( $1 + $2 )); } can be tested by checking that add 2 3 prints 5. For JSON like {"name":"Ana"}, jq -r .name prints Ana, even if the JSON is spread over many lines.
+
+Words to know:
+- **Unit test**: a small check that one piece works.
+- **Source guard**: code that only runs main when the script is executed, not sourced.
+- **bats-core**: a popular test tool for bash.
+- **CI**: an automatic system that runs checks on every change.
+- **shfmt**: a tool that formats shell scripts consistently.
+- **JSON / jq**: a data format, and the tool for reading it safely.
+
 ## Make the script testable first
 
 Three habits make shell code testable:

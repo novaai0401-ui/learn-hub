@@ -8,6 +8,22 @@ objectives:
   - Use traces to answer debugging and cost questions
 ---
 
+## Explain it like I'm 10
+
+When an agent does something strange, you need to see every step it took, how long each took, and how many tokens it used. Tracing records a run as a tree: the whole agent run at the top, with each model call and tool call as branches underneath. A shared naming standard means any tracing tool can read the tree.
+
+It is like a family tree for one task. The grandparent card is "run the support agent". Its children are "chat with the model", "execute tool get_order", "chat with the model again". Each card says when it started and ended and how many tokens it used. Looking at the tree, you can spot an agent calling the same tool over and over.
+
+Tiny example from the lesson's exercise: a run lasts 3000 ms. Two model calls take 900 ms and 800 ms, but the search tool takes 1200 ms and ended in an error. Adding up the model cards gives 1120 input tokens, and the slowest step is the tool, not the model.
+
+Words to know:
+- Observability: being able to understand what a system is doing from its records.
+- Trace: the full record of one run.
+- Span: one timed step inside a trace.
+- OpenTelemetry: an open standard for recording traces.
+- Semantic conventions: agreed names for trace fields, like gen_ai.usage.input_tokens.
+- Backend: the service that stores and shows your traces, like LangSmith or Langfuse.
+
 ## Why logs are not enough
 
 An agent run is a tree: one `invoke_agent` span containing several `chat` (model) spans and

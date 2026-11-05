@@ -9,6 +9,21 @@ objectives:
   - Map Nest concepts to Spring for a Java-background interviewer
 ---
 
+## Explain it like I'm 10
+
+NestJS is a structured Node framework. Code is grouped into modules, and a module can only use another module's classes if that module exports them. Classes ask for what they need in their constructor and Nest creates and hands those in, called dependency injection. Each request flows through middleware, then guards (may you enter?), then interceptors (wrap before and after), then pipes (check and convert input), then your handler. Exception filters catch an error thrown at any of those steps and turn it into a response.
+
+Think of a hotel. Departments (modules) share staff only if listed. Guests ask reception for a towel and it arrives; they do not fetch it themselves (injection). A doorman checks keys (guard), a bellhop carries bags in and out (interceptor), and a manager handles complaints (filter).
+
+Example: OrdersController asks for OrdersService in its constructor. Nest creates one OrdersService for the whole app (a singleton) and injects it. If BillingModule asks for OrdersService without importing a module that exports it, Nest fails with "Nest can't resolve dependencies".
+
+**Words to know**
+- **Module**: a group of related providers and controllers.
+- **Provider**: a class Nest can create and inject.
+- **Dependency injection (DI) / IoC container**: the framework creating and supplying dependencies.
+- **Scope**: whether a provider is shared, per request, or per injection.
+- **Guard / interceptor / pipe / filter**: access check / wrapper / input transform and validation / error handler.
+
 ## The shape of a Nest app
 
 NestJS is an opinionated framework on top of Express (default) or Fastify, with TypeScript decorators and an IoC container. If you know Spring: `@Module` ≈ a `@Configuration` boundary, `@Injectable()` ≈ `@Component`, guards ≈ Spring Security filters/`@PreAuthorize`, interceptors ≈ AOP `@Around`, pipes ≈ `@Valid` + converters, exception filters ≈ `@ControllerAdvice`.

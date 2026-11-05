@@ -8,6 +8,24 @@ objectives:
   - Choose between online concurrency and provider batch APIs
 ---
 
+## Explain it like I'm 10
+
+AI calls are slow, mostly waiting for the provider. Async lets your program start many calls and wait for all of them at once, instead of one after another. But providers limit how fast you may call them, so you cap how many run together and pace them with a rate limiter. For large jobs that are not urgent, providers offer cheaper batch services.
+
+Imagine a lemonade stand with 3 helpers. You cannot serve 100 people at once, so at most 3 are served together. The rate limiter is a jar of tokens: each order takes one, and the jar refills slowly, say one token every second, up to a maximum.
+
+Tiny example: the jar holds 3 tokens and refills 1 per second. You use all 3; after 3 seconds it is full again. If the provider still says "too many", it answers with code 429 and you wait.
+
+Words to know:
+- **Async**: running code that can wait on many slow tasks at the same time.
+- **ainvoke / abatch**: the async versions of invoke and batch.
+- **max_concurrency**: the most calls running at once.
+- **Rate limit**: the provider's cap on calls per minute.
+- **429**: the "too many requests" error code.
+- **Token bucket**: a rate limiter that refills permission tokens at a steady speed.
+- **InMemoryRateLimiter**: LangChain's built-in token bucket.
+- **Batch API**: a provider service that runs many requests later, more cheaply.
+
 ## Async everywhere
 
 Every Runnable has `ainvoke`, `abatch`, `astream`, `astream_events`. In an async web server use them:

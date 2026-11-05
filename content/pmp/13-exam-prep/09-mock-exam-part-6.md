@@ -7,6 +7,21 @@ objectives:
   - Review each miss by naming why the best answer beats the runner-up
 ---
 
+## Explain it like I'm 10
+
+This is the final part, 6 of 6: 30 original questions with a scorer and reasoned answers, completing 180 questions in all. The case is Orion Energy, building a solar farm with grid-connection software. Civil works follow a predictive plan under a 3-year contract whose price can move with an agreed index, while the software runs in sprints.
+
+Think of building a sandcastle with a moat. The digging must follow a fixed order, but the flags and decorations can change as you go.
+
+Tiny example: question 18 has a Kanban team with 20 items in progress, finishing 4 a week, so the average cycle time is 20 divided by 4, which is 5 weeks. Other questions cover a PERT estimate for a transformer, a colleague who lied on a PMP application, your own forecast error, a BATNA, a phase gate, Kotter's first step, AI-suggested dates, and when to add lessons to organizational records.
+
+Words to know:
+- **FPEPA**: fixed price with economic price adjustment, a fixed price that can move with an index such as steel prices.
+- **Phase gate**: a review deciding whether a phase may continue.
+- **BATNA**: your best alternative if a negotiation fails.
+- **Organizational process assets**: an organization's stored templates, records and lessons.
+- **Readiness**: after all 6 parts, add up your scores; PMI publishes no pass mark, so any target is only a rule of thumb.
+
 All questions are original, written for this track. Across the six parts the mix follows PMI's July 2026 outline: about 40% predictive and 60% agile or hybrid, and about 33% People, 41% Process and 26% Business Environment. Each part opens with a case set. Later parts include shorter recall checks too, so this is practice for judgement and pacing, not a calibrated pass predictor. All items here are single-answer; the real exam adds multiple response, matching and other formats. Allow 40 minutes per part.
 
 > **Case.** Orion Energy is building a solar farm with a grid-connection software platform. Civil works follow a predictive plan and a 3-year FPEPA contract; software runs in Scrum and Kanban. A transformer estimate is O 10, M 12, P 20 weeks. The network has paths of 40, 39 and 34 weeks. The sponsor's success measure is megawatts delivered, and carbon reporting is a contract term.

@@ -8,6 +8,23 @@ objectives:
   - Explain sample size differences between qual and quant
 ---
 
+## Explain it like I'm 10
+
+UX research means learning about users so you design the right thing. Different methods answer different questions. Some study what people say, others what people do. Some give stories, others numbers. Some explore new ideas, others test an existing design.
+
+It is like learning why pupils skip breakfast at school. You can ask them, which is what they say, or watch the canteen, which is what they do. You can chat with five pupils for deep reasons, or survey 500 for numbers.
+
+Tiny example: to learn why carts are abandoned, you watch 6 shoppers try to check out, behavioural and qualitative. To learn how many abandon, you look at analytics for 10,000 visits, behavioural and quantitative.
+
+Words to know:
+- Attitudinal: about what people say and feel.
+- Behavioural: about what people actually do.
+- Qualitative: rich detail and reasons, often from few people.
+- Quantitative: numbers from many people.
+- Generative research: exploring to find new needs and ideas.
+- Evaluative research: testing whether a design works.
+- Analytics: data on how people use a product.
+
 ## The two axes
 
 | | Qualitative (why, how) | Quantitative (how many) |

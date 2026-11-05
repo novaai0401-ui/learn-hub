@@ -8,6 +8,21 @@ objectives:
   - Recognize strategy and decorator in everyday code
 ---
 
+## Explain it like I'm 10
+
+Design patterns are well-known shapes for solving common problems in code, with names so programmers can talk about them quickly. This lesson covers six: keeping parts private (module), having only one of something (singleton), a function that builds objects (factory), telling listeners when something happens (observer and pub/sub), swappable behaviour (strategy), and wrapping to add features (decorator).
+
+Think of a school. There is only one head teacher (singleton). The canteen makes lunches to order (factory). The school bell tells every class at once (observer). A noticeboard lets anyone post and anyone read without knowing each other (pub/sub). PE can be football or swimming depending on the weather (strategy). A raincoat over your uniform adds a feature without changing the uniform (decorator).
+
+Example: a chat app's message broker. Alice publishes to "news"; Bob and Cara, subscribed to "news", both receive it.
+
+**Words to know**
+- **Pattern**: a reusable, named solution shape.
+- **Observer**: a subject keeps a list of listeners and calls them directly.
+- **Pub/sub**: publishers and subscribers talk through a middle broker and do not know each other.
+- **Strategy**: choose an algorithm at runtime from interchangeable options.
+- **Decorator**: wrap something to add behaviour without changing it.
+
 ## Module pattern
 
 Encapsulate private state in a closure and expose a public API. ESM modules are the modern form (module scope is private, a module is evaluated once).

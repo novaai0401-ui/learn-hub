@@ -8,6 +8,23 @@ objectives:
   - Update all or some elements with $[] and $[ident] + arrayFilters
 ---
 
+## Explain it like I'm 10
+
+Many documents hold lists. This lesson shows how to add to a list, remove from it, and change just the right items inside it without rewriting the whole document.
+
+**Picture it:** a class register is a list of names. You can add a name at the end, add it only if it is not already there, cross out names that match, or pull off the first or last one. To fix one pupil's mark, you point at that exact row.
+
+**Tiny example:** tags ["a","b"]. Push "c" and keep only the last two: ["b","c"]. Comments with votes: to add votes to the comment by Ben, point at "the comment the filter matched" (`$`). To flag every comment with 5 or more votes, use a named filter that picks all of them (`$[c]`).
+
+**Words to know:**
+- **$push / $addToSet**: append / append only if absent.
+- **$each, $slice**: push several items / then keep only some, making a capped array.
+- **$pull / $pop**: remove matching items / remove first or last.
+- **Positional $**: the first array element the filter matched.
+- **$[]**: every element of the array.
+- **$[ident] with arrayFilters**: only elements that meet a named condition.
+- **Capped array**: a list kept to a fixed maximum length.
+
 ```mongo setup
 db.posts.insertMany([
   { _id: 1, title: "Intro", tags: ["mongo"], comments: [ { by: "ann", votes: 2 }, { by: "bob", votes: 7 }, { by: "cid", votes: 0 } ] },

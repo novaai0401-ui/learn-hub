@@ -8,6 +8,21 @@ objectives:
   - Implement the overlay merge of runtime inputs
 ---
 
+## Explain it like I'm 10
+
+Templates let many teams reuse the same pipeline pieces. Input sets are saved answers for a pipeline's runtime inputs, and overlays combine several input sets, with later ones overriding earlier ones.
+
+Think of a cake recipe card used by every bakery in a chain (template). Each shop keeps a sticky note with its usual choices: "chocolate, 2 layers" (input set). For a birthday they add another sticky note on top, "add candles, 3 layers", and where notes disagree, the top note wins (overlay).
+
+Tiny example: a stage template "deploy-k8s" version 2 is used by 30 pipelines. Input set "qa" sets env=qa and replicas=2. Input set "big" sets replicas=4. Overlay [qa, big] gives env=qa and replicas=4.
+
+Words to know:
+- **Template**: a reusable step, step group, stage or pipeline.
+- **Template version**: a labelled release of a template that pipelines pin to.
+- **Input set**: a saved set of runtime input values.
+- **Overlay input set**: an ordered list of input sets merged together.
+- **Merge / override**: combining values / a later value replacing an earlier one.
+
 ## Templates
 
 Templates are reusable, versioned pieces of pipeline YAML: **Step**, **Step Group**, **Stage**, **Pipeline**, plus secrets manager, monitored service and artifact source templates. They can live at account, org or project scope, and in Git (Git Experience).

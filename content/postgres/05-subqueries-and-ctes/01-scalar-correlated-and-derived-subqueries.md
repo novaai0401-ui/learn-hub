@@ -8,6 +8,20 @@ objectives:
   - Use derived tables (subqueries in FROM) and ANY/ALL comparisons
 ---
 
+## Explain it like I'm 10
+
+A subquery is a question inside a question. It can give one value, a list, or a whole little table. Some run once; a correlated one runs again for each row because it uses that row's values.
+
+Think of asking, "Who is taller than the class average?" First you work out the average once, then compare each child. Now ask, "Who is taller than the average of their own team?" You must work out a different average for each child's team. That is correlated.
+
+Tiny example: Ann (Sales, 50), Bob (Sales, 70), Cy (IT, 60). Sales average is 60, so Bob is above his department average. Cy equals IT's average, so he is not.
+
+**Words to know**
+- **Scalar subquery**: returns exactly one value.
+- **Correlated subquery**: refers to the outer row, so it is evaluated per row.
+- **Derived table**: a subquery in FROM, used like a temporary table.
+- **ANY / ALL**: compare a value with some, or every, value in a list.
+
 ## Three places a subquery can live
 
 ```sql setup

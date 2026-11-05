@@ -9,6 +9,22 @@ objectives:
   - Handle ports below 1024, /etc/passwd lookups and volumes
 ---
 
+## Explain it like I'm 10
+
+By default OpenShift runs each container as a random, high-numbered user, not as root and not as the user the image expected. Images built assuming a specific user often crash with "permission denied". The fix is to make files usable by group 0, which the random user always belongs to.
+
+Think of a school where every visitor gets a random visitor number instead of their own name badge. Rooms locked "only for Sam" stay closed to them. But every visitor is in the "guests" group, so if you unlock rooms for "guests", anyone can use them, whatever their number.
+
+Tiny example: the app writes to /app/cache, owned by user 1001. OpenShift runs it as user 1000650000, which cannot write there. In the Dockerfile, "chgrp -R 0 /app && chmod -R g=u /app" gives group 0 the same rights as the owner. Now any random user works.
+
+Words to know:
+- **UID**: the number identifying a user on Linux.
+- **Arbitrary UID**: a random user id assigned per namespace.
+- **Root**: user 0, with full power.
+- **Group 0 (root group)**: the group the random user is always in.
+- **chmod g=u**: give the group the same permissions as the owner.
+- **Permission denied**: the error when a user lacks file rights.
+
 ## The model
 
 Under restricted-v2, each project gets a UID range from its annotation, for example

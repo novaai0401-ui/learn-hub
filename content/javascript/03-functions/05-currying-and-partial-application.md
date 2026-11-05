@@ -8,6 +8,21 @@ objectives:
   - Use placeholders and point-free style judiciously
 ---
 
+## Explain it like I'm 10
+
+Some functions need several inputs at once. Currying reshapes such a function so it takes one input, then returns a function waiting for the next input, and so on. Partial application is the looser idea of filling in some inputs now and the rest later.
+
+Think of building a sandwich at a counter. Instead of shouting "bread, cheese, tomato" all at once, you say "bread", the worker says "next?", you say "cheese", "next?", "tomato", and the sandwich is done.
+
+Example: add(a, b, c) adds three numbers. Curried, add(1)(2)(3) gives 6. You can also keep add(1) as a reusable "add one to the next two" helper.
+
+**Words to know**
+- **Currying**: turning a function of many inputs into a chain of functions taking one input each.
+- **Partial application**: fixing some inputs of a function and getting a function for the rest.
+- **fn.length**: how many declared inputs a function has, used to know when currying is complete.
+- **Placeholder**: a marker meaning "I will fill this input later".
+- **Point-free style**: writing functions by combining others without naming their inputs.
+
 ## Definitions
 
 * **Partial application**: fix *some* arguments now, get a function for the rest. `bind` does this. `add(1, 2, 3)` → `add1 = partial(add, 1)` → `add1(2, 3)`.

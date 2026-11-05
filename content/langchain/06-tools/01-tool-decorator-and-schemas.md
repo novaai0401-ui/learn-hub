@@ -8,6 +8,24 @@ objectives:
   - Invoke a tool with args and with a ToolCall
 ---
 
+## Explain it like I'm 10
+
+A tool is a normal function that the model is allowed to ask for, such as "get the weather". The model cannot read your code, so it only sees the tool's name, a description and a list of inputs with their types. The @tool tag builds that description for you from the function itself.
+
+It is like a restaurant menu. The cook (your function) is in the back; the customer (the model) only sees the dish name, a short description and the choices, like "size: small or large". A clear menu means the right order.
+
+Tiny example: def add(a: int, b: int) with the note "Add two numbers" becomes a tool named "add" with inputs a and b, both whole numbers. The model asks add(a=2, b=3) and gets 5. If it sends b="three", the check rejects it.
+
+Words to know:
+- **@tool**: a decorator that turns a function into a LangChain tool.
+- **BaseTool**: the base type all LangChain tools share.
+- **Docstring**: the note under a function's name; it becomes the tool's description.
+- **Type hint**: a label saying what type an input is, like int for whole numbers.
+- **JSON schema**: a standard description of inputs and their types.
+- **Annotated**: a way to attach a short description to one input.
+- **args_schema**: a Pydantic model that defines the inputs exactly.
+- **ToolCall**: the model's request: tool name, inputs and an id.
+
 ## What a tool is
 
 A tool is a function plus a **name, description and JSON schema** for its arguments. Only those three

@@ -8,6 +8,21 @@ objectives:
   - Use percentiles, not averages
 ---
 
+## Explain it like I'm 10
+
+Flow metrics measure how work moves through a system. The main four are how much is in progress, how long items take, how many finish, and how long current items have been waiting. They help find slow spots.
+
+Think of a school lunch line. How many kids are in line, how long each kid waits, how many get food per minute, and who has been standing there forever.
+
+Tiny example: a task took 10 days from start to finish, but people only actively worked on it for 2. Its flow efficiency is 2 out of 10, so 20%. The rest was waiting.
+
+Words to know:
+- **WIP**: work in progress, started but not finished.
+- **Cycle time**: time from start to finish for one item.
+- **Throughput**: how many items finish per period.
+- **Work item age**: how long an unfinished item has been in progress.
+- **Flow efficiency**: active work time divided by total time.
+
 ## The four
 
 The Kanban Guide's mandatory four: **WIP** (items started, not finished), **Throughput** (items finished per unit time), **Work Item Age** (time since started, for items still in progress), **Cycle Time** (elapsed started to finished; teams may rename it, for example Flow Time). **Lead time** usually means from request to delivery. Work item age is the earliest per-item warning: it speaks up before an item becomes a bad cycle time, while cycle time is only known afterwards.

@@ -8,6 +8,23 @@ objectives:
   - Define what counts as a breaking change in a design system and run deprecations with a compatibility layer
 ---
 
+## Explain it like I'm 10
+
+A shared component library is used by many teams for years, so its components need well-designed settings, good documentation, and careful version changes. Storybook is the usual tool for showing and testing components.
+
+**Picture it:** a toy shop's display shelf. Each toy has a card showing what it does and all its versions: big, small, red, blue (Storybook stories). Toys should snap together in flexible ways rather than come with a hundred switches. When a toy is going to change shape, the shop puts up a notice months ahead and hands out a little tool to adapt old sets (a codemod).
+
+**Tiny example:** a `Button` with `variant` and `size` props, rather than 12 booleans. A controlled input takes its value from you; an uncontrolled one keeps its own. Renaming `kind` to `variant` ships first as a deprecation warning in 4.x, then removed in 5.0 with a codemod.
+
+**Words to know:**
+- **Component API**: a component's props and behaviour.
+- **Controlled / uncontrolled**: value owned by the parent / by the component.
+- **Polymorphic component**: can render as a different element, like `as="a"`.
+- **Headless component**: logic and accessibility with no styling.
+- **Storybook**: a workshop app for developing and documenting components.
+- **Story**: one example state of a component.
+- **Codemod**: a script that rewrites code automatically.
+
 ## API design principles
 
 - **Composition over configuration.** `<Card><Card.Header/><Card.Body/></Card>` scales; `<Card title subtitle icon footerLeft footerRight ... />` turns into 40 props.

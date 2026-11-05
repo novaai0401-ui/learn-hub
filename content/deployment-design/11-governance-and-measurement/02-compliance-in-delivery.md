@@ -8,6 +8,23 @@ objectives:
   - Explain policy as code
 ---
 
+## Explain it like I'm 10
+
+Compliance means following laws and industry rules, like those about protecting card payments or personal data. In delivery, many of these rules become checks built into the pipeline, which also produce records proving you followed them.
+
+Think of a school trip. Rules say a parent must sign a permission slip and two adults must check the bus. Instead of trusting memory, the school uses a checklist that cannot be skipped and files every signed slip, so if an inspector asks, the proof is ready.
+
+Tiny example: separation of duties: the person who writes a change cannot be the one who approves it. The pipeline requires an approval from someone else, records who approved and when, and stores the test results. That record is the audit evidence.
+
+Words to know:
+- **Compliance**: meeting legal and industry rules.
+- **SOC 2 / ISO 27001**: security control standards for organisations.
+- **PCI DSS**: rules for handling card payments.
+- **HIPAA**: US rules for health information.
+- **GDPR / DPDP**: EU and Indian personal data protection laws.
+- **Separation of duties**: different people author and approve changes.
+- **Audit evidence**: records proving controls were followed.
+
 Auditors want evidence that change is controlled. They rarely demand a manual board. A pipeline provides stronger evidence than a meeting.
 
 | Framework | Scope | Deployment impact |

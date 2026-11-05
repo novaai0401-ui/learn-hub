@@ -7,6 +7,22 @@ objectives:
   - Apply them to a classifier
 ---
 
+## Explain it like I'm 10
+
+These are behaviour tests for models, from a method called CheckList. Minimum functionality tests check simple cases always work. Invariance tests check that unimportant changes do not change the answer. Directional tests check that a meaningful change moves the answer the right way.
+
+It is like testing a mood-reading robot. "I love this" must read as happy. Changing "London" to "Paris" in a sentence should not change the mood. Adding "but it broke on day one" should make the mood more negative, not more positive.
+
+Tiny example: you swap the city name in 50 reviews. In 4 of them, the predicted mood changes. The invariance failure rate is 4 out of 50, or 8 percent.
+
+Words to know:
+- Behavioural testing: testing what a model does, not how it is built.
+- CheckList: a well-known method for behavioural tests of language models.
+- Minimum functionality test: simple cases that must always work.
+- Invariance test: a change that should not change the output.
+- Directional test: a change that should push the output a known way.
+- Failure rate: the share of test cases that fail.
+
 Ribeiro et al.'s **CheckList** (2020) brought behavioural testing to NLP models. Three kinds:
 
 * **Minimum functionality test (MFT):** simple cases that must work.

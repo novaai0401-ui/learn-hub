@@ -8,6 +8,22 @@ objectives:
   - Read the signals of a map
 ---
 
+## Explain it like I'm 10
+
+Three Amigos is a short meeting of three viewpoints, usually business, development and testing, to talk through a feature before building it. Example mapping is a way to run that meeting with coloured cards for the story, its rules, examples of each rule, and open questions.
+
+It is like three friends planning a trip: one knows what everyone wants, one knows how to get there, one is good at spotting what could go wrong. They write ideas on coloured sticky notes so they can see what is clear and what is still unknown.
+
+Tiny example: yellow card, the story "apply a coupon". Blue cards, two rules: "one coupon per order" and "expired coupons fail". Green cards, examples under each rule. One red card: "what about coupons on sale items?" Lots of red cards means not ready yet.
+
+Words to know:
+- Three Amigos: business, development and testing viewpoints meeting together.
+- Example mapping: a card method for exploring a story.
+- Story: a small piece of work described from the user's view, on a yellow card.
+- Rule: a business rule, on a blue card.
+- Example: a concrete case for a rule, on a green card.
+- Question: something nobody can answer yet, on a red card.
+
 ## Three Amigos
 
 George Dinwiddie's name for a short pre-development conversation among **business** (what problem), **development** (how, and what is feasible) and **testing** (what could go wrong). It is three *perspectives*, not exactly three people. Hold it per story, just before it enters a sprint.

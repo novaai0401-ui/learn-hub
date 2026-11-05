@@ -8,6 +8,24 @@ objectives:
   - Recognise immutable and unmodifiable collections
 ---
 
+## Explain it like I'm 10
+
+Collections are Java's ready-made containers: lists (in order), sets (no duplicates), maps (look up a value by key) and queues (take turns). Each comes in versions that are fast at different jobs.
+
+Think of toy cars. A shelf with numbered spots (an array list) lets you grab car 7 instantly, but squeezing one into the middle means sliding the rest along. A chain of hooked cars (a linked list) lets you clip one in where you are, but finding car 7 means counting along. A labelled drawer system (a hash map) finds a car by its name almost instantly. A sorted display case (a tree map) keeps cars in order, a little slower.
+
+Example: pear, apple, fig, apple, kiwi in a sorted set gives apple, fig, kiwi, pear.
+
+"Big O" says how work grows with the pile: O(1) is about the same speed for 10 or 10,000 items; O(n) means ten times the items, ten times the work.
+
+Words to know:
+- **List / Set / Map / Queue**: ordered items / unique items / key-to-value lookup / waiting line.
+- **ArrayList, LinkedList**: list backed by an array / by linked nodes.
+- **HashMap, TreeMap**: fast unordered lookup / sorted lookup.
+- **Deque**: a line you can add to or take from at either end, also used as a stack.
+- **Big O**: how the cost grows as the collection grows.
+- **Immutable collection**: one that cannot be changed after creation.
+
 ## The hierarchy at a glance
 
 ```

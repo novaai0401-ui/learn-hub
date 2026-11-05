@@ -8,6 +8,23 @@ objectives:
   - Use StringBuilder and the core String API correctly
 ---
 
+## Explain it like I'm 10
+
+A string is a piece of text, like "hello". In Java a string can never be changed after it is made. Anything that looks like changing it, such as making it uppercase, really makes a new string and leaves the old one as it was.
+
+Think of words carved into a stone tablet. You cannot rub out a letter; to get "HELLO" you carve a fresh tablet. Because tablets never change, everyone can safely share one. So Java keeps a shared shelf (the pool) where identical text written directly in the program is stored just once.
+
+Example: if two parts of your program both write "cat", they point to the same tablet on the shelf. If one part builds "cat" while the program runs, from "ca" plus "t", it gets a new tablet with the same letters. Asking "same tablet?" then says no, but asking "same letters?" says yes. Always ask about the letters.
+
+To build a long text bit by bit, use a notepad you can keep writing on, then make one tablet at the end. Carving a new tablet for every added letter is slow.
+
+Words to know:
+- **Immutable**: cannot be changed once created.
+- **String pool**: the shared shelf of text written directly in the code.
+- **intern**: asking Java for the shelf copy of some text.
+- **StringBuilder**: the reusable notepad for building text.
+- **equals**: compares the letters, not which object it is.
+
 ## String is immutable
 
 A `String` wraps a `final` array of characters (bytes since Java 9's compact strings) and every

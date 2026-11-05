@@ -8,6 +8,24 @@ objectives:
   - Use here-strings instead of echo pipes
 ---
 
+## Explain it like I'm 10
+
+A here-document lets you write a block of text right inside your script and feed it to a command as its input. A here-string does the same for one short line.
+
+Think of slipping a whole letter under a door instead of reading it aloud line by line. You write "the letter ends at the word END", then the letter, then END. Whoever is behind the door reads it as their input.
+
+Tiny example: cat <<EOF, then "Hello $USER", then EOF prints Hello and your name. If you quote the marker, like <<'EOF', the $USER stays as plain text, which is useful when the text is a script for another machine.
+
+To write a protected file you can pipe a here-doc into sudo tee, because sudo does not apply to the > part.
+
+Words to know:
+- **Here-document (<<)**: inline text used as a command's input.
+- **Delimiter**: the word that marks the end of the block.
+- **Quoted delimiter**: stops $ and other expansions inside the block.
+- **<<-**: strips leading tab characters so you can indent.
+- **Here-string (<<<)**: one string used as input.
+- **tee**: copies input to a file and to output.
+
 ## Here-doc
 
 `cmd <<DELIM` feeds the following lines, up to a line containing exactly `DELIM`, to cmd's stdin.

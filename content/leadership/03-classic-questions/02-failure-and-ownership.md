@@ -8,6 +8,22 @@ objectives:
   - Avoid humblebrags and blame language
 ---
 
+## Explain it like I'm 10
+
+"Tell me about a failure" is not a trap. The interviewer wants to see that you can admit a real mistake, take responsibility, fix it, and change things so it does not happen again.
+
+**Picture it:** you knock over a paint pot in art class. A weak answer is "someone left it on the edge". A fake answer is "my only flaw is I paint too well". A strong answer is "I knocked it, I cleaned it up, I told the teacher, and now we keep pots in a tray".
+
+**Tiny example:** you shipped a change that broke checkout for 20 minutes. You say what you did wrong, how you rolled it back, what it cost, and the test you added so the same change would now be caught.
+
+**Words to know:**
+- **Ownership**: treating the outcome as yours to fix, not someone else's.
+- **Accountability**: openly accepting your part in what happened.
+- **Blame**: pinning a failure on a person rather than fixing the cause.
+- **Humblebrag**: a fake weakness that is really a boast.
+- **Production incident**: a problem affecting real users.
+- **Prevention**: a change that stops the same failure happening again.
+
 ## What "tell me about a failure" scores
 
 Self-awareness, accountability and learning. The interviewer wants evidence that you can say "I got this wrong" without collapsing or deflecting, and that the learning changed your behavior. It maps to Amazon's *Ownership* and *Earn Trust* ("are vocally self-critical").

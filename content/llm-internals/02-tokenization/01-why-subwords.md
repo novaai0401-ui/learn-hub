@@ -8,6 +8,24 @@ objectives:
   - Relate token count to compute cost (attention is quadratic in length)
 ---
 
+## Explain it like I'm 10
+
+Computers cannot read letters directly, so text is chopped into numbered pieces. How big should pieces be? Single letters make very long lists. Whole words need a giant dictionary and still miss new words. The winner is a middle size: common words stay whole, rare words split into reusable chunks.
+
+Think of LEGO. Only tiny 1x1 bricks (letters) takes forever. One special brick per finished model (words) needs millions and still lacks the one you want. Medium bricks that snap together cover almost anything quickly.
+
+Tiny example: "tokenization" might become "token" + "ization". "the" stays one piece. A made-up word like "zorbify" still works because it can fall back to smaller pieces.
+
+Side effects: models can be bad at spelling, since they see "strawberry" as two or three chunks, not letters. And text in languages the chopper saw less often uses more pieces, so it costs more.
+
+Words to know:
+- **Tokenizer**: the tool that chops text into pieces and gives each a number.
+- **Vocabulary**: the fixed list of all pieces the tokenizer knows.
+- **Subword**: a piece smaller than a word but usually bigger than a letter.
+- **OOV (out of vocabulary)**: a word the dictionary does not have, often shown as `<unk>`.
+- **Sequence length**: how many tokens a text turns into; longer means more work.
+- **Glitch token**: a piece in the vocabulary the model barely saw during training, so it behaves strangely.
+
 ## The trade-off
 
 A tokenizer maps text to a sequence of integer ids from a fixed vocabulary. The choice trades two costs:

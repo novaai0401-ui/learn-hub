@@ -8,6 +8,22 @@ objectives:
   - Explain CORS preflight and the headers Spring emits
 ---
 
+## Explain it like I'm 10
+
+Before a request reaches your code, it can pass through checkpoints. Filters sit outside Spring MVC and see every request; interceptors sit inside and know which handler will run. CORS rules decide whether a web page from another site may call your API.
+
+Think of an airport. The outer security gate checks everyone entering the building (filters). The gate desk checks your boarding pass for your specific flight (interceptors). CORS is like a list saying which other airlines' passengers may board this flight.
+
+Tiny example: a logging filter records every request's time. An interceptor checks that the user owns the account in /accounts/7. When a page on app.example.com makes a non-simple call to your API on another origin (say, a POST with an Authorization header), the browser first sends a "may I?" OPTIONS preflight, and the server must answer yes for that origin.
+
+**Words to know**
+- **Servlet filter**: code that runs around every request, before Spring MVC.
+- **Filter chain**: filters run one after another, each choosing to pass the request on.
+- **HandlerInterceptor**: Spring MVC hooks that run before and after a handler.
+- **CORS**: cross-origin resource sharing, browser rules for calls to another site.
+- **Origin**: the scheme, host and port of a page, like https://shop.com.
+- **Preflight**: an OPTIONS request the browser sends first to ask permission.
+
 ## Two interception layers
 
 ```

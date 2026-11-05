@@ -8,6 +8,24 @@ objectives:
   - Predict whether a push triggers a workflow
 ---
 
+## Explain it like I'm 10
+
+GitHub Actions is a robot helper that runs tasks for you, like testing code, whenever something happens in your repository. A workflow file says which events wake the robot and what steps it should do.
+
+Think of an automatic doorbell camera. You set rules: "When someone rings, take a photo; when a parcel arrives, send me a message." In Actions, the events are things like a push or a pull request, and the steps are commands or ready-made actions.
+
+Tiny example: a workflow says "on push to main, but only if files in src/ changed, run npm test on ubuntu-latest". You push a change to README.md: nothing runs. You push a change to src/app.js: the tests run.
+
+Words to know:
+- **Workflow**: a YAML file in .github/workflows describing automation.
+- **Event / trigger**: what starts a workflow, under the "on" key.
+- **Job**: a group of steps that runs on one machine.
+- **Step**: one command ("run") or reusable action ("uses").
+- **Runner**: the machine that runs a job.
+- **Context / expression**: data like github.ref read with ${{ }}.
+- **GITHUB_TOKEN**: an automatic, short-lived token for the workflow.
+- **Concurrency**: a rule that limits or cancels overlapping runs.
+
 ## Anatomy
 
 ```yaml

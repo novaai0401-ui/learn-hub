@@ -8,6 +8,22 @@ objectives:
   - Compare list queues, sorted-set queues and streams
 ---
 
+## Explain it like I'm 10
+
+A priority queue hands out the most important job first, not the oldest. With a sorted set, the score is the priority, and ZPOPMIN or ZPOPMAX takes the top item and removes it in one safe step.
+
+Think of a hospital waiting room. Patients are seen by how serious their problem is, not by who arrived first. A nurse calls the most urgent and, at the same moment, crosses them off.
+
+Tiny example: tasks have scores 1 (urgent), 5 and 9. ZPOPMIN tasks gives the score-1 task. If two workers pop at the same time, each gets a different task. To keep only the top 3 scores ever seen, add new ones and trim the rest.
+
+**Words to know**
+- **Priority queue**: a queue that serves by priority rather than arrival.
+- **ZPOPMIN / ZPOPMAX**: remove and return the lowest or highest scored members.
+- **BZPOPMIN**: the blocking version that waits for an item.
+- **Scheduler**: a system that runs jobs at chosen times or orders.
+- **Top-K**: keeping only the K best items.
+- **Atomic pop**: read and remove at once, so no two workers grab the same item.
+
 ## Pop by score
 
 `ZPOPMIN key [count]` removes and returns the member(s) with the **lowest** score; `ZPOPMAX` the

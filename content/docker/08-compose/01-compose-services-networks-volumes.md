@@ -8,6 +8,23 @@ objectives:
   - Explain project names, default networks and service DNS
 ---
 
+## Explain it like I'm 10
+
+Docker Compose lets you describe several containers that work together, like a website, an API and a database, in one file, and start them with one command.
+
+Think of a recipe card for a school play. It lists every actor (service), which stage door they use (ports), which room they share (network), and where props are stored (volumes). You say "start the play", and everyone takes their place.
+
+Tiny example: compose.yaml has web (Next.js on port 3000), api (Spring Boot on 8080) and db (Postgres with a pgdata volume). docker compose up -d starts all three, and services on a shared network reach each other by name, so web calls http://api:8080. docker compose logs api shows the API's output. docker compose down stops and removes the containers and networks but keeps the volume.
+
+**Words to know**
+- **Docker Compose**: a tool for running multi-container apps from a file.
+- **Compose Specification**: the standard format for compose files.
+- **compose.yaml**: the file describing services, networks and volumes.
+- **Service**: one container definition, possibly with several copies.
+- **docker compose up / down**: start, or stop and remove, the stack.
+- **Default network**: Compose puts services on a shared network where names resolve.
+- **v2**: the current docker compose command built into Docker.
+
 ## Compose today
 
 * **Compose v2** is a Docker CLI plugin: `docker compose` (space). The Python `docker-compose` v1 reached end of life in 2023.

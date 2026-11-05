@@ -8,6 +8,24 @@ objectives:
   - Explain directory permissions and the special bits
 ---
 
+## Explain it like I'm 10
+
+Every file has rules about who may read it, change it, or run it. These rules keep your files safe from other users and keep programs from being run by accident.
+
+Think of a diary with three groups of people: you, your family, and everyone else. For each group you decide: can they read it, can they write in it, can they use it as instructions? A folder works a little differently: "use" for a folder means "may walk into it".
+
+Tiny example: read is worth 4, write 2, run 1. You get read and write (4+2=6), family gets read (4), others get read (4). That is written 644.
+
+New files start from a default and then a "mask" takes some permissions away, like a stencil that blocks certain letters.
+
+Words to know:
+- **Permission (rwx)**: read, write and execute rights.
+- **Owner / group / other**: the three audiences a file's rules cover.
+- **Octal mode**: writing permissions as digits, like 644.
+- **chmod / chown**: commands that change permissions or owner.
+- **umask**: the bits removed from new files' default permissions.
+- **setuid, setgid, sticky**: special extra bits that change who a program runs as or who may delete files in a shared folder.
+
 ## The model
 
 Every file has an **owner** (user), a **group**, and three sets of bits, for **u**ser, **g**roup and **o**ther:

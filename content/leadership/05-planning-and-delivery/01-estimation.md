@@ -8,6 +8,23 @@ objectives:
   - Communicate estimates as ranges with confidence, and re-forecast as you learn
 ---
 
+## Explain it like I'm 10
+
+Estimating is guessing how long work will take. A single number is almost always wrong, so good leads give a range and say how confident they are.
+
+**Picture it:** asking how long the walk to school takes. "15 minutes" sounds exact, but with traffic lights and a dog to pat it could be 10 or 25. Saying "usually 15, between 10 and 25" is more honest, and helps others plan.
+
+**Tiny example:** PERT uses three guesses: best case 2 days, likely 4, worst 12. The expected value is (2 + 4 times 4 + 12) divided by 6, which is 30 divided by 6, so 5 days. Notice it is more than the "likely" 4, because bad surprises are bigger than good ones.
+
+When adding tasks, add their expected values, but the uncertainty does not add simply; it grows more slowly.
+
+**Words to know:**
+- **Single-point estimate**: one number with no range.
+- **Three-point estimate**: optimistic, most likely and pessimistic values.
+- **PERT**: a formula that weights the likely value four times.
+- **Standard deviation**: a measure of spread; for PERT, roughly worst minus best, divided by 6.
+- **Forecast**: a dated prediction with stated confidence.
+
 ## Why single numbers fail
 
 Software tasks have **right-skewed** durations: things can go a little faster than expected, but a lot slower (an unknown API quirk, a review cycle, an incident). A single number is almost always read as a commitment and usually missed. McConnell's **cone of uncertainty** (*Software Estimation*, 2006) describes how early-phase estimates can be off by roughly 4x in either direction, narrowing as requirements and design firm up.

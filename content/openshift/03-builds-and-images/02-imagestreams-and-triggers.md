@@ -9,6 +9,23 @@ objectives:
   - Promote images between environments by tagging
 ---
 
+## Explain it like I'm 10
+
+An ImageStream is OpenShift's list of nicknames for container images. Each nickname, called a tag, points to an exact image. When a tag starts pointing to a new image, OpenShift can automatically redeploy the apps that use it.
+
+Think of a class noticeboard saying "Today's lunch: see photo". The photo can be swapped for a new one. Anyone who follows the noticeboard gets told when the photo changes and can act on it.
+
+Tiny example: ImageStream "shop" has tag "prod" pointing to image sha256:aa11. A new build finishes and the tag moves to sha256:bb22. A Deployment with an image trigger on "shop:prod" notices and rolls out pods with the new image. A scheduled import checks an outside registry every so often for tag changes.
+
+Where the picture stops working: an ImageStream does not store the image itself, only references to images held in a registry.
+
+Words to know:
+- **ImageStream**: an object grouping tags that reference images.
+- **Tag**: a human name, like "prod", for an image.
+- **Digest**: an exact, unchangeable image fingerprint.
+- **Scheduled import**: periodically re-checking an external tag.
+- **Image trigger**: an annotation that redeploys when a tag changes.
+
 ## What an ImageStream is
 
 An **ImageStream** does not store image layers. It is a **named pointer list**: each tag maps to a history of image

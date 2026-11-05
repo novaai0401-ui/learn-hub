@@ -8,6 +8,24 @@ objectives:
   - Spot the trap in common trick questions
 ---
 
+## Explain it like I'm 10
+
+This lesson is a quick-fire review of the whole Kafka track: forty short questions with crisp answers, plus a small quiz runner to test yourself.
+
+Think of flash cards before a test. Each card has one question on the front and a short, exact answer on the back. Going through them fast shows you which ones you really know and which you only half remember.
+
+Tiny example: "Where is ordering guaranteed?" Within a partition only. "What does acks=all wait for?" All current in-sync replicas. "What is lag?" Log end offset minus committed offset. If any answer takes you more than a few seconds, revisit that lesson.
+
+Words to know (quick reminders):
+- **Partition**: an ordered slice of a topic.
+- **ISR**: replicas caught up with the leader.
+- **High watermark**: the highest point consumers may read.
+- **Idempotent producer**: broker drops duplicate retries.
+- **Consumer group**: readers sharing partitions.
+- **Rebalance**: reshuffling partitions among the group.
+- **Compaction**: keeping the latest value per key.
+- **Transaction**: writes that commit or abort together.
+
 ## Architecture and storage
 
 1. **Unit of ordering?** The partition.

@@ -8,6 +8,21 @@ objectives:
   - Choose the right mechanism for a given integration
 ---
 
+## Explain it like I'm 10
+
+There are several ways to let an AI do things, and they sound alike. **Function calling** is how a model says "I want to run tool X with these inputs." **MCP** is how an app finds and talks to tools that live in other programs. **Plugins** and **OpenAPI** are older ways to describe web services, and **A2A** is for one AI agent talking to another agent.
+
+Picture a restaurant. Function calling is the waiter writing an order on a slip. MCP is the standard way the kitchen connects to its suppliers, so any supplier can deliver. A2A is one restaurant phoning another restaurant to hand over a whole catering job.
+
+Tiny example: you ask for the weather. The model writes "call get_weather for Paris" (function calling). The app finds that tool on a weather MCP server and runs it (MCP). They work together; neither replaces the other.
+
+Words to know:
+- **Function calling (tool use)**: the model's built-in way to request a tool run.
+- **Plugin**: an add-on built for one specific app.
+- **OpenAPI**: a common format for describing web APIs.
+- **A2A (agent to agent)**: a protocol for agents to delegate tasks to other agents.
+- **Integration protocol**: shared rules for connecting apps to outside systems.
+
 ## Function calling is the model API; MCP is the integration protocol
 
 **Function (tool) calling** is a feature of an LLM API: you pass tool definitions (name, description,

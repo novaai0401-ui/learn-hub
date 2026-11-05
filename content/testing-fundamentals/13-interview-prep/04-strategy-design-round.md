@@ -7,6 +7,23 @@ objectives:
   - Work through two systems
 ---
 
+## Explain it like I'm 10
+
+This lesson practises the "design a test strategy" interview question for whole systems. It gives a framework, then works through four scenarios: a payments platform with many services, an old system with slow manual testing, a quick first product, and a large React app built by many teams.
+
+It is like a chef being asked to plan menus for four events: a wedding, a school canteen, a pop-up stall, and a festival with many kitchens. The same cooking skills apply, but each plan is different.
+
+Tiny example: for payments, a ledger rule must always hold: all the postings of one payment add up to zero, so no money appears from nowhere or vanishes. A property test checks this over thousands of random transactions. For the six-week product, you test the main money path well and accept fewer tests elsewhere.
+
+Words to know:
+- Test strategy: the overall plan for testing a system.
+- Framework: a repeatable structure for answering.
+- Microservices: a system made of many small services.
+- Monolith: one big application.
+- MVP: minimum viable product, the simplest version worth releasing.
+- Micro-frontend: a web page built from parts owned by different teams.
+- Ledger property: a rule that postings must always net to zero.
+
 ## Framework
 
 1. **Clarify**: domain, team, release cadence, regulation, current pain.

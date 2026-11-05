@@ -8,6 +8,22 @@ objectives:
   - Decode common exit codes (0, 1, 125, 126, 127, 137, 143)
 ---
 
+## Explain it like I'm 10
+
+A container moves through states: created, running, paused, stopped. Docker commands move it between them. A restart policy tells Docker what to do when a container stops, and the exit code tells you why.
+
+Think of a wind-up toy. Created means it is out of the box but not wound. Running means it is walking. Paused means you are holding it still. Exited means it wound down. A restart policy is a rule like "if it falls over, wind it up again", with a longer wait each time it keeps falling.
+
+Tiny example: docker run starts a container. If the app crashes with exit code 1 and the policy is on-failure, Docker restarts it with growing delays. Exit code 137 means it was killed by signal 9, often for using too much memory. docker stop leaves an unless-stopped container stopped.
+
+**Words to know**
+- **Lifecycle**: the states a container goes through.
+- **created / running / paused / exited**: the main states.
+- **Restart policy**: no, on-failure, always or unless-stopped.
+- **Back-off**: waiting longer between repeated restarts.
+- **Exit code**: a number a process returns when it ends; 0 means success.
+- **137 / 143**: killed by SIGKILL, or stopped by SIGTERM (128 plus the signal number).
+
 ## States
 
 ```text

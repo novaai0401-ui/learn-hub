@@ -8,6 +8,21 @@ objectives:
   - Explain why the model gives determinism and safe parallelism
 ---
 
+## Explain it like I'm 10
+
+LangGraph runs a graph in rounds. In each round, every node that is ready runs, using the same snapshot of the state. Only when they all finish are their updates merged, and the next round starts.
+
+Picture a class taking a test. Everyone gets the same question sheet, works at the same time, and hands in answers. The teacher collects all of them, updates the scoreboard once, then hands out the next sheet. Nobody sees a classmate's answer mid-round.
+
+Example: round 1 runs A. Round 2 runs B and C together; both see the state as A left it. Their updates merge, then round 3 runs D.
+
+Words to know:
+- **Pregel**: a Google system for big graph jobs; LangGraph's runner is named after it.
+- **Super-step**: one round where all ready nodes run and then updates are applied.
+- **BSP**: bulk synchronous parallel, the "work, then sync together" style of rounds.
+- **Snapshot**: a frozen copy of the state that nodes read during a round.
+- **Trace**: the record of which nodes ran in which round.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

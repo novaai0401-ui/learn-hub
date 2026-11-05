@@ -8,6 +8,25 @@ objectives:
   - Escape literal braces correctly
 ---
 
+## Explain it like I'm 10
+
+A prompt template is a message with blanks in it. You write the message once, then fill in the blanks each time, so you never retype the same instructions. Curly braces mark the blanks.
+
+It is like a birthday card that says "Happy birthday, {name}! You are {age} today." You print one card design and write a different name and age on each copy.
+
+Tiny example: the template "Tell me a fact about {animal}" filled with animal = "otters" becomes "Tell me a fact about otters". A blank can also be filled ahead of time, such as today's date, which is worked out fresh each time the card is filled.
+
+Where the picture stops working: because braces mean "blank", a real brace you want to keep (like in a JSON example) must be written twice, {{ and }}, or the template thinks it is a blank.
+
+Words to know:
+- **PromptTemplate**: a template for one string prompt.
+- **Variable**: a named blank, like {animal}.
+- **input_variables**: the list of blanks the template still needs.
+- **PromptValue**: what you get after filling the template, ready to send to a model.
+- **Partial**: filling some blanks early, so later you only fill the rest.
+- **f-string vs mustache**: two styles of writing blanks: {name} or {{name}}.
+- **Escaping**: writing a special sign so it is kept as plain text.
+
 ## A template is a Runnable that returns a PromptValue
 
 ```python

@@ -8,6 +8,22 @@ objectives:
   - Build validation, default-value and change-tracking proxies
 ---
 
+## Explain it like I'm 10
+
+A Proxy is a wrapper around an object that lets you step in whenever someone reads, writes, checks, or deletes something on it. Reflect is a toolbox of the normal default actions, so after stepping in you can still do the usual thing.
+
+Think of a receptionist in front of an office. Every visitor asking for someone goes through the receptionist, who can check ID, log the visit, or say "sorry, not allowed", then walk them in the normal way.
+
+Example: a proxy around a person object refuses to set age to "ten" because it is not a number, but allows age = 10. Another proxy notes every change, which is how some tools know when to redraw the screen.
+
+**Words to know**
+- **Proxy**: an object that wraps a target and intercepts operations on it.
+- **Target**: the real object being wrapped.
+- **Handler**: the object holding your intercepting functions.
+- **Trap**: one intercepting function, such as get, set, has, or deleteProperty.
+- **Reflect**: built-in functions that perform the default version of each operation.
+- **Receiver**: the object the operation was originally made on, needed for getters to work correctly.
+
 ## A Proxy wraps a target with a handler
 
 Each **trap** in the handler intercepts one internal operation (`[[Get]]`, `[[Set]]`, `[[HasProperty]]`, ...). Missing traps fall through to the target. `Reflect` has one method per trap with the same signature, so `Reflect.get(...arguments)` is "do the default".

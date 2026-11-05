@@ -8,6 +8,22 @@ objectives:
   - Name the listener interfaces and typical uses
 ---
 
+## Explain it like I'm 10
+
+Some jobs must happen for lots of pages: checking login, logging, setting the right letter encoding. Instead of repeating that code in every servlet, you write a filter that wraps around them. Listeners are different: they just get told when something happens, like the app starting or a session being created.
+
+Think of airport security. Before you reach your gate (the servlet), you pass through checkpoints in a line: ticket check, bag scanner, passport desk. Each can let you through or stop you, and they also see you on the way back out. Listeners are like the announcer who simply calls out "Flight 12 has landed".
+
+Tiny example: filter A logs, filter B checks login, then the servlet runs. The order goes A-in, B-in, servlet, B-out, A-out. If B stops a visitor with no login, the servlet never runs, but A still logged them.
+
+Words to know:
+- **Filter**: code that runs before and after a request reaches its servlet.
+- **Filter chain**: the line of filters; each calls the next one with chain.doFilter.
+- **Listener**: code that is notified of events like app start, session created or request finished.
+- **Cross-cutting concern**: a job needed in many places, like security or logging.
+- **Request wrapper**: an object that wraps the request to change or remember what it returns.
+
+
 ## Filters
 
 A `Filter` sits in front of one or more servlets. The container builds a **chain** of all filters

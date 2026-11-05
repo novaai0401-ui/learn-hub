@@ -8,6 +8,23 @@ objectives:
   - Choose a base image for a Next.js app and a Spring Boot service
 ---
 
+## Explain it like I'm 10
+
+The base image decides what comes with your container: a full operating system, a slimmed-down one, a tiny one, or almost nothing. Smaller is faster and safer, but each choice has catches.
+
+Think of choosing a backpack. A full base is a huge hiking pack with every tool. Slim is a school bag with essentials. Alpine is a tiny bag that uses a different kind of zip, so some of your things do not fit. Distroless is just a pocket: only what the app needs, no toolbox at all.
+
+Tiny example: node:22-bookworm is about 1.1 GB, node:22-bookworm-slim about 200 MB, node:22-alpine about 150 MB, and a distroless Node image around 130 MB with no shell. On Alpine, some packages with native code built for normal Linux may break, because Alpine uses musl instead of glibc. In distroless, you cannot open a shell to debug.
+
+**Words to know**
+- **Base image**: the starting image a Dockerfile builds on.
+- **slim**: a Debian-based image with fewer packages.
+- **Alpine**: a tiny Linux distribution using musl and busybox.
+- **musl vs glibc**: two C libraries; programs built for one may not work with the other.
+- **Distroless**: images with only the app's runtime, no shell or package manager.
+- **Attack surface**: the amount of software an attacker could exploit.
+- Where the picture stops working: base image sizes vary by version, so treat these numbers as rough.
+
 ## The menu (approximate sizes, uncompressed)
 
 | Base | Example | Size | libc | Shell / pkg manager | Notes |

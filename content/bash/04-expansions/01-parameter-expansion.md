@@ -8,6 +8,24 @@ objectives:
   - Replace substrings and change case in pure bash
 ---
 
+## Explain it like I'm 10
+
+Parameter expansion is a set of small built-in tools for changing a variable's value as you read it: give a default, cut off the front or back, replace words, or change case. Because they are built in, they are fast.
+
+Think of a pencil case with tools you use on a word card: scissors to trim the start, scissors to trim the end, an eraser to swap letters, and a sticker that says "if this card is blank, use this other word".
+
+Tiny example: file=photo.jpg. ${file%.jpg} gives photo. ${file#photo} gives .jpg. ${name:-Guest} gives Guest when name is empty. ${#file} gives 9, its length.
+
+All of these work without starting another program.
+
+Words to know:
+- **Parameter**: a variable or argument whose value you read with $.
+- **Default value**: what to use when the variable is unset or empty.
+- **Prefix / suffix removal**: trimming a matching part off the start or end.
+- **Substring**: a slice of the text by position.
+- **Indirection**: using one variable's value as the name of another.
+- **Fork**: starting a new process; these tools avoid it.
+
 Parameter expansion is bash's built-in string library. It runs inside the shell, so it is much faster than calling
 `sed`, `basename` or `cut` in a loop (no fork + exec).
 

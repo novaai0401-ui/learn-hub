@@ -8,6 +8,22 @@ objectives:
   - Use bool_and/bool_or, percentile_cont and mode
 ---
 
+## Explain it like I'm 10
+
+Once rows are grouped, you often want several different counts at once, or a list of names joined together. FILTER counts only the rows that match a condition. string_agg and array_agg collect values into one text or one list.
+
+Picture a class tally sheet. In one walk around the room you count "children with pets" and "children with bikes" in separate columns. That is FILTER. Then you write every child's name on one line, separated by commas: that is string_agg.
+
+Tiny example: team web has tickets 1, 2 and 3, which are open, closed and closed. One query gives total 3, open 1, and the line "1,2,3". A median, the middle value, comes from percentile_cont.
+
+**Words to know**
+- **FILTER**: a clause that limits one aggregate to rows matching a condition.
+- **string_agg**: joins text values from a group into one string.
+- **array_agg**: gathers values from a group into an array (a list).
+- **Ordered aggregate**: an aggregate told what order to collect values in.
+- **bool_and / bool_or**: true if all, or any, rows in the group are true.
+- **Median / percentile_cont**: the middle value of a sorted set.
+
 ## FILTER: one scan, many conditional aggregates
 
 ```sql setup

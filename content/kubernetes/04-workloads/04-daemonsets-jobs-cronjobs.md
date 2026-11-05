@@ -9,6 +9,27 @@ objectives:
   - Simulate Job retry and back-off accounting
 ---
 
+## Explain it like I'm 10
+
+Not every app runs forever with a set number of copies. A DaemonSet runs one copy on every node. A Job runs a task until it finishes. A CronJob starts Jobs on a schedule, like an alarm clock.
+
+DaemonSet: like having one fire extinguisher in every classroom; a new classroom automatically gets one.
+
+Job: like marking 100 test papers. You need 100 done (completions), with 5 teachers working at once (parallelism), and if a teacher drops a paper you retry a few times (backoffLimit).
+
+CronJob: like the school bell set to ring at 9:00 every weekday.
+
+Tiny example: a log agent DaemonSet runs on all 6 nodes. A Job with completions 10 and parallelism 3 runs 3 Pods at a time until 10 succeed. A CronJob "0 2 * * *" in time zone Europe/London runs a backup at 2 a.m.; concurrencyPolicy Forbid skips a run if yesterday's is still going.
+
+Words to know:
+- **DaemonSet**: one Pod per (matching) node.
+- **Job**: runs Pods until a number of them succeed.
+- **completions / parallelism**: how many successes needed / how many at once.
+- **backoffLimit**: how many retries before the Job fails.
+- **Indexed Job**: each Pod gets its own number to work on.
+- **TTL after finished**: automatically delete finished Jobs.
+- **CronJob / concurrencyPolicy**: scheduled Jobs / what to do if runs overlap.
+
 ## DaemonSet
 
 One Pod per eligible node: log agents (Fluent Bit), node exporters, CNI and CSI node plugins, kube-proxy itself.

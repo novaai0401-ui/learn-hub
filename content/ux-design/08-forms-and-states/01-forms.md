@@ -8,6 +8,23 @@ objectives:
   - Time validation correctly
 ---
 
+## Explain it like I'm 10
+
+Forms are how people give information, like signing up or paying. Good forms have clear visible labels, one column, the right input types so phones show the right keyboard, autofill support, and checks at a sensible moment.
+
+It is like filling in a school trip permission slip. Each box has a clear title above it. You go top to bottom. The phone number box only takes numbers. And the teacher does not shout "wrong" while you are still writing.
+
+Tiny example: an email box with type email shows an at sign on phone keyboards. Autocomplete set to email lets the browser fill it. Validation waits until you leave the box, not after each letter, and shows "Enter an email like name@example.com".
+
+Words to know:
+- Form: a set of fields for entering information.
+- Label: the visible name of a field.
+- Placeholder: hint text inside an empty field, which should not replace a label.
+- Input type: the kind of field, like email or number.
+- Autofill: the browser filling saved details.
+- Validation: checking entered data is acceptable.
+- Inline validation: showing errors next to the field.
+
 ## Rules
 
 - A **visible label** on every input. Placeholder is not a label: it vanishes and has low contrast.

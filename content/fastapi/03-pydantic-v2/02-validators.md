@@ -8,6 +8,23 @@ objectives:
   - Know how validator errors appear in FastAPI responses
 ---
 
+## Explain it like I'm 10
+
+Validators are your own checking rules for a model, beyond simple types. They can run before or after Pydantic's normal checks, on one field or on the whole model.
+
+Think of a school trip permission slip. The office checks each box is filled correctly (normal checks). Then a teacher reads the whole slip to make sure the pickup time is after the trip ends (a cross-field rule).
+
+Tiny example: a field_validator refuses the username "admin" after the string check, and a "before" one turns the text "a, b,,c" into the list ["a", "b", "c"]. A model_validator checks that check_out is after check_in. If a rule fails, FastAPI sends a 422 error that names the field and the reason.
+
+**Words to know**
+- **Validator**: a function that checks or changes a value.
+- **field_validator**: a validator for one field.
+- **model_validator**: a validator for the whole model, good for rules between fields.
+- **before / after**: run before Pydantic's checks, or after.
+- **wrap / plain**: run around Pydantic's own check, or replace it entirely.
+- **ValidationInfo**: extra information, like values of fields already checked.
+- **422**: the status code FastAPI uses for invalid input.
+
 ## The modes
 
 | Mode | Runs | Receives | Use for |

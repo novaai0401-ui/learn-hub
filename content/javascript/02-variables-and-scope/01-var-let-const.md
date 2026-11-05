@@ -8,6 +8,21 @@ objectives:
   - Know what const actually freezes
 ---
 
+## Explain it like I'm 10
+
+A variable is a labelled box that holds a value. JavaScript has three ways to make one. The old way (var) is visible across a whole function. The newer ways (let and const) are visible only inside the curly braces where you made them, and const means the label can never be moved to a different value.
+
+Think of a school. A var is a notice pinned in the main hall, seen from every classroom. A let is a note on one classroom's whiteboard. A const is a name label glued onto a desk: you cannot move the label, but you can still put things in the desk.
+
+Example: a loop that runs 3 times and schedules "say i later". With var, all three share one i and say 3, 3, 3. With let, each round gets its own i and says 0, 1, 2.
+
+**Words to know**
+- **Scope**: the region of code where a name can be seen and used.
+- **Function scope**: visible anywhere inside the function (var).
+- **Block scope**: visible only inside the nearest curly braces (let and const).
+- **Redeclaration**: making a variable with the same name again in the same place.
+- **Closure**: a function that remembers the variables around it when it was created.
+
 ## Three declarations
 
 | | `var` | `let` | `const` |

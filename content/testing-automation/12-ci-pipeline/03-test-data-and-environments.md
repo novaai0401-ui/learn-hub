@@ -8,6 +8,23 @@ objectives:
   - Select tests by change impact
 ---
 
+## Explain it like I'm 10
+
+Tests need data and somewhere to run. Factories create test data easily. Ephemeral environments are short-lived copies of the app made for one change and thrown away after. Test selection runs only the tests affected by a change.
+
+It is like a pop-up classroom. For each lesson, you set up a fresh room with exactly the right books, teach, and fold it all away. And you only call the pupils whose subjects changed today.
+
+Tiny example: a factory makes a user with defaults, and you change only the age. A pull request gets its own preview environment at a unique address. A change to cart.ts runs cart.test.ts and checkout.test.ts, because checkout uses cart, but not user.test.ts. The main branch still runs everything.
+
+Words to know:
+- Test data: the records tests use.
+- Factory: a function that builds test objects with defaults.
+- Environment: a place where the app runs, like staging.
+- Ephemeral environment: a temporary environment for one change.
+- Test selection: choosing which tests to run.
+- Affected tests: tests that depend on changed files.
+- Dependency graph: a map of which files use which.
+
 ## Data
 
 Create what each test needs through APIs or factories, with unique identifiers, and clean up. Avoid shared static accounts and production copies, as these can contain personal data. Masked or synthetic data is the safe route.

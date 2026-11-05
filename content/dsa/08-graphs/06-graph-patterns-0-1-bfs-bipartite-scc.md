@@ -8,6 +8,23 @@ objectives:
   - Find strongly connected components with Kosaraju and explain the condensation DAG
 ---
 
+## Explain it like I'm 10
+
+Three graph patterns. 0-1 BFS finds cheapest paths when every road costs 0 or 1. A bipartite check asks whether nodes can be split into two teams with every edge between teams. Strongly connected components are groups where everyone can reach everyone.
+
+**Picture it:** 0-1 BFS: walking through a building where open doors are free and walls cost 1 to break; free moves go to the front of the line, costly ones to the back. Bipartite: can you colour a friendship map red and blue so friends always have different colours? A triangle of friends cannot. Strongly connected: one-way streets where, inside a neighbourhood, you can drive from any house to any other.
+
+**Tiny example:** a cycle of 4 nodes is bipartite (red, blue, red, blue); a cycle of 3 is not.
+
+**Words to know:**
+- **0-1 BFS**: shortest paths with edge weights 0 or 1, using a deque.
+- **Deque**: a queue you can add to at both ends.
+- **Bipartite graph**: nodes split into two sets with edges only between sets.
+- **Odd cycle**: a loop of odd length; its presence means not bipartite.
+- **SCC**: strongly connected component.
+- **Kosaraju's algorithm**: two DFS passes, the second on the reversed graph.
+- **Condensation DAG**: the graph of SCCs, always loop-free.
+
 ## Pattern map for graph questions
 
 | Signal | Pattern | Cost |

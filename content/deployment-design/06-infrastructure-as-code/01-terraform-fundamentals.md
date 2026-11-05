@@ -8,6 +8,23 @@ objectives:
   - Compare IaC tools
 ---
 
+## Explain it like I'm 10
+
+Infrastructure as code means describing servers, networks and databases in text files, then letting a tool create or change them to match. Terraform is the best-known tool for this, and OpenTofu is an open-source fork of it.
+
+Think of a Lego instruction booklet. Instead of building by memory, you write down exactly what the model should look like. The tool reads the booklet, looks at what is already built, and tells you: "I will add 2 bricks and swap 1". You approve, and it does it.
+
+Tiny example: your file says "one database, size small". "terraform plan" says "1 to add". Later you change the size to medium: the plan says "update in place". You change the database's name, which cannot be changed in place: the plan says "must be replaced", meaning destroy and recreate, which is a warning sign.
+
+Words to know:
+- **Infrastructure as code (IaC)**: infrastructure defined in files.
+- **Declarative**: describing the end result, not the steps.
+- **Provider**: a plug-in that talks to a cloud or service.
+- **Resource**: one thing Terraform manages, like a database.
+- **plan / apply**: preview changes / carry them out.
+- **Update vs replace**: change in place vs destroy and recreate.
+- **OpenTofu**: a community-run fork of Terraform.
+
 Clicked-together infrastructure cannot be reviewed or reproduced. **Infrastructure as code** makes it reviewable, repeatable, and recoverable. Terraform declares resources in HCL; **providers** map them onto cloud APIs.
 
 ```hcl

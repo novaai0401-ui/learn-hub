@@ -8,6 +8,23 @@ objectives:
   - Use 8.0 roles with SET DEFAULT ROLE and explain caching_sha2_password
 ---
 
+## Explain it like I'm 10
+
+A database needs to control who may do what. In MySQL, an account is a user name plus where they connect from. You grant privileges at different levels: everything, one database, one table, or one column, and can take them away. Roles are named bundles of privileges. Apps should get only the permissions they need.
+
+Think of keys in a school. The caretaker has a master key, a teacher has keys to their classroom, and a pupil can only open their own locker. A role is a key ring labelled "teacher".
+
+Example: 'app'@'10.0.%' may only SELECT, INSERT and UPDATE on shop.*. 'app'@'localhost' is a different account. The app user cannot DROP tables.
+
+**Words to know**
+- **Account (user@host)**: a user name combined with an allowed host.
+- **Privilege**: permission for an action, like SELECT or DROP.
+- **GRANT / REVOKE**: give / remove privileges.
+- **Privilege level**: global, database, table or column.
+- **Role**: a named set of privileges assigned to accounts.
+- **Authentication plugin**: how passwords are checked, like caching_sha2_password.
+- **Least privilege**: giving only the minimum access needed.
+
 ## Accounts are `user@host`
 
 A MySQL account is the pair **user name + client host**. `'app'@'10.0.%'` and `'app'@'localhost'` are

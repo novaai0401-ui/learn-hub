@@ -8,6 +8,25 @@ objectives:
   - Choose the right RPC type for a scenario and justify it
 ---
 
+## Explain it like I'm 10
+
+In a bidirectional stream, both client and server send streams of messages at the same time, each in its own order. Backpressure is what stops one side from flooding the other when it is faster.
+
+Think of two friends on walkie-talkies who can both talk at once, like a two-way pipe. Each friend's messages arrive in the order they were sent, but the two directions are independent. If one friend talks too fast, the other's notebook fills up; a polite rule says "stop when my notebook is full".
+
+Tiny example: a chat service with rpc Chat(stream Msg) returns (stream Msg);. Ana can send three messages while the server sends two. A bounded buffer of 10 messages means the sender waits when 10 are unread. If each side waits for the other to read first, they can deadlock.
+
+When a side has nothing more to send, it "half-closes" its direction.
+
+Words to know:
+- **Bidirectional (bidi) streaming**: both sides stream at once.
+- **Full-duplex**: both directions active at the same time.
+- **Ping-pong**: taking turns, one message each way.
+- **Half-close**: one side says "I am done sending".
+- **Backpressure**: a slow receiver making a fast sender slow down.
+- **Bounded buffer**: a queue with a maximum size.
+- **Deadlock**: both sides waiting on each other forever.
+
 ## Bidi: two independent streams on one HTTP/2 stream
 
 ```protobuf

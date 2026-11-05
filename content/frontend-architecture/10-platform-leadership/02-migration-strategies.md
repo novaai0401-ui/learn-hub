@@ -9,6 +9,23 @@ objectives:
   - Measure and communicate migration progress
 ---
 
+## Explain it like I'm 10
+
+A migration moves a large app from an old tool or framework to a new one. Doing it safely means moving gradually, keeping the old one working, and being able to switch back.
+
+**Picture it:** moving house one room at a time while still living there. You move the kitchen first, check the oven works, then the bedroom. A hallway sign tells visitors which rooms are in the new house. If the new kitchen floods, you cook in the old one until it is fixed.
+
+**Tiny example:** moving from Create React App to Next.js. A proxy sends `/blog` to the new Next.js app and everything else to the old app. A feature flag lets 5 percent of users try the new version. A codemod rewrites hundreds of imports automatically.
+
+**Words to know:**
+- **Migration**: moving from an old system to a new one.
+- **Strangler fig**: gradually replacing a system route by route.
+- **Incremental adoption**: introducing the new tool piece by piece.
+- **Codemod**: a script that rewrites code automatically.
+- **Feature flag**: a switch that turns code on for some users.
+- **Dual-running**: old and new running side by side.
+- **Rollback**: returning to the old version.
+
 ## Principles
 
 1. **Incremental beats big-bang.** Rewrites stall feature work for months and usually ship late with regressions. Prefer migrations where old and new run side by side and every step is releasable.

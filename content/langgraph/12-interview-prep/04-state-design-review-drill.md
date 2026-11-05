@@ -8,6 +8,21 @@ objectives:
   - Explain the fix in interview language
 ---
 
+## Explain it like I'm 10
+
+This drill gives you broken state designs and asks you to spot and fix the problems, like a senior engineer reviewing a teammate's work.
+
+Think of checking a friend's backpack before a trip. "You packed two water bottles in the same pocket and one leaked. You brought a huge book you never read. Your counter of snacks eaten got counted twice." You point out each problem and how to fix it.
+
+Example: two parallel research steps both write to `results` with no reducer, so the run errors. The fix is an append reducer. A counter with an add reducer whose node returns the new total instead of 1 grows 0, 1, 3, 7 over three tries; the fix is to return just the 1.
+
+Words to know:
+- **Code review**: checking someone's design or code for problems.
+- **Reducer**: the merge rule for a state key.
+- **Bloat**: state that grows too big, costing storage and speed.
+- **Leak**: private data ending up where it should not, such as in shared state.
+- **Double counting**: adding the same thing twice because a step ran twice.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

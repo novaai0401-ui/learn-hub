@@ -7,6 +7,22 @@ objectives:
   - Anticipate the next follow-up
 ---
 
+## Explain it like I'm 10
+
+This lesson is interview practice. It gathers the twenty testing and automation questions asked most often, with answers built to survive follow-up questions, and a way to score yourself.
+
+It is like revising with the questions that come up in every exam. You practise a clear answer, then the harder question that comes after, until you are calm about both.
+
+Tiny example: "How do you deal with flaky tests?" A strong answer: measure flake rate, quarantine with an owner and deadline, find the root cause like timing or shared data, and do not hide flakes with silent retries. Likely follow-up: "What if the team relies on retries?" Then you score each answer 0, 1 or 2, and rehearse the ones that scored 0.
+
+Words to know:
+- Follow-up: the harder question after your first answer.
+- Flaky test: a test that passes and fails at random.
+- Test pyramid: many small tests, fewer big ones.
+- Contract test: checking services agree on their messages.
+- Mock: a fake stand-in that checks calls.
+- Self-check: grading your own practice answers.
+
 **1. Explain the test pyramid. Do you follow it?**
 > Many cheap tests, few expensive ones, because cost rises with scope. For UI I lean to the trophy, with integration tests as the largest band, since component tests with real children and a mocked network find most bugs. *Follow-up: how do you decide?* The lowest level that can see the bug.
 

@@ -8,6 +8,22 @@ objectives:
   - Prioritise mitigation over root cause during an incident
 ---
 
+## Explain it like I'm 10
+
+An incident is when something is broken for users and needs fixing urgently. Good teams rank how serious it is, give people clear jobs, and keep everyone updated while they fix it.
+
+**Picture it:** a kitchen fire drill. One person is in charge and tells others what to do, but does not fight the fire themselves. One person tackles the fire. One person tells the school what is happening every few minutes. Everyone knows their role before the alarm.
+
+**Tiny example:** Sev 1: checkout is down for everyone. In the first 15 minutes you name an incident commander, open a channel, post the first update, and look for a quick fix such as rolling back. Updates go out every 30 minutes until it is fixed.
+
+**Words to know:**
+- **Incident**: an unplanned problem affecting users or the business.
+- **Severity (Sev)**: how bad it is, often Sev 1 most serious.
+- **Incident commander**: the person who coordinates, not the one debugging.
+- **Communications lead**: the person who sends updates.
+- **Mitigation**: a quick action to stop the harm, such as a rollback.
+- **Cadence**: how often updates are sent.
+
 ## Severity levels
 
 Every company defines its own, but most look like this:

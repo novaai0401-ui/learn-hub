@@ -8,6 +8,24 @@ objectives:
   - Use the n mod 4 XOR formula and prefix XOR for range queries
 ---
 
+## Explain it like I'm 10
+
+This lesson has three tricks: picking a fair random item from a stream when you do not know how long it is, shuffling a list fairly, and getting the XOR of any range instantly.
+
+**Picture it:** reservoir sampling: sweets come down a slide one at a time and you can hold only one. Keep the first. When the 2nd comes, swap with chance 1 in 2; the 3rd, chance 1 in 3. In the end every sweet had an equal chance. Fair shuffle: from the end of a deck, swap each card with a random card at or before it.
+
+**Tiny example:** a stream of 3 items. Item 3 is kept with chance 1/3. Item 1 survives with 1 times 1/2 times 2/3 = 1/3. Fair. A common bug is swapping each card with any card in the whole deck, which favours some orders.
+
+For XOR ranges, store running XORs; the XOR from i to j is prefix j+1 XOR prefix i.
+
+**Words to know:**
+- **Reservoir sampling**: uniform random sampling from a stream.
+- **Uniform**: every option equally likely.
+- **Fisher-Yates shuffle**: the correct way to shuffle in place.
+- **Injected random source**: passing in the random function so tests are repeatable.
+- **Prefix XOR**: a running XOR from the start.
+- **Bias**: some outcomes appearing more often than they should.
+
 ## Reservoir sampling
 
 **Problem**: pick k items uniformly at random from a stream whose length n you don't know in advance, in one pass and O(k) memory. Examples include sampling log lines, a random node from a linked list, or a random row from a huge file.

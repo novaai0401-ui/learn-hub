@@ -7,6 +7,21 @@ objectives:
   - Use principles 8 and 9 to argue against crunch
 ---
 
+## Explain it like I'm 10
+
+The last six principles say working software is the main measure of progress, teams should work at a pace they can keep up forever, keep attention on technical quality, keep things simple, let teams organise themselves, and regularly reflect and improve.
+
+Think of a long hike. Sprinting the first hour leaves you exhausted by lunch. Walking at a steady pace, checking your boots, and stopping to plan the route gets you further.
+
+Tiny example: a team works 60-hour weeks for a month. The next month, bugs and tiredness slow them so much that they lose more than they gained. Shortcuts in code act the same way: each one slows later work a little.
+
+Words to know:
+- **Sustainable pace**: a speed the team can keep indefinitely.
+- **Technical excellence**: good design and code quality that keep change cheap.
+- **Simplicity**: "maximizing the amount of work not done".
+- **Self-organizing team**: the team decides how to do its work.
+- **Technical debt**: shortcuts that make future work slower.
+
 ## The rest
 
 7. **Working software is the primary measure of progress.** "90% done" says nothing. Example: a status report replaced by "these three flows run in production."

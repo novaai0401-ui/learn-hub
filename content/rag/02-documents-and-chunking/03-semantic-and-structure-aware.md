@@ -8,6 +8,25 @@ objectives:
   - Compare all chunkers on hit rate and context cost and pick one with evidence
 ---
 
+## Explain it like I'm 10
+
+The last lesson cut documents by length. This one cuts them by meaning: either where the topic changes, or where the author already marked a new section with a heading.
+
+Think of a recipe book. You could cut it every 200 words, but it is smarter to cut where one recipe ends and the next begins. If the book has clear titles, just follow them (structure-aware). If it is one long ramble, listen for the moment the topic shifts from cakes to soups (semantic).
+
+Tiny example: in the lab handbook, password sentences score as similar, then a sentence about reporting incidents makes the similarity drop. That drop is where a semantic chunker starts a new piece. A structure-aware chunker cuts at the "Data retention" heading and prepends the heading path: "Nimbus Security Handbook > Data retention: Customer data is deleted 30 days after a workspace is closed..."
+
+Where the picture stops working: listening for topic shifts costs extra work for every sentence and often does not beat simple cutting, so you have to measure.
+
+Words to know:
+- **Semantic chunking**: cutting where the meaning of neighbouring sentences changes most.
+- **Structure-aware chunking**: cutting at headings, list items, tables or code blocks.
+- **Similarity**: a score for how close two pieces of text are in meaning.
+- **Percentile threshold**: cutting only at the biggest drops, for example the top 5 percent.
+- **Heading path**: the headings above a chunk, added to it so it explains itself.
+- **Hit@1**: whether the very first result holds the answer.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

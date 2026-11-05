@@ -8,6 +8,23 @@ objectives:
   - Know where generated sources live and how to precompile
 ---
 
+## Explain it like I'm 10
+
+Writing a web page by printing HTML line by line from Java is clumsy. JSP lets you write a page that looks mostly like HTML, with a few special bits for changing data. Behind the scenes the server turns that page into a normal Java servlet, compiles it, and runs it. That conversion is why the very first visit is slow.
+
+Think of a recipe card written in friendly words. The first time someone orders the dish, the head chef rewrites the card as exact step-by-step kitchen instructions (translation), then trains the cook (compilation). After that, every order is quick, because the instructions are ready.
+
+Tiny example: hello.jsp contains "Hello, ${name}". The first request turns it into a class with one method that writes "Hello, " and then the name. Ana visits: "Hello, Ana" after a short delay. Ben visits next: "Hello, Ben" straight away.
+
+Words to know:
+- **JSP**: JavaServer Pages, an HTML-like page file that becomes a servlet.
+- **Translation**: turning the .jsp file into Java source code.
+- **Compilation**: turning that Java source into runnable bytecode.
+- **_jspService**: the generated method that runs once per request and writes the page.
+- **jspInit / jspDestroy**: methods that run once when the page starts and stops, like a servlet's init and destroy.
+- **Jasper**: the part of Tomcat that does this translating and compiling.
+
+
 ## A JSP is a servlet you did not write
 
 JavaServer Pages invert the servlet: instead of Java that prints HTML, you write HTML that embeds

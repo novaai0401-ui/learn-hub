@@ -8,6 +8,23 @@ objectives:
   - Convert exponential recursion to polynomial with memoization or tabulation
 ---
 
+## Explain it like I'm 10
+
+Recursion is a function solving a problem by calling itself on a smaller version, until it reaches a tiny case it can answer directly. Backtracking tries a choice, undoes it, and tries others. Memoization remembers smaller answers so they are never worked out twice.
+
+Think of nesting dolls. To count them, open the outer one and count the dolls inside: the same job on a smaller doll, until you reach the one that does not open (the base case). Backtracking is exploring a maze: take a turn, and at a dead end step back and try the next. Memoization is writing "exit is 3 steps away" on the wall of each room you visit.
+
+Tiny example: Fibonacci without memory makes over 20,000 calls for the 20th number; with a cache each number is worked out once. The subsets of 1, 2, 3 number 8. Making 11 from coins 1, 2 and 5 needs at least 3 coins: 5, 5, 1.
+
+Words to know:
+- **Recursion / base case**: self-calling on a smaller problem / the case answered directly.
+- **Recursion limit**: Python's cap of about 1000 nested calls.
+- **Backtracking**: choose, explore, undo.
+- **Memoization**: caching call results.
+- **Dynamic programming (DP)**: building answers from saved smaller answers.
+- **Top-down / bottom-up**: recursion with a cache / a table filled from the smallest case.
+- **Subproblem**: a smaller version of the problem.
+
 ## Recursion in Python: mind the limit
 
 Python has no tail-call optimization and a default recursion limit of about 1000 frames.

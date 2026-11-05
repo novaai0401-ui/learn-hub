@@ -8,6 +8,23 @@ objectives:
   - Report undefined, ambiguous, skipped and failed
 ---
 
+## Explain it like I'm 10
+
+Gherkin steps are just sentences. A step runner connects each sentence to a piece of code, called a step definition, by matching patterns. It also shares data between steps, reports steps that match nothing or more than one thing, and runs hooks before and after.
+
+It is like a phrasebook. Each phrase, like "order a coffee", links to an action. If you say a phrase not in the book, it is undefined. If two pages match the phrase, it is ambiguous and nobody knows which to use.
+
+Tiny example: the pattern "I have {int} apples" matches "I have 5 apples" and passes the number 5 to the code. A shared object called World stores "apples = 5" so the next step can use it. If no pattern matches a step, the runner prints a suggested snippet to paste in.
+
+Words to know:
+- Step definition: code linked to a step sentence.
+- Cucumber expression: a simple pattern like "{int}" to match step text.
+- World: a shared object for data between steps in one scenario.
+- Undefined step: a step with no matching definition.
+- Ambiguous step: a step matching more than one definition.
+- Hook: code run before or after scenarios.
+- Snippet: suggested starting code for an undefined step.
+
 ## How matching works
 
 Registering `Given("I have {int} cukes", fn)` compiles the expression to a regex. For each pickle step, Cucumber searches **all** step definitions, ignoring the keyword.

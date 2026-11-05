@@ -8,6 +8,23 @@ objectives:
   - Present a production design with trade-offs
 ---
 
+## Explain it like I'm 10
+
+This lesson walks through a classic live-coding interview task: build a system that answers questions from documents and names its sources. You load and cut the documents, store them for search, find the right pieces, get a structured answer with source ids, check the citations, and measure how good the search and answers are. Then you explain how you would run it for many companies at once.
+
+It is like a school project where you build a small library help desk in class, then tell the head teacher how you would run it for every school in the city: keeping each school's books separate, handling crowds and checking quality.
+
+Tiny example: 3 documents are split into 8 chunks. For "When is the gym open?", the right chunk is in the top 3 results, so recall at 3 is 1 for that question. The answer cites [c4], and c4 really is in the retrieved list, so the citation passes.
+
+Words to know:
+- **Live coding**: writing code in front of the interviewer.
+- **Ingest**: load documents and add metadata.
+- **Index**: store chunks so they can be searched.
+- **Cited answer schema**: a structured answer with fields for text and source ids.
+- **recall@k**: the share of the right documents found in the top k results.
+- **Multi-tenant**: one system serving many customers whose data must stay separate.
+- **System design**: explaining the architecture and trade-offs of a full production setup.
+
 ## Part 1: the live-coding answer
 
 Narrate as you go: "I keep metadata for citations, I return docs with the answer, I verify citations."

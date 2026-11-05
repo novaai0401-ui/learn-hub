@@ -8,6 +8,22 @@ objectives:
   - Explain how Redux actions relate to the command pattern
 ---
 
+## Explain it like I'm 10
+
+Behavioural patterns are about how objects work together. Strategy lets you swap one way of doing something for another. Command wraps a request into an object so it can be saved, queued or undone.
+
+**Picture it:** strategy: getting to school by bike, bus or walking; the goal is the same, the method swaps. Command: a restaurant order slip. Once the order is written down, it can wait in a queue, be handed to any cook, be counted at the end of the night, or be cancelled.
+
+**Tiny example:** a checkout accepts a payment strategy: card, bank or crypto, each with the same `fee(amount)`, so it can pick the cheapest. Sorting a product list by price, rating or name is the same idea. In a drawing app, "draw line" is a command object with `do` and `undo`; a list of them gives you undo history, and a macro is a command that runs several commands.
+
+**Words to know:**
+- **Behavioural pattern**: a pattern about communication between objects.
+- **Strategy**: interchangeable algorithms behind one interface.
+- **Command**: a request turned into an object.
+- **Invoker**: the thing that runs commands.
+- **Undo stack**: a list of executed commands that can be reversed.
+- **Macro command**: a command made of other commands.
+
 ## Strategy
 
 Intent: define a family of algorithms, encapsulate each, and make them interchangeable. The

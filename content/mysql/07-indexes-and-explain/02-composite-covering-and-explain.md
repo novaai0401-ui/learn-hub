@@ -8,6 +8,22 @@ objectives:
   - Read EXPLAIN type/key/rows/Extra and list why an index is not used
 ---
 
+## Explain it like I'm 10
+
+An index can cover several columns, in a set order. It only helps queries that use the columns from the left of that order. If an index already contains every column a query needs, MySQL can answer from the index alone. EXPLAIN shows the plan MySQL picked, so you can see whether it used your index and why it might not.
+
+Think of a phone book sorted by surname, then first name. It helps find "Smith, Ana" or all Smiths, but not everyone called Ana regardless of surname.
+
+Example: an index on (last_name, first_name). WHERE last_name = 'Lee' uses it. WHERE first_name = 'Ana' cannot use it efficiently. SELECT first_name WHERE last_name = 'Lee' is covered by the index.
+
+**Words to know**
+- **Composite index**: an index on several columns.
+- **Leftmost prefix rule**: an index helps only when the leading columns are used.
+- **Covering index**: an index containing all columns a query needs.
+- **EXPLAIN**: shows a query's execution plan.
+- **type / key / rows / Extra**: EXPLAIN columns showing access method, index used, estimated rows, and notes.
+- **Index skipped**: when functions, type mismatches or low selectivity make MySQL ignore an index.
+
 ## Leftmost prefix
 
 A composite index `(a, b, c)` is sorted by `a`, then `b` within `a`, then `c`. It can serve:

@@ -8,6 +8,26 @@ objectives:
   - Choose a format for a deployment target
 ---
 
+## Explain it like I'm 10
+
+Rounding each weight alone is not the smartest way to quantize. What matters is whether the layer gives nearly the same output on real inputs, checked with a small sample of real text.
+
+- **GPTQ** rounds one column at a time, then adjusts the not-yet-rounded columns to cancel the error just made. Like friends splitting a bill in whole pounds: if you round your share down, the next person rounds up.
+- **AWQ** notices that a few weight channels matter most, the ones multiplied by big inputs. It scales those up before rounding so their error is relatively smaller, and scales inputs down to match.
+- **GGUF** is a single-file format llama.cpp and Ollama use on laptops and Macs.
+
+Tiny example: two weights of 0.4 both round to 0. GPTQ rounds the first to 0, nudges the second to 0.6, which rounds to 1, and the error on the layer's real inputs shrinks.
+
+Where the picture stops working: GPTQ does not keep a total fixed; it steers errors to cancel on real inputs, so its weights can drift further from the originals while the output gets closer.
+
+Words to know:
+- **Post-training quantization (PTQ)**: quantizing a model after it is trained.
+- **Calibration data**: a small set of example inputs used to measure output error.
+- **Round-to-nearest (RTN)**: rounding each weight independently.
+- **Hessian**: a grid of how weight errors interact on real inputs.
+- **Salient channel**: an input channel that matters most for the output.
+- **QLoRA**: fine-tuning small add-on weights on a frozen 4-bit model.
+
 ## Round-to-nearest is not optimal
 
 The previous lesson rounded each weight independently (RTN). What matters is the **layer output** `X W^T` on real

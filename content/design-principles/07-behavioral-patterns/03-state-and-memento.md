@@ -8,6 +8,22 @@ objectives:
   - Implement undo with mementos and bound their memory
 ---
 
+## Explain it like I'm 10
+
+State makes an object behave differently depending on which situation it is in, using an explicit list of states and allowed moves. Memento saves a snapshot so you can go back to it later.
+
+**Picture it:** a traffic light is red, green or yellow, and from each colour only certain changes are allowed. Using five yes/no switches like "isRed", "isGreen" would allow nonsense, like red and green at once. Memento is a save point in a video game: you can return to it without the game showing you its internal workings.
+
+**Tiny example:** a table: on TIMER, red goes to green, green to yellow, yellow to red. A FAULT sends any light to flashing, and only RESET gets it out. Anything else leaves the light as it is. A text editor stores a memento of the text before each change, so "undo" restores it.
+
+**Words to know:**
+- **State machine**: a set of states and the allowed transitions between them.
+- **Transition table**: a lookup of state plus event to next state.
+- **Boolean soup**: many true/false flags that allow impossible combinations.
+- **State pattern**: each state is an object holding its own behaviour.
+- **Memento**: a saved snapshot of an object's state.
+- **Originator / caretaker**: the object saved / the one keeping snapshots.
+
 ## The problem: boolean soup
 
 ```typescript

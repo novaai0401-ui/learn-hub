@@ -8,6 +8,25 @@ objectives:
   - Explain when A* degenerates to Dijkstra and when it beats it
 ---
 
+## Explain it like I'm 10
+
+Prim's algorithm builds a minimum spanning tree by growing it outward from one starting point. A* finds a shortest path faster than Dijkstra by using a good guess of the remaining distance.
+
+**Picture it:** Prim: building a road network from your village, always adding the cheapest road that reaches a new village. A*: finding your way across a city with a compass. You still check the roads, but you prefer ones heading toward the goal, because "distance as the crow flies" is a hint.
+
+**Tiny example:** on a grid, from (0,0) to (2,2), the Manhattan distance hint is 4: two steps right and two down. A* explores squares with the lowest "steps so far plus hint" first, so it wastes little time going the wrong way.
+
+The hint must never overestimate, or A* may miss the best path.
+
+**Words to know:**
+- **Prim's algorithm**: grows an MST using a min-heap of edges leaving the tree.
+- **Lazy heap**: allowing outdated entries and skipping them.
+- **Dense / sparse graph**: many edges / few edges; Prim suits dense, Kruskal suits sparse.
+- **A***: best-first search using cost so far plus a heuristic.
+- **Heuristic**: an estimate of remaining cost.
+- **Admissible**: never overestimates.
+- **Consistent**: the estimate never drops by more than an edge's cost.
+
 ```js setup
 class PriorityQueue {
   constructor(cmp = (a, b) => a - b) { this.cmp = cmp; this.a = []; }

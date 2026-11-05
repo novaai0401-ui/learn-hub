@@ -8,6 +8,23 @@ objectives:
   - Detect host-port conflicts across containers, IPs and protocols
 ---
 
+## Explain it like I'm 10
+
+A container's ports are private by default. Publishing a port connects a port on the host to a port in the container so outside users can reach it. Where you bind it decides who can reach it.
+
+Think of a house with many internal rooms. Publishing a port is fitting a doorbell on the front door that rings in a chosen room. Binding to 0.0.0.0 puts the doorbell on the street, so anyone can ring. Binding to 127.0.0.1 puts it inside the house, so only family can ring.
+
+Tiny example: -p 8080:3000 sends host port 8080 to container port 3000. -p 127.0.0.1:5432:5432 lets only the host itself reach Postgres. Two containers cannot both publish host port 8080 on the same address. Docker adds its own firewall rules, so a published port can be reachable even if a ufw firewall rule says no.
+
+**Words to know**
+- **Port**: a numbered door for network traffic on a machine.
+- **Publish (-p)**: map a host port to a container port.
+- **host:container**: the order of the -p mapping.
+- **0.0.0.0**: all network interfaces, reachable from outside.
+- **127.0.0.1**: localhost, reachable only from the same machine.
+- **Port conflict**: two mappings trying to use the same host port and address.
+- **ufw / iptables**: Linux firewall tools; Docker's rules can bypass ufw.
+
 ## Syntax
 
 ```bash

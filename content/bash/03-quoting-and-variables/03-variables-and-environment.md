@@ -8,6 +8,22 @@ objectives:
   - Use export, env, readonly and declare correctly
 ---
 
+## Explain it like I'm 10
+
+A variable is a named box that holds text. Some boxes stay private to your shell; others are "exported" so that programs you start get a copy.
+
+Think of a family. Your private notes stay in your room. Things you export are like lunch packed into your child's bag when they leave for school: they get a copy. But the child cannot reach back home and change your notes. A child process can never change its parent's variables.
+
+Tiny example: COLOR=red is private. export COLOR makes child programs see red. If a child sets COLOR=blue, you still have red afterwards. Writing COLOR=green mycmd gives green to just that one command.
+
+Words to know:
+- **Variable**: a named value, set with NAME=value and no spaces around "=".
+- **Environment variable**: an exported variable copied into child programs.
+- **export**: marks a variable to be passed to children.
+- **Child process**: a program started by your shell.
+- **readonly / declare**: ways to give a variable rules, like "cannot change" or "is a number".
+- **Unset vs empty**: no box at all, versus a box holding nothing.
+
 ## Assignment
 
 ```bash run

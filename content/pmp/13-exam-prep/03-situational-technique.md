@@ -8,6 +8,22 @@ objectives:
   - Work a case set
 ---
 
+## Explain it like I'm 10
+
+Most PMP questions describe a situation and ask what to do. A good technique is to read the last line first, find the key issue, cross out wrong answers, and pick the most proactive, collaborative and ethical choice.
+
+Think of a teacher asking, "Your friend is upset. What do you do first?" Rushing to tell the principal is too much. Talking to your friend to understand comes first.
+
+Tiny example: "A team member misses deadlines. What first?" Talk privately to understand the cause, rather than escalating to their manager or replacing them.
+
+Words to know:
+- **Situational question**: a scenario asking for the best action.
+- **First step**: the earliest correct action, often to analyse or talk.
+- **Proactive**: acting early to prevent problems.
+- **Distractor**: a wrong answer that seems right.
+- **Case question**: a longer scenario with several questions.
+- **Graphic question**: a question built around a chart or picture.
+
 ## Method
 
 1. Read the last sentence: *first*, *next*, *best*, *most likely*?

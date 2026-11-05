@@ -6,6 +6,22 @@ objectives:
   - Recall key facts quickly
 ---
 
+## Explain it like I'm 10
+
+This lesson is a fast drill of short questions, each answered in one sentence. It helps the key facts come to mind instantly in an interview. There is also a broken test to fix.
+
+It is like times-table practice. You go fast, again and again, until the answers are automatic.
+
+Tiny example: "getBy or findBy for something that appears later?" findBy, because it waits. "Workers or shards?" Workers are processes on one machine; shards split the suite across machines. "What is a web-first assertion?" One that retries until it passes or times out.
+
+Words to know:
+- Rapid-fire: many quick questions answered quickly.
+- findBy: a query that waits for an element.
+- Worker: a parallel test process.
+- Shard: a slice of the suite on its own machine.
+- Web-first assertion: a retrying assertion.
+- Drill: repeated practice to build speed.
+
 Cover each answer and say yours aloud.
 
 | Question | Answer |

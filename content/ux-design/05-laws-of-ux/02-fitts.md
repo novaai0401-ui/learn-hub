@@ -8,6 +8,22 @@ objectives:
   - Say where Fitts does not apply
 ---
 
+## Explain it like I'm 10
+
+Fitts's law says the time to point at something depends on how far away it is and how big it is. Big, close targets are quick. Small, far ones are slow. This decides button sizes and where to put them.
+
+It is like throwing a beanbag into a bucket. A big bucket near you is easy. A tiny cup across the room is hard. Screen edges are like walls that stop the pointer, so a target on the edge acts as if it were very deep.
+
+Tiny example: the time grows with the logarithm of distance divided by size, plus one. Doubling a button's width cuts that difficulty about as much as halving the distance. A tiny 16-pixel close button far from the user's pointer is slow; making it bigger helps.
+
+Words to know:
+- Fitts's law: pointing time depends on distance and target size.
+- Target: the thing you are trying to click or tap.
+- Distance: how far the pointer must travel.
+- Width: the size of the target along the direction of movement.
+- Logarithm: a maths function that grows slowly; each doubling adds the same amount.
+- Index of difficulty: the number Fitts's law calculates for a target.
+
 ## The law
 
 Time to reach a target grows with distance and shrinks with width. The Shannon form:

@@ -7,6 +7,21 @@ objectives:
   - Propose a first move for each
 ---
 
+## Explain it like I'm 10
+
+An anti-pattern is a common habit that looks helpful but actually hurts. Scrum Masters and teams fall into many, like turning the Daily Scrum into a report to the boss, or always carrying unfinished work into the next Sprint.
+
+Think of brushing your teeth for only 5 seconds every morning. You did "brush", but it does not do the job. Anti-patterns are doing the motion without the purpose.
+
+Tiny example: a team plans 10 items each Sprint and finishes 6, so 4 of 10, which is 40%, carry over every time. That pattern says they are over-planning or getting interrupted, and it should be discussed in the retrospective.
+
+Words to know:
+- **Anti-pattern**: a common response that backfires.
+- **Carry-over**: unfinished Sprint work moved into the next Sprint.
+- **Status meeting**: a meeting reporting to a manager, which the Daily Scrum is not.
+- **Zombie Scrum**: going through the events with no real delivery or learning.
+- **Mini-waterfall**: building in week 1 and testing in week 2, instead of finishing items together.
+
 | Anti-pattern | Symptom | First move |
 |---|---|---|
 | Scrum secretary | SM updates Jira | Hand back ownership |

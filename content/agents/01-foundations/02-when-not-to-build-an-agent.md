@@ -8,6 +8,22 @@ objectives:
   - Apply a decision checklist before choosing an agent
 ---
 
+## Explain it like I'm 10
+
+Agents are exciting, but they are not always the right answer. Every extra step an agent takes can go wrong, costs money and takes time, so you should use the simplest thing that works.
+
+Think of a chain of ten dominoes that each stand up 95 times out of 100. The chance that all ten stand is much lower than 95 percent, because the little risks pile up. An agent with ten steps is like that chain. Where the picture stops working: real agents can notice a mistake and fix it, which dominoes cannot, so checking each step matters a lot.
+
+Tiny example: if each step succeeds 95 percent of the time, ten steps in a row succeed only about 60 percent of the time.
+
+Words to know:
+- Error compounding: small chances of failure at each step multiplying into a big chance of failure overall.
+- Latency: how long you wait for an answer.
+- Nondeterminism: the same question can get a different answer each time.
+- Blast radius: how much damage a wrong action could do.
+- Verification: a check that tells you whether a step really worked.
+- Trajectory: the whole list of steps an agent took.
+
 ## Start simple, add autonomy only when it pays
 
 The standing advice from every lab that ships agents: find the **simplest solution possible**, often a

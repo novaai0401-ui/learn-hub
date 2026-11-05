@@ -9,6 +9,22 @@ objectives:
   - Use unref, setImmediate and chunking deliberately
 ---
 
+## Explain it like I'm 10
+
+The event loop is the cycle that keeps a Node program running. It checks timers, waits for input and output, runs callbacks, and repeats. A program stays alive as long as something is still waiting, like an open server or a timer. If code keeps adding urgent jobs, or runs one long job, everything else is starved. You can measure how delayed the loop is.
+
+Think of a lifeguard walking laps around a pool. Each lap they check the clock, look for swimmers needing help, and blow the whistle for scheduled breaks. They go home when nobody is left in the pool. If one swimmer keeps calling them back, nobody else gets help.
+
+Example: a setTimeout for 100 ms runs at about 300 ms because a heavy maths loop held the thread for the first 300 ms. A timer means "not before", never "exactly at". That lateness is "event-loop delay" (or lag). Recursive process.nextTick starves the loop the same way; recursive setImmediate does not, because new immediates wait for the next lap.
+
+**Words to know**
+- **Liveness**: whether active handles keep the process running.
+- **Handle**: a long-lived resource like a server or timer.
+- **ref / unref**: whether a handle keeps the process alive.
+- **Poll phase**: where the loop waits for I/O, possibly until the next timer is due.
+- **Starvation**: other work never getting a turn.
+- **Event-loop delay**: how late scheduled callbacks run.
+
 Start with the phase diagram and the nextTick/microtask ordering puzzles in the JavaScript track: [Node.js event loop: phases, libuv, nextTick and backpressure](/learn/javascript/07-async/06-node-event-loop-libuv-and-streams). This lesson covers the parts that lesson leaves out.
 
 ## One iteration, precisely

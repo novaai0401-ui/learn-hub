@@ -8,6 +8,24 @@ objectives:
   - Do the whiteboard arithmetic (memory, tokens, RRF, metrics) quickly and correctly
 ---
 
+## Explain it like I'm 10
+
+This lesson is practice. First come 40 short questions with one-line answers to drill until you can say them without thinking. Then comes a mock interview where the interviewer keeps asking "why?" several levels deep, plus quick sums you may be asked to do on a whiteboard.
+
+Think of times tables. You practise until "7 times 8" pops out as 56 instantly, which frees your brain for the harder word problems. The rapid-fire list is the times table; the grill-me round is the word problem.
+
+Tiny example of whiteboard maths: 10 million vectors with 768 numbers each, at 4 bytes per number, is 10,000,000 times 768 times 4, which is about 30.7 billion bytes, or about 30.7 GB.
+
+Example of a grill-me chain: "Should we add keyword search?" "Yes, and I would prove it." "Merging throws away the scores, isn't that wasteful?" "Scores from the two searches are on different scales." "Now it is slower." "Run both searches at the same time."
+
+Words to know:
+- **Rapid fire**: short questions answered in one line.
+- **Grill-me round**: a chain of deeper and deeper follow-ups on one topic.
+- **Whiteboard arithmetic**: quick size and cost estimates done by hand.
+- **GB (gigabyte)**: about one billion bytes.
+- **HNSW links**: the stored connections between vectors in an HNSW graph, which also take memory.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

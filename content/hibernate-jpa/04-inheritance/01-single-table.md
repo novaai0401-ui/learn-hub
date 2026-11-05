@@ -8,6 +8,22 @@ objectives:
   - Explain the nullable-column trade-off
 ---
 
+## Explain it like I'm 10
+
+Java classes can inherit from each other, but tables cannot. Single-table inheritance puts every subclass into one wide table, with a column saying which kind each row is.
+
+Think of one big toy box for all vehicles: cars, boats and planes. Each toy has a sticker saying "car", "boat" or "plane". The box has room for wheels, sails and wings, but a car leaves the sail and wing spaces empty.
+
+Tiny example: Payment with subclasses CardPayment and BankTransfer, all in table payment with a dtype column (this is the default strategy). Asking for all payments is one simple select with no joins. Asking for only card payments adds where dtype = 'CARD'. Subclass-only columns must allow empty values.
+
+**Words to know**
+- **Inheritance**: a class extending another and reusing its fields.
+- **@Inheritance(strategy = SINGLE_TABLE)**: store all subclasses in one table.
+- **Discriminator column**: the column naming each row's class.
+- **@DiscriminatorValue**: the value used for a subclass.
+- **Polymorphic query**: a query for the parent that returns all subclasses.
+- **Nullable column**: a column that can be empty, needed for subclass fields here.
+
 ## The mapping
 
 ```java

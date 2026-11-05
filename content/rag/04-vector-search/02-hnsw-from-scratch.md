@@ -8,6 +8,26 @@ objectives:
   - Tune M, ef_construction and ef_search against recall and distance computations
 ---
 
+## Explain it like I'm 10
+
+HNSW is the most popular way to search vectors quickly. It links each vector to some of its neighbours, like a web of friends, and finds answers by hopping along those links toward the question.
+
+Imagine crossing a country. You first take a motorway that jumps between a few big cities, then switch to main roads, and finally walk local streets to the exact house. HNSW has layers like that: a few long-range links at the top, and every vector on the bottom layer with short local links.
+
+Tiny example: start at a city on the top layer, keep jumping to whichever neighbour is closer to the target, and when none is closer, drop a layer. On the bottom layer keep a short list of, say, the best 20 candidates (called ef) and explore around them.
+
+One trick matters: if each point links only to its very closest neighbours, tight groups become islands with no bridges and search gets stuck. A smarter rule keeps links pointing in different directions, bridges included.
+
+Words to know:
+- **Graph**: points (nodes) joined by links (edges).
+- **Greedy search**: always step to the neighbour nearest the target.
+- **Layer**: one level of the graph; upper layers have fewer nodes.
+- **M**: how many links each node keeps.
+- **ef_construction / ef_search**: how many candidates are kept while building and while searching.
+- **Beam search**: exploring several best candidates at once instead of just one.
+- **Tombstone**: a "deleted" mark left on a node instead of removing it.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

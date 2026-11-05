@@ -8,6 +8,23 @@ objectives:
   - Explain retry amplification
 ---
 
+## Explain it like I'm 10
+
+Calls between services can be slow or fail. A timeout stops you waiting forever. A retry tries again. But careless retries can multiply traffic and turn a small problem into an outage, called a retry storm.
+
+Think of a stack of people passing a message up a ladder. If each person, when unsure, shouts the message three times, the person at the top hears it 3 times 3 times 3, which is 27 times. Backoff and a retry budget keep the shouting sensible.
+
+Tiny example: a 500 ms deadline for the whole request. Between tries, wait a random time up to 100 ms, then up to 200, then up to 400: that is backoff with jitter. With three layers each retrying 3 times, one user request can become 27 calls to the bottom service. A retry budget like "at most 10 percent extra" prevents that.
+
+Words to know:
+- **Timeout**: the longest time you will wait.
+- **Deadline**: an absolute finish time passed down the chain.
+- **Retry**: trying a failed call again.
+- **Exponential backoff**: waiting longer after each failure.
+- **Jitter**: random variation in wait times.
+- **Retry budget**: a cap on extra traffic from retries.
+- **Retry storm**: retries multiplying load during an outage.
+
 ## Timeouts
 
 No call without a timeout: the default is often infinite, and blocked threads are how one slow dependency kills a service. Set from the downstream's p99 plus margin. Propagate a **deadline**: if the user has 1 s left, downstream gets what remains (gRPC does this natively).

@@ -8,6 +8,22 @@ objectives:
   - Avoid outdated (pre-1.0) answers
 ---
 
+## Explain it like I'm 10
+
+This lesson is a practice session for job interviews. It lists the twenty LangChain and LangSmith questions asked most often, each with a strong answer, the follow-up question an interviewer usually asks next, and the common mistake to avoid, such as describing old pre-1.0 ways of doing things.
+
+It is like preparing for a spelling bee with the list of words that come up most. For each word you know how to spell it, what it means, and the tricky letter that trips people up.
+
+Tiny example: question "What is a Runnable?" A good answer says what it is (the shared interface with invoke, batch and stream), why it matters (any piece can join a pipe and gets tracing and streaming), and an example (prompt | model | parser). The trap is describing only the old LLMChain.
+
+Words to know:
+- **Mechanism**: how something works inside.
+- **Trade-off**: what you gain and what you give up with a choice.
+- **Follow-up**: the next, deeper question an interviewer asks.
+- **Trap**: a common wrong or outdated answer.
+- **Pre-1.0**: LangChain versions before the 1.0 release of October 2025.
+- **Senior-level answer**: one that covers how, why, trade-offs and how you would measure it.
+
 Say each answer out loud in under a minute, then check. The trap line is where candidates lose points.
 
 **1. What is LangChain and what problem does it solve?**

@@ -8,6 +8,22 @@ objectives:
   - Provide and consume context, including React 19's <Context> provider syntax
 ---
 
+## Explain it like I'm 10
+
+useReducer manages state through a single function that takes the current state and an action and returns the new state. That is handy when state has many related parts. useContext lets a component read a value provided far above it, without passing it through every level in between. Together they make a neat way to share state in part of an app.
+
+Think of a bank. You do not change your balance yourself; you hand a slip saying "deposit 5" (action) to the teller (reducer), who returns the new balance. Context is a notice pinned at the bank entrance that every room can read.
+
+Example: dispatch({ type: "add", amount: 5 }) takes balance from 10 to 15. Any component inside the provider can read the balance and dispatch.
+
+**Words to know**
+- **Reducer**: a pure function (state, action) giving new state.
+- **Action**: an object describing what happened.
+- **dispatch**: the function that sends an action; its identity is stable.
+- **Context**: a way to provide a value to a whole subtree.
+- **Provider**: the component that supplies a context value.
+- **Prop drilling**: passing props through many layers that do not use them.
+
 ## useReducer
 
 ```tsx

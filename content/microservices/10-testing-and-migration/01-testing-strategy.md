@@ -8,6 +8,22 @@ objectives:
   - Decide a canary automatically
 ---
 
+## Explain it like I'm 10
+
+Testing microservices needs a different mix than testing one program. Most effort goes into component tests: one service run with its real database and broker, plus contract tests between services, and only a few full end-to-end tests. Releases are also tested in production through canaries and chaos experiments.
+
+Think of testing a school play. You check each actor's lines alone, but most rehearsal time goes into each scene with its real props and partners. A full dress rehearsal happens only a few times. On opening night, you first let a few guests in to see how it goes.
+
+Tiny example: the Orders service is tested against a real Postgres started in a container by Testcontainers. Contract tests check its API with consumers. A canary sends 5 percent of real traffic to the new version and compares error rates with the old one before going further.
+
+Words to know:
+- **Component test**: one whole service tested with real dependencies and fakes for its peers.
+- **Unit test**: tests a small piece of code on its own.
+- **Contract test**: checks two services agree on the shape of their messages.
+- **Testcontainers**: a library that starts real databases in containers for tests.
+- **Canary analysis**: comparing a new version's metrics on a slice of traffic.
+- **Chaos experiment**: injecting faults on purpose to test resilience.
+
 ## Mix
 
 Many component tests with real dependencies through Testcontainers, contract tests at seams, few E2E, then testing in production: canary, feature flags, synthetic checks, chaos experiments (Netflix's Chaos Monkey started this).

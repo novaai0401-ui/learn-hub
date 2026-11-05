@@ -8,6 +8,24 @@ objectives:
   - Run and read a hyperparameter sweep
 ---
 
+## Explain it like I'm 10
+
+Overfitting is when a model memorises its practice examples instead of learning the skill. It looks great on practice questions and worse on new ones. We spot it by keeping some unseen examples aside and watching the score on them. Early stopping saves the best moment, and a sweep tries several settings to find a good one.
+
+Think of a student who memorises last year's test answers word for word. On last year's test, perfect. On this year's slightly different test, worse than a student who understood the topic. A good teacher checks with fresh questions every week and stops cramming when fresh scores start dropping.
+
+Tiny example: training score goes 5, 3, 1, 0.5; fresh-question score goes 6, 4, 3.5, 4. It got worse at the last check, so we keep the third checkpoint. With "patience 3", we wait three checks without improvement before stopping.
+
+Where the picture stops working: the setting that wins on fresh task questions can still damage old skills the most, so a sweep must also check a general test.
+
+Words to know:
+- **Overfitting**: fitting training examples so closely that new examples get worse.
+- **Underfitting**: not learning enough; both scores stay bad.
+- **Validation loss**: the loss on held-out examples used to pick checkpoints.
+- **Early stopping**: halting training once validation stops improving.
+- **Patience**: how many checks without improvement you allow before stopping.
+- **Sweep**: training with several setting combinations and comparing results.
+
 ## The curves
 
 Training loss always goes down. **Validation** loss (held-out examples of the same task) goes down, flattens, then

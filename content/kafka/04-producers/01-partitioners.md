@@ -8,6 +8,22 @@ objectives:
   - Diagnose hot partitions caused by key skew
 ---
 
+## Explain it like I'm 10
+
+When a producer sends a record, something must decide which partition it goes into. That chooser is the partitioner. Records with a key always go to the same partition; records without a key are spread out in batches.
+
+Think of sorting letters into pigeonholes by the first letter of the surname. Every "Garcia" letter lands in the same hole, so they stay in order. Letters with no name get dropped into whichever hole is currently being filled, and when that bundle is full you move to the next hole.
+
+Tiny example: with 6 partitions, key "user-42" hashes to some number; that number modulo 6 is 4, so every user-42 record goes to partition 4. If one key is huge, like a celebrity account, partition 4 gets overloaded: a hot partition.
+
+Words to know:
+- **Partitioner**: the logic picking a partition for each record.
+- **Key**: the value used to choose a partition.
+- **Hash / murmur2**: turning a key into a number; murmur2 is the Java client's recipe.
+- **Modulo**: the remainder after dividing, used to map the number to a partition.
+- **Sticky partitioning**: keyless records fill one partition's batch before moving on.
+- **Hot partition / skew**: one partition getting much more traffic than others.
+
 ## The rules (Java client, 3.3+)
 
 1. If the record specifies a partition, use it.

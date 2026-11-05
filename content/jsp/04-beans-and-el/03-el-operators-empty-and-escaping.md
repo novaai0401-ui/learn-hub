@@ -8,6 +8,22 @@ objectives:
   - Explain why ${userInput} is unsafe and how c:out and fn:escapeXml fix it
 ---
 
+## Explain it like I'm 10
+
+EL can do small calculations and checks right in the page: add numbers, compare things, combine "and"/"or" conditions, and ask "is this empty?". It also quietly converts types, so text "5" can act like the number 5. One important warning: EL prints values exactly as they are, so a visitor's sneaky text could turn into real code in the page.
+
+Think of a calculator that also understands words: you can type "3 gt 2" instead of "3 > 2" and it still says true. The "empty" button tells you if a box has nothing in it: no box, a blank note, or a box with zero things.
+
+Tiny example: ${2 + 3} shows 5. ${"5" + 1} shows 6, because "5" is turned into a number. ${empty cart} is true when cart is missing or has 0 items. If a name is <script>steal()</script> and you print it raw, the browser runs it; printing it escaped shows harmless text.
+
+Words to know:
+- **Operator**: a symbol or word that does something, like +, ==, and, gt, not.
+- **empty**: an operator that is true for missing values, blank text, and empty lists or maps.
+- **Coercion**: EL automatically converting one type into another, such as text into a number.
+- **Escaping**: turning special characters like < into safe codes like &lt; so they show as text.
+- **XSS**: cross-site scripting, an attack where injected text runs as script in someone's browser.
+
+
 ## Operators
 
 | Category | Operators | Notes |

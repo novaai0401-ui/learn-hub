@@ -8,6 +8,24 @@ objectives:
   - Explain packing, epochs vs tokens, and why the validation split must be disjoint
 ---
 
+## Explain it like I'm 10
+
+Before a model can learn, its reading material has to be prepared. We turn every character into a number, keep a slice of the text aside for testing, and then cut out practice windows: a short run of text as the input, and the same run moved one step along as the answers.
+
+Think of flashcards made from a storybook. The front of a card shows "the ca", the back shows "he cat", the same letters shifted by one. Each position is its own little question: after "t", what comes? After "th"? After "the"? One card gives several practice questions at once.
+
+Tiny example: with the text "the cat" and a window of 5, the input "the c" pairs with the target "he ca". The model learns to predict "h" after "t", "e" after "th", and so on.
+
+The test slice must never overlap with the practice text, or the test score would be cheating, like seeing the exam answers in advance.
+
+Words to know:
+- **Encode / decode**: turn text into numbers and numbers back into text.
+- **Train / validation split**: the text used for learning versus the text kept aside for honest testing.
+- **Context length (T)**: how many tokens fit in one window.
+- **Batch**: a group of windows processed together.
+- **Packing**: joining documents end to end with a separator so no space is wasted on padding.
+- **Epoch**: one full pass over the data; big runs count tokens seen instead.
+
 ## The corpus for the rest of the track
 
 We train on a tiny, repetitive corpus on purpose: it lets a 16-wide, 1-layer GPT learn something visible in a

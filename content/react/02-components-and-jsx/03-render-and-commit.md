@@ -8,6 +8,21 @@ objectives:
   - Predict the order of render, layout effects, paint and passive effects
 ---
 
+## Explain it like I'm 10
+
+When something changes, React does three steps. A trigger says "something changed". Render means React calls your component functions to work out what the screen should look like. Commit means React makes the real changes to the page, then runs effects.
+
+Think of a theatre. A trigger is the director saying "new scene". Render is the actors rehearsing behind the curtain. Commit is the curtain opening and the new scene being shown.
+
+Example: clicking a button calls setCount. React re-renders that component and its children, compares the result, and changes only the number shown on the page.
+
+**Words to know**
+- **Trigger**: an event that schedules a render, like a state update.
+- **Render phase**: calling components to compute the new UI; should have no side effects.
+- **Commit phase**: applying changes to the DOM.
+- **Effect**: code that runs after commit, like fetching data or subscribing.
+- **Re-render**: running a component function again.
+
 ## Three steps
 
 ```text

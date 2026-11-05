@@ -8,6 +8,23 @@ objectives:
   - Enumerate UI states with a state machine
 ---
 
+## Explain it like I'm 10
+
+People feel how fast an interface responds. About a tenth of a second feels instant, about one second keeps their flow, and about ten seconds is the limit before attention wanders. This lesson covers feedback for each, why undo is better than asking "are you sure?", small animations, and planning every state of a screen.
+
+It is like a vending machine. Pressing a button should light it up at once. If the drink takes a few seconds, show it is coming. And if you picked the wrong drink, letting you change your mind is kinder than asking "are you really sure?" every time.
+
+Tiny example: deleting an email shows "Deleted, Undo" for 5 seconds instead of a popup. People click through popups without reading, but undo actually rescues mistakes.
+
+Words to know:
+- Response time: how long before the interface reacts.
+- Feedback: a sign that the system noticed your action.
+- Undo: reversing an action after it happens.
+- Confirmation dialog: a popup asking you to confirm.
+- Microinteraction: a small single-purpose moment, like a like-button animation.
+- Motion: animation used to explain changes.
+- State: a situation a screen can be in, like loading or error.
+
 ## Three time limits
 
 Nielsen, after Miller 1968 and Card: **0.1 s** feels instant, **1 s** keeps flow, **10 s** is the limit of

@@ -8,6 +8,25 @@ objectives:
   - Build an MST with Kruskal (DSU) and know Prim's heap version
 ---
 
+## Explain it like I'm 10
+
+Union-find keeps track of which items are in the same group, and can merge groups quickly. A minimum spanning tree connects every town with roads of the smallest total length.
+
+**Picture it:** a playground where children form clubs. Each club has a leader. To check if two children are in the same club, ask each "who is your leader?" To merge two clubs, one leader joins the other. Path compression is every child remembering the top leader directly, so later questions are quick.
+
+**Tiny example:** towns A, B, C with roads A-B 1, B-C 2, A-C 3. Kruskal sorts roads: take A-B (1), take B-C (2), skip A-C because A and C are already connected. Total 3.
+
+A road that joins two towns already in the same group is redundant.
+
+**Words to know:**
+- **Union-find / DSU**: disjoint set union, tracking groups.
+- **find**: returns the group's representative.
+- **union**: merges two groups.
+- **Path compression**: pointing nodes straight at the root.
+- **Union by rank or size**: attaching the smaller tree under the larger.
+- **Spanning tree**: edges connecting all nodes with no loops.
+- **Kruskal / Prim**: MST algorithms by sorted edges / by growing from a start node.
+
 ## Disjoint set union (DSU)
 
 DSU tracks a partition of the elements into groups.

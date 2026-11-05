@@ -8,6 +8,22 @@ objectives:
   - Type async generators and for await
 ---
 
+## Explain it like I'm 10
+
+Helpers for real-world async work, with types that stay precise. retry runs a task again if it fails and still returns the right type. A timeout rejects if the task is too slow. AbortSignal lets you cancel. Async generators produce values over time. The exercises add a typed event emitter and a debounce that only runs the last call in a burst while keeping the exact inputs of the wrapped function.
+
+Think of calling a friend. Retry: if nobody answers, call again a few times. Timeout: hang up after 10 rings. Abort: you decide halfway through that you no longer need to call.
+
+Example: retry(() => fetchUser(7), 3) has type Promise<User>, the same as fetchUser, so you keep all the type safety.
+
+**Words to know**
+- **Generic retry**: a retry helper whose return type follows the task's type.
+- **Promise.race**: settles with whichever promise settles first, used for timeouts.
+- **AbortSignal**: an object that signals cancellation.
+- **Async generator**: async function* that yields values over time.
+- **AsyncIterable**: something you can loop over with for await.
+- **Debounce**: waiting until calls stop for a moment, then running only the last one.
+
 ## Generic retry
 
 ```typescript run

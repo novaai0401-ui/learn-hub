@@ -8,6 +8,21 @@ objectives:
   - Migrate route segment configs to the Cache Components model
 ---
 
+## Explain it like I'm 10
+
+Partial Prerendering mixes static and dynamic in one page. The parts that are the same for everyone form a static shell prepared ahead of time, sent instantly. Parts that depend on the visitor stream into holes in that shell. Cache Components is the newer Next.js setting that makes this the default model.
+
+Think of a birthday card printed in bulk, with a blank space for the name. The card is ready on the shelf; only the name is written in when you buy it.
+
+Example: a product page's layout and description are in the shell. The "Hi Ana, 2 items in your cart" part reads cookies, so it sits in a Suspense hole and streams in.
+
+**Words to know**
+- **PPR (Partial Prerendering)**: a static shell plus streamed dynamic holes.
+- **Static shell**: the prerendered part of a page.
+- **Cache Components (cacheComponents)**: the Next 16 option enabling this model with use cache.
+- **Suspense hole**: a place in the shell filled at request time.
+- **Segment config**: older per-route settings like dynamic or revalidate.
+
 ## History in one table
 
 | Version | State |

@@ -8,6 +8,24 @@ objectives:
   - Recognise floating promises and the no-floating-promises lint rule
 ---
 
+## Explain it like I'm 10
+
+A promise is a value that will arrive later. TypeScript writes its type as Promise of the value type, so a promise of a number is Promise<number>. An async function always returns a promise. When you wait on several promises together, TypeScript keeps track of which result is which.
+
+Think of a cloakroom ticket. The ticket says "coat", so when you hand it in you know you get a coat back, not a hat.
+
+Example: async function getAge(): Promise<number>. Promise.all([getAge(), getName()]) gives [number, string], in that order.
+
+Where the picture stops working: forgetting to await a promise is not a type error by default; that "floating" promise can fail silently, so linters are used to catch it.
+
+**Words to know**
+- **Promise<T>**: a future value of type T.
+- **async function**: always returns Promise of its return type.
+- **await**: unwraps a promise's value.
+- **Tuple-preserving**: Promise.all keeps each position's type.
+- **PromiseSettledResult**: allSettled's result, either fulfilled with a value or rejected with a reason.
+- **Floating promise**: a promise that is created but never awaited or handled.
+
 ## An async function always returns `Promise<T>`
 
 ```typescript run

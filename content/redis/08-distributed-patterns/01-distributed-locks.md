@@ -8,6 +8,22 @@ objectives:
   - Explain lock expiry hazards, fencing tokens and the Redlock controversy
 ---
 
+## Explain it like I'm 10
+
+When many servers might do the same job, a lock makes sure only one does it at a time. Redis can act as the lock keeper, but there are limits to how safe that is.
+
+Think of a single bathroom key at school. Whoever holds the key can go in. The key has a timer so it returns itself if someone forgets. To return it, you show your own ticket, so you never hand back a key someone else is now using.
+
+Tiny example: SET lock:report token123 NX PX 30000 means "take the lock for 30 seconds if free". Releasing uses a short script: delete only if the value is still token123. If your job runs 40 seconds, the lock expires at 30 and someone else may enter, so you need fencing tokens or renewals.
+
+**Words to know**
+- **Distributed lock**: a lock shared by many machines.
+- **SET NX PX**: set only if missing, with an expiry in milliseconds.
+- **Token**: a unique value proving which client owns the lock.
+- **Lock expiry**: the timer that frees a lock if its owner dies.
+- **Fencing token**: an increasing number the protected resource checks, rejecting stale owners.
+- **Redlock**: an algorithm using several Redis servers for a lock; its safety is debated.
+
 ## Acquire: one atomic command
 
 ```redis run

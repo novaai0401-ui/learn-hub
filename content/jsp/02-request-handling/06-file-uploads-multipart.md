@@ -8,6 +8,22 @@ objectives:
   - Validate uploads defensively (size, type, filename, storage location)
 ---
 
+## Explain it like I'm 10
+
+When you upload a photo with a form, the browser cannot send it as a simple "name = value". It packs the form into several parts, each with its own label, separated by a special divider line. The server must unpack those parts, check their size and type, and store the file safely.
+
+Think of a lunchbox with dividers. One section holds a sandwich labelled "title", another holds an apple labelled "photo". The lunch lady opens each section, reads its label, and checks nobody packed a watermelon that will not fit.
+
+Tiny example: a form sends title = "My cat" and photo = cat.png (200 KB). The server sees two parts. If the size limit is 1 MB, 200 KB is fine; a 5 MB file is refused. It saves the picture under a new safe name it made up, not "../../secret.png" as typed by the user.
+
+Words to know:
+- **multipart/form-data**: the form format that splits data into parts so files can be sent.
+- **Boundary**: the divider text that separates one part from the next.
+- **Part**: one piece of the upload, with its own name, headers and content.
+- **@MultipartConfig**: a label on a servlet that switches on upload handling and sets size limits.
+- **Path traversal**: a trick using names like "../" to write files where they should not go.
+
+
 ## The wire format
 
 A file upload is a POST with `enctype="multipart/form-data"`. The body is split by a boundary into

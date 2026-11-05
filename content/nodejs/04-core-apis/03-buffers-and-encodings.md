@@ -9,6 +9,22 @@ objectives:
   - Avoid Buffer.allocUnsafe leaks and timing-unsafe comparisons
 ---
 
+## Explain it like I'm 10
+
+A Buffer is a container of raw bytes, the small numbers computers store data as. Text has to be encoded into bytes and decoded back, and different encodings do it differently. In UTF-8 some characters take more than one byte, so if data arrives in chunks, a character can be split between two chunks and print as garbage unless handled carefully.
+
+Think of sending a long word through a letterbox one letter tile at a time. Some letters are on two tiles. If you read each batch separately, you might see half a letter.
+
+Example: "é" is 2 bytes in UTF-8. If chunk 1 ends with the first byte and chunk 2 starts with the second, decoding each chunk alone shows a broken character. A StringDecoder keeps the half until the rest arrives.
+
+**Words to know**
+- **Byte**: a number from 0 to 255; the basic unit of data.
+- **Buffer**: Node's fixed-length byte container.
+- **Encoding**: the rule mapping text to bytes, like UTF-8.
+- **Multi-byte character**: a character that needs several bytes.
+- **base64 / base64url**: encodings of bytes as text; the url version is safe in URLs.
+- **Buffer.alloc vs allocUnsafe**: zero-filled memory versus possibly old memory.
+
 ## What a Buffer is
 
 `Buffer` is a subclass of `Uint8Array` with Node-specific helpers (`toString(encoding)`, `readUInt32BE`, `equals`, `indexOf`). Bytes, not characters. Large buffers live outside the V8 heap (counted in `process.memoryUsage().arrayBuffers` / `external`), which is why a process can be OOM-killed while the JS heap looks small.

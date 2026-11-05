@@ -8,6 +8,22 @@ objectives:
   - Predict output of tricky snippets before running them
 ---
 
+## Explain it like I'm 10
+
+This lesson is practice in two speeds. First, many quick questions with one-line answers. Then a "grill me" round, where an interviewer keeps asking "why?" about one topic until you reach the edge of what you know.
+
+Think of football training. Rapid fire is quick passing drills: fast, short, many times. The grill round is a one-on-one with a coach who keeps adding a defender until you are truly tested.
+
+Tiny example: rapid fire asks "What does $# mean?" and you answer "the number of arguments". The grill round starts with "Why does rm $file delete the wrong files?" and then digs: "What if the file is named -rf? What if the names come from find? What if a name contains a new line?"
+
+There are also "predict the output" puzzles where you guess what a line prints before running it.
+
+Words to know:
+- **Rapid fire**: short questions answered in one line.
+- **Grill me**: escalating follow-up questions on one topic.
+- **Predict the output**: guessing a command's result before running it.
+- **Levels deep**: how many follow-ups in a row you can answer.
+
 ## Rapid fire (cover the right column)
 
 | Question | Answer |

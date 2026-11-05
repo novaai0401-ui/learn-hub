@@ -8,6 +8,26 @@ objectives:
   - Explain float representation error and when to use Decimal
 ---
 
+## Explain it like I'm 10
+
+Computers store whole numbers (like 7) and decimal numbers (like 7.5) in different ways, and each has its own surprises. Knowing them stops your sums from going quietly wrong.
+
+Whole numbers are like counting marbles: you can always add one more, however many you have. Decimals are like a ruler with tiny tick marks: some lengths fall between ticks, so the computer rounds to the nearest one.
+
+Tiny example: share 7 sweets between 2 friends. Each gets 3 and 1 is left over, and Python can give you both parts at once. But adding 0.1 and 0.2 lands a hair away from 0.3, so asking "exactly 0.3?" says no.
+
+Where the picture stops working: the computer's ticks are halves, quarters and eighths (binary), not tenths, which is why 0.1 is never exactly on a tick.
+
+Words to know:
+- **int**: a whole number that can grow as big as needed.
+- **float**: a decimal number, stored approximately.
+- **bool**: True or False, which act like 1 and 0.
+- **Floor division (//)**: divide and round down.
+- **Modulo (%)**: the leftover after dividing.
+- **divmod**: gives both at once.
+- **Decimal / Fraction**: exact decimals (good for money) / exact fractions.
+- **Rounding to even**: exact halves round to the even neighbour.
+
 ## Integers never overflow
 
 Python `int` has arbitrary precision. `2 ** 100` is just a bigger integer, not an overflow or a

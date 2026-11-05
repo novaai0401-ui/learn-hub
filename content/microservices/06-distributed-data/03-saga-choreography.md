@@ -8,6 +8,22 @@ objectives:
   - Handle out-of-order events
 ---
 
+## Explain it like I'm 10
+
+In a choreographed saga, there is no central coordinator. Each service listens for events and reacts by doing its step and publishing a new event. This lesson compares it with orchestration and shows when each wins.
+
+Think of a dance with no leader. Each dancer knows: "when my partner turns, I step left". The dance flows from everyone reacting to each other. It works well for short routines, but with many dancers it becomes hard to see the whole dance or find who missed a step.
+
+Tiny example: Orders publishes OrderPlaced. Inventory hears it, reserves stock and publishes StockReserved. Payments hears that, charges and publishes PaymentFailed. Inventory hears PaymentFailed and releases the stock. Nobody holds the full plan; it lives in the event links.
+
+Words to know:
+- **Choreography**: services coordinate by reacting to events.
+- **Event**: a message saying something happened.
+- **Publish / subscribe**: sending events, and listening for them.
+- **Orchestration**: the alternative with a central coordinator.
+- **Coupling through events**: services depending on each other's event shapes.
+- **Visibility**: how easily you can see the whole process.
+
 ## Choreography
 
 No conductor: each service reacts to events and publishes its own. Loose and simple for 2 to 4 steps. Beyond that the flow exists only in people's heads, cycles appear, and "where is order 42?" needs tracing.

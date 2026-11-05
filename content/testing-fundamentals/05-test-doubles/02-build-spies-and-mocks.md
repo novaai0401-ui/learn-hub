@@ -8,6 +8,22 @@ objectives:
   - Control time with a fake clock
 ---
 
+## Explain it like I'm 10
+
+This lesson builds the test doubles you use every day, so you see how simple they are. A spy is just a function that writes down every time it is called. A strict mock checks calls against what was expected. Fake timers let you move time forward in a test without really waiting.
+
+It is like a guest book at a party. Every visitor signs it, so afterwards you can check "did Sam come, and when?". A strict host has a guest list and complains if someone unexpected arrives. Fake timers are like fast-forwarding a video.
+
+Tiny example: a spy wraps the function send. The code calls send("hi", 2). The spy's list now holds one call with "hi" and 2, so the check "was called with hi and 2" passes. A 5-second wait is skipped by telling fake timers to advance 5 seconds.
+
+Words to know:
+- Spy: a function that records its calls.
+- Stub: a function that returns a prepared answer.
+- Mock: a double with expectations that are verified.
+- Closure: a function that remembers variables from where it was made.
+- Fake timers: replacements for real clocks that tests can move forward.
+- toHaveBeenCalledWith: a check that a spy was called with given inputs.
+
 ## A spy is a closure with a list
 
 ```typescript run

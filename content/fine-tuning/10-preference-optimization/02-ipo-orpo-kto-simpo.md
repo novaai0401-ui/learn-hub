@@ -8,6 +8,23 @@ objectives:
   - Choose a preference method for a given data situation
 ---
 
+## Explain it like I'm 10
+
+DPO has cousins, each fixing one weakness. IPO stops DPO from pushing the gap between answers forever. ORPO does instruction training and preference training in one go without a reference copy. KTO works with simple thumbs up or thumbs down on single answers. SimPO judges answers by their average word quality, so length matters less.
+
+Think of four referees for the same game, each with a different rule book. One stops the score running up endlessly (IPO). One coaches and referees at the same time (ORPO). One only needs a thumbs up or down per play, not a comparison (KTO). One scores per minute played rather than total points, so a long match does not automatically win (SimPO).
+
+Tiny example: a 6-word answer has total log-probability -12 (average -2 per word). A 12-word answer has total -18 (average -1.5 per word). By total, the short one looks better; by average, the long one does.
+
+Words to know:
+- **IPO**: a DPO variant with a squared loss so the target gap stays finite.
+- **ORPO**: combines SFT and preference learning using an odds ratio, with no reference model.
+- **Odds ratio**: compares how likely something is against how unlikely it is.
+- **KTO**: learns from unpaired good or bad labels, inspired by prospect theory.
+- **Prospect theory**: the idea that losses feel bigger than equal-sized gains.
+- **SimPO**: uses average log-probability with a target margin and no reference.
+- **Length bias**: a method unfairly favouring longer or shorter answers.
+
 ## The family
 
 All of these start from pairs (or, for KTO, single labelled responses) and avoid an explicit reward model.

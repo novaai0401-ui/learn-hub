@@ -8,6 +8,24 @@ objectives:
   - Explain graceful shutdown and the preStop/terminationGracePeriod interplay
 ---
 
+## Explain it like I'm 10
+
+When an app runs in production, you need to see inside it, let the platform know whether it is OK, and shut it down without dropping people's requests.
+
+Think of a shop. Metrics are the till totals and the queue length. Traces follow one customer from door to till. Logs are the shop diary. The "open" sign is readiness. A graceful closing time means you turn the sign to "closed", serve the people already inside, and then lock the door.
+
+Tiny example: on shutdown in Kubernetes, a preStop pause (10 seconds here) lets load balancers stop sending traffic, then the app gets the stop signal (SIGTERM). Readiness flips to "not ready", requests in progress get up to the shutdown time limit (20 seconds in this lesson's settings) to finish, then the app exits, all before Kubernetes' 40-second deadline.
+
+**Words to know**
+- **Observability**: seeing what a running system is doing.
+- **Metrics**: numbers over time, like request count.
+- **Tracing**: following one request across services with a trace id.
+- **Structured logs**: logs as fields, like JSON, easy to search.
+- **Micrometer**: Spring's library for metrics and tracing.
+- **Liveness / readiness probe**: Kubernetes checks for "restart me?" and "send me traffic?".
+- **Graceful shutdown**: finishing in-flight work before stopping.
+- **SIGTERM**: the signal asking a process to stop.
+
 ## Three signals
 
 * **Metrics** — Micrometer is the facade (`MeterRegistry`); Actuator auto-instruments HTTP server/client, JVM, DataSource pools, caches.

@@ -8,6 +8,24 @@ objectives:
   - Publish to Pages and GHCR, and describe Copilot's place in the workflow
 ---
 
+## Explain it like I'm 10
+
+GitHub includes tools that guard your code and tools that publish it. Security tools find risky libraries, risky code and leaked secrets. Pages hosts a website, Packages stores built software, and Copilot is an AI helper for writing code.
+
+Think of a house. Dependabot is the inspector who checks whether any bricks you bought were recalled and brings replacements. Code scanning is a safety inspector reading your blueprints. Secret scanning is a guard who stops you from leaving the house keys taped to the front door, and push protection stops you before you even step outside.
+
+Tiny example: your app uses library lodash 4.17.15, which has a known bug. Dependabot opens a PR upgrading to a fixed version. You try to push a file with an API key; push protection blocks the push.
+
+Words to know:
+- **Dependency graph**: the list of libraries your project uses.
+- **Dependabot alerts / updates**: warnings / automatic upgrade PRs.
+- **Dependency review**: shows new risky libraries in a PR.
+- **CodeQL / code scanning**: analysis that finds security bugs in code.
+- **Secret scanning / push protection**: finds leaked secrets / blocks pushes containing them.
+- **GitHub Pages**: free static website hosting from a repo.
+- **GHCR**: GitHub's container image registry.
+- **Copilot**: GitHub's AI coding assistant, with admin policies.
+
 ## Dependencies: graph, alerts, updates
 
 * **Dependency graph**: parsed from manifests and lockfiles (and submitted by build tools via the dependency

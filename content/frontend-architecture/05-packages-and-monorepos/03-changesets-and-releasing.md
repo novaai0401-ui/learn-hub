@@ -9,6 +9,23 @@ objectives:
   - Publish from CI with provenance and without leaking tokens
 ---
 
+## Explain it like I'm 10
+
+Changesets is a tool for releasing packages. Each change comes with a small note saying how big it is: patch, minor or major. At release time, the notes are combined to pick each package's new version and write the changelog.
+
+**Picture it:** pupils dropping slips into a box: "small fix to the maths quiz", "new question added". At the end of the week the teacher reads the slips, decides each quiz's new version, and writes a newsletter listing the changes. If the science quiz uses the maths quiz and the maths change is too big for it, the science quiz gets a new version too.
+
+**Tiny example:** two notes for `button`: one patch, one minor. The bigger wins, so 1.2.3 becomes 1.3.0. If `tokens` gets a major bump (2.3.1 to 3.0.0), `ui`, which asks for `tokens` `^2.3.0`, is now out of range, so `ui` gets a patch bump too; a dependent whose range still fits is left alone. Prereleases like 2.0.0-beta.1 let people test before the real release.
+
+**Words to know:**
+- **Changeset**: a small file describing a change and its bump type.
+- **Bump**: increasing a version number.
+- **Dependent**: a package that uses another.
+- **Fixed group**: packages that always share one version.
+- **Linked group**: packages whose versions move up together when they change.
+- **Prerelease / snapshot**: a test version not marked as stable.
+- **Provenance**: a signed record of where and how a package was built.
+
 ## The workflow
 
 ```bash

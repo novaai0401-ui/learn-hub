@@ -9,6 +9,23 @@ objectives:
   - Know the Operator SDK capability levels
 ---
 
+## Explain it like I'm 10
+
+An operator watches custom objects you create and keeps the real world matching them. It does this in a reconcile loop: look at what is wanted, look at what exists, fix the difference, repeat.
+
+Think of a thermostat. You set 21 degrees. It does not care how the room got cold; every few minutes it checks the actual temperature and turns the heater on or off. That is "level-triggered": it reacts to the current state, not to a list of past events.
+
+Tiny example: you create a "Redis" custom resource called "sessions" with 3 replicas. The operator sees nothing exists yet, creates a StatefulSet and a Service, and writes the progress into status. If someone deletes the Service, the next loop notices and creates it again. When you delete the Redis object, a finalizer makes the operator take a backup before it is removed.
+
+Words to know:
+- **Custom resource (CR)**: an object of a new type, like Redis.
+- **Controller**: the code that reconciles a resource.
+- **Reconcile loop**: compare desired and actual state, then act.
+- **Level-triggered**: acting on current state rather than on individual events.
+- **Status conditions**: fields like Ready that report progress.
+- **Owner reference**: marks child objects as belonging to a parent, for clean-up.
+- **Finalizer**: a marker that delays deletion until clean-up is done.
+
 ## The pattern
 
 An **operator** = a **CRD** (a new API type, the desired state) + a **controller** that drives the real world toward it.

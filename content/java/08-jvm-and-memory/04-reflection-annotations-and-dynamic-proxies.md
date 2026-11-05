@@ -9,6 +9,27 @@ objectives:
   - Build a logging proxy with java.lang.reflect.Proxy and explain how Spring AOP uses it
 ---
 
+## Explain it like I'm 10
+
+Reflection lets a program look at itself while it runs: list a class's fields, read private values, call methods by name. Annotations are labels stuck on code that tools can read. Dynamic proxies are stand-in objects that catch every call and can do extra work before passing it on.
+
+Reflection is an X-ray of a toy: you see every part, even hidden ones, and can press buttons from inside. Powerful, but slower, and it skips safety checks.
+
+Annotations are sticky notes like "must not be blank" on a name box. Some notes are thrown away after compiling; others stay so code can read them while running.
+
+A proxy is a receptionist in front of a manager: every visitor talks to the receptionist, who logs the visit, passes the message on, and logs the answer. Spring uses this to add things like transactions around your methods.
+
+Example: a validator reads the notes on a sign-up form and reports that a 16-year-old fails the "at least 18" rule.
+
+Where the picture stops working: if the manager calls one of their own methods directly, the receptionist never sees it, so that method's note is skipped.
+
+Words to know:
+- **Reflection**: inspecting and using classes at runtime.
+- **Annotation**: a label such as @NotBlank attached to code.
+- **Retention**: how long an annotation is kept.
+- **Dynamic proxy**: a runtime-made object intercepting calls to an interface.
+- **InvocationHandler**: the code run for each intercepted call.
+
 ## Reflection in one page
 
 `Class<?>` is the entry point: `obj.getClass()`, `Foo.class`, or `Class.forName("com.acme.Foo")`.

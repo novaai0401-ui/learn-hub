@@ -8,6 +8,23 @@ objectives:
   - List the cleanup a ServletContextListener must do on contextDestroyed
 ---
 
+## Explain it like I'm 10
+
+In a Java server, each web app is loaded by its own class loader, a sort of owner for all its code. When you redeploy, the old app should be thrown away completely. But if anything still points at even one old object, like a value left in a thread, a database driver or a running background thread, the whole old app stays stuck in memory. Redeploy a few times and memory runs out.
+
+Think of moving out of a flat. You must hand back every key. If one key is still hanging on a neighbour's hook, the landlord cannot re-let the flat, and all your old furniture has to stay inside it.
+
+Tiny example: version 1 of the app uses 50 MB. A filter leaves a value in a server thread and never removes it. After redeploying twice, the old versions 1 and 2 are still stuck in memory next to the running version 3: 150 MB instead of 50.
+
+Words to know:
+- **Class loader**: the part of Java that loads an app's classes; each web app has its own.
+- **Redeploy**: replacing a running web app with a new version without restarting the server.
+- **ThreadLocal**: a value stored per thread; pooled threads live on, so it must be removed.
+- **JDBC driver**: the library that talks to a database; it must be deregistered at shutdown.
+- **contextDestroyed**: the listener method called when the app stops, the right place for cleanup.
+- **Memory leak**: memory that should be freed but stays held.
+
+
 ## One classloader per web app
 
 Tomcat gives each web app its own `WebappClassLoader`. On undeploy, the container drops its

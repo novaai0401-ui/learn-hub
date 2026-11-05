@@ -8,6 +8,27 @@ objectives:
   - Train a small co-occurrence embedding (PPMI + SVD) and inspect what it learned
 ---
 
+## Explain it like I'm 10
+
+There are dozens of embedding models and a public scoreboard that ranks them. This lesson shows how to pick one for your own documents instead of just grabbing the top of the scoreboard.
+
+Think of buying running shoes. A magazine ranks the "best shoes", but the winner might be for track racing while you hike muddy hills. You shortlist a few from the magazine, try them on your own trail, and check the price and whether they fit your budget.
+
+Tiny example: model A scores 60 and needs 61 GB of memory; model B scores 58 and needs 15 GB. If your server has 45 GB, B is the right pick even though A ranked higher.
+
+Another trap: some models want a small label in front, like "query:" for questions and "passage:" for documents. Forget it and results quietly get worse.
+
+You will even build a tiny word embedding yourself by counting which words appear near each other.
+
+Words to know:
+- **MTEB**: a public benchmark that scores embedding models on many tasks.
+- **nDCG / recall@k**: scores for how well the right documents rank near the top.
+- **Asymmetric retrieval**: short questions and long passages are treated differently.
+- **Input type or prefix**: the label telling the model whether text is a query or a document.
+- **PPMI and SVD**: scoring how strongly words appear together, then compressing that into short vectors.
+- **Re-embedding**: recomputing every document's vector after switching models.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

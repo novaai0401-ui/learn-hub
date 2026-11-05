@@ -8,6 +8,25 @@ objectives:
   - Return a useful partial result when a limit fires
 ---
 
+## Explain it like I'm 10
+
+An agent loop has to end somehow. Usually the model says it is finished, but sometimes it gets stuck repeating itself or wandering forever, so your code needs safety limits too.
+
+Think of a child sent to look for a lost sock. Normally they come back saying "found it". But you also say "come back after ten minutes, or if you have checked the same drawer three times". Those rules stop the search going on forever.
+
+Tiny example: the agent keeps calling search with "refund policy", and search keeps returning an empty list. Your code counts identical calls, and on the third one the repeat guard fires. The loop stops and returns "status: repeated" instead of pretending it found an answer. An agent that changes its words each time slips past that guard; a token budget catches it instead.
+
+One trap: a reply cut off at its length limit is not "done".
+
+Words to know:
+- Stop condition: a rule that ends the loop.
+- Natural stop: the model replies without asking for any tool.
+- Final-answer tool: a special tool the model calls to hand in its answer in a fixed shape.
+- Max turns: the largest number of rounds allowed.
+- Budget: a limit on tokens, money or time for one run.
+- Token: a small chunk of text that models count and charge by.
+- Guard: a check in your code that stops the run when a limit is hit.
+
 ## Ways a loop ends
 
 | Stop | Trigger | Notes |

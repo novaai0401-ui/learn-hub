@@ -8,6 +8,24 @@ objectives:
   - Customise or post-process the schema safely
 ---
 
+## Explain it like I'm 10
+
+FastAPI automatically writes an OpenAPI description of your API. You can improve it with titles, tags, examples and clear operation names, and use it to generate client code for front-ends.
+
+Think of a restaurant menu. FastAPI writes the menu automatically from the kitchen's recipes. You can add photos, group dishes into sections, and mark allergy warnings. Then the front-end team can use the menu to print order forms automatically, so they never misspell a dish.
+
+Tiny example: a custom id function turns the get_item endpoint in the items tag into the operation id "items-get_item", which a generator turns into a method like itemsGetItem. Without it you get get_item_items__item_id__get. Documenting a 404 response shows front-end developers the error shape. include_in_schema=False hides an internal route. In CI, a diff tool blocks breaking changes, and the regenerated client makes the TypeScript build fail if the API changed under it.
+
+**Words to know**
+- **OpenAPI**: a standard JSON description of an API.
+- **Schema**: a description of a data shape.
+- **Tag**: a group of operations in the docs.
+- **Operation id**: a unique name for one endpoint.
+- **Example**: sample data shown in docs.
+- **app.openapi()**: the method that builds the description, which you can override.
+- **Client generation**: creating client code from the description.
+- **CI**: continuous integration, automatic checks on every change.
+
 ## Why it matters for a front-end-heavy team
 
 The OpenAPI document is the **contract** between the API and the React or Next.js clients. Tools such as

@@ -8,6 +8,24 @@ objectives:
   - Implement auto-pagination and typed errors in a client
 ---
 
+## Explain it like I'm 10
+
+Developer experience, or DX, is how easy and pleasant an API is to use. Great documentation, consistent design, safe test modes and well-made client libraries (SDKs) all make developers succeed quickly.
+
+Think of a new board game. Some come with a clear quick-start card, sample turns and a practice mode, so you play in five minutes. Others hand you 40 pages and no examples. An SDK is like a starter kit with pieces already sorted, so you do not have to cut them out yourself.
+
+Tiny example: a good SDK lets you write client.orders.list() and loops over pages for you, retries safely with an idempotency key, has a timeout by default, and raises a clear NotFoundError instead of a raw 404. The time from sign-up to first successful call should be minutes.
+
+Words to know:
+- **DX**: developer experience, how easy an API is to use.
+- **Time-to-first-call**: how long a new developer takes to make a working request.
+- **Sandbox / test mode**: a safe environment with fake data and money.
+- **Changelog**: a dated list of changes.
+- **SDK**: Software Development Kit, a client library for an API.
+- **Idiomatic**: feeling natural in that programming language.
+- **Auto-pagination**: the SDK fetches next pages for you.
+- **Typed models / errors as types**: data and errors as named classes in code.
+
 ## Developer experience is the product
 
 The metric API teams watch is **time to first successful call** (TTFC). What gets it down:

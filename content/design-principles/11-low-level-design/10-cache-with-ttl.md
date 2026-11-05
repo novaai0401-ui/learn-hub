@@ -8,6 +8,23 @@ objectives:
   - Add read-through loading with single-flight and stale-while-revalidate, and name the failure modes
 ---
 
+## Explain it like I'm 10
+
+A TTL cache stores values for a limited time, then treats them as expired. This lesson designs one, including how to remove old items and how to avoid many callers fetching the same thing at once.
+
+**Picture it:** a fridge where each item has a use-by sticker. You can check stickers when you open the fridge (lazy expiry), or do a weekly clean-out (active expiry). If the fridge is full, you also throw out the item you used least recently. And if five people want milk and there is none, only one goes to the shop and the others wait for them.
+
+**Tiny example:** put "user 1" with a 10-second TTL at time 0. At time 5 it is returned. At time 11 it is treated as missing and removed. With stale-while-revalidate, at time 11 you can still serve the old value while fetching a fresh one in the background.
+
+**Words to know:**
+- **TTL**: time to live, how long a value stays valid.
+- **Lazy expiry**: checking expiry when an item is read.
+- **Active expiry**: a background sweeper removing expired items.
+- **Min-heap**: a structure that always gives the earliest deadline first.
+- **Injected clock**: time passed in, for testing.
+- **Stale-while-revalidate**: serve old data while refreshing.
+- **Single-flight**: only one load runs per key; others wait for it.
+
 ## 1. Requirements
 
 `set(key, value, ttlMs?)` (a default TTL when omitted), `get(key)` returns the value only if it has

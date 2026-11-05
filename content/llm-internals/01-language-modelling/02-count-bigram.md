@@ -8,6 +8,24 @@ objectives:
   - Apply add-k smoothing and explain why zero probabilities break the loss
 ---
 
+## Explain it like I'm 10
+
+The simplest language model just counts. Read a lot of text and, for every letter, tally which letter came right after it. To guess what follows a letter, look at its tally and favour the common ones.
+
+Imagine a notebook with one page per letter. On the "t" page you make a tick every time you see what comes after a "t". Turn the ticks into fractions and you have a model.
+
+Tiny example: if "t" was followed by "h" 6 times and by a space 4 times, then after "t" the model says "h" 60 percent and space 40 percent.
+
+The catch: if a pair never appeared, its chance is zero, and a zero makes the penalty infinitely big. So we pretend every pair was seen a little (say once) to keep every chance above zero. That is called smoothing.
+
+Words to know:
+- **Bigram**: a pair of neighbours, here one character and the character after it.
+- **Count matrix**: a table with one row per letter, holding the tallies of what came next.
+- **Normalise**: divide each row by its total so the numbers become fractions that add up to 1.
+- **NLL (negative log-likelihood)**: the average penalty on real text; smaller means a better fit.
+- **Add-k smoothing**: add a small number k to every count so nothing has zero chance.
+- **Held-out data**: text kept aside to test the model, not used for counting.
+
 ## Counts are a model
 
 A **bigram** model approximates `P(x_t | x_<t)` by `P(x_t | x_(t-1))`. The maximum-likelihood estimate is a

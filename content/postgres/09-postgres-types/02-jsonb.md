@@ -8,6 +8,23 @@ objectives:
   - Modify with jsonb_set, || and -, and index with GIN or expression indexes
 ---
 
+## Explain it like I'm 10
+
+JSONB lets a column hold a flexible document, with nested fields and lists, like a little form that can have different boxes for each row. Postgres can search, change and index those documents.
+
+Think of a set of recipe cards. Most have a title and ingredients, but some also have "tips" or "oven temperature". Instead of a column for every possible box, each card carries its own boxes.
+
+Tiny example: two purchase events have items [{sku: "A", qty: 2}, {sku: "B", qty: 1}] and [{sku: "A", qty: 5}]. You expand the items lists into rows and sum quantity per SKU: A 7, B 1. jsonb_set can change just one nested field, like the user's country, without rewriting the document by hand.
+
+**Words to know**
+- **JSON**: a text format for nested data with keys and values.
+- **json vs jsonb**: json stores the exact text; jsonb stores a parsed binary form that is faster to query.
+- **-> and ->>**: get a field as JSON, or as text.
+- **jsonb_array_elements**: turns a JSON list into rows.
+- **jsonb_set**: returns a copy of a document with one path changed.
+- **GIN index**: speeds up searches inside JSONB.
+- **Real column**: often better than JSONB for fields you always filter on.
+
 ## json vs jsonb
 
 ```sql setup

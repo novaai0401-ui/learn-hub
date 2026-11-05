@@ -8,6 +8,20 @@ objectives:
   - Know what USING and NATURAL JOIN do and why NATURAL is avoided
 ---
 
+## Explain it like I'm 10
+
+LATERAL lets a small query run once for each row, using that row's values. It is the neat way to get "the top one or two things per person". USING and NATURAL are shorter ways to write the join condition.
+
+Imagine a teacher walking down the line of students and, for each one, opening that student's own folder to pull out their best drawing. The folder search depends on which student you are standing next to. That is LATERAL.
+
+Tiny example: customers Acme, Globex and Initech. For each, LATERAL finds the single biggest order: Acme 250, Globex 999. Initech has no orders, so LEFT JOIN LATERAL keeps it with an empty (NULL) value. If two tables both have a column called id, USING (id) joins on it and shows id only once.
+
+**Words to know**
+- **LATERAL**: lets a subquery in FROM see columns from tables listed before it.
+- **Top-N per group**: the best N rows for each group, like each customer's top order.
+- **USING**: a join shorthand when both tables have a column with the same name.
+- **NATURAL JOIN**: joins automatically on every column with a shared name; risky because adding a column can change the result.
+
 ## LATERAL: a for-each loop in FROM
 
 Normally a subquery in `FROM` cannot see other tables in the same `FROM`. `LATERAL` lifts that rule:

@@ -8,6 +8,24 @@ objectives:
   - Avoid the "return inside ForEach-Object" trap
 ---
 
+## Explain it like I'm 10
+
+Control flow means deciding what runs and how many times. PowerShell has if, elseif and else for choices, and several loops: for, foreach, while, do-while and do-until. break and continue change a loop's path.
+
+Think of a board game. "If you land on red, go back two" is an if. "Roll again until you get a six" is a do-until. "For each player, take a card" is a foreach. "Skip your turn" is continue, and "game over" is break.
+
+Tiny example: foreach ($n in 1..5) { if ($n -eq 3) { continue }; $n } prints 1, 2, 4, 5. A label lets break leave an outer loop, not just the inner one.
+
+A common trap: inside ForEach-Object, "return" only skips the current item; it does not stop the whole loop.
+
+Words to know:
+- **if / elseif / else**: run one block depending on a test.
+- **for**: a counting loop with start, test and step.
+- **foreach**: loop over each item in a collection.
+- **while / do-while / do-until**: loop while or until a test holds.
+- **break / continue**: leave the loop, or skip to the next round.
+- **Label**: a name on a loop so break can target it.
+
 ## if / elseif / else
 
 ```powershell run

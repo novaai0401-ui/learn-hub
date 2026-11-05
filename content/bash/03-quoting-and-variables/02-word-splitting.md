@@ -8,6 +8,23 @@ objectives:
   - Fix a script that breaks on filenames with spaces or glob characters
 ---
 
+## Explain it like I'm 10
+
+When you use a variable without quotes, bash chops its value into separate words at spaces and then also treats each piece as a file pattern. This is the most common cause of broken shell scripts.
+
+Imagine writing "New York" on a luggage tag. If the porter cuts the tag at every space, you now have two bags called "New" and "York". Putting quotes around the value is like laminating the tag so it cannot be cut.
+
+Tiny example: file="my notes.txt". Running rm $file tries to delete "my" and "notes.txt". Running rm "$file" deletes the one file you meant.
+
+To pass along all of a script's arguments safely, there is one special form, "$@", which keeps each argument whole.
+
+Words to know:
+- **Word splitting**: cutting an unquoted value into pieces.
+- **IFS**: the set of characters used as cut points, normally space, tab and newline.
+- **Glob step**: after splitting, each piece may be matched against file names.
+- **"$@"**: all arguments, each kept as its own word.
+- **"$\*"**: all arguments glued into one word.
+
 ## Split + glob
 
 After parameter expansion, command substitution and arithmetic, bash does two more things to **unquoted** results:

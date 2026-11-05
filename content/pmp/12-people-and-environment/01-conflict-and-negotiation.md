@@ -8,6 +8,22 @@ objectives:
   - Apply BATNA
 ---
 
+## Explain it like I'm 10
+
+Conflict is disagreement between people. Handled well, it improves ideas. There are five common ways to handle it, and the best one depends on the situation. Negotiation is reaching agreement between parties with different needs.
+
+Think of two friends wanting different films. They could find one both love (collaborate), each give a bit (compromise), let one choose (accommodate), insist (force), or skip films (withdraw).
+
+Tiny example: two experts disagree on a key design that affects the whole project. Collaborating, problem-solving together, is usually best. For a small timing clash, compromising is quicker.
+
+Words to know:
+- **Collaborate / problem solve**: find a win-win solution.
+- **Compromise / reconcile**: each side gives something up.
+- **Smooth / accommodate**: emphasise agreement, give ground.
+- **Force / direct**: one side wins, often under urgency.
+- **Withdraw / avoid**: postpone or step away.
+- **BATNA**: best alternative to a negotiated agreement.
+
 ## Modes
 
 | Mode | Result | When |

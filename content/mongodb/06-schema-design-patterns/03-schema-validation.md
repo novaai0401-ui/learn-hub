@@ -8,6 +8,21 @@ objectives:
   - Find existing documents that violate a schema
 ---
 
+## Explain it like I'm 10
+
+MongoDB lets documents differ, but you can still ask the server to check that new or changed documents follow rules, such as "age must be a number of at least 0".
+
+**Picture it:** a school form office. They can reject a form with a missing name (error), or accept it but note a warning in a log (warn). They can check every form (strict) or only forms that were already correct before (moderate), so old messy forms are not suddenly blocked.
+
+**Tiny example:** rules: name is text, age is a whole number of at least 18. Inserting age 15 is rejected. Before switching rules on, you search for existing documents that break them and fix those first.
+
+**Words to know:**
+- **$jsonSchema**: a standard way to describe allowed fields and types.
+- **Validator**: the rules attached to a collection.
+- **validationLevel**: strict checks all inserts and updates; moderate skips updates to already-invalid documents.
+- **validationAction**: error rejects the write; warn allows it and logs.
+- **Query operator use**: the same schema can be used in a find to list documents that break the rules.
+
 ```mongo setup
 db.customers.insertMany([
   { _id: 1, name: "Ann", email: "ann@x.io", age: 31 },

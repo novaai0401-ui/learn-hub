@@ -8,6 +8,22 @@ objectives:
   - Handle loading state, errors and cancellation in a slice
 ---
 
+## Explain it like I'm 10
+
+configureStore sets up a Redux store with sensible defaults: thunks, developer tools and safety checks that warn about mistakes. createAsyncThunk wraps an async job and automatically sends three actions: pending when it starts, fulfilled when it succeeds, rejected when it fails.
+
+Think of a pizza order tracker: "order placed", then "delivered" or "cancelled". Your screen shows a spinner, the pizza, or an apology depending on which message arrived.
+
+Example: fetchUser("7") is created with the name "users/fetchById", so it dispatches users/fetchById/pending, then users/fetchById/fulfilled with the user (or users/fetchById/rejected with an error). The slice marks user 7 as loading, then stores the user and marks it idle again.
+
+**Words to know**
+- **configureStore**: creates a store with default middleware and dev tools.
+- **Typed hooks**: useAppDispatch and useAppSelector with the app's types.
+- **createAsyncThunk**: makes a thunk that dispatches lifecycle actions.
+- **pending / fulfilled / rejected**: started / succeeded / failed.
+- **condition**: an option to skip running the thunk.
+- **Abort**: cancelling a running thunk.
+
 ## configureStore
 
 ```ts

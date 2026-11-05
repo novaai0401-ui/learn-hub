@@ -8,6 +8,24 @@ objectives:
   - Negotiate a sustainable paydown budget with product
 ---
 
+## Explain it like I'm 10
+
+Technical debt is the extra work you pay later because of shortcuts or outdated choices today. Like money debt, the problem is not the debt itself but the interest you keep paying on it.
+
+**Picture it:** you stuff toys under your bed instead of putting them away. It saves time today. But every morning you spend five minutes digging for your shoes. Those daily five minutes are the interest. Tidying once might take an hour, and it pays back in two weeks.
+
+**Tiny example:** a slow test suite wastes 10 minutes per engineer per day across 8 engineers: 80 minutes a day. Fixing it takes 3 days. It pays back in under a month, which is an easy case to make to managers.
+
+Martin Fowler sorts debt by whether it was deliberate or accidental and whether it was careful or reckless.
+
+**Words to know:**
+- **Technical debt**: future cost created by present shortcuts or aging code.
+- **Interest**: the ongoing time lost because of the debt.
+- **Principal**: the one-off effort to fix it.
+- **Debt quadrant**: Fowler's grid of deliberate or inadvertent, reckless or prudent.
+- **Payback period**: how long until the fix saves more than it cost.
+- **Rewrite**: replacing a system from scratch, usually riskier than steady fixing.
+
 ## Debt is a metaphor about interest
 
 Ward Cunningham's original metaphor (1992): shipping imperfect code is like borrowing; it is fine if you pay it back, but every day you do not, you pay **interest** as slower changes and more bugs. The useful question is never "is this code bad?" but "**how much interest are we paying, and where?**"

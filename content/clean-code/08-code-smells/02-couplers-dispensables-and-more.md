@@ -8,6 +8,22 @@ objectives:
   - Detect magic numbers
 ---
 
+## Explain it like I'm 10
+
+More smell families: couplers, where pieces know too much about each other; dispensables, things that could just be deleted; and newer smells seen in modern codebases. Spotting them early keeps code easy to change.
+
+Think of a class of students. Couplers are two kids who can only do homework by reading each other's diaries. Dispensables are the empty desks nobody uses but everybody walks around.
+
+Tiny example: `order.customer.address.city.name` reaches through 4 objects; if any changes, this line breaks. And `if (score > 87)` hides a meaning behind the magic number 87; a name like `PASS_MARK` says why.
+
+Words to know:
+- **Feature envy**: a function more interested in another object's data than its own.
+- **Message chain**: a long dotted chain reaching deep into other objects.
+- **Dead code**: code that never runs but still costs reading time.
+- **Magic number**: an unexplained literal value in code.
+- **Speculative generality**: unused flexibility, which is also dispensable.
+- **Modern smells**: newer warning signs such as `any` casts, async work inside `forEach` that nobody awaits, or feature flags never removed.
+
 ## Classic families
 
 | Family | Smell | Quick test |

@@ -8,6 +8,20 @@ objectives:
   - Use globalThis correctly across environments
 ---
 
+## Explain it like I'm 10
+
+JavaScript has a stricter set of rules you can switch on. In strict mode, some silent mistakes become loud errors, which helps you catch bugs early. Modern modules and classes switch it on for you. There is also one shared "global" object that every part of the program can reach.
+
+Think of a classroom with a relaxed substitute versus the regular teacher. With the substitute, a misspelled name on the board just creates a new name nobody meant. The regular teacher stops and says "that name does not exist".
+
+Example: you meant to write total = 5 but typed totl = 5. Normally JavaScript quietly creates a new global called totl. In strict mode it throws an error, so you spot the typo straight away.
+
+**Words to know**
+- **Strict mode**: a stricter rule set turned on with "use strict" or automatically in modules and classes.
+- **Global object**: the shared object that holds global names (window in browsers, global in Node).
+- **globalThis**: one standard name that points at the global object in every environment.
+- **Implicit global**: a variable created by accident when you assign to an undeclared name.
+
 ## What strict mode changes
 
 `"use strict"` at the top of a file or function opts into stricter semantics. **ES modules and class bodies are always strict** — in modern bundled code you are almost always in strict mode already.

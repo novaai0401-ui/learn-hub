@@ -8,6 +8,24 @@ objectives:
   - Discuss pitfalls, gaming and how to use the metrics with teams
 ---
 
+## Explain it like I'm 10
+
+DORA metrics are a small set of numbers showing how well a team delivers software, both how fast and how safely. This track uses five: how often you deploy, how long changes take to reach production, how fast you recover from a failed deployment, how often changes fail, and how often you must redo deployments.
+
+Think of a bakery's report card: loaves sold per day, time from mixing to shelf, how quickly a burnt batch is replaced, how many batches had to be thrown away, and how many unplanned re-bakes happened. A great bakery is fast and careful.
+
+Tiny example: in a month, 40 deploys; 4 caused failures, so change fail rate is 10 percent. Median commit-to-production time was 6 hours. Failed deployments were recovered in a median of 35 minutes. 3 deploys were unplanned fixes for earlier ones: rework rate 7.5 percent.
+
+Where the picture stops working: if people are judged only on these numbers, they can game them, so use them for learning, not ranking.
+
+Words to know:
+- **Deployment frequency**: how often code goes to production.
+- **Change lead time**: from commit to running in production.
+- **Failed deployment recovery time**: how long to restore after a bad deploy.
+- **Change fail rate**: share of deployments that cause failures.
+- **Deployment rework rate**: share of deploys that are unplanned fixes.
+- **Median**: the middle value when sorted.
+
 ## The metrics
 
 | Metric | dora.dev group | Definition (dora.dev) |

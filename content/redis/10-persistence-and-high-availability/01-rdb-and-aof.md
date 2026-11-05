@@ -8,6 +8,23 @@ objectives:
   - Describe AOF rewrite and the hybrid RDB+AOF format
 ---
 
+## Explain it like I'm 10
+
+Redis keeps data in memory, so a restart would lose it unless Redis saves to disk. It has two ways: snapshots of everything now and then, and a log of every change.
+
+Think of a whiteboard you do not want to lose. RDB is taking a photo of the whole board every so often; quick to restore, but anything written after the last photo is lost. AOF is writing every change in a notebook as it happens; you can rebuild almost everything, but the notebook gets long, so you sometimes rewrite it short.
+
+Tiny example: photos every 5 minutes mean a crash at minute 4 loses up to 4 minutes. AOF with fsync every second loses at most about 1 second.
+
+**Words to know**
+- **Persistence**: saving data so it survives restarts.
+- **RDB**: a point-in-time snapshot file of all data.
+- **AOF (append-only file)**: a log of write commands.
+- **fsync**: forcing data from memory onto the disk.
+- **appendfsync always / everysec / no**: fsync on every write, once a second, or let the system decide.
+- **AOF rewrite**: compacting the log to the shortest commands that rebuild the data.
+- **Fork**: copying the Redis process to save in the background.
+
 ## RDB snapshots
 
 `SAVE` (blocking) or `BGSAVE`: Redis `fork()`s; the child writes the whole dataset to `dump.rdb` while

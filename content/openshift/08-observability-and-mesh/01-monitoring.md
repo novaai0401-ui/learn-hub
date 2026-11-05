@@ -9,6 +9,23 @@ objectives:
   - Explain why you must not add your own ServiceMonitors to the platform stack
 ---
 
+## Explain it like I'm 10
+
+Monitoring means collecting numbers about the cluster and apps over time, and raising alerts when something looks wrong. OpenShift ships one monitoring stack for the platform itself and lets you switch on a second one for your own apps.
+
+Think of a hospital. Nurses check every patient's temperature and pulse regularly and write them on a chart (Prometheus collecting metrics). Rules say "if temperature is over 39 for 10 minutes, call the doctor" (an alert rule with "for"). The front desk decides which doctor to call, and avoids calling five doctors for the same issue (Alertmanager).
+
+Tiny example: you enable user workload monitoring, add a ServiceMonitor so Prometheus scrapes your app's /metrics, and write a PrometheusRule: error rate above 5 percent for 10 minutes fires "HighErrors". A 3-minute blip does not fire because of the "for".
+
+Words to know:
+- **Metric**: a number measured over time.
+- **Prometheus**: the system that collects and stores metrics.
+- **Scrape**: Prometheus fetching metrics from a target.
+- **ServiceMonitor**: tells Prometheus what to scrape.
+- **PrometheusRule**: alert and recording rules.
+- **Alertmanager**: groups and routes alerts.
+- **Thanos Querier**: one query point across the platform and user stacks.
+
 ## Two stacks
 
 The **Cluster Monitoring Operator** installs, preconfigured and supported:

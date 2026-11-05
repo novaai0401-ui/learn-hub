@@ -8,6 +8,24 @@ objectives:
   - Explain exactly when a loop's else clause runs
 ---
 
+## Explain it like I'm 10
+
+A loop repeats work without you rewriting it. A "for" loop handles each item in a collection; a "while" loop keeps going until a condition stops being true.
+
+Think of handing out party bags. "For" is walking down the line giving each child a bag. "While" is "keep blowing up balloons until there are 10". "break" means stop now; "continue" means skip this child. A loop can also have an "else" that runs only if you reached the end without shouting stop.
+
+Tiny example: search 3, 1, -2, 5 for a negative. At -2 you say "found it" and break. Searching 3, 1, 2 reaches the end with no break, so the else says "no negatives".
+
+Words to know:
+- **Iterable**: anything you can go through item by item.
+- **Iterator**: the helper that hands out the next item.
+- **range**: a counting sequence like 0 to 4, made on demand.
+- **enumerate**: gives each item with its position.
+- **zip**: walks several lists side by side.
+- **while**: repeat while a condition is true.
+- **break / continue**: stop the loop / skip to the next round.
+- **Loop else**: runs only if no break happened.
+
 ## for iterates over iterables, not indices
 
 A `for` loop asks the object for an iterator and pulls items until `StopIteration`. You rarely

@@ -8,6 +8,22 @@ objectives:
   - Explain when multi-agent is worth its cost
 ---
 
+## Explain it like I'm 10
+
+When one agent has too many jobs, you can split the work across several specialist agents, with one supervisor deciding who works next.
+
+Think of a restaurant head chef. She does not cook everything. She sends the order to the grill cook or the dessert cook, checks what comes back, and decides if the meal is done.
+
+Example: a user writes "I want a refund for order 7". The supervisor sends it to the billing worker, billing answers, the supervisor looks again and says finish. That is 2 supervisor calls and 1 worker call. A round cap (finish once rounds pass 3) stops it from bouncing forever.
+
+Words to know:
+- **Multi-agent**: a system with more than one agent working together.
+- **Supervisor**: a central agent that picks which worker runs next.
+- **Worker**: a specialist agent with its own tools and prompt.
+- **Handoff**: passing control from one agent to another.
+- **Round cap**: a limit on how many times the supervisor can route.
+- **Fallback worker**: a worker used when no specialist fits.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

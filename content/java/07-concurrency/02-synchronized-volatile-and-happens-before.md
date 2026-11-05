@@ -8,6 +8,26 @@ objectives:
   - List the main happens-before rules
 ---
 
+## Explain it like I'm 10
+
+When two threads change the same data at once, they can lose each other's work. Java has tools so only one thread changes something at a time, and so changes made by one thread are really seen by others.
+
+Two kids add marbles to a jar and keep a tally on a whiteboard. Each reads the number, adds one in their head, and writes it back. If both read "10" together, both write "11", and a marble goes uncounted: a race condition. The fix is one marker pen; only the kid holding it may update the board (synchronized).
+
+Second problem: a kid might trust a number they memorised earlier instead of looking again. "volatile" means "always look at the board". It fixes looking, but does not stop two kids writing at once.
+
+Example: two threads each add 1, 100,000 times. With the pen the total is exactly 200,000; without it, usually less.
+
+"Happens-before" is Java's rulebook for when one thread is guaranteed to see another's writes, such as after a lock is handed over or a thread is joined.
+
+Words to know:
+- **Race condition**: a bug caused by unlucky timing between threads.
+- **synchronized**: lets one thread at a time into a block.
+- **Lock (monitor)**: the "pen" a thread must hold to enter.
+- **volatile**: makes every read see the latest write.
+- **Visibility**: whether one thread sees another's changes.
+- **Happens-before**: rules guaranteeing visibility and ordering.
+
 ## Race conditions
 
 `count++` is three steps: read, add, write. Two threads interleaving those steps lose updates.

@@ -9,6 +9,23 @@ objectives:
   - Choose a tool for a given set of constraints
 ---
 
+## Explain it like I'm 10
+
+New build tools are written in fast languages like Rust and Go, and some change how development works by not bundling at all in dev. This lesson compares them and how to choose.
+
+**Picture it:** delivering parcels. The old way packs everything into one big van before leaving, so you wait for the packing (classic bundling). Vite's dev server instead sends each parcel the moment the browser asks for it, so you start instantly, and only bundles for the final delivery. Tools written in Rust or Go are like faster vans with many drivers working at once.
+
+**Tiny example:** an app has a home page and a lazy admin page with a big charts library. A classic bundler dev server works through every file, admin and charts included, before it serves anything. Vite pre-bundles third-party packages once (so `lodash-es`, with 600+ files, becomes one request) and transforms only the files the home page actually imports, as the browser asks for them.
+
+**Words to know:**
+- **SWC / esbuild**: very fast compilers written in Rust / Go.
+- **Vite**: a dev server serving native ES modules, plus a production bundler.
+- **Dependency pre-bundling**: combining node_modules packages once for dev.
+- **Rolldown**: a Rust bundler designed to power Vite.
+- **Turbopack**: an incremental Rust bundler from the Next.js team.
+- **Rspack**: a Rust bundler compatible with most webpack config and plugins.
+- **Incremental**: redoing only work affected by a change.
+
 ## Compilers: SWC and esbuild
 
 - **SWC** (Rust): a Babel-compatible-ish transformer and minifier. Next.js uses it by default since Next.js 12 (replacing Babel unless you add a `.babelrc`) and for minification since 13. Plugins are Wasm, so the Babel plugin ecosystem does not carry over.

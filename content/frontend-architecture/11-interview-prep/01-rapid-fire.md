@@ -8,6 +8,21 @@ objectives:
   - Check your own answers for the key terms an interviewer listens for
 ---
 
+## Explain it like I'm 10
+
+This lesson is a fast review of the whole track: short questions with crisp, senior-level answers, and a flashcard drill to practise them.
+
+**Picture it:** a quiz night where each answer must be one or two sentences. "What does contenthash do?" "Puts a hash of the file's content in its name so browsers can cache it forever and still get updates." Practising like this makes answers come out clearly under pressure.
+
+**Tiny example:** "Loader or plugin?" A loader transforms single files; a plugin hooks into the whole build. "Why singleton for React in Module Federation?" Two copies break hooks. "What is INP?" The delay from an interaction to the next paint, good at 200 ms or less.
+
+**Words to know:**
+- **Rapid-fire**: short questions answered quickly.
+- **Flashcard drill**: repeated practice with question cards.
+- **Seeded**: shuffled in a repeatable order.
+- **Keyword grader**: a checker that looks for key terms in your answer.
+- **Crisp answer**: short, precise and with the key trade-off.
+
 Answer out loud first, then read the model answer. The aim is a precise first sentence, then depth on request.
 
 ## Build tooling

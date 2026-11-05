@@ -8,6 +8,22 @@ objectives:
   - Replace sleeps with conditions
 ---
 
+## Explain it like I'm 10
+
+A flaky test passes sometimes and fails other times without any code change. Flaky tests waste time and teach people to ignore failures. Causes include timing, test order, shared data, randomness and outside services. You quarantine them briefly and fix the real cause.
+
+It is like a doorbell that sometimes rings when nobody is there. Soon everyone ignores it, and then they miss a real visitor.
+
+Tiny example: test A adds a user called Sam. Test B checks there are no users. Run B first and it passes; run A first and B fails. That is order dependence. The fix is giving each test its own clean data.
+
+Words to know:
+- Flaky test: a test with random pass or fail results on the same code.
+- Order dependence: a test result that depends on which tests ran before.
+- Shared state: data used by several tests at once.
+- Race condition: a bug that depends on timing.
+- Quarantine: moving a flaky test aside so it does not block others, while it is fixed.
+- Root cause: the real underlying reason for a problem.
+
 ## What and why it matters
 
 A **flaky test** passes and fails on the same code. The real cost is social: engineers learn to rerun, then learn to ignore red, and a true failure ships. Micco's 2016 Testing Blog post reported about 1.5% of all test runs giving a flaky result and about 84% of pass-to-fail transitions involving a flaky test. The companion figure of almost 16% of tests showing some flakiness is widely quoted, with varying test totals, so cite it loosely. Treat such numbers as context, not a benchmark.

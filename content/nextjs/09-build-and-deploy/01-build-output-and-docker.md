@@ -8,6 +8,22 @@ objectives:
   - Write a small, non-root multi-stage Docker image for Next.js
 ---
 
+## Explain it like I'm 10
+
+next build turns your project into a ready-to-run app: compiled code, prerendered pages and a server. You can choose a standalone output that copies only the files the server needs, or a fully static export. Turbopack is the faster bundler that Next 16 uses by default. A Docker image packages the result to run anywhere.
+
+Think of moving house. Instead of moving everything you own, a packer looks at what you actually use and fills just those boxes (standalone). Docker is the shipping container those boxes go in.
+
+Example: output: "standalone" traces imports and copies only the needed node_modules, so the image might shrink from 1 GB to 150 MB.
+
+**Words to know**
+- **next build**: compiles and prerenders the app for production.
+- **output: standalone**: a minimal server folder with traced dependencies.
+- **output: export**: static HTML files with no server.
+- **Turbopack**: the Rust-based bundler, default in Next 16.
+- **File tracing**: finding which files the server actually needs.
+- **Dockerfile**: instructions to build a container image.
+
 ## next build
 
 Produces `.next/`: server bundles per route, client chunks in `.next/static` (content-hashed, immutable),

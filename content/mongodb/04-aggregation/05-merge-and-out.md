@@ -8,6 +8,23 @@ objectives:
   - Refresh a materialized view incrementally
 ---
 
+## Explain it like I'm 10
+
+A pipeline normally just returns results. But you can also save them into a collection, so later reads are instant. That saved result is called a materialized view.
+
+**Picture it:** every morning a teacher works out each class's average and writes it on a poster. Pupils read the poster instead of recalculating. Rewriting the whole poster from scratch is $out. Updating only the lines that changed, and adding new lines, is $merge.
+
+**Tiny example:** orders per day. Yesterday's poster says Monday 5. Today a refresh with $merge updates Monday to 6 and adds Tuesday 3, leaving other days untouched.
+
+Where the picture stops working: a normal view in MongoDB is not a poster at all; it reruns the pipeline every time you read it.
+
+**Words to know:**
+- **$out**: replace a whole collection with the pipeline output.
+- **$merge**: insert, update or keep rows in a target collection, matching on chosen fields.
+- **on field**: the fields $merge matches by; it needs a unique index.
+- **Materialized view**: precomputed results stored as data.
+- **Standard view**: a saved query recomputed on every read.
+
 ## Two ways to write a pipeline's output
 
 | | `$out` | `$merge` |

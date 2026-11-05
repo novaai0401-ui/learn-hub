@@ -8,6 +8,24 @@ objectives:
   - Load typed configuration with pydantic-settings
 ---
 
+## Explain it like I'm 10
+
+Models can contain other models, and even themselves, like a folder inside a folder. A field can accept one of several shapes, called a union. And pydantic-settings reads your app's configuration from environment variables.
+
+Think of a toy box that holds smaller boxes. A union is a box that accepts either a car or a doll; a tag on the toy saying "car" or "doll" tells you which, so you do not have to guess. Settings are like a note on the fridge that tells the app things such as which database to use.
+
+Tiny example: a Pet union of Cat and Dog with a field kind: Literal["cat"] or Literal["dog"]. {"kind": "dog", "barks": true} becomes a Dog instantly because of the tag. An error deep inside a nested list says exactly where, like addresses, 1, zip (the second address is missing its zip).
+
+**Words to know**
+- **Nested model**: a model used as a field in another model.
+- **Recursive model**: a model that contains itself, like a tree.
+- **Union**: a field that can be one of several types.
+- **Smart mode**: Pydantic tries each type and picks the best match.
+- **Discriminated union**: a tag field tells Pydantic which type to use.
+- **Literal**: a type that allows only exact values.
+- **Generic model**: a reusable wrapper, like a page of any item type.
+- **pydantic-settings**: loads settings from environment variables and files.
+
 ## Nested models and error locations
 
 ```python run

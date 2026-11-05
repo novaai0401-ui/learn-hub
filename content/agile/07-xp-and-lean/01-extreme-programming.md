@@ -7,6 +7,22 @@ objectives:
   - Explain why Scrum needs engineering practices
 ---
 
+## Explain it like I'm 10
+
+Extreme Programming, or XP, is an agile method focused on engineering practices: writing tests first, pairing, integrating code continuously, and keeping the design simple. It takes good habits and does them all the time.
+
+Think of baking with a friend. One stirs while the other reads the recipe and spots mistakes. You taste after every step, not only at the end.
+
+Tiny example: before writing a function to add 2 and 3, you write a test expecting 5. It fails, you write the code, and it passes. That is test-first.
+
+Words to know:
+- **Test-driven development (TDD)**: write a failing test, make it pass, tidy up.
+- **Pair programming**: two people working together on one task.
+- **Continuous integration**: merging and testing code many times a day.
+- **Refactoring**: improving code structure without changing behaviour.
+- **Small releases**: shipping working software often.
+- **Kent Beck**: the person who created XP.
+
 ## XP
 
 Kent Beck's XP (1999) has five values: **communication, simplicity, feedback, courage, respect** (respect arrived with the 2004 second edition). Key practices: pair programming (mob programming is a later relative), test-driven development, continuous integration, refactoring, small releases, collective ownership, simple design, sustainable pace, the planning game.

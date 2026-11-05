@@ -8,6 +8,24 @@ objectives:
   - Protect latency with cooperative yielding, admission control and micro-batching
 ---
 
+## Explain it like I'm 10
+
+Some work is not waiting but heavy calculating, like resizing images. Async does not help, and in Python, threads do not help much either, because only one thread runs Python code at a time. Separate processes can truly work in parallel.
+
+Think of a classroom with one calculator that only one child may press at a time (the GIL). Adding more children (threads) does not speed up sums. Opening more classrooms, each with its own calculator (processes), does.
+
+Tiny example: an endpoint computes a big sum taking 2 seconds. Done on the event loop, it freezes every other request. Sent to a process pool of 4 workers, 4 sums can run at once. When too many requests arrive, the app politely refuses new ones with 503 rather than falling over.
+
+**Words to know**
+- **CPU-bound**: limited by calculation, not by waiting.
+- **I/O-bound**: limited by waiting for network or disk.
+- **GIL**: the global interpreter lock, allowing only one thread to run Python at a time.
+- **Process pool**: a group of worker processes for parallel work.
+- **Pickling**: packing Python objects to send between processes.
+- **Cooperative yielding**: pausing briefly so other tasks can run.
+- **Load shedding**: rejecting extra work when overloaded.
+- **Micro-batching**: grouping small requests to process together.
+
 ## The problem in one picture
 
 ```text

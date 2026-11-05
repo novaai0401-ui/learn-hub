@@ -8,6 +8,21 @@ objectives:
   - Use mutation testing to measure strength
 ---
 
+## Explain it like I'm 10
+
+A test is a small program that checks your code does what you expect. Good tests are fast, reliable, easy to read, and fail for one clear reason. Having lots of tests is not enough; they must actually catch mistakes.
+
+Think of a spelling quiz. If the quiz only checks that you wrote something, not that it is spelled right, you can get 100% while spelling badly. Coverage is the "wrote something" score.
+
+Tiny example: a test runs `add(2, 2)` but checks nothing. Coverage says the line ran. Change `+` to `-` and the test still passes, so it is weak. A test asserting the result is 4 catches it.
+
+Words to know:
+- **Assertion**: the line in a test that checks a result.
+- **Coverage**: how much code ran during tests, not how well it was checked.
+- **Mutation testing**: making small deliberate bugs to see whether tests catch them.
+- **Arrange, act, assert**: set up, do the thing, check the result.
+- **Flaky test**: a test that passes or fails randomly, which destroys trust.
+
 ## What makes a test good
 
 A test should fail only when behaviour breaks. Tests tied to private details fail during refactoring, so they punish the very thing they are meant to allow.

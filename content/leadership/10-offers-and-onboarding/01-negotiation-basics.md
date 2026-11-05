@@ -8,6 +8,22 @@ objectives:
   - Negotiate across base, equity, bonus, sign-on, level and title
 ---
 
+## Explain it like I'm 10
+
+When you get a job offer, the first number is usually not the final one. Negotiating politely and with facts is normal and expected.
+
+**Picture it:** swapping cards at school. If you know another friend would give you two cards for yours, you can calmly ask for two here too. That other friend's offer is your backup plan. Whoever says a number first often sets the starting point for the whole swap.
+
+**Tiny example:** offer: 100 base plus 20 bonus. You have another offer worth 130 in total. You say, "I am excited about this role. With my other offer at 130 total, could you get to 130?" They come back at 125 plus a signing bonus.
+
+**Words to know:**
+- **Total compensation**: base salary plus bonus, equity and benefits.
+- **Anchor**: the first number named, which shapes later numbers.
+- **BATNA**: Best Alternative To a Negotiated Agreement, your backup if this fails.
+- **Counter offer**: your reply asking for different terms.
+- **Signing bonus**: a one-time payment for joining.
+- **Equity**: shares or share options in the company.
+
 > This lesson covers general negotiation practice, not financial or legal advice. Compensation norms and pay-transparency laws vary by country and state.
 
 ## Before the offer

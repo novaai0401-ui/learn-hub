@@ -9,6 +9,26 @@ objectives:
   - Write a correct JMH benchmark shape with Blackhole and state
 ---
 
+## Explain it like I'm 10
+
+This lesson goes deeper: errors when classes cannot be found or loaded, writing your own class loader, why the JIT sometimes throws away fast code, and measuring speed honestly with JMH.
+
+Class loaders are like two schools that each have a pupil called "Sam": same name, different children. In Java a class is known by its name plus the loader that loaded it, so two loaders can make two different "Greeter" classes that cannot stand in for each other.
+
+The JIT is a cook who notices every customer so far wanted pizza, so starts pre-making pizzas. The moment someone orders soup, the guess fails, the shortcut is dropped, and cooking goes back to normal: deoptimisation.
+
+Timing code with a stopwatch in a plain loop is like timing a runner who has not warmed up, or who skipped the race because nobody checked the finish line. JMH warms up, repeats, and makes sure results are really used.
+
+Example: Greeter loaded twice counts "hello #1, hello #2" in one copy and "hello #1" in the other.
+
+Words to know:
+- **ClassNotFoundException**: a class asked for by name was not found.
+- **NoClassDefFoundError**: a class known at compile time failed to load or set up.
+- **Custom class loader**: your own loader, usually overriding findClass.
+- **Deoptimisation**: dropping JIT code when its guesses break.
+- **Dead-code elimination**: the JIT removing work whose result is unused.
+- **JMH / Blackhole**: Java's benchmark tool / its "use this result" helper.
+
 ## Loader errors compared
 
 | Error | When | Typical cause |

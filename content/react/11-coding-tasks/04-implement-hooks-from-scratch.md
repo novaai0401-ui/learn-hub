@@ -8,6 +8,21 @@ objectives:
   - Explain every design choice by reference to how React does it
 ---
 
+## Explain it like I'm 10
+
+An interview favourite: build your own small versions of useState, useEffect, useMemo and useRef, plus a tiny renderer. Doing so shows you understand that hooks are slots stored in order for each component, and that effects run after rendering when their inputs change.
+
+Think of building a toy version of a clock to understand how gears turn. It is not a real watch, but you see why each gear must be in its place.
+
+Example: your useState stores values in an array and uses an index that resets to 0 each render. Calling setCount(1) updates slot 0 and re-renders; the component reads 1.
+
+**Words to know**
+- **Hook slot**: the stored entry for one hook call.
+- **Hook index**: the counter that matches hook calls to slots.
+- **Dependencies**: inputs compared to decide whether an effect or memo re-runs.
+- **Cleanup**: function from the previous effect run before the next one.
+- **Renderer**: code that calls components and applies their output.
+
 ## The task
 
 "Implement `useState` (and maybe `useEffect`) without React." Interviewers want: hooks stored per component instance, indexed by call order; setState that queues an update and schedules a re-render; effects that run after render with dependency comparison and cleanup.

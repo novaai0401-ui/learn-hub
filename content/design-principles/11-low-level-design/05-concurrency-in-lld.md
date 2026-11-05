@@ -8,6 +8,22 @@ objectives:
   - Choose between locking, optimistic concurrency, single-writer queues (actors) and database row locks
 ---
 
+## Explain it like I'm 10
+
+When two things happen at the same time, they can trip over each other. This lesson shows the common races in design questions and how to fix them.
+
+**Picture it:** two children see one last biscuit on the plate. Both think "it is free", both reach, and both believe they got it. The problem is checking and then acting as two separate steps. The fix is a rule that makes check and take happen as one move, like only one hand allowed near the plate at a time.
+
+**Tiny example:** a parking lot with one free spot and two gates. Both gates check "is spot 7 free?" and both see yes, then both assign it. With a lock, or with "assign spot 7 only if it is still free" done in one atomic step, only one wins.
+
+**Words to know:**
+- **Race condition**: a bug that depends on the timing of concurrent actions.
+- **Check-then-act**: reading a value, then acting on it, while it may change in between.
+- **Mutex / lock**: lets only one actor into a section at a time.
+- **Atomic operation**: one indivisible step.
+- **Optimistic concurrency**: act, but only if a version number is unchanged; otherwise retry.
+- **Single writer**: one owner handles all changes to a thing, avoiding clashes.
+
 ## The one bug behind all of them: check-then-act
 
 Every LLD concurrency question reduces to the same shape: **read state, decide, write state**, with

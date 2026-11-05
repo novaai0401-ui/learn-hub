@@ -8,6 +8,22 @@ objectives:
   - Present a diagnosis with evidence, mitigation and prevention
 ---
 
+## Explain it like I'm 10
+
+This lesson walks through realistic pipeline and deployment problems the way an interviewer would ask them, with a method for reasoning out loud. It ends with a technique for finding which deploy introduced a problem.
+
+Think of being a doctor. A patient says "I feel ill since Tuesday". You ask what changed, look at test results, and narrow the cause step by step, rather than guessing a medicine straight away.
+
+Tiny example: "Our pipeline got twice as slow last week." Method: clarify, gather evidence, form a hypothesis, test it, fix, prevent. Evidence shows the cache hit rate fell from 90 to 5 percent after a change to the cache key that included a timestamp. Fix the key. Separately, if errors started sometime across 16 deploys, test the middle one, then the middle of the remaining half, finding the bad one in about 4 checks.
+
+Words to know:
+- **Scenario**: a described real-world problem.
+- **Hypothesis**: a guess about the cause that you then test.
+- **Evidence**: logs, metrics and history that confirm or rule out a cause.
+- **Cache hit rate**: how often a cache is reused.
+- **Bisecting deployments**: halving the range of deploys to find the bad one.
+- **Prevention**: changes so it does not happen again.
+
 ## A method that interviewers like
 
 1. **Stabilise first**: is production hurting? Roll back or flip the flag, then debug.

@@ -8,6 +8,24 @@ objectives:
   - Answer k-th ancestor and LCA queries in O(log n) with binary lifting
 ---
 
+## Explain it like I'm 10
+
+Prefix sums answer "total of a range" instantly, but break when values keep changing. Fenwick trees and segment trees answer range questions and handle changes, both in about log n steps.
+
+**Picture it:** a school with classes, year groups and a whole-school total. If one pupil's score changes, you update their class, their year and the school, just a few totals, not every pupil. To get the total for years 7 to 9, you add a few year totals instead of every pupil.
+
+**Tiny example:** values [2, 1, 3, 4]. A segment tree stores pair sums 3 and 7, and the top total 10. Change 1 to 5: update 3 to 7 and 10 to 14. Lazy propagation lets you say "add 1 to everything in years 7 to 9" and only pass it down when someone looks.
+
+Binary lifting is the tree trick of storing jumps of 1, 2, 4, 8 ancestors.
+
+**Words to know:**
+- **Point update**: change one value.
+- **Range query**: ask about a stretch, such as its sum or minimum.
+- **Fenwick tree**: a compact array-based structure for prefix sums with updates.
+- **Segment tree**: a tree where each node stores a summary of a range.
+- **Lazy propagation**: delaying range updates until needed.
+- **Binary lifting**: precomputed power-of-two ancestor jumps.
+
 ## Why prefix sums are not enough
 
 A prefix array answers a range sum in O(1), but one point update forces an O(n) rebuild. When updates and queries interleave (a live leaderboard, a counter per time bucket, "count smaller after self"), you want both operations in **O(log n)**.

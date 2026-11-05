@@ -9,6 +9,22 @@ objectives:
   - Write a fluent builder whose type tracks which fields have been set
 ---
 
+## Explain it like I'm 10
+
+When TypeScript fills in a generic placeholder, it looks at every place the placeholder appears and picks a type from them. Sometimes you want one place to not count; NoInfer says "do not learn from here". Branded types stop look-alike types from mixing. Typed builders let a chain of calls keep track of what has been set so far.
+
+Think of a teacher guessing a class's favourite fruit from votes. NoInfer is telling one student "your answer does not count, just check it matches". A builder is a sandwich order card that ticks each step, so the "done" button only works once bread and filling are ticked.
+
+Example: createFSM(["idle", "loading"], "done") quietly adds "done" to the allowed states, because both arguments count as votes. Wrap the second parameter in NoInfer and "done" becomes an error instead.
+
+**Words to know**
+- **Inference site**: a place where TypeScript can learn a type parameter.
+- **Candidate**: a possible type collected from an inference site.
+- **NoInfer**: a utility that blocks inference from a position.
+- **const type parameter**: asks TypeScript to infer exact literal types.
+- **Branded type**: a type with a hidden marker so it is not interchangeable.
+- **Fluent builder**: an object whose methods return it, allowing chained calls.
+
 > Reminder: this track's runtime strips types without checking them. Type errors are shown in static snippets with comments; runnable cells check behavior with `console.log`.
 
 ## Inference sites and candidates

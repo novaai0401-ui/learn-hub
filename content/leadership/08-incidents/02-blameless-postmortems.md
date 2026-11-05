@@ -8,6 +8,24 @@ objectives:
   - Distinguish strong action items (mechanisms) from weak ones ("be careful")
 ---
 
+## Explain it like I'm 10
+
+After an incident, the team writes a postmortem: what happened, why, and what will change. Blameless means looking for the causes in the system, not punishing the person who pressed the button.
+
+**Picture it:** a pupil trips over a bag in the corridor. Blaming the pupil teaches everyone to hide trips. Asking "why was the bag there, why are there no hooks?" leads to hooks, and nobody trips again.
+
+**Tiny example:** a bad config was deployed. Why? No review. Why? The tool allowed direct edits. Why? It was built in a hurry. Asking "why" repeatedly helps, but real incidents usually have several causes, so do not stop at one. Action items need an owner and a date, such as "Priya adds config review, by 10 May."
+
+Time to detect runs from the problem starting to someone noticing; time to mitigate runs from noticing to the harm stopping; total impact is start to harm stopped. If detection took 17 of 29 minutes, better alerts are the most valuable fix.
+
+**Words to know:**
+- **Postmortem**: a written review of an incident.
+- **Blameless**: focused on systems and process, not personal fault.
+- **Five whys**: asking "why" repeatedly to find deeper causes.
+- **Contributing factor**: one of several causes.
+- **Action item**: a specific fix with an owner and due date.
+- **Timeline**: the record of events with times.
+
 ## Why blameless
 
 The Google SRE book (chapter 15, "Postmortem Culture") defines a blameless postmortem as one that focuses on the **contributing causes** of an incident without indicting any individual or team for bad behavior. It assumes everyone acted with good intentions on the information they had. The reasoning: if people are punished for mistakes, they hide them, and the organization stops learning. The idea comes from healthcare and aviation safety culture.

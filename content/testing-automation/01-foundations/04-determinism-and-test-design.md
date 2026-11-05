@@ -8,6 +8,22 @@ objectives:
   - Use boundary values, equivalence classes and property checks
 ---
 
+## Explain it like I'm 10
+
+A good test gives the same result every time. Tests follow a simple shape: set up, do one thing, check the result. They must not depend on the clock, random numbers, the network or other tests. And careful test design picks the inputs most likely to show bugs.
+
+It is like a science experiment. Measure the same way each time, change one thing, and do not let a draught from the window spoil the result.
+
+Tiny example: a discount applies to orders of 100 or more. Testing 99, 100 and 101 catches a bug where someone wrote "more than 100". A test that checks "today is Monday" passes only on Mondays, so you set a fixed fake date instead.
+
+Words to know:
+- Deterministic: same result every run.
+- Nondeterminism: results that change by themselves, like with time or randomness.
+- Arrange, act, assert: set up, do, check.
+- Isolation: tests not affecting each other.
+- Boundary value: an input right at the edge of a rule.
+- Equivalence class: a group of inputs that should behave the same.
+
 ## Structure
 
 **Arrange, act, assert** (Given, When, Then). One behaviour per test, and a name that reads as a specification:

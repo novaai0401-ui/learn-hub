@@ -9,6 +9,23 @@ objectives:
   - Describe how Flyway applies versioned migrations and validates checksums
 ---
 
+## Explain it like I'm 10
+
+Opening a database connection is slow, so a pool keeps a few open and lends them out. This lesson also covers a setting that holds connections too long, and tools that change the database structure step by step.
+
+Think of a library with 10 reading desks. Students borrow a desk, use it, give it back. If all 10 are taken, the next student waits, and gives up after a while. Open Session in View is like a student keeping the desk while they walk home and back, so others wait. Migrations are a numbered list of changes to the building: step 1 add shelves, step 2 add a window.
+
+Tiny example: a pool of 10; 11 requests arrive at once, so one waits up to 30 seconds (the default connection-timeout) for a connection to be returned, and fails only if none comes back in time. Flyway runs V1__create_book.sql, then V2__add_isbn_index.sql, once each, in order, and refuses to start if someone edits a script it already ran.
+
+**Words to know**
+- **Connection pool**: a set of reusable open database connections.
+- **HikariCP**: the default pool in Spring Boot.
+- **Connection timeout**: how long to wait for a free connection.
+- **Open Session in View (OSIV)**: keeps the database session open for the whole web request.
+- **Schema**: the structure of the database tables.
+- **Migration**: a versioned script that changes the schema.
+- **Flyway / Liquibase**: tools that run migrations in order.
+
 ## HikariCP: the default pool
 
 Spring Boot auto-configures **HikariCP** whenever `spring-boot-starter-data-jpa` or `spring-boot-starter-jdbc` is on the

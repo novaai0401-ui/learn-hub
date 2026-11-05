@@ -8,6 +8,24 @@ objectives:
   - Build closures and inspect the captured cells
 ---
 
+## Explain it like I'm 10
+
+When code uses a name, Python must work out which one you mean. It looks in a fixed order: the current function, then the function around it, then the whole file, then Python's built-ins. A closure is a function that remembers names from where it was made.
+
+Think of finding a pencil: your own desk first, then your group's table, then the classroom cupboard, then the school supply room. You use the first pencil you find.
+
+Tiny example: a counter maker sets count to 0 and builds an "add one" helper. Calling it gives 1, 2, 3, because it remembers its own count. A second counter starts again at 1.
+
+Where the picture stops working: if a function assigns a name anywhere inside it, that name counts as "on my desk" for the whole function, even earlier lines. And a closure remembers the variable itself, not a frozen copy, so it sees later changes.
+
+Words to know:
+- **Scope**: where a name can be seen.
+- **LEGB**: Local, Enclosing, Global, Built-in.
+- **global / nonlocal**: "this name belongs to the file / to the function around me".
+- **Closure**: a function carrying names from where it was made.
+- **Cell**: the hidden box holding a remembered variable.
+- **Late binding**: the value is read when the function runs.
+
 ## LEGB: Local → Enclosing → Global → Builtins
 
 When Python sees a name, it searches the **L**ocal function scope, then **E**nclosing function

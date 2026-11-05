@@ -8,6 +8,24 @@ objectives:
   - Build a token-usage handler
 ---
 
+## Explain it like I'm 10
+
+Callbacks are little listeners that get told whenever something happens inside a chain: a step starts, a model finishes, an error occurs. Tracing tools are built on them. You can write your own listener, for example to count tokens or time each step.
+
+It is like a referee's whistle system at a sports day. Every time a race starts or ends, a whistle blows, and anyone listening (the scorekeeper, the photographer) writes it down. You can give a listener to one race only, or to the whole day.
+
+Tiny example: a handler adds up tokens. Model call one used 100, call two used 50, so it reports 150. Another handler counts errors by step: "retriever: 0, model: 1".
+
+Where the picture stops working: a listener attached to one object (the constructor) only hears that object, while one passed with a request hears every step of that run.
+
+Words to know:
+- **Callback**: a function called when an event happens.
+- **Callback handler**: a class with methods for each event, like on_llm_end.
+- **Constructor callbacks**: attached when you create an object; only that object uses them.
+- **Request (runtime) callbacks**: passed in config when you run; they propagate to all child steps.
+- **Propagation**: settings passing down from a chain to the steps inside it.
+- **OpenTelemetry**: an open standard for sending traces to monitoring tools.
+
 ## The system
 
 `BaseCallbackHandler` (langchain_core.callbacks) has methods per event: `on_chain_start/end/error`,

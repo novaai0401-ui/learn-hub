@@ -8,6 +8,24 @@ objectives:
   - Rotate the session id on login with changeSessionId()
 ---
 
+## Explain it like I'm 10
+
+Your session id is like the key to your logged-in account. If someone steals it, they can pretend to be you; that is hijacking. If someone gives you an id they already know before you log in, and the site keeps it after login, they get in too; that is fixation. Defences are cookie safety flags, a new id at login, and sessions that expire.
+
+Think of a cloakroom ticket. Hijacking is someone copying your ticket number over your shoulder. Fixation is someone handing you a ticket they kept a copy of. Defences: hide the ticket (flags), swap it for a fresh one when you check in your coat (new id at login), and throw old tickets away after a while (timeout).
+
+Tiny example: the idle limit is 30 minutes. You click at 10:00 and 10:20, so the timer resets each time and you are fine. You stop clicking at 10:20, and at 10:51 the session is gone, so you must log in again.
+
+Words to know:
+- **Session hijacking**: stealing someone's session id to act as them.
+- **Session fixation**: forcing a known session id on a victim before they log in.
+- **HttpOnly**: a cookie flag that stops page scripts reading the cookie.
+- **Secure**: a cookie flag that sends the cookie only over HTTPS.
+- **SameSite**: a cookie flag limiting when the cookie is sent from other sites.
+- **Idle timeout**: ending a session after a period with no activity; "sliding" means each click resets the timer.
+- **Container-managed security**: login rules declared in web.xml and enforced by the server.
+
+
 ## Threats
 
 * **Hijacking** — the attacker obtains a valid `JSESSIONID` (XSS reading `document.cookie`, sniffing

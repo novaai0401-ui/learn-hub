@@ -8,6 +8,22 @@ objectives:
   - Explain why bisect needs every commit to build
 ---
 
+## Explain it like I'm 10
+
+Bisect finds the exact commit that introduced a bug by testing the middle of history again and again, cutting the search in half each time.
+
+It is the "guess my number" game. I think of a number from 1 to 100. You guess 50, I say "lower". Guess 25, "higher". In about seven guesses you find it. Bisect does the same with commits: you tell it one good commit and one bad one, and it keeps picking the middle.
+
+Tiny example: 1,000 commits between "worked last month" and "broken today". Bisect needs only about ten tests. Even better, "git bisect run ./test.sh" runs your test script automatically: exit code 0 means good, most other codes mean bad, and 125 means "cannot test this one, skip it".
+
+Words to know:
+- **Binary search**: halving the search space every step.
+- **good / bad**: commits marked as working / broken.
+- **skip**: a commit that cannot be tested.
+- **bisect run**: let a script decide good or bad for each commit.
+- **Exit code**: the number a program returns when it finishes.
+- **Bisectable history**: history where every commit builds, so testing works.
+
 ## Binary search over commits
 
 You know a good commit (tests passed) and a bad one (now). Between them are N commits. `git bisect` checks out

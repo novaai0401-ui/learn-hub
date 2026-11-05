@@ -8,6 +8,22 @@ objectives:
   - Call an app in-process with httpx and ASGITransport
 ---
 
+## Explain it like I'm 10
+
+FastAPI is a Python tool for building web APIs: programs that other programs talk to over the internet. You write a normal Python function with type labels on its inputs, and FastAPI uses those labels to check incoming data, convert it, and write documentation for you.
+
+Think of a school office form with labelled boxes: "age (a number)", "name (words)". The office clerk checks every form against the labels and politely sends back any form with "banana" in the age box. You only read forms that are already correct.
+
+Tiny example: def get_book(book_id: int). A request for /books/7 gives you the number 7. A request for /books/seven is refused with an error message, and your function never runs. A docs page appears at /docs automatically.
+
+**Words to know**
+- **API**: a set of web addresses a program can call to get or send data.
+- **Endpoint**: one address plus action, like GET /books/7.
+- **Type hint**: a label in Python saying what type a value should be.
+- **Pydantic**: the library FastAPI uses to check and convert data.
+- **Starlette**: the lower-level web toolkit FastAPI is built on.
+- **OpenAPI**: a standard description of an API, which powers the /docs page.
+
 ## The one-sentence answer
 
 FastAPI is a thin layer that reads **Python type hints** on your endpoint functions and uses them to drive:

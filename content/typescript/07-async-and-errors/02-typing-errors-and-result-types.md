@@ -8,6 +8,21 @@ objectives:
   - Model expected failures with a Result type instead of throwing
 ---
 
+## Explain it like I'm 10
+
+Anything can be thrown in JavaScript, not just errors, so TypeScript types the caught value as unknown, and you must check what it is. You can make your own error types to tell problems apart. Another approach is to return success or failure as a normal value, so the function's type shows it can fail.
+
+Think of a parcel that comes back from the post office. It might be your parcel, a "wrong address" note, or something weird. You check before opening. A Result type is a parcel that always has a clear "delivered" or "failed: reason" label.
+
+Example: parsePort("8080") returns { ok: true, value: 8080 }, while parsePort("abc") returns { ok: false, error: "not an integer: abc" }. The caller must check ok before using value.
+
+**Words to know**
+- **catch (e: unknown)**: the caught value could be anything.
+- **instanceof Error**: a check that narrows to an Error object.
+- **Custom error class**: class NotFoundError extends Error, for specific failures.
+- **Result / Either type**: a union of success and failure values.
+- **Discriminant**: the ok field that tells the two cases apart.
+
 ## `catch (e)` is `unknown`
 
 Under `strict` (`useUnknownInCatchVariables`), the catch variable is `unknown`, because JS can throw

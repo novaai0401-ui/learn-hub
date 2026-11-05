@@ -8,6 +8,23 @@ objectives:
   - Predict aliasing effects when passing objects to functions
 ---
 
+## Explain it like I'm 10
+
+Some Python values can change after they are made (lists, dicts) and some cannot (numbers, text, tuples). It also matters whether two names point at the same thing or at two things that merely look alike.
+
+Picture two identical teddy bears from one shop. They look equal, but they are two bears. If you and your sister share one bear and she puts a hat on it, you see the hat too. "Equal" means looks the same; "is" means literally the same bear.
+
+Tiny example: "a" and "c" point at one list [1, 2, 3]. Adding 4 through "c" shows in "a". "b" points at a separate [1, 2, 3], so it stays put. Building a grid by copying one row three times gives three names for one row, so writing in one writes in all.
+
+Words to know:
+- **Mutable / immutable**: can / cannot be changed in place.
+- **Identity (is)**: the same object.
+- **Equality (==)**: the same value.
+- **Alias**: a second name for one object.
+- **Rebinding**: moving a name to another object.
+- **Hashable**: has a fixed fingerprint, so it can be a dict key.
+- **Shallow / deep copy**: copy the outer box / everything inside too.
+
 ## Two kinds of objects
 
 | Immutable | Mutable |

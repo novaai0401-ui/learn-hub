@@ -8,6 +8,22 @@ objectives:
   - Know when chaining is fine (fluent APIs, data structures)
 ---
 
+## Explain it like I'm 10
+
+The Law of Demeter says code should talk only to its close friends, not reach through them to strangers. Tell-don't-ask says: tell an object what to do instead of pulling out its data and deciding for it.
+
+**Picture it:** to pay at a shop, you hand over money. The shopkeeper does not reach into your bag, open your purse and take coins. And you ask a waiter to "bring the bill", not "go to the kitchen, find the till, open the drawer".
+
+**Tiny example:** `order.customer.wallet.balance -= 10` reaches three objects deep, so a change to wallets breaks the order code. `order.charge(10)` tells the order, and the order handles its own details. A cart that is asked for its items so you can total them should instead be told `cart.total()`.
+
+Chaining on the same kind of value, like a list's map then filter, is not a violation.
+
+**Words to know:**
+- **Law of Demeter**: only call methods on yourself, your parameters, objects you create and your direct parts.
+- **Train wreck**: a long chain of `a.b.c.d` calls.
+- **Tell, don't ask**: give behaviour to the object that owns the data.
+- **Fluent interface**: chaining calls that return the same kind of object; fine.
+
 ## The Law of Demeter
 
 Formulated at Northeastern University (1987, the Demeter project). A method `m` of object `O` should

@@ -8,6 +8,26 @@ objectives:
   - Build parameterised decorators and understand stacking order
 ---
 
+## Explain it like I'm 10
+
+A decorator wraps extra behaviour around a function without changing the function itself: logging, counting calls, retrying, or remembering answers.
+
+Think of gift wrapping. The present stays the same inside, but the wrapping adds a bow or a "fragile" sticker, and whoever receives it meets the wrapping first. The @ line above a function says "wrap this in that paper". With two wrappings, the top one is the outer layer and runs first.
+
+Tiny example: greet returns "hello ada"; wrapped in "shout" it returns "HELLO ADA!". A call counter around square, called 4 times, says 4. A retry wrapper tries a shaky download up to 3 times, waiting longer each time.
+
+Where the picture stops working: the wrapper replaces the original, so without functools.wraps the result loses the original's name and description.
+
+Words to know:
+- **Decorator**: takes a function, returns a wrapped one.
+- **@ syntax**: shorthand for replacing a function with its decorated version.
+- **Wrapper**: the inner function running extra code.
+- **functools.wraps**: copies the original's name and docs.
+- **Decorator factory**: takes settings, returns a decorator.
+- **Stacking**: several decorators on one function.
+- **Cache**: remembered answers.
+- **Backoff**: waiting longer between retries.
+
 ## @ is just syntax sugar
 
 ```python

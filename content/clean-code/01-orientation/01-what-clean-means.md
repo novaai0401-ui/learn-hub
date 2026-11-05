@@ -8,6 +8,20 @@ objectives:
   - Explain why reading dominates writing
 ---
 
+## Explain it like I'm 10
+
+Clean code is code that the next person can understand and change safely without a lot of fear or guesswork. It matters because programs are read and changed far more often than they are first written, and every confusing part slows every future change.
+
+Think of a kitchen. Some mess comes with cooking a big meal: that is the job itself. Other mess is just pans left everywhere from last week. The first kind you cannot avoid; the second kind you can clean up, and cooking gets faster when you do.
+
+Tiny example: a shop's tax rule is hard because tax law is hard. But if the same rule is copied into 5 files with different variable names, a change takes 5 edits instead of 1. That extra 4 is the cleanable mess.
+
+Words to know:
+- **Essential complexity**: the difficulty that belongs to the problem itself.
+- **Accidental complexity**: extra difficulty we added by how we built it.
+- **Cost of change**: how much time and risk one change takes.
+- **Hot spot**: a file that changes often and is hard to change, so cleaning it pays off most.
+
 ## Start from zero
 
 A program has two audiences. The machine only needs it to be correct. People need to **understand it well

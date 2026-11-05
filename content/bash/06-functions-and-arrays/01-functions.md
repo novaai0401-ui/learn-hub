@@ -8,6 +8,24 @@ objectives:
   - Explain bash's dynamic scoping
 ---
 
+## Explain it like I'm 10
+
+A function is a named mini-script inside your script. You give it a name once and call it as often as you like, with its own arguments.
+
+Think of a recipe card you keep in a drawer. "Make toast" can be used every morning. But the card can only hand back a small note: "worked" or "burnt". If you want the toast itself, it has to come out of the toaster slot (printed output), not on the note.
+
+Tiny example: greet() { echo "Hi $1"; } then greet Ana prints Hi Ana. return 0 only says success; to get a value, use result=$(greet Ana).
+
+Variables inside a function are shared with the whole script unless you mark them local.
+
+Words to know:
+- **Function**: a named block of commands you can call.
+- **Arguments ($1, $2)**: values passed into the function.
+- **return**: ends the function with a status number, not data.
+- **local**: makes a variable private to this function call.
+- **Dynamic scope**: a called function can see the caller's local variables.
+- **Nameref**: a variable that refers to another variable by name.
+
 ## Defining and calling
 
 ```bash run

@@ -8,6 +8,22 @@ objectives:
   - Recognise the symptom in production code reviews
 ---
 
+## Explain it like I'm 10
+
+The extra behaviour Spring adds, like transactions or caching, lives in the proxy that wraps your object. If one method in your class calls another method of the same class, the call never goes through the proxy, so the extra behaviour silently does not happen.
+
+Think of a celebrity's assistant who screens every call. Outsiders always go through the assistant. But if the celebrity talks to themselves in the mirror, the assistant never hears it, so no diary entry is made.
+
+Tiny example: methodA() calls this.methodB(), and methodB is @Transactional. Calling methodA from outside goes through the proxy, but methodB runs with no transaction. The fix is to move methodB to another bean, so the call goes through that bean's proxy.
+
+**Words to know**
+- **Self-invocation**: an object calling its own method through this.
+- **Advice**: the extra code a proxy runs around a method.
+- **@Transactional / @Cacheable / @Async**: annotations that rely on the proxy.
+- **this**: a reference to the object itself, not the proxy.
+- **Refactor**: change code's structure without changing what it does.
+- **Self-injection**: injecting the bean's own proxy into itself, a workaround.
+
 ## The bug
 
 ```java

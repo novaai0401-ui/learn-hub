@@ -8,6 +8,23 @@ objectives:
   - Estimate inference memory including the KV cache
 ---
 
+## Explain it like I'm 10
+
+Before training, you want to know if it will even fit on your graphics card. GPU memory holds the model's numbers, their gradients, the optimizer's notes, and the in-between results from each step. Adding them up tells you whether you need a bigger GPU, more GPUs, or a cheaper method like LoRA.
+
+Think of packing a suitcase for a trip. Clothes (the weights), a copy of your packing list with corrections (the gradients), notes on what you wore and how often (the optimizer state), and souvenirs you pick up along the way (activations). For a big trip the notes alone can outweigh the clothes.
+
+Tiny example: full training with the usual setup costs about 16 bytes per number. A 7 billion number model needs about 7 times 16, which is 112 GB, more than one 80 GB GPU. With LoRA the frozen base needs only 2 bytes per number, about 14 GB.
+
+Words to know:
+- **GPU memory (VRAM)**: the fast memory on the graphics card.
+- **Mixed precision**: computing in 16-bit while keeping a 32-bit master copy.
+- **Activations**: in-between results saved for the backward pass.
+- **Gradient checkpointing**: storing fewer activations and recomputing them, about 30% more compute.
+- **ZeRO / FSDP**: methods that split weights, gradients and optimizer state across GPUs.
+- **Sharding**: splitting something into pieces held by different GPUs.
+- **KV cache**: stored keys and values of past tokens used when generating text.
+
 ## The four buckets
 
 ```

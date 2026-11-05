@@ -8,6 +8,23 @@ objectives:
   - Spot the trick in "what happens if…" variants
 ---
 
+## Explain it like I'm 10
+
+A senior Spring interview often starts with quick core questions: what happens when the app starts, the life of a bean, how auto-configuration works, and the path of a web request. This lesson gives crisp answers and a runnable model of startup.
+
+Think of opening a shop in the morning. Unlock (start), read the settings book (load configuration), set up the shelves (create beans), turn on the till (start the web server), then flip the sign to open (ready). Knowing each step in order lets you answer "what happens when..." questions.
+
+Tiny example: SpringApplication.run prepares the environment, creates the context, refreshes it to create beans, starts the embedded server, runs your startup runners, then publishes "ready".
+
+**Words to know**
+- **SpringApplication.run**: the method that starts a Spring Boot app.
+- **Environment**: all loaded settings and profiles.
+- **ApplicationContext**: the container holding beans.
+- **Refresh**: the step that creates and wires every bean.
+- **Embedded server**: a web server like Tomcat inside your app.
+- **CommandLineRunner / ApplicationRunner**: code run once after startup.
+- **Bean lifecycle**: the steps from creating a bean to destroying it.
+
 ## SpringApplication.run, in order
 
 ```java run

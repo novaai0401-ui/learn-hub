@@ -9,6 +9,23 @@ objectives:
   - Encode the triage as a JS decision function
 ---
 
+## Explain it like I'm 10
+
+Troubleshooting is finding out why something in the cluster is not working. This lesson gives a step-by-step order to check things and explains the common error states and what each one means.
+
+Think of a doctor's checklist. Look at the patient (get), read their chart (describe), listen to what they say (logs), check what happened recently (events), and only then do tests up close (exec, debug). Each common illness has typical signs.
+
+Tiny example: a Pod shows CrashLoopBackOff. "kubectl logs --previous" shows "cannot connect to DB_HOST". The ConfigMap has a typo. Another Pod is Pending; describe shows "Insufficient memory". Another shows ImagePullBackOff; the image tag does not exist. A Service does not answer; "kubectl get endpoints" is empty because the labels do not match.
+
+Words to know:
+- **kubectl describe / logs / events**: details / container output / recent happenings.
+- **exec / debug / port-forward**: run a command inside / attach a debug container / tunnel a port to your laptop.
+- **CrashLoopBackOff**: crashing repeatedly.
+- **ImagePullBackOff**: cannot download the image.
+- **Pending**: not yet scheduled to a node.
+- **OOMKilled**: killed for using too much memory.
+- **Stuck rollout**: a Deployment not making progress.
+
 ## The toolkit
 
 ```bash

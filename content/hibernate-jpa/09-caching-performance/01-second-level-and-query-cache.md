@@ -8,6 +8,25 @@ objectives:
   - Explain query-cache invalidation and when it backfires
 ---
 
+## Explain it like I'm 10
+
+Hibernate has two cache levels. The first is private to one unit of work. The second level is shared across the whole app, so entities loaded once can be reused by everyone. The query cache stores query results, and is often more trouble than help.
+
+Think of a classroom. The first-level cache is a pupil's own desk: only they use it, and it is cleared at the end of the lesson. The second-level cache is the class bookshelf: everyone can grab a book there instead of going to the library. The query cache is a note saying "page 1 answers are books 3, 5, 7", which is wrong the moment any book changes.
+
+Tiny example: two separate requests both find Country "DE". With the second-level cache, only the first runs SQL. Hit and miss counters show how well it works.
+
+Where the picture stops working: Hibernate does not keep a wrong note; any change to the table throws away every cached query on it, which is why busy tables make the query cache useless.
+
+**Words to know**
+- **First-level cache**: the persistence context, one per session.
+- **Second-level (L2) cache**: a shared cache across sessions.
+- **Concurrency strategy**: read-only, read-write, nonstrict or transactional rules for updating cached data.
+- **Cache region**: a named area of the cache, often one per entity.
+- **Query cache**: caches the ids a query returned.
+- **Hit / miss**: found in the cache, or not.
+- **Invalidation**: clearing cached data when it changes.
+
 ## Two levels
 
 | | First-level | Second-level |

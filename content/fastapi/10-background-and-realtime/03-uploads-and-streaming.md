@@ -8,6 +8,24 @@ objectives:
   - Know when to bypass the API with presigned URLs
 ---
 
+## Explain it like I'm 10
+
+Uploading and downloading files needs care. Big files should not be loaded fully into memory, should be checked for size and type, and are often best sent straight to cloud storage.
+
+Think of moving a huge pile of sand. You do not lift it all at once; you carry it in buckets (streaming). You check it is sand, not rocks. For really big loads, you give the delivery truck the address of the storage yard so it drives there directly, rather than through your house.
+
+Tiny example: UploadFile gives you a file that spills to disk if large. You reject files over 10 MB and check the first bytes really look like a PNG. A presigned URL lets the browser upload a 2 GB video directly to storage. A CSV export of 1 million rows is streamed row by row with StreamingResponse.
+
+**Words to know**
+- **UploadFile**: FastAPI's object for uploaded files.
+- **Multipart**: the request format used for file uploads.
+- **python-multipart**: the package FastAPI needs to parse uploads.
+- **Size limit**: the largest file you accept.
+- **Content validation**: checking a file's real type, not just its name.
+- **Streaming**: sending or reading data in chunks.
+- **Presigned URL**: a temporary link allowing a direct upload to object storage.
+- **Object storage**: services like S3 that store files.
+
 ## `UploadFile` (static: needs python-multipart)
 
 ```python

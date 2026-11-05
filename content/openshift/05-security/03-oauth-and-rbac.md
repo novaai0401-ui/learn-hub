@@ -9,6 +9,23 @@ objectives:
   - Check permissions with oc auth can-i and who-can
 ---
 
+## Explain it like I'm 10
+
+OpenShift has a built-in login service (an OAuth server) that connects to your company's identity system, so people log in with their usual accounts. RBAC (role-based access control) then decides what each logged-in person may do.
+
+Think of a theme park. At the gate (OAuth server) you show an ID from any approved place, like your school card, and get a park wristband. Inside, signs on each ride say which wristband colours may enter (RBAC). Groups are like whole school classes given the same colour at once.
+
+Tiny example: the OAuth server is configured with an LDAP identity provider. Ana logs in with her company password and becomes user "ana". The group "shop-devs" has the "edit" role in project "shop", so Ana can create pods there but cannot change who has access, which needs "admin".
+
+Words to know:
+- **OAuth server**: OpenShift's built-in service issuing login tokens.
+- **Identity provider (IdP)**: where users are checked, like LDAP or GitHub.
+- **Mapping method**: how an outside identity links to an OpenShift user.
+- **kubeadmin**: the temporary first admin, to be removed after setup.
+- **Role / ClusterRole**: a set of permissions in one namespace / cluster-wide.
+- **RoleBinding**: gives a role to a user or group.
+- **view / edit / admin**: common built-in roles.
+
 ## The OAuth server
 
 OpenShift runs its own OAuth 2.0 server (`oauth-openshift` pods in `openshift-authentication`, managed by the

@@ -8,6 +8,21 @@ objectives:
   - Wrap third-party client-only libraries correctly
 ---
 
+## Explain it like I'm 10
+
+Patterns for mixing server and client components well. If a client file imports a server component, that component turns into client code (and breaks if it is async or server-only). Instead, a server component can pass another server component into a client one as children. Context providers must be client components. And where you fetch data affects speed: fetches that wait for each other in turn create a slow "waterfall".
+
+Think of a gift box. A client component can be the decorated box with a lid that opens. It cannot make the gift itself, but someone on the server can put a gift inside before shipping.
+
+Example: <Modal><ServerCart /></Modal> in a server page lets the client Modal open and close while ServerCart still renders on the server. And fetches of 100, 300 and 200 ms awaited one after another take 600 ms; started together with Promise.all, they take 300 ms.
+
+**Words to know**
+- **Composition**: building UI by putting components inside others.
+- **children slot**: passing server-rendered content into a client component.
+- **Provider**: a client component supplying context below it.
+- **Third-party component**: a library component that may need a "use client" wrapper.
+- **Waterfall**: requests that each wait for the previous one.
+
 ## Rule: a client module cannot import a Server Component
 
 If `Modal.tsx` is `"use client"` and imports `ServerCart`, then `ServerCart` becomes a client component

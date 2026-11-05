@@ -8,6 +8,22 @@ objectives:
   - Choose the right error detail type for validation, quota and retry hints
 ---
 
+## Explain it like I'm 10
+
+A status code alone says little. gRPC can attach structured error details, such as which fields were wrong or how long to wait before retrying. These travel in a special trailer as encoded bytes.
+
+Think of a returned school form. A plain "rejected" stamp is not much help. A sticky note listing "box 3: date is in the past; box 5: missing signature; please resubmit in 2 days" is far more useful.
+
+Tiny example: a CreateUser call fails with INVALID_ARGUMENT. Attached is a BadRequest detail listing field "email" with description "not a valid address", and a RetryInfo detail with retry_delay 2s. The whole google.rpc.Status is encoded and sent in grpc-status-details-bin. The client decodes it and shows each field error.
+
+Words to know:
+- **Rich error model**: errors with structured extra details.
+- **google.rpc.Status**: a message with code, message and a list of details.
+- **BadRequest**: a detail listing field violations.
+- **ErrorInfo**: a detail with a machine-readable reason and domain.
+- **RetryInfo**: a detail saying how long to wait before retrying.
+- **grpc-status-details-bin**: the binary trailer carrying the encoded Status.
+
 ## Two error models
 
 The **standard** model is a code plus a string message (`grpc-status`, `grpc-message`). The **richer** model

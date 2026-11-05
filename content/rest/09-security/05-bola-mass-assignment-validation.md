@@ -8,6 +8,22 @@ objectives:
   - Write authorization tests that would catch regressions
 ---
 
+## Explain it like I'm 10
+
+Two of the most common API security bugs are BOLA, where a user can reach another user's data just by changing an ID, and mass assignment, where a user sets fields they should never control. This lesson exploits both and then fixes them.
+
+Think of school lockers. If any key opens any locker as long as you know the number, that is BOLA. Mass assignment is like a form where you are only meant to change your nickname, but you add the line "head teacher: yes" and the office copies it straight in.
+
+Tiny example: Ana requests GET /invoices/43, which is Leo's invoice. The fix: look up invoices only where id = 43 and owner = Ana, and return 404 if not found. If a profile update accepts {"nickname":"A","is_admin":true}, the fix is an input schema that only allows nickname.
+
+Words to know:
+- **BOLA / IDOR**: Broken Object Level Authorization, or Insecure Direct Object Reference.
+- **Scoped query**: a database lookup limited to the current user's data.
+- **Mass assignment**: copying client fields straight onto a stored object.
+- **Input / output schema**: explicit lists of fields allowed in and sent out.
+- **404 vs 403**: hiding that something exists, versus saying "not allowed".
+- **Regression test**: a test that proves a fixed bug stays fixed.
+
 ## BOLA / IDOR
 
 Insecure Direct Object Reference: the API trusts the ID in the URL. Authentication passed, the route is

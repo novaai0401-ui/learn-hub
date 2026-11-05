@@ -8,6 +8,20 @@ objectives:
   - Keep runtime implementations consistent with the type-level ones
 ---
 
+## Explain it like I'm 10
+
+Puzzles that edit text at the type level: trim spaces, split on a character, join pieces, replace parts, and convert "helloWorld" into "hello-world". Each one is paired with the real runtime function so the type and the code match.
+
+Think of a word game where you can only peel one letter off the front at a time and decide what to do with it. Repeat until the word is done.
+
+Example: Trim<"  hi  "> is "hi". Split<"a,b", ","> is ["a", "b"]. KebabCase<"helloWorld"> is "hello-world".
+
+**Words to know**
+- **Template literal type**: a string type built with backticks and placeholders.
+- **infer**: captures a part of the string while matching.
+- **Recursion**: the type calling itself on the rest of the string.
+- **Kebab case**: words in lowercase joined by dashes.
+
 ## Trim, Split, Join
 
 ```typescript run

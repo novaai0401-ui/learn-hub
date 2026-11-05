@@ -8,6 +8,22 @@ objectives:
   - Solve top-N per group with a ranked subquery
 ---
 
+## Explain it like I'm 10
+
+A window function looks at a group of related rows but, unlike GROUP BY, keeps every row. You can put a rank or a total next to each row without squashing them.
+
+Think of a running race in each year group. Every child keeps their own result card, and you simply write "1st", "2nd", "3rd" on it, counted only among their own year. Nobody's card disappears.
+
+Tiny example: in Sales, Ann earns 90, Bob 90, Cy 70. row_number gives 1, 2, 3. rank gives 1, 1, 3 (it skips 2 after a tie). dense_rank gives 1, 1, 2. To get exactly two people per department, filter row_number up to 2 (with a tie-breaker); rank up to 2 could return more when people tie.
+
+**Words to know**
+- **Window function**: a calculation over related rows that keeps every row.
+- **OVER**: the clause that defines the window.
+- **PARTITION BY**: splits rows into groups for the window, like year groups.
+- **row_number**: numbers rows 1, 2, 3 with no ties.
+- **rank**: equal values share a rank, and the next rank is skipped.
+- **dense_rank**: equal values share a rank, with no gaps after.
+
 ## GROUP BY collapses; windows do not
 
 ```sql setup

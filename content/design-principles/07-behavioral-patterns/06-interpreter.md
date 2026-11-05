@@ -8,6 +8,24 @@ objectives:
   - Say when interpreter is the right tool and when a parser generator or plain data is better
 ---
 
+## Explain it like I'm 10
+
+Interpreter is a pattern for running a tiny language. You describe the language's rules as classes, turn a sentence into a tree, then evaluate the tree.
+
+**Picture it:** a teacher reading the sum "2 plus 3 times 4". First she splits it into pieces: 2, plus, 3, times, 4. Then she works out the structure: times goes first, so it is 2 plus (3 times 4). Then she solves the tree from the bottom: 12, then 14.
+
+**Tiny example:** a feature-flag rule "plan == 'pro' and seats > 5 or not beta". The tokenizer splits it into pieces, the parser builds a tree with "or" at the top (because "and" binds tighter), and the interpreter checks each user against it, answering true or false. The tree is built once and reused for every user.
+
+Adding a new operation (like "print nicely") means touching every class, which is where visitor helps; adding a new node type is easy here.
+
+**Words to know:**
+- **Grammar**: the rules of what sentences are valid.
+- **Tokenizer**: splits text into small pieces called tokens.
+- **Parser**: builds a tree from tokens following the grammar.
+- **AST**: abstract syntax tree, the tree form of a sentence.
+- **interpret(context)**: evaluating a node using given values.
+- **Expression problem**: the trade-off between adding new types and adding new operations.
+
 ## Intent and roles
 
 GoF intent: "Given a language, define a representation for its grammar along with an interpreter that

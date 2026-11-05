@@ -8,6 +8,28 @@ objectives:
   - Explain why MAE predicts the median and MSE the mean
 ---
 
+## Explain it like I'm 10
+
+A **loss function** is the scoring rule telling a model how bad its guesses are. Different rules care about different mistakes, so choosing one is choosing what "good" means.
+
+Story: five friends guess the sweets in a jar and you must call out one number. If the penalty is the miss squared (MSE), big misses hurt enormously and the best answer is the average. If the penalty is the plain size of the miss (MAE), the best answer is the middle value, the median. Huber mixes them: squared for small misses, plain for big ones.
+
+Tiny example: values 1, 2, 3, 4, 100. The average is 22, dragged up by the 100; the median is 3, unbothered.
+
+For categories the usual loss is cross-entropy, which punishes confident wrong answers; hinge loss stops caring once an answer is safely right.
+
+A loss is not the score you report. You train on a smooth loss because accuracy jumps in steps and gives no hint which way to improve.
+
+Words to know:
+
+- **MSE / RMSE**: mean squared error, and its square root in normal units.
+- **MAE / Huber**: mean absolute error, and the squared-then-absolute mix.
+- **Outlier**: an unusually far-off value.
+- **Logit**: the raw score before squashing into a probability.
+- **Cross-entropy**: minus the log of the probability given to the right answer.
+- **Metric**: what you report, like accuracy.
+- **Numerically stable**: computed to avoid overflow or log of zero.
+
 ## Regression losses
 
 | Loss | Formula (per example, r = ŷ - y) | Gradient wrt ŷ | Optimal constant | Robust to outliers |

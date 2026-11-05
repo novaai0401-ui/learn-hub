@@ -8,6 +8,23 @@ objectives:
   - Page with LIMIT/OFFSET and know why keyset pagination beats OFFSET
 ---
 
+## Explain it like I'm 10
+
+SELECT is how you ask the database a question. WHERE picks which rows you want, ORDER BY sorts them, and LIMIT says how many to show. Postgres does these steps in a fixed order, which explains many surprises.
+
+Think of a class sorting picture cards. First you grab the right box, then remove cards that do not fit ("only animals"), then line them up from smallest to biggest, and finally take the first three. You cannot take "the first three" before you have sorted.
+
+Tiny example: from 6 employees, ask for people outside Engineering, highest pay first, top 2. You get Margaret (110,000) and Barbara (82,000).
+
+**Words to know**
+- **Query**: a question written in SQL.
+- **SELECT**: chooses which columns to show.
+- **WHERE**: keeps only rows that pass a test.
+- **ORDER BY**: sorts the result; without it, order is not promised.
+- **LIMIT / OFFSET**: show only some rows, after skipping some.
+- **Logical evaluation order**: the order Postgres conceptually runs the clauses, which is not the order you write them.
+- **Keyset pagination**: getting the next page by saying "after the last one I saw" instead of skipping rows, which stays fast on big tables.
+
 ## Logical evaluation order
 
 A `SELECT` is written `SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY ... LIMIT`,

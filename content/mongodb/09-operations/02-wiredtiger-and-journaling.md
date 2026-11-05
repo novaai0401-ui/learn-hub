@@ -9,6 +9,24 @@ objectives:
   - Compare WiredTiger with MMAPv1
 ---
 
+## Explain it like I'm 10
+
+WiredTiger is the part of MongoDB that actually stores data on disk and in memory. Understanding it explains speed, memory use and what happens in a crash.
+
+**Picture it:** a busy kitchen. Popular ingredients sit on the counter (cache); the rest are in the cellar (disk). When the counter gets too full, someone carries things back (eviction), and if it overflows the cooks themselves must stop and help, which slows orders. Every order is jotted on a notepad first (journal), and every minute the counter is tidied into the cellar (checkpoint). After a power cut, the notepad says what to redo.
+
+**Tiny example:** a server with 17 GB of RAM gets a cache of 8 GB, half of RAM minus 1 GB, leaving room for the operating system's own file cache.
+
+**Words to know:**
+- **Storage engine**: the layer that reads and writes data files.
+- **MVCC**: readers see a snapshot while writers make new versions.
+- **Document-level concurrency**: two writers clash only on the same document.
+- **Eviction**: moving data out of the cache.
+- **Checkpoint**: a consistent save of data to disk, about every 60 seconds.
+- **Journal**: a write-ahead log replayed after a crash.
+- **Tickets**: limits on concurrent operations inside the engine.
+- **MMAPv1**: the old engine, removed in 4.2.
+
 ## What WiredTiger is
 
 WiredTiger has been the default storage engine since 3.2 and the only general-purpose one since

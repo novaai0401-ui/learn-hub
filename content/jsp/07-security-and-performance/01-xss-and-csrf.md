@@ -8,6 +8,22 @@ objectives:
   - Implement and validate a CSRF synchronizer token
 ---
 
+## Explain it like I'm 10
+
+Two common attacks hit web pages. In XSS, a bad person sneaks code into text that your page prints, and that code then runs in other visitors' browsers. In CSRF, a bad website tricks your browser into sending a request to a site where you are already logged in. The fixes are to encode output safely and to require a secret token on forms.
+
+Think of a class notice board. XSS is someone pinning a note that says "everyone give me your lunch money" written to look like it came from the teacher. CSRF is someone forging a permission slip in your name. The fixes: write notes so they can only be read, never obeyed, and require a secret stamp only the real office has.
+
+Tiny example: a comment says <script>alert(1)</script>. Encoded, it shows as harmless text. A transfer form must carry token 8f3a; a fake form from another site does not know it, so the server refuses. Inside JavaScript, quotes and other characters need their own kind of encoding.
+
+Words to know:
+- **XSS**: cross-site scripting, injecting script into a page other users view.
+- **Output encoding**: changing special characters so they display as text, with the right method for HTML, attributes, JavaScript or URLs.
+- **c:out**: a JSTL tag that HTML-escapes what it prints.
+- **CSRF**: cross-site request forgery, making a logged-in browser send an unwanted request.
+- **Synchronizer token**: a random secret stored in the session and put in each form, checked on submit.
+
+
 ## XSS: EL does not escape
 
 ```jsp

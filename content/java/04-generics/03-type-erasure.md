@@ -8,6 +8,25 @@ objectives:
   - Use a Class<T> type token to recover runtime type information
 ---
 
+## Explain it like I'm 10
+
+Java checks generic labels while it compiles your code, and then throws the labels away. When the program runs, a list of Strings and a list of Integers look exactly the same. This throwing-away is called type erasure.
+
+Think of a teacher checking that every student has the right name tag before boarding the bus. Once everyone is checked and seated, the tags are collected. So anything that needs the tag during the ride, like "make me a new student of this tag's kind", cannot work.
+
+That is why, inside generic code, you cannot say "make a new T" or "is this thing a T?". The fix is to carry the tag yourself: pass in a class object, like String.class, or a little factory that knows how to make one.
+
+Example: a bag told "String.class" can sort the mixed pile "a", 1, "b", 2.0 and keep only "a" and "b", because it still holds the real tag.
+
+Where the picture stops working: some label information is kept on the class's own written plans, which tools like reflection can read; only the labels on individual objects are gone.
+
+Words to know:
+- **Type erasure**: removing generic type information after compiling.
+- **Type token**: a Class object passed in to remember a type at runtime.
+- **Bridge method**: a hidden method Java adds so overriding still works after erasure.
+- **Reified**: keeps its real type at runtime, as arrays do.
+- **Runtime**: while the program is actually running.
+
 ## What erasure does
 
 Generics are a **compile-time** feature. After checking, `javac` replaces each type parameter with

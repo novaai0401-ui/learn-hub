@@ -8,6 +8,23 @@ objectives:
   - Estimate disk and network capacity for a cluster
 ---
 
+## Explain it like I'm 10
+
+Sizing means choosing how many partitions a topic needs and how many brokers the cluster needs, using simple maths about how much data flows in and how fast it can be processed.
+
+Think of opening checkout lanes for a busy day. If each cashier can serve 10 customers a minute and you expect 60 a minute, you need at least 6 lanes, maybe 8 for safety. But too many lanes costs money: each needs staff, lights and supervision.
+
+Tiny example: you need 100 MB per second. One partition's consumer can handle 10 MB per second, so you need at least 10 partitions, and up to 10 consumers can share them. With replication factor 3, the cluster writes 300 MB per second in total; if each broker safely handles 100 MB per second, you need at least 3 brokers, plus headroom.
+
+Where the picture stops working: unlike lanes, partition counts are hard to change later without disturbing per-key order, so plan ahead.
+
+Words to know:
+- **Partition count**: how many partitions a topic has.
+- **Throughput**: data per second.
+- **Consumer parallelism**: how many consumers can work at once (at most one per partition in a group).
+- **Headroom**: spare capacity for spikes and failures.
+- **Too many partitions**: more files, memory, and slower leader elections.
+
 ## Partition count formula
 
 ```text

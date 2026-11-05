@@ -8,6 +8,24 @@ objectives:
   - Write a secure, cache-friendly Dockerfile for a FastAPI service
 ---
 
+## Explain it like I'm 10
+
+In production, a server program runs your FastAPI app, often several copies at once to use all CPU cores. It usually sits behind a proxy, shuts down gracefully, and is packed into a Docker image.
+
+Think of a busy café. Uvicorn is one barista. Running 4 workers is 4 baristas on 4 machines. A manager (Gunicorn) can watch the baristas and replace one who faints. The front door (proxy) greets customers and tells the baristas their real names.
+
+Tiny example: on a 4-core VM, run 4 Uvicorn workers (about one per core). On Kubernetes, run one Uvicorn process per container and add pods instead. Behind a proxy at /api, set root_path so docs links are correct, and trust proxy headers so the real client IP is seen. On shutdown, workers finish requests in progress within a timeout. A multi-stage Dockerfile builds dependencies in one stage and copies only what is needed into a small final image.
+
+**Words to know**
+- **Uvicorn**: an ASGI server.
+- **Gunicorn**: a process manager that can run Uvicorn workers.
+- **fastapi run**: FastAPI's command that runs Uvicorn for production.
+- **Worker**: one server process.
+- **Proxy headers**: headers like X-Forwarded-For carrying the real client info.
+- **root_path**: tells the app it is served under a path prefix.
+- **Graceful shutdown**: finishing in-flight work before exit.
+- **Multi-stage Dockerfile**: builds in one stage and ships a smaller final stage.
+
 ## Process models
 
 ```bash

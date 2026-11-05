@@ -8,6 +8,23 @@ objectives:
   - Describe session fixation and the fix (rotate the id on login)
 ---
 
+## Explain it like I'm 10
+
+Websites forget you between clicks: every request arrives like a stranger. To remember who you are (your cart, your login), the server gives your browser a small ticket, and the browser shows it on every later visit. That ticket is a cookie, and the memory kept on the server for it is a session.
+
+Think of a cloakroom. You hand over your coat and get ticket number 42. The coat stays in the back room; you only carry the ticket. Each time you come back you show 42, and they know which coat is yours. If you lose the ticket, or keep it too long after closing, the coat is gone.
+
+Tiny example: on your first visit the server makes session 42 and says "remember JSESSIONID=42". You add 2 apples to your cart; the server stores that under 42. Next click, your browser sends 42 and the cart still has 2 apples.
+
+Words to know:
+- **Cookie**: a small name and value the browser stores and sends back to the same site.
+- **Session**: data the server keeps for one visitor, found using an id.
+- **JSESSIONID**: the usual name of the cookie that holds the session id in Java apps.
+- **URL rewriting**: putting the session id into links when cookies are switched off.
+- **Timeout / invalidate**: a session ending by being idle too long, or being ended on purpose.
+- **Session fixation**: an attack where someone plants a known id on you before you log in.
+
+
 ## Cookies
 
 HTTP is stateless; a **cookie** is a name/value pair the server asks the browser to store

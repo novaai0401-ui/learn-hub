@@ -7,6 +7,21 @@ objectives:
   - See duplication turn into a table
 ---
 
+## Explain it like I'm 10
+
+A kata is a small practice exercise repeated to build skill. Here you use TDD to build a function that turns normal numbers into Roman numerals, one tiny test at a time, until the code becomes a neat table-driven solution.
+
+It is like learning a karate move by doing the same sequence again and again until it is smooth. Each step is small and checked.
+
+Tiny example: 1 is I, 2 is II, 3 is III, 4 is IV, 5 is V, 9 is IX, 10 is X. Start with "1 gives I". Then "2 gives II" pushes you to repeat I. Later "4 gives IV" shows that some pairs act as their own symbol. In the end a table of values from 1,000 down to 1, with their symbols, does the whole job.
+
+Words to know:
+- Kata: a short exercise practised many times.
+- Roman numerals: the number system using I, V, X, L, C, D and M.
+- Cycle: one round of red, green and refactor.
+- Data-driven: logic driven by a table of values instead of many if statements.
+- Inverse: the reverse function, here Roman numerals back to numbers.
+
 ## The test list
 
 1 → I, 2 → II, 3 → III, 4 → IV, 5 → V, 9 → IX, 10 → X, 40, 90, 400, 900, 3999.

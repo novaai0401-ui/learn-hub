@@ -8,6 +8,26 @@ objectives:
   - Route between document RAG and SQL and evaluate SQL by execution results
 ---
 
+## Explain it like I'm 10
+
+Some questions need counting or adding up across a whole table, like "How many open invoices are over 100 dollars?". Finding 5 similar text pieces cannot answer that, because the answer depends on every row. So we let an AI write a database query instead and answer from the result.
+
+Think of a class register. If you ask "how many children were absent on Monday?", reading three random pages of the register gives a wrong count. You need to go through the whole list, which is exactly what a database query does in an instant.
+
+Tiny example: the AI writes "SELECT COUNT(*) FROM invoices WHERE status = 'open' AND amount > 100". On the lesson's small table the database returns 3, and the answer says "3 open invoices", showing the query so people can check it.
+
+Safety matters: the AI's query runs on real data, so it must only be allowed to read, never change or delete, and it gets a time limit.
+
+Words to know:
+- **SQL**: the standard language for asking questions of a database.
+- **Text-to-SQL**: turning a plain-language question into SQL.
+- **Schema**: the description of the tables and their columns.
+- **Aggregation**: counting, summing or averaging across many rows.
+- **Read-only role**: database access that can look but not change anything.
+- **Router**: the step that decides whether to search documents or run SQL.
+- **Execution accuracy**: grading SQL by whether it returns the right rows, not whether it looks the same.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

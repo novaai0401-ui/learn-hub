@@ -8,6 +8,21 @@ objectives:
   - Know which startup files run for login, interactive and non-interactive shells
 ---
 
+## Explain it like I'm 10
+
+When you type a command, three different helpers work together. One shows letters on the screen, one understands what you asked for, and one actually does the work inside the computer. Knowing which is which stops a lot of confusion later.
+
+Picture a restaurant. The menu and table are the terminal: they let you write your order and see what comes back. The waiter is the shell: they read your order, tidy it up, and carry it to the kitchen. The kitchen is the kernel: only the kitchen can really cook. The waiter never cooks, and the table never takes orders.
+
+Tiny example: you type "list my files". The terminal turns your key presses into letters, the shell works out which program means "list", and the kernel starts that program and reads the folder.
+
+Words to know:
+- **Terminal**: the window that shows text and sends your key presses along.
+- **Shell**: a program that reads your command line and asks for programs to be run.
+- **Kernel**: the core of the operating system that runs programs and owns files.
+- **Process**: one running copy of a program.
+- **Login / interactive shell**: a shell started when you sign in, or one that is talking to a person; each reads different startup files.
+
 ## Three layers, three jobs
 
 When you type `ls -l` and press Enter, three different programs are involved:

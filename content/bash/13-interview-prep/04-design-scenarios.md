@@ -8,6 +8,22 @@ objectives:
   - Know when to recommend a different tool
 ---
 
+## Explain it like I'm 10
+
+Senior interviews often ask open questions like "how would you clean up logs on 300 servers?" There is no single right script. The interviewer wants to hear your plan, the risks you see, and when you would choose a tool other than bash.
+
+Think of planning a class trip. A good plan covers the route, what happens if it rains, who checks the headcount, and when to cancel. A great planner also says "for a trip this big we should hire a bus company", which is like saying "this job needs a real language or a proper tool".
+
+Tiny example: "The disk fills with logs." A good answer: rotate and compress old logs, delete ones older than 14 days, never delete files still being written, run it on a schedule, and alert if the disk stays full.
+
+Words to know:
+- **Scenario question**: an open-ended "how would you" problem.
+- **Trade-off**: gaining one benefit by giving up another.
+- **Fleet**: a large group of servers.
+- **Monorepo**: one code repository holding many projects.
+- **CI entrypoint**: the main script a CI system runs.
+- **Safe bulk operation**: changing many things in a way that can be checked and undone.
+
 ## How to answer
 
 1. **Clarify**: inputs, scale, how often, who runs it, what "done" means, what must never happen.

@@ -8,6 +8,23 @@ objectives:
   - Explain why scheduled jobs need distributed locking in a cluster
 ---
 
+## Explain it like I'm 10
+
+Spring can run a method on a timer: every few seconds, or at set times like 2 a.m. every night. You need to know how it behaves when a run is slow and when your app runs on many machines.
+
+Think of watering plants. fixedRate means "water every 10 minutes, measured from when you last started", so a slow watering eats into the gap. fixedDelay means "wait 10 minutes after you finish". A cron rule is "every weekday at 8 o'clock". If three gardeners all follow the same rule, the plants get watered three times unless they agree who does it.
+
+Tiny example: a task takes 4 seconds. With fixedDelay 5 seconds, runs start at 0, 9, 18. With fixedRate 5 seconds, they start at 0, 5, 10. By default all scheduled tasks share one thread, so a slow task delays others.
+
+**Words to know**
+- **@Scheduled**: marks a method to run on a timer.
+- **@EnableScheduling**: turns on scheduling.
+- **fixedRate**: start runs at a regular interval.
+- **fixedDelay**: wait a set time after the previous run ends.
+- **Cron expression**: a pattern of fields describing times, like "0 0 2 * * *".
+- **Thread**: a line of work a program runs.
+- **Distributed lock (ShedLock)**: makes only one instance run the job.
+
 ## The annotations
 
 ```java

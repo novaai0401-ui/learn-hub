@@ -8,6 +8,25 @@ objectives:
   - Implement sinusoidal positional encodings and explain learned ones
 ---
 
+## Explain it like I'm 10
+
+A model cannot do maths on the word "cat", so each token is swapped for a list of numbers called an embedding. Think of it as a secret code card for every token, kept in one big box of cards. Similar words end up with similar cards after training.
+
+There is a second problem. The attention part of the model looks at all the tokens like a pile of cards on a table, with no idea which came first. "Dog bites man" and "man bites dog" would look the same. So we also hand each token a note saying where it sits.
+
+- **Sinusoidal positions**: the note is made from waves, like a set of clocks ticking at different speeds. Reading all the clock hands together tells you the position, and it works for any position.
+- **Learned positions**: the model just learns one card per seat number, seat 1 to seat 1024. Simple, but there is no card for seat 1025.
+
+Tiny example: token "cat" in seat 3 gets "cat card + seat-3 note" added together.
+
+Words to know:
+- **Embedding**: the list of numbers standing for one token.
+- **Embedding table**: the big grid holding one embedding per token in the vocabulary.
+- **Weight tying**: reusing the same table to turn the model's final numbers back into token scores.
+- **Permutation-invariant/equivariant**: shuffling the inputs just shuffles the outputs, so order is invisible.
+- **Positional encoding**: extra numbers that tell the model each token's position.
+- **Extrapolate**: work on lengths longer than anything seen in training.
+
 ## The embedding table
 
 An embedding is a learned V x d matrix `wte`; token id i selects row i. It is mathematically `onehot(i) @ wte`,

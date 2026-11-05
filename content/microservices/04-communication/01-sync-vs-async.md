@@ -8,6 +8,23 @@ objectives:
   - Simulate queue buffering
 ---
 
+## Explain it like I'm 10
+
+Services can talk synchronously, where the caller waits for an answer, or asynchronously, where it sends a message and carries on. Each has different trade-offs for speed, coupling and reliability.
+
+Think of a phone call versus a letter. On the phone you wait for a reply right now, and if your friend is out, the call fails. A letter goes in the post box; your friend reads it when they can. A queue is like a post box that holds letters until someone collects them, so a sudden pile of letters does not overwhelm anyone.
+
+Tiny example: 1,000 orders arrive in one second, but the email service handles only 100 per second. With a direct call, 900 fail. With a queue, all 1,000 wait in line and are sent over ten seconds. Delivery guarantees say whether a message may be lost or may arrive twice. True exactly-once delivery is rare, so the usual fix is to accept duplicates and make the handler ignore repeats.
+
+Words to know:
+- **Synchronous**: the caller waits for a response.
+- **Asynchronous**: the caller does not wait.
+- **Queue**: a buffer holding messages until consumed.
+- **Log (event stream)**: an ordered, replayable record of messages, like Kafka.
+- **Producer / consumer**: who sends messages, and who reads them.
+- **At-most-once / at-least-once**: may lose messages, or may deliver duplicates.
+- **Effectively once**: at-least-once delivery plus idempotent handling.
+
 ## Options
 
 | Style | Examples | Use | Cost |

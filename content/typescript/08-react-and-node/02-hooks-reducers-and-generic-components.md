@@ -8,6 +8,22 @@ objectives:
   - Build generic components whose callbacks infer item types
 ---
 
+## Explain it like I'm 10
+
+React hooks hold state and other values inside components, and they can be typed. useState knows the type of its value, useRef knows what it points to, useReducer uses a list of allowed actions, and context can be wrapped so using it outside its provider fails loudly. Components themselves can be generic.
+
+Think of a TV remote. useReducer is a remote with only certain buttons: each button (action) is a named instruction, and the TV (reducer) knows exactly what to do for each.
+
+Example: actions are { type: "add", text: string }, { type: "remove", index: number } or { type: "setFilter", filter }. The reducer's "add" case can read text; the "remove" case can read index but not text. A generic List<T> knows each item is T.
+
+**Words to know**
+- **Hook**: a React function like useState that adds state or behaviour.
+- **useRef**: holds a mutable value or a DOM element reference.
+- **Reducer**: a function (state, action) that returns the new state.
+- **Action union**: a discriminated union of allowed actions.
+- **Context**: shared data available to nested components.
+- **Generic component**: a component with a type parameter.
+
 ## `useState` and `useRef` (static)
 
 ```tsx

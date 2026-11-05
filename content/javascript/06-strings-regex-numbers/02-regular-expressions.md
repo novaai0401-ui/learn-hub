@@ -8,6 +8,24 @@ objectives:
   - Avoid the stateful /g lastIndex bug and catastrophic backtracking
 ---
 
+## Explain it like I'm 10
+
+A regular expression is a tiny pattern language for finding and changing text. Instead of searching for one exact word, you describe a shape, like "three digits then a dash", and JavaScript finds every piece of text with that shape.
+
+Think of a cookie cutter for words. You press it over a long sentence and it picks out every part that fits the shape.
+
+Example: the pattern for "one or more digits" finds 12 and 7 in "I have 12 cats and 7 dogs". You can name pieces of a match (year, month) and replace each match using a little function.
+
+Where the picture stops working: a regex with the g flag remembers where it last stopped, so reusing it can skip matches, which cutters never do.
+
+**Words to know**
+- **Pattern**: the description of the text shape to match.
+- **Flag**: a switch on the pattern, like g (find all), i (ignore case), u (Unicode).
+- **Character class / quantifier / anchor**: which characters, how many, and where (start or end).
+- **Named group**: a labelled part of a match you can read by name.
+- **Lookaround**: a check that what comes before or after matches, without including it.
+- **lastIndex**: the position a global regex remembers between searches.
+
 ## Flags that matter
 
 | Flag | Meaning |

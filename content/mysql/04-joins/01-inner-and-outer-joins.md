@@ -8,6 +8,22 @@ objectives:
   - Predict join cardinality and avoid accidental row multiplication
 ---
 
+## Explain it like I'm 10
+
+A join combines rows from two tables that are related, like pupils and their classes. An inner join keeps only pairs that match. A left join keeps every row from the first table, filling in blanks when there is no match. Where you put a filter matters, and joining can multiply rows. A table can also be joined to itself.
+
+Think of matching pupils to lockers. Inner join: list only pupils who have a locker. Left join: list every pupil, writing "none" if they have no locker.
+
+Example: pupils Ana (class 1), Leo (no class). Inner join with classes returns only Ana. Left join returns Ana with class 1 and Leo with NULL. A self join on employees finds each person's manager.
+
+**Words to know**
+- **JOIN**: combining rows from tables on a condition.
+- **INNER JOIN**: only matching rows.
+- **LEFT (OUTER) JOIN**: all left rows plus matches, NULL if none.
+- **ON vs WHERE**: in an outer join, ON filters before keeping unmatched rows; WHERE filters after.
+- **Cardinality**: how many rows match; one-to-many joins multiply rows.
+- **Self join**: joining a table to itself.
+
 ## The model
 
 A join pairs rows from two tables that satisfy the `ON` condition. **INNER JOIN** keeps only

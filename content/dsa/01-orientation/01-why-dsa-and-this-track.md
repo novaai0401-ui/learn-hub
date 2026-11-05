@@ -8,6 +8,22 @@ objectives:
   - Run and check JavaScript cells in the browser
 ---
 
+## Explain it like I'm 10
+
+Data structures are ways of arranging information so certain jobs are quick. Algorithms are step-by-step recipes for solving a problem. Coding interviews test both, and also how clearly you explain your choices.
+
+**Picture it:** a toy room. If toys are in one big heap, finding the red car takes ages. If they are in labelled boxes, it is quick. Choosing the boxes is the data structure; your plan for searching is the algorithm. Most puzzles you will meet are variations of about twenty common plans, so learning those plans is the shortcut.
+
+**Tiny example:** finding the biggest gap between any two of the 5 numbers [3, 9, 1, 7, 5]. Comparing every pair takes 10 checks. Noticing that the biggest gap is just the largest minus the smallest (9 minus 1 is 8) needs only one pass over the 5 numbers.
+
+**Words to know:**
+- **Data structure**: a way to store data, like a list, map or tree.
+- **Algorithm**: a precise set of steps to solve a problem.
+- **Time complexity**: how the number of steps grows as input grows.
+- **Space complexity**: how much extra memory grows as input grows.
+- **Brute force**: the simplest correct method, usually slow.
+- **Pattern**: a reusable problem-solving approach, like "two pointers".
+
 ## What this track is
 
 Data structures are ways to lay out data so that specific operations are cheap. Algorithms are step-by-step procedures whose cost you can predict. Coding rounds test both at once. You get a problem, you choose a representation, and you defend its **time and space complexity**.

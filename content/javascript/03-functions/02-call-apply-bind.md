@@ -8,6 +8,21 @@ objectives:
   - Implement bind from scratch, including the new case
 ---
 
+## Explain it like I'm 10
+
+Normally the value of this is decided by how a function is called. Three built-in tools let you decide it yourself. Two of them run the function right now with your chosen this; the third makes a new copy of the function where this is locked in for good, and can pre-fill some arguments too.
+
+Picture a talking toy that says "Hi, I'm ___". With call and apply you press the button while telling it a name to say. With bind you glue a name tag on permanently, so every later press says the same name.
+
+Example: greet says "Hi, " plus this.name. greet.call(sam) says "Hi, Sam". const hiAva = greet.bind(ava) makes a new function; calling hiAva() always says "Hi, Ava".
+
+**Words to know**
+- **call**: runs a function now with a chosen this and arguments listed one by one.
+- **apply**: same as call, but takes the arguments as one list.
+- **bind**: returns a new function with this (and maybe some arguments) fixed.
+- **Partial application**: pre-filling some of a function's arguments to get a simpler function.
+- **Method borrowing**: using one object's method on another object.
+
 ## The three
 
 | | Calls now? | Arguments | Returns |

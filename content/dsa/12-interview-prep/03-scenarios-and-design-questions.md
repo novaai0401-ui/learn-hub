@@ -8,6 +8,22 @@ objectives:
   - Design composite data structures with O(1) or O(log n) operations
 ---
 
+## Explain it like I'm 10
+
+Some interview questions are not puzzles but real situations: fix this broken solution, or pick the right data structure for a feature like a leaderboard or autocomplete.
+
+**Picture it:** a toolbox challenge. "We need to hang a picture, tighten a bolt, and cut a plank. Which tools?" Each feature has a natural tool: a rate limiter wants a token bucket, undo wants a stack, a leaderboard wants a sorted structure or heap, autocomplete wants a trie.
+
+**Tiny example:** insert, delete and get-random in O(1). Keep an array for random picks and a map from value to index. To delete, swap the item with the last one, update its index in the map, then remove the end. Deleting 2 from [1, 2, 3]: swap with 3 to get [1, 3, 2], pop to [1, 3].
+
+**Words to know:**
+- **Debugging scenario**: finding why a given solution is wrong.
+- **Token bucket**: a rate limiter that refills tokens over time.
+- **Leaderboard**: a ranked list of scores.
+- **Autocomplete**: suggestions by prefix.
+- **getRandom in O(1)**: uniform random pick in constant time.
+- **Data-structure design**: combining structures to meet several cost targets.
+
 ## Debugging scenarios
 
 **Scenario 1.** "My BFS solution times out on 10⁵ nodes." Likely causes: `queue.shift()` (O(n) per dequeue), marking visited on dequeue (duplicate enqueues), or `includes` on an array used as the visited set. Fix: a head index, mark on enqueue, use a `Set` or a boolean array.

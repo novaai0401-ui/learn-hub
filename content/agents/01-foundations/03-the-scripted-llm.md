@@ -8,6 +8,21 @@ objectives:
   - Know exactly where the simulation simplifies reality
 ---
 
+## Explain it like I'm 10
+
+Real AI models live on big servers and cost money, so they cannot run inside this lesson page. Instead the lessons use a pretend model that gives answers from a script, shaped exactly like a real model's answers. That way every example runs the same way every time.
+
+It is like practising a school play with a friend who reads the other character's lines from the script. The lines are fixed, but you still practise your own part for real. Where the picture stops working: a scripted friend never surprises you, so it cannot test how your code copes with a real model's odd or wrong answers.
+
+Tiny example: the script says "first reply: call the add tool with 2 and 3; second reply: say the answer is 5". Your loop code runs the tool and passes the 5 back, just as it would with a real model.
+
+Words to know:
+- Fake model: a stand-in that returns prepared replies instead of thinking.
+- Script: the fixed list of replies the fake model gives in order.
+- Policy: a small function that picks the fake reply by looking at the conversation so far.
+- Harness: your code around the model that runs tools and keeps the conversation.
+- SDK: a ready-made library for calling a real model service.
+
 ## Why a fake model
 
 Cells run in Pyodide (Python in the browser) with no network. A real LLM is also nondeterministic,

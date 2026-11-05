@@ -8,6 +8,21 @@ objectives:
   - Explain progressive delivery as the combination of these principles
 ---
 
+## Explain it like I'm 10
+
+Three habits make deploying safer: ship small changes often, make the path a machine instead of a manual checklist, and prefer changes you can undo. This lesson shows why each one lowers risk.
+
+Think of carrying eggs up stairs. Carrying 2 at a time, if you trip you lose 2 and immediately know why. Carrying 60 in one tray, a trip is a disaster and you cannot tell which step made you slip. Some doors close behind you (one-way doors, like deleting data) and some swing both ways (two-way doors, like a flag you can turn off).
+
+Tiny example: team A ships 1 big release a month with 50 changes; when it breaks, they must search 50 changes. Team B ships 10 times a day with 1 or 2 changes each; when one breaks, the culprit is obvious and rolling back is tiny.
+
+Words to know:
+- **Batch size**: how many changes go out together.
+- **Automation**: machines doing the deploy steps the same way every time.
+- **Reversibility**: how easily a change can be undone.
+- **One-way / two-way door**: a decision hard to undo / easy to undo.
+- **Progressive delivery**: releasing to a growing share of users with checks between steps.
+
 ## Small batches
 
 Suppose each change independently has probability `p` of being bad. A batch of `n` fails with `1 - (1 - p)^n`. Worse, once it fails you must find the culprit, which costs about `log2(n)` steps by bisection, and every author has lost context.

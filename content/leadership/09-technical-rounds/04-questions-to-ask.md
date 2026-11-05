@@ -8,6 +8,21 @@ objectives:
   - Avoid questions that signal low preparation or the wrong priorities
 ---
 
+## Explain it like I'm 10
+
+At the end of most interviews you are asked, "Do you have any questions for me?" This is your chance to learn whether you want the job and to leave a thoughtful last impression.
+
+**Picture it:** visiting a new school before choosing it. You would ask a teacher different things than a pupil: the teacher about lessons and support, the pupil about what lunchtimes are really like. Asking "what happened the last time a big project went badly?" tells you more than "is it a nice school?"
+
+**Tiny example:** to a hiring manager: "What would success look like for this role after six months?" To an engineer: "When did the team last ship something late, and what happened?" To a skip-level leader: "What is the biggest bet for the front-end next year?"
+
+**Words to know:**
+- **Hiring manager**: the person you would report to.
+- **Skip-level**: your manager's manager.
+- **Peer interviewer**: an engineer you would work alongside.
+- **Revealing question**: one that uncovers how things really work, not the brochure version.
+- **Final impression**: what the interviewer remembers as you leave.
+
 ## Why it matters
 
 The "any questions for me?" slot is scored more than candidates think. Good questions show you are evaluating them as seriously as they are evaluating you, which is what a senior hire does. They also give you the information to decide. Tech Interview Handbook keeps a long list of questions to ask; pick a few that matter to you.

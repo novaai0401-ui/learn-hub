@@ -8,6 +8,23 @@ objectives:
   - Prescribe fixes for each root cause, in client, server and LB configuration
 ---
 
+## Explain it like I'm 10
+
+This lesson walks through debugging a classic production problem: gRPC calls that fail now and then with UNAVAILABLE or DEADLINE_EXCEEDED, but only behind a load balancer. It shows a step-by-step way to find the cause and fix it.
+
+Think of a phone line that sometimes goes dead. You first note when it happens: only after long silences? Only during building work? Then you check the usual suspects: a switchboard that hangs up quiet lines, workers swapping cables, an old exchange that cannot handle the new phones. Then you prove it, and fix it at several levels.
+
+Tiny example: errors happen after 6 minutes of no traffic. The load balancer's idle timeout is 350 seconds and silently drops the connection. The next call fails with UNAVAILABLE. Fix: a keepalive ping every 60 seconds, so the connection never looks idle, plus a retry for UNAVAILABLE.
+
+Words to know:
+- **Intermittent failure**: a fault that appears only sometimes.
+- **Idle timeout**: a balancer closing connections with no traffic.
+- **Keepalive**: pings that keep a connection active.
+- **GOAWAY during deploys**: servers closing connections while being replaced.
+- **HTTP/1.1 hop**: a proxy in the path that does not speak HTTP/2.
+- **Stream limit**: a cap on concurrent calls per connection.
+- **REFUSED_STREAM**: the server refusing a new call, often because the stream limit was hit; safe to retry.
+
 ## The prompt
 
 "Our Go and Python services call `orders` through an AWS NLB (or a cloud L7 LB, or an ingress). Around 0.5% of

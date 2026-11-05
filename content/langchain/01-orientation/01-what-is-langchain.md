@@ -8,6 +8,22 @@ objectives:
   - Explain the relationship between create_agent and LangGraph
 ---
 
+## Explain it like I'm 10
+
+LangChain is a toolbox for building apps that talk to an AI language model. On its own, a model just turns words into more words. Real apps also need to look things up, call tools, remember the chat and switch between AI companies. LangChain gives you standard pieces for all of that so you do not rebuild them every time.
+
+Picture a big LEGO set. The AI model is one special brick. LangChain is the box of standard connectors and baseplates, sorted into bags: one bag of basic shapes everyone uses, one bag of extras made by the community, and little bags made by each brand of special brick.
+
+Tiny example: Mia wants a homework helper that answers from her school notes. With LangChain she snaps together "find the right note", "ask the model" and "tidy the answer" instead of writing each joint by hand.
+
+Words to know:
+- **Language model (LLM)**: a program that reads text and writes the text most likely to come next.
+- **Package**: a bundle of code you install by name, like one bag in the LEGO box.
+- **langchain-core**: the small base package with the shared building rules.
+- **Partner package**: a package from one AI company, such as langchain-openai.
+- **Agent**: a model that decides, step by step, which tools to use.
+- **LangGraph**: a sister library that runs step-by-step loops; LangChain's agents are built on it.
+
 ## The one-sentence answer
 
 LangChain is a **standard interface over LLM providers and the pieces around them** (messages, prompts,

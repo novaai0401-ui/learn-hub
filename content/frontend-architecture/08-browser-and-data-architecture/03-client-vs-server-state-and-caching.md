@@ -9,6 +9,25 @@ objectives:
   - Argue when Redux Toolkit (and RTK Query) is still the right choice
 ---
 
+## Explain it like I'm 10
+
+Front-end data comes in two kinds. Server state is a copy of data that really lives on a server, so it can go out of date. Client state lives only in the browser, like whether a menu is open. They need different tools.
+
+**Picture it:** a school noticeboard. The timetable is printed by the office (server state); your copy might be old, so you check now and then. The doodle on your own notebook (client state) is yours alone. A query cache is a smart notebook that remembers the timetable, knows how old the copy is, and fetches a new one when it gets stale.
+
+**Tiny example:** `staleTime` of 30 seconds: data younger than that is used without asking. Three components asking at once share one request. When you click "like", the count goes up instantly (optimistic), and rolls back if the server says no.
+
+**Words to know:**
+- **Server state**: cached data owned by a server.
+- **Client state**: data only the UI owns.
+- **Query cache**: a store for server data keyed by query.
+- **staleTime**: how long data counts as fresh.
+- **gcTime**: how long unused data is kept before deletion.
+- **Deduplication**: sharing one request among many callers.
+- **Invalidation**: marking data as out of date.
+- **Optimistic update**: showing a change before the server confirms.
+- **Normalisation**: storing each entity once by id.
+
 ## Kinds of state
 
 | Kind | Examples | Owner | Tooling |

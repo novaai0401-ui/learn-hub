@@ -8,6 +8,25 @@ objectives:
   - Know what must never appear in logs
 ---
 
+## Explain it like I'm 10
+
+Observability means being able to understand what your API is doing from the outside, using logs, metrics and traces. A shared ID that follows each request through every service ties them together.
+
+Think of tracking a parcel. Each depot stamps it with time and place (logs), the company counts how many parcels pass and how many are late (metrics), and the tracking number lets you see its whole journey across depots (a trace). The tracking number is the correlation ID.
+
+Tiny example: a request arrives with traceparent: 00-abc...-01. Each service logs a line with that trace ID, the route /orders/{id}, status 200 and 35 ms. A dashboard shows rate, errors and duration per route. You never log passwords, tokens or full card numbers.
+
+Health endpoints let platforms ask "are you alive?" and "are you ready for traffic?".
+
+Words to know:
+- **Observability**: understanding a system from its outputs.
+- **Logs / metrics / traces**: event records, counted numbers, and request journeys.
+- **Correlation ID**: an ID shared by all records of one request.
+- **W3C Trace Context**: a standard for passing trace IDs in traceparent and tracestate headers.
+- **RED metrics**: Rate, Errors and Duration.
+- **Route template**: a path pattern like /orders/{id}, not each real ID.
+- **OpenTelemetry**: an open standard and toolkit for collecting telemetry.
+
 ## Three signals and one id
 
 * **Logs**: one structured (JSON) access log line per request: method, route template, status, duration,

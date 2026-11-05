@@ -8,6 +8,22 @@ objectives:
   - Know when to clear() in batch jobs
 ---
 
+## Explain it like I'm 10
+
+Inside one persistence context, each database row is represented by exactly one Java object. Asking for the same row twice gives you the same object from memory. Queries still go to the database, though.
+
+Think of a class register. Once Ana's name is on it, asking "where is Ana?" again does not start a new search of the school; the teacher points to the same Ana already in the room.
+
+Tiny example: em.find(Book.class, 1) runs one SELECT. A second em.find(Book.class, 1) runs none and returns the very same object. A JPQL query for books still runs SQL, but for rows already loaded, it hands back the existing objects. In a batch of 100,000 inserts, flush and clear every 50 so memory does not fill up.
+
+**Words to know**
+- **First-level cache**: the persistence context's map of loaded entities by id.
+- **Identity guarantee**: one object per row per persistence context.
+- **Repeatable read in memory**: reading the same entity again gives the same object.
+- **JPQL query**: always goes to the database.
+- **clear()**: detach all entities, emptying the cache.
+- **Batch job**: a process handling many rows in a row.
+
 ## One row, one object
 
 Within one persistence context, `em.find(Book.class, 1L)` twice returns the **same** instance and issues **one**

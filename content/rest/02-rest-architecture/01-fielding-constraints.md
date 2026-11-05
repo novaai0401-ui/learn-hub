@@ -8,6 +8,23 @@ objectives:
   - Judge an API against the constraints honestly
 ---
 
+## Explain it like I'm 10
+
+REST is not a file format or a library. It is a set of six rules, described by Roy Fielding, for building large networked systems. Each rule gives a benefit, such as easier caching or easier scaling.
+
+Think of the rules for a big public library. Readers and librarians have separate jobs. Every request slip must contain everything needed, so any librarian can help you. Some books can be copied for home. Every book uses the same catalogue system. There may be several desks between you and the shelves. Sometimes the library lends you a small gadget to help you read.
+
+Tiny example: "stateless" means each request carries all it needs. If a request says "page 2 of orders for user 42", any server can answer it, so you can add servers easily. If it just says "next page", only the server that remembers you can answer.
+
+Words to know:
+- **Constraint**: a design rule that restricts choices to gain a benefit.
+- **Client-server**: separating the user side from the data side.
+- **Stateless**: the server keeps no memory of earlier requests between them.
+- **Cacheable**: responses say whether they may be reused.
+- **Uniform interface**: everything is accessed the same standard way.
+- **Layered system**: helpers like proxies can sit in between.
+- **Code on demand**: the server may send code to run on the client; optional.
+
 ## REST is a set of constraints
 
 Roy Fielding (co-author of HTTP/1.1) defined REST in chapter 5 of his 2000 dissertation by starting from

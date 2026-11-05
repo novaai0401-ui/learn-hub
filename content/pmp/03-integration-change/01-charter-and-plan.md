@@ -8,6 +8,21 @@ objectives:
   - Distinguish plan from documents
 ---
 
+## Explain it like I'm 10
+
+Integration means making all parts of a project fit together: scope, schedule, cost, risk and more. The charter starts the project and the project management plan explains how it will be run. Baselines are the approved versions of scope, schedule and cost used to measure progress.
+
+Think of planning a birthday party. The charter is your parents saying "yes, you can have a party". The plan covers the guest list, food, timing and budget. The baseline is the approved plan you check against on the day.
+
+Tiny example: adding 2 more games to the party adds 1 hour and 20 dollars. Integration means seeing that one change touches time, cost and maybe the venue booking too.
+
+Words to know:
+- **Integration**: coordinating all areas of a project.
+- **Project charter**: authorises the project.
+- **Project management plan**: describes how the project will be run.
+- **Baseline**: the approved version of the plan used for comparison.
+- **Scope, schedule and cost baselines**: approved work, timeline and budget.
+
 ## Integration is the PM's unique job
 
 Teams specialize; only the PM must balance trade-offs across all of it.

@@ -8,6 +8,28 @@ objectives:
   - Describe data, tensor and pipeline parallelism and when each is needed
 ---
 
+## Explain it like I'm 10
+
+Training big models takes enormous arithmetic and memory. This lesson covers why GPUs are used, how to estimate cost, and how to spread work over many chips.
+
+Story: a CPU is a few brilliant chefs; a GPU is a stadium of cooks who can each only chop. For "chop a million carrots", the stadium wins. Training is mostly that kind of chopping: huge multiplications of number tables.
+
+Memory is the other limit. Training stores the model plus its gradients and the optimizer's notes, about 16 bytes per parameter, so a 7-billion-parameter model needs about 112 gigabytes, more than one big GPU holds.
+
+Storing numbers with fewer digits saves space, like 3.14 instead of 3.14159. **bf16** keeps the range of big and small numbers but less precision, usually fine for training.
+
+When one GPU is not enough: give each GPU a copy and a share of the data (**data parallel**), share out the memory-hungry parts (**FSDP / ZeRO**), split each multiplication (**tensor parallel**), or give GPUs different layers like an assembly line (**pipeline parallel**).
+
+Tiny example: 6.7 billion parameters times 16 bytes is 107.2 gigabytes: at least 5 GPUs of 24 gigabytes.
+
+Words to know:
+
+- **FLOP**: one add or multiply; training costs about 6 x parameters x tokens.
+- **Memory-bound**: limited by moving data, not arithmetic.
+- **Mixed precision / loss scaling**: 16-bit maths, with gradients scaled so fp16 keeps them.
+- **All-reduce**: GPUs combining gradients.
+- **MFU**: share of peak speed actually used.
+
 ## Why GPUs
 
 Training is dominated by large matrix multiplies, which are embarrassingly parallel. A CPU has tens of

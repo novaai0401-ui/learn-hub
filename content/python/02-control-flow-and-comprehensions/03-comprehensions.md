@@ -8,6 +8,23 @@ objectives:
   - Choose between a comprehension, a generator expression and a plain loop
 ---
 
+## Explain it like I'm 10
+
+A comprehension builds a new list, dict or set from an old one in a single line. Instead of adding items one by one, you describe the result: "the square of every even number from 0 to 5".
+
+Think of a cookie cutter on a conveyor belt. Dough rolls past (the "for"), a checker throws out burnt pieces (the "if"), and the cutter shapes each good one (the expression at the front). Out comes a new tray.
+
+Tiny example: from 0 to 5 keep the evens (0, 2, 4) and square them: 0, 4, 16. Pair words with lengths to get "apple: 5". First letters of apple, avocado and banana as a set give just a and b. Round brackets make a lazy version that makes each item only when asked.
+
+Words to know:
+- **Comprehension**: a one-line recipe for a collection.
+- **List / dict / set**: ordered row / key-value table / bag with no repeats.
+- **Filter**: an "if" after the "for" that keeps some items.
+- **Nested comprehension**: two "for" parts, read left to right.
+- **Scope**: where a name exists.
+- **Generator expression**: a lazy comprehension in round brackets.
+- **any / all**: "at least one true?" / "all true?"
+
 ## From loop to comprehension
 
 A comprehension is an expression that builds a collection. The `for` and `if` clauses read in the

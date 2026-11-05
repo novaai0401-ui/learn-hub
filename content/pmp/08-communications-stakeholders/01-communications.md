@@ -8,6 +8,22 @@ objectives:
   - Tailor reporting to the audience
 ---
 
+## Explain it like I'm 10
+
+Communications management means getting the right information to the right people at the right time in the right way. Many project problems come from unclear or missing communication. A communications plan sets who needs what, when and how.
+
+Think of a group chat for a party. Some friends need every detail, others just need the time and place. Choosing who gets what keeps things clear.
+
+Tiny example: communication channels are n times (n minus 1), divided by 2. A team of 5 has 10 channels. Add 2 people to make 7, and it becomes 21, so 11 more.
+
+Words to know:
+- **Communication channel**: a link between two people.
+- **Communications management plan**: who, what, when and how information flows.
+- **Push communication**: sent to people, like email.
+- **Pull communication**: people get it themselves, like a shared site.
+- **Interactive communication**: back-and-forth, like a meeting.
+- **Noise**: anything that distorts the message.
+
 ## How communication fails
 
 **Model:** sender encodes, medium carries, noise interferes, receiver decodes, then acknowledges and gives **feedback**. Acknowledging means "I got it", not "I agree". Much meaning sits in tone and body language, and that is why difficult news deserves a live conversation.

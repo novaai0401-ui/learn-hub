@@ -8,6 +8,22 @@ objectives:
   - Implement retries with backoff that are safe (idempotent methods, jitter, a deadline)
 ---
 
+## Explain it like I'm 10
+
+HTTP/2 lets many requests share one connection at the same time, instead of waiting in line. Node has an http2 module for it. Node also has fetch built in, powered by a library called undici, which manages pools of connections. Real services need timeouts and careful retries, only retrying requests that are safe to repeat.
+
+Think of a single motorway with many lanes (HTTP/2) versus a few one-lane roads where cars queue (HTTP/1.1 browsers open about 6 connections per site). Where the picture stops working: HTTP/2 still runs on one TCP connection, so one lost packet stalls every lane at once. HTTP/3 fixes that.
+
+Example: fetch has no time limit by default, so fetch(url, { signal: AbortSignal.timeout(2000) }) gives up after 2 seconds. fetch also does not fail on a 500 status; you must check res.ok. Retrying a GET is safe; retrying a payment POST without an idempotency key could charge twice. Wait longer between each retry (100 ms, then 200 ms) so you do not flood a sick server.
+
+**Words to know**
+- **HTTP/2 multiplexing**: many concurrent requests on one connection.
+- **node:http2**: Node's HTTP/2 module.
+- **fetch**: the standard API for HTTP requests, global in Node.
+- **undici**: the HTTP client that powers Node's fetch.
+- **Timeout**: a limit on how long to wait.
+- **Idempotent**: safe to repeat with the same effect.
+
 ## HTTP/2 in one screen
 
 * **One TCP connection, many concurrent streams** (multiplexing). HTTP/1.1 browsers open ~6 connections per origin and requests queue behind each other on each one.

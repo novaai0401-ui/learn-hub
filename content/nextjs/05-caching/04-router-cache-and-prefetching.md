@@ -8,6 +8,22 @@ objectives:
   - Choose the right way to refresh client-cached segments after a mutation
 ---
 
+## Explain it like I'm 10
+
+When you browse a Next.js site, the browser keeps a cache of pages you have visited or are likely to visit. Links can prefetch pages in advance so clicking feels instant. Settings decide how long these cached pages are reused, and there are ways to clear them when data changes.
+
+Think of a librarian who sees you looking at a shelf and fetches the next book before you ask. If you go back to a book you just read, she hands you the same copy.
+
+Example: a <Link> to /about is visible on screen, so its page is prefetched. Clicking it shows it immediately. Pressing back reuses the page you came from without refetching.
+
+**Words to know**
+- **Router Cache**: the client-side cache of route payloads.
+- **Prefetching**: loading a route before the user clicks.
+- **next/link prefetch**: the prop controlling whether and how much to prefetch.
+- **staleTimes**: settings for how long cached entries are reused.
+- **router.refresh**: refetches the current route from the server.
+- **Partial prefetching**: fetching only the shared, static part of a dynamic route.
+
 ## What lives in the client cache
 
 The App Router keeps an in-memory cache (docs call it the **Client Cache**, previously the Router Cache) of RSC

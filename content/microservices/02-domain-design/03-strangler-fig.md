@@ -8,6 +8,21 @@ objectives:
   - Use shadow traffic to compare behaviour
 ---
 
+## Explain it like I'm 10
+
+The strangler fig pattern is a safe way to replace an old system piece by piece. A routing layer sits in front, sending some requests to new code and the rest to the old system, until the old one can be switched off.
+
+Think of a strangler fig tree that grows around an old tree. Slowly it takes over, branch by branch, until the old tree is no longer needed. Or think of renovating a house one room at a time while the family keeps living there.
+
+Tiny example: a front door router sends /invoices to the new Billing service and everything else to the old monolith. If the new service misbehaves, you flip the route back. Inside the old code, branch by abstraction puts an interface in front of a feature so you can swap the old and new versions behind it.
+
+Words to know:
+- **Strangler fig**: replacing a system gradually behind a facade.
+- **Facade / routing layer**: a front component deciding where requests go.
+- **Incremental migration**: moving in small, safe steps.
+- **Branch by abstraction**: hiding old and new code behind one interface to switch between them.
+- **Rollback**: switching back to the old path if something goes wrong.
+
 ## The pattern
 
 Named by Fowler after the fig that grows around a host tree. Put a facade in front of the monolith, move one capability at a time, and route its paths to the new service until the old code is dead.

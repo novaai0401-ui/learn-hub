@@ -8,6 +8,22 @@ objectives:
   - Decide which codes are safe to retry
 ---
 
+## Explain it like I'm 10
+
+Every gRPC call ends with a status code, one of 17 standard values. They tell the client what went wrong and whether trying again might help. Some are produced by the library, others by your own code.
+
+Think of a set of coloured cards a referee holds up. Green is OK. Others say "you asked for something that does not exist", "you are not allowed", "too slow, time ran out", "the pitch is closed right now". The client reads the card and decides whether to try again.
+
+Tiny example: OK (0) is success. NOT_FOUND for a missing order. INVALID_ARGUMENT for a bad email. PERMISSION_DENIED when logged in but not allowed, UNAUTHENTICATED when not logged in. UNAVAILABLE often means "try again soon". DEADLINE_EXCEEDED means time ran out. Mixing up FAILED_PRECONDITION, ABORTED and UNAVAILABLE changes whether clients should retry.
+
+Words to know:
+- **Status code**: the number and name that ends every call.
+- **OK**: the call succeeded.
+- **Library-generated vs application code**: codes gRPC itself sets, versus codes your handler chooses.
+- **Retryable**: a failure that may succeed if tried again.
+- **UNAVAILABLE / DEADLINE_EXCEEDED**: service temporarily unreachable, and time ran out.
+- **HTTP-to-gRPC mapping**: how an HTTP error like 503 becomes a gRPC code.
+
 ## The codes
 
 | # | Code | Meaning | Typically produced by |

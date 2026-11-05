@@ -8,6 +8,24 @@ objectives:
   - Gate deployments with environments and approvals
 ---
 
+## Explain it like I'm 10
+
+Workflows often need passwords or keys, for example to deploy. Secrets keep them hidden. Variables hold non-secret settings. OIDC lets a workflow prove who it is to a cloud without storing any long-lived key. Environments add gates, like a human approval, before deploying.
+
+Imagine a field trip. Instead of giving every child a permanent house key (a long-lived secret), the school gives the bus driver a one-day visitor badge, checked at the museum door against the school's name and the trip date. That badge is the OIDC token. The principal must sign off before the bus leaves for the big trip: an environment with required reviewers.
+
+Tiny example: a deploy job requests an OIDC token. AWS checks the token says "repo: acme/app, branch: main" and then gives short-lived credentials for 1 hour.
+
+Words to know:
+- **Secret**: an encrypted value masked in logs.
+- **Variable**: a plain, visible configuration value.
+- **Masking**: hiding secret values as *** in logs.
+- **Permissions**: what GITHUB_TOKEN is allowed to do.
+- **OIDC**: a standard for short-lived identity tokens.
+- **Claims**: facts inside the token, like repo and branch.
+- **Trust condition**: the cloud's rule for which claims it accepts.
+- **Environment**: a named deploy target with protection rules and its own secrets.
+
 ## Secrets and variables
 
 * **Secrets** are encrypted; values are masked in logs (`***`). Levels: organisation (with repo access policy),

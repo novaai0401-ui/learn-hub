@@ -8,6 +8,24 @@ objectives:
   - Reason about a latency budget for an endpoint
 ---
 
+## Explain it like I'm 10
+
+API performance is about how fast and how cheaply each answer arrives. Main levers are sending fewer bytes, making fewer round trips, reusing connections and spending less time turning data into text.
+
+Think of delivering lunch to a class. You can pack food tightly in a smaller box (compression), leave out things nobody ordered (smaller payloads), and deliver everyone's lunch in one trip rather than walking back for each child (avoiding N+1 calls). Each walk has a fixed cost, however small the lunch.
+
+Tiny example: a big JSON list shrinks to a small fraction of its size with gzip, because the same keys repeat on every row (but a tiny body like {"ok":true} actually gets bigger). A screen that lists 12 orders and then makes one more call per order for its customer is N+1: 13 requests. Asking once with ?expand=customer, or one batch call like /customers?ids=c0,c1, fixes it. A latency budget splits a target like 300 ms between the network, the gateway, the service, the database and a safety margin.
+
+Words to know:
+- **Latency**: how long a request takes.
+- **Compression (gzip, Brotli, zstd)**: making the body smaller to send.
+- **Payload**: the data in a request or response.
+- **N+1 problem**: one call, followed by one more call per item.
+- **Round trip**: a request and its reply across the network.
+- **Latency budget**: splitting allowed time between steps.
+- **Connection reuse**: keeping a connection open for many requests.
+- **Serialization**: turning objects into bytes like JSON.
+
 ## Compression
 
 Clients send `Accept-Encoding: gzip, br, zstd`; the server replies with `Content-Encoding: br` and

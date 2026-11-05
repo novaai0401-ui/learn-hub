@@ -8,6 +8,22 @@ objectives:
   - Pick between getBy, queryBy and findBy
 ---
 
+## Explain it like I'm 10
+
+React Testing Library helps you test React components the way a user sees them: by labels, roles and text, not by inner details. The more your tests look like real use, the more you can trust them. It offers queries in a preferred order.
+
+It is like testing a vending machine. A user does not open it to inspect the wires. They read the labels, press "Cola" and check a cola comes out. Your test should do the same.
+
+Tiny example: find the button by its role and name, "button, Save", rather than by a CSS class like "btn-3". If someone renames the class, the test still passes; if the button text disappears, the test rightly fails.
+
+Words to know:
+- React Testing Library: a library for testing React components like a user.
+- Query: a function that finds elements on the page.
+- Role: what kind of element it is, like button or heading.
+- Accessible name: the text a screen reader would announce for an element.
+- getBy, queryBy, findBy: query variants that throw, return nothing, or wait.
+- Implementation detail: internal code a user never sees.
+
 ## The idea
 
 > "The more your tests resemble the way your software is used, the more confidence they can give you." (Kent C. Dodds)

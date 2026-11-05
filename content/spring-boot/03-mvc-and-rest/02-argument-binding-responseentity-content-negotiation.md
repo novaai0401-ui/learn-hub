@@ -8,6 +8,23 @@ objectives:
   - Implement Accept-header negotiation with quality values
 ---
 
+## Explain it like I'm 10
+
+A request carries information in different places: in the URL path, after a question mark, and in the body. Spring pulls each piece into your method's inputs. On the way out, you choose the status code and headers, and Spring picks the format the client asked for.
+
+Think of a parcel. The address on the label is the path, a sticky note on top is the query, and what is inside the box is the body. On the way back, you choose the stamp ("delivered", "not found") and the language of the reply letter based on what the sender asked for.
+
+Tiny example: GET /books/7?lang=en gives id 7 from the path and lang en from the query. A POST body {"title":"Holes"} becomes a Book object. Returning ResponseEntity.created(uri) sends 201 "created" plus a Location header saying where the new book lives. If Accept says application/json, the reply is JSON.
+
+**Words to know**
+- **@PathVariable**: a value taken from the URL path.
+- **@RequestParam**: a value from the query string after ?.
+- **@RequestBody**: the request body converted into an object.
+- **ResponseEntity**: a way to set status, headers and body of a reply.
+- **Status code**: a number like 200, 201 or 404 describing the result.
+- **Content negotiation**: choosing the reply format from the Accept header.
+- **Message converter**: turns objects into JSON or other formats and back.
+
 ## Where each piece of the request comes from
 
 | Annotation | Source | Notes |

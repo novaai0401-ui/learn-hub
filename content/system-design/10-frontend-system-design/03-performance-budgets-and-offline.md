@@ -8,6 +8,23 @@ objectives:
   - Design offline support with service worker strategies and a sync queue
 ---
 
+## Explain it like I'm 10
+
+This lesson is about making web pages feel fast and keep working without internet. Core Web Vitals are Google's measures of loading, responsiveness and visual stability. A performance budget is a limit you set, like a pocket-money budget, so the page does not slowly get heavier. Offline support uses a service worker to serve saved files and queue actions.
+
+Think of packing a school bag. If the rule is "no more than 3 kilos", you check every day and nothing heavy sneaks in (the budget). When you are on a trip with no shop nearby, you eat from your packed lunch (the cache), and you write the notes you want to post in a notebook to send when you are back (the offline outbox).
+
+Tiny example: you tap "like" three times on a train with no signal. The app saves the three actions in a list; when the signal returns, it sends them in order, and the server ignores any it has already seen.
+
+Words to know:
+- **LCP**: how long until the largest piece of content is visible (good: 2.5 s or less).
+- **INP**: how fast the page reacts to a tap or click (good: 200 ms or less).
+- **CLS**: how much the layout jumps around while loading (good: 0.1 or less).
+- **Performance budget**: a limit on size or timing that CI checks.
+- **Service worker**: a background script that can intercept network requests.
+- **PWA**: progressive web app, a site that can install and work offline.
+- **IndexedDB**: a browser database for storing data locally.
+
 ## Core Web Vitals (2024+)
 
 | Metric | Good (p75 of page loads) | Drivers |

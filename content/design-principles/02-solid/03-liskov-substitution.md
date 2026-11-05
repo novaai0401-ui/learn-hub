@@ -8,6 +8,23 @@ objectives:
   - Recognise LSP violations in real code (throwing overrides, readonly collections)
 ---
 
+## Explain it like I'm 10
+
+The Liskov Substitution Principle says that if code works with a general type, it must also work when you hand it any more specific version of that type. A child must keep the parent's promises.
+
+**Picture it:** a sign says "any adult may drive this car". If someone's "adult" turns out to be a cardboard cut-out, the promise breaks. Being called an adult is not enough; it must behave like one.
+
+**Tiny example:** a rectangle lets you set width and height separately. A square "is a" rectangle in maths, but if setting a square's width also changes its height, code that sets width to 5 and height to 4 expects area 20 and gets 16. Square should not extend Rectangle here.
+
+Same with birds: if Bird has fly(), a Penguin subclass breaks callers. Split into flying and non-flying types.
+
+**Words to know:**
+- **Subtype**: a more specific type, such as a child class.
+- **Substitution**: using a subtype wherever the base type is expected.
+- **Contract**: what a type promises: inputs it accepts, outputs, rules.
+- **Precondition / postcondition**: what must be true before a call / what is guaranteed after.
+- **Violation**: a subtype that surprises code written for the base.
+
 ## Definition
 
 Barbara Liskov (1987): if S is a subtype of T, objects of type T may be replaced with objects of

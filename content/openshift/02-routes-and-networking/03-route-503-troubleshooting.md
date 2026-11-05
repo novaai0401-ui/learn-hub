@@ -8,6 +8,22 @@ objectives:
   - Know the router timeout annotation and when a 504 appears instead
 ---
 
+## Explain it like I'm 10
+
+When an OpenShift app's web address shows "Application is not available", the router found the Route but could not reach a healthy pod behind it. This lesson gives an ordered checklist to find which link in the chain is broken.
+
+Think of a pizza order that never arrives. You check in order: did the phone number work (DNS), did the shop get the order (router), is the order on the right kitchen ticket (Route to Service), is a cook actually on duty (endpoints), and is the cook ready (readiness)? Checking in order finds the break fast.
+
+Tiny example: the Route points to Service "shop", but the Service selector says "app: shop" while the pods are labelled "app: web". The Service has no endpoints, so the router returns 503. Fix the label and traffic flows.
+
+Words to know:
+- **503**: the HTTP code for "service unavailable".
+- **Endpoint**: a ready pod address behind a Service.
+- **Selector**: the label rule a Service uses to find pods.
+- **targetPort**: the pod port the Service sends traffic to.
+- **Readiness probe**: a check that must pass before a pod gets traffic.
+- **NetworkPolicy**: rules that can block the router from reaching pods.
+
 ## What a 503 means
 
 The HAProxy router returns its **"Application is not available"** 503 page when it **has no healthy backend** for the

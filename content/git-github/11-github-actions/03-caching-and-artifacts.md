@@ -8,6 +8,23 @@ objectives:
   - Choose between cache and artifacts
 ---
 
+## Explain it like I'm 10
+
+Caching saves files that are slow to recreate, like downloaded libraries, so the next run can reuse them. Artifacts save files a run produces, like a build or test report, so other jobs or people can use them.
+
+Think of a school art room. The cache is the shelf of pre-mixed paints: if today's colours match yesterday's label, you reuse them instead of mixing again. An artifact is the finished painting you hand to the next class or take home.
+
+Tiny example: the cache key is "npm-" plus a hash of package-lock.json. If the lock file is unchanged, the key matches and node_modules downloads in seconds. If it changed, "restore-keys: npm-" grabs the most recent similar cache as a starting point. The build job uploads dist/ as an artifact; the deploy job downloads it.
+
+Where the picture stops working: a cache is a speed-up that may be missing or evicted at any time; never rely on it for correctness.
+
+Words to know:
+- **Cache key**: the exact label a cache is saved and looked up under.
+- **restore-keys**: fallback prefixes for a near match.
+- **hashFiles**: a function that fingerprints files for a key.
+- **Scope / eviction**: which branches can read a cache / old caches being deleted.
+- **Artifact**: a file uploaded from a run to keep or share between jobs.
+
 ## Cache vs artifact
 
 | | Cache (`actions/cache`) | Artifact (`actions/upload-artifact` / `download-artifact`) |

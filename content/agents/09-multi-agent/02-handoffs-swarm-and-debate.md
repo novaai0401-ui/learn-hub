@@ -8,6 +8,24 @@ objectives:
   - Implement a simple debate with a judge
 ---
 
+## Explain it like I'm 10
+
+A handoff is when one agent passes the conversation to another agent, who then takes charge and talks to the user. Debate is when several agents answer, read each other's answers, and revise, so mistakes may get spotted. This lesson covers both.
+
+A handoff is like phoning a help line: the first person says "let me pass you to billing", and billing now talks to you directly. Someone must decide what notes get passed along. Debate is like a class discussion where pupils change their answer after hearing others, then the class votes.
+
+Tiny example from the lesson: a user says "I was charged twice for A17". Triage hands off to billing, and only billing has the refund tool, so billing refunds A17 and replies. If agents keep bouncing back and forth, like triage, billing, triage, billing, a check catches this ping-pong.
+
+Words to know:
+- Handoff: transferring control of a conversation from one agent to another.
+- Swarm: peer agents that hand off to each other without one boss.
+- Context transfer: what history or notes travel with a handoff.
+- Debate: agents critiquing and revising answers, then a judge or vote picks one.
+- Ping-pong: two agents endlessly handing work back and forth.
+- Permission boundary: each agent has its own allowed tools.
+
+Where the picture stops working: debating agents can all agree on the same wrong answer, and every extra agent and round costs more.
+
 ## Handoffs
 
 In a **handoff** design there is no permanent supervisor: the *active* agent can transfer control to

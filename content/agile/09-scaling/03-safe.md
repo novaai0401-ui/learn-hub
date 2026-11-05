@@ -7,6 +7,22 @@ objectives:
   - Give a balanced critique
 ---
 
+## Explain it like I'm 10
+
+SAFe, the Scaled Agile Framework, is a detailed framework for running agile across large organisations. It groups teams into Agile Release Trains that plan together every few months in a big event, PI Planning.
+
+Think of a train with many carriages. Each carriage is a team, but they all leave together, on the same timetable, toward the same destination.
+
+Tiny example: at the end of PI Planning, everyone votes their confidence with fingers, 1 to 5. If the average is 3 or more, the plan is accepted; low votes trigger a discussion.
+
+Words to know:
+- **Agile Release Train (ART)**: a long-lived group of teams, often 50 to 125 people.
+- **Planning Interval (PI)**: a planning period, usually 8 to 12 weeks; before SAFe 6.0 it was called Program Increment.
+- **PI Planning**: a large event where all teams plan together.
+- **Release Train Engineer**: the facilitator for the train.
+- **Confidence vote**: a quick show of how sure people are about the plan.
+- **Criticism**: some say SAFe adds heavy process.
+
 ## SAFe
 
 From Dean Leffingwell and Scaled Agile. Teams join an **Agile Release Train** (ART), a long-lived team of about 50 to 125 people that plans and delivers on a shared cadence.

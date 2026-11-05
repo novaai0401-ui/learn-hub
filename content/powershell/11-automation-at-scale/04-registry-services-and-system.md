@@ -8,6 +8,23 @@ objectives:
   - Query CIM and write idempotent configuration scripts
 ---
 
+## Explain it like I'm 10
+
+PowerShell can manage a Windows machine: read and change registry settings, start and stop services, look at processes, query system information through CIM, and create scheduled tasks. Good scripts check first, then only change what is different.
+
+Think of a house caretaker with a checklist: "heating set to 20, front light off, bins out on Monday". The caretaker checks each item and only fixes what is wrong. Doing the checklist twice does no harm, because the house already matches.
+
+Tiny example: Get-ItemProperty HKLM:\SOFTWARE\MyApp reads registry values. Get-Service Spooler shows the print service; Set-Service Spooler -StartupType Manual changes it. Get-CimInstance Win32_OperatingSystem shows the Windows version.
+
+Words to know:
+- **Registry**: Windows' database of settings, browsed as HKLM: and HKCU:.
+- **Service**: a background program Windows manages, like the print spooler.
+- **Process**: a running program.
+- **CIM / WMI**: standard ways to query system information.
+- **Scheduled task**: a job Windows runs at set times.
+- **Event log**: Windows' system log store.
+- **Idempotent / desired state**: test, then set, so repeat runs change nothing.
+
 > System state (services, registry, processes) differs on every machine, so these commands are shown in static fences. The runnable cells model the important pattern, idempotent "test then set", against an in-memory registry.
 
 ## Registry

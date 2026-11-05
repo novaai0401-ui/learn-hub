@@ -8,6 +8,24 @@ objectives:
   - Interpret beta, implicit rewards and the "chosen likelihood goes down" phenomenon
 ---
 
+## Explain it like I'm 10
+
+DPO is a shortcut for preference training. Instead of first building a separate reward model and then running a complicated RL loop, DPO trains the assistant directly on pairs of better and worse answers. It nudges the better answer to become more likely, and the worse one less likely, compared with the starting model.
+
+Think of learning to cook from tasting notes. The long way: hire a food critic, then cook endlessly and get scored. The DPO way: take a stack of cards saying "dish A was preferred to dish B" and adjust your recipes directly, always compared with your original recipes.
+
+Tiny example: compared with the starting model, the better answer became more likely and the worse answer a lot less likely. The gap between those two changes is the margin, and DPO's loss shrinks as the margin grows.
+
+Where the picture stops working: DPO only learns about answers that appear in its card stack; it cannot discover new better answers.
+
+Words to know:
+- **DPO (direct preference optimization)**: training directly on preference pairs without a separate reward model.
+- **Log-probability**: the log of how likely the model finds an answer; easier to add up than raw probabilities.
+- **Reference model**: the frozen starting copy used for comparison.
+- **Implicit reward**: beta times how much more likely the model now finds an answer than the reference does.
+- **Margin**: chosen implicit reward minus rejected implicit reward.
+- **Beta**: how strongly the model is kept close to the reference.
+
 ## Derivation
 
 Start from the optimum of the KL-regularised objective (previous module):

@@ -8,6 +8,23 @@ objectives:
   - Handle platform work that has no time-saving case
 ---
 
+## Explain it like I'm 10
+
+A team can spend its time on new features users see, or on platform work that makes future work faster and safer. Leads must balance the two and explain why platform work is worth it.
+
+**Picture it:** a farmer can plant more crops this year, or spend some days fixing the water pipes. Fixing pipes grows nothing today, but every later harvest is easier. The farmer who never fixes pipes eventually spends all day carrying buckets.
+
+**Tiny example:** 70 percent roadmap features, 20 percent platform and debt, 10 percent exploration. A faster build saving 15 minutes per engineer a day for 10 engineers saves 150 minutes, two and a half hours, daily. If it takes one engineer-week (40 hours) of work, it pays back in about 16 working days, a little over three weeks.
+
+Not every benefit is time saved: some platform work cuts risk, like fewer outages, or makes hiring easier.
+
+**Words to know:**
+- **Feature work**: changes users directly see.
+- **Platform investment**: tooling, infrastructure and foundations.
+- **Capacity allocation**: the share of team time given to each kind of work.
+- **Business case**: the argument, often with numbers, for doing the work.
+- **Payback**: how long until savings exceed the cost.
+
 ## The question behind the question
 
 "How do you balance features and platform work?" is checking whether you see engineering investment as a **business decision you can argue for**, not a favour you ask for or a fight with product.

@@ -7,6 +7,22 @@ objectives:
   - Size the system and defend trade-offs
 ---
 
+## Explain it like I'm 10
+
+This lesson practises two design interview questions with structured answers: planning end-to-end testing for a web platform made of parts owned by many teams, and testing a checkout that uses Stripe for payments and an outside fraud-check service.
+
+It is like planning safety checks for a big shopping centre run by many shop owners, and for a till that phones a bank and a security company. You decide what each owner tests, what the centre tests, and how to test without calling the real bank every time.
+
+Tiny example: for the checkout, unit tests cover price rules, contract tests cover the fraud service's messages, mocked browser tests cover declined cards, and one nightly end-to-end test buys an item using Stripe's test mode. A sizing helper works out how many machines, called shards, you need: 300 tests of 12 seconds, finishing in 10 minutes with 2 workers each, needs 3 shards.
+
+Words to know:
+- Design round: an interview where you plan a system.
+- Micro-frontend: a web app built from parts owned by different teams.
+- Stripe: a payment service.
+- Test mode: a provider's safe sandbox with fake money.
+- Third-party API: a service run by another company.
+- Contract test: checking two services agree on their messages.
+
 ## Round 1: design E2E for a micro-frontend platform
 
 *Twelve teams, independent deploys, shell plus remotes, Next.js and React, 3000 E2E tests that take 2 hours and fail 20% of runs.*

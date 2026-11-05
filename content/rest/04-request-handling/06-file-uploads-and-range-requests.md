@@ -8,6 +8,25 @@ objectives:
   - Sign and verify an expiring upload URL
 ---
 
+## Explain it like I'm 10
+
+APIs often need to accept files and send them back. Uploads can be sent in several ways, and big downloads can be fetched in pieces, so a broken download can resume where it stopped.
+
+Think of moving house. You can carry a box together with a form in one trip (multipart), carry just the box (raw body), or get a key to the storage unit and drop the box there yourself (presigned URL). Downloading in ranges is like asking "send me pages 101 to 200 of the book" when you already have the first 100.
+
+Tiny example: a 1,000-byte file. The client sends Range: bytes=500-999 and the server replies 206 Partial Content with Content-Range: bytes 500-999/1000. Asking for bytes 2000-2100 gets 416, because that range does not exist.
+
+Uploads also need safety checks on size and file type.
+
+Words to know:
+- **Multipart**: a body with several parts, such as a file plus form fields.
+- **Raw body**: the file bytes as the whole request body.
+- **Presigned URL**: a temporary address allowing a direct upload to storage.
+- **Resumable upload**: an upload that can continue after a break.
+- **Range request**: asking for only part of a file.
+- **206 / 416**: partial content, and range not satisfiable.
+- **If-Range**: only send a range if the file has not changed.
+
 ## Three ways to accept a file
 
 | Approach | Request | Good for | Costs |

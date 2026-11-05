@@ -9,6 +9,24 @@ objectives:
   - Judge when to write an operator vs use Helm
 ---
 
+## Explain it like I'm 10
+
+Kubernetes can be taught new kinds of objects. A CustomResourceDefinition adds a new type, like "Frontend". An operator is a program that watches those objects and does the real work to make them true, like an expert who knows how to run that thing.
+
+Think of adding a new form to the school office: "Field trip request". The CRD is the blank form design, with rules about which boxes are required. Filling one in creates a custom resource. The operator is the trip organiser who reads each form and books buses, collects slips and reports back on the form's status section.
+
+Tiny example: a CRD defines kind "Frontend" with spec.image, spec.replicas and a status subresource. You create "shop-web" with 3 replicas. The operator creates a Deployment with 3 replicas and sets the Ready condition in status. When you delete it, a finalizer makes the API server wait until the operator has cleaned up the external DNS record.
+
+Words to know:
+- **CustomResourceDefinition (CRD)**: defines a new API type.
+- **Custom resource (CR)**: one object of that type.
+- **OpenAPI schema**: validation rules for the CR's fields.
+- **Versions**: multiple API versions of the same type.
+- **Status subresource**: a separate part for status updates.
+- **Printer columns**: extra columns shown by kubectl get.
+- **Operator**: a controller with domain knowledge managing CRs.
+- **Finalizer**: delays deletion until clean-up is done.
+
 ## CustomResourceDefinition
 
 A CRD teaches the API server a new kind. It gets REST endpoints, storage in etcd, RBAC, `kubectl get`, and watch,

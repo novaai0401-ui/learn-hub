@@ -8,6 +8,28 @@ objectives:
   - Name the failure modes interviewers probe for each design
 ---
 
+## Explain it like I'm 10
+
+Interviewers often ask, "How would you build X with Redis?" This lesson gives a simple template for answering and works through four classics: a rate limiter, a leaderboard, a distributed lock and a session store.
+
+Think of explaining how to build a lemonade stand. First say what it must do (sell lemonade, handle a queue), then which tools you pick, then show the key steps, then say what could go wrong.
+
+- **Rate limiter**: count requests per user in a time window.
+- **Leaderboard**: a sorted set with scores.
+- **Lock**: SET NX with expiry and a safe release.
+- **Session store**: a hash per session with a sliding timeout.
+
+Tiny example: leaderboard players Ana 50 and Bo 80; ZREVRANGE gives Bo first.
+
+**Words to know**
+- **Requirements**: what the system must do and how fast.
+- **Data model**: which Redis types and keys you choose.
+- **Trade-off**: gaining one thing by giving up another.
+- **Failure mode**: a way the design can break.
+- **Sorted set**: members ordered by score.
+- **TTL**: time before a key expires.
+- **Scaling**: handling more users, for example by sharding.
+
 ## A template for every design answer
 
 1. **Data structure and key name** — why this type?

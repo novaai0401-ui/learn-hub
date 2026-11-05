@@ -8,6 +8,24 @@ objectives:
   - Predict whether a query is targeted or scatter-gather
 ---
 
+## Explain it like I'm 10
+
+When data is too big or busy for one server team, you split it across several teams. That is sharding. The field you split by, the shard key, decides whether the load spreads evenly.
+
+**Picture it:** a huge library split across four rooms by the first letter of the author's name. A guide at the door looks at your request and sends you to the right room. If you split by "date added", every new book goes to the last room, which gets crowded while others sit idle.
+
+**Tiny example:** split by country when 90 percent of users are in one country: one room is overloaded. A hashed key spreads users evenly, but range questions then have to ask every room.
+
+**Words to know:**
+- **Shard**: one part of the data, usually a replica set.
+- **mongos**: the router that sends queries to the right shards.
+- **Config servers**: store which ranges live where.
+- **Chunk**: a range of shard-key values; the balancer moves chunks between shards.
+- **Cardinality / frequency**: how many distinct key values / how often each appears.
+- **Monotonic key**: always increasing, like a timestamp, which creates a hotspot.
+- **Targeted / scatter-gather**: a query sent to one shard / to all.
+- **Zone sharding**: pinning ranges to particular shards, such as by region.
+
 ```mongo setup
 db.events.insertMany([
   { _id: 1, tenant: "acme", ts: 100, type: "click" },

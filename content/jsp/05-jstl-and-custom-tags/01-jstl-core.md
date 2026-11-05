@@ -8,6 +8,24 @@ objectives:
   - Explain why c:url and c:out exist (encoding and escaping)
 ---
 
+## Explain it like I'm 10
+
+JSTL is a set of ready-made tags that do common page jobs, such as loops, if-checks and printing values safely, so you do not have to write Java inside the page. The page stays looking like HTML and is much easier to read.
+
+Think of a box of rubber stamps: one stamp says "repeat this for each child", another says "only if it is raining", another prints a name neatly. You use stamps instead of writing everything by hand every time.
+
+Tiny example: with a list of three pets, Rex, Tom and Bubbles, the tag c:forEach repeats a line three times. Its status object tells you the position, so you can write "1. Rex", "2. Tom", "3. Bubbles". A c:if test="${pets.size() > 2}" shows "That's a lot of pets!".
+
+Words to know:
+- **JSTL**: JSP Standard Tag Library, the official set of reusable JSP tags.
+- **c:forEach**: loops over a list or a range of numbers.
+- **c:if / c:choose**: show something only when a condition is true; c:choose works like "if, else if, else".
+- **c:set**: stores a value in a scope under a name.
+- **c:out**: prints a value with special characters escaped, which is safer.
+- **c:url**: builds a link with the right app path and encoded parameters.
+- **varStatus**: an object giving loop details like index, count, first and last.
+
+
 ## Why JSTL
 
 Scriptlets (`<% for (...) { %>`) mix Java into markup, cannot be reused and are untestable. JSTL is a

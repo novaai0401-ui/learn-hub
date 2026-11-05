@@ -8,6 +8,24 @@ objectives:
   - Show that an empty message is zero bytes and what that implies
 ---
 
+## Explain it like I'm 10
+
+If a reader sees a field number it does not know, it skips it safely, and often keeps it so it can send it on unchanged. This is what lets old and new versions of a service talk to each other.
+
+Think of a postman who gets a letter in a language he cannot read. He does not tear it up; he keeps it in the bag and delivers it to the next house as it was. Because every record says how big it is, he knows exactly how much to carry.
+
+Tiny example: a new client sends field 5, "nickname". An old service in the middle only knows fields 1 to 4. It keeps field 5 as unknown bytes and forwards it, so the new service at the end still sees nickname. But if the middle service copies data into a new object by hand, the unknown field can be lost.
+
+An empty message, where every field is its default, is zero bytes long.
+
+Words to know:
+- **Unknown field**: a field the reader's schema does not define.
+- **Skip**: jump over a record using its wire type and length.
+- **Preserve**: keep unknown bytes so they are re-sent.
+- **Forward compatibility**: old code coping with data from newer code.
+- **Default value**: the value used when a field is not on the wire.
+- **Empty message**: a message encoded as zero bytes.
+
 ## Unknown fields
 
 A parser that meets a field number not in its schema uses the wire type to skip the payload and, in all

@@ -8,6 +8,22 @@ objectives:
   - Map the simulated components onto a real SDK implementation
 ---
 
+## Explain it like I'm 10
+
+This lesson puts the whole track together into one research agent. A planner breaks a question into smaller questions. A researcher loop uses search, read and save_note tools to answer each one. Notes are saved to reuse later, every answer names its source, and each tool call is recorded in a trace.
+
+It is like a pupil writing a school report. First they split the big question into small ones. Then they look things up, write each fact on a card, and put the book's name on the card. Next time a similar question comes up, they reuse their cards instead of going back to the library.
+
+Tiny example from the lesson: "How does LangGraph persist state and how are handoffs modelled in the OpenAI Agents SDK?" becomes 2 sub-questions. For each, the agent searches, reads the top page and saves a note, so 6 tool calls, and each answer ends with its source, like [d1]. A later question about LangGraph finds the saved note, so it needs only 3 tool calls. But a wrong note would be reused just as confidently.
+
+Words to know:
+- Planner: the part that splits the question into steps.
+- Researcher: the agent loop that gathers facts with tools.
+- Citation: a pointer showing where a fact came from.
+- Long-term notes: stored findings reused across questions.
+- Trace: the record of every tool call in the run.
+- Simulation: a pretend version that runs here with scripted steps.
+
 ## The design
 
 ```text

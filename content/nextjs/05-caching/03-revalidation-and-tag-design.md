@@ -8,6 +8,22 @@ objectives:
   - Simulate tag invalidation across cached entries
 ---
 
+## Explain it like I'm 10
+
+Revalidation is telling Next.js that cached data is out of date. You can do it by time, or on demand right after a change. You can clear a whole path or just entries with a certain tag. Good tag design means clearing exactly what changed, no more and no less, and making sure the person who made a change sees it immediately.
+
+Think of a library with labels on its shelves. If one book about cats is updated, you want to replace only books labelled "cat-42", not the entire animal section.
+
+Example: the price of product 42 changes, so the code calls revalidateTag("product-42", "max"). The /products/42 page and the /home page that shows it (both tagged product-42) refresh; /products/7 stays cached. Adding a new product clears the "products" collection tag instead.
+
+**Words to know**
+- **Revalidation**: marking cached data as stale.
+- **Time-based**: refresh after a set interval.
+- **On-demand**: refresh triggered by code, like after a write.
+- **revalidatePath / revalidateTag**: invalidate by route / by tag.
+- **Read-your-writes**: the user who made a change sees it straight away.
+- **Tag index**: a mapping from tags to cached entries.
+
 ## Options
 
 | Need | Use |

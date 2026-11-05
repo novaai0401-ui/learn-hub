@@ -8,6 +8,23 @@ objectives:
   - Know the server-side protections
 ---
 
+## Explain it like I'm 10
+
+A normal force push says "make the server's branch exactly mine", even if someone else added work there, which can wipe out their commits. Force-with-lease is the polite version: "only overwrite if the server is still where I last saw it".
+
+Imagine a whiteboard everyone writes on. A plain force push erases the board and writes your version. Force-with-lease first checks: "Is the board still exactly as I last saw it?" If a classmate added a line since then, you stop.
+
+Tiny example: you rebased your branch and need to push. Meanwhile Zoe pushed commit Z. "git push --force-with-lease" sees the branch is not where you expected and refuses, saving Z.
+
+The trap: if you fetch (perhaps automatically in your editor), your "last seen" updates to include Z, and the check passes anyway. "--force-if-includes" closes that gap.
+
+Words to know:
+- **Force push**: overwrite the remote branch even if it loses commits.
+- **Lease**: the expected remote position you are checking against.
+- **Stale fetch**: a fetch that updated your view without you looking at the new work.
+- **--force-if-includes**: also require that you actually integrated the remote work.
+- **Branch protection**: server rules that can block force pushes entirely.
+
 ## The problem with --force
 
 After rebasing or amending a branch you already pushed, a normal push is rejected (not a fast-forward). `git push

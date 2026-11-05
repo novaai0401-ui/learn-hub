@@ -8,6 +8,22 @@ objectives:
   - Explain the doubly-linked-list + hash map version
 ---
 
+## Explain it like I'm 10
+
+Two little machines interviewers love. An event emitter lets parts of a program subscribe to named events and be told when they happen. An LRU cache remembers a limited number of recent results and throws out the one used longest ago when it is full.
+
+Think of a radio station (emitter): listeners tune in to a channel, and when the station broadcasts on that channel, all of them hear it. The LRU cache is a small fridge with three shelves: when a fourth item comes in, the item nobody has touched for the longest goes out.
+
+Example: a cache of size 2 holds A and B. You use A, then add C. B is evicted, because A was used more recently.
+
+**Words to know**
+- **Event emitter**: an object with on, off, once and emit for named events.
+- **Listener**: a function registered to run when an event is emitted.
+- **once**: a listener that removes itself after running one time.
+- **LRU (least recently used)**: the eviction rule that removes the item untouched the longest.
+- **Eviction**: removing an item to make room.
+- **Doubly linked list**: a chain where each item links to both neighbours, allowing quick moves.
+
 ## EventEmitter requirements
 
 * `on(event, fn)` returns an unsubscribe function (nice API) and allows multiple listeners.

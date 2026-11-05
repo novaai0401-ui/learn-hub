@@ -8,6 +8,21 @@ objectives:
   - Join three or more tables and reason about fan-out
 ---
 
+## Explain it like I'm 10
+
+Joins can do more than match customers to orders. A cross join makes every possible combination. A self join compares a table with itself, like workers and their bosses who live in the same table. And joining many tables needs care so rows do not multiply.
+
+Imagine an ice cream shop with 3 flavours and 2 cones: every combination gives 6 choices. That is a cross join. A family tree where each person lists their parent from the same list is a self join.
+
+Tiny example: employees Ann (boss: none), Bob (boss: Ann), Cat (boss: Bob). A self join shows "Bob reports to Ann". Joining again finds Cat's skip-level manager: Ann.
+
+**Words to know**
+- **CROSS JOIN**: every row of one table paired with every row of the other.
+- **Self join**: joining a table to itself using two different nicknames.
+- **Alias**: a short nickname for a table inside a query.
+- **Fan-out**: when one row matches many rows and totals get counted too many times.
+- **Multi-table join**: chaining several joins together in one query.
+
 ## CROSS JOIN: every combination
 
 ```sql setup

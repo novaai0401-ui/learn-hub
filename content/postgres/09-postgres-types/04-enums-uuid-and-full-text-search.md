@@ -9,6 +9,25 @@ objectives:
   - Know the common extensions (pg_stat_statements, pg_trgm, pgcrypto, PostGIS) and how CREATE EXTENSION works
 ---
 
+## Explain it like I'm 10
+
+This lesson has three handy tools. Enums limit a column to a fixed set of words. UUIDs are long random IDs that are safe to create anywhere. Full-text search finds documents by meaning-ish words, not exact letters.
+
+- **Enums**: like a traffic light that can only be red, amber or green, in that order.
+- **UUIDs**: like giving each sticker a code so long that two people making codes at once will practically never clash.
+- **Full-text search**: like a librarian who knows "running", "runs" and "ran" are all about "run".
+
+Tiny example: searching posts for "cats" also finds "cat", and results are ranked so the post mentioning cats three times comes first.
+
+**Words to know**
+- **Enum**: a custom type with a fixed, ordered list of allowed values.
+- **Lookup table**: a small table of allowed values, easier to change than an enum.
+- **UUID**: a 128-bit identifier, usually random.
+- **tsvector**: a document broken into normalised search words.
+- **tsquery**: a search question made of words and operators.
+- **Stemming**: reducing words to a root form.
+- **Extension**: an add-on package of features for Postgres.
+
 ## Enums
 
 ```sql setup

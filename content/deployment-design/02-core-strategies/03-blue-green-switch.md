@@ -8,6 +8,23 @@ objectives:
   - Explain what blue-green does not solve
 ---
 
+## Explain it like I'm 10
+
+Blue-green deployment means keeping two complete copies of your environment. Blue runs the current version, green gets the new one. When green is tested, you switch all traffic from blue to green in one move, and you can switch back if needed.
+
+Think of two identical stages in a theatre. The audience watches stage blue while the crew sets up stage green behind a curtain. At the right moment the spotlight swings to green. If an actor forgets their lines, swing back to blue.
+
+Tiny example: blue runs v1. Green is started with v2 and tested privately. The router or load balancer is changed to send traffic to green. Blue is kept for an hour in case you need to go back.
+
+Where the picture stops working: both stages usually share the same database, so if v2 changes the data in a way v1 cannot read, switching back will not save you.
+
+Words to know:
+- **Blue / green**: the current and the new environment.
+- **Cutover / switch**: moving traffic from one to the other.
+- **Router / load balancer**: the component that decides where traffic goes.
+- **Shared state**: databases, caches or queues both environments use.
+- **State machine**: a set of allowed steps, like "deploy, verify, switch, retire".
+
 ## The idea
 
 Run two full production environments. **Blue** serves users. Deploy to **green**, test it privately, then move traffic in one step. Blue stays as an instant rollback target until you trust green.

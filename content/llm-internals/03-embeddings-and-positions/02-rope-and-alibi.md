@@ -8,6 +8,25 @@ objectives:
   - Implement ALiBi biases and compare them with RoPE
 ---
 
+## Explain it like I'm 10
+
+Most modern models mark position with RoPE. Instead of adding a "seat number" note, it turns each token's arrows by an angle set by its position. When two tokens compare arrows, only the difference in their turning matters, so the model sees how far apart they are, not their absolute places.
+
+Picture two kids on a merry-go-round. If one sits 3 seats behind, the angle between them stays the same however far the ride spins. RoPE uses that idea: "3 apart" looks the same at the start of a book or on page 100.
+
+Tiny example: a word at position 2 comparing with a word at position 9 gets exactly the same score as the same words at 50 and 57.
+
+To read longer texts than it trained on, slow the turning so big positions still use familiar angles.
+
+ALiBi is a different trick: no turning at all, just a small penalty that grows with distance, so far-away tokens count a bit less.
+
+Words to know:
+- **RoPE (rotary position embedding)**: rotating queries and keys by an angle set by position.
+- **Query and key**: the two lists of numbers attention compares to decide who looks at whom (next module).
+- **Relative position**: how far apart two tokens are, rather than their exact seat numbers.
+- **Position interpolation, NTK scaling, YaRN**: ways of rescaling the angles to stretch a model to longer texts.
+- **ALiBi**: subtracting a distance-based penalty from attention scores, with a different slope per head.
+
 ## Rotary position embeddings (Su et al. 2021)
 
 RoPE is used by Llama, Mistral, Qwen, Gemma, DeepSeek and most current open models. Instead of adding a vector,

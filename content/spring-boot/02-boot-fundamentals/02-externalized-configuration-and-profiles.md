@@ -8,6 +8,23 @@ objectives:
   - Implement placeholder resolution and relaxed name matching
 ---
 
+## Explain it like I'm 10
+
+You want the same app to run on your laptop, in testing and in production, with different settings like database addresses. Spring Boot reads settings from outside the code, from files, environment variables and command-line flags, and decides which one wins.
+
+Think of a recipe that says "oven temperature: see the note on the fridge". At home the note says 180, at Grandma's it says 170. Same recipe, different notes. If someone shouts a number across the kitchen, that beats the fridge note.
+
+Tiny example: application.properties says server.port=8080. An environment variable SERVER_PORT=9090 overrides it. Turning on the "prod" profile also loads application-prod.properties, which can change the database address.
+
+**Words to know**
+- **Externalized configuration**: settings kept outside the code.
+- **application.properties / application.yml**: the main settings files, in two formats.
+- **Property source**: one place settings come from, like a file or environment variables.
+- **Precedence**: the order deciding which source wins when two set the same setting.
+- **Relaxed binding**: SERVER_PORT, server.port and server-port all mean the same setting.
+- **Placeholder**: ${name} inside a setting, replaced with another setting's value.
+- **Profile**: a named set of settings, like dev or prod.
+
 ## One binary, many environments
 
 12-factor rule III: configuration lives outside the artifact. Boot's `Environment` is a layered stack of

@@ -8,6 +8,24 @@ objectives:
   - Explain what the default seccomp profile blocks and why --privileged is dangerous
 ---
 
+## Explain it like I'm 10
+
+Even a non-root container can be locked down further: remove special powers it does not need, stop it gaining new ones, make its files read-only, and block risky system calls.
+
+Think of a classroom helper's badge. By default, it opens several doors. Hardening is taking off the doors they never need, gluing it so it cannot be upgraded, making their notebook pen-proof except for one scrap pad, and giving the receptionist a list of requests they must refuse.
+
+Tiny example: --cap-drop=ALL --cap-add=NET_BIND_SERVICE keeps only the power to use ports below 1024. --security-opt no-new-privileges stops a program from gaining extra rights. --read-only with --tmpfs /tmp leaves only /tmp writable. The default seccomp profile blocks dangerous calls like mounting filesystems. --privileged removes all these walls.
+
+**Words to know**
+- **Capability**: one slice of root's power, like binding low ports.
+- **cap-drop / cap-add**: remove or add capabilities.
+- **no-new-privileges**: blocks gaining rights through setuid programs.
+- **Read-only root filesystem**: the container cannot change its own files.
+- **System call (syscall)**: a request from a program to the kernel.
+- **seccomp**: a filter on which syscalls are allowed.
+- **AppArmor / SELinux**: Linux security modules restricting what processes can access.
+- **--privileged**: gives a container nearly full host access.
+
 ## Capabilities
 
 Root's power is split into ~40 capabilities. Docker's default set for containers is a reduced list:

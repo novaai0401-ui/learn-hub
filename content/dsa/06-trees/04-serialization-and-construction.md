@@ -8,6 +8,24 @@ objectives:
   - Explain which traversal combinations uniquely determine a tree
 ---
 
+## Explain it like I'm 10
+
+Serialising a tree means writing it as a line of text so it can be saved or sent. Deserialising rebuilds the tree from that text. You can also rebuild a tree from two different visit orders.
+
+**Picture it:** describing a Lego tower over the phone. "Red block; on its left, blue; nothing under blue; on the right, green." Saying "nothing here" is essential; without it, your friend cannot tell where one branch stops and the next begins.
+
+**Tiny example:** a root 1 with left child 2 and no right child. Pre-order with null markers: 1, 2, null, null, null. Rebuilding reads 1, then builds its left from 2, sees two nulls for 2's children, then a null for 1's right.
+
+From pre-order [3, 9, 20] and in-order [9, 3, 20]: 3 is the root; 9 is left of 3 in in-order, so left child; 20 is right.
+
+**Words to know:**
+- **Serialise**: convert a structure to a string.
+- **Deserialise**: rebuild the structure from the string.
+- **Null marker**: a symbol meaning "no child here".
+- **Pre-order**: node, then left, then right.
+- **In-order**: left, then node, then right.
+- **Structural comparison**: checking two trees have the same shape and values.
+
 ```js setup
 class TreeNode { constructor(val, left = null, right = null) { this.val = val; this.left = left; this.right = right; } }
 function build(arr) {

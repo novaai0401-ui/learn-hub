@@ -8,6 +8,21 @@ objectives:
   - Jump from a subgraph to a parent node with Command.PARENT
 ---
 
+## Explain it like I'm 10
+
+A subgraph is a whole graph used as one step inside a bigger graph. It lets teams build pieces separately and plug them together.
+
+Think of a school with many clubs. The chess club runs its own meetings with its own notes. The school calendar just says "chess club meets here". If the club uses the same notebook as the school, it can just share it; if it uses a different one, someone must copy the info in and out.
+
+Example: a translation subgraph takes `text_en` and gives `text_fr`. The parent graph keeps `question` and `answer`, so a small wrapper node copies values in and out.
+
+Words to know:
+- **Subgraph**: a compiled graph used as a node in another graph.
+- **Parent graph**: the bigger graph that contains it.
+- **Shared keys**: state keys both graphs use, so the subgraph can be added directly.
+- **Wrapper node**: a function that maps parent state to subgraph input and back.
+- **Command.PARENT**: lets a node inside the subgraph jump to a node in the parent.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

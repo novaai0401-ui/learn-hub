@@ -8,6 +8,24 @@ objectives:
   - Spot correlated failure
 ---
 
+## Explain it like I'm 10
+
+Availability is the share of time a service works, often written as "nines", like 99.9 percent. This lesson shows how to calculate it when a service depends on other services, and why a chain is only as strong as its weakest links.
+
+Think of a string of fairy lights wired one after another: if any bulb fails, the whole string goes dark. Two separate strings side by side are different: the room stays lit if either string works. Serial parts multiply their weaknesses; parallel parts cover for each other.
+
+Tiny example: your app (99.9 percent) needs a database (99.9 percent). In series: 0.999 times 0.999 is about 99.8 percent, worse than either. Two independent copies of a 99 percent service in parallel: only fails when both fail, 1 minus 0.01 times 0.01 is 99.99 percent.
+
+Where the picture stops working: copies often share a cause of failure, like the same bad config, so real parallel gains are smaller than the maths says.
+
+Words to know:
+- **Availability**: fraction of time the service works.
+- **Nines**: 99.9 percent is three nines, about 43 minutes down a month.
+- **Serial / parallel**: all parts needed / any one part enough.
+- **MTBF / MTTR**: average time between failures / average time to recover.
+- **Common cause failure**: one problem breaking several copies at once.
+- **SLO**: the availability target you promise yourself.
+
 | Availability | Downtime per 30 days |
 |---|---|
 | 99% | 7.2 h |

@@ -8,6 +8,23 @@ objectives:
   - Choose meaningful quality gates
 ---
 
+## Explain it like I'm 10
+
+Not all tests are equal. Small, fast tests check one piece; big, slow tests check the whole app like a user would. The testing pyramid says to have many small tests and few big ones, and a pipeline runs the fast ones first so you learn about problems quickly.
+
+Think of checking a bike before a race. First you squeeze each brake and spin each wheel (unit tests, seconds). Then you check the chain and gears work together (integration). Finally you ride once around the track (end-to-end, minutes). If a brake fails the first check, you do not bother riding the track.
+
+Tiny example: 800 unit tests run in 40 seconds, 60 integration tests in 3 minutes, 10 end-to-end tests in 8 minutes. Running units first means most mistakes are caught in under a minute. A quality gate fails the build if coverage on changed code drops below 80 percent.
+
+Words to know:
+- **Unit test**: tests one small piece in isolation.
+- **Integration test**: tests several pieces working together.
+- **Contract test**: checks two services agree on their interface.
+- **End-to-end (e2e) test**: tests the whole system like a user.
+- **Visual test**: compares screenshots of the UI.
+- **Fail-fast**: run quick checks first and stop at the first failure.
+- **Quality gate**: a rule that blocks the pipeline, such as minimum coverage.
+
 ## Layers and where they run
 
 | Layer | Example tools (FE / BE) | Needs | Typical time | Pipeline place |

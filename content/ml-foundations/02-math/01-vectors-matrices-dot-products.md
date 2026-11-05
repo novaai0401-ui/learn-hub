@@ -8,6 +8,27 @@ objectives:
   - Use broadcasting and vectorization instead of loops
 ---
 
+## Explain it like I'm 10
+
+A **vector** is a list of numbers, like a shopping list of amounts. A **matrix** is a table of numbers, like a spreadsheet. Machine learning stores everything this way.
+
+The star operation is the **dot product**: multiply matching items in two lists and add them up. Your basket is 2 apples and 3 pears; prices are 5 and 4 coins. The dot product 2x5 + 3x4 = 22 is your bill. A model's prediction works the same way: features times weights, added up.
+
+The dot product also measures how alike two lists are: lists pointing the same way give a big result, unrelated ones near zero. That is how a computer decides "king" is closer to "queen" than to "apple".
+
+A **matrix multiply** is many dot products at once, like working out bills for a whole queue of shoppers in one go.
+
+Tiny example: [1, 2, 3] dot [4, 5, 6] = 4 + 10 + 18 = 32.
+
+Words to know:
+
+- **Shape**: rows and columns of an array, like (3, 2).
+- **Norm**: the length of a vector.
+- **Cosine similarity**: the dot product of length-1 vectors; compares direction only.
+- **Broadcasting**: numpy stretching a smaller array to match a bigger one.
+- **Vectorization**: processing a whole array at once instead of a slow loop.
+- **Inverse, rank, eigenvector**: undoing a matrix, counting truly different columns, and directions a matrix only stretches.
+
 ## Vectors
 
 A vector is a list of numbers: one data point's features, one word's embedding, one layer's weights.

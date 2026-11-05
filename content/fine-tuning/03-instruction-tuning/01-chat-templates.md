@@ -8,6 +8,22 @@ objectives:
   - Avoid train/inference template mismatches
 ---
 
+## Explain it like I'm 10
+
+A chat app shows separate bubbles for you and the assistant, but the model never sees bubbles. It sees one long string of text. A chat template is the rule that glues the bubbles together, with special marker tokens saying "the user speaks now", "the assistant speaks now" and "this turn is over".
+
+Think of a play script. Each line starts with the speaker's name in capitals and ends with a full stop before the next speaker. An actor trained on scripts written one way will be confused by scripts written another way, and an actor who never learned where his line ends will keep talking.
+
+Tiny example: the messages "user: Hi" and "assistant: Hello!" become one string like: start-marker, user, Hi, end-marker, start-marker, assistant, Hello!, end-marker. At answer time we stop right after "start-marker, assistant" so the model fills in the rest.
+
+Words to know:
+- **Token**: a small piece of text (a word or part of one) the model reads as a single unit.
+- **Special token**: a reserved token used as a control marker, not ordinary text.
+- **Chat template**: the recipe that turns a list of messages into one token string.
+- **EOS / end-of-turn token**: the marker that tells the model to stop writing.
+- **BOS**: the marker placed at the very beginning of the text.
+- **Generation prompt**: the assistant header added at the end so the model knows it is its turn.
+
 ## A model only sees one string
 
 Chat APIs take a list of `{"role", "content"}` messages, but the model consumes one token sequence. The

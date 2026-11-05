@@ -8,6 +8,22 @@ objectives:
   - Detect drift by comparing digests
 ---
 
+## Explain it like I'm 10
+
+Immutable means "never changed after it is made". In deployment, it means you build your app once into a sealed package and send that exact package to testing and then to production, instead of fixing servers by hand or rebuilding for each place.
+
+Think of baking a cake for a competition. You bake one cake, a judge tastes it, and that same cake goes on the winner's table. If you baked a second cake for the table, it might taste different, and the judge's approval would mean nothing.
+
+Tiny example: the build makes image "shop@sha256:ab12..." The test environment runs that digest, tests pass, and production is told to run exactly "sha256:ab12...". Because the digest is a fingerprint of the contents, you can prove nothing changed.
+
+Words to know:
+- **Immutable**: not modified after creation; replaced instead.
+- **Pets vs cattle**: servers lovingly hand-fixed vs identical ones replaced freely.
+- **Snowflake server**: a server so hand-tweaked nobody can rebuild it.
+- **Artifact**: the built output, such as a container image.
+- **Promote**: move the same artifact to the next environment.
+- **Digest**: a hash that uniquely identifies an image's exact contents.
+
 ## Pets, cattle and snowflakes
 
 **Mutable** infrastructure is updated in place: SSH in, `apt upgrade`, copy a jar. After months each server has a unique history, a *snowflake*, and nobody can rebuild it. A rollback means reversing unknown steps.

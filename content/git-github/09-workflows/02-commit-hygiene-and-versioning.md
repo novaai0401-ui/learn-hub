@@ -8,6 +8,22 @@ objectives:
   - Explain how release-please and semantic-release use them
 ---
 
+## Explain it like I'm 10
+
+Good commit hygiene means each commit does one clear thing and has a message explaining why. Conventional Commits adds a simple format to messages so tools can work out the next version number and the changelog automatically.
+
+Think of labelling boxes when moving house. "Kitchen: plates" is far more useful than "stuff". If every box label starts with a type, a helper can count: "three boxes of new things, one fragile box", and plan accordingly.
+
+Tiny example: since v1.2.0 you have "fix: rounding in total", "feat: add coupons" and "docs: readme". A "feat" bumps the minor number, so the next version is v1.3.0. If any commit said "feat!: remove old API" or had "BREAKING CHANGE:", it would be v2.0.0.
+
+Words to know:
+- **Atomic commit**: one commit that contains one logical change.
+- **Conventional Commits**: messages like "type(scope): summary".
+- **feat / fix**: new feature / bug fix commit types.
+- **Breaking change**: a change that can break existing users.
+- **Trailer**: a "Key: value" line at the end of a message, like Co-authored-by.
+- **Changelog**: a list of changes per version.
+
 ## Atomic commits
 
 One logical change per commit: it builds, tests pass, and the message explains *why*. Benefits: easy review, clean

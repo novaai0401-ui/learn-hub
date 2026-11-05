@@ -8,6 +8,22 @@ objectives:
   - Design idempotent operations and consistent error contracts
 ---
 
+## Explain it like I'm 10
+
+An API is the "menu" one piece of software offers others: functions, component props or web endpoints. Good APIs are consistent, unsurprising, able to grow without breaking users, and safe to retry.
+
+**Picture it:** a restaurant menu. Every dish is described the same way, nothing on it surprises you (soup is not served in a shoe), new dishes can be added without removing old ones, and if you accidentally order the same dish twice by pressing the button twice, the kitchen recognises the repeat.
+
+**Tiny example:** a payment request with an idempotency key "abc". The network drops, the client retries with "abc", and the server returns the first result instead of charging twice. Paging with a cursor ("give me items after id 50") stays correct even when new items arrive.
+
+**Words to know:**
+- **API**: the interface other code uses to talk to yours.
+- **Least astonishment**: behave the way users would expect.
+- **Evolvability**: being able to add features without breaking existing users.
+- **Idempotent**: repeating a request has the same effect as doing it once.
+- **Idempotency key**: a client-chosen id that marks repeats.
+- **Cursor pagination**: fetching the next page from a marker, not a page number.
+
 ## Principles that apply at every scale
 
 An API is any contract another developer depends on: a function, a hook, a component's props, a

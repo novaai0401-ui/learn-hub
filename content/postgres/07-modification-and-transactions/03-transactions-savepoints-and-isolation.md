@@ -8,6 +8,23 @@ objectives:
   - Explain MVCC and the anomalies prevented by READ COMMITTED, REPEATABLE READ and SERIALIZABLE
 ---
 
+## Explain it like I'm 10
+
+A transaction bundles several changes so they all happen, or none do. Isolation levels decide how much one transaction can see of others running at the same time.
+
+Think of swapping trading cards. You give one and receive one. If only half happens, someone loses a card. A transaction makes the swap all-or-nothing. A savepoint is like a bookmark in the middle: you can undo back to it without cancelling the whole swap.
+
+Tiny example: move 10 coins from Ana (50) to Bo (20). Both changes commit together: Ana 40, Bo 30. If the second step fails, everything rolls back and Ana still has 50.
+
+**Words to know**
+- **Transaction**: a group of changes treated as one unit.
+- **COMMIT / ROLLBACK**: make the changes permanent, or throw them away.
+- **ACID**: atomic, consistent, isolated, durable: the four promises of transactions.
+- **SAVEPOINT**: a marker you can roll back to inside a transaction.
+- **MVCC**: Postgres keeps several versions of a row so readers and writers do not block each other.
+- **Isolation level**: how strictly transactions are kept apart.
+- **Anomaly**: a strange result from overlap, like reading a value that changes under you.
+
 ## Atomicity
 
 ```sql setup

@@ -8,6 +8,22 @@ objectives:
   - Distinguish the binlog (server) from the redo log (engine)
 ---
 
+## Explain it like I'm 10
+
+InnoDB is MySQL's main storage engine. It keeps often-used data in memory in a buffer pool. Before changing data files, it writes changes to a redo log so it can recover after a crash. It keeps old versions in an undo log to roll back or show consistent snapshots. Separately, the binary log records changes for copying to other servers and for recovery.
+
+Think of a shopkeeper. The buffer pool is the shelf behind the counter with popular items. The redo log is a diary written before each sale so nothing is lost if the lights go out. The undo log is the receipt that lets you reverse a sale. The binlog is the copy of sales sent to head office.
+
+Example: you update a price. InnoDB changes the page in memory, writes the change to the redo log, and commits. The data file is updated later.
+
+**Words to know**
+- **InnoDB / MyISAM**: the transactional default engine / an older non-transactional engine.
+- **Buffer pool**: InnoDB's in-memory cache of data pages.
+- **Redo log**: a write-ahead log for crash recovery.
+- **Undo log**: old row versions for rollback and consistent reads.
+- **Binlog**: the server-level log of changes used for replication and point-in-time recovery.
+- **Write-ahead logging**: logging a change before applying it to data files.
+
 ## InnoDB vs MyISAM
 
 | | InnoDB (default since 5.5) | MyISAM (legacy) |

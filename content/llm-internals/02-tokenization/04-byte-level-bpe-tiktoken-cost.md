@@ -8,6 +8,26 @@ objectives:
   - Estimate API cost and context usage from token counts
 ---
 
+## Explain it like I'm 10
+
+Every character on a computer is stored as one to four small numbers called bytes, and there are only 256 possible bytes. Byte-level BPE starts from those 256 and glues common runs together. Because any text is made of bytes, nothing is ever "unknown": an odd emoji just becomes a few byte pieces.
+
+Before gluing, text is split into chunks: words with their leading space, numbers, punctuation. This stops silly pieces like "dog." that mix a word with a full stop. Some tokenizers also split long numbers into groups of up to three digits.
+
+There are also special tokens, like "end of text", that act as invisible signposts. A user typing those letters must not be able to create the real signpost.
+
+Analogy: a taxi meter. AI services charge per token, and answer tokens usually cost more than question tokens, because each answer token is produced one at a time.
+
+Tiny example: 1,000 questions of 100 tokens each at 1 dollar per million tokens cost 10 cents.
+
+Words to know:
+- **Byte**: a small number from 0 to 255; text is stored as a row of them.
+- **UTF-8**: the common rule for turning characters into bytes.
+- **Pre-tokenization**: the first split of text into chunks before BPE runs.
+- **Special token**: a reserved token used as a signpost, like the end of a document or the start of a chat turn.
+- **tiktoken**: OpenAI's fast tokenizer library.
+- **Context window**: the most tokens a model can handle at once, question and answer together.
+
 ## Bytes as the alphabet
 
 GPT-2 introduced **byte-level BPE**: run BPE over the UTF-8 bytes of text, so the base vocabulary is exactly 256

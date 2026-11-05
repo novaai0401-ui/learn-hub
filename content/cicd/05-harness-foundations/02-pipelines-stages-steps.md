@@ -8,6 +8,22 @@ objectives:
   - Expand matrix and parallelism looping strategies with maxConcurrency
 ---
 
+## Explain it like I'm 10
+
+A Harness pipeline is made of stages, and each stage is made of steps. Steps can be grouped or run in parallel, deploy stages can follow strategies like rolling or canary, and looping strategies can run the same thing many times with different values.
+
+Think of a school sports day. The day (pipeline) has events (stages): running, then jumping. Each event has actions (steps): warm up, race, record times. Some heats run side by side (parallel). A looping strategy is running the same race for each age group.
+
+Tiny example: stage "Build" has steps test and build-image. Stage "Deploy QA" uses a rolling strategy. Stage "Deploy Prod" uses canary. A matrix strategy on a test step with browsers [chrome, firefox] and node [18, 20] creates 4 runs.
+
+Words to know:
+- **Pipeline**: the full automated workflow.
+- **Stage**: a major phase, like CI, Deploy or Approval.
+- **Step / step group**: one action / a set of steps treated together.
+- **Parallel block**: steps or stages that run at the same time.
+- **Execution strategy**: rolling, blue-green, canary or basic deployment.
+- **Matrix / repeat / parallelism**: looping by combinations / over a list / N copies.
+
 ## Structure
 
 ```text

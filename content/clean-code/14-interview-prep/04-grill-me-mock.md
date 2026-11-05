@@ -7,6 +7,21 @@ objectives:
   - Reason through team-scale quality scenarios
 ---
 
+## Explain it like I'm 10
+
+This is a practice interview with tough follow-up chains and real-world scenarios, like inheriting a huge untested app or a shared library slowing every team. The aim is to show calm, step-by-step judgment under pressure.
+
+Think of a coach throwing harder and harder balls at you in practice so the real match feels easy.
+
+Tiny example: "You inherit 400,000 lines with no tests and weekly crashes. What first?" A good start: "Find the files that crash and change most, add characterization tests around them, and add monitoring, before any big clean-up."
+
+Words to know:
+- **Follow-up chain**: question after question digging deeper into your last answer.
+- **Scenario**: a realistic situation to reason through.
+- **Shared `common` library**: one library every team depends on, which can block them all.
+- **p99**: the time the slowest 1 in 100 requests take.
+- **Self-score**: grading your own answers against a checklist.
+
 ## Mock: chains of follow-ups
 
 **Q: You said short functions are good. Show me when they aren't.**

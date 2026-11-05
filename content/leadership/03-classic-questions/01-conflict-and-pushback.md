@@ -8,6 +8,23 @@ objectives:
   - Recognise the red flags interviewers listen for in conflict stories
 ---
 
+## Explain it like I'm 10
+
+"Tell me about a disagreement" checks whether you can disagree well: stay respectful, focus on facts, and reach a decision. "Pushing back on product" checks whether you can say no or "not yet" while keeping trust.
+
+**Picture it:** two friends building a sandcastle disagree about where the moat goes. A good ending is not "I won". It is: they listened, tested the water flow, agreed, and the castle stood. If they could not agree, they asked an adult, then both helped with the chosen plan.
+
+**Tiny example:** product wants infinite scroll on every listing page, about six weeks of work with SEO and accessibility risks. Instead of "no", you offer options with costs: all of it in six weeks, a hybrid in three, or a one-week experiment behind a flag. You recommend one, and product makes the call.
+
+Good answers hit six beats, in order: the stakes, understanding their reasons, the common goal you share, the data, how it was decided, and the relationship afterwards.
+
+**Words to know:**
+- **Conflict**: a real disagreement about what to do.
+- **Pushback**: respectfully challenging a request.
+- **Trade-off**: giving up one thing to get another.
+- **Escalation**: asking someone with authority to decide.
+- **Beat**: one required step in a good answer.
+
 ## What the question is really asking
 
 "Tell me about a conflict with a peer" scores whether you can **disagree on substance while keeping the relationship**, and whether you **resolve** conflict rather than avoid or escalate it immediately. Amazon maps it to *Have Backbone; Disagree and Commit* and *Earn Trust*.

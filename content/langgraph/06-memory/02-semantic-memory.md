@@ -8,6 +8,22 @@ objectives:
   - Decide between hot-path and background memory writes
 ---
 
+## Explain it like I'm 10
+
+There are different kinds of memory: facts (what is true about you), episodes (what happened before), and procedures (how to do things). An AI app can store each kind and look up the ones that match the current question by meaning, not exact words.
+
+Think of how you remember things. You know your friend likes pizza (a fact). You remember last birthday's party (an episode). You know how to tie your shoes (a procedure). When someone says "dinner plans", you think of pizza even though nobody said pizza.
+
+Example: memories "likes pizza" and "has a cat" are stored. The question "what food should I order?" finds "likes pizza" as the closest match.
+
+Words to know:
+- **Semantic memory**: stored facts about the user or world.
+- **Episodic memory**: records of past events or examples.
+- **Procedural memory**: rules or instructions, such as the system prompt.
+- **Embedding**: a list of numbers representing a text's meaning.
+- **Similarity search**: finding stored items whose meaning is closest to a query.
+- **Upsert**: update an item if it exists, otherwise insert it.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

@@ -8,6 +8,23 @@ objectives:
   - Explain referential actions (RESTRICT, CASCADE, SET NULL)
 ---
 
+## Explain it like I'm 10
+
+Constraints are rules you hand to the database so it can say "no" to bad data, even when an app has a bug. The rule lives with the data, so every program that writes to it must obey.
+
+Imagine a library desk. The librarian will not lend a book with no title, will not give two cards the same number, and will not record a loan for a member who does not exist. Those are constraints.
+
+Tiny example: an employees table where each id appears only once, every email is filled in and unique, salary must be more than 0, and the department must really exist. Trying to save a worker with salary 0, or one in department 99 (which does not exist), is refused. One sneaky detail: a CHECK only says no to a clear "false", so an empty (NULL) value slips past it unless the column is also NOT NULL.
+
+**Words to know**
+- **Constraint**: a rule the database checks on every change.
+- **Primary key (PK)**: the column that uniquely names each row, like a library card number.
+- **Foreign key (FK)**: a column that must point at a real row in another table.
+- **UNIQUE**: no two rows may share this value.
+- **CHECK**: a yes-or-no test each row must pass, like "quantity is above 0".
+- **NOT NULL**: the column may not be left empty.
+- **Referential action**: what happens to child rows when the parent row is deleted or changed.
+
 ## Constraints are the schema's immune system
 
 Application code changes every week; the data lives for a decade. Constraints make invalid states

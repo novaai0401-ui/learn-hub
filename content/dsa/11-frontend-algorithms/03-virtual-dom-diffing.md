@@ -8,6 +8,23 @@ objectives:
   - Implement keyed child reconciliation that minimises moves using LIS
 ---
 
+## Explain it like I'm 10
+
+Frameworks like React keep a lightweight copy of the page, the virtual DOM, and compare the old copy with the new one to work out the fewest real page changes. That comparison is a tree-diff problem.
+
+**Picture it:** "spot the difference" between two pictures. Comparing every possible way one picture could have turned into the other is extremely slow. So React uses shortcuts: if a box changed type, replace it whole; and for lists, use name tags (keys) to match items that moved.
+
+**Tiny example:** list [A, B, C] becomes [C, A, B]. With keys, the framework knows all three survived and moves C rather than rebuilding all three. Vue 3 finds the longest run already in order, here A, B, and moves only the rest, here C. Using array positions as keys breaks this when items are inserted or reordered.
+
+**Words to know:**
+- **DOM**: the browser's tree of page elements.
+- **Virtual DOM**: an in-memory description of the page.
+- **Diffing**: comparing two trees to find changes.
+- **Reconciliation**: React's process of applying those changes.
+- **Key**: a stable id that matches list items between renders.
+- **Tree edit distance**: the general, O(n cubed) minimum-changes problem.
+- **LIS**: longest increasing subsequence, used to minimise moves.
+
 ## The theoretical problem
 
 Turning one tree into another with minimal insert, delete and relabel operations is the **tree edit distance** problem. The best general algorithms are about O(n³) (Demaine et al., 2007). For 1,000 nodes that's 10⁹ operations, far too slow for every render.

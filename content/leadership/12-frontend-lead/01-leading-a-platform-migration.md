@@ -8,6 +8,22 @@ objectives:
   - Define objective promote / hold / rollback gates per route
 ---
 
+## Explain it like I'm 10
+
+Many front-end leads are asked about moving a big app to a new platform, such as Next.js or micro-frontends. The safe way is to move a piece at a time, checking each step and being ready to go back.
+
+**Picture it:** replacing the planks of a bridge while people still walk on it. You swap one plank, check it holds, then the next. If a new plank creaks, you put the old one back. A strangler fig is a plant that slowly grows around a tree until it replaces it; migrations borrow that name.
+
+**Tiny example:** route 1 (the about page) moves to the new platform for 5 percent of users. Error rate stays below the gate, so it goes to 50 percent, then 100 percent. Route 2 shows slower loading at 5 percent, so it rolls back while the team fixes it.
+
+**Words to know:**
+- **Migration**: moving from an old system to a new one.
+- **Strangler fig pattern**: replacing a system piece by piece behind the same entrance.
+- **Micro-frontend**: a part of a web app built and deployed by its own team.
+- **Gate**: a check, like error rate or speed, that must pass before rolling further.
+- **Rollback**: switching back to the old version.
+- **Canary**: sending a small share of users to the new version first.
+
 ## What the interviewer is scoring
 
 "Tell me about a migration you led" is the most common lead-level front-end question. Interviewers check five things. Weak answers cover only the second.

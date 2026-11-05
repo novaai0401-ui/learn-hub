@@ -8,6 +8,23 @@ objectives:
   - Sort by multiple keys and directions
 ---
 
+## Explain it like I'm 10
+
+Three of the most used pipeline commands are Where-Object (keep only some items), Select-Object (choose or create properties) and Sort-Object (put items in order). Filtering as early as possible makes scripts faster.
+
+Think of sorting a pile of trading cards. First you keep only the cards from one team (Where). Then you write down just the name and score of each (Select). Finally you put them in order from highest score (Sort). It is quicker to throw away other teams' cards before writing anything down.
+
+Tiny example: with players Ana (9), Leo (6) and Mia (8): Where-Object Score -gt 7 keeps Ana and Mia. Select-Object Name gives just their names. Sort-Object Score -Descending puts Ana first.
+
+Select-Object can also create a new, calculated property, such as a score out of 100.
+
+Words to know:
+- **Where-Object**: keeps items that pass a test.
+- **Select-Object**: picks properties, first or last items, or adds calculated ones.
+- **Sort-Object**: orders items by one or more properties.
+- **Calculated property**: a new property built from an expression.
+- **Filter left**: filtering as early (left) in the pipeline as possible.
+
 ## Sample data
 
 Every cell here starts from the same small list of objects, defined in a hidden setup cell:

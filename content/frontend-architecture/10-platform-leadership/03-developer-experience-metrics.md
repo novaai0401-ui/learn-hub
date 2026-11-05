@@ -8,6 +8,24 @@ objectives:
   - Use metrics to justify platform investments without turning them into targets that get gamed
 ---
 
+## Explain it like I'm 10
+
+Developer experience is how easy and pleasant it is for engineers to do their work. Platform teams measure it, so they know which slow or annoying things to fix first.
+
+**Picture it:** a school measuring how long pupils queue for lunch, how often the printer jams, and how pupils feel about it. Those numbers show where to spend money. But if teachers are rewarded only for "short queues", they might close the queue early, which games the number.
+
+**Tiny example:** a platform team adds a remote build cache, and the slow end of CI (p90) drops from 24 minutes to 9. With 120 engineers each opening 6 pull requests a week and saving 15 minutes on each, that is 180 engineer-hours a week. Numbers like that get a platform project funded. The team also tracks the flake rate: the share of passing runs that only passed after a retry.
+
+**Words to know:**
+- **Developer experience (DevEx)**: how smooth engineering work feels and flows.
+- **DORA**: four delivery metrics, like deploy frequency.
+- **SPACE**: a framework covering Satisfaction, Performance, Activity, Communication and Efficiency.
+- **CI duration**: how long automated checks take.
+- **Flake rate**: share of runs failing without a real bug.
+- **HMR latency**: time for a code change to appear in the browser.
+- **PR cycle time**: from opening a pull request to merging.
+- **Metric gaming**: improving the number without improving reality.
+
 ## Frameworks
 
 - **DORA** (DevOps Research and Assessment): **deployment frequency**, **lead time for changes** (commit to production), **change failure rate** (share of deployments causing a failure that needs remediation) and **time to restore service** (renamed **failed deployment recovery time** in recent DORA reports). They measure delivery throughput and stability together; improving one at the expense of the other shows up.

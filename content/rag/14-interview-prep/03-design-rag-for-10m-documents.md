@@ -8,6 +8,27 @@ objectives:
   - Defend each architecture choice with a trade-off and a metric
 ---
 
+## Explain it like I'm 10
+
+This lesson walks through a full system-design interview answer: build a question-answering assistant over 10 million company documents for 50,000 employees, with citations and respect for who may see what.
+
+Think of planning a school trip for the whole city. Before booking buses, you ask questions: how many children, how far, what time must they be back, any allergies? Then you do the sums: 5,000 children at 50 per bus is 100 buses. Only then do you choose buses, routes and safety rules.
+
+The same order here:
+- Ask about users, load, document types, how fresh answers must be, and permissions.
+- Do the sums: about 88 million chunks, roughly 360 GB of vectors at full precision, about 90 GB if compressed to int8.
+- Pick the architecture, plan ingestion, set up tests, add security and plan a careful rollout.
+
+Tiny example of the sums: if a node has 64 GB and 70 percent can hold index data, each node holds about 45 GB. Split 90 GB of index across those nodes and you need a few shards, each copied twice for safety.
+
+Words to know:
+- **System design**: planning the parts of a large system and why each is chosen.
+- **Capacity math**: estimating storage, memory and cost from basic numbers.
+- **QPS**: questions per second the system must handle.
+- **Shard / replica**: one slice of the data / an extra copy of a slice.
+- **Backfill**: processing all existing documents for the first time.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

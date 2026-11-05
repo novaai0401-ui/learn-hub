@@ -8,6 +8,22 @@ objectives:
   - Choose between varint, ZigZag and fixed for a given distribution
 ---
 
+## Explain it like I'm 10
+
+Varints are great for small positive numbers but terrible for negative ones, which take 10 bytes. ZigZag encoding fixes that for sint types. Other types always use a fixed number of bytes.
+
+Think of numbering seats so that small numbers are close to the front. ZigZag puts seats in the order 0, -1, 1, -2, 2, and so on, so that small negative numbers also get small seat numbers. Fixed-width is like always using a 4-digit locker code, even for locker 7, written as 0007.
+
+Tiny example: with ZigZag, 0 becomes 0, -1 becomes 1, 1 becomes 2, -2 becomes 3. So -1 takes one byte instead of ten. A fixed32 always uses 4 bytes, stored smallest byte first. A bool is a varint 0 or 1, and an enum is a varint of its number.
+
+Words to know:
+- **ZigZag**: maps signed numbers to unsigned ones so small negatives stay small.
+- **sint32 / sint64**: signed types that use ZigZag.
+- **fixed32 / fixed64**: always 4 or 8 bytes.
+- **float / double**: decimal numbers in 4 or 8 bytes.
+- **Little-endian**: the smallest byte is written first.
+- **Signed / unsigned**: whether a number can be negative.
+
 ## ZigZag
 
 `sint32` / `sint64` map signed integers to unsigned so small magnitudes stay small:

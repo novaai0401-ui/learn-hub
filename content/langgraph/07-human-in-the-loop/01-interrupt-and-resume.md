@@ -8,6 +8,23 @@ objectives:
   - Handle several interrupts in one node and in parallel nodes
 ---
 
+## Explain it like I'm 10
+
+Sometimes a graph needs to stop and ask a person something, like "is this OK?". interrupt() pauses the run and saves it. Later you send the answer and the run continues.
+
+Think of a board game where a card says "ask your parent before moving". The game is saved, you go ask, and when you come back you play the card again from its start, this time with the answer in hand.
+
+Example: a node asks "Send email to Sam?". The run pauses. You reply "yes". The node runs again from its first line, and this time interrupt() returns "yes".
+
+Where the picture stops working: the whole node restarts on resume, so anything done before interrupt() happens again, and side effects must come after it.
+
+Words to know:
+- **Human in the loop**: a person reviews or decides during a run.
+- **interrupt()**: pauses the graph and sends a question out.
+- **Command(resume=...)**: the call that sends the answer back in.
+- **Re-execution**: the paused node runs again from the top on resume.
+- **Interrupt id**: a label used to answer the right pause when several happen at once.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

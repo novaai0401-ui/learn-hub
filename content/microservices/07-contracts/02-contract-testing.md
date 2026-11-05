@@ -8,6 +8,23 @@ objectives:
   - Place contract tests in the test strategy
 ---
 
+## Explain it like I'm 10
+
+With many services, full end-to-end tests become slow and flaky. Contract testing checks each pair of services separately: the consumer states what it needs, and the provider proves it delivers that.
+
+Think of a shop and a supplier. Instead of rebuilding the whole high street to test one delivery, the shop writes a list: "every box must have a label, a weight and fit through our door". The supplier checks each box against that list before sending.
+
+Tiny example: the web app's test uses a mock Orders service and records that GET /orders/7 must return id and total. That recording, called a pact, is shared. The Orders team runs it against the real service. Before deploying, a can-i-deploy check confirms the new version satisfies every consumer's pact.
+
+Words to know:
+- **End-to-end test**: testing the whole system together.
+- **Flaky test**: a test that sometimes fails for random reasons.
+- **Contract test**: checks an agreed interface between two parties.
+- **Consumer / provider**: the service that calls, and the one that answers.
+- **Pact**: a tool, and the recorded contract file it produces.
+- **Pact Broker**: a server that stores and shares pacts.
+- **can-i-deploy**: a check that a version is compatible before release.
+
 ## Test strategy
 
 Unit, then component (service with fakes), then **contract**, then a few end-to-end. Full E2E environments for 50 services are slow and flaky, so contract tests give the integration confidence cheaply.

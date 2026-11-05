@@ -8,6 +8,22 @@ objectives:
   - Understand how this track's cells are executed
 ---
 
+## Explain it like I'm 10
+
+MySQL is a database server: a program that stores data in tables and answers questions about it. Apps connect to it as clients and send requests written in SQL, a language for asking and changing data. In this track the examples run on SQLite, a smaller database, so some MySQL-only features are shown but not run.
+
+Think of a school office with filing cabinets. Teachers (clients) send request slips (SQL) like "list every pupil in class 5". The office clerk (server) finds the answer and sends it back.
+
+Example: a table pupils with rows (1, "Ana", 5) and (2, "Leo", 6). SELECT name FROM pupils WHERE class = 5 returns "Ana".
+
+**Words to know**
+- **Database**: an organised store of data.
+- **Table / row / column**: a grid of data / one record / one field.
+- **Client / server**: the app asking / the program answering.
+- **SQL**: Structured Query Language, for querying and changing data.
+- **Relational**: data organised in related tables.
+- **SQLite**: a small embedded database used to run this track's cells.
+
 ## A relational database server
 
 MySQL is an open-source **relational database management system** (RDBMS). It runs as a

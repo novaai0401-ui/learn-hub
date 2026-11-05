@@ -9,6 +9,23 @@ objectives:
   - Explain Podman, Buildah and CRI-O and why OpenShift uses them
 ---
 
+## Explain it like I'm 10
+
+Containers and virtual machines both isolate programs, but differently. Containers share the host's operating system core; virtual machines each run their own. Open standards called OCI let images and runtimes from different tools work together.
+
+Think of a block of flats versus separate houses. Containers are flats: they share the building's foundations and plumbing, so they are light and quick to build. Virtual machines are separate houses, each with its own foundations: heavier, but more separate. OCI is the building code every builder agrees to.
+
+Tiny example: docker run nginx goes from the docker command to dockerd, to containerd, to runc, which asks the kernel to create the namespaces and start nginx. Podman can run the same image without a background daemon. OpenShift uses CRI-O.
+
+**Words to know**
+- **Virtual machine (VM)**: a full simulated computer with its own kernel.
+- **Hypervisor**: software that runs VMs.
+- **OCI**: Open Container Initiative, standards for images and runtimes.
+- **dockerd**: the Docker background service.
+- **containerd**: a runtime manager that handles images and containers.
+- **runc**: the low-level tool that actually creates a container.
+- **Podman / Buildah / CRI-O**: daemonless run, build, and Kubernetes runtime tools.
+
 ## Containers vs virtual machines
 
 ```text

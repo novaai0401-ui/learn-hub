@@ -8,6 +8,23 @@ objectives:
   - Explain why Kubernetes ignores HEALTHCHECK
 ---
 
+## Explain it like I'm 10
+
+A HEALTHCHECK lets Docker regularly test whether the app inside a container is actually working, not just running. The container is marked starting, healthy or unhealthy.
+
+Think of a school nurse checking on a child every 30 seconds. "Are you OK?" If the child answers three times in a row with "no", the nurse marks them unwell. Right after arriving, the child gets a little grace time before checks count.
+
+Tiny example: HEALTHCHECK --interval=30s --timeout=3s --retries=3 CMD curl -f http://localhost:3000/health. The container shows "starting" at first, "healthy" after a pass, and "unhealthy" after 3 failures in a row. Docker itself does not restart an unhealthy container; Kubernetes ignores HEALTHCHECK and uses its own probes.
+
+**Words to know**
+- **HEALTHCHECK**: a Dockerfile instruction defining a health test.
+- **interval**: time between checks.
+- **timeout**: how long one check may take.
+- **retries**: failures in a row needed to become unhealthy.
+- **start-period**: grace time after start where failures do not count.
+- **State machine**: a set of states and rules for moving between them.
+- **Kubernetes probes**: liveness, readiness and startup checks defined in Kubernetes.
+
 ## Syntax and defaults
 
 ```dockerfile

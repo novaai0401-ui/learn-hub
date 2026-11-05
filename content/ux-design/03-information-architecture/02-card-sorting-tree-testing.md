@@ -8,6 +8,22 @@ objectives:
   - Read tree test success and directness
 ---
 
+## Explain it like I'm 10
+
+Card sorting asks users to group topics on cards in ways that make sense to them, which helps you create a structure. Tree testing then checks a structure by asking users to find things in a plain text menu, with no design to distract them.
+
+It is like tidying a toy cupboard. First you ask the children to put toys into piles that feel right: maybe "outdoor" and "building". Then you label shelves and test: "where would you look for the kite?" If most go to the wrong shelf, the labels need work.
+
+Tiny example: in a tree test, 20 users are asked to find "change password". 14 go to Account, then Security, and succeed: 70 percent success. 6 go to Settings first, which suggests a label problem.
+
+Words to know:
+- Card sorting: users group topics written on cards.
+- Open card sort: users make and name their own groups.
+- Closed card sort: users place cards into given groups.
+- Tree testing: finding items in a text-only menu structure.
+- Success rate: share of users who find the right place.
+- Directness: share who got there without going back.
+
 ## Card sorting generates
 
 Participants group labelled cards. **Open**: they name groups, which reveals mental models. **Closed**: groups are

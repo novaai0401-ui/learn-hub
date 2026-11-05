@@ -9,6 +9,21 @@ objectives:
   - Recognise effects that should not exist
 ---
 
+## Explain it like I'm 10
+
+useEffect runs code after React has updated the page, for things outside rendering like timers, subscriptions or fetching. You list the values it depends on; it re-runs only when one changes. It can return a cleanup function that undoes the previous run. A stale closure is when the effect keeps using an old value.
+
+Think of setting an alarm clock. When your wake-up time changes, you first switch off the old alarm (cleanup), then set the new one (effect).
+
+Example: an effect with an empty dependency list starts a timer that calls setCount(count + 1) every second. The count goes to 1 and sticks there, because the timer captured count when it was 0, so it keeps setting 0 + 1. Using the updater form setCount(c => c + 1) fixes it, because React hands in the latest value.
+
+**Words to know**
+- **useEffect**: a hook for side effects after commit.
+- **Dependency array**: the list of values that make the effect re-run when changed (compared with Object.is).
+- **Cleanup**: the function returned by an effect, run before the next effect or unmount.
+- **Stale closure**: a function reading an outdated captured value.
+- **Side effect**: work that reaches outside rendering.
+
 ## The contract
 
 ```tsx

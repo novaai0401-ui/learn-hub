@@ -8,6 +8,23 @@ objectives:
   - Choose IMMUTABLE / STABLE / VOLATILE and FUNCTION vs PROCEDURE
 ---
 
+## Explain it like I'm 10
+
+Functions let you save logic inside the database and call it by name, like a calculator button. Postgres functions can be plain SQL or written in PL/pgSQL, which adds variables, if-statements, loops and error handling.
+
+Think of a vending machine. You press "B4" and out comes a drink; you do not care how it works inside. A function is a button: give it inputs, get an answer.
+
+Tiny example: price_with_tax(100) returns 120. A PL/pgSQL function can try something, catch the error if it fails, and return a friendly message instead.
+
+**Words to know**
+- **Function**: named code that takes inputs and returns a value or rows.
+- **PL/pgSQL**: Postgres's procedural language with variables and control flow.
+- **Set-returning function**: a function that returns many rows.
+- **Volatility (IMMUTABLE, STABLE, VOLATILE)**: a promise about whether the result can change with the same inputs; it affects optimisation and indexing.
+- **SECURITY DEFINER**: runs with the permissions of the function's owner.
+- **Procedure**: like a function but called with CALL and allowed to commit transactions.
+- **Exception**: an error you can catch and handle.
+
 ## The setup defines PL/pgSQL functions
 
 ```sql setup

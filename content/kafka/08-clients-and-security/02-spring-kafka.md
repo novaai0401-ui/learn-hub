@@ -8,6 +8,24 @@ objectives:
   - Configure DefaultErrorHandler, DeadLetterPublishingRecoverer and @RetryableTopic
 ---
 
+## Explain it like I'm 10
+
+Spring Kafka is the Spring Boot way of using Kafka. It gives you a ready-made sender (KafkaTemplate), a simple annotation to receive messages (@KafkaListener), and built-in tools to retry failed messages and park bad ones.
+
+Think of a restaurant with staff already hired. KafkaTemplate is the waiter who takes orders to the kitchen. @KafkaListener is the chef who gets every new order ticket. If a dish fails, the error handler tries again after a short pause, then a longer one; if it still fails, the ticket goes on a special "problem orders" board.
+
+Tiny example: a listener fails on record 17. DefaultErrorHandler retries after 1, 2 and 4 seconds. Still failing, it publishes record 17 to "orders.DLT" and moves on to record 18.
+
+Words to know:
+- **KafkaTemplate**: Spring's helper for producing records.
+- **@KafkaListener**: an annotation marking a method that consumes records.
+- **Container concurrency**: how many consumer threads a listener runs.
+- **Ack mode**: when Spring commits offsets.
+- **DefaultErrorHandler**: retries with back-off and then recovers the record.
+- **Back-off**: waiting longer between each retry.
+- **Dead-letter topic (DLT)**: where failed records are sent.
+- **@RetryableTopic**: retries via separate delay topics without blocking.
+
 ## Configuration
 
 ```yaml

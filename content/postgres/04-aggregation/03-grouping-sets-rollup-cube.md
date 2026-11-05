@@ -8,6 +8,22 @@ objectives:
   - Know when CUBE is overkill
 ---
 
+## Explain it like I'm 10
+
+Reports often need subtotals and a grand total. Instead of writing several queries and stacking them, GROUPING SETS, ROLLUP and CUBE make all of them in one go.
+
+Think of a school fair. You want sales per stall per day, then the total for each stall, then the total for the whole fair. ROLLUP produces all three levels like nested boxes. CUBE also gives the total per day across all stalls, so every combination appears.
+
+Tiny example: lemonade sold 5 on Monday and 3 on Tuesday; cookies sold 2 on Monday. ROLLUP gives each line, lemonade 8, cookies 2, and grand total 10. In a subtotal row the missing column shows NULL, and GROUPING() tells you it is a subtotal, not real missing data.
+
+**Words to know**
+- **Subtotal**: a total for one part of the data.
+- **Grand total**: the total for everything.
+- **GROUPING SETS**: list exactly which groupings you want.
+- **ROLLUP**: groupings from most detailed down to the grand total, step by step.
+- **CUBE**: every possible combination of the chosen columns.
+- **GROUPING()**: returns 1 when a NULL in that row means "rolled up here".
+
 ## The problem: a report with subtotals
 
 ```sql setup

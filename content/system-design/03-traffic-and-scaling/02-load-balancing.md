@@ -8,6 +8,23 @@ objectives:
   - Configure health checks, connection draining and slow start
 ---
 
+## Explain it like I'm 10
+
+A load balancer is the traffic director that sits in front of many servers and decides which one gets each request. It also notices sick servers and stops sending them work.
+
+Think of a supermarket greeter pointing shoppers to checkout lanes. A simple greeter just takes turns: lane 1, lane 2, lane 3. A smarter one looks for the shortest queue. A clever shortcut is to glance at just two random lanes and pick the shorter one, which works almost as well as checking every lane. If a cashier goes on break, the greeter stops sending people there.
+
+Tiny example: three servers with weights 5, 1 and 1. Out of every 7 requests, server A gets 5 and B and C get 1 each, spread out so A is not hit 5 times in a row.
+
+Words to know:
+- **Load balancer**: a component that spreads requests across servers.
+- **L4 balancer**: one that only looks at addresses and ports, not the request content.
+- **L7 balancer**: one that reads the HTTP request (path, headers) to decide.
+- **Round robin**: giving requests to servers in turn.
+- **Least connections**: picking the server with the fewest active requests.
+- **Health check**: a regular "are you OK?" test of each server.
+- **Draining**: letting a server finish current work before removing it.
+
 ## L4 vs L7
 
 | | L4 (transport) | L7 (application) |

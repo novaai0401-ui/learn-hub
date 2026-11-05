@@ -8,6 +8,22 @@ objectives:
   - Reduce client JavaScript with boundary placement and lazy loading
 ---
 
+## Explain it like I'm 10
+
+Core Web Vitals are three measurements of how a page feels to real users: how fast the main content appears, how quickly the page responds when you tap, and how much things jump around while loading. They are judged on the slower end of real visits. Next.js has levers for each, and sending less JavaScript helps all of them.
+
+Think of a school report with three grades: arriving on time, answering questions quickly, and sitting still. The grade is based on how you did on most days, not your best day.
+
+Example: sort 100 visits from fastest to slowest; the 75th one is the p75 score, so 75 of them were that fast or faster. If that LCP is 2.5 seconds or less, it is rated good.
+
+**Words to know**
+- **LCP (Largest Contentful Paint)**: when the biggest content element appears.
+- **INP (Interaction to Next Paint)**: how fast the page responds to interactions.
+- **CLS (Cumulative Layout Shift)**: how much the layout moves unexpectedly.
+- **75th percentile (p75)**: the value 75 percent of visits are at or below.
+- **Real-user monitoring**: measuring from actual visitors' browsers.
+- **Bundle analysis**: inspecting what JavaScript is shipped.
+
 ## The three vitals (75th percentile of real users)
 
 | Metric | Good | Measures | Typical Next.js levers |

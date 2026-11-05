@@ -8,6 +8,23 @@ objectives:
   - Make backups atomic, verified and restorable
 ---
 
+## Explain it like I'm 10
+
+A backup is a saved copy of your data that you can restore if something goes wrong. This lesson covers making archives, giving them clear names, keeping only the latest few, and checking they really work.
+
+Think of photographing your Lego castle each evening and keeping the photos in a box. You label each one with the date, keep the last seven, and throw older ones away. But a photo only counts if you have once tried rebuilding the castle from it.
+
+Tiny example: tar -czf backup-2026-11-05.tar.gz data/ makes a compressed archive. tar -tzf lists what is inside. Keeping the last 7 means sorting names by date and deleting the rest.
+
+Words to know:
+- **Archive**: one file holding many files.
+- **tar**: the classic tool to create and unpack archives.
+- **Compression**: making files smaller, like gzip (.gz).
+- **Rotation**: keeping only the newest N backups.
+- **Checksum**: a short fingerprint used to check a file did not change.
+- **Atomic publish**: making a finished backup visible only once complete.
+- **Restore test**: actually recovering data to prove the backup works.
+
 ## tar in one table
 
 | Command | |

@@ -8,6 +8,21 @@ objectives:
   - Decide between a modular monolith and micro-frontends with explicit criteria
 ---
 
+## Explain it like I'm 10
+
+Micro-frontends split one website into pieces that different teams build and release separately. They solve a team-organisation problem, but they add real costs, so they are not always the right choice.
+
+**Picture it:** a school fair where each class runs its own stall. Classes can set up and change their stall without asking the others. But someone must plan the layout, make sure the signs look alike, and stop two stalls both selling the same sweets. For a small fair with two classes, one shared stall is easier.
+
+**Tiny example:** ten teams on one shop site keep blocking each other's releases. Splitting checkout, search and account into separately deployed parts lets each team ship daily. A three-person team doing the same would just add overhead; a well-organised single app, a modular monolith, is better there.
+
+**Words to know:**
+- **Micro-frontend (MFE)**: a part of the UI owned and deployed by one team.
+- **Independent deployment**: releasing one part without releasing the others.
+- **Modular monolith**: one app with strict internal module boundaries.
+- **Overhead**: extra work and complexity a choice brings.
+- **Autonomy**: a team's freedom to decide and ship on its own.
+
 ## What they are
 
 A micro-frontend (MFE) is a slice of a web UI that **one team owns end to end**, builds and deploys **independently**, and that is composed with other slices into one product. The analogy is microservices, applied to the UI, usually split **vertically by business domain** (search, product page, checkout, account) rather than horizontally by technical layer.

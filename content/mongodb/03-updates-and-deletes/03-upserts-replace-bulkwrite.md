@@ -8,6 +8,22 @@ objectives:
   - Batch writes with bulkWrite and choose ordered vs unordered
 ---
 
+## Explain it like I'm 10
+
+Three handy write tools: an upsert (update it if it exists, otherwise create it), a full replace (swap the whole document), and a bulk write (send many writes in one trip).
+
+**Picture it:** a sticker chart. "Add a star for Mia, and if Mia has no row yet, make one" is an upsert. Tearing up Mia's row and writing a fresh one is a replace, and anything you forgot to rewrite is gone. Handing the teacher one list of ten changes instead of walking up ten times is a bulk write.
+
+**Tiny example:** two helpers both upsert Mia at the same instant. Without a rule saying names must be unique, Mia could get two rows. A unique index makes one of them fail, and a retry then updates the single row.
+
+**Words to know:**
+- **Upsert**: update-or-insert in one operation.
+- **Idempotent**: doing it twice has the same effect as doing it once.
+- **Unique index**: a rule that no two documents share a value.
+- **replaceOne**: replace every field except `_id`.
+- **bulkWrite**: many inserts, updates and deletes in one request.
+- **Ordered / unordered**: stop at first error / keep going.
+
 ```mongo setup
 db.counters.insertMany([
   { _id: "pageviews:/home", n: 41 },

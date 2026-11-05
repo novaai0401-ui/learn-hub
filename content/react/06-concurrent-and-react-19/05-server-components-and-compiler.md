@@ -8,6 +8,23 @@ objectives:
   - Explain what the React Compiler does and what it requires of your code
 ---
 
+## Explain it like I'm 10
+
+Server Components are components that run only on the server. They can read databases directly and send finished output to the browser, without sending their code. Components that need clicks and state are marked as client components. Separately, the React Compiler is a build tool that adds memoisation for you automatically.
+
+Think of a restaurant kitchen. Server Components are dishes cooked fully in the kitchen and served ready. Client components are build-your-own tacos you assemble at the table, so the ingredients (code) must come to you.
+
+Example: a Post server component reads the post from the database and turns its Markdown into HTML on the server, so the heavy Markdown library never reaches the browser. Inside it, a LikeButton is a client component (its file starts with "use client"), because it needs state and a click handler.
+
+Where the picture stops working: Server Components are not the same as server-side rendering; SSR produces HTML for any component, while Server Components never run in the browser at all.
+
+**Words to know**
+- **Server Component**: runs only on the server; its code is not sent to the browser.
+- **Client Component**: runs in the browser and can use state and effects.
+- **"use client"**: a directive marking the client boundary.
+- **SSR**: rendering HTML on the server for the first page load.
+- **React Compiler**: automatically memoises components and values at build time.
+
 ## Server Components (concept)
 
 React Server Components (RSC, stable as a React 19 feature; the bundler integration is framework-specific) are components that **run only on the server** (or at build time). Their output is a serialised tree (the "RSC payload"), not HTML; the client merges it into the React tree. Their code never ships to the browser.

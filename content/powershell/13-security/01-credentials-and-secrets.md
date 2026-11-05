@@ -8,6 +8,24 @@ objectives:
   - Store and retrieve secrets with SecretManagement or a vault
 ---
 
+## Explain it like I'm 10
+
+Scripts often need passwords or tokens. This lesson covers PowerShell's credential object, what SecureString really protects, saving secrets safely on Windows, and using a proper secret vault.
+
+Think of a key to the school's sports shed. You can keep it in a locked pocket (SecureString), but the moment you use it to open the door, it is in your hand. You can lock it in a drawer only you can open (DPAPI). Best of all, the caretaker keeps keys in a safe and hands them out when needed (a vault).
+
+Tiny example: $cred = Get-Credential stores a user name and a protected password. $cred | Export-Clixml cred.xml saves it so only the same user on the same computer can read it. Get-Secret -Name ApiKey reads from a registered vault.
+
+Where the picture stops working: SecureString mainly hides secrets in memory; on Linux and Mac it is not encrypted at all.
+
+Words to know:
+- **PSCredential**: an object holding a user name and password.
+- **SecureString**: a string type meant to keep text out of plain memory.
+- **DPAPI**: Windows data protection tied to a user and machine.
+- **Export-Clixml**: saves objects to XML, protecting SecureStrings on Windows.
+- **SecretManagement**: a module for reading secrets from vaults.
+- **Vault**: a secure store for secrets.
+
 ## PSCredential
 
 A `PSCredential` holds a user name and a **SecureString** password. Functions should take `[PSCredential]` (PSSA rule `PSUsePSCredentialType`), never a plain `[string] $Password`.

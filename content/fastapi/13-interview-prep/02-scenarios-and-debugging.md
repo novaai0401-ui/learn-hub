@@ -8,6 +8,23 @@ objectives:
   - Explain fixes in terms of mechanism and prevention
 ---
 
+## Explain it like I'm 10
+
+Senior interviews often describe a real problem, like "the API got slow" or "users see each other's data", and ask how you would investigate. This lesson gives a calm way to answer, and a bug hunt in real code.
+
+Think of a detective. Do not guess the culprit at once. Gather clues (logs, metrics), list suspects (blocking calls, pool limits, shared state), test each one, then fix and make sure it cannot happen again.
+
+Tiny example: "Under load, every request takes 2 seconds." Clue: one endpoint is async def and calls a blocking library. Fix: make it def or use an async client. "User B saw User A's cart." Clue: a module-level variable stored the current user and was shared across requests. Fix: keep per-request data in dependencies or contextvars.
+
+**Words to know**
+- **Scenario question**: an interview question describing a realistic incident.
+- **Symptom / root cause**: what you see, and why it happens.
+- **Blocking call**: code that holds the event loop.
+- **Shared state**: data stored where all requests can see it.
+- **Pool exhaustion**: all database connections in use.
+- **Code review**: reading code to find problems before they ship.
+- **Postmortem**: a write-up after an incident, focused on prevention.
+
 ## How to answer a scenario
 
 1. **Clarify** the symptom: which endpoints, since when, which metrics, after which deploy.

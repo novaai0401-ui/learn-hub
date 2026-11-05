@@ -8,6 +8,25 @@ objectives:
   - Explain the race that makes "update cache on write" dangerous and why delete is preferred
 ---
 
+## Explain it like I'm 10
+
+A cache keeps a fast copy of data from a slow database. There are a few classic ways to keep the copy and the original in step when reading and writing.
+
+Think of a class whiteboard with today's lunch menu copied from the kitchen's book.
+- **Cache-aside**: when someone asks, look at the board; if it is blank, check the book and write it up.
+- **Write-through**: whenever the kitchen changes the book, it updates the board at the same time.
+- **Write-behind**: the kitchen writes on the board first and updates the book later; fast, but if the board is wiped, changes could be lost.
+
+Tiny example: GET product:7 misses, so the app reads the database, stores it in Redis with a 5-minute TTL, and returns it. When the price changes, the app updates the database and deletes the cached copy.
+
+**Words to know**
+- **Cache hit / miss**: found in the cache, or not.
+- **Cache-aside (lazy loading)**: the app fills the cache on a miss.
+- **Write-through**: write to cache and database together.
+- **Write-behind (write-back)**: write to cache, save to database later.
+- **Invalidation**: removing or updating stale cached data.
+- **Consistency**: how closely the cache matches the database.
+
 ## Cache-aside (lazy loading)
 
 The application owns the logic; Redis knows nothing about the database.

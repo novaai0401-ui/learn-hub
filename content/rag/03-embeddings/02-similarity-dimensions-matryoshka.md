@@ -8,6 +8,28 @@ objectives:
   - Estimate memory for an index and the savings of int8 and binary quantization
 ---
 
+## Explain it like I'm 10
+
+Once texts are lists of numbers, we need a way to say how close two lists are, and a way to store millions of them without running out of memory. This lesson covers both.
+
+Measuring closeness: picture arrows drawn from the middle of a room. You can compare which way two arrows point (cosine), multiply them, which also rewards long arrows (dot product), or measure the gap between their tips (distance). If every arrow is first made the same length, all three give the same ranking.
+
+Saving memory:
+- **Fewer numbers**: Matryoshka models are like Russian nesting dolls; the first 64 numbers already form a small but useful version, so you can keep just those.
+- **Rougher numbers**: store each number as a small whole number (int8), or only as "positive or not" (binary, one bit).
+
+Tiny example: a vector of 1,000 numbers at 4 bytes each is 4,000 bytes. As int8 it is 1,000 bytes; as binary, 125 bytes. Binary is rough, so we re-check the top few candidates with the full numbers.
+
+Where the picture stops working: keeping only the first numbers works well only if the model was trained the nesting-doll way.
+
+Words to know:
+- **Cosine similarity**: closeness by angle only.
+- **Normalize**: rescale a vector to length 1.
+- **Quantization**: storing numbers with less precision to save space.
+- **Hamming distance**: how many bits differ between two binary codes.
+- **Re-scoring**: re-checking top candidates with full-precision vectors.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

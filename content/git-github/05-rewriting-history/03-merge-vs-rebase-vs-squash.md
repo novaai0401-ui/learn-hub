@@ -8,6 +8,23 @@ objectives:
   - Recommend a policy and defend it
 ---
 
+## Explain it like I'm 10
+
+There are three common ways to bring a finished branch into main: merge it (keep everything plus a joining commit), rebase it (replay it so history is a straight line), or squash it (crush all its commits into one). Each leaves a different-looking history.
+
+Think of adding a new chapter to a class book. Merge: glue in all the draft pages plus a note "chapter added here". Rebase: rewrite the drafts neatly at the end, in order. Squash: replace all drafts with one clean final chapter page.
+
+Tiny example: feature has commits F1, F2, F3. Merge gives F1, F2, F3 plus merge commit M. Rebase gives F1', F2', F3' in a line. Squash gives one commit S containing all three changes.
+
+The choice matters for later tools: smaller commits help bisect find bugs precisely, one squashed commit is easiest to revert.
+
+Words to know:
+- **Merge commit**: a commit that joins two lines of history.
+- **Linear history**: commits in one straight line, no joins.
+- **Squash merge**: all branch changes as one new commit.
+- **Bisect / revert / blame**: find a bad commit / undo a commit / see who changed a line.
+- **Team policy**: the agreed rule for which button to use.
+
 ## Same feature, three histories
 
 ```bash run

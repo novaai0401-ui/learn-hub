@@ -8,6 +8,24 @@ objectives:
   - Use copy/deepcopy correctly, including __copy__/__deepcopy__
 ---
 
+## Explain it like I'm 10
+
+Python can ask "are these equal?" or "are these the very same object?". The second sometimes seems to work for numbers and text, but only by luck. This lesson also covers values that collide as dict keys, the odd "not a number" value, and how copying really works.
+
+Think of two library copies of one book: equal words, different physical books. The library happens to keep a single shared copy of very popular small books, so "same book?" sometimes says yes, but that is a library habit, not a rule.
+
+Tiny example: two separately made 256s are one object; two 257s may not be. 1, 1.0 and True are equal with the same fingerprint, so {1: "int", True: "bool", 1.0: "float"} has one entry. "Not a number" is not equal even to itself. A deep copy protects a game board from later changes and keeps two shared player references pointing at one copied player.
+
+Words to know:
+- **Identity (is) / equality (==)**: same object / same value.
+- **Small-int cache**: -5 to 256 are shared ready-made.
+- **Interning**: one shared copy of some strings.
+- **Hash**: a key's fingerprint.
+- **NaN**: a float never equal to anything, even itself.
+- **Shallow / deep copy**: outer container / everything inside.
+- **Memo**: deepcopy's record of what it already copied.
+- **__deepcopy__**: a class's custom deep-copy hook.
+
 ## `is` on ints and strings is an implementation detail
 
 CPython caches ints in `[-5, 256]` and interns some strings, so `is` can appear to work. It

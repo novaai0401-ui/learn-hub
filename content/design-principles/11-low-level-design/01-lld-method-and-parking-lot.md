@@ -8,6 +8,22 @@ objectives:
   - Field the standard extension questions without redesigning
 ---
 
+## Explain it like I'm 10
+
+Low-level design (LLD) interviews ask you to design the classes for a small system, like a parking lot. A repeatable method stops you from freezing.
+
+**Picture it:** building a Lego garage from a picture. First you decide what it must do (fit cars and bikes). Then you list the pieces (floors, spots, gates, tickets). Then how they connect. Then which known building tricks fit. Finally, you ask "what if we add electric chargers?" and see what you would change.
+
+**Tiny example:** entities: ParkingLot, Floor, Spot (small, compact, large), Vehicle (motorcycle, car, truck), Ticket. A truck fits only a large spot, so the lot gives each vehicle the smallest spot that fits. Pricing is a strategy: hourly on weekdays, flat rate at weekends. Adding a weekend price means adding one new strategy, not editing the lot.
+
+**Words to know:**
+- **LLD**: low-level design, designing classes and interfaces.
+- **Requirements**: what the system must do and its limits.
+- **Entity**: a main concept that becomes a class.
+- **Interface**: the methods a class promises.
+- **Pricing strategy**: a swappable way to calculate the fee.
+- **Extension question**: an interviewer's "what if" to test how well your design handles change.
+
 ## The method
 
 ```text

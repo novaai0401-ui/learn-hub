@@ -8,6 +8,28 @@ objectives:
   - Explain virtual threads, pinning, and when they help
 ---
 
+## Explain it like I'm 10
+
+Modern Java has three tools that fit together. Records are short, ready-made classes for holding data. Sealed classes list every kind a type may have. Pattern matching checks what kind something is and pulls out its parts in one go. The lesson also previews virtual threads.
+
+A record is a printed form with fixed boxes, like Money with "cents" and "currency". Java fills in the boring parts: reading each box, comparing forms, printing them.
+
+Sealed is a box of blocks labelled "only circles, rectangles and squares". Because Java knows the full list, when you handle the blocks it checks you planned for every shape, and complains if someone later adds a triangle.
+
+Pattern matching is opening a block and saying "if this is a rectangle, give me its width and height".
+
+Example: a 2 by 3 rectangle has area 6; a square of side 4 has area 16.
+
+Virtual threads are very cheap threads, good for programs that mostly wait, such as on the network.
+
+Words to know:
+- **Record**: a compact class that holds fixed values.
+- **Compact constructor**: a record's check-and-tidy step.
+- **Sealed**: a type listing exactly which subtypes are allowed.
+- **Pattern matching**: testing a type and extracting parts together.
+- **Exhaustive**: covering every possible case.
+- **Virtual thread**: a lightweight JVM-managed thread.
+
 ## Records (Java 16)
 
 A `record` is a transparent, **shallowly immutable** data carrier. The compiler generates a

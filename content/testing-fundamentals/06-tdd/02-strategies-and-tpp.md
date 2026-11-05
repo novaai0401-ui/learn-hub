@@ -8,6 +8,22 @@ objectives:
   - Pick the next test to avoid an impasse
 ---
 
+## Explain it like I'm 10
+
+When a test is red, there are three ways to make it green. Fake it by returning the exact answer. Triangulate by adding a second example that forces real logic. Or write the obvious implementation straight away. The transformation priority premise lists small code changes in order, from simplest to most complex, to guide each step.
+
+It is like learning a song. At first you hum one note to get going, that is faking it. Hearing a second line shows the real tune, that is triangulating. If you already know the song, you just sing it.
+
+Tiny example: test "add(2, 3) is 5". Fake it: return 5. Add "add(1, 1) is 2", which forces return a plus b. The change from "return a constant" to "return a variable" is a simple transformation; adding a loop is a bigger one.
+
+Words to know:
+- Fake it: return a constant to pass the test.
+- Triangulate: add examples until a general solution is needed.
+- Obvious implementation: write the real solution when it is clear.
+- Transformation: a small change in what the code does, like constant to variable.
+- TPP: the transformation priority premise, an ordered list of such changes.
+- Kent Beck: the engineer who described these green strategies.
+
 ## Three ways to get green (Beck)
 
 1. **Fake it**: return a constant, then replace with variables as duplication appears.

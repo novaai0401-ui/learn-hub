@@ -8,6 +8,24 @@ objectives:
   - Explain fg/bg/Ctrl+Z, nohup and disown
 ---
 
+## Explain it like I'm 10
+
+You can start a command "in the background" so your script keeps going without waiting for it. Later you can wait for those jobs and check how each one did.
+
+Think of putting three cakes in three ovens at once. You do not stand by one oven; you start all three, then wait by the kitchen until they ping, and check whether each cake came out well.
+
+Tiny example: download a & download b & then wait. Each & starts a job; $! gives the newest job's PID, so you can later ask "how did that one do?" with wait PID. wait -n waits for whichever job finishes next, which lets you keep, say, only 4 ovens busy at a time.
+
+When you use a terminal, you can also pause a job with Ctrl+Z and resume it.
+
+Words to know:
+- **Background job (&)**: a command that runs while the shell carries on.
+- **PID**: the process ID, a number naming a running program.
+- **$!**: the PID of the most recent background job.
+- **wait**: pause until background jobs finish and get their status.
+- **Concurrency limit**: running at most N jobs at once.
+- **Job control**: jobs, fg, bg, nohup and disown for managing jobs from a terminal.
+
 ## How the shell runs a command
 
 For an external command bash calls `fork()` (copy itself), the child calls `execve()` (replace itself with the

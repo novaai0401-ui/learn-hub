@@ -8,6 +8,24 @@ objectives:
   - Estimate cost from usage metadata
 ---
 
+## Explain it like I'm 10
+
+A model has a few dials: how creative it is, how long its answer may be, and when to stop. It also has a size limit on how much text it can read at once, measured in tokens. Long chats must be trimmed to fit, and every token costs a little money.
+
+Think of a backpack with a fixed size. You can only fit so many books. When it is full you take out the oldest ones, but you never separate a question sheet from its answer sheet, because one is useless without the other.
+
+Tiny example: a model costs 1 cent per 1,000 tokens read and 2 cents per 1,000 written. A run reads 3,000 and writes 500: 3 cents + 1 cent = 4 cents.
+
+Words to know:
+- **Token**: a small chunk of text, often part of a word; models count and charge in tokens.
+- **Temperature**: how random the model's choices are; low is steady, high is creative.
+- **max_tokens**: the most tokens the model may write in one reply.
+- **Stop sequence**: text that tells the model to stop writing when it appears.
+- **Timeout**: how long to wait before giving up on a call.
+- **Context window**: the most tokens the model can read at once.
+- **Trimming**: removing old messages so the chat fits the window.
+- **Tool-call pair**: the AI's request for a tool and the tool's reply, which must stay together.
+
 ## The knobs that matter
 
 | Parameter | Effect | Senior default |

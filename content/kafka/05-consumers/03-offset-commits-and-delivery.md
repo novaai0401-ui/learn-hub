@@ -8,6 +8,22 @@ objectives:
   - Commit safely on rebalance with a ConsumerRebalanceListener
 ---
 
+## Explain it like I'm 10
+
+A consumer tells Kafka "I have finished up to here" by committing an offset. If it crashes, it restarts from the last commit. Whether you commit before or after doing the work decides whether a crash can cause repeats or losses.
+
+Think of reading a long book with a bookmark. If you move the bookmark forward before reading the page and then fall asleep, you skip that page when you wake up: lost. If you read the page first and then move the bookmark, but fall asleep just before moving it, you will reread that page: a duplicate. Rereading is usually the safer mistake.
+
+Tiny example: you process offsets 10 to 19, then commit 20. You crash after processing 15 but before committing. On restart you begin at 10 again, so 10 to 15 are processed twice. Making the processing idempotent, for example "insert if not already there", makes this harmless.
+
+Words to know:
+- **Offset commit**: saving the next offset to read for a group.
+- **Auto commit**: the client commits on a timer.
+- **Manual commit (sync / async)**: you commit in code, waiting / not waiting for confirmation.
+- **At-most-once**: may lose, never repeats (commit before processing).
+- **At-least-once**: never loses, may repeat (commit after processing).
+- **Idempotent processing**: doing the same record twice causes no extra effect.
+
 ## What a commit is
 
 A commit writes `(group, topic, partition) -> offset` to `__consumer_offsets`. The committed offset is the **next offset to read**, so after processing record 41 you commit **42**. On restart or reassignment, consumption resumes from the committed offset.

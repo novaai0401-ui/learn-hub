@@ -8,6 +8,21 @@ objectives:
   - Pick GIN, GiST, BRIN or hash for non-B-tree workloads
 ---
 
+## Explain it like I'm 10
+
+Not every index has to cover every row or a plain column. A partial index covers only some rows, an expression index stores a computed value, and a GIN index looks inside lists and documents.
+
+Think of a library. A partial index is a list of only the books currently on loan. An expression index is a list sorted by titles written in lower case, so "Cat" and "cat" sit together. A GIN index is like the back-of-book index that lists every word and which pages contain it.
+
+Tiny example: only live users need unique emails, so make a unique index on lower(email) where deleted_at is empty (NULL). Then "Ann@x.com" and "ann@x.com" clash, but a soft-deleted account with the same email does not.
+
+**Words to know**
+- **Partial index**: an index with a WHERE condition, covering only some rows.
+- **Expression index**: an index on the result of a calculation, like lower(email).
+- **GIN**: an index type that maps each element inside a value to the rows containing it.
+- **GiST / BRIN**: other index types, for shapes and ranges, and for huge naturally ordered tables.
+- **Cost of indexes**: each index slows writes and uses disk.
+
 ## Partial indexes
 
 ```sql setup

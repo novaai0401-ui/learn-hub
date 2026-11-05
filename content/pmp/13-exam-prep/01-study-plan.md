@@ -8,6 +8,21 @@ objectives:
   - Review wrong answers well
 ---
 
+## Explain it like I'm 10
+
+A study plan lays out what to study each week before the exam. Twelve weeks covers all topics, practice questions and full mock exams, with time to review weak areas.
+
+Think of training for a race. You do not run the full distance on day one. You build up weekly, practise, rest, and do a full trial run before race day.
+
+Tiny example: your last mock scores are 74%, 77% and 79%. The lesson's rule of thumb is 75% or more on two full mocks in a row, so the last two (77 and 79) say you are ready. PMI itself publishes no pass mark.
+
+Words to know:
+- **Study plan**: a schedule of topics and practice.
+- **Mock exam**: a practice test under real conditions.
+- **Weak area**: a topic with low practice scores.
+- **Readiness**: how prepared you are to pass.
+- **Spaced repetition**: reviewing topics over time to remember them.
+
 ## Plan
 
 Your 35 hours count for eligibility; this plan is for passing. Assumes 10 hours a week.

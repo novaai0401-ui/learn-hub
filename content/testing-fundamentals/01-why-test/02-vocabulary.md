@@ -8,6 +8,24 @@ objectives:
   - Recite and apply the seven testing principles
 ---
 
+## Explain it like I'm 10
+
+Testers use precise words so they can talk clearly. A person makes an error, which leaves a fault in the code, which may cause a failure when the program runs. This lesson defines these and other key words, and the seven well-known principles of testing.
+
+It is like baking. You misread the recipe, that is the error. Salt ends up in the cake instead of sugar, that is the fault. Someone tastes it and pulls a face, that is the failure. If nobody ever eats the cake, the fault is there but no failure is seen.
+
+Tiny example: you check a program that doubles numbers. You know 2 should give 4, so 4 is your oracle. The program is the thing you test. Checking it meets the written rules is verification; checking it is what users wanted is validation.
+
+Words to know:
+- Error: a human mistake.
+- Fault: the wrong bit left in the code.
+- Failure: the program visibly doing the wrong thing.
+- Oracle: how you know what the right answer is.
+- SUT: system under test, the thing being tested.
+- Verification: did we build it right, by the spec?
+- Validation: did we build the right thing for users?
+- ISTQB: an organisation that publishes standard testing terms and principles.
+
 ## Error, fault, failure
 
 - **Error (mistake)**: a human misunderstanding. "I thought the range was inclusive."

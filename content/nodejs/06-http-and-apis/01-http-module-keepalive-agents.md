@@ -8,6 +8,22 @@ objectives:
   - Explain how http.Agent pools sockets (maxSockets, keepAlive) and why reuse matters
 ---
 
+## Explain it like I'm 10
+
+Node's http module lets you build a web server or make web requests directly. Requests and responses are streams. Keep-alive reuses one connection for many requests, which is faster, but timeout settings must match the load balancer's or you get random errors. On the client side, an agent keeps a pool of reusable connections.
+
+Think of phone calls. Hanging up and redialling for every sentence is slow; keeping the line open (keep-alive) is faster. But if one side hangs up after 5 seconds of silence while the other thinks it is still open, the next sentence is lost.
+
+Example: Node's server keep-alive timeout is 5 s and the load balancer's is 60 s. The load balancer reuses a connection Node just closed and returns a 502. Fix: make Node's timeout longer than the load balancer's.
+
+**Words to know**
+- **http.createServer**: creates an HTTP server.
+- **Keep-alive**: reusing a TCP connection for multiple requests.
+- **keepAliveTimeout**: how long the server keeps an idle connection open.
+- **502 Bad Gateway**: the proxy got an invalid response from upstream.
+- **Agent**: manages outgoing connections and pooling.
+- **Connection pool**: a set of reusable open connections.
+
 ## The raw server
 
 ```js

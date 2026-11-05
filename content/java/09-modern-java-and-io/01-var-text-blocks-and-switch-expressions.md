@@ -8,6 +8,26 @@ objectives:
   - Replace fall-through switch statements with switch expressions
 ---
 
+## Explain it like I'm 10
+
+Newer Java versions added small features that make code shorter and clearer. Three of them: "var", which lets Java work out a variable's type; text blocks, for text spanning several lines; and switch expressions, a tidier way to pick one answer from many.
+
+"var" is a jar whose label is written for you from what you first put in. Put in marbles and the label says "marbles" forever. It does not mean "anything goes"; the type is still fixed, just written automatically.
+
+A text block is pasting a whole poem with its line breaks instead of writing it line by line with special new-line codes. Java also trims the shared left indentation so it lines up.
+
+A switch expression is a menu board: "Monday or Friday: 6 letters. Tuesday: 7." You get exactly one answer, never the next row by accident, and Java checks every day is covered.
+
+Example: status 404 is a "client error", 302 a "redirect", and 999 "unknown".
+
+Words to know:
+- **var**: the compiler works out a local variable's type from its first value.
+- **Type inference**: the compiler deducing a type for you.
+- **Text block**: a multi-line string between triple quotes.
+- **Switch expression**: an arrow-style switch that gives back a value.
+- **yield**: returns a value from a block inside a switch expression.
+- **LTS**: a long-term support release, such as 17, 21 or 25.
+
 ## The LTS timeline (what to say you know)
 
 | Release | Headline features |

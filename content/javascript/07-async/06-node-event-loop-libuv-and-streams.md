@@ -9,6 +9,22 @@ objectives:
   - Explain stream backpressure and model it with async generators
 ---
 
+## Explain it like I'm 10
+
+Node.js runs JavaScript on one main thread and uses a helper library called libuv to handle waiting for files, network and timers. Its loop goes round in fixed stages, each handling one kind of job. Heavy work done directly on the main thread blocks every stage. Streams move data in small pieces, and backpressure is how a slow receiver tells a fast sender to wait.
+
+Think of a theme-park ride operator walking a fixed loop of stations: timers, waiting input and output, "check now" jobs, clean-up. A few helpers in the back room do slow chores like reading big files. If the operator stops to solve a long puzzle, every station waits.
+
+Example: a fast tap fills a small bucket that drains slowly. Backpressure is the bucket saying "stop pouring" until it has room.
+
+**Words to know**
+- **libuv**: the C library that runs Node's event loop and thread pool.
+- **Phase**: one stage of Node's loop, such as timers, poll, or check.
+- **Thread pool**: a few background threads for work like file access and hashing.
+- **process.nextTick / setImmediate**: run very soon before other queued work / run in the check phase.
+- **Stream**: data delivered in chunks over time.
+- **Backpressure**: slowing the producer when the consumer cannot keep up.
+
 > This track runs in a browser Web Worker, which has no Node APIs. The ordering exercise below *simulates* Node's queues so you can reason about them deterministically.
 
 ## The phases

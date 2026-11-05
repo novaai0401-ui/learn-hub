@@ -8,6 +8,23 @@ objectives:
   - Explain why oplog operations are idempotent
 ---
 
+## Explain it like I'm 10
+
+A replica set is a small team of servers that each hold a copy of the data. One leads and takes writes; the others copy it. If the leader fails, the team votes in a new one.
+
+**Picture it:** a class captain writes every decision in a diary. Two deputies copy the diary line by line. If the captain is ill, the class votes, and whoever gets more than half the votes becomes captain. If the old captain had written lines nobody copied, those lines are torn out when they return.
+
+**Tiny example:** three servers. One goes down; two of three is still a majority, so a new leader is elected. With only two servers, losing one leaves no majority, which is why odd numbers are used.
+
+**Words to know:**
+- **Replica set**: servers holding copies of the same data.
+- **Primary / secondary**: the server taking writes / the ones copying it.
+- **Election**: the vote that picks a new primary.
+- **Oplog**: the log of changes secondaries replay; entries are idempotent, so replaying twice is safe.
+- **Rollback**: undoing writes that never reached a majority.
+- **Arbiter**: a voting member that holds no data.
+- **Initial sync**: a fresh member copying everything.
+
 ```mongo setup
 db.stock.insertMany([
   { _id: 1, sku: "pen", qty: 10 },

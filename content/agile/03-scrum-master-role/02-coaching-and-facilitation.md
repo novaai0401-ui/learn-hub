@@ -7,6 +7,21 @@ objectives:
   - Facilitate a decision with a clear rule
 ---
 
+## Explain it like I'm 10
+
+Coaching means helping a person find their own answer by asking good questions. Facilitation means running a group conversation so everyone is heard and the group reaches a useful result. A Scrum Master uses both a lot.
+
+Think of helping a friend with a puzzle. Coaching is asking "What pieces have straight edges?" instead of placing them. Facilitating is making sure every friend at the table gets a turn and the group decides together.
+
+Tiny example: a team has 8 ideas to improve. Each person gets 3 dots to vote. Ideas get 7, 5, 2 and so on, and the top one is picked quickly and fairly.
+
+Words to know:
+- **Coaching**: helping someone think through their own problem.
+- **Powerful question**: an open question that makes someone think, not just say yes or no.
+- **Facilitation**: guiding a group process without deciding the outcome.
+- **Dot vote**: each person places a few votes to rank options.
+- **Neutral facilitator**: someone who guides the process, not the answer.
+
 ## Coaching
 
 Listen at three levels: your reaction, the person, the room. Ask open, non-leading questions: "What outcome would make this worth your time?" "What have you already tried?" **GROW**: Goal, Reality, Options, Will. "Have you considered X?" is advice in disguise.

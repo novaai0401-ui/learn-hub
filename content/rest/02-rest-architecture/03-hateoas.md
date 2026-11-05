@@ -8,6 +8,23 @@ objectives:
   - Argue for and against HATEOAS in an interview
 ---
 
+## Explain it like I'm 10
+
+HATEOAS means the server's responses include links that tell the client what it can do next, based on the current situation. The client follows links instead of building addresses itself.
+
+Think of a choose-your-own-adventure book. Each page ends with "to open the door, turn to page 12; to run away, turn to page 30". You never guess page numbers. If the door is locked, the page simply stops offering "open the door".
+
+Tiny example: an order that is still pending comes back with links for "pay" and "cancel". Once it is shipped, "cancel" disappears and the reply only offers "deliver". The client shows buttons for whatever links appear, but the server still checks every action, because links are hints, not permission.
+
+There are standard formats for these links, but in practice most APIs stop before this level because clients are usually written for one known API.
+
+Words to know:
+- **HATEOAS**: Hypermedia As The Engine Of Application State.
+- **Hypermedia control**: a link or form in a response that describes a possible action.
+- **Resource state**: the current condition of a thing, like unpaid or shipped.
+- **HAL, JSON:API, Siren**: standard JSON formats for links.
+- **Link header**: an HTTP header that carries links.
+
 ## The idea
 
 A web browser knows nothing about Amazon, yet it can buy a book: it follows links and submits forms the

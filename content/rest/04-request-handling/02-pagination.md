@@ -8,6 +8,23 @@ objectives:
   - Build opaque, tamper-evident cursors with a tie-breaker
 ---
 
+## Explain it like I'm 10
+
+When a list is long, the API returns it in pages. There are several ways to say "the next page", and they behave very differently when the list is huge or changing while you read it.
+
+Think of reading a very long class register. "Skip the first 40 names and read 20" works, but if a new pupil joins at the top while you read, everyone shifts and you see someone twice. "Read 20 names after Mia" uses a bookmark, so new arrivals do not disturb you, and it is faster because you do not count from the start.
+
+Tiny example: offset style is ?offset=40&limit=20. Keyset style is ?after_id=123&limit=20. A cursor is an opaque token like ?cursor=abc, which the server can decode but the client just passes back.
+
+Words to know:
+- **Pagination**: splitting a list into pages.
+- **Offset / limit**: skip N items and return the next M.
+- **Keyset pagination**: continue after the last seen key.
+- **Cursor**: an opaque token that marks a position.
+- **Opaque**: not meant to be read or built by the client.
+- **Page drift**: items skipped or repeated because the list changed.
+- **Total count**: the number of all items, which can be costly to compute.
+
 ## Three styles
 
 | Style | Request | Pros | Cons |

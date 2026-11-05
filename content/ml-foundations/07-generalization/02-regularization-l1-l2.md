@@ -8,6 +8,29 @@ objectives:
   - Tune the regularization strength on validation data
 ---
 
+## Explain it like I'm 10
+
+**Regularization** stops a model leaning too hard on any feature, so it does well on new data instead of memorising noise.
+
+Picture packing a school bag with a weight limit. Without one you cram in everything "just in case". A limit makes you carry only what really helps. Regularization puts a cost on big weights, so only useful weights survive.
+
+- **L2 (ridge)**: the cost is the weight squared. It gently shrinks every weight; big ones are pulled hard, small ones barely.
+- **L1 (lasso)**: the cost is the weight's plain size. It pushes equally hard however small a weight gets, so useless weights go to exactly zero: items thrown out of the bag, which picks features for you.
+- **Elastic net**: a mix.
+
+The limit's strength, lambda, is your choice: too weak still overfits, too strong learns nothing.
+
+Tiny example: soft thresholding with lambda 1 turns -3, -0.5, 0, 0.8, 2.5 into -2, 0, 0, 0, 1.5. Small values vanish; big ones shrink by 1.
+
+Words to know:
+
+- **Penalty**: extra cost added to the loss.
+- **Lambda**: the penalty's strength.
+- **Weight decay**: L2 in action, shrinking weights each step.
+- **Sparse**: many weights exactly zero.
+- **Soft thresholding**: the lasso step that shrinks values and zeroes small ones.
+- **Prior / MAP**: a belief about weights before data, and the best guess combining it with data.
+
 ## Penalize big weights
 
 Add a penalty on the weights to the loss:

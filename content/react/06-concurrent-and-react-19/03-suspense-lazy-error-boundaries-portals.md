@@ -9,6 +9,21 @@ objectives:
   - Use portals for modals and know how events bubble through them
 ---
 
+## Explain it like I'm 10
+
+Four tools. Suspense shows a fallback, like a spinner, while part of the screen is waiting for something. lazy loads a component's code only when it is needed. Error boundaries catch crashes during rendering and show a backup screen instead of a blank page. Portals let a component draw somewhere else on the page, like a popup at the top level.
+
+Think of a restaurant. Suspense is "your table is being prepared, please wait here". lazy is the chef only fetching ingredients when you order. An error boundary is a manager stepping in when a dish is dropped. A portal is a waiter delivering your drink to the garden even though you ordered at the bar.
+
+Example: <Suspense fallback="Loading..."> around a lazy Settings page shows "Loading..." until its code arrives.
+
+**Words to know**
+- **Suspense**: a boundary that shows a fallback while children wait.
+- **lazy**: loads a component's code on demand.
+- **Code splitting**: breaking the app's code into smaller files loaded when needed.
+- **Error boundary**: a component that catches render errors below it.
+- **Portal**: rendering children into a different DOM node.
+
 ## Suspense
 
 ```tsx

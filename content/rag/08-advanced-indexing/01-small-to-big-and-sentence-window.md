@@ -8,6 +8,27 @@ objectives:
   - Measure hit rate and context size for each, and handle duplicate parents
 ---
 
+## Explain it like I'm 10
+
+Small pieces of text are best for finding the right spot, but big pieces are best for understanding it. Small-to-big search does both: it searches tiny pieces, then hands the AI the bigger piece around the match.
+
+Think of finding a word in a dictionary. You search for the exact word (small), but you read the whole entry with its examples (big). Or think of a map app: you search for one shop, and it shows you the whole street around it.
+
+Three versions:
+- **Parent document**: search small chunks, return the larger section they belong to.
+- **Sentence window**: search single sentences, return the sentence plus a couple of neighbours on each side.
+- **Auto-merging**: if many small pieces from the same section are found, return the whole section instead.
+
+Tiny example: the sentence "Use the reset link in the email" matches the question, but the answer, "it expires after 1 hour", is in the next sentence. A window of 1 neighbour on each side includes it.
+
+Words to know:
+- **Child chunk**: the small piece that gets searched.
+- **Parent chunk**: the bigger piece that gets returned.
+- **Docstore**: a simple storage place for parents, looked up by id.
+- **Window size**: how many neighbouring sentences come along on each side.
+- **Deduplicate**: remove repeats when several children share one parent.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

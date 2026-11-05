@@ -8,6 +8,24 @@ objectives:
   - Handle concurrent edits with revisions and conflicted copies, and estimate storage with dedupe
 ---
 
+## Explain it like I'm 10
+
+This case study designs a file sync service like Dropbox or Google Drive: your files appear on all your devices, small edits send only small amounts of data, and two people editing at once never silently wipe each other's work.
+
+Think of a giant scrapbook made of numbered stickers. A file is just a list of sticker numbers; if two people have the same sticker, it is stored once. Each change to a folder is written in a numbered diary; each device remembers the last diary line it read and asks "what's new after line 41?" If you edit an old copy while someone else already saved a newer one, you get a "conflicted copy" instead of overwriting theirs.
+
+Tiny example: you insert one letter near the start of a file. With fixed-size blocks every later block shifts and changes. With content-defined blocks (cut at certain patterns), only the block with the new letter changes.
+
+Words to know:
+- **Block (chunk)**: a piece of a file, stored by its hash.
+- **Dedupe**: storing identical blocks only once.
+- **Content-defined chunking**: choosing block boundaries from the content itself.
+- **Metadata service**: the system that tracks files, folders and their block lists.
+- **Journal**: an append-only, numbered list of changes.
+- **Cursor**: the last journal number a device has applied.
+- **Optimistic commit**: saving only if nobody else changed the file since you started.
+- **Conflicted copy**: a second file saved when two edits clash.
+
 ## 1. Requirements
 
 **Functional.** Upload and download files of any size, automatic sync across a user's devices, offline edits, version history and restore, sharing folders with other users, links for download.

@@ -7,6 +7,21 @@ objectives:
   - Explain "more with less"
 ---
 
+## Explain it like I'm 10
+
+LeSS, Large-Scale Scrum, scales Scrum by keeping it simple: one Product Owner and one Product Backlog for up to about 8 teams, with all teams sharing one Sprint. For bigger groups, LeSS Huge adds areas. It aims to change the organisation rather than add layers.
+
+Think of a big school play. Instead of many directors, one director and one script, with all the groups rehearsing in the same week.
+
+Tiny example: a product with 5 teams uses basic LeSS. A product with 20 teams uses LeSS Huge, split into requirement areas, each with an Area Product Owner.
+
+Words to know:
+- **LeSS**: Large-Scale Scrum, for about 2 to 8 teams.
+- **LeSS Huge**: the version for many more teams.
+- **Requirement area**: a big customer-focused part of the product.
+- **Feature team**: a team that can build an entire customer feature.
+- **Craig Larman and Bas Vodde**: the creators of LeSS.
+
 ## LeSS
 
 By Craig Larman and Bas Vodde. It is Scrum applied to many teams: **one Product Backlog, one PO, one Definition of Done, one Sprint, one shippable product**. Basic LeSS suits roughly 2 to 8 teams; LeSS Huge goes beyond with Requirement Areas and Area Product Owners. Its authors call eight an empirical upper limit, not a magic number.

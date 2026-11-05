@@ -8,6 +8,23 @@ objectives:
   - Explain sandboxing and permission models for code execution
 ---
 
+## Explain it like I'm 10
+
+Coding agents are agents that change code. They run the tests, read the files, make an edit, run the tests again to see if it worked, and repeat. Because they run commands on a computer, they need a safe box and clear permissions.
+
+It is like a careful repair person fixing a toy. They switch it on to see what is wrong, look inside to find the broken part, swap exactly that piece, then switch it on again. They work in a workshop, not in your living room, so mistakes cannot break anything else.
+
+Tiny example from the lesson: the test says mean([2, 4]) should be 3, but the code has "/ len(xs) + 1". The agent asks to replace "xs", but that text appears three times, so the edit tool refuses. The agent retries with the unique text "/ len(xs) + 1", changes it to "/ len(xs)", and the tests pass.
+
+Words to know:
+- Read-edit-run loop: look at code, change it, run it to check.
+- Exact-string edit: replacing one piece of text that must appear exactly once.
+- Test as oracle: using tests to decide whether the change worked.
+- Sandbox: an isolated place to run commands safely.
+- Container or microVM: a sealed-off mini computer for running code.
+- Egress: network traffic leaving the sandbox, often restricted.
+- Permission mode: a setting for which actions need approval.
+
 ## The loop
 
 A coding agent is the agent loop from module 02 with a specific toolset:

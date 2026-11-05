@@ -8,6 +8,23 @@ objectives:
   - Theme by remapping semantic tokens
 ---
 
+## Explain it like I'm 10
+
+Design tokens are named values for design choices, like colours, sizes and spacing, stored in one place so designers and code use the same ones. They come in tiers: raw values, meanings, and values for specific components.
+
+It is like a paint shop's colour cards. The base cards have codes like "blue 500". Then a school decides "our main colour is blue 500". Then "the school door is our main colour". Change the main colour once and every door changes.
+
+Tiny example: primitive token blue-500 is a hex colour. Semantic token color-action points to blue-500. Component token button-background points to color-action. For dark mode, color-action points to blue-300 instead. Tools like Style Dictionary turn the tokens into CSS, iOS and Android code.
+
+Words to know:
+- Design token: a named value for a design decision.
+- Primitive token: a raw value, like a specific colour.
+- Semantic token: a token named for its purpose.
+- Component token: a token for one part of one component.
+- W3C format: a shared file format for tokens from a W3C community group, written with `$value` and `$type`; it is a group report, not an official W3C Standard.
+- Style Dictionary: a tool that turns tokens into code for many platforms.
+- Alias: a token that points to another token.
+
 ## Tiers
 
 Tokens are named design decisions stored as data. Three tiers:

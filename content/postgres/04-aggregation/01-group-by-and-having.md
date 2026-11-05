@@ -8,6 +8,21 @@ objectives:
   - Explain the functional-dependency rule for non-aggregated columns
 ---
 
+## Explain it like I'm 10
+
+GROUP BY squashes many rows into groups so you can count or add them up. HAVING then keeps only the groups you care about.
+
+Think of sorting a big pile of coloured pencils into cups by colour, then counting each cup. WHERE is throwing away broken pencils before sorting. HAVING is saying "only show me cups with more than 5 pencils" after counting.
+
+Tiny example: sales of apples 3, apples 4, pears 1. GROUP BY fruit gives apples 7 and pears 1. HAVING sum above 2 keeps only apples. The rule "a column must be in GROUP BY" exists because a group of apples has no single price to show unless you summarise it.
+
+**Words to know**
+- **GROUP BY**: makes one result row per distinct value of the chosen columns.
+- **Aggregate**: a function like count, sum, avg, min or max that summarises a group.
+- **HAVING**: a filter on groups, used after aggregation.
+- **WHERE**: a filter on individual rows, used before grouping.
+- **Grouping by an expression**: grouping by something computed, like the month of a date.
+
 ## From rows to groups
 
 ```sql setup

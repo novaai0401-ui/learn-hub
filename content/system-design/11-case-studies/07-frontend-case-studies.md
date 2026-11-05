@@ -8,6 +8,24 @@ objectives:
   - Design a collaborative editor with CRDT/OT, presence and offline sync
 ---
 
+## Explain it like I'm 10
+
+This lesson works through three front-end design rounds: an endless scrolling feed, an autocomplete search box, and a document many people edit at once, like Google Docs.
+
+The feed is like a very long scroll of paper where only the bit in front of your eyes is actually drawn, so a cheap phone does not have to hold thousands of posts at once. The autocomplete is like asking a friend for words as you spell: if you ask "ca" and then "cat", and the "ca" answer arrives late, you ignore it because it is old news. The shared editor is like two kids writing in one notebook: if Ana adds a word near the start, Ben's planned spot further along moves over by that many letters.
+
+Tiny example: base text "hat". Ana inserts "c" at position 0 and Ben inserts "!" at position 3. After Ana's change, Ben's position shifts to 4, giving "chat!".
+
+Words to know:
+- **Virtualization**: rendering only the list items currently on screen.
+- **Infinite scroll**: loading more items as the user nears the bottom.
+- **Optimistic update**: showing a change immediately and undoing it if the server says no.
+- **Debounce**: waiting a short pause in typing before sending a request.
+- **Race condition (stale response)**: an older answer arriving after a newer one.
+- **ARIA combobox**: the accessibility pattern for a text box with a suggestion list.
+- **OT (operational transformation)**: adjusting concurrent edits so they apply correctly.
+- **CRDT**: a data type whose copies merge automatically without conflicts.
+
 ## Infinite feed UI
 
 **R.** Infinite scroll of posts with media, like/comment, new-posts indicator, works on low-end phones, LCP < 2.5 s, INP < 200 ms, keyboard and screen-reader accessible.

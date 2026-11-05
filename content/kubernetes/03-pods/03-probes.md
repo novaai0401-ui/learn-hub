@@ -9,6 +9,22 @@ objectives:
   - Simulate a probe timeline and predict restarts and readiness changes
 ---
 
+## Explain it like I'm 10
+
+Probes are health checks Kubernetes runs on your containers. Each type has a different consequence: one restarts the container, one takes it out of traffic, and one gives a slow starter time before the others begin.
+
+Think of a nurse with a new patient. "Has the patient woken up yet?" (startup probe): while the answer is no, nobody else checks. "Is the patient alive?" (liveness): if no, emergency action, which here means a restart. "Can the patient see visitors?" (readiness): if no, visitors are asked to wait, but nothing drastic happens.
+
+Tiny example: readiness checks /ready every 5 seconds; after 3 failures the Pod is removed from the Service, and it rejoins when it passes again. Liveness checks /live every 10 seconds with failureThreshold 3, so a stuck app is restarted after about 30 seconds. Making liveness depend on the database is a classic mistake: a database blip restarts everything.
+
+Words to know:
+- **Startup probe**: holds off other probes until the app has started.
+- **Liveness probe**: restarts the container on failure.
+- **Readiness probe**: removes the Pod from Service endpoints on failure.
+- **Mechanisms**: HTTP GET, TCP socket, exec command and gRPC.
+- **periodSeconds / failureThreshold**: how often / how many failures in a row.
+- **initialDelaySeconds / timeoutSeconds**: wait before first check / how long each check may take.
+
 ## Three probes, three different consequences
 
 | Probe | On failure | Use it for |

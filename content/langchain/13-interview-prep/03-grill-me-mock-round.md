@@ -7,6 +7,21 @@ objectives:
   - Answer with mechanism, trade-off, and how you would measure it
 ---
 
+## Explain it like I'm 10
+
+This lesson is a pretend interview with a strict interviewer. Each round starts with one question, then keeps asking "why?" and "what if it breaks?", one level deeper each time, on agents, RAG, structured output and LangSmith. The aim is to practise staying clear when the questions get hard.
+
+It is like a curious little sibling who keeps asking "but why?". "Why is the sky blue?" "Because of light." "Why does light do that?" Each answer has to go a step deeper, and at some point you reach the edge of what you know. It is better to find that edge in practice than in the real interview.
+
+Tiny example: "How does an agent stop?" leads to "What if it never stops?", then "How would you cap it?" (a limit of, say, 10 steps), then "How would you know it happened?" (count it in traces and alert).
+
+Words to know:
+- **Mock round**: a practice interview.
+- **Follow-up chain**: a series of questions, each building on your last answer.
+- **What, how, why, what breaks, how would you know**: the pattern the interviewer follows.
+- **Loop guard**: a limit that stops an agent from running forever.
+- **Self-scoring**: grading your own answer against a model answer.
+
 Read the opening question, answer, then read the next follow-up before looking at the model answer.
 The pattern interviewers use: **what, how, why, what breaks, how would you know**.
 

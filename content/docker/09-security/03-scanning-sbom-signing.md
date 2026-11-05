@@ -8,6 +8,24 @@ objectives:
   - Sign and verify an image with cosign, keyless via Sigstore, and enforce it at admission
 ---
 
+## Explain it like I'm 10
+
+Images contain lots of software, and some of it may have known security holes. Scanning finds them. An SBOM lists every ingredient. Signing proves an image really came from your pipeline and was not swapped.
+
+Think of food packaging. A scanner is a safety inspector checking ingredients against a list of recalls. An SBOM is the ingredients label. A signature is a tamper-proof seal from the factory: if it is broken or missing, you do not eat it.
+
+Tiny example: Trivy scans the web image and finds 2 HIGH issues that already have fixes. The CI gate fails because the rule is "no fixable HIGH or CRITICAL issues". After updating the base image, the scan passes. CI generates an SBOM and signs the image with cosign. The cluster refuses any image without a valid signature.
+
+**Words to know**
+- **Vulnerability (CVE)**: a known security flaw with an id.
+- **Severity**: how serious a flaw is: low, medium, high, critical.
+- **Trivy**: a popular image scanner.
+- **SBOM**: software bill of materials, a list of all components.
+- **Provenance**: a record of how and where an image was built.
+- **cosign**: a tool for signing and verifying images.
+- **Keyless signing**: signing using a short-lived certificate tied to an identity, rather than a stored private key.
+- **CI gate**: a pipeline step that stops a release if checks fail.
+
 ## Scanning with Trivy
 
 ```bash

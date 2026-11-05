@@ -8,6 +8,21 @@ objectives:
   - Keep reviews quick
 ---
 
+## Explain it like I'm 10
+
+Code review is when teammates read a change before it is merged, to catch problems and share knowledge. Good review asks "does this make the code better overall?", not "is it perfect?", and gives clear, kind, specific comments that say how important each one is.
+
+Think of a friend proofreading your essay. Helpful: "this paragraph contradicts your conclusion, must fix". Less helpful: "I'd have used a different word" with no sign that it is optional.
+
+Tiny example: a 50-line change gets reviewed in an hour with useful comments. A 2,000-line change sits for days and gets "looks good to me". Small changes get better reviews.
+
+Words to know:
+- **Pull request (PR)**: a proposed change waiting for review.
+- **Standard**: the bar for approving, usually "improves the codebase".
+- **Severity**: how important a comment is, from blocker to nit.
+- **Nit**: a tiny, optional suggestion.
+- **Turnaround**: how quickly a reviewer responds.
+
 ## Standard
 
 Google's published guidance says to favour approving a change once it definitely improves overall code health, rather than waiting for perfection. Reviews have two failure modes: rubber stamps and endless gatekeeping.

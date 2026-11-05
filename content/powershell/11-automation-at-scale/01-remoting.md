@@ -8,6 +8,23 @@ objectives:
   - Explain the double-hop problem, CredSSP alternatives and JEA
 ---
 
+## Explain it like I'm 10
+
+Remoting lets you run PowerShell commands on other computers, one or hundreds at once. Results come back as copies of objects that can no longer do things, only show their values.
+
+Think of asking classmates in other rooms to measure their desks. You send the same instruction to every room at once and they send back written answers. You get the numbers, but you cannot use the paper to move their desk. Also, a classmate cannot pass your hall pass on to a third room, which is the "double hop" problem.
+
+Tiny example: Invoke-Command -ComputerName web1, web2 -ScriptBlock { Get-Service w32time } returns service info from both machines, each tagged with PSComputerName. Calling .Stop() on the returned object does not work, because it is a deserialized copy.
+
+Words to know:
+- **Remoting**: running commands on other computers.
+- **Invoke-Command**: runs a script block on one or more computers.
+- **PSSession**: a lasting connection to another computer.
+- **Enter-PSSession**: an interactive remote prompt.
+- **Serialization**: turning objects into data to send, losing their methods.
+- **Double hop**: credentials not passing from the remote computer to a third one.
+- **JEA**: Just Enough Administration, limited remote roles.
+
 > Remoting needs real remote machines, WinRM listeners or SSH servers, which a sandboxed cell cannot reach. The commands below are real and current; the runnable cells use local runspaces and `PSSerializer` to demonstrate the mechanisms faithfully.
 
 ## The model

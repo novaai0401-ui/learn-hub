@@ -9,6 +9,22 @@ objectives:
   - Interpret process.memoryUsage() fields against a container limit
 ---
 
+## Explain it like I'm 10
+
+Profiling measures where a program spends its time. Memory leaks are when memory keeps growing because the program holds on to things it no longer needs. Node's engine frees unreachable memory automatically, sorting objects by age. To find a leak, you take several snapshots of memory over time and compare them.
+
+Think of a messy desk. Profiling is timing which jobs take you longest. A leak is keeping every old worksheet in a pile that never shrinks. Three photos of the desk taken an hour apart show which pile keeps growing.
+
+Example: a cache object adds every user request and never removes any. After 1 million requests it holds 1 million entries. Comparing snapshots shows that Map growing.
+
+**Words to know**
+- **CPU profile**: a recording of which functions used CPU time.
+- **--inspect / --cpu-prof**: flags for debugging and profiling.
+- **Heap**: the memory area holding JavaScript objects.
+- **Heap snapshot**: a record of all objects in the heap at a moment.
+- **Generational GC**: frequent collection of new objects, rarer for old ones.
+- **Retainer**: the reference keeping an object alive.
+
 ## CPU profiling
 
 ```bash

@@ -8,6 +8,23 @@ objectives:
   - Know V8 versus Istanbul
 ---
 
+## Explain it like I'm 10
+
+Code coverage measures how much of your code ran during tests. There are several kinds: lines run, both sides of each if taken, each condition tried true and false, and more. Tools count this by quietly adding counters to your code.
+
+It is like a museum guide with a map. Each room you walk through gets ticked. Visiting every room is statement coverage. Taking both doors out of every room is branch coverage. You could visit every room yet never try the second door.
+
+Tiny example: "if age over 18, say adult". One test with age 20 runs every line, 100 percent statement coverage. But the "not adult" side was never tried, so branch coverage is only 50 percent.
+
+Words to know:
+- Coverage: the share of code exercised by tests.
+- Statement coverage: lines or statements that ran.
+- Branch coverage: each way out of every decision taken.
+- Condition coverage: each part of a decision tried as true and false.
+- MC/DC: showing each condition on its own changes the decision.
+- Path coverage: every route through the code.
+- Instrumentation: adding counters to code to see what runs.
+
 ## The kinds
 
 | Metric | Requires |

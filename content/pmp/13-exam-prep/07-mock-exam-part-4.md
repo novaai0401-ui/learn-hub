@@ -7,6 +7,21 @@ objectives:
   - Review each miss by naming why the best answer beats the runner-up
 ---
 
+## Explain it like I'm 10
+
+This is part 4 of the 6-part mock exam: 30 original questions with a scorer and explanations. The case is Northwind Rail, upgrading signalling at 40 stations. Track work must fit into fixed line closures booked well ahead, while the passenger app is built in sprints. Questions test how the two worlds fit together.
+
+Think of a railway timetable. The trains, like the track work, run at fixed times. The café on the platform, like the app, can change its menu every week, but it still has to be open when the trains arrive.
+
+Tiny example: question 17 asks for a parametric estimate. 500 items at 2 hours each is 1,000 hours, and at 80 per hour that is 80,000. Answering 1,000 gives hours, not cost. Other questions cover SPI, a contractor's point of total assumption, a missed closure with penalty clauses, a works council nobody told, rewarding velocity, NPV, and a storm no plan covered.
+
+Words to know:
+- **Possession**: a planned line closure when track work can happen.
+- **SPI**: schedule performance index, value of work done divided by value planned.
+- **Parametric estimate**: a rate multiplied by a quantity.
+- **Liquidated damages**: a contract penalty agreed in advance for delay.
+- **Workaround**: an unplanned fix for a problem nobody planned for.
+
 All questions are original, written for this track. Across the six parts the mix follows PMI's July 2026 outline: about 40% predictive and 60% agile or hybrid, and about 33% People, 41% Process and 26% Business Environment. Each part opens with a case set. Later parts include shorter recall checks too, so this is practice for judgement and pacing, not a calibrated pass predictor. All items here are single-answer; the real exam adds multiple response, matching and other formats. Allow 40 minutes per part.
 
 > **Case.** Northwind Rail is upgrading signalling across 40 stations. Track work is planned predictively with fixed possessions (line closures), and the passenger app runs in sprints. The contractor works under an FPIF contract: target cost 10M, fee 1M, ceiling 12.5M, share 80/20. Current data: BAC 20M, EV 8M, AC 9M, PV 10M.

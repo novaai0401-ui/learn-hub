@@ -7,6 +7,24 @@ objectives:
   - Spot the version-specific facts interviewers check
 ---
 
+## Explain it like I'm 10
+
+This lesson is a quick-fire review of the OpenShift track: thirty short questions with crisp answers, plus a self-quiz you can run.
+
+Think of flash cards before a test. Each card asks one thing, and you should answer in a sentence without looking. The ones you hesitate on show you where to revise.
+
+Tiny example: "Route versus Ingress?" A Route is OpenShift's object with extras like re-encrypt TLS and weighted backends; Ingress objects are converted to Routes. "Why do root images fail?" OpenShift runs a random user id, so files must be group-0 writable. "What replaced DeploymentConfig?" The standard Deployment, since 4.14.
+
+Words to know (quick reminders):
+- **Route**: exposes a Service on a hostname.
+- **SCC**: pod security rules.
+- **Arbitrary UID**: a random user id per namespace.
+- **ImageStream**: tags pointing to images, with triggers.
+- **OLM**: installs and upgrades operators.
+- **CVO**: upgrades the platform.
+- **Tekton**: in-cluster pipelines.
+- **Argo CD**: GitOps deployment.
+
 ## Rapid fire
 
 | # | Question | Crisp answer |

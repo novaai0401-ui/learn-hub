@@ -8,6 +8,23 @@ objectives:
   - Know doctest's limits (ordering, whitespace, floats)
 ---
 
+## Explain it like I'm 10
+
+Tests are small checks that code does what you expect. An assert is a quick "this must be true here" check while developing. A doctest is an example written in a function's description that Python can run to confirm it still gives the shown answer.
+
+Think of a recipe card with a photo of the finished cake. The photo is the doctest: if your cake does not match, something changed. An assert is the cook muttering "the oven should be hot by now" and stopping if not. A shop would never rely on that mutter to check customers' money, because it can be switched off.
+
+Tiny example: mean([1, 2, 3]) gives 2.0; an empty list trips the assert with "mean of empty list". A doctest shows slugify("Hello, World!") giving 'hello-world', and running the doctests reports attempted=3 failed=0. Watch out: putting the test and message in brackets makes a pair, which always counts as true.
+
+Words to know:
+- **Test**: code that checks other code.
+- **assert / AssertionError**: stop if false / the error it raises.
+- **-O flag**: optimised mode, which removes asserts.
+- **Docstring**: a function's description text.
+- **doctest**: docstring examples run as tests.
+- **ELLIPSIS / NORMALIZE_WHITESPACE**: allow "..." wildcards / flexible spacing.
+- **Invariant**: something always true at a point.
+
 ## assert
 
 `assert cond, msg` raises `AssertionError(msg)` when `cond` is falsy. It's a **debugging aid**:

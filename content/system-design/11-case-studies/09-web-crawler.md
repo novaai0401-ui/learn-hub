@@ -8,6 +8,24 @@ objectives:
   - Deduplicate URLs and near-duplicate content, and defend against crawler traps
 ---
 
+## Explain it like I'm 10
+
+A web crawler is a program that visits web pages, saves them, finds the links on them, and visits those too, over and over, so a search engine has something to search. It must be polite to websites and not get stuck in endless loops.
+
+Think of a librarian collecting every leaflet in a city. She keeps a to-do list of addresses, visits each, copies the leaflet, and adds any new addresses she sees. She does not knock on the same shop door every second (politeness), she checks the "no leaflets please" sign on the door (robots.txt), and she skips leaflets she has already copied. Some shops have a calendar with an endless "next month" button; she stops after a sensible number of pages.
+
+Tiny example: host a.com has a 2 second delay. After fetching a.com/1 at time 0, the next a.com page waits until time 2, while b.com pages can be fetched in between.
+
+Words to know:
+- **Crawler**: a program that fetches pages and follows links automatically.
+- **URL frontier**: the prioritised to-do list of URLs to fetch.
+- **Politeness**: limiting how often you hit any one website.
+- **robots.txt**: a file where a site says which pages crawlers may visit.
+- **URL normalisation**: rewriting URLs into one standard form so duplicates match.
+- **Bloom filter**: a compact "definitely not seen / maybe seen" check.
+- **Near-duplicate detection**: spotting pages that are almost the same.
+- **Crawler trap**: a site area that generates endless URLs.
+
 ## 1. Requirements
 
 **Functional.** Start from seed URLs, fetch pages, extract links, follow them, store raw HTML and extracted text for an indexer, recrawl pages as they change.

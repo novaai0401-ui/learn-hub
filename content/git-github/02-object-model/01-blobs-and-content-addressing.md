@@ -8,6 +8,23 @@ objectives:
   - Use hash-object, cat-file -t/-s/-p to inspect objects
 ---
 
+## Explain it like I'm 10
+
+Inside, Git is a big box of labelled jars. The label on each jar is not a name you choose; it is calculated from what is inside. A file's contents stored this way is called a blob.
+
+Think of a fingerprint machine for words. You feed in the text "hello" and it always prints the same long fingerprint code. Feed in "hellO" and you get a completely different code. So if two people have files with the same fingerprint, they have exactly the same contents, and Git only needs to keep one jar.
+
+Tiny example: two folders both contain a file saying "hi". Git stores just one blob, and both folders point to its fingerprint. Change one letter and a new blob with a new fingerprint appears.
+
+Where the picture stops working: real fingerprints can collide in theory; Git's hashes make this so unlikely it is treated as impossible in practice, and newer repositories can use the stronger SHA-256.
+
+Words to know:
+- **Blob**: Git's stored copy of one file's contents, with no file name.
+- **Hash**: a fixed-length code computed from data; same data, same code.
+- **Content addressing**: finding things by the hash of what they contain.
+- **SHA-1 / SHA-256**: the two hash recipes Git can use.
+- **zlib**: a squeezing method Git uses to store objects smaller.
+
 ## Git is a key-value store
 
 At its core Git is a **content-addressable object database**: you give it bytes, it returns a key (the object id),

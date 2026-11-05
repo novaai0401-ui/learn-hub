@@ -8,6 +8,22 @@ objectives:
   - Diagnose common failures (CommonJS, barrel files, side-effectful top-level code, Babel converting modules)
 ---
 
+## Explain it like I'm 10
+
+Tree shaking removes code that is imported into the project but never used, so users do not download it. It works only when the tools can be sure removing it is safe.
+
+**Picture it:** shaking an apple tree so the dead leaves fall off and only the living branches remain. But if a branch has a bird's nest, a side effect, you must not shake it off even if no apple grows there, because something depends on it being there.
+
+**Tiny example:** a maths library exports `add`, `subtract` and `divide`. You import only `add`. With ES modules, webpack marks the others as unused and the minifier deletes them. If the library says it has no side effects, whole unused files can be skipped too. If it uses old `require` style, tools cannot be sure and keep everything.
+
+**Words to know:**
+- **Tree shaking**: removing unused exports.
+- **ESM**: ES modules, `import` and `export`, which can be analysed without running code.
+- **usedExports**: webpack marking which exports are actually used.
+- **Side effect**: code that does something just by being loaded, like adding a global style.
+- **sideEffects flag**: a `package.json` field telling bundlers which files are safe to skip.
+- **Minifier**: a tool, like Terser, that shrinks code and deletes dead parts.
+
 ## Why ESM makes it possible
 
 Tree shaking relies on ES module syntax being **static**: `import`/`export` appear only at top level with string-literal specifiers, so the bundler knows every edge and every imported name without running code. `require(x)` can be computed, `module.exports` can be mutated, so CommonJS is mostly opaque (webpack 5 handles a few simple CommonJS patterns, but do not rely on it).

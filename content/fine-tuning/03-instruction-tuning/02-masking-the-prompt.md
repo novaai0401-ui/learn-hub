@@ -8,6 +8,24 @@ objectives:
   - Decide when to mask and when to train on the full sequence
 ---
 
+## Explain it like I'm 10
+
+When we train an assistant, each example has a question and a good answer. The model reads both, but we only want to grade it on the answer. Hiding the question from the grading is called masking the prompt.
+
+Think of a spelling test. The teacher reads the sentence aloud so you know which word to write, but she only marks the word you wrote, not whether you could repeat her sentence. If she also marked you on repeating her sentences, you would waste practice time learning to sound like the teacher.
+
+Tiny example: the example is "What is 2+2?" followed by "4". The model reads all of it, but only its guess of "4" (and the stop marker after it) counts toward the score. With a long question and a short answer, this stops the question from swallowing almost all of the training effort.
+
+Where the picture stops working: the model still reads the question; masking only removes it from the score, not from what the model sees.
+
+Words to know:
+- **Prompt**: the input part (instructions, question, documents).
+- **Completion / response**: the answer part we want the model to learn.
+- **Labels**: the "correct next token" targets the loss is computed against.
+- **-100**: the special label value that means "skip this position" in Hugging Face.
+- **Completion-only loss**: a loss computed only on response tokens.
+- **Multi-turn**: a conversation with several back-and-forth messages.
+
 ## Why mask
 
 In SFT the input is `prompt + response`. If the loss includes the prompt tokens, the model also learns to

@@ -8,6 +8,27 @@ objectives:
   - Reason about gradient noise and the batch size trade-off
 ---
 
+## Explain it like I'm 10
+
+Gradient descent needs a hint about which way is downhill, and that hint comes from looking at examples. The question: how many examples do you look at before each step?
+
+Story: you want to know which crisps your class likes, to adjust the snack order. Ask all 30 children before every change (accurate but slow), ask one child each time (fast but wobbly; one child might be odd), or ask a group of 5 (fairly accurate and quick). Machine learning almost always uses the group idea, a **mini-batch**, partly because computer chips handle a group at once very well.
+
+Tiny example: 1,000 examples in batches of 64 gives 16 steps per pass (the last batch is smaller). Three passes is 48 steps.
+
+Bigger batches give steadier hints but fewer steps, so people often raise the learning rate with the batch size, up to a point.
+
+Words to know:
+
+- **Batch gradient descent**: every example for each step.
+- **Stochastic gradient descent (SGD)**: one random example per step; in deep learning it usually means mini-batch.
+- **Mini-batch**: a small random group used for one step.
+- **Epoch**: one full pass through the training data.
+- **Iteration (step)**: one weight update.
+- **Shuffling**: mixing the order each epoch.
+- **Gradient accumulation**: adding several small batches' hints before one step.
+- **Warmup**: ramping the learning rate up gently at the start.
+
 ## Three ways to estimate the gradient
 
 | Variant | Examples per step | Steps per epoch | Gradient | Notes |

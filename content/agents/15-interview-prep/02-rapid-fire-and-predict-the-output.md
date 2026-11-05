@@ -8,6 +8,22 @@ objectives:
   - Spot version-dependent answers and say so
 ---
 
+## Explain it like I'm 10
+
+This lesson is quick practice. First come forty short questions with one-line answers, to build speed. Then come small puzzles where you guess what some agent code will print, and run it to check.
+
+It is like times-table practice followed by a "what happens next?" quiz. You answer fast to build memory, then you look at a little machine and guess what comes out before switching it on.
+
+Tiny example from the lesson: a guard stops the loop when the model makes the exact same search call more than 2 times. How many model calls happen? Guess first, then run the cell: it prints 3, because the third identical call is the one that trips the guard.
+
+Words to know:
+- Rapid-fire: many short questions answered quickly.
+- Predict the output: guessing a program's result before running it.
+- Tool pairing: every tool request must be followed by a matching result.
+- Budget: a limit on turns, tokens or cost.
+- Caching: reusing stored work to save time or money.
+- Harness bug: a mistake in your loop code, not in the model.
+
 Cover the answer column and say yours out loud.
 
 ## Loop and tools

@@ -8,6 +8,22 @@ objectives:
   - Make Create idempotent and choose between standard and custom methods
 ---
 
+## Explain it like I'm 10
+
+Google publishes API Improvement Proposals (AIPs), a set of rules for designing good gRPC APIs. The main idea is to organise an API around resources, give each one a clear name, and offer a small set of standard methods.
+
+Think of a library catalogue. Each book has a full address like "shelves/fiction/books/42". Every shelf supports the same five actions: look at one book, list books, add a book, update a book, remove a book. Anything special, like "send this book for repair", is a clearly named extra action.
+
+Tiny example: resource name "publishers/penguin/books/42". Methods GetBook, ListBooks, CreateBook, UpdateBook and DeleteBook. A custom method like ArchiveBook. To make CreateBook safe to retry, the client sends a request_id; if the same request_id arrives twice, the server returns the first book instead of making two.
+
+Words to know:
+- **AIP**: API Improvement Proposal, Google's API design guidance.
+- **Resource-oriented design**: building an API around named things.
+- **Resource name**: a path-like unique name such as publishers/penguin/books/42.
+- **Standard methods**: Get, List, Create, Update and Delete.
+- **Custom method**: an extra, named operation beyond the standard five.
+- **request_id**: a client-chosen ID that makes creation idempotent.
+
 ## Resource-oriented design (AIP-121)
 
 Model the API as **resources** (nouns) arranged in a hierarchy, manipulated by a small set of **standard methods**,

@@ -8,6 +8,23 @@ objectives:
   - Explain why untested backups are not backups
 ---
 
+## Explain it like I'm 10
+
+Disaster recovery is the plan for getting back on your feet after something big goes wrong, like losing a whole data centre. Two numbers define it: how much data you can afford to lose, and how long you can afford to be down.
+
+Think of writing a long story on a computer. RPO asks: "How many minutes of writing can I lose?" If you save every 5 minutes, at most 5. RTO asks: "How quickly must I be writing again?" If you have a spare laptop ready, minutes; if you must buy one, days.
+
+Tiny example: a shop sets RPO 15 minutes and RTO 1 hour. The four common strategies, from cheap and slow to costly and fast: backup and restore, pilot light (a tiny copy always running), warm standby (a smaller full copy) and multi-site active-active. Drills twice a year prove the plan actually works.
+
+Words to know:
+- **Disaster recovery (DR)**: restoring service after a major failure.
+- **RPO**: recovery point objective, the maximum acceptable data loss in time.
+- **RTO**: recovery time objective, the maximum acceptable downtime.
+- **Backup**: a saved copy of data.
+- **Pilot light / warm standby / active-active**: minimal copy / scaled-down copy / full copies serving at once.
+- **Control plane / data plane**: the parts that manage systems / the parts that serve users.
+- **Drill**: a practice run of recovery.
+
 **RPO** (recovery point objective): how much data you may lose, measured in time. **RTO** (recovery time objective): how long you may be down. Business impact sets them, per service. Don't confuse them with achieved **RPA/RTA**, which only drills reveal.
 
 The AWS DR whitepaper's four strategies:

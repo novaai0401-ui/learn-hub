@@ -8,6 +8,23 @@ objectives:
   - Recover when a story goes off the rails
 ---
 
+## Explain it like I'm 10
+
+Telling the first version of a story is the easy part. Good interviewers then ask follow-up questions to check it is real and to see how deep your part went.
+
+**Picture it:** you tell a friend you built a tree house. They ask: "How did you get the planks up? What would you change? Who helped? What went wrong?" If you really built it, you can answer. If you only watched, the answers get vague fast.
+
+**Tiny example:** you say "load time dropped 40 percent". A follow-up is "from what to what, measured how?" A strong reply: "from 5 seconds to 3 at the 75th percentile, measured with real-user monitoring over two weeks".
+
+Be honest with numbers: if you do not know exactly, give a range and say how you know it.
+
+**Words to know:**
+- **Follow-up / probe**: a question that digs deeper into your story.
+- **Quantify**: put a number on a result.
+- **Baseline**: the value before your change.
+- **Percentile (p75)**: the value that 75 percent of measurements are at or below.
+- **Recovery**: calmly fixing a story that is going badly, such as admitting a gap.
+
 ## Interviewers dig, deliberately
 
 A trained interviewer treats your first answer as an index, then drills into one or two points. The standard probes:

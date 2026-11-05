@@ -8,6 +8,25 @@ objectives:
   - Use raw strings and flags correctly
 ---
 
+## Explain it like I'm 10
+
+A regular expression (regex) is a tiny pattern language describing what text should look like: "some digits", "a word starting with a capital", "a hashtag". Python's re module uses patterns to find, check or pull out text.
+
+Think of a treasure-hunt clue: "a word that starts with c, has some letters, and ends in t". You describe a shape, not one word, and cat, coat and comet all fit. Regex patterns are those clues in short code.
+
+Tiny example: in "order 42 and order 7", "one or more digits" finds 42 first, and finding all gives 42 and 7. "Does it start with digits?" says no, because it starts with "o". The identifier pattern accepts "_x1" and rejects "1abc". A greedy pattern grabs as much as it can; a lazy one as little.
+
+Words to know:
+- **Regular expression**: a pattern for a shape of text.
+- **match / search / fullmatch**: check at the start / anywhere / the whole text.
+- **findall / finditer**: all matches as a list / one at a time.
+- **Character class**: allowed characters, like [aeiou] or \d.
+- **Quantifier**: how many, like + or ?.
+- **Anchor**: a position, like ^ (start) or $ (end).
+- **Greedy / lazy**: longest / shortest match.
+- **Raw string**: r"..." keeps backslashes.
+- **Flag / compile**: a matching switch / a reusable pattern object.
+
 ## The four ways to ask
 
 | Function | Matches | Returns |

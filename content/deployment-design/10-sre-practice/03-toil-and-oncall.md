@@ -8,6 +8,22 @@ objectives:
   - Describe on-call load limits
 ---
 
+## Explain it like I'm 10
+
+Toil is repetitive, manual work that keeps a service running but does not improve it, like restarting the same server by hand every week. Site reliability engineering caps toil and designs on-call so people are not burnt out.
+
+Think of a school caretaker who unblocks the same sink every morning. That is toil: necessary today, but it grows as the school grows and teaches nobody anything. Fixing the pipe once removes the job forever. And if the caretaker is woken every night by alarms, they will soon quit.
+
+Tiny example: a team measures that 60 percent of its week is toil. The guideline is to keep toil under 50 percent, so they automate the top two tasks. On-call: six people share a weekly rotation, aiming for no more than about two real incidents per shift.
+
+Words to know:
+- **Toil**: manual, repetitive, automatable work with no lasting value.
+- **SRE**: site reliability engineering, using engineering to run services.
+- **50 percent cap**: at most half an SRE's time on toil.
+- **On-call**: being the person responsible for responding to alerts.
+- **Rotation**: taking turns being on-call.
+- **Alert fatigue**: too many alerts, so people stop reacting.
+
 The SRE book defines **toil** as work that is manual, repetitive, automatable, tactical, without enduring value, and which grows with the service. Not all boring work is toil, and meetings are overhead instead. Google aims to keep toil below 50% of an SRE's time so engineering work can reduce future load.
 
 On-call guidance: the book suggests a maximum of about two incidents per 12-hour shift so each can be handled properly; follow the sun where possible; compensate people; every page should be actionable. Prioritise reducing noise: alert on symptoms, not causes. The book also caps on-call at 25% of an SRE's time, which sets the rota size: at least eight engineers at one site, or six per site for two sites. Toil grows with the service, so if the team size must grow with traffic, the design has a scaling bug.

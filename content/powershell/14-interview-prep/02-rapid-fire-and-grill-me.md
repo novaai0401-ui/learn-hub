@@ -8,6 +8,20 @@ objectives:
   - Survive three levels of follow-up questions
 ---
 
+## Explain it like I'm 10
+
+This is speed and depth practice. First, many short questions with one-line answers. Then puzzles where you predict what code prints. Finally, a mock interview where each answer leads to a harder follow-up.
+
+Think of sports training: quick passing drills, then guessing where the ball will bounce, then a one-on-one with a tough coach who keeps raising the bar.
+
+Tiny example: rapid fire asks "What does $_ mean?" and you say "the current pipeline item". A predict-the-output puzzle asks what "1" + 2 prints; the answer is 12, because the left side is text. The grill round might start at "A cleanup script deleted the wrong folder; how do you prevent that?" and climb to "the dry run looked fine, so how did the real run hit a different path?" and then "how would tests have caught it?".
+
+Words to know:
+- **Rapid fire**: quick questions with one-line answers.
+- **Predict the output**: guessing what code prints before running it.
+- **Grill me / mock round**: an interview with escalating follow-ups.
+- **5.1 and 7**: the two PowerShell versions the puzzles must work on.
+
 ## Rapid fire
 
 | # | Question | Answer |

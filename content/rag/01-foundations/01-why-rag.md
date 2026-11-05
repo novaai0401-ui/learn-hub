@@ -8,6 +8,24 @@ objectives:
   - Run a closed-book vs open-book comparison on the lab corpus
 ---
 
+## Explain it like I'm 10
+
+A chatbot learned what it knows by reading a huge pile of text once, some time ago. It cannot know what happened after that, it never saw your company's private notes, and when it half-remembers something it may confidently make things up. RAG fixes this by letting the bot look things up in your own documents right before it answers.
+
+Think of a school test. A closed-book test means you answer from memory, and if your memory is old or fuzzy you might guess wrong. An open-book test means you flip to the right page first, then write your answer, and you can point to the page you used.
+
+Tiny example: the Pro plan used to cost 20 dollars and now costs 25. The bot's old memory says 20. With RAG it first finds the pricing page that says 25, answers "25 dollars", and adds a note saying which page it read.
+
+Where the picture stops working: an open book does not help if you flip to the wrong page, and finding the right page is the hard part.
+
+Words to know:
+- **LLM (large language model)**: a program that writes text by predicting likely next words.
+- **Parametric knowledge**: what the model memorised inside itself during training.
+- **Non-parametric knowledge**: facts kept outside the model, in documents you can update.
+- **Hallucination**: fluent, confident text that is simply wrong.
+- **Retrieval**: searching your documents for the passages that matter to a question.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

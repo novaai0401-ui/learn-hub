@@ -8,6 +8,22 @@ objectives:
   - Name the main multi-agent failure modes and their mitigations
 ---
 
+## Explain it like I'm 10
+
+A2A is a shared standard that lets agents built by different teams talk to each other over the internet. Each agent publishes a card saying what it can do, and work is passed as tasks that move through clear states. This lesson also lists the common ways multi-agent systems go wrong.
+
+It is like a library card catalogue for helpers. A card says "Translator agent: can translate English to Hindi". You send it a job ticket. The ticket moves from "submitted" to "working" to "completed", and a finished translation comes back attached. MCP is different: it connects an agent to tools, while A2A connects an agent to another agent.
+
+Tiny example: a task goes submitted, then working, then completed. A check rejects "completed" jumping back to "working", because that move is not allowed.
+
+Words to know:
+- A2A: the Agent2Agent protocol for agents talking to agents.
+- Agent card: a public description of an agent's skills and how to reach it.
+- Task: one job sent to another agent, with a state.
+- Artifact: a finished output an agent returns, like a file.
+- Error propagation: one agent's mistake spreading to others.
+- Context fragmentation: each agent knowing only part of the story.
+
 ## A2A in one page
 
 **Agent2Agent (A2A)** is an open protocol introduced by Google in April 2025 and donated to the Linux

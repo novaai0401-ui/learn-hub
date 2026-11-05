@@ -8,6 +8,24 @@ objectives:
   - Design production monitoring for an LLM app
 ---
 
+## Explain it like I'm 10
+
+Once an app is live, you want to change prompts safely and know how it is doing. A prompt hub stores prompts outside your code with version numbers, so you can update and roll back. Users can give thumbs up or down, automatic checkers can score a sample of real traffic, and dashboards and alerts warn you when things go wrong.
+
+It is like a restaurant. The recipe book is kept in the office with dated versions, so the cooks always use "soup recipe, version 3". Diners fill in feedback cards, a manager tastes one plate in ten, and a board on the wall shows waiting times, with a bell that rings if they get too long.
+
+Tiny example: version 3 of a prompt gets 40 thumbs up out of 50 (80%); version 4 gets 30 of 50 (60%), so you go back to version 3. A rule scores 5% of traces for rudeness.
+
+Words to know:
+- **Prompt hub**: a place to save and version prompts.
+- **push_prompt / pull_prompt**: save a prompt version / load one.
+- **Pinning**: using one exact version in production.
+- **Feedback**: a score or comment attached to a trace.
+- **Online evaluation**: scoring live traffic automatically.
+- **Automation rule**: an action applied to matching traces, like sampling them for scoring.
+- **Annotation queue**: a list of traces waiting for humans to review.
+- **Alert**: a notification when a measure crosses a limit.
+
 ## Prompt hub
 
 ```python

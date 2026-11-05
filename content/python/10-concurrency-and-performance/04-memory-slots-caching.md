@@ -8,6 +8,25 @@ objectives:
   - Cache results with functools and know the pitfalls
 ---
 
+## Explain it like I'm 10
+
+This lesson is about using memory wisely. Python frees things automatically once nothing uses them. You can save memory with fixed attribute slots or by producing items one at a time, and save time by remembering answers already worked out.
+
+Think of a class whiteboard. Python keeps a tally of how many people still need each note, and wipes it when the tally hits zero. Two notes that only point at each other never reach zero, so a cleaner comes round now and then for those pairs. Slots are a form with exactly three boxes instead of a blank page. A cache is a sticky note of past answers.
+
+Tiny example: squaring 0, 1 and 2 nine times over does the real work only 3 times. A list of 100,000 numbers is big; a generator of them is tiny. A Pixel with slots for x, y and color refuses a new "alpha".
+
+Words to know:
+- **Reference count**: how many things point at an object.
+- **Garbage collector (gc)**: frees objects that only point at each other.
+- **Reference cycle**: objects pointing at each other in a loop.
+- **Weak reference**: a pointer that does not keep its object alive.
+- **__slots__**: fixed attributes that save memory.
+- **__dict__**: normal flexible attribute storage.
+- **lru_cache / cache**: remember call results.
+- **cached_property**: computed once per object.
+- **Memory leak**: memory that keeps growing.
+
 ## Reference counting and the cycle collector
 
 CPython frees an object the moment its reference count hits zero. Reference **cycles** (a ↔ b)

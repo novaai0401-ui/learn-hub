@@ -9,6 +9,24 @@ objectives:
   - Read mem_fragmentation_ratio, use active defrag and size maxmemory with headroom
 ---
 
+## Explain it like I'm 10
+
+This lesson looks inside Redis: how small values are packed tightly, how one main loop handles every client, how extra threads help with network work, why saving to disk can briefly use more memory, and why memory can get fragmented.
+
+Think of a busy café. One barista (the event loop) makes every drink, one at a time, very fast. Helpers at the counter take orders and hand drinks out (I/O threads). Small orders go in a compact tray (listpack). To take a photo for the records, the café makes a quick ghost copy of itself (fork), and only the parts that change afterwards need real new space (copy-on-write).
+
+Tiny example: a hash with 5 fields uses a listpack; past a size limit it switches to a real hash table. During a save, if half the data changes, memory can grow by up to half.
+
+**Words to know**
+- **Encoding**: the internal storage format of a value.
+- **listpack / quicklist**: listpack is the compact packed format for small hashes, sets, sorted sets and lists; quicklist is a chain of listpacks used for lists.
+- **Event loop**: one thread handling all commands in turn.
+- **I/O threads**: helper threads reading and writing network data.
+- **fork**: making a child copy of the process.
+- **Copy-on-write**: memory pages are only duplicated when one side changes them.
+- **Fragmentation**: free memory split into unusable gaps.
+- **jemalloc**: the memory allocator Redis uses.
+
 ## Encodings: small is contiguous
 
 Every value is a `redisObject` with a type and an **encoding**. Small collections use compact contiguous

@@ -8,6 +8,23 @@ objectives:
   - Spot the parsing ambiguities behind request smuggling
 ---
 
+## Explain it like I'm 10
+
+HTTP is the language web browsers and servers use. Every exchange is a request followed by a response, and both are just text lines plus an optional body. This lesson builds a small reader for those messages to show exactly what travels over the wire.
+
+Think of a letter. The envelope has a first line saying what you want ("please send the forecast"), then labelled notes like "reply in English", then a blank line, then the letter itself. The reply has a first line like "200 OK", its own notes, a blank line, and the content.
+
+Tiny example: a request is "GET /hello HTTP/1.1", then "Host: example.com", then a blank line. A response is "HTTP/1.1 200 OK", "Content-Length: 5", a blank line, then "hello". Content-Length tells the reader how many bytes to expect; "chunked" sends the body in labelled pieces instead.
+
+Words to know:
+- **Request / response**: the message sent, and the message that answers it.
+- **Request line**: method, path and version, like GET /hello HTTP/1.1.
+- **Status line**: version, code and reason, like HTTP/1.1 200 OK.
+- **Header**: a "Name: value" line carrying extra information.
+- **Body**: the content after the blank line.
+- **Framing**: how the reader knows where the body ends.
+- **Chunked encoding**: sending a body as a series of sized pieces.
+
 ## The wire format
 
 An HTTP/1.1 message is text up to the end of the headers, then raw bytes:

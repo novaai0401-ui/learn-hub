@@ -8,6 +8,21 @@ objectives:
   - Adopt gradually in legacy repos
 ---
 
+## Explain it like I'm 10
+
+Style tools check and fix code automatically so people do not have to. Each tool has one job: a formatter fixes layout, a linter flags likely mistakes, and a type checker checks types. Adding them to an old project works best gradually.
+
+Think of a car. Tyres, brakes and lights each get their own check. You would not ask the tyre gauge to test the lights.
+
+Tiny example: an old repo has 3,000 lint warnings. Instead of fixing all at once, a ratchet says "the count may never go up". Next week it is 2,950, then 2,800, and it only goes down.
+
+Words to know:
+- **Formatter**: fixes how code looks, like Prettier or Black.
+- **Linter**: finds suspicious patterns, like ESLint or Ruff.
+- **Flat config**: ESLint's newer single-file config format, made the default in version 9.
+- **Ratchet**: a rule that the number of problems may only fall.
+- **Pre-commit hook / CI check**: running these tools automatically before code is accepted.
+
 ## One job each
 
 | Tool | Job | Python | Java |

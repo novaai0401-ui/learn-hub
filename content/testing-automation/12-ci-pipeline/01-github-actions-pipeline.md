@@ -8,6 +8,23 @@ objectives:
   - Protect the main branch with required checks
 ---
 
+## Explain it like I'm 10
+
+A CI pipeline runs your checks automatically on every change. This lesson builds one in GitHub Actions: quick checks first, then slower tests, with caching, Playwright tests split across machines, and one merged report. It also shows the same idea on Tekton and Harness.
+
+It is like an assembly line in a toy factory. First, a quick look for missing parts. Then bigger tests run at several stations at once. At the end, one inspector collects all the station reports into one.
+
+Tiny example: lint and type checks take 1 minute, unit tests 3, browser tests on 4 shards 5 each at the same time. Caching npm packages skips re-downloading them. One final "gate" job is the single check that must pass before merging. Jobs form a map where browser tests wait for the build job.
+
+Words to know:
+- CI pipeline: automated steps run on every change.
+- GitHub Actions: GitHub's built-in CI system.
+- Job: a group of steps run on one machine.
+- Matrix: running the same job with different settings, like shards.
+- Cache: saved files reused across runs.
+- DAG: a map of jobs with arrows showing which must finish first.
+- Tekton and Harness: other CI and delivery systems.
+
 ## Order
 
 Fail fast and cheap: lint and types, then unit, then build, then integration, then E2E shards, then deploy to staging and smoke, then nightly heavy jobs (full browsers, load, mutation).

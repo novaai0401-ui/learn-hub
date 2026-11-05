@@ -8,6 +8,21 @@ objectives:
   - Fork a thread with update_state and as_node
 ---
 
+## Explain it like I'm 10
+
+Because every step is saved, you can go back to an older save and either replay from there or change something and try a different path. This is called time travel.
+
+Think of a choose-your-own-adventure book with a bookmark on every page you visited. You can flip back to page 12 and read on the same way, or pick the other choice this time and see a new ending. The old ending is still in the book.
+
+Example: a joke writer picks the topic "cats" in step 1 and writes a joke in step 2. You go back to after step 1, change the topic to "dogs", and get a new joke. Both versions stay saved.
+
+Words to know:
+- **Replay**: continue from an old checkpoint without changes.
+- **Fork**: change state at an old checkpoint, creating a new branch of history.
+- **checkpoint_id**: the label of one specific save.
+- **update_state**: a function that writes a change as a new checkpoint.
+- **as_node**: tells update_state which node the change pretends to come from, deciding what runs next.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

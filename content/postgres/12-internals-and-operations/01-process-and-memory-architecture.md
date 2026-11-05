@@ -9,6 +9,23 @@ objectives:
   - Size shared_buffers, effective_cache_size, work_mem and max_connections sensibly
 ---
 
+## Explain it like I'm 10
+
+Postgres is a team of programs working together. One main program listens for new connections and starts a helper for each one. Some memory is shared by everyone, and some belongs to each helper. Settings tune how much each gets.
+
+Think of a restaurant. The host at the door (postmaster) greets each guest and assigns them their own waiter (backend). The kitchen pantry is shared by all waiters (shared_buffers). Each waiter also has a small tray for their own table (work_mem). Hire too many waiters and the restaurant gets crowded.
+
+Tiny example: 100 connections each using 4 MB of work_mem for a sort could use 400 MB, or more, since one query can use several sorts at once.
+
+**Words to know**
+- **Postmaster**: the main Postgres process that starts the others.
+- **Backend**: the process serving one client connection.
+- **Background workers**: helpers like the WAL writer, checkpointer and autovacuum.
+- **shared_buffers**: shared memory that caches table data.
+- **work_mem**: memory each sort or hash step may use before spilling to disk.
+- **pg_settings**: a view listing every setting.
+- **context**: tells whether a setting needs a restart, a reload, or can change per session.
+
 ## The process model
 
 ```sql setup

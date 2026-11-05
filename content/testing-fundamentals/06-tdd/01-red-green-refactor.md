@@ -8,6 +8,23 @@ objectives:
   - Avoid the common misreadings of TDD
 ---
 
+## Explain it like I'm 10
+
+Test-driven development means writing a failing test first, then the smallest code to make it pass, then tidying up. Red, green, refactor, then repeat. It is mainly a way to design code in small safe steps, with tests as a bonus.
+
+It is like building a Lego model one brick at a time. First decide the next small thing it must do, see it is missing, add one brick, then straighten everything before the next brick.
+
+Tiny example: list of tests to write: empty string gives 0, "5" gives 5, "1,2" gives 3. Red: the test "empty gives 0" fails because no function exists. Green: write a function that returns 0. Refactor: nothing to tidy yet. Next test: "5" gives 5.
+
+Words to know:
+- TDD: test-driven development, writing tests before code.
+- Red: the new test fails.
+- Green: the code now makes it pass.
+- Refactor: improving the code's structure without changing what it does.
+- Test list: a running list of tests you plan to write.
+- Baby steps: very small changes between test runs.
+- Three laws of TDD: write no code without a failing test, and only enough of each to move on.
+
 ## TDD is design and feedback, then testing
 
 The short version is in [TDD in practice](/learn/clean-code/11-testing/02-tdd). Here is why each phase exists.

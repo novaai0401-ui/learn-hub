@@ -8,6 +8,24 @@ objectives:
   - Choose token storage and signing algorithms for a browser front-end
 ---
 
+## Explain it like I'm 10
+
+A JWT is a signed token holding facts like "this is user 7, valid until 3 pm". The server checks the signature instead of looking things up. Short-lived access tokens plus longer refresh tokens balance safety and convenience.
+
+Think of a day pass to a swimming pool, stamped with today's date and a special stamp. The lifeguard checks the stamp and the date. An access token is a one-hour pass. A refresh token is a voucher you trade at the desk for a new pass, and each voucher works only once.
+
+Tiny example: the token has a header, a payload {"sub":"7","exp":...} and a signature. Changing sub to "1" breaks the signature, so it is rejected. If a used refresh token is presented again, that means it was stolen, so all of that user's tokens are revoked.
+
+**Words to know**
+- **JWT**: JSON Web Token, a signed set of claims.
+- **Claim**: a fact in the token, like sub (user) or exp (expiry).
+- **HS256**: signing with a shared secret using HMAC-SHA256.
+- **aud / iss**: who the token is for, and who issued it.
+- **Access token / refresh token**: short-lived key for requests, and longer-lived key to get new ones.
+- **Rotation / reuse detection**: issuing a new refresh token each time and treating reuse as theft.
+- **Revocation**: cancelling tokens before they expire.
+- Where the picture stops working: anyone can read a JWT's payload; it is signed, not secret.
+
 ## Anatomy
 
 `base64url(header) . base64url(payload) . base64url(signature)`

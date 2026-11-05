@@ -8,6 +8,25 @@ objectives:
   - Solve single number, counting bits, and missing number in O(n)/O(1) space
 ---
 
+## Explain it like I'm 10
+
+Computers store numbers as rows of 0s and 1s, called bits. Bit manipulation means working directly with those bits, which allows some very fast tricks.
+
+**Picture it:** a row of light switches, each on or off. The number 5 is three switches: on, off, on, meaning 4 + 0 + 1. You can flip, test or combine switches. XOR is a special switch rule: same gives off, different gives on; so doing XOR twice with the same number undoes it.
+
+**Tiny example:** [4, 1, 2, 1, 2], every number twice but one. XOR them all: pairs cancel, leaving 4. Is 8 a power of two? 8 is 1000 and 7 is 0111; AND gives 0, so yes.
+
+In JavaScript, bitwise operators work on 32-bit signed integers, so very large numbers get cut.
+
+**Words to know:**
+- **Bit**: a single 0 or 1.
+- **AND, OR, XOR, NOT**: rules combining bits.
+- **Shift**: move bits left or right, like multiplying or dividing by 2.
+- **Mask**: a pattern of bits used to pick out certain bits.
+- **Bitmask subset**: using bits to mark which items are chosen.
+- **32-bit signed**: JavaScript's bitwise number format.
+- **Unsigned shift (>>>)**: shifts in zeros, treating the number as non-negative.
+
 ## JavaScript specifics
 
 JavaScript numbers are 64-bit doubles. **Bitwise operators convert to a 32-bit signed integer** (ToInt32), operate, and convert back.

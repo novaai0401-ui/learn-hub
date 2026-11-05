@@ -8,6 +8,23 @@ objectives:
   - Eliminate false positives
 ---
 
+## Explain it like I'm 10
+
+Visual regression testing takes screenshots and compares them with saved ones, pixel by pixel, to catch unwanted changes in how a page looks. Small harmless differences, like dates or animations, cause noise, so you hide or freeze them.
+
+It is like a spot-the-difference puzzle. You compare today's picture with yesterday's. But if a clock in the picture always changes, you cover it with a sticky note so it does not count.
+
+Tiny example: a 100 by 100 screenshot has 10,000 pixels. The threshold allows 1 percent to differ, which is 100 pixels. If 30 pixels differ, it passes. A date in the corner always changes, so that area is masked. If a moved button changes 400 pixels, it fails.
+
+Words to know:
+- Visual regression: an unwanted change in appearance.
+- Screenshot: a picture of the page.
+- Baseline: the saved reference screenshot.
+- Pixel diff: counting pixels that differ.
+- Threshold: how much difference is allowed.
+- Mask: an area excluded from comparison.
+- toHaveScreenshot: Playwright's screenshot comparison assertion.
+
 ## Playwright
 
 ```ts

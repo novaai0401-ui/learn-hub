@@ -8,6 +8,23 @@ objectives:
   - Build branded (nominal) types for IDs and units
 ---
 
+## Explain it like I'm 10
+
+TypeScript decides whether two types fit together by looking at their shape, not their name. If something has all the fields you need, it fits, even if it has extra ones and was called something else. One exception: when you write an object literal directly, TypeScript warns about unexpected extra fields, because that is usually a typo.
+
+Think of a key and a lock. The lock does not care what the key is called, only whether it has the right bumps.
+
+Example: a function wants { x: number }. Passing a variable holding { x: 1, y: 2 } is fine. Writing the literal { x: 1, yy: 2 } directly gets an "excess property" warning.
+
+Where the picture stops working: sometimes you want names to matter, like not mixing a UserId with an OrderId; "branding" adds a fake extra field to make them differ.
+
+**Words to know**
+- **Structural typing**: compatibility based on shape.
+- **Nominal typing**: compatibility based on declared names.
+- **Excess property check**: an error for unknown fields in a fresh object literal.
+- **Freshness**: whether an object literal was written right there.
+- **Branded type**: a type with a hidden marker so look-alike types do not mix.
+
 ## Shapes, not names
 
 TypeScript is **structurally typed**: a value is assignable to a type if it has *at least* the

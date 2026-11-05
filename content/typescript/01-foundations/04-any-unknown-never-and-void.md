@@ -8,6 +8,22 @@ objectives:
   - Distinguish void from undefined in return positions
 ---
 
+## Explain it like I'm 10
+
+Four special types. any means "stop checking this", which is risky. unknown means "this could be anything, so prove what it is before using it", which is safe. never means "this can never happen". void means "this function does not give back anything useful".
+
+Think of parcels. any is a parcel you open and use without looking, hoping it is fine. unknown is a parcel you must scan first before opening. never is a parcel that cannot exist. void is a delivery person who brings nothing back.
+
+Example: data: unknown from a server. data.name is an error until you check that data is an object with a name.
+
+**Words to know**
+- **Top type**: a type every value fits into (unknown). any also accepts everything, but it sits outside the picture because it switches checking off.
+- **Bottom type (never)**: a type no value fits into.
+- **Narrowing**: checking a value so TypeScript knows a more exact type.
+- **any**: turns off type checking for that value.
+- **void**: the return type for functions whose result should be ignored.
+- **Type lattice**: the picture of types arranged from widest to narrowest.
+
 ## The type lattice
 
 Think of assignability as a lattice. `unknown` is the **top** (everything is assignable to it),

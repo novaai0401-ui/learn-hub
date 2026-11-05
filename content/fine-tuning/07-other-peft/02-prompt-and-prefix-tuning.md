@@ -8,6 +8,23 @@ objectives:
   - Explain the strengths and weaknesses of soft prompts
 ---
 
+## Explain it like I'm 10
+
+Normally a prompt is words a person writes. Prompt tuning instead learns a few "made-up words" that are not in any dictionary: lists of numbers that the model reads at the start of the input. Prefix tuning goes further and adds learned extras inside every attention layer. The model itself never changes.
+
+Think of a secret password at the start of a phone call. The person answering is always the same, but hearing a certain password puts them in "customer support mode" and another password puts them in "poetry mode". Here, the passwords are learned by training, and they are not real words at all.
+
+Tiny example: 20 made-up tokens, each a list of 4,096 numbers, is about 82,000 trainable numbers for a whole task, while the billions in the model stay frozen. Swap the 20 tokens to switch tasks.
+
+Words to know:
+- **Hard prompt**: a prompt made of real text written by a person.
+- **Soft prompt**: learned vectors placed before the input, not tied to real words.
+- **Embedding**: the list of numbers a model uses to represent a token.
+- **Prompt tuning**: learning soft tokens at the input only.
+- **Prefix tuning**: learning extra keys and values in every attention layer.
+- **Keys and values**: the parts of attention that queries look up and read from.
+- **P-tuning**: variants where a small network produces the soft prompts, or they are added at every layer.
+
 ## From hard prompts to soft prompts
 
 A **hard prompt** is text: discrete tokens chosen by a human. A **soft prompt** is a set of `n` learned vectors

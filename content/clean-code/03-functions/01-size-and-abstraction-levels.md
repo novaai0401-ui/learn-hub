@@ -8,6 +8,22 @@ objectives:
   - Recognise over-splitting
 ---
 
+## Explain it like I'm 10
+
+A function should do one job, and every line inside it should be at about the same "zoom level". When a function mixes big steps and tiny details, the reader has to keep jumping up and down to follow it.
+
+Think of a recipe. "Make the sauce, cook the pasta, mix them" is one level. If step two suddenly says "turn the knob 37 degrees clockwise", you lose the story. The tiny details belong in their own small recipe.
+
+Tiny example: `checkout()` that says `validateCart(); chargeCard(); sendReceipt();` reads like a story. If it also had 20 lines of string formatting for the receipt in the middle, you would pull those out into `formatReceipt()`.
+
+Words to know:
+- **Level of abstraction**: how big-picture or how detailed a step is.
+- **Extract function**: moving some lines into a new, named function.
+- **Splitting too far**: cutting code into so many tiny pieces that the story gets lost.
+- **Inlining**: the compiler or runtime pasting a small function back in, so extra functions rarely cost speed.
+
+Where the picture stops working: there is no magic line count; the test is one job at one level.
+
 Guard clauses and a first pass are covered in [Naming and functions](/learn/design-principles/09-clean-code-and-refactoring/01-naming-and-functions).
 Here we go deeper on what "does one thing" means.
 

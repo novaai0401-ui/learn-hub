@@ -8,6 +8,21 @@ objectives:
   - Use flushSync when you must read the DOM after an update
 ---
 
+## Explain it like I'm 10
+
+Batching means grouping several state updates together so React re-renders once instead of many times. Since React 18, this happens for updates from any source, including timers and promises, not just click handlers. If you really need the screen updated immediately, flushSync forces it.
+
+Think of a post office that collects letters all morning and sends one truck at noon, instead of sending a truck for every letter.
+
+Example: inside a setTimeout you call setA(1) and setB(2). React 17 rendered twice; React 18 renders once with both changes.
+
+**Words to know**
+- **Batching**: combining multiple updates into one render.
+- **Automatic batching**: React 18 behaviour that batches updates from all sources.
+- **Scheduler**: the part of React that decides when to render.
+- **Microtask**: a quick follow-up job that runs right after the current code.
+- **flushSync**: forces pending updates to render and commit immediately.
+
 ## Before and after
 
 | Update source | React 17 (`ReactDOM.render`) | React 18+ (`createRoot`) |

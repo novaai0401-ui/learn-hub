@@ -8,6 +8,24 @@ objectives:
   - Map the toy API to the real protobuf Python, Go and Java APIs
 ---
 
+## Explain it like I'm 10
+
+With a parsed schema, you can write an encoder that turns messages into protobuf bytes and a decoder that turns bytes back into messages. Building one by hand shows exactly how presence, lists, maps, enums, oneofs and nested messages are handled.
+
+Think of packing and unpacking a suitcase using a checklist. Packing: go through the list, put each item in the right pocket and label it. Unpacking: read each label and put the item back where it belongs. Skip anything not on your list but keep it safe.
+
+Tiny example: encoding {"name": "Rex", "age": 3} with the Pet schema gives tag for field 1, length 3, "Rex", then tag for field 2 and the varint 3. Decoding those bytes gives back the same dictionary. If age is 0 and has implicit presence, the encoder leaves it out.
+
+The real protobuf runtime does the same jobs, much faster.
+
+Words to know:
+- **Encoder**: turns a message into bytes.
+- **Decoder**: turns bytes back into a message.
+- **Codec**: an encoder and decoder together.
+- **Presence rules**: decide whether a default value is written.
+- **Runtime**: the library code that runs inside your program.
+- **Round trip**: encoding then decoding to get the original back.
+
 ## The codec
 
 The setup defines `encode(schema, message_name, dict)` and `decode(schema, message_name, bytes)`. Rules it

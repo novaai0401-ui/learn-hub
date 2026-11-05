@@ -8,6 +8,23 @@ objectives:
   - Build reusable constrained types with Annotated
 ---
 
+## Explain it like I'm 10
+
+Pydantic is a library that checks data against a description you write as a Python class. If the data fits, you get a tidy object. If not, you get clear error messages.
+
+Think of a cookie cutter. Dough that fits the shape becomes a perfect cookie. Dough that does not fit gets sent back. Field rules are the edges of the cutter: "at least 1", "no longer than 50 letters".
+
+Tiny example: class Pet(BaseModel) with name: str and age: int = Field(ge=0). Pet(name="Rex", age="3") works because "3" is converted to 3 in lax mode. In strict mode, "3" is refused. age=-1 fails the ge=0 rule. default_factory=list gives each pet a fresh empty list.
+
+**Words to know**
+- **BaseModel**: the class you inherit from to define a Pydantic model.
+- **Field**: adds rules or defaults to one attribute.
+- **Constraint**: a rule like ge (greater or equal) or max_length.
+- **default_factory**: a function that creates a fresh default value.
+- **Lax mode**: converts compatible values, like "3" to 3.
+- **Strict mode**: accepts only the exact type.
+- **v1 vs v2**: the older and newer Pydantic versions, with renamed methods.
+
 ## The core idea
 
 A Pydantic model **parses** input into a typed object. It does not merely check types. In the default

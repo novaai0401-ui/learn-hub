@@ -8,6 +8,23 @@ objectives:
   - Automate the rules with a linter (as Spectral does)
 ---
 
+## Explain it like I'm 10
+
+Conventions are agreed habits for naming paths and writing values. They make every part of an API feel the same, so developers can guess correctly. A linter can check them automatically.
+
+Think of a well-labelled kitchen. Every jar uses the same label style, dates are written one way, and prices always show pennies. Once you learn the system for one shelf, you can find anything.
+
+Tiny example: use plural nouns in lowercase with dashes, like /gift-cards/abc123. Write times as 2026-11-05T09:30:00Z. Store money as whole minor units, like 1999 for £19.99, to avoid rounding errors. Send status as "shipped", not 3. Give IDs as strings, even if they look like numbers.
+
+Words to know:
+- **Convention**: a shared habit that everyone follows.
+- **kebab-case**: words joined with dashes, like gift-cards.
+- **camelCase / snake_case**: field naming styles; pick one.
+- **ISO 8601**: the standard way to write dates and times.
+- **Minor units**: the smallest money unit, like cents or pence.
+- **Enum**: a fixed set of named values.
+- **Linter**: a tool that checks rules automatically.
+
 ## Paths and parameters
 
 * Plural nouns for collections: `/orders`, `/orders/{id}`. Not `/order`, not `/getOrders`.

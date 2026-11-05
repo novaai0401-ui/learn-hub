@@ -8,6 +8,23 @@ objectives:
   - Use channelz and debug environment variables to diagnose connection problems
 ---
 
+## Explain it like I'm 10
+
+Running gRPC in production means knowing how each method behaves: how many calls, how many errors, how slow. Traces show the path of a call through services. gRPC also has built-in debug tools for looking inside channels.
+
+Think of a train network's control room. Screens show how many trains run on each line, how many are late, and how late (metrics). Each train has an ID so you can follow its journey across lines (traces). Engineers can also open a hatch to inspect a single train's engine (channelz).
+
+Tiny example: for method /shop.Orders/GetOrder you track rate 200 per second, errors 1 percent, p99 duration 80 ms. Trace context travels in metadata so the payments service's span joins the same trace. If a call was retried twice, per-attempt metrics show three attempts, but per-call metrics show one call.
+
+Words to know:
+- **RED metrics**: Rate, Errors and Duration.
+- **Trace / span**: a request's whole journey, and one step of it.
+- **Trace context**: IDs passed between services to link spans.
+- **OpenTelemetry**: the standard toolkit for metrics, traces and logs.
+- **Per-attempt vs per-call**: measuring each retry, or the call as a whole.
+- **channelz**: a gRPC tool exposing live channel and connection details.
+- **Debug logging switches**: environment settings like GRPC_TRACE for detailed logs.
+
 ## What to measure
 
 Per method (`rpc.service`, `rpc.method`) and per **status code** (`rpc.grpc.status_code`): **R**ate, **E**rrors

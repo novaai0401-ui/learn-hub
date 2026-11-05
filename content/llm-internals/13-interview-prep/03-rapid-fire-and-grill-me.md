@@ -8,6 +8,22 @@ objectives:
   - Recognise and correct the common wrong answers
 ---
 
+## Explain it like I'm 10
+
+This lesson has two drills. First, forty quick-fire facts you should be able to answer in about five seconds each, like times tables. Second, a "grill me" round where the interviewer keeps asking one more "why?" about a single topic, the KV cache, until you reach the edge of what you know.
+
+Think of a sports coach. One drill is fast passing practice: quick, simple, repeated until automatic. The other is a full game situation where each move leads to a harder one.
+
+Tiny example: quick-fire question "What is perplexity in terms of loss?" Answer: e raised to the loss. A grill-me chain starts with "What is the KV cache?", then "Why not cache the queries?", then "How big is it for this model?", then "Where does the time go?", and keeps going deeper.
+
+The lesson also lists common wrong answers so you can avoid them, for example "more heads means more parameters" (it does not).
+
+Words to know:
+- **Rapid fire**: short questions with one-line answers.
+- **Grill-me round**: a chain of deeper and deeper follow-up questions on one topic.
+- **Memory-bound**: limited by how fast data can be read, not by maths speed.
+- **Common wrong answer**: a popular but incorrect explanation interviewers watch for.
+
 ## Rapid fire
 
 Cover the answers, say yours aloud, then check.

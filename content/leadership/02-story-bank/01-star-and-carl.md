@@ -8,6 +8,24 @@ objectives:
   - Detect weak answers with an automated STAR checker
 ---
 
+## Explain it like I'm 10
+
+When asked "tell me about a time when...", a good answer has a clear shape. STAR is the most common shape: what the situation was, what your task was, what you did, and what happened.
+
+**Picture it:** telling your family about a football match. "We were losing 2-0 (situation). I was the goalkeeper and had to stop more goals (task). I moved my defenders closer and dived for every shot (action). We drew 2-2 (result)." Most of the time should go on the action, and you should say "I" for what you did, not "we" for everything.
+
+**Tiny example:** a two-minute answer might spend 20 seconds on situation and task, 70 seconds on action, and 30 seconds on result and what you learned.
+
+CARL is a cousin: Context, Action, Result, Learning, which adds the lesson at the end.
+
+**Words to know:**
+- **STAR**: Situation, Task, Action, Result.
+- **CARL**: Context, Action, Result, Learning.
+- **Situation**: the background in a sentence or two.
+- **Action**: the specific steps you took; the heart of the answer.
+- **Result**: what changed, ideally with a number.
+- **Pronoun ratio**: how often you say "I" versus "we"; too much "we" hides your part.
+
 ## STAR
 
 | Part | Question it answers | Share of a 2–3 minute answer |

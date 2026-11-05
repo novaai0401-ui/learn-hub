@@ -8,6 +8,23 @@ objectives:
   - Follow CLI conventions (--, usage, exit code 2)
 ---
 
+## Explain it like I'm 10
+
+Most scripts accept options, like -v for "verbose" or -o out.txt for "write output here". Argument parsing is reading those options in a reliable way.
+
+Think of ordering at a café. "Large, extra milk, to go: latte." The barista first handles the little choices, then the drink name at the end. getopts is a trained barista for short choices like -v; for long ones like --verbose you write your own simple checklist.
+
+Tiny example: myscript -v -o out.txt input.txt. getopts sees -v (set verbose), then -o with the value out.txt. Then shift removes the handled options, leaving input.txt as $1. A bare -- means "no more options after this".
+
+Words to know:
+- **Option / flag**: a setting like -v that changes behaviour.
+- **getopts**: a builtin that reads short options one at a time.
+- **OPTARG**: the value given with an option, like out.txt.
+- **OPTIND**: the position of the next argument to read.
+- **shift**: drops the first arguments so the rest move up.
+- **--**: marks the end of options.
+- **getopt(1)**: a separate program for long options that differs between systems.
+
 ## getopts
 
 `getopts OPTSTRING VAR` is a POSIX builtin. Each call handles one option and returns 1 when options end.

@@ -8,6 +8,22 @@ objectives:
   - Fix scripts so they handle hostile inputs
 ---
 
+## Explain it like I'm 10
+
+In many interviews you are handed a broken script and asked to find and fix every bug. This lesson gives you realistic broken scripts, each with several planted mistakes.
+
+Think of a "spot the difference" puzzle in a comic. The picture looks fine at first, but there are five small things wrong. You learn to look in the usual hiding places: missing quotes, a pipe that hides a failure, a loop in a copy of the shell, a cleanup that never runs.
+
+Tiny example: a counter script reads lines in a pipe into a while loop and adds to count, but prints 0 at the end. The bug: the loop ran in a subshell, so the count was lost. The fix: feed the loop with a redirect instead of a pipe.
+
+ShellCheck is a good first step, but you also need to explain why each bug happens.
+
+Words to know:
+- **Bug**: a mistake that makes code behave wrongly.
+- **Planted bug**: a mistake added on purpose for practice.
+- **ShellCheck**: a tool that warns about common shell mistakes.
+- **Root cause**: the real reason a bug happens, not just its symptom.
+
 How to approach a "debug this" question in an interview:
 
 1. Read it top to bottom once, out loud, saying what each line is *meant* to do.

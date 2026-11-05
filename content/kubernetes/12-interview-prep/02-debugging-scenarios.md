@@ -8,6 +8,22 @@ objectives:
   - Show senior judgement on mitigation vs fix vs prevention
 ---
 
+## Explain it like I'm 10
+
+This lesson gives eight realistic Kubernetes incidents the way an interviewer describes them, with the questions you should ask back, the commands to run and the real cause.
+
+Think of a detective game. You get a clue, such as "users get errors during every deploy". A good detective does not jump to an answer; they ask questions, collect evidence and narrow it down.
+
+Tiny example: "During each deploy, about 1 percent of requests fail." You ask: does the app handle SIGTERM? Is there a preStop delay? What is the grace period? Evidence: no preStop hook, and the app exits immediately on SIGTERM. Cause: the termination race, old Pods stop before routers notice. Fix: add a preStop sleep and graceful shutdown.
+
+Words to know:
+- **Scenario**: a described production problem.
+- **Symptom**: what is observed.
+- **Clarifying question**: a question you ask before guessing.
+- **Evidence**: output from describe, logs, events and metrics.
+- **Root cause**: the main reason the problem happens.
+- **Mitigation / fix**: a quick action to reduce harm / the lasting solution.
+
 ## How to answer a scenario
 
 1. **Clarify scope:** one Pod, one service, one node, one zone, or everything? Since when, and what changed?

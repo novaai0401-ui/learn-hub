@@ -7,6 +7,22 @@ objectives:
   - Fix the cause rather than add a wait
 ---
 
+## Explain it like I'm 10
+
+This lesson gives you five broken flaky tests to fix, like a debugging interview. In each, you find the cause, fix it, and explain why it happened. Causes include reading data too early, shared accounts, missed responses, dates and race conditions.
+
+It is like a detective game with five mysteries. In each one, something sometimes goes wrong, and you look for clues to find the real cause instead of just trying again.
+
+Tiny example: a test reads the screen right after clicking Save, before the update arrives, so it sometimes sees the old value. The fix is waiting for the new value. Another test fails only on days like 31 January, because adding one month rolls over into March instead of stopping at the end of February.
+
+Words to know:
+- Flaky test: a test with random results.
+- Debugging: finding and fixing the cause of a problem.
+- Shared account: one login used by several tests at once.
+- Race condition: a bug that depends on which thing happens first.
+- Stale response: an old reply arriving after a newer one.
+- Root cause: the real underlying reason.
+
 Say the cause aloud before reading the note. Each round is modelled deterministically, so the "flake" reproduces every time.
 
 ## Round 1: read before the update

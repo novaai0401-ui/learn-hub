@@ -8,6 +8,24 @@ objectives:
   - Use merge --abort and rerere
 ---
 
+## Explain it like I'm 10
+
+A merge conflict happens when two branches changed the same lines in different ways and Git cannot know which you want. Git stops, marks the spot, and asks you to decide.
+
+Think of two classmates editing the same sentence in a shared story. One writes "the cat was black", the other "the cat was orange". The teacher cannot guess, so she circles it and writes both options for you to pick from.
+
+Tiny example: the file shows a block starting with "<<<<<<<", your version, then "=======", their version, then ">>>>>>>". You edit it to the line you want, delete the markers, "git add" the file and continue. If it is a mess, "git merge --abort" puts everything back.
+
+Where the picture stops working: during a rebase, "ours" and "theirs" swap meaning compared with a merge, which surprises many people.
+
+Words to know:
+- **Conflict markers**: the <<<, === and >>> lines Git inserts.
+- **diff3 / zdiff3**: marker styles that also show the original base text.
+- **Index stages**: the base, ours and theirs versions Git keeps during a conflict.
+- **--ours / --theirs**: pick one side's whole file.
+- **abort / continue**: give up the merge / finish it after resolving.
+- **rerere**: Git remembering how you solved a conflict to reuse next time.
+
 ## When does a conflict happen?
 
 Only when both sides changed the **same region** of a file relative to the merge base (or one side modified a file

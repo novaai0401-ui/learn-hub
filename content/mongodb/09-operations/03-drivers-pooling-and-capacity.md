@@ -8,6 +8,24 @@ objectives:
   - Size a deployment from working set, connections and IOPS
 ---
 
+## Explain it like I'm 10
+
+Your app talks to MongoDB through a driver. The driver keeps a pool of open connections so requests do not pay to connect every time. Capacity planning means making sure servers have enough memory, connections and disk speed.
+
+**Picture it:** a taxi rank. Instead of building a new taxi for every ride, a fleet of, say, 10 waits. If all 10 are out, the next passenger waits in line. If every shop on the street builds its own fleet, the road jams.
+
+**Tiny example:** a serverless function that creates a new client on every call can open thousands of connections and hit the server's limit. Creating the client once, outside the handler, reuses it.
+
+**Words to know:**
+- **Driver**: the library your code uses to talk to MongoDB.
+- **MongoClient**: the driver object that owns the pool; create one per process.
+- **Connection pool / maxPoolSize**: reusable connections / their maximum.
+- **Wait queue**: requests waiting for a free connection.
+- **Server selection**: choosing which server to send an operation to.
+- **Retryable writes**: the driver retries a failed write once, safely, without applying it twice.
+- **Working set**: the hot data that should fit in RAM.
+- **IOPS**: disk reads and writes per second.
+
 ## One client per process
 
 A `MongoClient` is heavy: it discovers the topology, monitors every member, and owns a **connection

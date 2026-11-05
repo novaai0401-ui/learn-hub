@@ -8,6 +8,23 @@ objectives:
   - Name the three layers of gRPC (IDL, wire format, transport) and what each one buys you
 ---
 
+## Explain it like I'm 10
+
+A remote procedure call, or RPC, lets one program call a function that actually runs on another computer, as if it were local. gRPC is a modern RPC framework, first built at Google, and it is the latest in a long line of tools that tried to solve the same problem.
+
+Think of a walkie-talkie to a friend's house. You say "add 2 and 3", your friend works it out and says "5" back. To you it feels like asking someone in the same room, but the message actually crossed the street. Older systems did this too, but they were complicated, slow or tied to one language.
+
+Tiny example: a shop's checkout program calls GetPrice(item=7) on the price service. The checkout code looks like a normal function call. Underneath, gRPC turns the request into compact bytes, sends them over HTTP/2, and turns the reply back into an object.
+
+Words to know:
+- **RPC**: remote procedure call, calling a function on another machine.
+- **Framework**: a ready-made toolkit that handles common work for you.
+- **CORBA, SOAP, Sun RPC**: older RPC systems.
+- **Stubby**: Google's internal system that inspired gRPC.
+- **Protocol Buffers**: the data format gRPC uses by default.
+- **HTTP/2**: the web protocol gRPC travels over.
+- **Stub**: generated client code that makes a remote call look local.
+
 ## What "remote procedure call" means
 
 A remote procedure call makes a call on another machine look like a local function call:

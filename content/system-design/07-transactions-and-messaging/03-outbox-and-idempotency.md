@@ -8,6 +8,23 @@ objectives:
   - Implement idempotency keys and consumer-side deduplication
 ---
 
+## Explain it like I'm 10
+
+When a service saves something to its database and also has to announce it on a message queue, one of the two can fail, leaving them out of step. The outbox pattern fixes that, and idempotency makes repeated messages harmless.
+
+Think of a school office. When the secretary records a new student, she also writes a note in an "announcements" tray on the same desk, in the same moment. A runner later carries notes from the tray to the noticeboard. If the runner trips and is not sure the note got pinned, he pins it again; the board ignores a note it already has.
+
+Tiny example: your payment app sends "charge 20 dollars" with ticket number abc-1. The network glitches and the app sends it again with abc-1. The server sees it already handled abc-1 and returns the first answer without charging twice.
+
+Words to know:
+- **Dual write**: writing to two systems separately, where one can succeed and the other fail.
+- **Outbox**: a table in the same database where events are saved alongside the data change.
+- **Relay**: the process that reads the outbox and publishes to the broker.
+- **CDC (change data capture)**: reading the database's own change log to publish events.
+- **At-least-once delivery**: every message arrives, but some may arrive more than once.
+- **Idempotency key**: a unique id on a request so a retry is not processed twice.
+- **Inbox (dedupe table)**: a record of message ids already processed.
+
 ## The dual-write problem
 
 ```text

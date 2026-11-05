@@ -8,6 +8,23 @@ objectives:
   - Use Hibernate 6 @TenantId and know what it does and does not filter
 ---
 
+## Explain it like I'm 10
+
+Multi-tenancy means one app serves many customers, called tenants, while keeping each tenant's data separate. Hibernate supports three ways: a separate database each, a separate schema each, or a shared table with a tenant column.
+
+Think of a block of flats. Separate databases are separate houses. Separate schemas are separate flats in one building. A tenant column is a shared house where every item has a name label, and everyone must only touch their own labelled things.
+
+Tiny example: a request from shop 7 arrives. A resolver reads the tenant from the request and returns "7". With schema-per-tenant, Hibernate connects with search_path set to tenant_7. With a @TenantId column, every query gets where tenant_id = '7' added automatically.
+
+**Words to know**
+- **Tenant**: one customer or organisation using the shared app.
+- **Database-per-tenant / schema-per-tenant / discriminator**: the three isolation strategies.
+- **Schema**: a named group of tables inside one database.
+- **CurrentTenantIdentifierResolver**: Hibernate hook returning the current tenant id.
+- **MultiTenantConnectionProvider**: Hibernate hook giving a connection for a tenant.
+- **@TenantId**: Hibernate 6 annotation for a tenant column that is filtered automatically.
+- **SPI**: service provider interface, a plug-in point you implement.
+
 ## The problem
 
 A SaaS application serves many customers (tenants) from one codebase. Every query must see **only the current

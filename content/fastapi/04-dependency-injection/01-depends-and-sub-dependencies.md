@@ -8,6 +8,23 @@ objectives:
   - Attach dependencies at decorator, router and app level
 ---
 
+## Explain it like I'm 10
+
+A dependency is something your endpoint needs, like a database session or the current user. You write a small function that provides it, and FastAPI calls that function for you on each request and passes in the result.
+
+Think of a school trip. Before you leave, a helper checks you have a packed lunch and a permission slip. The lunch itself might need a lunchbox first. FastAPI works out that whole chain, runs each step once, and hands you everything ready.
+
+Tiny example: current_admin depends on current_user, which reads the X-User header. Two different endpoint parameters both need get_db, but within one request FastAPI calls get_db only once and shares the result. A dependency that returns nothing can still check something, like "is the API key valid?", and stop the request.
+
+**Words to know**
+- **Dependency**: a value or check an endpoint needs.
+- **Depends**: marks a parameter to be provided by a function.
+- **Sub-dependency**: a dependency that has its own dependencies.
+- **Dependency graph**: the tree of what depends on what.
+- **Per-request caching**: each dependency runs once per request by default.
+- **use_cache=False**: forces a fresh call each time it is used.
+- **Dependency factory**: a function that returns a dependency, for example with settings baked in.
+
 ## What a dependency is
 
 A dependency is **any callable**: a function, async function, class or callable instance. FastAPI

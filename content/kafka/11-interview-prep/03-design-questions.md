@@ -8,6 +8,22 @@ objectives:
   - Defend trade-offs on ordering, delivery guarantees and multi-region replication
 ---
 
+## Explain it like I'm 10
+
+This lesson works through system design questions where Kafka plays a central role, like an online shop's order pipeline, collecting clicks from websites, and running across several regions. It shows a repeatable way to answer and the trade-offs interviewers want to hear.
+
+Think of designing a new school canteen. First you ask: how many students, how fast at lunchtime, any allergies? Then you plan lines, kitchens and storage. Finally you check the numbers: can 3 cooks really feed 600 children in 30 minutes?
+
+Tiny example: clickstream design. Browsers send events to a small collector service, not straight to Kafka. The collector writes to a "clicks" topic keyed by session id, with 24 partitions. A capacity drill: 50,000 events per second times 1 KB is 50 MB per second; times 3 replicas is 150 MB per second written across the brokers.
+
+Words to know:
+- **Design template**: a fixed order of steps for answering.
+- **Requirements**: what the system must do and how fast.
+- **Clickstream**: a stream of user interface events.
+- **Multi-region**: running in several geographic locations.
+- **Replication across regions (MirrorMaker, cluster linking)**: copying topics between clusters.
+- **Capacity drill**: quick maths to size the system.
+
 ## A template
 
 1. **Requirements**: throughput (avg/peak), record size, latency, ordering scope, delivery guarantee, retention/replay, consumers.

@@ -8,6 +8,23 @@ objectives:
   - Replace cron with a systemd timer when you need logging, retries and dependencies
 ---
 
+## Explain it like I'm 10
+
+cron and systemd timers run commands on a schedule, like every night at 2 a.m. They are how servers do regular chores without a person pressing Enter.
+
+Think of an alarm clock that, instead of ringing, does a chore. You set "minute 0, hour 2, every day" and it runs your backup. But the alarm runs in a bare room: it does not have your usual settings, your PATH, or a screen, so a script that works for you may fail there.
+
+Tiny example: the cron line 0 2 * * * /opt/backup.sh means minute 0, hour 2, any day, any month, any weekday. A systemd timer does the same with two small files and keeps better logs.
+
+Words to know:
+- **cron**: a scheduler that runs commands at set times.
+- **crontab**: the table of scheduled lines for a user.
+- **Five fields**: minute, hour, day of month, month, weekday.
+- **cron environment**: the small set of variables cron provides.
+- **systemd service / timer**: a unit describing a job and one describing when to run it.
+- **journald**: systemd's log store.
+- **Overlap**: a new run starting before the last one finished.
+
 Cron and systemd cannot run in this sandbox; schedules and unit files are shown statically, and a small cron matcher
 written in bash lets you test schedules.
 

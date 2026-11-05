@@ -8,6 +8,24 @@ objectives:
   - Pick a stack for a given scenario
 ---
 
+## Explain it like I'm 10
+
+LangChain is not the only toolbox for AI apps. LlamaIndex focuses on connecting models to your data for search and RAG. Haystack builds pipelines of components, often for search. DSPy treats prompts as something a program can improve automatically. And you can always use a provider's own library with no framework. Each is built around a different main idea.
+
+It is like choosing a vehicle. A bus moves many people on set routes, a delivery van is built for carrying parcels, a self-tuning race car adjusts itself from practice laps, and a bicycle is simple and light. None is "best"; it depends on the trip.
+
+Tiny example: "a chain of steps" in LangChain is roughly a "pipeline" in Haystack and a "query engine" in LlamaIndex. If you need prompts tuned automatically from 50 graded examples, DSPy fits well.
+
+Where the picture stops working: these frameworks overlap a lot, and many teams mix them, for example LlamaIndex for indexing with LangGraph for agents.
+
+Words to know:
+- **Framework**: a library that gives your app a structure to fill in.
+- **Core abstraction**: the main building block a framework is organised around.
+- **LlamaIndex**: a framework centred on indexing and querying data.
+- **Haystack**: a framework centred on pipelines of components.
+- **DSPy**: a framework that optimises prompts from examples and a metric.
+- **Concept map**: a table matching similar ideas across frameworks.
+
 ## Core abstraction of each
 
 | Framework | Core idea | Strongest at |

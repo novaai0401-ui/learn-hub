@@ -8,6 +8,21 @@ objectives:
   - Hand formatting to automation
 ---
 
+## Explain it like I'm 10
+
+Formatting is how code looks on the screen: spacing, line breaks, order of things in a file. It does not change what the program does, but it changes how fast people can read it. The best answer is usually to let a tool format everything the same way, so nobody argues.
+
+Think of a library. Books sorted by topic are easy to find. Books dumped in a pile by colour are not. Sorting does not change the books, but it saves everyone time.
+
+Tiny example: a team argues for 30 minutes about tabs versus spaces. A formatter like Prettier settles it in 0 minutes, forever.
+
+Words to know:
+- **Formatter**: a tool that rewrites code layout automatically, such as Prettier, Black or google-java-format.
+- **Group by feature**: keeping files for one feature together instead of all "models" in one folder.
+- **`utils` file**: a catch-all file of unrelated helpers that tends to grow messy.
+- **Caller above callee**: putting the function that uses another above it, so a file reads top to bottom.
+- **Line length**: how long one line can get before it is hard to read.
+
 ## Layout carries meaning
 
 Readers use shape before they read words. Blank lines separate thoughts. Related lines belong close together. Callers read

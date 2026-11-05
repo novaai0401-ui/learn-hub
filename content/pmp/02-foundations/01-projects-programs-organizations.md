@@ -8,6 +8,22 @@ objectives:
   - Name PMO types
 ---
 
+## Explain it like I'm 10
+
+A project is temporary work to create something unique, like a new website. A program is a group of related projects managed together for extra benefits. A portfolio is all of an organisation's projects and programs, chosen to meet its goals. How a company is organised affects how much power the project manager has.
+
+Think of a school fair. Building the cake stall is a project. The whole fair, with stalls, games and music working together, is a program. Everything the school does this year, fair, trips and new library, is the portfolio.
+
+Tiny example: running payroll every month is not a project, because it repeats forever; that is operations. Building a new payroll system is a project.
+
+Words to know:
+- **Project**: temporary work with a start and end, creating something unique.
+- **Operations**: ongoing, repeated work.
+- **Program**: related projects managed together.
+- **Portfolio**: the collection of all work chosen to reach strategy.
+- **Functional, matrix, projectized**: organisation types, from manager-led to project-manager-led.
+- **Governance**: the rules and people overseeing decisions.
+
 ## Definitions
 
 A **project** is temporary work in a unique context that creates value. A **program** groups related projects to gain benefits you could not get managing them separately. A **portfolio** is a set of work chosen to meet strategy; its items need not be related. **Operations** are ongoing and repetitive.

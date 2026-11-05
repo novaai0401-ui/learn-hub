@@ -8,6 +8,25 @@ objectives:
   - Choose ToolStrategy or ProviderStrategy for an agent's response_format
 ---
 
+## Explain it like I'm 10
+
+Instead of asking for neat data and hoping, you can give the model the exact shape you want and let it fill it in. with_structured_output does that: you describe a form with named fields, and you get back a filled-in, checked object.
+
+It is like handing someone a paper form with labelled boxes ("Category: billing, bug or account", "Urgency: 1 to 5") instead of asking them to write a letter. Clear box labels mean better answers.
+
+Tiny example: a support email says "I was charged twice!!". You get back Ticket(category="billing", urgency=4, summary="double charge"). If the model writes category="shipping", the check rejects it, because only billing, bug and account are allowed.
+
+There are three ways the model fills the form: a strict schema mode, pretending the form is a tool to call, or a looser plain-JSON mode. Agents can do the same with a final-answer setting.
+
+Words to know:
+- **Schema**: a description of the fields and their types.
+- **Field description**: a note on each field that helps the model fill it correctly.
+- **json_schema / function_calling / json_mode**: the three methods: strict schema, tool-call trick, or "just valid JSON".
+- **include_raw**: also return the original reply and any error, not just the parsed result.
+- **Enum**: a field limited to a fixed list of values.
+- **response_format**: an agent setting asking for a structured final answer.
+- **ToolStrategy / ProviderStrategy**: getting that answer via a tool call, or via the provider's own structured mode.
+
 ## The API
 
 ```python

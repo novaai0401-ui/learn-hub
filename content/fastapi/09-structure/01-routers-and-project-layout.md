@@ -8,6 +8,24 @@ objectives:
   - Know the difference between include_router and mount
 ---
 
+## Explain it like I'm 10
+
+As an app grows, you split endpoints into routers, each for one area, like users or orders. You also choose how to organise folders so the code stays easy to find and avoids import tangles.
+
+Think of a big school. Instead of one giant room, there are departments: maths, science, art. Each has its own corridor (a prefix like /maths) and its own rules. The school map joins them together.
+
+Tiny example: users_router has prefix /users and tag "users". The main app calls include_router(users_router), so a route "/{id}" becomes /users/{id}. A router can add a dependency, like "must be logged in", to all its routes. mount attaches a whole separate app, such as static files, at /static.
+
+**Words to know**
+- **APIRouter**: a group of routes that can be included in an app.
+- **Prefix**: a path start added to all routes in a router.
+- **Tags**: labels that group routes in the docs.
+- **include_router**: adds a router's routes to the app.
+- **mount**: attaches a separate ASGI app under a path.
+- **Domain-oriented layout**: folders by feature, like users and orders.
+- **Layer-oriented layout**: folders by type, like routers, models and services.
+- **Circular import**: two modules importing each other, causing errors.
+
 ## Routers
 
 ```python run

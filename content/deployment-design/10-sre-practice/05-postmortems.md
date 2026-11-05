@@ -8,6 +8,22 @@ objectives:
   - Create good action items
 ---
 
+## Explain it like I'm 10
+
+A postmortem is a written review after an incident that explains what happened, why, and what will change so it does not happen again. Good postmortems are blameless: they look at how the system let the mistake happen, not at who to punish.
+
+Think of a football team watching a replay after losing a match. They do not shout at the goalkeeper; they ask why the defence left a gap and how to train differently. Then they write down three things to practise and who will lead each.
+
+Tiny example: timeline: 14:02 deploy, 14:05 alert, 14:11 rollback. Contributing factors: the config change skipped staging, and the canary check did not include checkout errors. Action items: add checkout to canary checks (owner Priya, due in 2 weeks); block config deploys that skip staging.
+
+Words to know:
+- **Postmortem**: a written review of an incident.
+- **Blameless**: focusing on systems and conditions, not personal fault.
+- **Timeline**: what happened, minute by minute.
+- **Contributing factors**: the several conditions that combined to cause the incident.
+- **Root cause**: an older term, now often avoided because there is rarely just one.
+- **Action item**: a concrete, owned, dated follow-up.
+
 A **blameless** postmortem assumes people acted reasonably given what they knew. Blame hides information; if the operator typed the wrong command, ask why the system let one command do that. Blameless does not mean no accountability: owners fix systems.
 
 Structure: summary, impact (users, duration, budget used), timeline, contributing factors, what went well, where we got lucky, action items with owners and dates, then share it widely.

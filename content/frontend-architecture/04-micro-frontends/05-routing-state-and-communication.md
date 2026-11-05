@@ -9,6 +9,25 @@ objectives:
   - Keep design-system consistency across independently deployed MFEs
 ---
 
+## Explain it like I'm 10
+
+When several micro-frontends share one page, they must agree who controls the address bar, how they move between pages, and how they talk to each other without becoming tangled.
+
+**Picture it:** shops in a shopping centre. The centre owns the map and signs (routing). Shops do not reach into each other's tills (no shared state), but they can use the public announcement system: "a customer just added a basket item" (events). Everyone also follows the centre's style rules so it looks like one place.
+
+**Tiny example:** the cart MFE publishes "cart:updated with count 3". The header MFE listens and shows 3. A new header loaded later can ask the bus to replay the last message, so it shows 3 at once.
+
+The most tangled option, a shared global store everyone writes to, should be avoided.
+
+**Words to know:**
+- **Routing**: mapping URLs to screens.
+- **Shell / host**: the outer app that usually owns the top-level route.
+- **Custom event**: a browser event with your own name and data.
+- **Pub/sub bus**: a publish-subscribe channel for messages.
+- **Replay**: delivering the last message to new subscribers.
+- **Coupling**: how much pieces depend on each other.
+- **Design system**: shared components and styles.
+
 ## Routing
 
 **The shell owns the top level**: `/search/*` goes to search, `/checkout/*` to checkout. Each MFE owns everything below its prefix with its own router configured with a `basename`.

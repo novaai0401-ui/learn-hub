@@ -8,6 +8,27 @@ objectives:
   - Pick the right remedy for each
 ---
 
+## Explain it like I'm 10
+
+The real goal of learning is doing well on new examples, not just the practised ones. This lesson is about the two ways that goes wrong.
+
+Story: two students prepare for a maths test. The first learns one rule, "the answer is about 10", and is wrong in the same way every time: **bias**, or **underfitting**. The second memorises every homework answer, typos included; on slightly different questions her answers are all over the place: **variance**, or **overfitting**. The best student learns the real pattern, neither too simple nor too fussy.
+
+Some error can never be removed, because the data itself is noisy, like a smudged answer key.
+
+To tell which problem you have, compare practice and quiz scores. Both bad means underfitting; practice great but quiz much worse means overfitting.
+
+Tiny example: training error 0.30, validation 0.32: underfitting. Training 0.02, validation 0.25: overfitting. Training 0.05, validation 0.08: good.
+
+Words to know:
+
+- **Bias**: error from a model too simple or with wrong assumptions.
+- **Variance**: how much the model changes with a different training sample.
+- **Irreducible noise**: label randomness no model can remove.
+- **Capacity**: how flexible a model is.
+- **Learning curve**: error against amount of training data.
+- **Double descent**: very large models getting better again after an error peak.
+
 ## The decomposition
 
 For squared error, the expected test error at a point decomposes as

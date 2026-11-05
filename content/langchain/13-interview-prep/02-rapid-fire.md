@@ -7,6 +7,22 @@ objectives:
   - Predict chain behaviour without running it
 ---
 
+## Explain it like I'm 10
+
+This lesson is a speed drill. First come forty short questions, each with a one- or two-sentence answer. Then come small puzzles where you read a chain and predict what it will output before running it.
+
+It is like times-tables practice: quick questions to make the basics automatic. Then a "guess the answer" game: the teacher writes a sum, you call out the answer, and then you check on the calculator.
+
+Tiny example: a chain adds a key with assign to {"x": 1}. Predict the output: {"x": 1, "y": 2}, because assign keeps the old keys. Another puzzle: a step that retries twice after a failure runs up to 3 times in total.
+
+Words to know:
+- **Rapid-fire**: many quick questions in a row.
+- **Predict-the-output**: reading code and saying what it will print before running it.
+- **Coercion**: LangChain turning a dict or function into a Runnable automatically.
+- **assign**: adding keys to a dictionary while keeping the rest.
+- **Buffering step**: a step that waits for all its input, which pauses streaming.
+- **Agent loop length**: how many model and tool rounds an agent runs.
+
 ## Forty quick ones
 
 | # | Question | Answer |

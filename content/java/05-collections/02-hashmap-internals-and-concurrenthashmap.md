@@ -8,6 +8,27 @@ objectives:
   - Contrast HashMap, Hashtable, synchronizedMap and ConcurrentHashMap
 ---
 
+## Explain it like I'm 10
+
+A HashMap finds a value from its key very quickly. It does this by turning the key into a number, using that number to choose a bucket, and only searching inside that one small bucket. ConcurrentHashMap is a version that many threads can use at the same time safely.
+
+Think of a post office with 16 pigeonholes. Each letter's name is turned into a number, and that number picks the pigeonhole. Two names can land in the same hole; the clerk then reads them one by one, and sorts a very crowded hole into a tree. When the wall is three-quarters full, a wall twice as big is built and the letters re-sorted.
+
+Example: with 16 holes, a key whose number is 21 goes to hole 5. With 32 holes, it moves to hole 21, exactly 16 further along.
+
+Change a key after posting it and the clerk looks in the wrong hole.
+
+With many clerks at once, a normal HashMap gets muddled; ConcurrentHashMap locks just one pigeonhole at a time.
+
+Words to know:
+- **Hash code**: a number made from a key.
+- **Bucket**: one slot in the map's table.
+- **Collision**: two keys landing in the same bucket.
+- **Load factor**: how full the table may get before it grows (0.75).
+- **Resize**: making the table twice as big and moving entries.
+- **Thread-safe**: works correctly when several threads use it at once.
+- **Atomic operation**: a step that happens all at once, with nothing sneaking in between.
+
 ## How `put` works (Java 8+)
 
 1. `h = key.hashCode(); h ^ (h >>> 16)` — **spread** high bits into low bits.

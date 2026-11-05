@@ -9,6 +9,23 @@ objectives:
   - Predict the effect of proxyBeanMethods=false on inter-bean method calls
 ---
 
+## Explain it like I'm 10
+
+You can build your own starter, so other teams add one dependency and get your feature already set up. This lesson also explains labels that mark what a class is for, and two ways Spring handles bean-making methods.
+
+Think of a party kit. Open it and you have balloons, plates and a game, ready to use. If a family already has plates, the kit does not force extras on them. The kit also reads a card saying "include the game: yes or no".
+
+Tiny example: a greeting starter creates a GreetingService bean unless acme.greeting.enabled is set to false, and only if nobody has made their own GreetingService. It runs after Boot's JSON (Jackson) setup.
+
+**Words to know**
+- **Custom starter**: your own auto-configuration module others can add.
+- **@ConditionalOnProperty**: apply only if a setting has a certain value.
+- **@ConditionalOnMissingBean**: apply only if no bean of that type exists yet.
+- **@AutoConfiguration(after=...)**: run this auto-configuration after another one.
+- **Stereotype annotations**: @Component, @Service, @Repository, @Controller, labels that say a class is a bean and what role it plays.
+- **@Bean**: a method that returns a bean.
+- **Full vs lite mode**: in @Configuration classes, calls between @Bean methods return the same shared bean; in plain classes, each call makes a new object.
+
 ## Anatomy of a starter
 
 ```text

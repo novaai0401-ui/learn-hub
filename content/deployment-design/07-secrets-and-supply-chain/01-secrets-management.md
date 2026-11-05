@@ -8,6 +8,22 @@ objectives:
   - Rotate a secret using an overlap window
 ---
 
+## Explain it like I'm 10
+
+Secrets are things like passwords, API keys and certificates that must stay private. Secrets management is about where to keep them, how apps get them without storing long-lived keys, and how to change them regularly without causing downtime.
+
+Think of a school with a key cupboard. Teachers do not keep copies of every key at home; they sign keys out when needed. Even better, some doors use a badge that proves who you are, so no key is needed at all. When a key might be copied, the lock is changed, but carefully, so nobody is locked out mid-lesson.
+
+Tiny example: zero-downtime rotation of a database password: 1 create a second password so both work, 2 update the apps to use the new one, 3 check all apps have switched, 4 remove the old one.
+
+Words to know:
+- **Secret**: sensitive data like a password or key.
+- **Secret store / vault**: a secure service that holds secrets.
+- **Workload identity**: an app proves who it is to the cloud, with no stored key.
+- **Long-lived key**: a credential that does not expire, risky if leaked.
+- **Rotation**: replacing a secret with a new one.
+- **Dual credentials**: two valid secrets during a switchover.
+
 A Kubernetes Secret is base64, not encryption; enable encryption at rest and limit RBAC. Docker build secrets are in the Docker track (`09-security/04-secrets-handling`). The design question is the whole lifecycle.
 
 | Pattern | How | Notes |

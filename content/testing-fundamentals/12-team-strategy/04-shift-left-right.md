@@ -8,6 +8,23 @@ objectives:
   - Decide release rollback automatically
 ---
 
+## Explain it like I'm 10
+
+Shift-left means testing earlier, even during design, so problems are found when they are cheap to fix. Shift-right means safely testing and watching in real production, because some problems only show up with real users.
+
+It is like building a sandcastle. Shift-left is checking the plan and the sand before you start. Shift-right is watching the castle as the tide comes in, with a bucket ready, because you cannot fully test the sea at home.
+
+Tiny example: shift-left, the team writes example scenarios before coding. Shift-right, the new feature goes to 1 percent of users, then 10, then 50, then 100, and rolls back automatically if errors rise above 2 percent.
+
+Words to know:
+- Shift-left: moving testing earlier in development.
+- Shift-right: testing and monitoring in production.
+- Production: the real live system users use.
+- Progressive rollout: giving a change to more users in steps.
+- Feature flag: a switch that turns a feature on or off without a new release.
+- Rollback: switching back to the previous version.
+- Monitoring: watching a live system for problems.
+
 ## Shift-left
 
 Move quality activities earlier: example mapping, static analysis, unit tests, contract tests, threat modelling, pre-commit hooks. It reduces rework.

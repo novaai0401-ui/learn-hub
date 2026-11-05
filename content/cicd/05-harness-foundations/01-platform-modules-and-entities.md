@@ -8,6 +8,24 @@ objectives:
   - Describe what a delegate is, how it connects and how tasks are routed to it
 ---
 
+## Explain it like I'm 10
+
+Harness is a paid platform for building, testing and deploying software. It is split into modules, like CI and CD, and organised in levels: account, organisation and project. Deployments are described with a few building blocks: what to deploy, where, and on which infrastructure.
+
+Think of a school district. The district (account) has schools (organisations), and each school has classes (projects). Rules and supplies can be shared at any level. To deliver a lunch (service) you need the school (environment) and the exact kitchen (infrastructure). Keys to outside suppliers are connectors, and a trusted helper inside the building who does the actual work is the delegate.
+
+Tiny example: service "shop", environment "prod", infrastructure "cluster-eu namespace shop". A Kubernetes connector says how to reach the cluster. The delegate, running inside your network, picks up the deploy task and talks to the cluster. Passwords live in a secrets manager like Vault.
+
+Words to know:
+- **Module**: one Harness product area, such as CI, CD or Feature Flags.
+- **Account / organisation / project**: the three levels of scope.
+- **Service**: what you deploy.
+- **Environment**: where you deploy, like QA or prod.
+- **Infrastructure definition**: the exact cluster and namespace.
+- **Connector**: saved connection details to an outside system.
+- **Delegate**: an agent in your network that runs tasks.
+- **Secrets manager**: where Harness keeps sensitive values.
+
 ## Modules
 
 Harness is a platform of modules sharing one pipeline engine, RBAC, secrets and connectors. The ones this track uses:

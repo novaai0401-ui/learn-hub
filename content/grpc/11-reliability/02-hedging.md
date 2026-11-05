@@ -8,6 +8,22 @@ objectives:
   - Know when hedging is safe and where it is implemented
 ---
 
+## Explain it like I'm 10
+
+Hedging means sending the same request to a second server if the first is slow, then using whichever answer comes back first. It cuts the slowest response times, but costs extra work, so it is only safe for requests that can be repeated without harm.
+
+Think of calling two taxi companies when the first is slow to answer. Whichever arrives first, you take, and you cancel the other. It gets you home faster on bad nights, but it costs the taxi firms extra trips, and you would never do it for something like "pay this bill".
+
+Tiny example: hedgingPolicy maxAttempts 2, hedgingDelay 50ms. If the first call has not answered in 50 ms, a second identical call goes to another server. If one answers in 60 ms, the other is cancelled. The p99 latency might drop from 400 ms to 80 ms, at the price of more total calls.
+
+Words to know:
+- **Hedging**: sending a backup copy of a slow request.
+- **hedgingDelay**: how long to wait before sending the backup.
+- **nonFatalStatusCodes**: errors that let other hedged attempts continue.
+- **p99 latency**: the time under which 99 percent of calls finish.
+- **Tail latency**: the slowest few responses.
+- **Idempotent / read-only**: safe to do more than once.
+
 ## Retry vs hedge
 
 A **retry** waits for a failure, then tries again. A **hedge** does not wait for failure: if the first attempt has

@@ -8,6 +8,23 @@ objectives:
   - Give and receive code review effectively
 ---
 
+## Explain it like I'm 10
+
+GitHub hosts Git repositories online and adds teamwork tools. A fork is your own copy of someone else's repository on GitHub. A pull request is how you ask the owners to review and bring your changes in.
+
+Imagine a community garden. You cannot dig in someone else's plot, so you copy the plan to your own plot (fork), try your idea there, and then show the owner: "Here is what I changed, would you like it in your garden?" (pull request). The owner and friends comment, suggest tweaks, and finally accept.
+
+Tiny example: you fork acme/app to you/app, clone it, add an "upstream" remote pointing to acme/app, make a branch, push it to your fork and open a PR. A reviewer leaves a "suggested change" you accept with one click.
+
+Words to know:
+- **Visibility**: whether a repo is public, private or internal.
+- **Fork**: your own server-side copy of another repository.
+- **origin / upstream**: your fork / the original project.
+- **Pull request (PR)**: a request to merge a branch, with review and discussion.
+- **Draft PR**: a PR marked as not ready for review.
+- **PR ref**: a hidden ref like refs/pull/12/head holding a PR's commits.
+- **Suggested change**: a reviewer's proposed edit you can apply directly.
+
 ## Repositories
 
 A GitHub repository is a bare Git repository plus platform features: issues, PRs, Actions, wiki, Pages, security

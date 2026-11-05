@@ -8,6 +8,25 @@ objectives:
   - Know the limitations of classes in modules
 ---
 
+## Explain it like I'm 10
+
+Classes let you define your own types, with properties, constructors and methods, much like in C# or Java. Enums define a fixed list of named choices. They are useful sometimes, but PowerShell often works fine with simpler objects.
+
+Think of a cookie cutter. The class is the cutter shape: "a Pet has a Name and can Speak". Each cookie you cut is an object. An enum is a short menu of allowed choices, like Small, Medium, Large, so nobody can order "Gigantic".
+
+Tiny example: class Pet { [string]$Name; [string] Speak() { return "I am $($this.Name)" } }. $p = [Pet]::new(); $p.Name = 'Rex'; $p.Speak() gives I am Rex. enum Size { Small; Medium; Large } makes [Size]::Large.
+
+Classes inside modules have loading quirks that surprise people.
+
+Words to know:
+- **Class**: a blueprint for objects.
+- **Constructor**: code that runs when an object is created.
+- **Method**: an action an object can perform.
+- **Static member**: belongs to the class itself, not one object.
+- **Inheritance**: a class built on another class.
+- **Interface**: a promise that a class provides certain methods.
+- **Enum / [Flags]**: named constants, and a version that allows combining several.
+
 ## A class
 
 ```powershell run

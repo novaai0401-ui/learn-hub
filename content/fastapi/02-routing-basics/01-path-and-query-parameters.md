@@ -8,6 +8,23 @@ objectives:
   - Avoid the route-ordering trap
 ---
 
+## Explain it like I'm 10
+
+A web address can carry information in two places: inside the path, like /books/7, and after a question mark, like ?page=2. FastAPI reads both, converts them to the right types, and can check rules like "must be at least 1".
+
+Think of a letter's address. The house number is part of the path. A sticky note saying "leave by the back door" is like a query parameter: extra, often optional.
+
+Tiny example: GET /books/7?limit=5 gives book_id 7 and limit 5, both as numbers. If limit must be at most 100 and someone sends 500, FastAPI replies with an error. Order matters: if /books/{id} is listed before /books/latest, the word "latest" is tried as an id and fails, so put fixed paths first.
+
+**Words to know**
+- **Path parameter**: a value inside the URL path, like {book_id}.
+- **Query parameter**: a value after ?, like limit=5.
+- **Annotated**: a Python way to attach extra rules to a type.
+- **Path / Query**: FastAPI helpers to add constraints, like ge=1.
+- **Enum**: a fixed list of allowed values.
+- **Route order**: FastAPI tries routes in the order they were added.
+- **Query parameter model**: a Pydantic model grouping many query parameters.
+
 ## Types drive parsing
 
 Path and query values arrive as strings. FastAPI uses Pydantic to coerce them to the annotated type,

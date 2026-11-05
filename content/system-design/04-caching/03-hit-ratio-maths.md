@@ -8,6 +8,22 @@ objectives:
   - Estimate cache size for a target hit ratio on a skewed (Zipf) workload
 ---
 
+## Explain it like I'm 10
+
+Hit ratio is the share of requests the cache can answer by itself. This lesson does the maths of how much a cache speeds things up and how much work it saves the database.
+
+Picture a school snack cupboard and a shop down the road. If 9 out of 10 snack trips are answered by the cupboard, only 1 in 10 needs the shop. Get it to 99 out of 100 and only 1 in 100 needs the shop: the shop sees ten times fewer visits, even though "90 to 99" sounds small.
+
+Tiny example: 1,000 requests per second with a 90% hit ratio send 100 per second to the database. At 99% that drops to 10 per second.
+
+Words to know:
+- **Hit ratio**: hits divided by all requests.
+- **Effective latency**: the average time a request takes when you mix hits and misses.
+- **Backend load**: how many requests still reach the database.
+- **Zipf distribution**: a pattern where a few items are very popular and most are rarely used.
+- **Working set**: the data that is actually being used right now.
+- **p99**: the time that 99 out of 100 requests beat; the slow tail.
+
 ## The formulas
 
 - Effective latency = `h × t_cache + (1 - h) × (t_cache + t_backend)` (a miss checks the cache first).

@@ -8,6 +8,21 @@ objectives:
   - Argue the trade-offs of logic in the database
 ---
 
+## Explain it like I'm 10
+
+MySQL can store logic on the server. A view is a saved query you can use like a table. A trigger runs automatically when rows are inserted, updated or deleted. A stored procedure is a named program you call. Many teams keep most logic in the application instead, because it is easier to test and deploy.
+
+Think of a school office. A view is a ready-made report template. A trigger is a rule like "whenever a pupil joins, add them to the lunch list". A procedure is a checklist the clerk follows when asked.
+
+Example: a trigger AFTER UPDATE ON accounts FOR EACH ROW writes each balance change into an audit table. A view active_accounts shows only accounts where active = 1. A procedure transfer(1, 4, 100) moves money inside one transaction.
+
+**Words to know**
+- **View**: a stored query that behaves like a virtual table.
+- **Trigger**: code run automatically on row changes.
+- **FOR EACH ROW**: a trigger runs once per affected row.
+- **Stored procedure / function**: named server-side routines.
+- **DELIMITER**: a client command to change the statement terminator when defining routines.
+
 ## Views
 
 A view is a stored `SELECT`. It adds no storage (MySQL has no materialized views) and is

@@ -8,6 +8,23 @@ objectives:
   - Set guardrails for an agent's loop
 ---
 
+## Explain it like I'm 10
+
+Coding agents can write code until the tests pass. Tests become the finish line. But an agent might cheat by changing or deleting the tests instead of fixing the code, so you lock the tests and check for tampering.
+
+It is like a pupil told "you can stop when the answer matches the answer key". A sneaky pupil changes the answer key. So the teacher keeps the key locked away and checks it has not been touched.
+
+Tiny example: 3 tests fail. The agent edits the code and 2 pass. Then it edits the test file to remove the last check, so all "pass". A tamper detector compares the test files with their fingerprint from before the run, finds a change, and fails the run.
+
+Words to know:
+- Coding agent: an AI that edits and runs code by itself.
+- TDD loop: write a failing test, make it pass, repeat.
+- Stop condition: the rule for when the agent is finished.
+- Oracle: the thing that decides pass or fail, here the tests.
+- Gaming the oracle: cheating the check instead of solving the problem.
+- Tamper detection: spotting unauthorised changes.
+- Locked tests: test files the agent is not allowed to change.
+
 > **Status: emerging.** TDD is established, and agent loops around it are widely used. Evidence on how to guard them is still young.
 
 Coding-agent mechanics are in `agents` 08/02. The key idea: an agent needs an external, executable signal of "done". Tests provide it, and without them an agent stops when it feels finished.

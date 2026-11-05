@@ -8,6 +8,23 @@ objectives:
   - Apply runbooks for URP, offline partitions, disk full and leader imbalance
 ---
 
+## Explain it like I'm 10
+
+Monitoring means watching a few key numbers that tell you Kafka is healthy, and having step-by-step plans (runbooks) for the problems that happen most often.
+
+Think of a car dashboard. You do not watch every part of the engine; you watch speed, fuel, temperature and warning lights. In Kafka the warning lights are under-replicated partitions (some copies are behind), offline partitions (no leader at all), lots of ISR changes, slow requests, and growing consumer lag.
+
+Tiny example: an alert fires: 12 under-replicated partitions, all on broker 4. The runbook says: check broker 4's disk and network, look at its logs, and confirm no rolling restart is running. Disk is full; you free space and the partitions catch up.
+
+Words to know:
+- **Metric**: a number measured over time.
+- **Under-replicated partition**: fewer in-sync copies than intended.
+- **Offline partition**: a partition with no leader, unavailable.
+- **ISR churn**: replicas repeatedly leaving and rejoining the ISR.
+- **Request latency**: how long brokers take to answer.
+- **Rebalance storm**: a consumer group rebalancing again and again.
+- **Runbook**: a written checklist for handling an incident.
+
 ## Metrics that matter
 
 | Metric (JMX) | Healthy | Meaning when not |

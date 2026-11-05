@@ -9,6 +9,23 @@ objectives:
   - Describe Harness IDP and Gitspaces at awareness level
 ---
 
+## Explain it like I'm 10
+
+This lesson looks at newer Harness pieces: a simpler pipeline file format (v1) compared with the original (v0), how apps check feature flags with Harness's SDK, and what the developer portal and cloud workspaces are.
+
+Think of a school switching from long official forms to a shorter, cleaner version that asks the same questions. Both forms are accepted for a while. Separately, the feature flag SDK is like a pupil who keeps a copy of the class rules in their pocket, updated now and then, instead of running to the office every time they need to check one.
+
+Tiny example: a v0 Run step has many nested fields; v1 writes it as a short "run:" block. In the app, the server SDK starts once, downloads flag rules, keeps them in memory and gets updates by streaming, so evaluating "new-checkout" for user 42 is instant.
+
+Words to know:
+- **v0 / v1 YAML**: the original and the newer pipeline schemas.
+- **Schema**: the rules for a file's structure.
+- **Feature Flags SDK**: a library apps use to check flags.
+- **Server SDK**: evaluates flags in your backend using cached rules.
+- **Streaming updates**: the server pushes flag changes to the SDK.
+- **IDP**: Internal Developer Portal, a catalog of services and templates.
+- **Gitspaces**: cloud development environments.
+
 ## v0 and v1 pipelines
 
 Everything earlier in this module is **v0** YAML: the schema Harness NextGen has used for years, now called the **Classic Experience**. Harness's newer **New Experience** (docs under `/3.0/` paths on developer.harness.io) introduces a **v1** pipeline format ("pipeline YAML v1", "simplified YAML").

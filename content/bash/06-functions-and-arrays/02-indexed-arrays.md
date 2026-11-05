@@ -8,6 +8,24 @@ objectives:
   - Load a file into an array with mapfile
 ---
 
+## Explain it like I'm 10
+
+An array holds a list of values under one name, numbered from zero. It is the safe way to keep items that might contain spaces, like file names.
+
+Think of an egg carton with numbered cups. Cup 0 holds "apple", cup 1 holds "big pear". Each cup keeps its whole item, even if it has spaces. You can add eggs at the end, take one out (leaving an empty cup), or look at a few cups at once.
+
+Tiny example: fruits=(apple "big pear" plum). ${fruits[1]} is big pear. ${#fruits[@]} is 3. "${fruits[@]}" gives all three, each kept whole.
+
+Arrays are also the right way to build up a command and its options before running it.
+
+Words to know:
+- **Array**: a list of values stored under one name.
+- **Index**: the number of a slot, starting at 0.
+- **"${a[@]}"**: every element, each as its own word.
+- **${a[\*]}**: every element joined into one string.
+- **Sparse array**: an array with gaps after elements are removed.
+- **mapfile / readarray**: read lines of a file into an array.
+
 ## Basics
 
 ```bash run

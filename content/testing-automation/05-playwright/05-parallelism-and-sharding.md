@@ -8,6 +8,22 @@ objectives:
   - Balance shards by duration
 ---
 
+## Explain it like I'm 10
+
+Big test suites are slow, so Playwright runs tests at the same time. Workers are separate processes on one machine. Shards split the suite across several machines. Tests must not share data, or they will clash.
+
+It is like marking a big pile of exams. Workers are several teachers at one table. Shards are several tables in different rooms, each with its own pile. If two teachers grab the same exam, chaos.
+
+Tiny example: 100 tests of 6 seconds each take 10 minutes on one worker. With 4 workers, about 2.5 minutes. With 2 shards of 4 workers each, about 75 seconds plus each machine's start-up time. Playwright splits shards by test count, not duration, so one shard can still get all the slow tests.
+
+Words to know:
+- Parallelism: running several tests at the same time.
+- Worker: a separate process that runs tests.
+- Shard: one slice of the suite run on its own machine.
+- Isolation: tests not sharing state.
+- Balanced: work split evenly so no shard waits on another.
+- CPU core: a unit of a processor that can run work in parallel.
+
 ## Workers
 
 Each **worker** is an OS process with its own browser. By default, files run in parallel and tests within a file run in order.

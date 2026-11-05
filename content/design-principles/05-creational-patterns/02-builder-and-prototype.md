@@ -8,6 +8,23 @@ objectives:
   - Implement prototype cloning and explain shallow versus deep copies
 ---
 
+## Explain it like I'm 10
+
+Builder helps you make complicated objects step by step and checks everything once at the end. Prototype makes a new object by copying an existing one.
+
+**Picture it:** ordering a sandwich at a counter: "white bread, add cheese, add tomato, no onion, done." The person checks it makes sense at "done". Prototype is like photocopying a filled-in form and only changing the name.
+
+**Tiny example:** a test-data builder: start with a default valid user, then say "with name ada", "as admin" and "build". You write only what is special for this test, and `build()` refuses an inactive admin. For prototype, cloning a ready-made red triangle in a drawing app and changing just its colour is quicker than setting every field again.
+
+Watch out: a shallow copy shares inner objects, so changing a copied list can change the original's too.
+
+**Words to know:**
+- **Builder**: an object that collects settings step by step and creates the final object.
+- **Fluent API**: methods that return the builder so calls can be chained.
+- **Validation at build time**: checking all rules once when finishing.
+- **Prototype**: creating objects by cloning an example.
+- **Shallow / deep copy**: copies top-level fields only / copies everything inside too.
+
 ## Builder
 
 The **telescoping constructor** problem: `new Request(url, "GET", null, 3000, true, undefined, 3)`.

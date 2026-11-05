@@ -8,6 +8,21 @@ objectives:
   - Connect OKRs to the Product Goal
 ---
 
+## Explain it like I'm 10
+
+Bringing agile into a company is a change for people, not just processes. People need to understand why, want it, learn how, practise, and get support to keep it up. This lesson also covers a coach's first 90 days, setting goals with OKRs, and working with AI tools on a team.
+
+Think of moving to a new school. Being handed a timetable is not enough. You need to know why you moved, feel okay about it, learn where rooms are, and have a friend help you the first weeks.
+
+Tiny example: a team knows Scrum (knowledge) but keeps slipping back to old habits. Their barrier is "reinforcement", so the fix is regular check-ins, not more training.
+
+Words to know:
+- **ADKAR**: awareness, desire, knowledge, ability, reinforcement, the steps of personal change.
+- **Agile coach**: someone helping several teams or the organisation, wider than one Scrum Master.
+- **First 90 days**: observe, build trust, then start changes.
+- **OKR**: an "objective and key results", a goal plus measurable signs of reaching it.
+- **AI on the team**: tools that help work, while people still own decisions and quality.
+
 ## Change is about people
 
 Most failed adoptions fail on behaviour, not knowledge. Two models come up in interviews.

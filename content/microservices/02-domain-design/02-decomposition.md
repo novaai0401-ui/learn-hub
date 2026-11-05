@@ -8,6 +8,21 @@ objectives:
   - Avoid entity services
 ---
 
+## Explain it like I'm 10
+
+Decomposition means deciding how to split a system into services. Good splits follow what the business does, and you can check a split by seeing which pieces of code tend to change together.
+
+Think of dividing a school into departments. You could split by subject: maths, science, art. That works because each department changes its own lessons. Splitting by "everything on floor 2" would be strange: a change to one lesson would need teachers from every floor.
+
+Tiny example: an online shop splits into Catalogue, Ordering, Payments and Shipping, each a business capability. Looking at the last 100 changes, if 40 of them touched both Ordering and Payments together, those two are strongly change-coupled, and the boundary may be in the wrong place.
+
+Words to know:
+- **Decomposition**: breaking a system into parts.
+- **Business capability**: something the business does, like taking payments.
+- **Subdomain**: a part of the business domain, such as core, supporting or generic.
+- **Change coupling**: files or services that are often changed together.
+- **Boundary**: the line between two services.
+
 ## Strategies
 
 * **By business capability:** what the business does (ordering, pricing). Capabilities are stable while org charts change.

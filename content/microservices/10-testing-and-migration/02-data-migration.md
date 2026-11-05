@@ -8,6 +8,23 @@ objectives:
   - Reconcile two stores
 ---
 
+## Explain it like I'm 10
+
+Changing database structures, or moving data out of a monolith into a new service, must be done without downtime. The usual approach is expand and contract: add the new shape, copy data over, move readers and writers, then remove the old shape.
+
+Think of moving a library to a new building without closing it. You build the new shelves, copy books across, keep both buildings in sync while people switch over, and only close the old building once nobody uses it.
+
+Tiny example: renaming column "name" to "full_name". Step 1: add full_name. Step 2: write to both. Step 3: backfill old rows. Step 4: read from full_name. Step 5: stop writing name, then drop it. When extracting a service, change data capture can stream changes from the old database to the new one until cutover.
+
+Words to know:
+- **Migration**: changing data structure or location.
+- **Expand and contract**: add new, migrate, then remove old.
+- **Backfill**: filling new columns or tables with existing data.
+- **Dual write**: writing to old and new places during transition.
+- **CDC**: change data capture, streaming database changes.
+- **Cutover**: the moment traffic switches to the new system.
+- **Zero downtime**: users never see an outage.
+
 ## Expand and contract
 
 Schema change without downtime:

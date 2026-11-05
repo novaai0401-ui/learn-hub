@@ -8,6 +8,24 @@ objectives:
   - Resolve conflicts with optimistic concurrency and a field-level three-way merge
 ---
 
+## Explain it like I'm 10
+
+An offline-first app keeps working without internet, saving changes locally and sending them when the connection returns. The hard part is what to do when two copies changed differently.
+
+**Picture it:** writing letters on a plane. You put them in an "outbox" tray. When you land, you post them all. Each letter has a number so that if one is posted twice, the receiver ignores the copy. If your friend edited the same shared shopping list while you were away, you need a rule for combining them.
+
+**Tiny example:** offline, you rename a task to "Buy milk"; meanwhile your partner marks it done. A field-level merge keeps both changes because they touched different fields. If both renamed it, last-write-wins picks the later one, or the app asks.
+
+**Words to know:**
+- **Offline-first**: designed to work without a network by default.
+- **IndexedDB**: the browser's main storage database.
+- **Quota**: how much the browser lets a site store.
+- **Outbox pattern**: queue changes locally and send later.
+- **Idempotency key**: an id that makes resends safe.
+- **Background Sync**: a browser feature to retry when back online.
+- **Conflict resolution**: rules for combining different changes.
+- **CRDT**: a data type designed to merge automatically without conflicts.
+
 ## Storage
 
 | Store | Good for | Notes |

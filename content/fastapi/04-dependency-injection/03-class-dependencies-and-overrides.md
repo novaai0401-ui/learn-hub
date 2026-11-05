@@ -8,6 +8,22 @@ objectives:
   - Swap implementations with dependency_overrides and clean up afterwards
 ---
 
+## Explain it like I'm 10
+
+Any callable can be a dependency, including a class. FastAPI builds the class for you with its own dependencies. And in tests, you can swap a real dependency for a fake one.
+
+Think of a stage play. The script says "the actor playing the doctor". On the night, a real actor plays it. At rehearsal, a stand-in reads the lines. The play does not change; only who fills the role does.
+
+Tiny example: OrderService needs a repository. An endpoint asks for OrderService through Depends, and FastAPI makes the repository, then the service. In a test, app.dependency_overrides[get_repo] = stub_repo makes every endpoint use a StubRepo instead, with no real data store. Clear the overrides afterwards.
+
+**Words to know**
+- **Callable**: anything you can call like a function, including classes.
+- **Class dependency**: a class FastAPI instantiates as a dependency.
+- **Depends()**: a shortcut that uses the type annotation as the dependency.
+- **Service layer**: classes holding business logic between endpoints and data.
+- **dependency_overrides**: a dictionary that replaces dependencies, often in tests.
+- **Fake**: a simple stand-in implementation.
+
 ## Classes are callables
 
 `Depends(SomeClass)` calls the class, so its `__init__` parameters become request parameters. With

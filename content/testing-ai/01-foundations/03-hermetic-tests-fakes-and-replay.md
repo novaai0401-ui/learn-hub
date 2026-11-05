@@ -8,6 +8,22 @@ objectives:
   - Explain what a cassette cannot prove
 ---
 
+## Explain it like I'm 10
+
+Some tests should be fast and give the same result every time. To do that, you do not call the real AI service at all. You use a fake model with prepared answers, or a recording of a real answer that gets played back.
+
+It is like practising a phone call with a recording. The first time you really call and record what the other person says. After that, you play the recording, so practice is instant, free, and always the same. A strict fake is like a script that also checks you said your lines exactly right.
+
+Tiny example: the real model was sent a request with model "m1" and prompt "hi". The reply is saved under a key made from the request. Next run, the same request arrives with its fields in a different order and a new request id. Sorting the fields and dropping the request id gives the same key, so the saved reply is replayed. Ask model "m2" instead and the key changes, so it calls for real.
+
+Words to know:
+- Hermetic test: a test sealed off from the outside world, like networks.
+- Fake: a stand-in object that gives prepared answers.
+- Record-replay: saving real responses once and replaying them later.
+- Cassette: the saved file of recorded responses.
+- Normalise: tidy up a request, like sorting its fields and dropping ids, so equal requests match.
+- Key: the label used to look up a recording.
+
 ## The scripted fake
 
 A test that hits a real model is slow, costs money and fails for reasons unrelated to your change. Most application logic can be tested with a fake that returns a script. This whole track uses one.

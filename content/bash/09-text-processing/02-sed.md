@@ -8,6 +8,25 @@ objectives:
   - Select lines with addresses and ranges, and edit files in place portably
 ---
 
+## Explain it like I'm 10
+
+sed is a "stream editor": it reads text one line at a time, changes it according to your rules, and prints the result. It is best known for search and replace.
+
+Think of a conveyor belt of sentence cards. sed stands at the belt with a rule like "wherever you see cat, write dog". Each card is placed on sed's workbench, fixed, and sent on. sed never looks back at earlier cards unless you ask it to keep one in a spare drawer.
+
+Tiny example: echo "I like cats" | sed 's/cat/dog/' prints I like dogs. sed -n '2p' prints only line 2. sed '/^#/d' deletes comment lines.
+
+Editing a file in place works slightly differently on Linux and Mac, a common cause of broken scripts.
+
+Words to know:
+- **Pattern space**: sed's workbench holding the current line.
+- **s///**: the substitute command, find and replace.
+- **Address**: which lines a command applies to, like 2 or /error/.
+- **Range**: from one address to another.
+- **-n and p**: print only lines you ask for.
+- **In-place (-i)**: write changes back to the file.
+- **Hold space**: a spare area for keeping text between lines.
+
 ## The model
 
 sed reads a line into the **pattern space**, runs the script on it, prints the pattern space (unless `-n`), and

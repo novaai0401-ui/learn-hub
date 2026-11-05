@@ -8,6 +8,22 @@ objectives:
   - Classify cost types
 ---
 
+## Explain it like I'm 10
+
+Cost estimates guess what work will cost. They start rough and get more accurate as details become known. The budget stacks up estimates plus reserves for risks. Reserves are money held for uncertainty.
+
+Think of planning a party budget. Food 50, decorations 20. Add 10 for things you know might happen, like extra guests. The parents keep 15 more for surprises nobody predicted.
+
+Tiny example: work costs 1,000 plus a contingency reserve of 100 gives a cost baseline of 1,100. Add a management reserve of 50 and the total budget is 1,150.
+
+Words to know:
+- **Rough order of magnitude**: a very early estimate, about -25% to +75% accurate.
+- **Definitive estimate**: a detailed estimate, about -5% to +10%.
+- **Contingency reserve**: money for known risks, inside the cost baseline.
+- **Management reserve**: money for unknown risks, outside the baseline.
+- **Cost baseline**: the approved, time-phased budget excluding management reserve.
+- **Direct and indirect costs**: costs for this project versus shared costs.
+
 ## Estimate maturity
 
 | Class | Typical range | When |

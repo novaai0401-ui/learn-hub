@@ -8,6 +8,23 @@ objectives:
   - Make scripts behave well in CI (exit codes, logs, secrets)
 ---
 
+## Explain it like I'm 10
+
+Deploy and CI scripts are the small helpers that ship code and run checks. They need to retry when the network blips, wait for services to be healthy, switch versions safely, and print logs that CI tools understand.
+
+Think of knocking on a friend's door. If nobody answers, you wait a little, then knock again, waiting a bit longer each time, and give up after a while. That is retry with backoff. Swapping the sign on a shop door from "Old shop" to "New shop" in one move is like the symlink switch.
+
+Tiny example: try a health check; if it fails, wait 1 second, then 2, then 4, plus a small random extra so many servers do not all knock together. Point a "current" shortcut at release 42; to roll back, point it at release 41.
+
+Words to know:
+- **Retry**: trying a failed step again.
+- **Exponential backoff**: waiting longer after each failure.
+- **Jitter**: a little random wait added to spread out retries.
+- **Health check**: asking a service "are you ready?".
+- **Symlink**: a shortcut file that points to another path.
+- **Rollback**: going back to the previous version.
+- **CI annotation**: special log lines that a CI system shows as warnings or errors.
+
 ## Retry with exponential backoff
 
 ```bash run

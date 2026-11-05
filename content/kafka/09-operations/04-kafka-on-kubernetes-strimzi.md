@@ -8,6 +8,23 @@ objectives:
   - Explain safe rolling restarts and client access from outside the cluster
 ---
 
+## Explain it like I'm 10
+
+Strimzi is a Kubernetes operator: a robot inside Kubernetes that knows how to run Kafka. You describe the cluster you want in a short file, and Strimzi creates and maintains the brokers, topics and users for you.
+
+Think of a fish tank with an automatic caretaker. You write on a card "3 goldfish, water at 24 degrees, feed twice a day". The caretaker keeps checking and fixes things to match the card. If you change the card to 5 goldfish, it adds two.
+
+Tiny example: you apply a "Kafka" resource and a "KafkaNodePool" saying 3 broker nodes with 100 GB disks each. Strimzi creates them. Later you change the Kafka version; Strimzi restarts brokers one at a time and waits until partitions are back in sync before moving on, so nothing goes offline.
+
+Words to know:
+- **Operator**: software that automates running an app on Kubernetes.
+- **Custom resource**: a Kubernetes object type added by an operator, like Kafka.
+- **KafkaNodePool**: a resource describing a group of Kafka nodes and their storage.
+- **Topic / User operator**: Strimzi parts managing KafkaTopic and KafkaUser resources.
+- **Listener**: how clients connect, inside or outside the cluster.
+- **Rolling update**: restarting pods one by one.
+- **Red Hat Streams for Apache Kafka**: Red Hat's supported version of Strimzi.
+
 ## The operator model
 
 Running Kafka on Kubernetes by hand (StatefulSets, certificates, rolling restarts that respect ISR, config changes) is hard. **Strimzi** (CNCF) is an operator that does it. Red Hat ships it as **Streams for Apache Kafka** (formerly AMQ Streams) on OpenShift; Streams for Apache Kafka 3.0 is based on Kafka 4.0 and is KRaft-only.

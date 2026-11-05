@@ -8,6 +8,22 @@ objectives:
   - Run a scenario suite with step definitions
 ---
 
+## Explain it like I'm 10
+
+BDD writes tests as short stories that non-programmers can read: Given some situation, When something happens, Then this should be true. For AI apps, the "then" checks properties of the answer, like "mentions the refund policy", instead of the exact words.
+
+It is like a recipe card with a taste test. "Given flour and eggs, when you bake for 20 minutes, then the cake is golden and springy." You do not demand an identical cake every time, just one that has those qualities.
+
+Tiny example: "Given a customer asks for a refund after 40 days, when the bot replies, then it says the 30-day limit has passed and is polite." Because answers vary, you run it 10 times and it passes 9, a scenario pass rate of 90 percent.
+
+Words to know:
+- BDD: behaviour-driven development, describing behaviour in plain examples.
+- Given-When-Then: the three-part format for a scenario.
+- Scenario: one example story of behaviour.
+- Property check: testing a quality of the output, not exact text.
+- Gherkin: the plain-language format used to write these scenarios.
+- Pass rate: the share of runs that succeed.
+
 ## Why BDD fits
 
 In BDD a scenario is a shared statement of behaviour that product, legal and engineering can all read. It fits LLM apps because the hard part is often agreeing what good means. The trick: **Then clauses state properties**, not sentences.

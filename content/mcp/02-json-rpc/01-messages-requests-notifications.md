@@ -8,6 +8,23 @@ objectives:
   - Write a minimal dispatcher that never answers a notification
 ---
 
+## Explain it like I'm 10
+
+MCP messages are small pieces of text written in a format called JSON-RPC. There are only three kinds: a **request** ("please do this and tell me the answer"), a **response** (the answer), and a **notification** ("just so you know", with no answer expected).
+
+Think of school notes. A request is a note with a ticket number that says "please reply." The reply is stapled to the same ticket number so you know which question it answers. A notification is a sticky note on the board: you read it, but you never write back.
+
+Tiny example: Mia sends request number 7, "add 2 and 3." The reply says "for number 7: 5." Later Mia sends a notification, "I am ready," with no number, and nobody replies to it.
+
+Where the picture stops working: in MCP, ids must be unique for that sender and must never be empty (null), stricter than plain JSON-RPC.
+
+Words to know:
+- **JSON**: a simple text format of names and values in curly braces.
+- **JSON-RPC 2.0**: a standard for sending requests and replies as JSON.
+- **id**: the ticket number that pairs a request with its response.
+- **method**: the name of the action being asked for.
+- **Dispatcher**: code that reads each incoming message and sends it to the right handler.
+
 ## Three kinds of message
 
 MCP messages are UTF-8 JSON objects following JSON-RPC 2.0, with a few MCP restrictions.

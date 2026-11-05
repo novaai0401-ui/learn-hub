@@ -8,6 +8,24 @@ objectives:
   - Serve queries with sharded scatter-gather, top-k merging, replication and caching
 ---
 
+## Explain it like I'm 10
+
+A search engine finds the documents that best match the words you type, out of billions, in a fraction of a second. It builds an index ahead of time, splits it over many machines, and scores each match to decide the order.
+
+Think of the index at the back of every book in a giant library. For each word, it lists which books mention it. To answer "kafka monitoring", you look up both words and find books that have both. Rare words count for more than common ones, and saying a word ten times does not make a book ten times better. Because the index is split across many shelves, you ask every shelf for its best few and then merge the answers.
+
+Tiny example: shard 1 returns scores 9 and 7, shard 2 returns 8 and 6, shard 3 returns 5. The global top 3 is 9, 8, 7.
+
+Words to know:
+- **Inverted index**: word to list of documents containing it.
+- **Postings list**: that list of document ids for one word.
+- **Document partitioning**: each shard indexes its own subset of documents.
+- **Term partitioning**: each shard owns some words for all documents.
+- **BM25**: a standard formula for scoring how well a document matches the query.
+- **idf**: inverse document frequency, how rare a word is.
+- **Scatter-gather**: sending a query to all shards and merging results.
+- **Segment**: an immutable chunk of the index that gets merged over time.
+
 ## 1. Requirements
 
 **Functional.** Keyword search over a large document corpus (web pages, products or posts) with relevance ranking, snippets with highlighted terms, filters (language, date), spelling correction and autocomplete (the typeahead case study covers the latter).

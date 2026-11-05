@@ -8,6 +8,24 @@ objectives:
   - Implement the computed and bucket patterns with updates
 ---
 
+## Explain it like I'm 10
+
+Schema design patterns are tried-and-tested ways to shape documents so common reads are fast. You choose them by asking how the data is read, not just what it is.
+
+**Picture it:** a sweet jar. Instead of one tiny jar per sweet, you put an hour's sweets in one jar (bucket). You write the running count on the lid (computed). You keep the five newest wrappers on top and the rest in the cellar (subset). You stick the shop's name on the jar but keep its full details elsewhere (extended reference). One giant order gets its own overflow jar (outlier).
+
+**Tiny example:** sensor readings every minute: one document per hour with 60 readings and a stored average, instead of 60 documents.
+
+**Words to know:**
+- **Bucket**: group many small items into one document by time or count.
+- **Computed**: store a precalculated value.
+- **Subset**: keep the most-used part inside, the rest outside.
+- **Extended reference**: a pointer plus copied fields.
+- **Outlier**: special handling for rare huge cases.
+- **Attribute**: store varied properties as a list of key-value pairs.
+- **Schema versioning**: a version field so old and new shapes can coexist.
+- **Time-series collection**: built-in bucketed storage for measurements.
+
 ```mongo setup
 db.readings.insertMany([
   { _id: "s1:2024-05-01T10", sensor: "s1", hour: "2024-05-01T10", count: 3, sum: 66, temps: [21, 22, 23] },

@@ -8,6 +8,23 @@ objectives:
   - Authorize calls by service identity (mTLS SAN) and by token claims
 ---
 
+## Explain it like I'm 10
+
+gRPC security has two layers. Channel credentials, such as TLS, protect the whole connection. Call credentials, such as a token, are attached to each call. Mutual TLS lets both sides prove who they are.
+
+Think of a secret clubhouse. TLS is the locked, tinted tunnel to the door, so nobody can see or change what passes through. Mutual TLS means both the club and the visitor show ID badges. A call credential is the extra wristband you show for each room inside.
+
+Tiny example: the client connects with TLS and checks the server's certificate. With mTLS, the server also checks the client's certificate, which might carry the identity spiffe://shop/payments. Each call also sends authorization: Bearer token. The server allows the call only if the payments identity is allowed to call this method.
+
+Words to know:
+- **TLS**: encryption and identity checking for a connection.
+- **Certificate**: a signed document proving a server's or client's identity.
+- **ALPN h2**: the TLS step that agrees to use HTTP/2.
+- **mTLS**: mutual TLS, where both sides present certificates.
+- **SPIFFE ID**: a standard identity name for a workload.
+- **Channel credentials / call credentials**: per-connection and per-call security.
+- **Bearer token**: a token that grants access to whoever holds it.
+
 ## Two layers of credentials
 
 | | Channel credentials | Call credentials |

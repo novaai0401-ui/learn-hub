@@ -8,6 +8,21 @@ objectives:
   - Create stored generated columns
 ---
 
+## Explain it like I'm 10
+
+Some values you should not have to type every time. The database can fill them in for you: a fresh ID number, the time something was created, or a value worked out from other columns.
+
+Think of a ticket machine at a bakery. You do not choose your number; the machine hands out 41, then 42, then 43. And the receipt prints today's date on its own. You only say what you want to buy.
+
+Tiny example: you add a user called Mia with just her name. Postgres gives her id 1, sets created_at to right now, and a full_name column is computed automatically from first and last name, so "Mia" plus "Lee" becomes "Mia Lee" without anyone writing it.
+
+**Words to know**
+- **DEFAULT**: the value used when you leave a column out.
+- **IDENTITY column**: a column that hands out the next number automatically; the modern, standard way.
+- **serial**: the older Postgres shortcut for the same idea, with some rough edges.
+- **Sequence**: the hidden counter that remembers which number comes next.
+- **Generated column**: a column whose value is always calculated from other columns in the same row.
+
 ## DEFAULT fills in what the INSERT leaves out
 
 ```sql setup

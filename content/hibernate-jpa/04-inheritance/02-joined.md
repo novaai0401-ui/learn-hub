@@ -8,6 +8,21 @@ objectives:
   - Compare insert and read costs with SINGLE_TABLE
 ---
 
+## Explain it like I'm 10
+
+In the joined strategy, the shared fields live in a parent table, and each subclass has its own table with only its extra fields, linked by the same id.
+
+Think of a school file. Every pupil has a main card with name and age in one drawer. Pupils in the choir also have a choir card in another drawer, filed under the same pupil number. To see a whole choir pupil, you pull both cards.
+
+Tiny example: account(id, owner) and savings_account(id, rate_permille). Saving a SavingsAccount does two inserts, one per table. Asking for all payments makes Hibernate left join every subclass table to find out what each row really is, which grows slower with many subclasses.
+
+**Words to know**
+- **JOINED strategy**: one table per class in the hierarchy, linked by primary key.
+- **Shared primary key**: the subclass row uses the parent row's id.
+- **Join**: combining rows from tables by a matching column.
+- **Left outer join**: keeps all parent rows even if there is no matching subclass row.
+- **Normalized**: no empty subclass columns, and each fact in one place.
+
 ## The mapping
 
 ```java

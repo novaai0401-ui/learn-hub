@@ -8,6 +8,22 @@ objectives:
   - Decide between MCP and CLI for agents
 ---
 
+## Explain it like I'm 10
+
+Playwright is a tool that drives a web browser for tests. Playwright MCP lets an AI agent use it, by reading a structured list of what is on the page rather than a picture. Playwright also has helper agents that plan tests, write them, and repair broken ones.
+
+It is like guiding a friend round a building with a floor plan instead of a blurry photo. The plan says "door: Exit, button: Lift", so they know exactly what to press. One helper plans the tour, one writes the directions, and one fixes the directions when a door moves.
+
+Tiny example: the page list says "button, name Sign in, ref e5". The agent clicks e5 by its role and name. Later the healer changes a test, and you review its change to make sure it did not just remove the check.
+
+Words to know:
+- Playwright: a library that controls browsers for testing.
+- MCP: a standard way to give AI agents tools.
+- Accessibility snapshot: a structured list of page elements with their roles and names.
+- Role: what kind of element something is, like button or link.
+- Planner, generator, healer: agents that plan tests, write them, and repair them.
+- Diff: the list of changes made to a file.
+
 > **Status: emerging.** Playwright MCP and test agents ship in real tools, but independent evidence on their results is thin. The deterministic Playwright test is the established part.
 
 ## Playwright MCP

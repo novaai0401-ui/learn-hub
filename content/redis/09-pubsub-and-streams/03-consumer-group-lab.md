@@ -8,6 +8,22 @@ objectives:
   - Implement a delivery-count based dead-letter policy
 ---
 
+## Explain it like I'm 10
+
+This lab rebuilds how stream consumer groups work, in JavaScript, because the browser tool cannot run the real commands. You practise how IDs are made, how pending entries are tracked, how stuck entries are reclaimed, and when to give up on a bad message.
+
+Think of practising a library loan system with index cards on a table. Each card has a number, a borrower and a time it was taken. If a card has been out too long, the librarian reassigns it. If a book keeps coming back damaged, it goes to a special shelf.
+
+Tiny example: two entries in the same millisecond 500 get IDs 500-0 and 500-1. An entry idle for 60 seconds is claimed by another worker with XAUTOCLAIM. Once its delivery count goes above 3, the reclaimer copies it to a dead-letter stream and then acknowledges it.
+
+**Words to know**
+- **Stream ID**: milliseconds-sequence, always increasing.
+- **PEL**: pending entries list, messages delivered but not acknowledged.
+- **Idle time**: how long since an entry was last delivered.
+- **XAUTOCLAIM**: reassigns entries idle longer than a limit.
+- **Delivery count**: how many times an entry was delivered.
+- **Dead letter**: a place for messages that keep failing.
+
 ## Why this lab is in JavaScript
 
 The course emulator does **not** implement any `X*` stream command. Real Redis does. The cells here

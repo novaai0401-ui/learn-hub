@@ -8,6 +8,22 @@ objectives:
   - Decide when multi-agent is worth its cost
 ---
 
+## Explain it like I'm 10
+
+Sometimes one agent has too many jobs. You can split the work: a supervisor agent decides who should handle each part, and specialist agents each have their own instructions and tools. Bigger systems can nest supervisors under supervisors. Splitting costs many more tokens, so it is only worth it for big tasks that break into separate pieces.
+
+It is like a school project leader. They say "Anu, research; Ben, write the summary", then collect the work. The leader only sees each helper's short report, not all their notes, which keeps the leader's desk tidy, but if a report is wrong the leader cannot tell.
+
+Tiny example from the lesson: asked for a one-line brief on the EU AI Act, the supervisor sends a researcher to search, gets back "high-risk systems need human oversight", hands that to a writer, and returns the writer's sentence. In the exercise, the supervisor may delegate only 2 times; a third request stops with "budget".
+
+Words to know:
+- Multi-agent system: several agents working together on one task.
+- Supervisor: an agent that routes work to other agents and decides when it is done.
+- Specialist agent: an agent with a narrow job and its own tools.
+- Agent as tool: calling another agent the way you call a function, getting a result back.
+- Hierarchy: supervisors managing other supervisors.
+- Context isolation: each agent works in its own window and returns only a summary.
+
 ## Why split into several agents
 
 * **Context isolation**: each specialist has a small prompt and toolset, and explores in its own window;

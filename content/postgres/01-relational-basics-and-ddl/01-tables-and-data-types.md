@@ -8,6 +8,22 @@ objectives:
   - Understand why numeric beats float for money and why text beats varchar(n)
 ---
 
+## Explain it like I'm 10
+
+A database is a very organised notebook that a computer keeps for you. Inside it, information lives in tables, and every column in a table only accepts one kind of thing: whole numbers, words, dates, yes-or-no. That strictness is what keeps the data correct for years.
+
+Think of a school sticker chart. Each column has a heading like "Name" or "Stars", and you would never write "banana" in the Stars column. Postgres simply refuses to let you.
+
+Tiny example: a bookshelf table with columns title (words), pages (a whole number) and finished (yes or no). One row says "Matilda, 240, yes". If someone tries to put "lots" into pages, Postgres says no.
+
+**Words to know**
+- **Table**: a grid of information, like a spreadsheet tab with fixed headings.
+- **Row**: one entry in the table, such as one book.
+- **Column**: one heading, such as "pages", that every row fills in.
+- **Data type**: the kind of value a column accepts, like numbers or text.
+- **numeric vs float**: numeric stores exact decimals (good for money); float stores close guesses that can be slightly off.
+- **timestamptz**: an exact moment in time, stored in UTC and shown in your own time zone.
+
 ## A table is a typed set of rows
 
 A relational database stores data in **tables**: a fixed set of typed **columns** and an unordered

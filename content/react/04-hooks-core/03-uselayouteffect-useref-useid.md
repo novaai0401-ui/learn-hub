@@ -8,6 +8,22 @@ objectives:
   - Generate SSR-safe ids with useId
 ---
 
+## Explain it like I'm 10
+
+Three handy hooks. useLayoutEffect runs after the page is updated but before the screen is painted, so you can measure things and adjust without a flicker. useRef gives a box whose contents you can change without causing a re-render, often used to hold a DOM element. useId makes a unique id that matches between server and browser, useful for linking labels to inputs.
+
+Think of a tailor. useLayoutEffect is measuring the customer before they look in the mirror. useRef is a pocket notebook you can scribble in without calling a meeting. useId is a matching ticket number for a coat and its hook.
+
+Example: a tooltip measures its height in useLayoutEffect and moves up if it would go off screen, before anyone sees it jump.
+
+**Words to know**
+- **useLayoutEffect**: an effect that runs synchronously before paint.
+- **useRef**: a mutable box { current } that persists across renders.
+- **DOM ref**: a ref pointing at a real page element.
+- **Callback ref**: a function React calls with the element when it attaches or detaches.
+- **useImperativeHandle**: choosing what a parent sees through a ref.
+- **useId**: a stable unique id for accessibility attributes.
+
 ## useLayoutEffect
 
 Runs **synchronously after DOM mutations and before the browser paints**. Use it when you must measure layout and update before the user sees a flicker (tooltip positioning, scroll restoration).

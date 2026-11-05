@@ -8,6 +8,24 @@ objectives:
   - Explain self-balancing trees and when they matter
 ---
 
+## Explain it like I'm 10
+
+A binary search tree keeps every node's smaller values on its left and larger values on its right. That lets you find things by going left or right at each step, like binary search.
+
+**Picture it:** a guessing game where each card says "smaller? go left; bigger? go right". You follow the cards until you find your number or run out.
+
+**Tiny example:** insert 5, 3, 8, 1. Root is 5; 3 goes left; 8 goes right; 1 goes left of 3. Finding 1 takes three steps. Deleting a node with two children: replace it with the smallest value in its right side, then delete that one.
+
+If you insert already sorted numbers 1, 2, 3, 4, the tree becomes one long line, and searching is slow. Self-balancing trees fix this by rotating nodes.
+
+**Words to know:**
+- **BST invariant**: left side smaller, right side larger, at every node.
+- **In-order successor**: the next larger value, the leftmost node of the right subtree.
+- **Delete cases**: no child, one child, two children.
+- **Validate with bounds**: check each node stays within allowed min and max.
+- **K-th smallest**: the k-th value in in-order traversal.
+- **Self-balancing tree**: a BST, like AVL or red-black, that keeps height near log n.
+
 ```js setup
 class TreeNode { constructor(val, left = null, right = null) { this.val = val; this.left = left; this.right = right; } }
 function build(arr) {

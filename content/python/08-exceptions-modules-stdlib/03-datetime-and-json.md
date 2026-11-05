@@ -8,6 +8,25 @@ objectives:
   - Serialize custom types with json default= and object_hook=
 ---
 
+## Explain it like I'm 10
+
+Two everyday tools. datetime handles dates and times: adding days, measuring gaps, and time zones. json turns Python data into text other programs and websites understand, and back.
+
+For dates, think of a wall calendar plus a stopwatch: count forward 2 days, or time how long since the 1st. Time zones are friends in other countries: "noon here" is "half past five there", but the same moment. For json, think of packing a suitcase with a strict list of allowed items; odd things like dates must be turned into text first.
+
+Tiny example: 28 February 2024 plus 2 days is 1 March, because 2024 is a leap year. Noon UTC is 17:30 in India, and Python agrees it is the same instant. The dict key 1 saved to json comes back as the text "1", because json keys are always text.
+
+Words to know:
+- **date / datetime**: a day / a day plus a time.
+- **timedelta**: a length of time.
+- **Naive / aware**: without / with time zone information.
+- **UTC**: the world's reference time zone.
+- **ISO format**: standard date text, like 2024-03-10.
+- **strftime / strptime**: date to text / text to date.
+- **JSON**: a common text format for data.
+- **dumps / loads**: data to JSON text / back again.
+- **default / object_hook**: helpers for unusual types.
+
 ## datetime basics
 
 Use fixed dates in code you want to test. `datetime.now()` is not deterministic.

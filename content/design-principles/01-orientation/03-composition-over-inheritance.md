@@ -8,6 +8,23 @@ objectives:
   - State when inheritance is still the right tool
 ---
 
+## Explain it like I'm 10
+
+Inheritance builds new things as "a kind of" old things. Composition builds them by plugging small parts together. The advice "prefer composition" exists because deep family trees of classes become hard to change.
+
+**Picture it:** Lego versus a carved wooden toy. With Lego, a car plus wings becomes a plane by adding pieces. With carved toys, you need a new carving for "flying car", "flying boat", "flying boat with sirens" and so on, and changing the base carving can crack all of them.
+
+**Tiny example:** game characters that can fly, swim or shoot. Inheritance needs a class for each mix (FlyingSwimmer, SwimmingShooter...): with 3 abilities that is up to 2 times 2 times 2 = 8 classes. Composition gives three small parts, and a duck simply gets "flies" plus "swims". Also, a child class that leans on how its parent works inside can break: a counter that counts in both `add` and `addAll` counts every item twice, because the parent's `addAll` calls `add`.
+
+Inheritance is still fine for a true, stable "is a kind of" relationship that is shallow.
+
+**Words to know:**
+- **Composition**: building behaviour by combining objects or functions.
+- **Inheritance**: deriving a class from a parent class.
+- **Class explosion**: needing a class for every combination of features.
+- **Fragile base class**: a change in a parent class unexpectedly breaks children.
+- **Capability**: one small, reusable piece of behaviour.
+
 ## The class explosion
 
 Model game characters with inheritance: `Flyer`, `Swimmer`, then `FlyingSwimmer`, then a flying

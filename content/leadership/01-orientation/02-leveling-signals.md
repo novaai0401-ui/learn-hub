@@ -8,6 +8,24 @@ objectives:
   - Distinguish the IC tech-lead path from the engineering-manager path
 ---
 
+## Explain it like I'm 10
+
+Companies place engineers on levels, like senior, staff and lead. Interviewers decide your level by how big a problem your stories show you handling and how far your influence reached.
+
+**Picture it:** three pupils describe fixing a broken classroom computer. One fixed it. One noticed every computer in the school had the same fault and wrote a guide. One got the school to change how it buys computers. Same story, three different "altitudes".
+
+**Tiny example:** "I sped up our page" sounds senior. "I found that six teams had the same slowness, set a shared budget, and got them all under it" sounds staff.
+
+There are also different shapes of staff role: some steer a single team's tech, some design across many teams, some fix the hardest problems, some act as the leader's right hand.
+
+**Words to know:**
+- **Scope**: how large an area your work affects.
+- **Altitude**: the level of detail versus big picture a story shows.
+- **Staff archetypes**: Tech Lead, Architect, Solver and Right Hand.
+- **Tech lead**: guides a team's technical work.
+- **Engineering manager**: responsible for people, hiring and careers.
+- **Ambiguity**: how unclear the problem was when you started.
+
 ## The four axes
 
 Most leveling guides (company ladders, StaffEng, *The Manager's Path*) describe levels along roughly the same axes:

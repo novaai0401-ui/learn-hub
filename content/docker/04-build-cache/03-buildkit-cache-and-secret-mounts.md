@@ -8,6 +8,22 @@ objectives:
   - Pass a private registry token with a secret mount that never lands in a layer
 ---
 
+## Explain it like I'm 10
+
+BuildKit, Docker's modern build engine, has special mounts. A cache mount keeps a package download folder between builds. A secret mount lets a build step use a password without saving it in the image. Independent stages can build at the same time.
+
+Think of a craft class. A cache mount is a shared box of beads kept in the cupboard between lessons, so you do not buy beads every week. A secret mount is the teacher whispering the cupboard code to you for one minute; it is never written on your project.
+
+Tiny example: RUN --mount=type=cache,target=/root/.npm npm ci reuses downloaded packages, even when the layer itself must rebuild. RUN --mount=type=secret,id=npmrc npm ci reads a private token from a file only during that step; the token is not in any layer.
+
+**Words to know**
+- **BuildKit**: the default Docker build engine.
+- **Cache mount**: a folder kept between builds, not stored in the image.
+- **Secret mount**: a file available only during one RUN step.
+- **SSH mount**: lets a step use your SSH agent, for private git.
+- **Parallel stages**: building independent stages at the same time.
+- **Layer cache vs cache mount**: reusing a whole step, versus reusing files inside a step that reruns.
+
 ## BuildKit
 
 BuildKit is the default builder since **Docker Engine 23.0** (and in Docker Desktop earlier). `docker build` is now

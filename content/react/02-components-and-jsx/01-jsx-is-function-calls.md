@@ -8,6 +8,21 @@ objectives:
   - Explain why components must be capitalised and why keys and refs are special
 ---
 
+## Explain it like I'm 10
+
+JSX looks like HTML inside JavaScript, but it is really a shorter way to write function calls. Each tag becomes a call that creates a small plain object describing what should appear. React reads these objects later to build the screen.
+
+Think of writing a shopping list instead of shopping. "<Button>Save</Button>" is just a note that says "a Button with the text Save". Nothing is bought, or drawn, yet.
+
+Example: <h1 className="title">Hi</h1> becomes a call like jsx("h1", { className: "title", children: "Hi" }), which returns an object { type: "h1", props: {...} }.
+
+**Words to know**
+- **JSX**: HTML-like syntax that compiles to function calls.
+- **React element**: a plain object describing a piece of UI.
+- **Fragment**: a wrapper <>...</> that groups elements without adding a DOM node.
+- **children**: the content between a tag's opening and closing parts.
+- **JSX transform**: the compiler step that turns tags into calls.
+
 ## The transform
 
 ```tsx

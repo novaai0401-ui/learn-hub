@@ -8,6 +8,22 @@ objectives:
   - Pick the right undo for local vs shared history
 ---
 
+## Explain it like I'm 10
+
+There are two big ways to undo a commit. Reset moves your branch pointer backwards, as if later commits never happened on that branch. Revert keeps history and adds a new commit that does the exact opposite of the bad one.
+
+Think of a diary. Reset is tearing out the last pages. Revert is writing a new entry: "Ignore what I said yesterday; here is the correction." Tearing pages is fine in your private diary, but in a shared class diary others may already have read them, so you write a correction instead.
+
+Tiny example: main is A-B-C and C was a mistake. "git reset --hard B" makes main end at B and discards C's changes in your files. "git revert C" makes A-B-C-D where D undoes C.
+
+Words to know:
+- **reset --soft**: move the branch; keep changes staged.
+- **reset --mixed**: move the branch; keep changes in files but unstaged (the default).
+- **reset --hard**: move the branch and overwrite files, losing uncommitted edits.
+- **Revert**: a new commit that cancels an earlier one.
+- **Shared branch**: a branch others have pulled, where rewriting hurts.
+- **Revert a merge (-m)**: undo a merge by choosing which parent is the main line.
+
 ## reset moves the branch
 
 `git reset <commit>` moves the **current branch** (not just HEAD) to `<commit>`, then optionally updates the index

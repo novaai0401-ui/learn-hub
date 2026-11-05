@@ -8,6 +8,21 @@ objectives:
   - Compare thunks, redux-saga, redux-observable and RTK's listener middleware
 ---
 
+## Explain it like I'm 10
+
+Middleware sits between dispatching an action and the reducer. It can log, delay, change, or replace actions, which is how Redux handles async work like fetching. A thunk lets you dispatch a function that does async work and then dispatches real actions. Sagas and listener middleware are other ways to organise side effects.
+
+Think of a mail room between the front desk and the boss. Each clerk can stamp the letter, log it, or go and fetch something before passing it on.
+
+Example: dispatch(fetchUser(7)) where fetchUser returns a function. The thunk middleware calls it; it dispatches "loading", waits for the server, then dispatches "loaded" with the user.
+
+**Words to know**
+- **Middleware**: a function wrapping dispatch, with the shape store => next => action.
+- **applyMiddleware**: installs middleware into the store.
+- **Thunk**: a function dispatched instead of an action to do async work.
+- **Saga**: a generator-based side-effect manager.
+- **Listener middleware**: Redux Toolkit's way to react to actions with effects.
+
 ## Why middleware
 
 Reducers must be pure, so side effects (API calls, logging, analytics, routing) need another place. Middleware wraps `dispatch`: every action passes through a chain before reaching the reducer.

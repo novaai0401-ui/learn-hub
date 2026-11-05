@@ -8,6 +8,22 @@ objectives:
   - Execute the fix quickly and verify it
 ---
 
+## Explain it like I'm 10
+
+This lesson is a set of practice emergencies. Each one starts with a repository someone has messed up and walks through the safe commands to fix it.
+
+Think of a first-aid class. You practise on dummies: a scraped knee, a sprained ankle, a nosebleed. Then, when a real accident happens, your hands already know what to do, and you know when to stay calm because the injury is easy to fix.
+
+Tiny example: you committed to main by mistake and have not pushed. Fix: "git branch feature" to keep the work under a new name, then "git reset --hard origin/main" to move main back. Your commit is safe on feature. If the bad commit was already pushed, you use "git revert" instead, so nobody else's history breaks.
+
+Words to know:
+- **Scenario**: a realistic problem to solve.
+- **Not pushed**: the mistake exists only on your computer, so rewriting is safe.
+- **Pushed**: others may have it, so prefer adding fixes over rewriting.
+- **Mid-rebase**: a rebase paused on a conflict.
+- **rebase --abort**: cancel and go back to before the rebase.
+- **pull.rebase / --ff-only**: settings that avoid surprise merge commits on pull.
+
 The rule for every scenario: **stop, look, then act**. `git status`, `git log --oneline --graph --all -10` and
 `git reflog -10` tell you where you are. Before anything risky, `git branch backup` costs nothing.
 

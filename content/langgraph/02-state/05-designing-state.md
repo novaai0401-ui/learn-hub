@@ -8,6 +8,21 @@ objectives:
   - Evolve a schema without breaking existing threads
 ---
 
+## Explain it like I'm 10
+
+State is saved after every step, so what you put in it costs space and time forever. Good design keeps it small, clear and safe to change later.
+
+Think of packing a school backpack you must weigh after every class. Put in only what you need, label each pocket, and do not stuff in a whole library book when a page number would do. Later, if you add a new pocket, old backpacks must still work.
+
+Example: a full 2 MB web page in state, copied into every save of a 10-step run, would be about 20 MB. Real savers store an unchanged value once per thread, but it is still loaded on every read and copied into every fork. A short link like `s3://bucket/doc-42.pdf` costs almost nothing.
+
+Words to know:
+- **Serialize**: turn data into bytes so it can be saved.
+- **Checkpoint**: a saved copy of the state after a step.
+- **Checkpoint growth**: how saved data grows as steps and conversations pile up.
+- **Schema evolution**: changing the state's shape without breaking old saved runs.
+- **Reference**: a small pointer (like an id or link) to big data stored elsewhere.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

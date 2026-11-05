@@ -8,6 +8,22 @@ objectives:
   - Explain tool_choice and parallel tool calls
 ---
 
+## Explain it like I'm 10
+
+The model cannot run tools itself. It writes down "please call this tool with these inputs", your code runs it, and you send back the result. Then the model decides what to do next. Repeating this until the model gives a final answer is the tool-calling loop, and an agent is that loop wrapped up for you.
+
+It is like a chef who cannot leave the kitchen. The chef writes "need 2 eggs" on a slip, a runner fetches them and leaves a note "here are 2 eggs", and the chef carries on, maybe asking for flour next. When the dish is ready, the chef stops asking.
+
+Tiny example: "What is 3 x 4 plus 1?" The model asks multiply(3, 4); you return 12. It asks add(12, 1); you return 13. It answers "13". Two tool rounds, then done. A cap stops it after, say, 5 rounds in case it never stops.
+
+Words to know:
+- **bind_tools**: tells a model which tools it may ask for.
+- **tool_calls**: the list of requests in the model's reply.
+- **ToolMessage**: the reply carrying a tool's result, linked by the call id.
+- **Parallel tool calls**: several tool requests in one reply.
+- **tool_choice**: a setting that forces or forbids tool use.
+- **create_agent**: LangChain's ready-made loop.
+
 ## The protocol
 
 1. You send messages plus tool schemas (`model.bind_tools([t1, t2])`).

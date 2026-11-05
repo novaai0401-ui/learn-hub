@@ -8,6 +8,28 @@ objectives:
   - Explain temperature and its link to LLM sampling
 ---
 
+## Explain it like I'm 10
+
+Softmax is how a model picks among more than two answers, like "cat, dog or rabbit", giving each a probability, all adding to 100%. Chatbots use it to choose every next word.
+
+The model gives each option a raw score. Softmax turns scores into slices of a pie: bigger scores get much bigger slices, every slice is positive, and together they make one whole pie.
+
+Tiny example: scores 2, 1 and 0.1 become about 66%, 24% and 10%.
+
+Adding the same number to every score does not change the slices. Computers use this to stay safe with huge numbers: subtract the biggest score first so nothing overflows.
+
+**Temperature** is a knob on the pie. Turn it low and the biggest slice takes nearly everything (the model always picks its favourite); turn it high and slices even out (more adventurous picks). It is the same "temperature" setting chatbots have.
+
+Words to know:
+
+- **Logits**: the raw scores, one per class.
+- **Softmax**: turns logits into probabilities summing to 1.
+- **Overflow**: a number too big for the computer to store.
+- **Log-softmax / logsumexp**: a safe way to compute log probabilities.
+- **One-hot**: 1 for the correct class, 0 elsewhere.
+- **One-vs-rest**: a separate yes/no model per class instead.
+- **Multi-label**: several answers true at once; use one sigmoid per label.
+
 ## Softmax
 
 For K classes, a linear layer produces K **logits** `z = Wx + b`. Softmax turns them into a

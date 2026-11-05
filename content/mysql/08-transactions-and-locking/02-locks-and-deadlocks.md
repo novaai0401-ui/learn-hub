@@ -8,6 +8,23 @@ objectives:
   - Diagnose and prevent deadlocks
 ---
 
+## Explain it like I'm 10
+
+When transactions change rows, InnoDB locks them so two cannot change the same row at the same moment. It can also lock the gaps between rows to stop new rows appearing. You can lock rows you are about to change on purpose, or skip rows already locked. A deadlock is when two transactions each wait for the other forever, and MySQL stops one of them.
+
+Think of two children each holding one toy and each wanting the other's. Neither will let go, so a grown-up takes one toy back so the other can play.
+
+Example: transaction A locks row 1 then wants row 2; transaction B locks row 2 then wants row 1. MySQL detects the deadlock and rolls back one. Always locking rows in the same order avoids it.
+
+**Words to know**
+- **Row (record) lock**: a lock on one index record.
+- **Gap lock**: a lock on the space between index records.
+- **Next-key lock**: a record lock plus the gap before it.
+- **SELECT ... FOR UPDATE**: reads and locks rows for later change.
+- **SKIP LOCKED**: skips rows other transactions have locked, useful for job queues.
+- **Deadlock**: a cycle of transactions waiting on each other.
+- **Lost update**: two transactions overwrite each other's change.
+
 ## Lock types
 
 | Lock | Locks | Purpose |

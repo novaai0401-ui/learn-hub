@@ -8,6 +8,22 @@ objectives:
   - Identify shadow's side-effect traps
 ---
 
+## Explain it like I'm 10
+
+These are safe ways to release a new model. In shadow mode, the new model answers real requests in secret, but users only see the old answer. In a canary, a small share of users get the new model, and it is rolled back automatically if things go wrong. A/B tests compare the two fairly.
+
+It is like trying a new cook. First they cook alongside the old cook, but only the old cook's food is served, so you compare. Then they serve one table in twenty. If that table complains, the old cook takes over at once.
+
+Tiny example: in shadow mode the models disagree on 12 out of 100 requests, so you study those 12. In the canary, user 42 always gets the same model each visit, even as the share grows from 5 to 20 percent.
+
+Words to know:
+- Shadow traffic: copying real requests to a new model without showing its answers.
+- Canary: releasing to a small share of users first.
+- Rollback: switching back to the old version.
+- A/B test: randomly splitting users to compare two versions.
+- Sticky assignment: a user keeps getting the same version.
+- Ramp: gradually increasing the share of users on the new version.
+
 | Pattern | Users see new? | Answers | Risk |
 |---|---|---|---|
 | Offline | No | Quality on the set | None |

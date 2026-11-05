@@ -8,6 +8,21 @@ objectives:
   - Describe the track layout from routing to deployment
 ---
 
+## Explain it like I'm 10
+
+React helps you build the pieces of a screen, but a real website also needs pages with web addresses, a way to prepare pages on a server so they load fast, data loading, and a way to ship it all. Next.js is a framework that bundles those jobs together on top of React.
+
+Think of React as a box of excellent LEGO bricks. Next.js is the full LEGO city kit: bricks plus the road plan, the instructions, and the box that keeps it all organised.
+
+Example: you make a folder app/about with a file page.tsx. Next.js automatically serves it at yoursite.com/about, prepares its HTML on the server, and sends it fast.
+
+**Words to know**
+- **Framework**: a full structure that decides how your app is organised and run.
+- **Library**: a tool you call; React is a UI library.
+- **Routing**: mapping web addresses to pages.
+- **Server rendering**: preparing a page's HTML on a server before sending it.
+- **Bundling**: preparing and packaging code for browsers.
+
 ## React is a UI library, Next.js is an application framework
 
 React renders components. It does not decide how URLs map to code, where data is fetched,

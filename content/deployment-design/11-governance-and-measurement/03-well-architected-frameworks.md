@@ -7,6 +7,21 @@ objectives:
   - Use a review to find the weakest area
 ---
 
+## Explain it like I'm 10
+
+AWS, Azure and Google Cloud each publish a "well-architected framework": a set of questions and good practices for building systems that are reliable, secure, efficient and affordable. Teams use them as checklists to review designs.
+
+Think of a home safety inspection checklist: smoke alarms, locks, wiring, insulation. It does not build the house for you, but walking through it room by room finds problems you forgot about.
+
+Tiny example: a team reviews their app against the reliability pillar. Question: "How do you back up data?" Answer: nightly, never tested. Finding: high risk; action: run a restore drill monthly. Question: "How do you deploy?" Answer: manual. Finding: medium risk; action: automate with a pipeline.
+
+Words to know:
+- **Well-architected framework**: a cloud provider's design best-practice guide.
+- **Pillar**: a theme such as reliability, security, cost, performance or operations.
+- **Review**: going through the questions for a specific workload.
+- **Finding / risk**: a gap discovered / how serious it is.
+- **Workload**: the application or system being reviewed.
+
 **AWS Well-Architected** has six pillars: Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, Sustainability (added in 2021). **Azure Well-Architected** has five: Reliability, Security, Cost Optimization, Operational Excellence, Performance Efficiency. **Google Cloud's** Well-Architected Framework has six: Operational Excellence, Security (with privacy and compliance), Reliability, Cost Optimization, Performance Optimization, Sustainability. Azure's sustainability guidance sits outside the five pillars. Treat pillar lists as subject to change and check the current docs.
 
 Tooling differs: AWS has the Well-Architected Tool, and Azure the Well-Architected Review plus Advisor scores by pillar.

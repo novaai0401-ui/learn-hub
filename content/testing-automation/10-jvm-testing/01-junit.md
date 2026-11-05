@@ -8,6 +8,23 @@ objectives:
   - Explain what JUnit 6 changed
 ---
 
+## Explain it like I'm 10
+
+JUnit is the main testing framework for Java. Tests are methods marked with annotations, it has setup and cleanup hooks, and it can run one test with many inputs. This lesson also builds a mini version in plain Java to show how it finds and runs tests.
+
+It is like a school's exam system. Each question is labelled "test". Before each exam, desks are set up; after, they are cleared. One question can be asked with many different numbers.
+
+Tiny example: a method marked Test checks a new cart is empty. A ParameterizedTest runs one squares check with rows 1 gives 1, 2 gives 4, 3 gives 9. BeforeEach creates a fresh cart before every test, and JUnit even makes a new test object for each test, so nothing leaks.
+
+Words to know:
+- JUnit: the standard Java testing framework.
+- Jupiter: the name of JUnit 5's programming model.
+- Annotation: a label in Java, written with an at sign.
+- Lifecycle: the order of setup, test and cleanup.
+- Parameterized test: one test run with many inputs.
+- Engine: the part that discovers and runs tests.
+- Reflection: Java code inspecting classes and methods at run time.
+
 ## Versions
 
 **JUnit 6** shipped on 30 September 2025. The programming model is still **Jupiter** (`org.junit.jupiter.api`), so what people call "JUnit 5" code carries over. JUnit 6 sets a Java 17 and Kotlin 2.2 baseline and a single version for Platform, Jupiter and Vintage. Maven Central showed 6.1.3 as the latest when this was checked. On Java 8 or 11 you stay on 5.x.

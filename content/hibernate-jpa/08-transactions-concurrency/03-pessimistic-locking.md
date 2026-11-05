@@ -8,6 +8,23 @@ objectives:
   - Avoid deadlocks with consistent lock ordering and timeouts
 ---
 
+## Explain it like I'm 10
+
+Pessimistic locking locks a row while you work on it, so others must wait. It is useful when conflicts are common. You can also skip locked rows to build a job queue, and you must avoid deadlocks.
+
+Think of a single bathroom key. Whoever has it goes in; others wait outside. With a time limit, they give up after a while. For chores on a board, a helper skips any chore someone else is already doing and takes the next free one.
+
+Tiny example: find(Account.class, 1, PESSIMISTIC_WRITE) runs select ... for update. A second transaction trying the same row waits until the first commits. For a queue, workers lock jobs with SKIP LOCKED, so worker A gets job 1 and worker B gets job 2. Locking accounts always in id order avoids deadlocks.
+
+**Words to know**
+- **Pessimistic locking**: locking data before changing it.
+- **LockModeType.PESSIMISTIC_WRITE**: an exclusive row lock, select for update.
+- **PESSIMISTIC_READ**: a shared lock that blocks writers.
+- **Lock timeout**: how long to wait for a lock.
+- **SKIP LOCKED**: ignore rows locked by others.
+- **Deadlock**: two transactions waiting on each other forever.
+- **Lock ordering**: always locking in the same order to prevent deadlocks.
+
 ## Lock modes
 
 ```java

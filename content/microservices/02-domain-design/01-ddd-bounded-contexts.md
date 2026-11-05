@@ -8,6 +8,23 @@ objectives:
   - Translate models at a context boundary
 ---
 
+## Explain it like I'm 10
+
+Domain-Driven Design, or DDD, is a way to design software around how the business really works. A key idea is the bounded context: an area where words have one clear meaning. The same word can mean different things in different areas.
+
+Think of the word "ball" at a sports shop. In the football department it means a round thing you kick. In the events department it means a fancy dance party. Each department keeps its own meaning, and when they talk, someone translates.
+
+Tiny example: "Customer" in Sales has a name, phone and lead score. In Shipping it has an address and delivery notes. In Billing it has a card and tax ID. One giant Customer class with all of these becomes a mess every team fights over. Each context keeps its own model, and an anti-corruption layer translates at the border.
+
+Words to know:
+- **DDD**: Domain-Driven Design, modelling software on the business domain.
+- **Ubiquitous language**: shared words used by both experts and developers in one context.
+- **Bounded context**: a boundary inside which a model and its words are consistent.
+- **Context map**: a picture of contexts and how they relate.
+- **Entity**: an object with a lasting identity, like order 42.
+- **Aggregate**: a cluster of objects changed together as one unit with one root.
+- **Anti-corruption layer**: a translator that keeps another context's model out of yours.
+
 ## Strategic DDD
 
 A **bounded context** is a boundary inside which a word has one meaning, the **ubiquitous language**. "Customer" in Sales is a lead with a pipeline stage; in Shipping it is an address; in Billing it is a tax ID. One shared `Customer` class couples all three. Instead each context owns its model and they share an ID.

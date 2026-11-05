@@ -8,6 +8,22 @@ objectives:
   - Explain why merge queues exist and simulate one
 ---
 
+## Explain it like I'm 10
+
+A branching model is how a team organises its Git branches. Gitflow uses many long-lived branches; trunk-based development has everyone merge small changes into one main branch very often, which suits CI best.
+
+Think of a class writing a shared story. In one style, groups go off for weeks and then try to glue their chapters in: lots of clashes. In the other, everyone adds a paragraph or two every day to the same book, so problems show up while they are small.
+
+Tiny example: two PRs both pass their checks alone. PR A renames a function; PR B adds a new call to the old name. Merged together, main breaks: a semantic conflict. A merge queue tests "main plus A plus B" together before landing, catching it.
+
+Words to know:
+- **Branching model**: rules for which branches exist and how they merge.
+- **Gitflow**: develop, feature, release and hotfix branches.
+- **Trunk-based development**: short branches merged into main daily or faster.
+- **Required status check**: a test that must pass before merging.
+- **Semantic conflict**: changes that merge cleanly as text but break together.
+- **Merge queue**: tests pull requests in combination before merging them.
+
 ## Branching models
 
 | Model | Shape | Fits | Problems |

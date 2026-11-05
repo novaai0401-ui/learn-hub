@@ -8,6 +8,20 @@ objectives:
   - Spot the trap in each question
 ---
 
+## Explain it like I'm 10
+
+A quick-fire set of the Next.js questions asked most often, with short answers that say which version they apply to, because many behaviours changed between versions. It ends with a self-quiz.
+
+Think of a quiz show round where each answer must be quick and exact, and "it depends on the version" is a valid start if you then say how.
+
+Example: "Is fetch cached by default?" Short answer: in Next 14, yes; from Next 15, no, unless you opt in.
+
+**Words to know**
+- **Rapid-fire**: many short questions answered quickly.
+- **Version-aware**: an answer that names which version it applies to.
+- **App Router / Pages Router**: the newer and older routing systems.
+- **Self-quiz**: questions to test yourself.
+
 Answer out loud first, then compare. Interviewers at senior level care less about the definition and more
 about the **trade-off** and the **version**. Always say which version and whether Cache Components is on.
 

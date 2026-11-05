@@ -9,6 +9,22 @@ objectives:
   - Answer interview questions about AI-assisted operations with a clear governance stance
 ---
 
+## Explain it like I'm 10
+
+An AI assistant gives better answers when you ask clearly and give it the right facts. But it can still be wrong, so every command it suggests must be checked before running, especially on real clusters.
+
+Think of asking a new classmate for directions. "Where is the place?" gets a useless answer. "How do I get from the library to the science lab on floor 2?" gets a good one. Even then, you look at the signs before walking through a door marked "danger".
+
+Tiny example: a weak prompt says "pod broken". A good prompt says "Pod shop-7 in namespace prod is CrashLoopBackOff since 10:02; logs say 'permission denied /app/cache'; image built as root." The assistant suggests a group-0 fix. A verification gate checks the suggested command: read-only commands like "oc get" pass; "oc delete" in production needs a human review.
+
+Words to know:
+- **Prompt**: the question or instruction you give the assistant.
+- **Context**: facts like errors, logs and versions included in the prompt.
+- **Hallucination**: a confident but wrong answer from the AI.
+- **Verification gate**: a check that classifies commands by risk before running.
+- **Read-only vs mutating command**: only looks / changes something.
+- **Human in the loop**: a person approves risky actions.
+
 ## A good troubleshooting prompt
 
 | Weak | Strong |

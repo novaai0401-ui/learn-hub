@@ -8,6 +8,23 @@ objectives:
   - Handle the standard follow-up for each
 ---
 
+## Explain it like I'm 10
+
+This lesson collects the twenty Git and GitHub questions interviewers ask most, with answers that hold up when they push further. It reuses everything from the track, so think of it as a review.
+
+Imagine preparing for a spelling bee. You do not learn new words the night before; you practise the twenty trickiest ones until you can spell them and also explain where they come from. A good interview answer is the same: say it simply, then show you know why.
+
+Tiny example: question "fetch versus pull?" Short answer: fetch downloads new commits and updates origin/main only; pull is fetch plus a merge or rebase into your branch. Follow-up ready: "That is why I fetch first and look before I combine."
+
+Words to know (quick reminders):
+- **Object model**: blobs, trees, commits and tags, all named by hashes.
+- **Working tree / index / HEAD**: your files / next commit's content / where you are.
+- **Merge / rebase**: join histories / replay commits.
+- **Reset / revert**: move a branch / add an undo commit.
+- **Reflog**: local record used to recover lost commits.
+- **Bisect**: binary search for the commit that broke something.
+- **Force-with-lease**: a force push that checks first.
+
 Use these as a script: answer in 2-3 sentences, then go one level deeper when asked "how does that work?".
 
 ## 1. What is Git and how is it different from SVN?

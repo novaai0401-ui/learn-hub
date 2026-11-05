@@ -8,6 +8,21 @@ objectives:
   - Explain the runtime overheads (checkpoints, durability, serialization)
 ---
 
+## Explain it like I'm 10
+
+AI apps are slow and cost money mostly because of model calls. To make them faster and cheaper, you find which steps add time and tokens, run independent steps in parallel, and avoid wasted calls.
+
+Think of getting ready for school. Showering, then breakfast, then packing takes 30 minutes in a row. If someone packs your bag while you eat, you save time. The slowest chain of things that must happen in order sets how long it takes.
+
+Example: steps take 2, 3 and 4 seconds. In a row that is 9 seconds. If the 2 and 3 second steps run in parallel before the 4 second step, it is 3 plus 4, so 7 seconds.
+
+Words to know:
+- **Latency**: time to finish.
+- **Critical path**: the longest chain of steps that must happen one after another.
+- **Token cost**: money charged per chunk of text in and out of the model.
+- **Overhead**: extra time from saving checkpoints and running the framework.
+- **Caching**: reusing earlier results instead of recomputing.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

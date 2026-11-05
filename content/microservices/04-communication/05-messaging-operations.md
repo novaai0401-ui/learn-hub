@@ -8,6 +8,23 @@ objectives:
   - Read consumer lag
 ---
 
+## Explain it like I'm 10
+
+Running message queues in production means handling bad messages, retries and consumers that fall behind. This lesson also covers the main event styles.
+
+Think of a post office sorting room. A "poison" letter jams the machine every time it is fed in. So after a few tries you put it in a "problem letters" tray for a person to check. A growing pile of unsorted letters is lag.
+
+Tiny example: a message fails because a field is missing. It goes to a retry topic and is tried again after a short delay, then a longer one. After a few failures it goes to the dead-letter queue, and an alert fires. Consumer lag of 50,000 messages means readers are far behind writers.
+
+Words to know:
+- **Poison message**: a message that always fails processing.
+- **Retry topic**: a separate queue for delayed retries.
+- **Dead-letter queue (DLQ)**: where messages go after repeated failures.
+- **Consumer lag**: how far behind a consumer is.
+- **Event notification**: an event that just says "something happened".
+- **Event-carried state transfer**: an event that carries the data itself.
+- **Event sourcing**: storing state as a sequence of events.
+
 ## Event styles (Fowler)
 
 | Style | Payload | Trade-off |

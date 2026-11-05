@@ -8,6 +8,23 @@ objectives:
   - Implement retry throttling and explain how it prevents retry storms
 ---
 
+## Explain it like I'm 10
+
+gRPC can retry failed calls automatically, using rules written in a "service config". You choose how many attempts, how long to wait between them, and which errors are worth retrying. Throttling stops retries from making an outage worse.
+
+Think of a delivery driver with written instructions: "If nobody answers, try again up to 3 times. Wait 1 minute, then 2, then 4, plus a little random time. Only retry if the door was locked, not if the address was wrong. If most houses on the street are failing today, stop retrying."
+
+Tiny example: retryPolicy maxAttempts 3, initialBackoff 0.1s, maxBackoff 1s, backoffMultiplier 2, retryableStatusCodes ["UNAVAILABLE"]. Once the server has started sending a reply, the call is "committed" and will not be retried. The server can also push back with "do not retry".
+
+Words to know:
+- **Service config**: JSON settings for how a client calls a service.
+- **retryPolicy**: the rules for automatic retries.
+- **maxAttempts**: the total number of tries including the first.
+- **Backoff / jitter**: growing waits, with randomness added.
+- **retryableStatusCodes**: which status codes trigger a retry.
+- **Commit point**: the moment after which a call can no longer be retried.
+- **Retry throttling**: turning off retries when too many calls are failing.
+
 ## The service config
 
 gRPC clients take a **service config**: JSON that sets per-method behaviour (timeouts, retries, hedging, message

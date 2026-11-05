@@ -8,6 +8,22 @@ objectives:
   - Use the agile testing quadrants
 ---
 
+## Explain it like I'm 10
+
+A test strategy is a team's overall plan for testing: what matters most, what kinds of testing to do, who owns what, and what to automate. It starts from risk, so the most likely and most harmful problems get the most attention.
+
+It is like planning safety for a school trip. You think about what could go wrong and how bad it would be: losing a child is worse than a late bus. You spend most effort on the worst risks, decide who watches what, and which checks a machine can do, like a head-count app.
+
+Tiny example: payments are high risk, so they get many automated tests plus reviews. A rarely used settings page gets a few. Automating a 30-minute manual check that runs weekly pays back after a few weeks if it takes 2 hours to build.
+
+Words to know:
+- Test strategy: the overall approach to testing for a product.
+- Test plan: the detailed plan for one release or project.
+- Risk-based testing: focusing effort where risk is highest.
+- Agile testing quadrants: four groups of testing by purpose and audience.
+- Ownership: who is responsible for which tests.
+- ROI: return on investment, benefit compared with cost.
+
 ## Strategy versus plan
 
 A **strategy** is the durable approach: how we manage quality risk. A **plan** is specifics for a release. Keep the strategy to a page or two.

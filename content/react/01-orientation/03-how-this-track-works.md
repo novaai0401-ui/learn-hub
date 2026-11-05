@@ -8,6 +8,22 @@ objectives:
   - Use the models to explain mechanisms out loud
 ---
 
+## Explain it like I'm 10
+
+This lesson is a map of the track. Some code blocks are real React to read; others are small runnable models that copy how React works inside, so you can run them here and see exactly what happens.
+
+Think of learning how a car works with a see-through toy engine. It is not the real car, but you can watch every part move.
+
+Example: a tiny model shows hooks as a list. The first useState call gets slot 0, the second gets slot 1. If the order changes between renders, slot 0 gets the wrong value. That is why hooks must be called in the same order.
+
+Where the picture stops working: the models are simplified; real React has more steps, so interview answers should mention the real names.
+
+**Words to know**
+- **Module**: one chapter of the track.
+- **Runnable model**: small code that imitates a React mechanism.
+- **Hook**: a function like useState that lets a component keep state.
+- **Call order**: the sequence in which hooks are called during a render.
+
 ## Module map
 
 ```text

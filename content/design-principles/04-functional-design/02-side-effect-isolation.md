@@ -8,6 +8,21 @@ objectives:
   - Return effects as data and interpret them at the edge
 ---
 
+## Explain it like I'm 10
+
+Programs must do messy things like read files, call servers, check the time and roll random numbers. The trick is to keep those at the edges and keep the decision-making in the middle pure and easy to test.
+
+**Picture it:** a restaurant. The chef (core) decides what dish to cook from an order slip. The waiter (shell) takes orders from customers and carries plates. Testing the chef is easy: hand over a slip, see what dish they say. You do not need real customers.
+
+**Tiny example:** "email users who have not logged in for over 7 days" is hard to test if the code reads the real clock and sends the email itself. If `now` is passed in, a test simply hands it "day 30". The core then returns a plan as plain data, like "email a@x.io with the inactive-30d template", and the shell actually sends it.
+
+**Words to know:**
+- **Functional core, imperative shell**: pure logic in the middle, effects on the outside.
+- **I/O**: input and output, like network, disk or screen.
+- **Non-deterministic**: may give different results each run, like time or randomness.
+- **Inject**: pass a dependency in rather than reaching for it.
+- **Command data**: a returned description of an effect to perform.
+
 ## Functional core, imperative shell
 
 Gary Bernhardt's "Boundaries" talk (2012) named the pattern: a **pure core** holds every decision,

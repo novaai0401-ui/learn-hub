@@ -8,6 +8,23 @@ objectives:
   - Simulate GRPO improving a policy and explain DAPO / Dr. GRPO tweaks
 ---
 
+## Explain it like I'm 10
+
+For maths or code, you do not need a person or a reward model to judge an answer: a program can check it. That is RL with verifiable rewards. GRPO is a popular way to train with it: ask the model the same question several times, check every answer, and push it toward the answers that beat the group's average.
+
+Think of a class doing the same sum. The teacher marks each answer right or wrong, then praises the students who did better than the class average and nudges the rest. If everyone got it right, or everyone wrong, there is nothing to learn from that sum, so the teacher picks questions that are neither too easy nor too hard.
+
+Tiny example: 4 tries score 1, 0, 1, 0. The average is 0.5, so the right answers get pushed up and the wrong ones pushed down. If all 4 score 1, every answer is just average and nothing changes.
+
+Words to know:
+- **RLVR**: reinforcement learning where a program checks correctness.
+- **Verifier**: the program that checks an answer, such as matching a number or running tests.
+- **GRPO**: group relative policy optimization; uses the group average as the baseline.
+- **Baseline**: the "expected" score each answer is compared with.
+- **Value model**: a learned baseline that GRPO does not need.
+- **RLOO**: like GRPO, but compares each answer with the average of the others.
+- **Chain of thought**: the step-by-step reasoning a model writes before its final answer.
+
 ## RL with verifiable rewards (RLVR)
 
 For maths, code, structured extraction and many tool-use tasks the reward does not need a learned model: a **program**

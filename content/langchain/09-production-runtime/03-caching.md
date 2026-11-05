@@ -8,6 +8,24 @@ objectives:
   - Distinguish application caching from provider prompt caching
 ---
 
+## Explain it like I'm 10
+
+If you ask the model the exact same thing twice, you can save the first answer and reuse it, which is faster and free. That is a cache. LangChain can keep one in memory, in a file or in a shared database. Only exact matches hit: change one letter and it counts as a new question.
+
+It is like a homework notebook of answers. If the same question comes up again, you copy the answer instead of working it out. But if the question says "today is Tuesday" instead of "Monday", it looks new, so you must work it out again.
+
+Tiny example: "Capital of France?" costs 1 cent the first time and 0 cents the second. Putting the current time in every prompt makes every question unique, so the cache never hits. Semantic caching also reuses answers for questions that mean the same thing. Separately, providers can cache the long start of a prompt to make it cheaper.
+
+Where the picture stops working: caching is wrong when you want fresh or varied answers, like live prices or creative writing.
+
+Words to know:
+- **Cache**: saved results reused for repeated requests.
+- **Cache key**: what identifies a request: the prompt plus model settings.
+- **Cache hit / miss**: found a saved answer / did not.
+- **set_llm_cache**: turns on a cache for all models.
+- **Semantic cache**: matches by meaning using embeddings.
+- **Prompt caching**: the provider saving the processed start of a prompt.
+
 ## Three kinds of caching
 
 | Kind | Where | Saves |

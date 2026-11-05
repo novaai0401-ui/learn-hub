@@ -8,6 +8,24 @@ objectives:
   - Choose fallbacks
 ---
 
+## Explain it like I'm 10
+
+A circuit breaker stops calling a service that keeps failing, so you fail fast instead of piling up slow calls. After a pause, it lets a few test calls through to see if the service has recovered.
+
+Think of the fuse box in a house. If too much goes wrong on one circuit, the fuse trips and cuts power, protecting everything else. After a while, you try switching it back on gently. If it trips again, you wait and try again later.
+
+Tiny example: after 5 failures, the breaker opens. For the next 10 seconds every call fails immediately with "service unavailable", often returning a fallback. Then it goes half-open and lets 1 call through. If it succeeds, the breaker closes; if not, it opens again.
+
+Where the picture stops working: a house fuse waits for a person; a software breaker tests recovery by itself after a timer.
+
+Words to know:
+- **Circuit breaker**: a guard that stops calls to a failing dependency.
+- **Closed**: normal; calls pass through.
+- **Open**: calls fail immediately without being sent.
+- **Half-open**: a few trial calls test recovery.
+- **Failure threshold**: how many failures trip the breaker.
+- **Fallback**: a default answer when the real call is not made.
+
 ## Why
 
 A retry helps with a blip. When a dependency is really down, calling it wastes threads and hammers it. A breaker (Nygard, *Release It!*) fails fast.

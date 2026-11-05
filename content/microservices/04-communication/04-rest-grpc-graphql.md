@@ -8,6 +8,23 @@ objectives:
   - Explain GraphQL federation and its N+1 risk
 ---
 
+## Explain it like I'm 10
+
+Different boundaries in a system may suit different API styles. REST is great for public and browser use, gRPC for fast internal calls and streaming, and GraphQL for clients that need flexible, combined data.
+
+Think of choosing transport for each trip. A bike is fine to the corner shop, a train for a fast trip between two fixed stations, and a taxi when you need to stop at several places in one ride. No single vehicle is best everywhere.
+
+Tiny example: the public website uses REST. Orders calls Payments with gRPC and an 800 ms deadline, so if Payments is slow the call fails fast instead of hanging. The mobile app uses one GraphQL query to get user, orders and recommendations together. Federation lets several teams each own part of one GraphQL graph.
+
+Words to know:
+- **REST**: resource-based HTTP APIs.
+- **gRPC**: a fast RPC framework using Protocol Buffers over HTTP/2.
+- **GraphQL**: a query language where clients choose fields.
+- **Deadline**: the latest time an answer is useful.
+- **Streaming**: sending many messages over one call.
+- **Payload size**: how big each message is.
+- **Federation**: combining several GraphQL services into one graph.
+
 ## Pick per boundary
 
 | | REST + JSON | gRPC + Protobuf | GraphQL |

@@ -8,6 +8,23 @@ objectives:
   - Choose a micro-frontend composition approach and manage shared dependencies
 ---
 
+## Explain it like I'm 10
+
+State is the information an app remembers while running: data from the server, what the user typed, which tab is open. This lesson sorts state into kinds so each goes in the right place, then looks at micro-frontends, where several teams each build and ship their own piece of one website.
+
+Think of a classroom. The library books (server state) belong to the library; you borrow copies and return them when stale. Your pencil case (local UI state) is yours alone. The noticeboard (global client state) is shared by the class. The room number on the door (URL state) tells anyone where to find you. Micro-frontends are like different classes decorating parts of one school hallway: each class works on its own, but they must agree on the paint colours.
+
+Tiny example: if the user "Sam" is stored once by id and every list just points to that id, renaming him to "Sammy" updates every list at once.
+
+Words to know:
+- **Server state**: cached copies of data that lives on a server.
+- **Client state**: data that exists only in the browser.
+- **Store**: a central place in the app that holds shared state.
+- **Normalization**: storing each item once by id and referring to it by id.
+- **Micro-frontend**: an independently built and deployed part of a web app.
+- **Module Federation**: a way to load another team's code into a page at run time.
+- **Singleton dependency**: a shared library loaded only once on the page.
+
 ## Kinds of state
 
 | Kind | Examples | Tool |

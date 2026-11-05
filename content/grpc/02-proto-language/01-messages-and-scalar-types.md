@@ -8,6 +8,25 @@ objectives:
   - State the default value of every scalar type and why it matters
 ---
 
+## Explain it like I'm 10
+
+In gRPC you describe your data in a .proto file using the Protocol Buffers language. A message is like a form with numbered fields, and each field has a type, such as a whole number or text.
+
+Think of a library form where each box has a number printed beside it: box 1 is name, box 2 is age. When the form is sent, only the box numbers and answers travel, not the box names. That is why the numbers matter so much and must never change.
+
+Tiny example: message Pet { string name = 1; int32 age = 2; }. A pet named Rex aged 3 is sent as "field 1 = Rex, field 2 = 3". If age is 0, proto3 does not send it at all, and the reader just assumes 0.
+
+There are 15 scalar types, and choosing between int32, sint32 and fixed32 changes how many bytes a number takes.
+
+Words to know:
+- **.proto file**: the schema file describing messages and services.
+- **Message**: a structured record with fields.
+- **Field number**: the permanent number that identifies a field on the wire.
+- **Scalar type**: a basic type like int32, string, bool or double.
+- **sint32 / fixed32**: types tuned for negative numbers, and for big or evenly spread numbers.
+- **Default (zero value)**: the value assumed when a field is missing, like 0 or "".
+- **proto3**: the current version of the proto language syntax.
+
 ## A message
 
 ```protobuf

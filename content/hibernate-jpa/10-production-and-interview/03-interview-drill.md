@@ -8,6 +8,23 @@ objectives:
   - Defend design choices (fetch types, ids, equality, OSIV)
 ---
 
+## Explain it like I'm 10
+
+This drill covers the Hibernate questions senior interviews keep coming back to, with each answer explained from the SQL it causes. It also asks when not to use an ORM at all, and has you read a log to find a problem.
+
+Think of a driving test. The examiner asks why you check mirrors before turning, not just whether you did. Every answer here explains "what does the database actually see?"
+
+Tiny example: "Why is my page slow?" The log shows 1 select for orders then 50 selects for customers: N+1. Fix with a join fetch or batch size. "Why did my update not save?" The entity was detached and never merged.
+
+**Words to know**
+- **N+1**: one query plus one per row.
+- **Persistence context**: Hibernate's set of tracked entities.
+- **Dirty checking**: automatic updates of changed entities.
+- **Spring Data JDBC**: a simpler mapping with no lazy loading or persistence context.
+- **jOOQ**: a library for writing type-safe SQL in Java.
+- **Plain JDBC**: sending SQL directly with no mapping help.
+- **Diagnose**: find the cause of a problem from evidence like logs.
+
 ## The checklist interviewers walk through
 
 | Topic | One-line answer |

@@ -9,6 +9,22 @@ objectives:
   - Explain how cluster distributes connections and why Kubernetes changes the answer
 ---
 
+## Explain it like I'm 10
+
+Node runs your JavaScript on one thread, but computers have many cores. There are three ways to use more. Worker threads run JavaScript in parallel inside the same process. Child processes run separate programs. Cluster runs several copies of your server sharing one port. In containers, running more copies of the whole app is often simpler than cluster.
+
+Think of a busy kitchen. Worker threads are extra cooks in the same kitchen passing notes. A child process is calling a separate bakery. Cluster is opening several identical kitchens behind one front door.
+
+Example: resizing 100 images on one thread takes 10 seconds and blocks requests. A pool of 4 workers does it in about 2.5 seconds while the main thread keeps answering.
+
+**Words to know**
+- **worker_threads**: parallel JavaScript threads in one process.
+- **Message passing**: sending data between threads with postMessage.
+- **Worker pool**: a fixed set of reusable workers.
+- **child_process**: starting separate processes like scripts or tools.
+- **cluster**: forking multiple Node processes that share a server port.
+- **Pod**: a running container instance in Kubernetes.
+
 ## The decision table
 
 | | `worker_threads` | `child_process` | `cluster` |

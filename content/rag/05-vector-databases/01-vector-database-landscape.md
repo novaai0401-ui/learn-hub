@@ -8,6 +8,26 @@ objectives:
   - Choose between pgvector, a dedicated vector DB, a search engine and a library
 ---
 
+## Explain it like I'm 10
+
+A vector search library is just the fast "find the nearest" engine. A vector database wraps that engine with everything a real app needs: names you choose for each item, adding, changing and deleting items, extra labels, saving to disk, backups and scaling to many machines.
+
+Think of a car engine versus a whole car. The engine (the library) makes it go fast. The car (the database) adds seats, doors, locks, a fuel gauge and brakes, so people can actually use it every day.
+
+Tiny example: document d13 had 2 sentences, stored as pieces "d13#0" and "d13#1". It is edited down to 1 sentence. A good update writes the new "d13#0" and also deletes the old "d13#1", or the search keeps finding text that no longer exists.
+
+Another trick: give each document a fingerprint of its text. If the fingerprint has not changed, skip the expensive re-embedding.
+
+Words to know:
+- **ANN library**: code (like FAISS) that only does fast nearest-vector search.
+- **Vector database**: a full system storing vectors plus ids, labels and safety features.
+- **Upsert**: insert a record, or update it if it already exists.
+- **Payload / metadata**: the labels and text stored next to each vector.
+- **Content hash**: a short fingerprint computed from text; same text gives the same fingerprint.
+- **Sharding / replication**: splitting data across machines / keeping extra copies.
+- **pgvector**: an add-on that lets the Postgres database store and search vectors.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

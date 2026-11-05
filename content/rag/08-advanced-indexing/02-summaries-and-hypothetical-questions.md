@@ -8,6 +8,27 @@ objectives:
   - Weigh index-time LLM cost against query-time gains
 ---
 
+## Explain it like I'm 10
+
+A document can have more than one "search key". Besides its own text, we can store questions it answers and a short summary of it, all pointing back to the same document. More doors into the same room.
+
+Think of a recipe card. Besides the recipe itself, you stick a few sticky notes on it: "How do I make pancakes fluffy?", "Quick breakfast idea". Someone searching with any of those phrases still finds the card. A summary is like the label on a recipe folder: it tells you which folder to open first.
+
+Tiny example: the Vendors section never uses the word "suppliers", but its summary says "rules for suppliers", so a question about suppliers still finds it.
+
+The work moves to ahead of time: an AI writes the questions or summaries once per document, so searching stays fast, but indexing costs more.
+
+Where the picture stops working: a summary can also mislead. "Lose my laptop" matched the summary that mentions laptops, while the real rule was in a different section. Use summaries alongside normal text search, not instead of it.
+
+Words to know:
+- **Multi-vector retrieval**: several vectors per document, all mapped back to it.
+- **Hypothetical questions**: questions an AI writes that a passage answers.
+- **Summary index**: search over short summaries of documents or sections.
+- **Coarse-to-fine**: pick documents first, then search only inside them.
+- **Routing**: choosing which index or document to search.
+- **Ablation**: removing one part to measure how much it helped.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

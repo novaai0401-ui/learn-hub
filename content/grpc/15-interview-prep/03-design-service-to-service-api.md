@@ -8,6 +8,22 @@ objectives:
   - Do the capacity and connection arithmetic out loud
 ---
 
+## Explain it like I'm 10
+
+This lesson works through a full staff-level answer to a design question: design the internal gRPC API between a checkout service and the payments and inventory services. It covers every step from asking questions to watching it in production.
+
+Think of planning a school fair with three stalls that must work together: the ticket desk, the cash box and the prize table. First you ask questions (how many visitors?), then agree the forms everyone will use, then decide what happens if a stall is slow or closed, then where the stalls go, and finally check the numbers add up.
+
+Tiny example: checkout first reserves inventory with an 80 ms deadline. Then it calls PaymentService.CreatePayment with a 250 ms deadline and a request_id, so a retry returns the original payment instead of charging twice. If payment fails, checkout releases the reservation (compensation). Mesh mTLS protects calls, load balancing spreads them per request, and metrics track errors per method and status code.
+
+Words to know:
+- **Clarify**: ask questions to pin down requirements first.
+- **Contract first**: design the .proto API before code.
+- **Call semantics**: deadlines, retries and idempotency rules for each call.
+- **Platform**: load balancing, security and deployment choices.
+- **Back-of-envelope numbers**: rough sums for traffic, latency and capacity.
+- **Compensation**: an action that undoes an earlier step, like releasing stock.
+
 ## The prompt
 
 "Checkout must reserve inventory and charge payment for every order. 30 services in Go, Java and Python.

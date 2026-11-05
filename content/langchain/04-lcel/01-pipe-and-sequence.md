@@ -8,6 +8,24 @@ objectives:
   - Inspect chain structure and input/output types
 ---
 
+## Explain it like I'm 10
+
+LCEL is LangChain's way of joining steps with the pipe sign. The classic chain is prompt, then model, then parser: fill the template, ask the model, turn its reply into plain text. Each step hands its output to the next, and the whole line acts like a single step.
+
+It is like a car wash: soap, rinse, dry. You drive in once and come out clean. You can also send several cars through, or watch each part of the car come out shining as it goes.
+
+Tiny example: input {"topic": "volcanoes"} becomes a prompt, the model writes a paragraph, and the parser returns the text. You could pipe that into a second chain that writes a title for it.
+
+Where the picture stops working: some steps must wait for the whole input before they can work, so streaming stops there: that step waits for everything, then hands the rest of the line one big piece.
+
+Words to know:
+- **LCEL**: LangChain Expression Language, joining Runnables with |.
+- **RunnableSequence**: what a | b | c builds: steps run one after another.
+- **Parser**: a step that turns the model's reply into the shape you want.
+- **StrOutputParser**: a parser that returns just the reply's text.
+- **Buffering**: waiting to collect all the input before doing any work.
+- **Input/output types**: what kind of data a step takes and gives back.
+
 ## Types through a chain
 
 ```text

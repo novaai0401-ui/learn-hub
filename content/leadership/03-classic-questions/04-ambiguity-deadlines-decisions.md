@@ -8,6 +8,22 @@ objectives:
   - Classify decisions as one-way or two-way doors and decide accordingly
 ---
 
+## Explain it like I'm 10
+
+Three common questions: what you do when the goal is vague, how you deliver when the date cannot move, and how you make a hard technical choice.
+
+**Picture it:** a teacher says "make something nice for the school fair" and nothing else. You ask what "nice" means, who it is for, and how much money there is. If the fair is on Saturday no matter what, you decide early which parts to drop rather than rushing all of them badly. And some choices, like painting the stall, are easy to change; others, like cutting the wood, are not, so you spend more care on those.
+
+**Tiny example:** launch date fixed in six weeks, eight features asked for. You rank them, ship the top five, and tell everyone on day one that three will follow later.
+
+**Words to know:**
+- **Ambiguity**: unclear goals, owners or requirements.
+- **Scope**: the set of features or work you commit to.
+- **Scope cut**: deliberately dropping or delaying work to hit a date.
+- **One-way door**: a decision that is hard or impossible to undo.
+- **Two-way door**: a decision you can cheaply reverse.
+- **Reversibility**: how easy it is to undo a decision.
+
 ## Handling ambiguity
 
 "Tell me about a time requirements were unclear" scores whether you **create structure** instead of waiting for it. The moves:

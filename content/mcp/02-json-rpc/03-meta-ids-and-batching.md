@@ -8,6 +8,23 @@ objectives:
   - Explain the batching history
 ---
 
+## Explain it like I'm 10
+
+Every MCP message can carry a special pocket called `_meta` for extra information that is about the message rather than part of the actual job, like a tracking label. This lesson also tells the story of batching: sending many messages bundled together, which was added to MCP and then taken out again.
+
+Think of a parcel. The contents are the job. The shipping label on the outside, with a tracking number and a "fragile" sticker, is `_meta`. Stickers must follow naming rules so two companies do not print the same sticker meaning different things.
+
+Tiny example: a request asks for a slow report and puts progress token "job-1" in `_meta`. The server can then send "job-1 is 50 percent done" updates.
+
+Batching was like mailing ten letters in one big envelope. It was added in 2025-03-26 but removed in 2025-06-18 because it made things harder without much real benefit.
+
+Words to know:
+- **_meta**: a reserved field for metadata attached to a message.
+- **Metadata**: information about something, not the thing itself.
+- **Progress token**: a label used to link progress updates to one request.
+- **Batching**: sending several JSON-RPC messages as one array.
+- **Trace context**: ids that let monitoring tools follow one request across systems.
+
 ## `_meta`
 
 Any `params` or `result` object (and many nested types such as tools and content blocks) may carry a

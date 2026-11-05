@@ -8,6 +8,21 @@ objectives:
   - Use as const to derive types from runtime data
 ---
 
+## Explain it like I'm 10
+
+Often a value may only be one of a few fixed choices, like "small", "medium" or "large". TypeScript gives three ways to say that: list the exact allowed values as types, use an enum (a named set of options), or write the data once and let TypeScript read the choices from it.
+
+Think of a drinks machine with three buttons. You cannot order a "huge" drink because there is no button for it.
+
+Example: type Size = "small" | "medium" | "large". Writing size = "huge" is an error. With const sizes = ["small", "medium", "large"] as const, TypeScript treats those exact words as the allowed set.
+
+**Words to know**
+- **Literal type**: a type that is exactly one value, like "small" or 3.
+- **Union**: a choice between several types, written with |.
+- **Enum**: a TypeScript feature naming a set of constant values; it also creates real JavaScript code.
+- **as const**: tells TypeScript to keep exact values and make them readonly.
+- **Widening**: TypeScript turning "small" into the general type string unless told not to.
+
 ## Literal types
 
 A literal type is a single value: `"GET"`, `200`, `true`. Unions of literals model closed sets:

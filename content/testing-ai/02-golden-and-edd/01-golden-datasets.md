@@ -8,6 +8,22 @@ objectives:
   - Grow it from production failures
 ---
 
+## Explain it like I'm 10
+
+A golden dataset is a carefully chosen set of example questions with known good answers, used to test an AI system again and again. It must cover all the kinds of cases you care about, be kept under version control, and be refreshed as things change.
+
+It is like a teacher's master answer sheet for a class test. It has easy, medium and tricky questions in sensible amounts. If students saw the sheet early, the test would be useless, and over the years some questions go out of date.
+
+Tiny example: 60 questions, 30 about billing and 30 about delivery. You split them into practice and test groups so each group still has half billing and half delivery, and near-copies of the same question never end up on both sides.
+
+Words to know:
+- Golden dataset: a trusted set of inputs with expected results.
+- Stratify: split so each group keeps the same mix of case types.
+- Version: a saved, labelled edition of the dataset.
+- Contamination: test examples leaking into what the model or prompt was tuned on.
+- Leakage: information crossing between groups that should be separate.
+- Decay: a dataset becoming less useful as the real world changes.
+
 ## What it is
 
 A golden set is a versioned collection of inputs with either a reference answer or **acceptance criteria**. For many tasks one reference is too rigid, so store what must be true: must mention the 30-day window, must not promise a refund. The `rag` track (12/03) covers synthetic generation from chunks; the discipline below applies to any LLM app.

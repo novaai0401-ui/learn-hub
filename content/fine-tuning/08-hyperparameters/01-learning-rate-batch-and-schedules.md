@@ -8,6 +8,23 @@ objectives:
   - Recall sensible defaults for SFT, LoRA and preference tuning
 ---
 
+## Explain it like I'm 10
+
+Hyperparameters are the settings you choose before training starts. The most important is the learning rate: how big a step the model takes each time it learns. Batch size is how many examples it looks at before taking a step. A schedule changes the step size over time: start gently, go full speed, then slow down at the end.
+
+Think of riding a bike down to a park. You start slowly while you find your balance (warmup), pedal steadily in the middle, and brake gently as you arrive so you stop in the right spot (decay). Pedal too hard and you crash past the park; too softly and you never get there.
+
+Tiny example: you want a batch of 32 but only 8 fit in memory. You look at 4 groups of 8, add up what each group says, and take one step. That equals one step with 32, as long as you divide by the total count across all 4 groups.
+
+Words to know:
+- **Hyperparameter**: a setting chosen by you, not learned by the model.
+- **Learning rate**: the size of each training step.
+- **Batch size**: how many examples are used for one step.
+- **Effective batch size**: per-device batch times accumulation steps times number of GPUs.
+- **Gradient accumulation**: adding gradients from several small batches before stepping once.
+- **Warmup**: slowly raising the learning rate over the first few steps.
+- **Cosine decay**: lowering the learning rate smoothly along a curve toward the end.
+
 ## What matters, in order
 
 1. **Learning rate**: the most sensitive knob. Too high: loss spikes, forgetting, divergence. Too low: under-fitting.

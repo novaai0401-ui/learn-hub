@@ -8,6 +8,23 @@ objectives:
   - Wire DB-backed API tests into a CI pipeline
 ---
 
+## Explain it like I'm 10
+
+Tests that use a database must not affect each other. Each test should start clean. This lesson covers using a real database in tests, undoing each test's changes, and testing migrations in a pipeline.
+
+Think of a whiteboard shared by a class. Each pupil writes their answer, and before the next pupil steps up, the board is wiped. A savepoint is like writing in pencil so you can rub out just your part.
+
+Tiny example: Testcontainers starts a real Postgres for the test run. Each test runs inside a transaction that is rolled back at the end, so a user inserted in test 1 is gone in test 2. Code that commits inside a test uses a savepoint, which is rolled back too. A migration test upgrades an empty database to the latest version, then downgrades it.
+
+**Words to know**
+- **Test isolation**: tests do not affect each other.
+- **Testcontainers**: starts real services in Docker for tests.
+- **Rollback per test**: undoing all changes after each test.
+- **Savepoint**: a point inside a transaction you can roll back to.
+- **Truncation**: emptying tables between tests.
+- **Migration test**: checking schema scripts run correctly.
+- **CI pipeline**: automated steps that run tests on every change.
+
 ## Which database in tests?
 
 | Option | Speed | Fidelity | Use |

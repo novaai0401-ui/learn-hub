@@ -8,6 +8,24 @@ objectives:
   - Explain rename detection by similarity
 ---
 
+## Explain it like I'm 10
+
+A diff shows exactly what changed between two versions, line by line. Staging precisely means choosing only some of your changes for the next commit, even only some lines in one file.
+
+Imagine you tidied your room and also painted a picture. You want two separate photos for your parents: one of the tidy room, one of the painting. Partial staging lets you put just the tidy-room changes in the first commit and the painting in the second.
+
+Tiny example: in app.js you fixed a bug on line 3 and added a debug print on line 20. "git add -p" asks about each chunk; you say yes to line 3 and no to line 20. The diff shows lines starting with minus for removed and plus for added.
+
+Where the picture stops working: Git does not remember that you renamed a file. It notices afterwards that a removed file and a new file look very similar and guesses "rename".
+
+Words to know:
+- **Diff**: a listing of the differences between two versions.
+- **Hunk**: one block of nearby changed lines in a diff.
+- **add -p**: stage changes hunk by hunk, answering yes or no.
+- **git mv**: move or rename a file and stage it.
+- **Word diff**: a diff that highlights changed words instead of whole lines.
+- **Rename detection**: Git comparing contents to guess that a file was renamed.
+
 ## Unified diff format
 
 ```text

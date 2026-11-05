@@ -6,6 +6,20 @@ objectives:
   - Recall definitions quickly
 ---
 
+## Explain it like I'm 10
+
+Rapid fire is a drill of many short questions answered in a sentence or two. It trains you to recall key ideas quickly and crisply, because real interviews often move fast across many topics.
+
+Think of times-tables practice. You do not work out 7 times 8 every time; you just know it's 56. Rapid fire makes core definitions that quick.
+
+Tiny example: "What is a seam?" Answer: "A place to change behaviour without editing there." Done in five seconds, the target for each card, then the next one.
+
+Words to know:
+- **Recall**: pulling an answer from memory without looking.
+- **Crisp answer**: short, correct, and to the point.
+- **Scorer**: the exercise tool that counts answers matching the key, ignoring capital letters and extra spaces.
+- **Spaced practice**: repeating drills over days so they stick.
+
 Cover the answers. Target five seconds each.
 
 | Prompt | Answer |

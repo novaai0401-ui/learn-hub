@@ -8,6 +8,28 @@ objectives:
   - Choose random, stratified, time or group splits correctly
 ---
 
+## Explain it like I'm 10
+
+Before a computer can learn, every fact about an example must become a number, and you must decide which examples it studies and which are saved for the exam.
+
+**Features** are the facts: a pet's age, colour, price. A word like "red" needs a trick: one yes/no box per colour, so red becomes [no, no, yes] across blue, green, red. Writing red = 3 and blue = 1 would wrongly suggest red is "three times" blue.
+
+**Splits** are like school: homework (training set), practice quizzes to choose how to study (validation set), and one final exam you have never seen (test set). Peek at the exam and your grade means nothing.
+
+How you split matters. Predicting tomorrow? Learn from the past and test on the future. Several rows per person? Keep each person in one pile.
+
+Tiny example: 30 days in order. Days 1 to 24 train; days 25 to 30 test.
+
+Words to know:
+
+- **Feature**: one input column.
+- **One-hot encoding**: one yes/no column per category.
+- **Hyperparameter**: a setting you choose, tuned on validation data.
+- **Stratified split**: the same share of each class in every pile.
+- **Group split**: all rows of one person in one pile.
+- **Imputation**: filling missing values with a sensible guess.
+- **Cross-validation**: rotating which slice is the quiz.
+
 ## Features
 
 A **feature** is one input column. Models need numbers, so:

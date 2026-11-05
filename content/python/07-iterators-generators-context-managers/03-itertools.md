@@ -8,6 +8,24 @@ objectives:
   - Generate combinatorics for brute-force interview solutions
 ---
 
+## Explain it like I'm 10
+
+itertools is a box of ready-made looping tools: joining lists end to end, slicing a stream, grouping matching neighbours, running totals, and every possible pairing or ordering.
+
+Think of train-track pieces. Chain links tracks into one line. Cycle is a loop that goes round forever. Groupby bundles carriages of the same colour, but only when they are next to each other. Product, permutations and combinations list every outfit you can make from your shirts and trousers.
+
+Tiny example: running totals of 1, 2, 3, 4 are 1, 3, 6, 10. "aaabccdd" grouped becomes a3 b1 c2 d2. Choosing 2 from 1, 2, 3, 4 gives six pairs. From "abc", ordered pairs include both ab and ba; unordered choices count ab once. Because groupby only joins neighbours, you usually sort first.
+
+Words to know:
+- **chain**: joins iterables into one stream.
+- **count / cycle / repeat**: count forever / loop forever / repeat a value.
+- **groupby**: bundles consecutive items with the same key.
+- **accumulate**: running totals or running max.
+- **pairwise**: each item with its neighbour.
+- **product**: one pick from each list, every way.
+- **Permutation / combination**: order matters / order does not.
+- **tee**: splits one iterator into independent copies.
+
 ## Infinite and slicing tools
 
 ```python run

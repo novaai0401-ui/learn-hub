@@ -8,6 +8,24 @@ objectives:
   - Inject settings as a dependency and override them in tests
 ---
 
+## Explain it like I'm 10
+
+APIs change, but old clients must keep working, so you version your API. This lesson also shows how to load settings once and inject them, so each environment can use different values.
+
+Think of a school timetable. When it changes, you print "Timetable v2" but keep v1 on the wall until everyone has the new one, with a note saying "v1 comes down on Friday". Settings are like a sheet that tells each school which bell times to use.
+
+Tiny example: /v1/orders/1 and /v2/orders/1 share the same service but return different shapes: v1 gives a price as a decimal number, v2 gives a total with amount_cents and currency. v1 responses carry a Deprecation header and a Sunset date. get_settings is wrapped in lru_cache so it reads the environment once. In tests, an override returns settings with a test database.
+
+**Words to know**
+- **API versioning**: keeping several versions of an API.
+- **URL versioning**: the version in the path, like /v1.
+- **Header / media-type versioning**: the version in a header or the Accept type.
+- **Deprecation**: marking something as going away.
+- **Sunset header**: the date an API version stops.
+- **Settings**: configuration values like database URLs.
+- **lru_cache**: remembers a function's result so it runs once.
+- **Override**: replacing a dependency, for example in tests.
+
 ## Strategies
 
 | Strategy | Example | Pros | Cons |

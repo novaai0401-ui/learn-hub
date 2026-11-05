@@ -9,6 +9,23 @@ objectives:
   - Implement fetchWithRetry with exponential backoff and an AbortSignal timeout per attempt
 ---
 
+## Explain it like I'm 10
+
+More "rebuild it yourself" puzzles. You write your own call and apply (run a function with a chosen this), your own new (make an object from a constructor), a tiny Observable (a stream of values you can subscribe to and cancel), and a fetch that retries with growing waits and gives up on each try after a time limit.
+
+Think of a newspaper subscription for the Observable: you sign up, papers arrive one by one, and you can cancel any time, which stops deliveries and tidies up. The retry is like knocking on a door: knock, wait 1 second, knock, wait 2, then 4, and only wait so long at the door each time.
+
+Example: with a 10 ms limit per try and a 2 ms starting wait, try 0 hangs and is cancelled at 10 ms; wait 2 ms; try 1 gets a 503 server error; wait 4 ms; try 2 succeeds, so you get its answer.
+
+**Words to know**
+- **call / apply**: run a function with a chosen this; apply takes arguments as a list.
+- **Symbol key**: a unique property name that cannot clash with existing ones.
+- **new**: create an object linked to a prototype and run the constructor on it.
+- **Observable**: a source of values over time, with subscribe and unsubscribe.
+- **Teardown**: clean-up that runs when a subscription ends.
+- **Exponential backoff**: waiting longer between each retry, often doubling.
+- **AbortSignal timeout**: a signal that cancels an attempt after a time limit.
+
 ## call and apply
 
 `fn.call(thisArg, ...args)` invokes `fn` with `this` set. The classic trick: temporarily attach `fn` as a method of `thisArg`, call it as a method (implicit binding), then remove it. A `Symbol` key avoids clobbering a real property.

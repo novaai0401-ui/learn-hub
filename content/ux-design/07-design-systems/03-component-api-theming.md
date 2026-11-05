@@ -8,6 +8,22 @@ objectives:
   - Prevent a flash of the wrong theme
 ---
 
+## Explain it like I'm 10
+
+A component's API is how developers use it: which options it takes and how parts fit together. Good APIs have clear variants, let you combine pieces, and build accessibility in. Theming, like dark mode, should switch without a flash of the wrong colours.
+
+It is like a toy kit with a few clear switches: "colour: red or blue; size: small or large". You can snap pieces together to build new things. And when the lights go down for night mode, every piece changes colour at the same moment.
+
+Tiny example: a Button with variant "primary" or "secondary" and size "small" or "medium", instead of ten true-or-false switches. A Card made of Card.Header and Card.Body pieces. A tiny script in the page head sets the theme before anything paints, so no white flash appears.
+
+Words to know:
+- Component API: the options and structure developers use.
+- Prop: an option passed into a component.
+- Variant: a named version of a component, like primary.
+- Composition: building components from smaller pieces.
+- Theming: switching sets of styles, like light and dark.
+- Flash of incorrect theme: briefly showing the wrong theme on load.
+
 ## API shape
 
 Prefer a small variant set matching Figma properties, composition over boolean explosions, and polymorphism via `asChild` or `as`.

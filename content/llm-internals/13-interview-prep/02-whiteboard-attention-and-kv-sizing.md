@@ -8,6 +8,25 @@ objectives:
   - Do KV-cache, latency-floor and throughput calculations on the spot
 ---
 
+## Explain it like I'm 10
+
+In many interviews you are asked to write multi-head causal attention from memory, live, and then answer follow-ups like "add a KV cache" or "how much memory does serving this model need?" This lesson is a rehearsal for exactly that.
+
+It is like a cooking show challenge: you must make a classic dish from memory while explaining each step out loud, then the judges ask you to adapt it for more guests.
+
+The key is a checklist you say as you go: one combined projection, split into queries, keys and values; reshape into heads in the right order; scores divided by the square root of head size; hide the future before softmax; subtract the biggest score for safety; combine, reshape back and project.
+
+For the sizing questions, do the maths aloud in small steps: memory for weights, memory for the cache per token, times tokens, times users.
+
+Tiny example: if each token's cache takes 320 KB and 64 users each have 8,192 tokens, that is about 524,000 tokens, or roughly 160 GB of cache, more than the 140 GB of weights.
+
+Words to know:
+- **Whiteboard round**: an interview where you write code or maths live.
+- **Causal multi-head self-attention**: attention with several heads where tokens only see the past.
+- **KV cache**: stored keys and values from earlier tokens.
+- **GQA**: grouped-query attention, where groups of heads share keys and values.
+- **Latency floor**: the fastest possible time per token, set by how fast memory can be read.
+
 ## How the round goes
 
 "Implement multi-head causal self-attention in numpy (or PyTorch). Input x of shape (B, T, d)." Say the shapes out

@@ -8,6 +8,22 @@ objectives:
   - Use Tesler, Postel and peak-end arguments carefully
 ---
 
+## Explain it like I'm 10
+
+Miller found that people can hold only a small number of items in short-term memory, about seven, give or take two. It is often misused as "menus must have seven items". Jakob's law says people expect your site to work like the sites they already use. There are many other laws of UX too.
+
+It is like remembering a phone number. Ten digits in one string is hard; grouped as 98765 43210 it is easier. But a menu you can see does not need remembering, so the seven rule does not apply there.
+
+Tiny example: a shop puts the cart icon at the bottom left, unlike every other shop, where it is top right. Users miss it, as Jakob's law predicts. Moving it to the usual place fixes it.
+
+Words to know:
+- Short-term memory: the small memory for things you are holding right now.
+- Miller's law: people hold about seven items, plus or minus two, in short-term memory.
+- Chunking: grouping items so they are easier to remember.
+- Jakob's law: users prefer sites to work like others they know.
+- Convention: a common way things are done.
+- Peak-end rule: people judge an experience by its best or worst moment and its end.
+
 ## Miller
 
 George Miller's 1956 paper is about short-term memory span of about 7 plus or minus 2 **chunks**. It does **not**

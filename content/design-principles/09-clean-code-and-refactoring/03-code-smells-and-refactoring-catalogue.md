@@ -8,6 +8,24 @@ objectives:
   - Describe a safe refactoring workflow on legacy code
 ---
 
+## Explain it like I'm 10
+
+A code smell is a hint that something in the code may be wrong. Refactoring means changing the structure of code without changing what it does, in small safe steps.
+
+**Picture it:** a messy bedroom. A smell is the sock under the bed: not a disaster, but a hint. Refactoring is tidying one shelf at a time, checking you can still find everything, rather than throwing everything in a skip and starting over.
+
+**Tiny example:** `inRange(value, min, max, inclusiveMin, inclusiveMax)` has fields that always travel together plus confusing true/false flags. Introduce a parameter object, a `Range` made with `Range.closed(0, 100)` or `Range.halfOpen(0, 10)`, and ask it `contains(n)` instead. A function that mostly uses another object's data has "feature envy"; move it to that object.
+
+With legacy code, first add tests that capture current behaviour, then change in small steps, running tests each time.
+
+**Words to know:**
+- **Code smell**: a surface sign of a deeper design problem.
+- **Refactoring**: restructuring without changing behaviour.
+- **Long method / large class**: code that does too much.
+- **Feature envy**: a method more interested in another class's data.
+- **Parameter object**: grouping related arguments into one object.
+- **Characterisation test**: a test that records what legacy code currently does.
+
 ## What refactoring is
 
 Fowler (Refactoring, 2nd ed., 2018, examples in JavaScript): "a change made to the internal structure

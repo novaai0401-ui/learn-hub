@@ -8,6 +8,23 @@ objectives:
   - Evaluate ACL decisions including deny precedence and prefixed patterns
 ---
 
+## Explain it like I'm 10
+
+Securing Kafka answers three questions: can anyone listen in on the data, who is connecting, and what are they allowed to do? TLS handles the first, SASL or certificates the second, and ACLs the third.
+
+Think of a club house. TLS is sending notes in a locked box so nobody on the way can read them. Authentication is the doorman checking your membership card. ACLs are the list on the wall saying "Ana may read the games cupboard; Ben may also write in the logbook".
+
+Tiny example: the payments service connects on port 9094 using SASL SCRAM with a username and password, over TLS. An ACL allows user "payments" to read topic "orders" in group "pay-group". When it tries to write to "refunds", it is denied.
+
+Words to know:
+- **Listener**: a port and protocol a broker accepts connections on.
+- **TLS / mTLS**: encrypted connection / where both sides show certificates.
+- **SASL**: a framework for login methods.
+- **SCRAM / OAUTHBEARER / GSSAPI / PLAIN**: password-hash, token, Kerberos and plain-password methods.
+- **Principal**: the identity a client is recognised as.
+- **ACL**: a rule allowing or denying an action on a resource.
+- **StandardAuthorizer**: the KRaft component that checks ACLs.
+
 ## Three questions
 
 1. **Encryption in transit**: TLS (Kafka still calls the protocol `SSL` in configs).

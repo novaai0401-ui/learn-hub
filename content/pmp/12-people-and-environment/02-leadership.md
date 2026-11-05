@@ -8,6 +8,21 @@ objectives:
   - Use emotional intelligence
 ---
 
+## Explain it like I'm 10
+
+Leadership means guiding and inspiring people toward goals. Leaders use different styles and kinds of power depending on the situation. Emotional intelligence, understanding feelings in yourself and others, helps leaders respond well.
+
+Think of a team captain. With new players, they show exactly what to do. With skilled players, they step back and let them decide.
+
+Tiny example: a new team member lacks skill and confidence, so the leader directs them. Months later the same person is skilled and confident, and the leader delegates.
+
+Words to know:
+- **Leadership style**: an approach like directing, coaching, supporting or delegating.
+- **Situational leadership**: matching style to the person's readiness.
+- **Servant leadership**: putting the team's needs first.
+- **Power types**: formal, reward, coercive, expert, referent.
+- **Emotional intelligence**: noticing and managing emotions.
+
 ## Styles
 
 Laissez-faire, transactional, transformational, servant, situational (directing, coaching, supporting, delegating, by team maturity). Leaders set direction; managers run systems; a PM does both.

@@ -8,6 +8,23 @@ objectives:
   - Explain why negotiated responses need Vary
 ---
 
+## Explain it like I'm 10
+
+Headers carry extra information about a request or response, such as what format the data is in. Content negotiation is how a client and server agree on a format, like JSON or a particular language, for the same thing.
+
+Think of a museum painting. The painting itself is the resource. You can get a photo of it, a postcard, or a description in French: each is a representation. You tell the shop which you prefer, "French please, or English if not", and the shop hands you the best match.
+
+Tiny example: the client sends Accept: application/json and the server replies with Content-Type: application/json. If the client says Accept: text/csv but the server only does JSON, it replies 406. If the client sends a body in a format the server cannot read, the server replies 415. A Vary header warns caches that the answer depends on these request headers.
+
+Words to know:
+- **Header**: a named piece of extra information in a message.
+- **Resource**: the thing being talked about, like order 7.
+- **Representation**: one particular form of the resource, like its JSON.
+- **Content-Type**: the format of the body being sent.
+- **Accept / q-values**: the formats a client wants, with preference weights.
+- **Vary**: names the request headers that changed the response.
+- **406 / 415**: cannot produce an acceptable format, and cannot read the sent format.
+
 ## Resource vs representation
 
 `/users/7` is a **resource**. What travels is a **representation** of its current state: JSON, CSV, a

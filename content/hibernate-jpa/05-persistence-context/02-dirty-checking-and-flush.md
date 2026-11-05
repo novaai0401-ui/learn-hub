@@ -8,6 +8,23 @@ objectives:
   - Use @DynamicUpdate and read-only transactions deliberately
 ---
 
+## Explain it like I'm 10
+
+When you load an entity and change a field, Hibernate notices and writes an UPDATE for you. You do not call save. It does this by comparing against a snapshot taken when it loaded the entity. Flush is the moment it sends those changes.
+
+Think of a teacher who photographs the class tidy-up chart in the morning. At the end of the day, she compares the chart with the photo and writes down only what changed. Nobody had to report their changes.
+
+Tiny example: load Book 1 with title "Holes", set the title to "Holes 2". At commit, Hibernate compares with the snapshot, sees a difference, and sends one UPDATE. If you run a query on books before commit, Hibernate flushes first, so the query sees the new title.
+
+**Words to know**
+- **Dirty checking**: finding changed entities by comparing to a snapshot.
+- **Snapshot**: a copy of the loaded values.
+- **Dirty**: changed since loading.
+- **Flush**: sending pending SQL changes to the database.
+- **FlushModeType.AUTO**: flush before commit and before queries that might need it.
+- **Commit**: making the transaction's changes permanent.
+- Where the picture stops working: flushing sends SQL but does not commit; a rollback can still undo it.
+
 ## No update call needed
 
 ```java

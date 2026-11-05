@@ -8,6 +8,22 @@ objectives:
   - Correct for multiple comparisons
 ---
 
+## Explain it like I'm 10
+
+A/B tests are easy to get wrong. Checking results every day and stopping when they look good gives false wins. Unequal group sizes signal a bug. New features get a short burst of curiosity. Testing many things at once finds fake winners. And some changes should not be tested at all.
+
+It is like a race where you keep checking and stop the moment your favourite is ahead. Of course they "win". Or a new toy everyone plays with on day one, then forgets.
+
+Tiny example: you planned a 50-50 split, but group A has 10,000 users and B has 9,000. That sample ratio mismatch means something is broken, so you do not trust the result. A new button gets more clicks in week one, then falls back; that is a novelty effect.
+
+Words to know:
+- Peeking: checking results repeatedly and stopping early.
+- SRM: sample ratio mismatch, groups not matching the planned split.
+- Novelty effect: a temporary boost because something is new.
+- Multiple comparisons: testing many things, raising false wins.
+- Guardrail metric: a number that must not get worse, like errors.
+- Underpowered: too few users to detect a real effect.
+
 ## Pitfalls
 
 - **Peeking**: stopping once p dips under 0.05 inflates false positives. Fix duration up front, or use sequential testing.

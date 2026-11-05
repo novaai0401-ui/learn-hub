@@ -8,6 +8,22 @@ objectives:
   - Order middleware correctly (parsers, auth, routes, 404, error handler)
 ---
 
+## Explain it like I'm 10
+
+Express is a popular, minimal Node web framework. Each request passes through a chain of functions called middleware, in the order you added them. Each can respond or call next() to pass the request on. Error-handling middleware is recognised because it takes four inputs. Express 5 also catches errors from async functions automatically, which Express 4 did not.
+
+Think of an airport. You pass through check-in, security, passport control, then the gate. Each desk can stop you or wave you on. If something goes wrong, you are sent to a special help desk.
+
+Example: app.use(logger), app.use(auth), app.get("/me", handler), app.use((err, req, res, next) => ...). If auth calls next(err), Express skips to the error handler.
+
+**Words to know**
+- **Middleware**: a function (req, res, next) in the request chain.
+- **next()**: passes control to the next middleware.
+- **Error middleware**: a function with four parameters (err, req, res, next).
+- **Arity**: the number of declared parameters.
+- **Router**: a mini app grouping routes and middleware.
+- **Ordering bug**: middleware registered in the wrong order.
+
 ## The model in one sentence
 
 An Express app is an **ordered list of layers** (path matcher + handler). For each request a `next()` function walks the list; each handler either ends the response or calls `next()` to continue. Calling `next(err)` switches to **error mode**: only handlers with **four parameters** `(err, req, res, next)` are run from then on.

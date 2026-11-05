@@ -9,6 +9,23 @@ objectives:
   - Apply app logging practices (stdout, JSON, no secrets)
 ---
 
+## Explain it like I'm 10
+
+Logs are the text messages apps and systems write as they work. OpenShift Logging collects them from every node, labels them, and forwards them to where you can search them, inside or outside the cluster.
+
+Think of a school's lost-property system. Every classroom drops items in a box (each pod writes logs). A caretaker collects every box (the collector), labels each item by room and type, and delivers it: some to the school office, some to the town's lost-property centre (forwarders to different outputs).
+
+Tiny example: a ClusterLogForwarder sends application logs from namespace "shop" to an external Loki, and audit logs to the security team's system. Because the shop app writes one JSON line per event with a level and request id, searching for all errors for request 42 takes seconds.
+
+Words to know:
+- **Log**: a timestamped text record of something that happened.
+- **Application / infrastructure / audit logs**: the three log types.
+- **Collector**: the agent on each node that gathers logs (Vector).
+- **ClusterLogForwarder**: the object defining inputs, outputs and pipelines.
+- **Output**: a destination such as Loki, Elasticsearch or Splunk.
+- **Structured logging**: writing logs as JSON with named fields.
+- **stdout**: the standard output stream apps should log to.
+
 ## Architecture
 
 ```text

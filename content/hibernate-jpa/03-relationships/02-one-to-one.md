@@ -8,6 +8,22 @@ objectives:
   - Choose the parent/child direction that gives lazy loading where you need it
 ---
 
+## Explain it like I'm 10
+
+A one-to-one link pairs exactly one row with one row, like a user and their profile. There are two ways to store it, and one has a surprising performance catch.
+
+Think of a coat and its peg. Either each peg has a label saying which coat (a foreign key column), or the peg number is the same as the coat number (a shared primary key).
+
+Tiny example: users(id 1) and profiles(user_id 1). With @MapsId, the profile's id is the user's id, so no extra column is needed. On the side without the foreign key, Hibernate cannot know whether a profile exists without checking the database, so it cannot give you a lazy empty placeholder and must query anyway.
+
+**Words to know**
+- **@OneToOne**: exactly one related entity on each side.
+- **FK-based one-to-one**: one table has a unique foreign key column.
+- **Shared primary key**: both rows use the same id value.
+- **@MapsId**: makes the child's id come from its parent.
+- **Lazy loading**: fetching related data only when used.
+- **Inverse side**: the side marked with mappedBy, which does not hold the key.
+
 ## Two physical layouts
 
 ```java

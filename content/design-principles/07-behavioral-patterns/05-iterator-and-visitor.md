@@ -8,6 +8,22 @@ objectives:
   - Explain the expression problem trade-off visitor makes
 ---
 
+## Explain it like I'm 10
+
+Iterator lets you walk through a collection one item at a time without knowing how it is stored. Visitor lets you add new operations over a fixed set of item types without editing those types.
+
+**Picture it:** iterator: a "next please" queue at a bakery. You do not care whether customers are in a line or a room, you just call the next one. Visitor: a health inspector who visits a bakery, a café and a sweet shop. Each shop just lets the inspector in; the inspector knows what to check at each kind.
+
+**Tiny example:** a paginated iterator fetches page 1, hands out its items one by one, then fetches page 2 quietly. A counting visitor walks a tree of numbers and plus signs and counts every node, numbers and plus signs alike; another visitor over the same tree works out its answer, and a third prints it, all without editing the node classes.
+
+**Words to know:**
+- **Iterator**: an object with `next()` returning each item and a done flag.
+- **Iteration protocol**: JavaScript's built-in rules that make `for...of` work.
+- **Generator**: a function that can pause and resume, making iterators easy.
+- **Visitor**: an object with one method per node type.
+- **Double dispatch**: choosing the method by both the visitor and the node's type.
+- **Node**: one item in a tree.
+
 ## Iterator
 
 Intent: access the elements of an aggregate sequentially without exposing its representation.

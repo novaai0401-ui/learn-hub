@@ -8,6 +8,29 @@ objectives:
   - Map each failure class to the fix and the metric that confirms it
 ---
 
+## Explain it like I'm 10
+
+When a RAG system gives a wrong answer, the mistake happened at one particular step. This lesson gives a checklist that walks from the documents to the answer and stops at the first step that lost the evidence.
+
+Think of a lost birthday card. Was it ever written? Was it posted? Did the post office sort it to the right town? Did it reach the right house? Did someone open it and read it? You check in order, because there is no point blaming the reader if the card never arrived.
+
+The main failure points:
+- The answer is not in the documents at all.
+- It is there, but search did not rank it in the top results.
+- It was found, but dropped before reaching the prompt.
+- It was in the prompt, but the AI did not use it.
+- Wrong format, too vague or too detailed, or incomplete.
+
+Tiny example: the trace shows the right document was retrieved before filtering but not after. The diagnosis is "a permission filter removed the evidence". If the user really may not see it, that is correct behaviour, and the answer should simply be "I can't find that".
+
+Words to know:
+- **Failure point**: a step where RAG commonly goes wrong.
+- **Missing content**: the answer is not in the corpus.
+- **Consolidation**: trimming retrieved results to fit the prompt.
+- **Stale content**: an old version of a document was used.
+- **Diagnostic**: a step-by-step check that names the failing stage.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

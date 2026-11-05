@@ -8,6 +8,22 @@ objectives:
   - Adapt binary search to peaks, 2D matrices, unbounded arrays and circular ceilings
 ---
 
+## Explain it like I'm 10
+
+Cyclic sort is a trick for lists holding numbers 1 to n: put each number at its own seat, and missing or doubled numbers show up. Modified binary search applies halving to unusual shapes, like peaks or grids.
+
+**Picture it:** a classroom with seats numbered 1 to 5 and pupils holding number cards. Each pupil walks to their numbered seat, swapping with whoever is there. A pupil who finds their seat already taken by a twin stays put. At the end, any seat holding the wrong number shows a missing number, and the pupil sitting there is the duplicate.
+
+**Tiny example:** [3, 1, 5, 2, 2]. After placing: seat 4 holds a 2, so 4 is missing and 2 is duplicated. For a peak in [1, 3, 5, 4, 2]: the middle 5 is higher than its right neighbour, so a peak is at or left of it; 5 is the peak.
+
+**Words to know:**
+- **Cyclic sort**: placing each value v at index v minus 1 by swaps.
+- **Missing number**: a value from 1 to n that does not appear.
+- **First missing positive**: the smallest positive number not in the list.
+- **Peak element**: bigger than its neighbours.
+- **Sorted 2D matrix**: a grid sorted along rows and columns.
+- **Circular ceiling**: the smallest item at least the target, wrapping to the start if none.
+
 ## Cyclic sort
 
 **Trigger**: the values lie in a known range such as 1..n (or 0..n), and you must find what is missing or duplicated with O(1) extra space.

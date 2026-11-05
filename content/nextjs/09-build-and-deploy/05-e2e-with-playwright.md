@@ -8,6 +8,21 @@ objectives:
   - Explain why page.route cannot mock Server Component fetches and what to use instead
 ---
 
+## Explain it like I'm 10
+
+End-to-end tests run a real browser against your app and click through it like a user. Playwright is a popular tool for this. With Next.js you test against a production build, and check things like streaming, form actions, caching and redirects. You can also fake responses that the server fetches from other services.
+
+Think of a mystery shopper who walks into the shop, picks items, pays, and reports whether everything worked, rather than testing each till on its own.
+
+Example: a test opens /p/42, checks the product heading "Pen" and the "Loading reviews" placeholder are visible, then waits until the reviews list streams in, instead of sleeping for a fixed 2 seconds. Another test visits /dashboard logged out and expects to land on /login.
+
+**Words to know**
+- **End-to-end (E2E) test**: a test of the whole app through a real browser.
+- **Playwright**: a browser automation and testing tool.
+- **Production build**: the optimised build, which behaves differently from dev.
+- **Auto-waiting / polling**: retrying a check until it passes or times out.
+- **Server-side fetch mocking**: faking requests made by the Next.js server, via test mode.
+
 ## Configuration
 
 ```ts

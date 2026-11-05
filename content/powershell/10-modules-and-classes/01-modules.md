@@ -8,6 +8,23 @@ objectives:
   - Install, pin and publish modules with PowerShellGet / PSResourceGet
 ---
 
+## Explain it like I'm 10
+
+A module is a package of PowerShell functions you can share and load by name. A manifest file describes the module, and PowerShell can find and load modules automatically when you use one of their commands.
+
+Think of a toolbox with a label on the lid. The label (manifest) says the name, version, author and which tools are for public use. When you ask for a hammer, PowerShell knows which toolbox in the cupboard holds it and opens that box for you.
+
+Tiny example: put function Get-Hello { 'hi' } in Hello.psm1, add Export-ModuleMember Get-Hello, save it in a folder named Hello on the module path, and simply typing Get-Hello loads it. Install-Module downloads shared modules from the PowerShell Gallery.
+
+Words to know:
+- **Module**: a package of commands loaded by name.
+- **.psm1**: a script module file.
+- **.psd1 (manifest)**: a file describing a module's version and exports.
+- **Export**: making a function visible outside the module.
+- **PSModulePath**: the list of folders searched for modules.
+- **Autoloading**: loading a module automatically when its command is used.
+- **PowerShell Gallery**: the public online library of modules.
+
 ## Module types
 
 | Type | File | Contents |

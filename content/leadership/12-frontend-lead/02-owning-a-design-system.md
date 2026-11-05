@@ -8,6 +8,22 @@ objectives:
   - Measure adoption without forcing it
 ---
 
+## Explain it like I'm 10
+
+A design system is a shared kit of ready-made buttons, colours, forms and rules that many teams use so their products look and behave the same. Owning one means keeping it useful, stable and actually used.
+
+**Picture it:** a big box of school-approved Lego pieces shared by every class. If one class reshapes a piece without telling anyone, other classes' models break. So changes are announced, old pieces are kept for a while with a "going away soon" label, and anyone can suggest a new piece through a clear process.
+
+**Tiny example:** version numbers like 2.4.1. A bug fix makes it 2.4.2. A new optional button style makes it 2.5.0. Renaming a button's settings breaks users, so it must be 3.0.0.
+
+**Words to know:**
+- **Design system**: shared components, styles and guidelines.
+- **Operating model**: who builds it, such as one central team or many contributors.
+- **Semantic versioning**: MAJOR.MINOR.PATCH, where MAJOR means breaking changes.
+- **Breaking change**: a change that forces users to update their code.
+- **Deprecation**: marking something as going away while it still works.
+- **Adoption**: how widely teams actually use it.
+
 ## Operating models
 
 | Model | How it works | Fails when |

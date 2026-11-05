@@ -8,6 +8,23 @@ objectives:
   - Validate a token correctly
 ---
 
+## Explain it like I'm 10
+
+Zero trust means never trusting a request just because it comes from inside your network. Every service proves who it is, every call carries proof of who the user is, and every service checks permissions.
+
+Think of a school where being inside the building is not enough to enter any room. Each teacher has a staff badge (workload identity), each pupil carries a pass saying what they may do today (a token), and every door has a reader that checks both.
+
+Tiny example: Orders calls Payments over mTLS, so Payments knows the caller is the Orders workload. The call also carries the user's JWT. Payments checks the signature, issuer, audience and expiry, then checks that this user may pay for this order. A gateway checks coarse rules, and the service checks fine-grained ones.
+
+Words to know:
+- **Zero trust**: verify every request, regardless of network location.
+- **Workload identity**: a cryptographic identity for a service, such as SPIFFE.
+- **mTLS**: both sides authenticate with certificates.
+- **OAuth token flow**: how a user's or service's access token is obtained and passed.
+- **Token exchange**: swapping one token for another with a narrower audience.
+- **JWT validation**: checking a token's signature, issuer, audience and expiry.
+- **Authorisation layers**: checks at the edge, the service and the data.
+
 ## Zero trust
 
 Never trust by network location (NIST SP 800-207): authenticate and authorise each request, least privilege, assume breach.

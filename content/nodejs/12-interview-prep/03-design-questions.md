@@ -8,6 +8,22 @@ objectives:
   - Do back-of-envelope capacity maths for a Node fleet
 ---
 
+## Explain it like I'm 10
+
+Senior Node interviews often ask you to design a system. This lesson gives a structure for answering and three worked designs: a BFF for a shop made of many front-end pieces, a pipeline that processes huge uploaded CSV files, and a real-time notification service for many users at once, with the maths to size each one.
+
+Think of planning a school sports day. How many children, which events, how many helpers, what happens if it rains, and how results get to parents quickly.
+
+Example: a 2 GB CSV goes from the browser straight to object storage, then a worker streams it in chunks rather than loading it into memory, parses it row by row, and writes to the database in batches of 1,000. For 200,000 live users, if each connection uses 40 KB and a pod can spend 1 GB on them, one pod holds about 26,000 connections; with 30 percent spare room you need 10 pods.
+
+**Words to know**
+- **System design**: planning how components fit together.
+- **Capacity maths**: estimating resources from expected load.
+- **Streaming processing**: handling data piece by piece.
+- **Batching**: grouping writes to reduce overhead.
+- **WebSocket / SSE**: long-lived connections for pushing updates.
+- **Pub/sub**: a messaging system to fan out events to many servers.
+
 ## A structure that works
 
 1. **Clarify** functional requirements and the numbers (users, RPS peak, payload sizes, latency SLO, data growth).

@@ -8,6 +8,26 @@ objectives:
   - Contrast classic blocking I/O with NIO channels, buffers and selectors
 ---
 
+## Explain it like I'm 10
+
+I/O means input and output: reading and writing files, network data and other streams of information. Java has the classic way (java.io), a modern file helper (Files and Path), and NIO, which lets one thread look after many connections.
+
+Classic I/O is water pipes screwed together. Start with a pipe of raw bytes, add a piece that turns bytes into letters, a bucket so you do not turn the tap for every drop (buffering), maybe a squeezer (compression). Each layer wraps the one before. Turning bytes into letters needs an agreed code, like UTF-8, so always name it.
+
+NIO is a receptionist watching a wall of phone lights: instead of one person stuck waiting on each phone, one person answers whichever lines ring.
+
+A buffer is a tray with a marker: fill it, then "flip" it so the marker returns to the start, and read back what you put in.
+
+Example: "naïve café" has fewer letters than UTF-8 bytes, because some letters take two bytes.
+
+Words to know:
+- **Stream (I/O)**: a flow of bytes or characters.
+- **Reader / Writer**: character streams.
+- **Charset**: the code mapping characters to bytes, such as UTF-8.
+- **Buffering**: fewer, bigger reads and writes.
+- **Decorator**: an object wrapping another to add a feature.
+- **Channel / Buffer / Selector**: NIO's connection, data tray and many-connection watcher.
+
 ## java.io: streams and decorators
 
 | | Bytes | Characters |

@@ -9,6 +9,21 @@ objectives:
   - List the other React 19 changes asked about in interviews
 ---
 
+## Explain it like I'm 10
+
+React 19 adds tools for the common job of "send something to the server and show what happens". An Action is an async function run inside a transition, with pending and error states handled for you. useActionState tracks an action's result. useOptimistic shows the expected result straight away and rolls back if it fails. use reads a promise or a context value.
+
+Think of liking a friend's photo. The heart turns red instantly (optimistic), the app tells the server in the background, and if the server says no, the heart goes back to grey.
+
+Example: a comment form with action={submitComment}. While it sends, the button shows "Posting..."; if it fails, an error message appears, with no manual loading flags.
+
+**Words to know**
+- **Action**: an async function used as a transition, often a form's action.
+- **useActionState**: hook that holds an action's latest result and pending flag.
+- **useOptimistic**: shows a temporary optimistic state during an action.
+- **Rollback**: returning to the real state when the action ends or fails.
+- **use**: reads a promise (suspending until ready) or a context.
+
 ## Actions
 
 React 19 calls a function used in a transition an **Action**. `startTransition` accepts async functions; React tracks pending state across the `await`s, and errors propagate to the nearest error boundary.

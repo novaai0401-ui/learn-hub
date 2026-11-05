@@ -8,6 +8,22 @@ objectives:
   - Compute canary pod counts and approximate traffic share
 ---
 
+## Explain it like I'm 10
+
+This lesson deploys a Java Spring Boot service to OpenShift with Harness using a canary: a few new pods first, checked automatically, then the rest. The service itself must be ready for this, with health checks and clean shutdown.
+
+Think of testing a new bus driver. First they drive one bus on the route while the experienced drivers drive the other nine. If passengers on that one bus are happy, more new-style buses join. The driver must also know how to finish the route and drop everyone off before parking (graceful shutdown).
+
+Tiny example: 10 pods running v1. Canary step 1 adds pods equal to 20 percent: 2 v2 pods. Without traffic splitting, traffic goes roughly by pod count, so v2 gets about 2 in 12, around 17 percent, not exactly 20. Verification passes, the rest roll out, and canary pods are cleaned up.
+
+Words to know:
+- **Canary deployment**: a small batch of the new version first.
+- **Readiness / liveness probe**: ready for traffic / still healthy.
+- **Graceful shutdown**: finishing requests before stopping.
+- **Canary delete**: removing the temporary canary pods.
+- **Traffic share**: the fraction of requests reaching each version.
+- **Route**: OpenShift's object exposing the service.
+
 ## Make the service deployable
 
 Spring Boot (2.3+) gives you what a progressive rollout needs:
@@ -119,7 +135,7 @@ OpenShift notes: the restricted SCC assigns a random UID, so images must not nee
                 type: Canary
                 monitoredService: { type: Default, spec: {} }
                 spec: { sensitivity: High, duration: 15m, deploymentTag: <+serviceConfig.artifacts.primary.tag> }
-                          - step: { type: K8sCanaryDelete, name: canary delete, identifier: canary_delete, spec: {}, timeout: 10m }
+          - step: { type: K8sCanaryDelete, name: canary delete, identifier: canary_delete, spec: {}, timeout: 10m }
           - step: { type: K8sRollingDeploy, name: full rollout, identifier: rolling, spec: { skipDryRun: false }, timeout: 15m }
         rollbackSteps:
           - step: { type: K8sCanaryDelete, name: canary delete, identifier: rb_canary_delete, spec: {}, timeout: 10m }

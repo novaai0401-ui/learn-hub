@@ -8,6 +8,25 @@ objectives:
   - Implement producer-consumer with a bounded BlockingQueue
 ---
 
+## Explain it like I'm 10
+
+Two ideas here. CompletableFuture lets you plan "when this job finishes, do that next" without standing around waiting. Producer-consumer is a pattern where some threads make work items and others use them, passing them through a shared queue.
+
+CompletableFuture is like ordering pizza and leaving instructions: "when it arrives, cut it, then put half in the fridge". You can also say "when the pizza and the drinks have both arrived, set the table", or "if the shop is closed, make sandwiches instead".
+
+Producer-consumer is a bakery belt with room for 5 trays. Bakers put trays on; packers take them off. Belt full: bakers wait. Belt empty: packers wait. That waiting stops anyone being buried in trays. To say "done for the day", bakers put one special "STOP" tray on the belt per packer: a poison pill.
+
+Example: a price of 100 and a tax rate of 0.2 arrive separately and are combined into 120.
+
+Words to know:
+- **Asynchronous**: started now, finished later, without blocking you.
+- **CompletableFuture**: a future you can attach next steps to.
+- **thenApply / thenCompose / thenCombine**: change the result / chain another async step / join two results.
+- **exceptionally**: a fallback if a step failed.
+- **BlockingQueue**: put waits when full, take waits when empty.
+- **Back-pressure**: slowing producers so the system is not flooded.
+- **Poison pill**: a special item telling a consumer to stop.
+
 ## CompletableFuture
 
 `Future.get()` blocks; `CompletableFuture` lets you describe *what happens next*.

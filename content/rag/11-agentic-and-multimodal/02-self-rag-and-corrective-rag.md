@@ -8,6 +8,25 @@ objectives:
   - Measure correctness and abstention against plain RAG, and express it in LangGraph
 ---
 
+## Explain it like I'm 10
+
+These are RAG systems that check their own work. After searching, they grade whether the found pages are actually useful. If not, they try again, look somewhere else, or say "I don't know". After answering, they check that the answer is supported.
+
+Think of a student with library books. Before writing, they ask of each book "does this help?": yes, use it; no, search the internet instead; unsure, use both. After writing, they check every sentence against the books.
+
+Tiny example: someone asks "Does Nimbus offer a student discount?". The help pages grade as not relevant, so it tries a backup "web" source, which answers. For "What is the office Wi-Fi password?" nothing helps, so it says "I don't know". Plain RAG answers both from whatever it found.
+
+Where the picture stops working: the grader can be wrong too. In the lesson it wrongly lets one Wi-Fi page through, and it is the answer step that refuses. That is why several checks are layered instead of trusting just one.
+
+Words to know:
+- **Self-RAG**: a model that decides when to search and critiques its own passages and answers.
+- **Reflection tokens**: special signals Self-RAG uses, such as "is this relevant?" or "is this supported?".
+- **Corrective RAG (CRAG)**: grades retrieval as correct, incorrect or ambiguous and acts on it.
+- **Grader**: a check that scores whether a passage is relevant.
+- **Fallback source**: a backup place to search, like the web.
+- **Precision / recall of a grader**: how often its "relevant" is right / how many truly relevant passages it accepts.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

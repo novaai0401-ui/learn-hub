@@ -8,6 +8,22 @@ objectives:
   - Describe what the admin and developer views of the web console offer
 ---
 
+## Explain it like I'm 10
+
+There are several ways to install a set of related objects with one command. OpenShift Templates are an older OpenShift-only way using fill-in-the-blanks parameters. Helm charts are the widely used Kubernetes package format. The web console lets you browse and install both.
+
+Think of party invitations. A Template is a printed invitation with blanks: "Dear ___, come at ___". You fill in the blanks and print. A Helm chart is a party kit from a shop, with versions, instructions and options. The console is the shop window where you choose.
+
+Tiny example: "oc process -f template.yaml -p NAME=shop | oc apply -f -" fills NAME into every object and creates them. With Helm: "helm install shop ./chart --set replicas=3".
+
+Words to know:
+- **Template**: an OpenShift object with parameters that expands into other objects.
+- **Parameter**: a blank to fill in, such as NAME.
+- **oc process**: fills in a template's parameters.
+- **Helm chart**: a versioned package of Kubernetes manifests.
+- **Kustomize**: a tool that patches YAML without templates.
+- **Console perspectives**: the Administrator and Developer views of the web console.
+
 ## OpenShift Templates
 
 A **Template** (`template.openshift.io/v1`) is a list of objects with `${PARAM}` placeholders. It has no logic: no

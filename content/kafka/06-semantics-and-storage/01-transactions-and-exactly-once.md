@@ -8,6 +8,24 @@ objectives:
   - State precisely what exactly-once covers and what it does not
 ---
 
+## Explain it like I'm 10
+
+Exactly-once means each input record affects the output exactly one time, even if things crash and retry. Kafka gets there with transactions: a group of writes, plus the consumer's progress, either all become visible together or none do.
+
+Think of trading cards with a friend. You hand over your card and they hand over theirs at the same moment, with a referee watching. If either one drops out halfway, the referee cancels the whole trade so nobody ends up with both cards or neither.
+
+Tiny example: an app reads "order 9" from topic A, writes "invoice 9" to topic B, and commits its offset, all in one transaction. If it crashes before committing, the invoice is marked aborted, and read_committed consumers never see it. On restart it does the work again cleanly.
+
+Where the picture stops working: the guarantee covers Kafka-to-Kafka work only; sending an email or writing to another database inside the loop is not undone.
+
+Words to know:
+- **Transaction**: writes that commit or abort together.
+- **transactional.id**: a stable name for a transactional producer.
+- **Transaction coordinator**: the broker component that tracks a transaction.
+- **Control marker**: a special record marking commit or abort.
+- **read_committed**: consumers only see committed transactional records.
+- **Read-process-write**: consume, transform, produce in a loop.
+
 ## The problem
 
 A read-process-write app consumes from `in`, writes to `out`, and commits its input offsets. If it crashes between writing output and committing offsets, the restart re-processes and writes output again. Idempotence does not help: that is a new producer session and an app-level resend.

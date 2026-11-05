@@ -8,6 +8,22 @@ objectives:
   - Use generateStaticParams and dynamicParams to control prerendering
 ---
 
+## Explain it like I'm 10
+
+Some pages share a design but show different data, like each blog post. A dynamic segment is a folder whose name is a placeholder in square brackets, which matches any value in that part of the address. There are versions that match one part, many parts, or optionally none. You can also list values ahead of time so those pages are prebuilt.
+
+Think of a fill-in-the-blank sign: "Welcome to room ___". One sign works for every room.
+
+Example: app/blog/[slug]/page.tsx matches /blog/hello and /blog/tips, with slug set to "hello" or "tips". generateStaticParams returning hello and tips prebuilds both at build time.
+
+**Words to know**
+- **Dynamic segment ([slug])**: matches one URL part.
+- **Catch-all ([...slug])**: matches one or more parts.
+- **Optional catch-all ([[...slug]])**: matches zero or more parts.
+- **Match priority**: fixed names beat dynamic ones, which beat catch-alls.
+- **params**: the matched values passed to the page (a promise in recent versions).
+- **generateStaticParams**: lists values to prerender.
+
 ## The three dynamic forms
 
 | Folder | Matches | `params` |

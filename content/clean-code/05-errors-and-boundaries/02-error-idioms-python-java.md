@@ -8,6 +8,22 @@ objectives:
   - Explain the checked exception debate
 ---
 
+## Explain it like I'm 10
+
+Different languages have their own habits for dealing with errors. Python likes to just try the thing and catch the problem; Java has special rules about which errors a method must declare, and a neat way to always close files. Knowing these habits stops errors from silently disappearing.
+
+Think of two ways to cross a room in the dark. One is "look before you leap": check every step with a torch. The other is "easier to ask forgiveness": walk and catch yourself if you trip. Python usually prefers the second.
+
+Tiny example: in Python, `open("notes.txt")` inside `try` and catch `FileNotFoundError`, rather than first checking the file exists, because it could vanish between the check and the open.
+
+Words to know:
+- **EAFP**: "easier to ask forgiveness than permission", try first and handle failure.
+- **LBYL**: "look before you leap", check first.
+- **`raise ... from e`**: Python's way to keep the original error as the cause.
+- **Checked exception**: a Java error the method must declare or handle.
+- **try-with-resources**: Java code that closes a resource automatically, keeping any close error as a "suppressed" one.
+- **`__exit__`**: the Python method that runs when a `with` block ends; returning True hides the error.
+
 ## Python
 
 Python favours **EAFP** (easier to ask forgiveness than permission) over **LBYL** (look before you leap). LBYL can also race: the file may vanish

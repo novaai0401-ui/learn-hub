@@ -8,6 +8,22 @@ objectives:
   - Choose between Pub/Sub, a list queue and a stream
 ---
 
+## Explain it like I'm 10
+
+Pub/Sub lets one program shout a message on a channel, and every program listening on that channel hears it right away. If nobody is listening, the message is simply gone.
+
+Think of the school loudspeaker. The office announces "Lunch is ready!" Every classroom with its speaker on hears it. A class that was outside on a trip misses it, and there is no recording to play back later.
+
+Tiny example: two apps SUBSCRIBE to "news". One app runs PUBLISH news "hello", which returns 2, the number of listeners. A third app that subscribes a second later never sees "hello". PSUBSCRIBE news.* listens to news.sport and news.weather.
+
+**Words to know**
+- **Pub/Sub**: publish/subscribe messaging.
+- **Channel**: a named topic that messages are sent to.
+- **PUBLISH / SUBSCRIBE**: send a message, or listen to a channel.
+- **PSUBSCRIBE**: listen to channels matching a pattern.
+- **At-most-once delivery**: a message is delivered once or not at all, never repeated.
+- **Durability**: messages are kept until consumed; Pub/Sub has none, so lists or streams are used when that matters.
+
 ## The commands
 
 Pub/Sub is not implemented in the emulator, so this section is static.

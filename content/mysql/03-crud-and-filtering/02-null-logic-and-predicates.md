@@ -8,6 +8,23 @@ objectives:
   - Write LIKE, IN and BETWEEN correctly and avoid the AND/OR precedence trap
 ---
 
+## Explain it like I'm 10
+
+NULL means "unknown" in SQL, not zero or empty. Comparing anything with unknown gives unknown, so a normal equals check never matches NULL. You need special checks and functions for it. The lesson also covers pattern matching, lists, ranges, and the order in which AND and OR are applied.
+
+Think of asking "is the mystery box heavier than 5 kg?" when nobody has weighed it. The honest answer is "don't know", not yes or no.
+
+Example: WHERE phone = NULL returns nothing. WHERE phone IS NULL finds pupils with no phone. COALESCE(phone, 'none') shows "none" instead. a OR b AND c means a OR (b AND c).
+
+**Words to know**
+- **NULL**: a marker for missing or unknown.
+- **Three-valued logic**: true, false and unknown.
+- **IS NULL / IS NOT NULL**: tests for missing values.
+- **COALESCE / IFNULL**: return the first non-null value.
+- **<=>**: MySQL's null-safe equality.
+- **LIKE / IN / BETWEEN**: pattern match / list match / inclusive range.
+- **Operator precedence**: AND is applied before OR.
+
 ## NULL is "unknown", not a value
 
 Any comparison with `NULL` yields `NULL` (unknown), and `WHERE` keeps only rows whose

@@ -8,6 +8,23 @@ objectives:
   - Write one contract test that runs against several implementations
 ---
 
+## Explain it like I'm 10
+
+Integration tests check your code against real things like a real database. Testcontainers starts a throwaway real database inside Docker just for the tests, so you test against what you actually use in production.
+
+Think of practising swimming. A paddling pool (an in-memory database like H2) is easy, but it is not the sea. Testcontainers gives you a real bit of sea that appears for your lesson and disappears after.
+
+Tiny example: a test starts a PostgreSQL container, Spring connects to it automatically with @ServiceConnection, and a repository test saves and finds a user. A Postgres-only feature like ON CONFLICT works, which H2 might not. The same contract test can run against a fake and the real database to prove both behave the same.
+
+**Words to know**
+- **Integration test**: a test that uses real collaborating parts.
+- **H2**: an in-memory database often used for tests, but not identical to production databases.
+- **Testcontainers**: a library that starts Docker containers for tests.
+- **Container**: an isolated, throwaway running program.
+- **@ServiceConnection**: wires Spring to a container's address automatically.
+- **@DynamicPropertySource**: sets settings, like the database URL, at test runtime.
+- **Contract test**: a shared set of checks every implementation must pass.
+
 ## Why not just H2?
 
 H2 in "PostgreSQL mode" still differs: JSONB, `ON CONFLICT`, window functions, sequences, locking, collations, case sensitivity,

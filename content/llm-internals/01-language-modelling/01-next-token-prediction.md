@@ -8,6 +8,24 @@ objectives:
   - Explain autoregressive generation and teacher forcing
 ---
 
+## Explain it like I'm 10
+
+A language model is a guessing machine for words. Show it the start of a sentence and it says how likely each next word is. Add a likely one and ask again: that is how a chatbot writes an answer, one piece at a time.
+
+Think of friends taking turns adding one word to a story. A good player must understand the story to pick a fitting word. Mastering "what comes next?" quietly teaches grammar, facts and how people talk.
+
+Tiny example: after "the cat", the model might say "sat" 50 percent, "ran" 30 percent, "is" 20 percent. If the real word was "sat", we score the model by the chance it gave "sat". More chance means a smaller penalty.
+
+Words to know:
+- **Token**: one small piece of text the model reads, like a word or part of a word.
+- **Probability**: a number from 0 to 1 saying how likely something is.
+- **Logits**: raw scores for each possible next token before they become probabilities.
+- **Softmax**: the step that turns raw scores into probabilities that add up to 1.
+- **Loss (cross-entropy)**: the penalty for giving the true next token low probability; training makes it small.
+- **Perplexity**: roughly how many tokens the model is torn between at each step; lower is better.
+- **Teacher forcing**: in training, the model sees the real earlier text, not its own guesses.
+- **Autoregressive**: generating by feeding each new token back in to predict the next one.
+
 ## What a language model is
 
 A language model (LM) is a probability distribution over sequences of tokens. Every modern LLM (GPT, Llama,

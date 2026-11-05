@@ -8,6 +8,23 @@ objectives:
   - Practise a systematic triage order
 ---
 
+## Explain it like I'm 10
+
+Interviewers often describe a broken app and ask, "What would you check?" This lesson gives a calm way to answer and walks through common cases.
+
+Think of a doctor. They do not guess; they ask about symptoms, check the most likely causes first, run a test, and only then treat. "The transaction did not roll back" is a symptom. Likely causes are a self-call that skipped the proxy, a checked exception, or a private method.
+
+Tiny example: "Our saves are slow and then time out." Check the pool: 10 connections, all busy, threads waiting. Likely cause: a slow external call made inside a transaction, holding connections. Another: a page of 50 orders runs 51 queries (N+1).
+
+**Words to know**
+- **Symptom**: what you observe going wrong.
+- **Root cause**: the real reason behind it.
+- **Triage**: deciding what to check first.
+- **Stale cache**: a cache returning old data.
+- **403**: the server knows who you are but forbids the action, often a missing role or CSRF token.
+- **Pool exhaustion**: every connection is in use, so new requests wait and time out.
+- **N+1**: one query for a list, then one more query per item.
+
 ## How to answer a scenario question
 
 1. **Restate the symptom** and ask one clarifying question (always? under load? one pod?).

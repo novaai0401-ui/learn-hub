@@ -8,6 +8,20 @@ objectives:
   - Predict graph behaviour from code
 ---
 
+## Explain it like I'm 10
+
+This is a drill: quick questions to answer in one breath, then one topic with many harder follow-up questions, like a strict interviewer would ask, then puzzles where you predict what code will print.
+
+Think of sports practice. First quick passing drills, then a coach who keeps saying "and what if the defender does this?", then a game where you guess the next play before it happens.
+
+Example: "Does the initial input go through reducers?" Answer: yes. Follow-up: "So if the input has `count: 1` and an add reducer starts at 0, what is count?" Answer: 1.
+
+Words to know:
+- **Rapid fire**: short questions answered fast.
+- **Grill me**: one topic, follow-ups that dig deeper each time.
+- **Predict the output**: say what a program will produce before running it.
+- **Reducer, checkpoint, interrupt**: terms from earlier lessons, now tested quickly.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

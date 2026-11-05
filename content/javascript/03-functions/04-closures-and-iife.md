@@ -8,6 +8,23 @@ objectives:
   - Explain the IIFE and what replaced it
 ---
 
+## Explain it like I'm 10
+
+A closure is a function that remembers the variables that were around it when it was made, even after the outer code has finished. That lets you keep private data that nobody else can touch, and build little factories that each have their own memory.
+
+Picture a backpack. When a function is created, it packs the nearby variables into its backpack and carries them wherever it goes. Later it can open the backpack and use or change them.
+
+Example: makeCounter() creates count = 0 and returns a function that adds 1. Call it three times and you get 1, 2, 3. Make a second counter and it starts at 0 again, with its own backpack.
+
+Where the picture stops working: the backpack holds the live variables, not a photo of them, so it sees later changes; a "stale closure" is one holding an old variable you no longer update.
+
+**Words to know**
+- **Closure**: a function plus the variables it remembers from where it was created.
+- **Factory**: a function that builds and returns new objects or functions.
+- **Module pattern**: using a closure to hide private parts and expose a public object.
+- **IIFE**: a function that is defined and run immediately, used for privacy before modules existed.
+- **Stale closure**: a function still reading an out-of-date value it captured earlier.
+
 ## Closures as a design tool
 
 A closure is the only privacy mechanism JavaScript had before `#private` fields, and it still underpins hooks, memoization, event handlers and module scoping.

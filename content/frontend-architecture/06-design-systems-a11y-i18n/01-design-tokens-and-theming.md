@@ -8,6 +8,23 @@ objectives:
   - Implement theming with custom properties, prefers-color-scheme and data attributes
 ---
 
+## Explain it like I'm 10
+
+Design tokens are named values for colours, spacing, fonts and so on. Instead of typing a colour code everywhere, you use a name like "button background", and themes swap what the names point to.
+
+**Picture it:** a paint box where each pot is labelled by job, not colour: "sky", "grass", "warning". In a night-time picture, you refill the "sky" pot with dark blue. Every drawing that used "sky" changes at once, without redrawing anything.
+
+**Tiny example:** a primitive token `blue.600` is `#1d4ed8`. A semantic token `color.action.primary` points to `blue.600`. A component token `button.primary.bg` points to `color.action.primary`. For dark mode, `color.action.primary` points to `blue.300` instead, and the button follows. These are output as CSS variables, so switching a theme just changes variables at runtime.
+
+**Words to know:**
+- **Design token**: a named design value.
+- **Primitive token**: a raw value, like a specific blue.
+- **Semantic token**: a value by purpose, like "danger text".
+- **Component token**: a value for one component.
+- **Alias**: a token that points to another token.
+- **DTCG format**: the W3C community group's standard token file format.
+- **CSS custom property**: a CSS variable like `--color-action-primary`.
+
 ## Tokens
 
 Design tokens are named design decisions (colour, spacing, type, radius, motion, elevation) stored as data and compiled into platform outputs (CSS variables, JS objects, iOS/Android resources).

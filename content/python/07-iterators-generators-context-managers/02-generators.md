@@ -8,6 +8,24 @@ objectives:
   - Use yield from and understand send()
 ---
 
+## Explain it like I'm 10
+
+A generator is a function that hands out values one at a time instead of all at once. Each time you ask, it runs until it says "here is one" (yield), then pauses, remembering exactly where it was. This saves memory and even allows endless streams.
+
+Think of a bedtime storyteller who tells one chapter, then puts a bookmark in and stops until tomorrow. They never write the whole book first. A pipeline of generators is an assembly line where each worker takes one item from the worker before, does a job, and passes it on.
+
+Tiny example: a generator counting to 2 prints "start" only when first asked, gives 0, then 1, then prints "end". An endless natural-number generator can feed an even filter and a squarer; take the first 5 and get 4, 16, 36, 64, 100. Nothing more is ever worked out.
+
+Words to know:
+- **Generator function**: a function using yield.
+- **yield**: hands out a value and pauses.
+- **Generator expression**: a lazy loop in round brackets.
+- **Lazy pipeline**: chained steps, one item at a time.
+- **islice**: takes a slice of any iterator, even an endless one.
+- **yield from**: passes along another generator's values.
+- **send()**: hands a value back into a paused generator.
+- **Coroutine**: a pausable function, the idea behind async.
+
 ## yield turns a function into a generator
 
 Calling a generator function runs **nothing**; it returns a generator object. Each `next()` runs

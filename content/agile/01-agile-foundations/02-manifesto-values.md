@@ -8,6 +8,21 @@ objectives:
   - Spot common misreadings
 ---
 
+## Explain it like I'm 10
+
+In 2001, a group of software people wrote the Agile Manifesto: four short statements about what matters most when building software. Each says "we value the thing on the left more than the thing on the right", not that the right side is worthless.
+
+Think of a school project. Talking with your teammates matters more than filling in the perfect form, though the form still has a use.
+
+Tiny example: the four values are individuals and interactions over processes and tools; working software over comprehensive documentation; customer collaboration over contract negotiation; responding to change over following a plan.
+
+Words to know:
+- **Manifesto**: a short public statement of beliefs.
+- **"Over"**: means "more than", not "instead of".
+- **Working software**: something real that users can use.
+- **Customer collaboration**: working alongside the customer instead of only arguing terms.
+- **Trade-off**: choosing which side to lean toward in a real situation.
+
 ## Context
 
 In February 2001, seventeen practitioners met at Snowbird, Utah. They came from Scrum, XP, DSDM, Crystal, Adaptive Software Development and others, and agreed on what those methods shared. Agile is therefore a **mindset**, a set of values and principles, not a process. Scrum and Kanban are ways of acting on it.

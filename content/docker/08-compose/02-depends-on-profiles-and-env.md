@@ -8,6 +8,23 @@ objectives:
   - Explain interpolation (.env) vs container environment (env_file, environment) and their precedence
 ---
 
+## Explain it like I'm 10
+
+Compose can start services in order and even wait until one is truly ready. Profiles let you turn optional services on or off. And there are two different ways settings reach containers, which people often mix up.
+
+Think of a play. The actor should not walk on until the stage lights are actually on, not just plugged in (waiting for healthy). Some scenes only happen in the long version (profiles). Then there is the script's blanks, filled in before printing (.env interpolation), versus notes handed to an actor backstage (environment).
+
+Tiny example: api has depends_on db with condition service_healthy, so it waits for Postgres's healthcheck. A migrate service runs once and exits, and api waits for service_completed_successfully. A mailpit service with profile tools only starts with --profile tools. ${TAG} in the file is filled from .env; env_file passes variables into the container.
+
+**Words to know**
+- **depends_on**: start order between services.
+- **service_healthy**: wait until a dependency's healthcheck passes.
+- **service_completed_successfully**: wait until a one-shot service exits with 0.
+- **Profile**: a label to include optional services.
+- **Interpolation**: replacing ${VAR} in the compose file itself.
+- **.env file**: values used for interpolation.
+- **environment / env_file**: variables passed into the container.
+
 ## depends_on: order vs readiness
 
 Short form `depends_on: [db]` only waits for the db **container to start**, not for Postgres to accept connections.

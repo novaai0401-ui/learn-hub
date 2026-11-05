@@ -9,6 +9,24 @@ objectives:
   - Define an image and font strategy for a large site
 ---
 
+## Explain it like I'm 10
+
+The critical path is everything the browser must fetch and process before it can show the first view. Resource hints let you tell the browser early what it will need. Images and fonts often decide how fast a page feels.
+
+**Picture it:** cooking breakfast. You cannot serve until the toast and eggs are ready. Telling the kitchen "start the toaster now" before you have even sat down is a resource hint. Bringing a huge platter when the guest asked for one egg is like sending a giant image to a small phone.
+
+**Tiny example:** inlining the small bit of CSS needed for the top of the page, and loading the rest later, lets it paint sooner. A hero image offers 400, 800, 1200 and 2000 pixel versions in `srcset`, and `sizes` says it fills a phone's width. A 375 px phone picks 400; a sharp 3x phone needs about 1125, so it picks 1200.
+
+**Words to know:**
+- **Critical path**: resources needed for the first render.
+- **Render-blocking**: a resource that stops the page drawing until loaded.
+- **Critical CSS**: the minimum styles for the first view.
+- **preconnect / dns-prefetch**: open a connection / look up an address early.
+- **preload / modulepreload / prefetch**: fetch now / fetch a module now / fetch later.
+- **fetchpriority**: a hint to raise or lower a fetch's priority.
+- **Early Hints (103)**: the server sending hints before the full response.
+- **srcset / sizes**: image candidates / display width.
+
 ## The critical path
 
 The critical path is the minimum chain of requests and work before the first meaningful render. Render-blocking by default: **CSS in `<head>`** and **classic scripts without `defer`/`async`**. Basics (from the JavaScript track): `defer` app scripts, inline small critical CSS, load the rest asynchronously, avoid `@import` chains in CSS, and server-render the LCP content.

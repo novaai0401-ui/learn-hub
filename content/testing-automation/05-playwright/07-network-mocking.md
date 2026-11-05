@@ -8,6 +8,22 @@ objectives:
   - Use API requests for setup and the clock API for time
 ---
 
+## Explain it like I'm 10
+
+Playwright can intercept network requests from the page and reply with fake data, replay saved recordings, or call APIs directly without a browser page. It can also control the clock. That makes tests faster and lets you test rare cases.
+
+It is like a puppet show where you control the phone that rings on stage. You decide who calls and what they say, so you can rehearse the scene where the caller has bad news.
+
+Tiny example: page.route catches "/api/prices" and returns an error 500, so you can check the page shows "Try again later". A HAR file replays real recorded responses. Setting the clock to 31 December checks the new-year banner.
+
+Words to know:
+- page.route: Playwright's way to intercept page requests.
+- Mock response: a fake reply.
+- HAR file: a recording of network traffic.
+- Request fixture: a Playwright helper to call APIs directly.
+- API testing: testing a server's endpoints without a UI.
+- Clock control: setting or moving the page's time in tests.
+
 ## page.route
 
 ```ts

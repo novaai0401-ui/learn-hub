@@ -8,6 +8,25 @@ objectives:
   - Explain why feature scaling speeds up gradient descent
 ---
 
+## Explain it like I'm 10
+
+Two practical traps sit between your data and an honest model.
+
+**Leakage** is when the model is accidentally shown the answer. A teacher writes exam answers faintly on the homework; students score 100%, then fail the real exam. In data, this happens when a column only exists after the event you predict (like "reason for cancelling" when predicting who cancels), or when you prepare data using the test rows too. Offline scores look wonderful, then collapse in real use.
+
+**Normalization** puts features on similar scales. Describe people by height in metres (about 1.5) and salary in coins (about 50,000), and distance-based methods think only salary matters, while gradient descent zig-zags down a long, thin valley. Rescaling each feature to "steps from average" makes the valley round.
+
+Tiny example: training values 10, 20, 30, 40 have average 25 and spread about 11.2. A new 50 becomes (50 - 25) / 11.2, about 2.24, always using the training average and spread.
+
+Words to know:
+
+- **Leakage**: training information unavailable at prediction time.
+- **Target leakage**: a feature secretly containing the answer.
+- **Standardization**: subtract the mean, divide by the standard deviation.
+- **Min-max scaling**: squeeze values into 0 to 1.
+- **Pipeline**: preprocessing bundled with the model, refit correctly each time.
+- **Condition number**: how stretched the loss valley is.
+
 ## Leakage
 
 **Leakage** is information in training that will not be available at prediction time. Symptoms:

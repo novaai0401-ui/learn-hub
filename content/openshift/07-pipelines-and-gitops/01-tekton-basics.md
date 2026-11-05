@@ -9,6 +9,24 @@ objectives:
   - Use resolvers (bundles, git, hub, cluster) instead of ClusterTasks
 ---
 
+## Explain it like I'm 10
+
+OpenShift Pipelines is built on Tekton, a system for running build and test steps inside the cluster. You describe small jobs as Tasks, chain them into Pipelines, and each run happens in real pods.
+
+Think of a cooking class recipe book. A Step is one instruction ("chop onions"). A Task is a whole recipe made of steps, cooked at one counter (one pod). A Pipeline is a menu of several recipes. When you actually cook, you make a TaskRun or PipelineRun, like writing "cooked on Tuesday" on a copy of the recipe.
+
+Tiny example: a Task "npm-test" has two steps: install and test. Each step becomes a container inside one pod, running in order and sharing a folder. A param "script" defaults to "test", so the second step runs "npm run test". A result "coverage" reports 84, and later Tasks can read it.
+
+Words to know:
+- **Tekton**: an open-source CI/CD system running on Kubernetes.
+- **Step**: one container in a Task.
+- **Task / TaskRun**: a reusable set of steps / one execution of it.
+- **Pipeline / PipelineRun**: an ordered set of Tasks / one execution of it.
+- **Param**: an input value.
+- **Result**: a small output value from a Task.
+- **Workspace**: shared storage between steps or Tasks.
+- **Resolver**: fetches Tasks or Pipelines from Git, bundles or a hub.
+
 ## What OpenShift Pipelines is
 
 **Red Hat OpenShift Pipelines** is the supported distribution of **Tekton** (Pipelines, Triggers, Chains, Results,

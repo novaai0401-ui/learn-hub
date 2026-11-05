@@ -8,6 +8,22 @@ objectives:
   - Answer "will AI replace testers?" honestly
 ---
 
+## Explain it like I'm 10
+
+AI is changing what testers do. Some changes are proven, some are just starting, and some are guesses about the future. This lesson sorts which is which, and lists the skills that stay valuable whatever happens.
+
+It is like weather forecasts. "It is raining now" is established. "It will probably rain this afternoon" is emerging. "Next year will be the wettest ever" is speculative. A good tester labels each claim honestly.
+
+Tiny example: "AI can draft unit tests that need review" is established. "AI agents run whole test suites unsupervised" is emerging. "Testers will no longer be needed" is speculative. Skills like deciding what to test, judging risk and designing oracles stay valuable either way.
+
+Words to know:
+- Established practice: widely used, with good evidence.
+- Emerging practice: being tried, with early evidence.
+- Speculative: predicted but not yet shown.
+- Test strategy: the plan for what to test and how.
+- Risk: how likely and how bad a failure would be.
+- Oracle design: deciding how to tell whether a result is right.
+
 ## What is known and what is not
 
 | Status | Practice |

@@ -8,6 +8,24 @@ objectives:
   - Compute edit distance and explain its three transitions
 ---
 
+## Explain it like I'm 10
+
+These DP problems compare sequences. Longest increasing subsequence finds the longest rising run, allowing gaps. Longest common subsequence finds the longest shared run of two strings. Edit distance counts the fewest changes to turn one word into another.
+
+**Picture it:** LIS: from a line of children of mixed heights, pick as many as possible, keeping their order, so each is taller than the last. Edit distance: the fewest single-letter changes (insert, delete or replace) to turn "cat" into "cut".
+
+**Tiny example:** LIS of [3, 1, 4, 2, 5] has length 3, for example 1, 4, 5 or 1, 2, 5. LCS of "abcde" and "ace" is "ace", length 3. Edit distance from "cat" to "cut" is 1: replace a with u.
+
+A faster LIS method keeps piles like the card game patience and uses binary search, giving n log n.
+
+**Words to know:**
+- **Subsequence**: items in order, gaps allowed.
+- **LIS**: longest increasing subsequence.
+- **LCS**: longest common subsequence.
+- **Edit distance / Levenshtein**: minimum inserts, deletes and replaces.
+- **Patience sorting**: the pile trick for fast LIS.
+- **Reconstruction**: tracing back through the table to get the actual answer.
+
 ## Longest increasing subsequence
 
 **O(n²) DP.** `dp[i]` is the length of the LIS ending at i, so `dp[i] = 1 + max(dp[j])` over j < i with a[j] < a[i].

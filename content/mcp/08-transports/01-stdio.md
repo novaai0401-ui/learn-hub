@@ -8,6 +8,24 @@ objectives:
   - Diagnose the classic "print() broke my server" failure
 ---
 
+## Explain it like I'm 10
+
+A **transport** is the road messages travel on. With **stdio**, the app starts the server as a small program on the same computer and they talk through the program's input and output pipes, one message per line.
+
+Think of two friends passing notes through a tube. Each note is one line, and you only read a note once you see its end-of-line mark. There is a separate side tube for diary notes and logs of any kind (stderr); it is not a note, and not an error signal either.
+
+Tiny example: the app writes a request line into the server's input. The server writes the answer line to its output. If the server also prints "hello debug!" to its output, the app tries to read that as a message and breaks. Debug text belongs on stderr.
+
+Notes can also arrive in pieces: half a line now, the rest later. The reader must wait for the end of the line before reading.
+
+Words to know:
+- **Transport**: the way messages are carried between client and server.
+- **stdin / stdout**: a program's standard input and output streams.
+- **stderr**: a separate stream for logs and errors.
+- **Subprocess**: a program started by another program.
+- **Newline-delimited JSON**: one JSON message per line.
+- **Framing**: working out where one message ends and the next begins.
+
 ## How it works
 
 The client **launches the server as a subprocess** and talks to it over its standard streams:

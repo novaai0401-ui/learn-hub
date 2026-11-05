@@ -8,6 +8,20 @@ objectives:
   - Avoid hybrids and anemic models
 ---
 
+## Explain it like I'm 10
+
+There are two ways to organise data in code. An object hides its data and gives you actions to ask for. A data structure shows its data openly and lets outside functions work on it. Each makes some changes easy and others hard.
+
+Think of a vending machine versus a fruit bowl. The machine hides its snacks; you press buttons. The bowl shows everything; anyone can grab and count. Adding a new kind of snack to the machine is easy; adding a new button to every machine is hard. With the bowl it is the reverse.
+
+Tiny example: shapes as objects (`circle.area()`) make adding a Triangle easy, but adding `perimeter` means editing every shape. Shapes as plain data with an `area(shape)` switch make adding `perimeter` easy, but adding Triangle means editing every switch.
+
+Words to know:
+- **Encapsulation**: hiding data behind behaviour so outsiders cannot misuse it.
+- **Expression problem**: the trade-off between adding new types easily and adding new operations easily.
+- **Anemic domain model**: objects that only hold data with getters and setters, and no real behaviour.
+- **DTO**: a "data transfer object", plain data for carrying values across a boundary.
+
 ## The symmetry
 
 - A **data structure** exposes data and has no behaviour. Functions operate on it.

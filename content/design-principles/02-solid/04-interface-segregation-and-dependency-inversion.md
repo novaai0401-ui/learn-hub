@@ -8,6 +8,22 @@ objectives:
   - Distinguish DIP, dependency injection and IoC containers
 ---
 
+## Explain it like I'm 10
+
+Two more SOLID rules. Interface Segregation: do not force code to depend on methods it does not use. Dependency Inversion: important high-level code should define what it needs, and low-level details should fit that, not the other way round.
+
+**Picture it:** a TV remote with 80 buttons when you only need volume and channel. A small remote is easier to use and to replace. For the second idea, think of a wall socket: the house decides the socket shape, and every appliance's plug fits it. The house does not rewire itself for each new kettle.
+
+**Tiny example:** a report screen needs only "read orders". Giving it a repository with read, write and delete means a change to delete can affect it. Give it a small "read orders" interface. And an order service should ask for "a notifier", not "the email library", so you can swap in text messages.
+
+**Words to know:**
+- **ISP**: Interface Segregation Principle.
+- **DIP**: Dependency Inversion Principle.
+- **Interface**: a list of methods a type promises.
+- **High-level policy**: the business rules.
+- **Low-level detail**: databases, email, frameworks.
+- **Abstraction**: an interface both sides depend on.
+
 ## Interface Segregation (ISP)
 
 "No client should be forced to depend on methods it does not use." Fat interfaces cause fake

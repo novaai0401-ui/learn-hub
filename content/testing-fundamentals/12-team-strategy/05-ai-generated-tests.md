@@ -8,6 +8,22 @@ objectives:
   - Check strength with mutation, not coverage
 ---
 
+## Explain it like I'm 10
+
+AI assistants can write tests quickly. They help with boring setup code and ideas for edge cases. But their tests often check the wrong thing, copy existing bugs into the expected answers, or test nothing. A team lead should set rules to catch this.
+
+It is like a helper who writes quiz questions fast. Many are fine, but some have wrong answer keys, and some ask nothing useful. You check them before they go on the real quiz.
+
+Tiny example: AI writes a test expecting the discount on 100 to be 15, because the buggy code returns 15, but the rule says 10. The test passes and locks in the bug. A gate flags any commit that changes both a test's expected value and the code it covers, and mutation testing on the changed lines shows which tests are weak.
+
+Words to know:
+- AI assistant: a tool that suggests or writes code.
+- Generated test: a test written by an AI.
+- Oracle: the source of the right expected answer.
+- Locking in a bug: a test that makes wrong behaviour look correct.
+- Gate: an automatic check before code is accepted.
+- Review: a person reading and approving changes.
+
 ## Why this is an interview question
 
 Assistants write tests quickly, and they raise the amount of change a team must verify. Lead-level rounds now ask how you would use and control this. An honest position: useful for drafting, unreliable for judgement.

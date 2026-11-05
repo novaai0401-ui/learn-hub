@@ -8,6 +8,23 @@ objectives:
   - Name the common @ConditionalOn* annotations and their evaluation order
 ---
 
+## Explain it like I'm 10
+
+Spring Boot sets up a lot for you automatically. Add a "starter" for web or databases, and Boot looks at what is on your project and configures sensible defaults, unless you have already configured it yourself.
+
+Think of a smart lunch box. If it sees a sandwich inside, it adds a napkin. If it sees soup, it adds a spoon. If you already packed your own spoon, it leaves yours alone. Each rule is simple and checked the same way every time.
+
+Tiny example: you add the web starter. Boot sees the Tomcat web server on the classpath and starts one on port 8080. If you define your own DataSource bean (your database connection), Boot's default in-memory one steps aside because of @ConditionalOnMissingBean.
+
+**Words to know**
+- **Spring Boot**: a layer on Spring that adds auto-configuration and easy startup.
+- **Starter**: a dependency bundle for one feature, like spring-boot-starter-web.
+- **Classpath**: the set of libraries your app can see.
+- **Auto-configuration**: beans Boot creates automatically when conditions match.
+- **@SpringBootApplication**: the annotation that turns on scanning and auto-configuration.
+- **@Conditional**: a rule deciding whether a configuration applies, like "only if this class exists".
+- **Convention over configuration**: sensible defaults, so you only write what is different.
+
 ## Spring vs Spring Boot
 
 Spring Framework gives you the container, MVC, transactions, AOP. Spring **Boot** is an opinionated layer that:

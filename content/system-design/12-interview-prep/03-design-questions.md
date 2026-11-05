@@ -8,6 +8,22 @@ objectives:
   - Present trade-offs and evolution paths in the last minutes
 ---
 
+## Explain it like I'm 10
+
+This lesson gives full practice prompts, like "design a ticket booking site", with outline answers to compare against after you try one yourself under a 45-minute timer. It ends with a scoring checklist.
+
+Think of practising for a piano exam. You play the whole piece with a timer, then compare with the teacher's notes, then score yourself on the marking sheet: did you keep tempo, hit the hard bar, finish on time? The goal is noticing your weakest part so you practise that next.
+
+Tiny example: the rubric has six items, and deep dives are worth the most (25 of 100 points). You give yourself 0 to 4 on each. If you score 2 out of 4 on both estimates and deep dives, deep dives lose you more points, so they are the thing to practise next.
+
+Words to know:
+- **Prompt**: the design question the interviewer gives you.
+- **Outline answer**: the key points a strong answer covers.
+- **Crux**: the hardest, most important problem in a design.
+- **Rubric**: a list of weighted items used to score an answer.
+- **Weighted score**: a total where some items count more than others.
+- **Micro-frontend platform**: many teams shipping separate parts of one website.
+
 ## How to practise
 
 Set a 45-minute timer, follow the eight steps (module 01), then compare with the outline. Score yourself with the rubric at the end.

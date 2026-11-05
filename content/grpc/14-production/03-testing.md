@@ -8,6 +8,23 @@ objectives:
   - Build contract tests that catch incompatible changes before deploy
 ---
 
+## Explain it like I'm 10
+
+Testing a gRPC service has layers: test the handler code directly, start a real server inside the test, fake the services you call, check that errors return the right status codes, and make sure your .proto contract has not broken.
+
+Think of testing a model car. First check each part on the bench (unit tests). Then build the car and run it on a small track in your room (in-process server). Use a cardboard cut-out of the other cars instead of real ones (mocks). Finally, check it still fits the official track measurements (contract tests).
+
+Tiny example: call the GetOrder handler with id "missing" and check it raises NOT_FOUND. Start a server on a local port in the test and call it through a real stub. In Go, bufconn gives an in-memory connection. buf breaking checks the schema, and a golden file stores expected encoded bytes.
+
+Words to know:
+- **Unit test**: tests one function on its own.
+- **In-process server**: a real gRPC server running inside the test.
+- **bufconn / InProcessServer**: Go and Java tools for in-memory gRPC.
+- **Mock stub**: a fake client that returns chosen replies.
+- **Error-path test**: checks failures return the right status.
+- **Contract test**: checks the API agreement has not broken.
+- **Golden file**: a saved expected output to compare against.
+
 ## The test pyramid for gRPC
 
 | Level | What | Tools |

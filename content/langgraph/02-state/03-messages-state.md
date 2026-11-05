@@ -8,6 +8,22 @@ objectives:
   - Extend MessagesState with your own keys
 ---
 
+## Explain it like I'm 10
+
+A chat app keeps a list of messages: what you said, what the AI said, what tools returned. LangGraph has a special rule for that list so new messages get added, and a message with the same id gets replaced instead of copied.
+
+Think of a group chat on a phone. New texts go to the bottom. If someone edits a text, it changes in place; it does not appear twice. If someone deletes one, it disappears.
+
+Example: the list has message "hi" (id 1). The AI adds "hello!" (id 2), now there are 2. Then an update arrives for id 2 saying "hello, Sam!", and there are still 2, with the second one changed.
+
+Words to know:
+- **Message**: one turn in a chat, from a human, the AI, or a tool.
+- **Message id**: a unique label for each message.
+- **add_messages**: the reducer that appends new messages and replaces ones with a matching id.
+- **RemoveMessage**: an instruction to delete a message by id.
+- **MessagesState**: a ready-made state with a `messages` key using add_messages.
+- **Tool call**: a request from the AI to run a tool with given inputs.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

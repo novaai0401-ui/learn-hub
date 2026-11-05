@@ -8,6 +8,24 @@ objectives:
   - Reduce blast radius with cells, AZ spreading and progressive delivery
 ---
 
+## Explain it like I'm 10
+
+Availability is keeping a service running even when parts fail. Disaster recovery is the plan for getting back on your feet after something big goes wrong, like losing a whole data centre. The more you spend, the less data you lose and the faster you recover.
+
+Think of a school with a spare classroom. Active-passive is keeping a spare room locked and ready; if a pipe bursts, you move everyone there, which takes a few minutes. Active-active is running lessons in two buildings all the time; if one closes, the other absorbs the kids, but each building must have room for extra. And a fire drill only counts if you actually practise it, just as backups only count if you test restoring them.
+
+Tiny example: backups every hour mean up to 60 minutes of lost data (RPO) and maybe hours to restore (RTO). A warm standby running all the time cuts both to minutes, but costs more.
+
+Words to know:
+- **Redundancy**: having spare copies of parts so one failure is survivable.
+- **Active-passive / active-active**: one site serves while another waits / all sites serve.
+- **Availability zone**: a separate data centre within a region.
+- **RPO**: recovery point objective, how much data you may lose.
+- **RTO**: recovery time objective, how long until you are back.
+- **Pilot light / warm standby**: cheap minimal backup setup / a smaller full copy kept running.
+- **Cell**: an independent full copy of the stack serving a subset of users.
+- **Canary**: releasing a change to a few users first.
+
 ## Redundancy and failover
 
 | | Active-passive | Active-active |

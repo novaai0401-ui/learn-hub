@@ -8,6 +8,24 @@ objectives:
   - Replace with capture groups and escape safely
 ---
 
+## Explain it like I'm 10
+
+These operators work with lists and text: -contains and -in check whether a list holds a value, -split breaks text into pieces, -join glues pieces together, and -replace swaps text using a pattern.
+
+Think of a bag of marbles. -contains asks "is the red marble in the bag?". -split is cutting a string of beads at every knot. -join is threading beads back onto one string. -replace is swapping every blue bead for a green one.
+
+Tiny example: 'a','b','c' -contains 'b' is True. 'a,b,c' -split ',' gives a, b and c. 'a','b' -join '-' gives a-b. 'cat' -replace 'c','b' gives bat.
+
+A trap: -split and -replace use regular expressions, so a dot means "any character" unless you escape it. And -contains checks whole items, not letters inside text.
+
+Words to know:
+- **-contains / -in**: check if a list includes a value, from either side.
+- **-split**: break a string into an array using a pattern.
+- **-join**: combine an array into one string.
+- **-replace**: find and replace with a regex.
+- **Capture group**: part of a pattern in ( ) that you can reuse, like $1.
+- **Escape**: make a special character mean itself.
+
 ## -contains and -in
 
 `-contains` asks "does this **collection** contain this exact **value**?" `-in` is the same with the operands reversed (3.0+). Both test whole-element equality, case-insensitive; they are not substring checks.

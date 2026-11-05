@@ -8,6 +8,22 @@ objectives:
   - Use the rule of three
 ---
 
+## Explain it like I'm 10
+
+A score from a test set is only an estimate. A confidence interval is a range that probably contains the true value. Small test sets give wide ranges. Some simple formulas give silly ranges near 100 percent, so this lesson uses a better one called the Wilson interval.
+
+It is like guessing how many sweets in a big jar are red by grabbing a handful. Grab 10 and you get a rough guess; grab 1,000 and you get a close one. The range says how far off you might be.
+
+Tiny example: 50 out of 50 answers pass. That does not prove the true rate is 100 percent. The rule of three says the failure rate is probably below 3 divided by 50, which is 6 percent.
+
+Words to know:
+- Confidence interval: a range likely to contain the true value.
+- Pass rate: the share of cases that succeed.
+- Normal approximation: a simple formula that breaks near 0 or 100 percent.
+- Wilson interval: a better formula for rates.
+- Rule of three: with zero failures in n tries, the failure rate is probably under 3 divided by n.
+- Lower bound: the bottom of the range, often used for a pass gate.
+
 ## A score without an interval is a rumour
 
 90 of 100 passing and 9 of 10 passing are both "90%". They are very different evidence. Treat each case as a Bernoulli trial: the number of passes is binomial, with standard error sqrt(p(1-p)/n).

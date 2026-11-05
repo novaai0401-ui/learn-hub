@@ -8,6 +8,23 @@ objectives:
   - Write a plugin that taps compiler and compilation hooks (thisCompilation, processAssets, emit, done) to inspect or add assets
 ---
 
+## Explain it like I'm 10
+
+You can extend webpack yourself. A loader changes one file as it is read. A plugin listens for moments in the build and acts, using a hook system called Tapable.
+
+**Picture it:** a factory line. A loader is a worker at the start who reshapes each item, like painting every toy blue. A plugin is a supervisor who has asked to be called at certain moments: "tell me when the line starts", "tell me before boxes are sealed", and does a job then.
+
+**Tiny example:** a loader that turns a `.txt` file into `export default "hello"`. A plugin that, when the build is about to finish, adds a file listing every output and its size. Some hooks run listeners in a row, passing a value along (waterfall); some stop at the first answer (bail); some run in parallel.
+
+**Words to know:**
+- **Loader**: a function from file content to new content.
+- **this.async()**: lets a loader finish later, for async work.
+- **Pitching**: a loader phase that runs before others, left to right.
+- **Tapable**: webpack's hook library.
+- **Hook**: a named moment where plugins can attach.
+- **tap / tapAsync / tapPromise**: ways to attach a listener.
+- **Compiler / compilation**: the whole webpack run / one build of the graph.
+
 Lesson 01 showed that a loader transforms one file and a plugin sees the whole build. Interviewers for platform roles go one step further: "have you written one?" This lesson gives you the API surface and two simulations faithful enough to reason about ordering bugs.
 
 ## The loader API

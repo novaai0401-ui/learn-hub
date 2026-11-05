@@ -8,6 +8,27 @@ objectives:
   - Survive three levels of follow-up on a single topic
 ---
 
+## Explain it like I'm 10
+
+This page is practice under pressure: fifty quick questions to answer in a sentence, "guess what this code prints" puzzles, and a mock interview where each answer leads to a harder follow-up.
+
+Story: times tables. Knowing 7 times 8 is 56 instantly frees your brain for the harder problem. The rapid-fire table builds that instant recall for machine learning, such as "starting loss for 10 classes is about 2.30".
+
+The "grill me" round is a curious child who keeps asking "but why?". You explain Adam; they ask why weight decay works badly with it; then what to do when training is unstable in low precision. Each level tests understanding, not memory.
+
+When stuck, do not bluff: say what you know, reason aloud with a small example, and say how you would check.
+
+Tiny example: guessing evenly among 1,000 classes gives a loss of the log of 1,000, about 6.91. A convolution with 16 inputs, 32 outputs and a 5-by-5 window has 32 x (16 x 25 + 1) = 12,832 parameters.
+
+Words to know:
+
+- **Rapid fire**: one- or two-sentence answers.
+- **Follow-up**: a deeper question built on your last answer.
+- **Loss at initialization**: the loss of a model that knows nothing yet.
+- **He initialization**: a starting-weight rule for ReLU networks.
+- **Sanity check**: a fast test, like overfitting one tiny batch.
+- **Trade-off**: what a choice gains and what it gives up.
+
 ## Rapid fire
 
 Cover the answer column, say yours, then check.

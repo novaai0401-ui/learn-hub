@@ -8,6 +8,24 @@ objectives:
   - Implement cross-cutting concerns (auth, request id, logging, default deadline) as interceptors
 ---
 
+## Explain it like I'm 10
+
+Metadata is extra key and value information sent with a call, such as a login token or a request ID. Interceptors are small pieces of code that wrap every call, so you can add logging, checks or defaults in one place.
+
+Think of airport security. Your passport and boarding pass are metadata: they are not your luggage, but they travel with you. Interceptors are the checkpoints every passenger walks through: check-in, security, passport control. Each one does one job and passes you on.
+
+Tiny example: the client sends metadata authorization: Bearer abc and x-request-id: 42. On the server, one interceptor logs the method and time, another makes sure there is a request ID, and a third checks the token. On the client, an interceptor can add a default deadline if the caller forgot one. Keys ending in -bin carry binary values.
+
+Validation rules, like "email must look like an email", can also run in an interceptor.
+
+Words to know:
+- **Metadata**: key and value pairs sent with a call.
+- **Headers / trailers**: metadata sent at the start, and at the end, of a response.
+- **-bin key**: a metadata key whose value is binary data.
+- **Interceptor**: code that wraps each call, like middleware.
+- **Interceptor chain**: several interceptors run in order.
+- **protovalidate**: a library for declaring validation rules in .proto files.
+
 ## Metadata
 
 Metadata is a multimap of key/value pairs carried as HTTP/2 headers: **request metadata** (client to server),

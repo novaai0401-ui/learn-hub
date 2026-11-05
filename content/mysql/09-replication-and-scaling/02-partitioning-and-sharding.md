@@ -8,6 +8,22 @@ objectives:
   - Compare vertical scaling, read replicas, partitioning and sharding
 ---
 
+## Explain it like I'm 10
+
+When a table gets very big, you can split it. Partitioning splits one table into pieces inside the same server, by ranges, lists or a hash, and queries that filter on the split column only read the relevant pieces. Sharding splits data across different servers, which handles far more load but is much harder to run.
+
+Think of a big library. Partitioning is putting books on different floors by year, in the same building. Sharding is opening branch libraries across town, each holding some of the books.
+
+Example: an events table partitioned by month. WHERE created_at >= '2024-02-10' reads only the February partition and the catch-all partition for later dates, skipping January. Dropping January's partition purges it instantly. Sharding by customer_id sends customer 7 to server A and customer 8 to server B.
+
+**Words to know**
+- **Partitioning**: splitting a table into physical pieces on one server.
+- **RANGE / LIST / HASH partitioning**: by value ranges / value lists / a hash.
+- **Partition pruning**: skipping partitions a query does not need.
+- **Sharding**: splitting data across multiple database servers.
+- **Shard key**: the column that decides which shard holds a row.
+- **Scale up vs scale out**: a bigger server versus more servers.
+
 ## Partitioning: one table, many physical pieces
 
 ```sql

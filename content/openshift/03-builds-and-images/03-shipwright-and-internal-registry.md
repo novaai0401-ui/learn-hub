@@ -8,6 +8,23 @@ objectives:
   - Diagnose ImagePullBackOff from the internal registry
 ---
 
+## Explain it like I'm 10
+
+Shipwright is a newer, Kubernetes-standard way to build images in the cluster, offered as "Builds for Red Hat OpenShift". The integrated registry is OpenShift's built-in store for images. This lesson also explains how to fix pods that cannot download their image.
+
+Think of a school art room with a storage cupboard. Shipwright is the art teacher's step-by-step project sheet. The cupboard is the registry. A pupil from another class needs a permission slip to take something from your class's shelf: that slip is the pull permission.
+
+Tiny example: a BuildRun builds "shop" and pushes it to the internal registry in namespace "build". A pod in namespace "prod" tries to pull it and gets ImagePullBackOff. Fix: give prod's service account the image-puller role on the build namespace.
+
+Words to know:
+- **Shipwright**: an open-source build framework for Kubernetes.
+- **Build / BuildRun**: a build definition / one run of it.
+- **Build strategy**: how images are built, for example Buildah or S2I.
+- **Integrated registry**: OpenShift's internal image registry.
+- **Pull secret**: credentials used to download images.
+- **ImagePullBackOff**: a pod status meaning image download keeps failing.
+- **system:image-puller**: a role allowing image pulls from a namespace.
+
 ## Builds for Red Hat OpenShift (Shipwright)
 
 **Builds for Red Hat OpenShift** is the supported distribution of the **Shipwright** project (CNCF Sandbox since August 2024, previously in the CD Foundation), installed by an

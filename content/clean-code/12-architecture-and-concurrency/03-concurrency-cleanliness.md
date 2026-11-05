@@ -8,6 +8,21 @@ objectives:
   - Apply timeouts, cancellation and bounded parallelism
 ---
 
+## Explain it like I'm 10
+
+Concurrency means several tasks are in progress at the same time. Even JavaScript, which runs one thing at a time, can have races when tasks pause with `await` and another task changes shared data meanwhile. Clean concurrency means limiting shared state and controlling how many tasks run at once.
+
+Think of two siblings both reading the fridge note "1 milk left", both deciding to take it, and both pouring. One gets an empty glass. Nobody was in the kitchen at the exact same moment, yet the plan still clashed.
+
+Tiny example: two requests both read a stock of 1, both pause, both write 0 and sell. You sold 2 items you had 1 of. Also, firing 1,000 network calls at once can overload a server; allowing only 5 at a time is kinder.
+
+Words to know:
+- **Race condition**: the result depends on the timing of tasks.
+- **Shared mutable state**: data many tasks can change.
+- **`await`**: a pause point where other tasks may run.
+- **Bounded parallelism**: capping how many tasks run at once.
+- **Cancellation**: a way to tell a running task to stop.
+
 ## Single thread does not mean no races
 
 JS has no parallel shared memory by default, but every `await` is a point where others may run.

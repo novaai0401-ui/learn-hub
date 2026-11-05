@@ -8,6 +8,23 @@ objectives:
   - Implement a correct PATCH using exclude_unset and model_copy
 ---
 
+## Explain it like I'm 10
+
+Serialization means turning a model back into plain data, like a dictionary or JSON. Pydantic lets you choose which fields to include, rename fields for the outside world, and add computed values.
+
+Think of a pupil who has a full name at home ("Anastasia Lee") and a nickname at school ("Ana"). Aliases let one field have a Python name and a different name on the wire. You also choose what goes in the school bag each day (include or exclude).
+
+Tiny example: field first_name with alias firstName. Incoming JSON uses firstName; Python code uses first_name. model_dump(exclude={"password"}) leaves the password out. For a PATCH, model_dump(exclude_unset=True) gives only the fields the client actually sent, so you do not wipe the others.
+
+**Words to know**
+- **Serialization**: converting an object into plain data or JSON.
+- **model_dump / model_dump_json**: produce a dict or a JSON string.
+- **include / exclude**: choose fields to keep or drop.
+- **Alias**: an alternative external name for a field.
+- **computed_field**: a value worked out from other fields and included in output.
+- **from_attributes**: build a model from an object's attributes, like an ORM row.
+- **PATCH**: an HTTP method for partial updates.
+
 ## `model_dump` and its knobs
 
 ```python run

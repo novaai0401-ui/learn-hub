@@ -8,6 +8,26 @@ objectives:
   - Plan a zero-downtime re-index for an embedding model or chunking change
 ---
 
+## Explain it like I'm 10
+
+A RAG system only knows what is in its index. If a price changes and the index is not updated, the system gives the old price with full confidence. This lesson is about keeping the index fresh.
+
+Think of a school notice board. When a new timetable arrives, you pin it up and take down the old one. If you forget to remove the old one, students see two timetables that disagree. If you never notice that a notice was cancelled, people keep turning up to it.
+
+Options: rebuild everything nightly (slow, costly), process only what changed (compare fingerprints), or react to change events as they happen (freshest).
+
+Tiny example: yesterday the index had d10, d13 and d30. Today d10's price changed from 25 to 29 dollars, d30 was deleted and d31 is new. The sync does one update, one delete, one add, and skips d13. Running it again changes nothing, which is how you know it is safe to repeat.
+
+Switching embedding models means re-embedding everything, so you build a new index next to the old one and switch over when it is tested.
+
+Words to know:
+- **Freshness**: how up to date the index is.
+- **Incremental sync**: processing only added, changed or deleted documents.
+- **Content hash**: a fingerprint of the text used to spot changes.
+- **Idempotent**: running it twice gives the same result as once.
+- **Blue/green index**: building a new index beside the old one, then switching.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

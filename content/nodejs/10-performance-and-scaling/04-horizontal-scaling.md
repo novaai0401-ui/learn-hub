@@ -9,6 +9,22 @@ objectives:
   - Size DB pools across replicas and choose autoscaling metrics
 ---
 
+## Explain it like I'm 10
+
+Horizontal scaling means running many copies of your server behind a load balancer that spreads requests across them. For this to work, each copy must not keep important state only in its own memory. Long-lived connections like WebSockets need extra thought, and you must count how many database connections all copies open together.
+
+Think of a supermarket opening more checkouts. It only works if any till can serve any customer. If your loyalty points were only stored in till 3, you would always have to queue there.
+
+Example: 10 pods, each with a database pool of 20, open 200 connections. If the database allows 150, some pods fail. Smaller pools or a connection proxy fix it.
+
+**Words to know**
+- **Horizontal scaling**: adding more instances.
+- **Load balancer**: spreads requests across instances.
+- **Stateless service**: keeps no client-specific state in memory between requests.
+- **Sticky sessions**: sending a client to the same instance every time.
+- **Autoscaling**: adding or removing instances based on signals like CPU or event-loop lag.
+- **Connection pool**: reusable database connections per instance.
+
 ## Statelessness checklist
 
 A replica can be killed at any time and traffic can land on any replica, so nothing request- or user-specific may live only in process memory:

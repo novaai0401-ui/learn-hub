@@ -8,6 +8,23 @@ objectives:
   - State the limits of automated checks
 ---
 
+## Explain it like I'm 10
+
+Accessibility means people with disabilities can use your app, for example with a screen reader or keyboard only. axe is a tool that scans pages for common problems automatically. It finds many issues, but not all; some need a person to check.
+
+It is like a building inspector's checklist: is there a ramp, are signs readable? A machine can check that every image has a description, but not whether the description makes sense.
+
+Tiny example: axe scans a page and finds an image with no alt text and a button with no name. Both fail. It cannot tell that the alt text "image 1" is useless, or that the order of tabbing through the page is confusing.
+
+Words to know:
+- Accessibility: making apps usable by people with disabilities.
+- axe: an automated accessibility testing engine.
+- Screen reader: software that reads the screen aloud.
+- Alt text: a text description of an image.
+- WCAG: the main guidelines for web accessibility.
+- Rule: one automated check, like "images must have alt text".
+- Manual testing: a person checking things automation cannot.
+
 ## Setup
 
 ```bash

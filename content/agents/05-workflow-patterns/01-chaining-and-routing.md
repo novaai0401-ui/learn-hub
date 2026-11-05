@@ -8,6 +8,22 @@ objectives:
   - Say when each pattern beats an agent
 ---
 
+## Explain it like I'm 10
+
+Before building a free-roaming agent, try simple fixed patterns. Chaining means doing a job in a set order of model steps, with checks in between. Routing means first sorting each request, then sending it to the helper that handles that kind best.
+
+Chaining is like a sandwich line: one person spreads butter, the next adds cheese, a checker makes sure there is cheese before it goes on. Routing is like a school office: "lost property, go to room 1; fees, go to room 2; anything else, the front desk".
+
+Tiny example: a message says "my card was charged twice". A router labels it "billing" with 90 percent confidence and sends it to the billing helper. If it were only 40 percent sure, it would send it to a general fallback helper.
+
+Words to know:
+- Workflow pattern: a reusable fixed shape for combining model calls in code.
+- Prompt chaining: running model steps one after another, each using the last result.
+- Gate: a check in code between steps that can stop a bad result moving on.
+- Routing: sorting an input and sending it to a specialised handler.
+- Classifier: something that puts an input into a category.
+- Fallback: the default path when nothing else fits or confidence is low.
+
 ## The five workflow patterns
 
 Anthropic's "Building effective agents" names five composable workflows, in rising complexity. This

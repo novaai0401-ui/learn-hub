@@ -8,6 +8,25 @@ objectives:
   - Explain how fully qualified names are resolved
 ---
 
+## Explain it like I'm 10
+
+Real projects have many .proto files. Packages give names a home so they do not clash, imports let one file use types from another, and code generation turns the .proto files into real code for each language.
+
+Think of a big school. Two pupils called Sam are told apart as "Sam in class 4A" and "Sam in class 5B" (packages). A teacher can borrow a worksheet from another class (import). A photocopier turns one master worksheet into copies in several languages (code generation).
+
+Tiny example: package shop.orders.v1; gives the full name shop.orders.v1.Order. import "shop/common/v1/money.proto"; lets you use Money. Running protoc or buf generate creates Python, Go or Java files with classes for each message and stubs for each service.
+
+Putting a version like v1 in the package name makes future changes easier.
+
+Words to know:
+- **Package**: a namespace for proto names.
+- **Import**: using definitions from another .proto file.
+- **import public**: re-exports an import to files that import you.
+- **Language options**: settings like go_package that control generated code.
+- **protoc**: the official protobuf compiler.
+- **grpcio-tools**: the Python package that runs protoc for gRPC.
+- **buf generate**: a modern tool that runs code generation from a config file.
+
 ## Packages and layout
 
 ```text

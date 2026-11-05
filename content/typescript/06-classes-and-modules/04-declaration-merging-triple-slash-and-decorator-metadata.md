@@ -9,6 +9,22 @@ objectives:
   - Explain design:paramtypes and build a tiny DI container
 ---
 
+## Explain it like I'm 10
+
+Some TypeScript declarations with the same name join into one, which lets you add fields to existing types, even ones from libraries. That is how you add a user field to Express's request, or a new property to the browser's window. The lesson also covers old-style namespaces, special /// comments, and how decorators plus saved type info let frameworks hand objects their dependencies automatically.
+
+Think of a shared class scrapbook. Each pupil adds a page with the same title, and the scrapbook combines them into one chapter.
+
+Example: two interface Box declarations, one with width and one with height, become one Box with both. Dependency injection: a class asks for a Logger in its constructor, and the framework reads saved type info to create and pass one in.
+
+**Words to know**
+- **Declaration merging**: same-named declarations combining.
+- **Module augmentation**: adding types to an existing module.
+- **Namespace**: an older TypeScript way to group names.
+- **Triple-slash directive**: a /// comment telling the compiler about dependencies.
+- **emitDecoratorMetadata / reflect-metadata**: saving and reading parameter types at runtime.
+- **Dependency injection (DI)**: a framework supplying a class with the objects it needs.
+
 ## Declaration merging
 
 TypeScript merges several declarations with the same name into one entity:

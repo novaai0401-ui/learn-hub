@@ -8,6 +8,23 @@ objectives:
   - Plan a safe migration with evals
 ---
 
+## Explain it like I'm 10
+
+Older LangChain code used ready-made classes like LLMChain, ConversationChain, RetrievalQA and AgentExecutor. Newer LangChain replaces them with simple pipes of steps, history you manage clearly, and agents built on LangGraph. Migrating means rewriting the old pieces in the new style, carefully, and checking with tests that the answers did not get worse.
+
+It is like moving house. You do not throw everything in a truck at once. You make a list of old rooms and their new rooms, move one room at a time, and check each still works before moving the next.
+
+Tiny example: old LLMChain(llm=model, prompt=prompt).run(product="LearnHub") becomes prompt | model | StrOutputParser(), invoked with {"product": "LearnHub"}. Old buffer memory becomes a checkpointer plus a thread id.
+
+Words to know:
+- **Legacy**: older code or APIs still in use but no longer recommended.
+- **LLMChain**: the old class joining a prompt and a model.
+- **ConversationBufferMemory / ConversationChain**: the old way to keep and use chat history.
+- **RetrievalQA / ConversationalRetrievalChain**: old ready-made RAG classes.
+- **AgentExecutor / initialize_agent**: the old way to build agents.
+- **Migration plan**: the ordered steps for switching safely.
+- **Eval**: a scored test set used to check quality before and after.
+
 ## The map
 
 | Legacy (now `langchain-classic`) | 1.x replacement |

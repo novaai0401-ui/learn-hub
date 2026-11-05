@@ -9,6 +9,24 @@ objectives:
   - Know when to reach for Kyverno, Gatekeeper or ValidatingAdmissionPolicy
 ---
 
+## Explain it like I'm 10
+
+Pod security decides what a container is allowed to do on its node. Kubernetes defines three levels of strictness, and the namespace labels choose which level is enforced. Each Pod's securityContext sets the exact settings.
+
+Think of three types of playground rules. Privileged: anything goes, for the caretaker only. Baseline: no climbing on the roof. Restricted: also no running and must wear a helmet. Each play area has a sign saying which rules apply, and a guard checks every child at the gate.
+
+Tiny example: namespace label "pod-security.kubernetes.io/enforce: restricted". A Pod that runs as root, or does not drop all capabilities, or allows privilege escalation, is rejected. Passing settings: runAsNonRoot true, allowPrivilegeEscalation false, capabilities drop ALL, seccompProfile RuntimeDefault. OpenShift uses SCCs for a similar job.
+
+Words to know:
+- **Pod Security Standards**: the Privileged, Baseline and Restricted levels.
+- **Pod Security Admission (PSA)**: the built-in checker, configured with namespace labels.
+- **enforce / audit / warn**: reject / log / show a warning.
+- **securityContext**: per-Pod or per-container security settings.
+- **runAsNonRoot**: refuse to run as user 0.
+- **Capabilities**: fine-grained root powers that can be dropped.
+- **seccomp**: a filter limiting which system calls a container can make.
+- **PSP**: PodSecurityPolicy, the older mechanism removed in 1.25.
+
 ## Pod Security Standards
 
 | Level | Intent | Examples of what it forbids |

@@ -9,6 +9,23 @@ objectives:
   - Set up Gateway API on OpenShift and say how it relates to Routes
 ---
 
+## Explain it like I'm 10
+
+OpenShift's networking is provided by a plug-in called OVN-Kubernetes. This lesson covers who decides which traffic is allowed (three layers of policy), how to control traffic leaving the cluster, and the newer Gateway API for incoming traffic.
+
+Think of a school with three layers of rules. The headteacher's rules come first and cannot be overruled ("nobody enters the boiler room"). Then each class's own rules. Then the school's default rules for anything not covered. For leaving the school, there is one gate with a fixed sign-out name (EgressIP) and a list of places pupils may visit (EgressFirewall).
+
+Tiny example: an AdminNetworkPolicy denies all traffic to the database namespace except from "payments". A team's NetworkPolicy tries to allow its app in, but the admin rule wins. Pods in "payments" leave the cluster with IP 10.0.0.50, so the external bank's firewall can allow just that address.
+
+Words to know:
+- **OVN-Kubernetes**: OpenShift's default network plug-in.
+- **AdminNetworkPolicy (ANP)**: cluster-admin rules evaluated first.
+- **NetworkPolicy**: namespace-level rules written by teams.
+- **BaselineAdminNetworkPolicy (BANP)**: cluster defaults evaluated last.
+- **EgressIP**: a fixed source IP for traffic leaving from chosen pods.
+- **EgressFirewall**: allowed or denied external destinations.
+- **Gateway API**: the newer Kubernetes standard for routing incoming traffic.
+
 ## The network plugin
 
 **OVN-Kubernetes** is the default network plugin since 4.12 and the only one since **OpenShift SDN was removed in

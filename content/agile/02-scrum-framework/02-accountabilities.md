@@ -7,6 +7,21 @@ objectives:
   - Answer the "who decides" questions correctly
 ---
 
+## Explain it like I'm 10
+
+A Scrum Team has three accountabilities: the Product Owner, who decides what is most valuable to build next; the Developers, who build it and decide how; and the Scrum Master, who helps everyone use Scrum well and removes obstacles.
+
+Think of a school play. The director chooses which scenes matter most, the actors and stage crew work out how to perform them, and a coach helps everyone rehearse well and clears problems like a missing costume.
+
+Tiny example: a manager asks the Developers to add a feature mid-Sprint. The Product Owner decides whether it goes in the Product Backlog and how it is ordered; the Developers decide how to do the work they have planned.
+
+Words to know:
+- **Accountability**: what someone is answerable for; Scrum uses this word instead of "role" since 2020.
+- **Product Owner**: maximizes product value and orders the Product Backlog.
+- **Developers**: everyone who creates the Increment, not only coders.
+- **Scrum Master**: accountable for the team's effectiveness with Scrum.
+- **Self-managing**: the team decides who does what, when and how.
+
 ## The Scrum Team
 
 One Scrum Master, one Product Owner and Developers. Typically 10 or fewer people, with no sub-teams or hierarchies. It is cross-functional and self-managing. The whole Scrum Team is accountable for creating a valuable, useful Increment every Sprint. The 2020 Guide says **accountabilities**, not roles, and **Developers**, not "Development Team".

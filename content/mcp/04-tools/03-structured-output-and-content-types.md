@@ -8,6 +8,22 @@ objectives:
   - Validate a server's output on the client side
 ---
 
+## Explain it like I'm 10
+
+When a tool finishes, it sends back its answer in **content blocks**: pieces that can be text, a picture, sound, or a link to a bigger item. Since 2025-06-18 a tool can also send **structured output**: tidy data in a promised shape that programs can read reliably.
+
+Think of a school report. The teacher's written comments are like text blocks, a photo of your art project is an image block, and the grade table with exact columns is structured output. A note saying "your full portfolio is in the cupboard, shelf 3" is a resource link.
+
+Tiny example: a weather tool returns text "Sunny, 22 degrees" for people, plus structured data with temperature 22 and condition "sunny" that matches its declared output shape.
+
+Words to know:
+- **Content block**: one typed piece of a result, such as text or image.
+- **outputSchema**: a schema describing the shape of the structured result.
+- **structuredContent**: the result data that must match outputSchema.
+- **resource_link**: a pointer to a resource instead of the full data.
+- **Embedded resource**: a resource's contents included directly in the result.
+- **Annotations**: optional hints on content, such as who it is meant for.
+
 ## Content blocks
 
 A tool result's `content` is a list of blocks:

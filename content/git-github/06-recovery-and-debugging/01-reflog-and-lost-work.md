@@ -8,6 +8,24 @@ objectives:
   - Know what cannot be recovered and how long the safety net lasts
 ---
 
+## Explain it like I'm 10
+
+The reflog is Git's private diary of where your branches and HEAD have pointed recently. Even after a scary mistake like a hard reset or deleting a branch, the reflog usually still remembers the commit, so you can get it back.
+
+Imagine a video game that auto-saves every time you move rooms. Even if you walk into a trap, you can open the save list and go back to "five moves ago". The reflog is that save list for your own computer.
+
+Tiny example: you run "git reset --hard HEAD~3" and panic. "git reflog" shows "HEAD@{1}: commit: add search". Run "git reset --hard HEAD@{1}" and your three commits are back.
+
+Where the picture stops working: the reflog is local only and expires after a while, and it never saved changes you never committed or staged.
+
+Words to know:
+- **Reflog**: a local log of each place a ref has pointed.
+- **HEAD@{n}**: where HEAD was n moves ago.
+- **branch@{n}**: where that branch was n moves ago.
+- **ORIG_HEAD**: where HEAD was before a big operation like reset, merge or rebase.
+- **Dangling object**: an object nothing points to anymore.
+- **fsck**: a command that checks the repository and can list dangling objects.
+
 ## The reflog
 
 Every time a ref moves (commit, reset, rebase, merge, switch, pull, amend), Git appends an entry to

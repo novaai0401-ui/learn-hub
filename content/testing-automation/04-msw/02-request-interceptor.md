@@ -8,6 +8,23 @@ objectives:
   - Handle unhandled requests by policy
 ---
 
+## Explain it like I'm 10
+
+This lesson builds a tiny version of MSW yourself. It replaces the fetch function, checks each request against routes, fills in parts like an id from the address, and lets unmatched requests pass through to the real network.
+
+It is like a school receptionist who stands by the door. Every visitor says where they want to go. If the receptionist knows the answer, they reply at once. If not, they let the visitor go in.
+
+Tiny example: a route "/users/:id" matches "/users/42", and the handler gets id 42 and replies "user 42". A request to "/news" has no route, so it passes through, or, if you choose the strict "error" rule, the test fails. A wildcard route like "/files/*" matches anything starting with "/files/".
+
+Words to know:
+- Interceptor: code that catches requests before they leave.
+- Patch: replace a built-in function with your own version.
+- fetch: the browser and Node function for making network requests.
+- Route: a pattern of addresses a handler responds to.
+- Path parameter: a named part of an address, like the id.
+- Pass-through: letting a request continue to the real network.
+- Wildcard: a pattern that matches many values.
+
 ## The mechanism
 
 An interceptor replaces the transport function, inspects each request, and either fulfils it or forwards it. MSW's real

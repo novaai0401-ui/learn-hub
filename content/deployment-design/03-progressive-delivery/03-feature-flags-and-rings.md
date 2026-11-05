@@ -8,6 +8,23 @@ objectives:
   - Compute exposure through rings
 ---
 
+## Explain it like I'm 10
+
+A feature flag is a switch inside your code that turns a feature on or off for chosen users, without deploying again. Rings are groups of users who get a change in stages, like staff first, then friendly customers, then everyone.
+
+Think of a new playground slide. First the teachers try it (ring 0), then one class (ring 1), then the whole school (ring 2). The slide has a gate (the flag) that can be closed instantly if a bolt is loose.
+
+Tiny example: flag "new-checkout" rules: if user is staff, on; else if user is in the 10 percent bucket, on; else off. Rules are checked in order and the first match wins. Months later, the flag is still in the code even though it is on for everyone: that is flag debt and it should be removed.
+
+Words to know:
+- **Feature flag**: a runtime switch controlling a behaviour.
+- **Release / ops / experiment / permission flag**: common flag types with different lifetimes.
+- **Evaluation order**: the order rules are checked.
+- **Percentage rollout**: turning on for a stable share of users.
+- **Flag debt**: old flags left in code, adding confusion.
+- **OpenFeature**: a vendor-neutral standard API for flags.
+- **Ring**: a staged group of users.
+
 ## Flags
 
 | Type | Lifetime | Example |

@@ -8,6 +8,22 @@ objectives:
   - Implement a small transcoder and know the production options
 ---
 
+## Explain it like I'm 10
+
+JSON transcoding lets one gRPC service also offer normal REST endpoints. Annotations in the .proto file say which URL and HTTP method map to which gRPC method, and a gateway translates between them.
+
+Think of a translator standing at the door of a shop where the staff only speak one language. A customer says, in plain English, "GET me book 42". The translator turns it into the staff's language, "GetBook, id 42", and turns the answer back into English.
+
+Tiny example: rpc GetBook(GetBookRequest) returns (Book) { option (google.api.http) = { get: "/v1/{name=publishers/*/books/*}" }; }. A request to GET /v1/publishers/acme/books/42 becomes GetBook with name "publishers/acme/books/42", and the Book reply is sent back as JSON. For a create, body: "book" says the JSON body fills the book field. Extra query parameters fill other fields.
+
+Words to know:
+- **Transcoding**: translating between REST/JSON and gRPC.
+- **google.api.http annotation**: an option mapping a method to an HTTP route.
+- **Path template**: a URL pattern with variables like {id}.
+- **Body mapping**: which field the JSON request body fills.
+- **Query parameter**: values after ? that fill other fields.
+- **gRPC-Gateway / Envoy transcoder**: production tools that do this translation.
+
 ## Annotations
 
 ```protobuf

@@ -8,6 +8,21 @@ objectives:
   - Diagnose cross-talk such as slow file reads delaying DNS lookups
 ---
 
+## Explain it like I'm 10
+
+Some jobs in Node, like reading files, hashing passwords, compressing data and looking up addresses, run on a small pool of background threads. The pool has 4 threads by default. If more jobs arrive than threads, they queue up, and one slow kind of job can delay all the others.
+
+Think of a laundrette with 4 washing machines. If 10 people arrive with laundry, 4 start straight away and the rest wait in line, whether they are washing socks or heavy blankets.
+
+Example: you start 8 password hashes that each take 100 ms. With 4 threads, the first 4 finish at about 100 ms and the next 4 at about 200 ms. Meanwhile a file read also has to wait for a free thread.
+
+**Words to know**
+- **Thread pool**: a fixed set of background threads that run blocking jobs.
+- **UV_THREADPOOL_SIZE**: the environment variable that sets the pool size.
+- **Saturation**: when all threads are busy and jobs queue.
+- **Cross-talk**: one type of work slowing down an unrelated type by sharing the pool.
+- **Network I/O**: sockets use the operating system's own async features, not the pool.
+
 The basics (what the pool is, default 4) are in the JavaScript track's [Node event loop lesson](/learn/javascript/07-async/06-node-event-loop-libuv-and-streams). Here we go into how it actually schedules.
 
 ## What goes where

@@ -8,6 +8,22 @@ objectives:
   - Explain why clients branch on the class first
 ---
 
+## Explain it like I'm 10
+
+Every HTTP response starts with a three-digit status code that says how the request went. The first digit gives the family: success, redirect, your mistake, or the server's mistake. Picking the right code helps clients react correctly.
+
+Think of a parcel service's stamps. 2 means "delivered". 3 means "moved, go here instead". 4 means "your label was wrong". 5 means "our van broke down". Inside each family, the exact stamp says more, like "nobody lives here" or "you are not allowed in".
+
+Tiny example: 200 OK for a normal read. 201 Created after making a new order. 404 Not Found if the order does not exist. 401 means "who are you? please log in"; 403 means "I know who you are, but you may not". 503 means the server is temporarily unavailable.
+
+Words to know:
+- **Status code**: the three-digit result number in a response.
+- **1xx, 2xx, 3xx, 4xx, 5xx**: information, success, redirect, client error, server error.
+- **400 vs 422**: badly formed request, versus well formed but invalid content.
+- **401 vs 403**: not authenticated, versus not allowed.
+- **409 vs 412**: conflicts with current state, versus a stated precondition failed.
+- **202 / 204**: accepted for later processing, and success with no body.
+
 ## Classes
 
 | Class | Meaning | Client reaction |

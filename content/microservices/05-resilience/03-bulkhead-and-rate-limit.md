@@ -8,6 +8,22 @@ objectives:
   - Explain client limits vs load shedding
 ---
 
+## Explain it like I'm 10
+
+A bulkhead separates resources so that one slow dependency cannot use up everything. Rate limiting caps how many requests are accepted. Load shedding rejects some work on purpose when the system is overloaded, to keep the rest healthy.
+
+Think of a ship divided into watertight sections. If one section floods, the walls stop the whole ship sinking. A bouncer at a club lets in only so many people per minute. And when the club is truly full, turning some people away keeps it safe for those inside.
+
+Tiny example: a service has 100 worker threads. Give 20 to the slow Reports dependency and 80 to everything else. If Reports hangs, only those 20 get stuck. A token bucket allows 50 requests per second with bursts of 100. When the queue is too long, new low-priority requests get 503 straight away.
+
+Words to know:
+- **Bulkhead**: isolated pools of resources per dependency.
+- **Thread pool / connection pool**: a fixed set of workers or connections.
+- **Rate limiting**: capping requests per time period.
+- **Token bucket**: a limiter where tokens refill steadily.
+- **Sliding window**: counting over the last rolling time period.
+- **Load shedding**: rejecting work to protect the system.
+
 ## Bulkhead
 
 Like ship compartments: one flooded section must not sink the rest. Give each dependency its own concurrency limit, so slow `reports` calls cannot take every thread from `checkout`. Kinds: semaphore, separate thread pool, separate deployments per tier.

@@ -8,6 +8,23 @@ objectives:
   - Use GETSET, GETDEL, MSET and MGET for multi-step work in one round trip
 ---
 
+## Explain it like I'm 10
+
+SET stores a value under a key, and GET reads it back. SET also has handy options: only set if the key is new, only set if it already exists, and give it an expiry time, all in one step.
+
+Think of putting a note in a locker. NX means "only if the locker is empty". XX means "only if there is already a note". EX means "throw this note away after 10 seconds". Doing it all at once matters, because if you put the note in and set the timer separately, you might forget the timer.
+
+Tiny example: SET seat:5 Ana NX succeeds. Then SET seat:5 Bo NX fails, because Ana already has it. GETDEL reads "Ana" and removes it in one go. MSET sets three keys in a single trip.
+
+**Words to know**
+- **SET / GET**: write and read a string value.
+- **NX / XX**: only if the key does not exist, or only if it does.
+- **EX / PX**: expiry in seconds or milliseconds.
+- **SETNX / SETEX**: older commands that do part of what SET options now do.
+- **GETSET / GETDEL**: read the old value while replacing or deleting it.
+- **MSET / MGET**: set or get many keys in one command.
+- **Round trip**: one request to Redis and its reply.
+
 ## SET is a Swiss-army knife
 
 Since Redis 2.6.12, `SET` takes options that replaced several older commands:

@@ -8,6 +8,22 @@ objectives:
   - Use slice/padStart/replaceAll/tagged templates correctly
 ---
 
+## Explain it like I'm 10
+
+A string is a piece of text. In JavaScript, text is stored as a row of small units, and most letters use one unit. But some characters, like many emoji, need two units, and some things you see as one symbol are built from several characters stuck together. So "how long is this text" has more than one honest answer.
+
+Think of beads on a string. Most letters are one bead. An emoji might be two beads glued together. A family emoji can be several emojis joined with invisible glue beads.
+
+Example: "cat" has length 3. A single smiley emoji has length 2, because it uses two units. Strings also never change in place; "cat".toUpperCase() makes a new string "CAT".
+
+**Words to know**
+- **Unicode**: the worldwide list that gives every character a number.
+- **UTF-16 code unit**: the 16-bit pieces JavaScript stores; .length counts these.
+- **Code point**: one Unicode character number, which may take two code units.
+- **Grapheme**: what a person sees as one character, possibly several code points.
+- **Template literal**: text in backticks that can include ${values}.
+- **Tagged template**: a function that processes a template literal's pieces.
+
 ## Strings are immutable sequences of UTF-16 code units
 
 `length` and indexing count **code units**. Characters outside the Basic Multilingual Plane (emoji, many CJK extensions) take two units (a surrogate pair). Iteration (`for...of`, spread) goes by **code point**. What a user perceives as one character (a **grapheme**, e.g. a flag or a family emoji) may be several code points.

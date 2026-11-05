@@ -8,6 +8,23 @@ objectives:
   - State the semantic and practical differences between GET and POST
 ---
 
+## Explain it like I'm 10
+
+When you fill in a form or click a link, the browser sends small pieces of information to the server, like "name = Mia". These are parameters. Some ride along in the web address itself, others travel tucked inside the request's body. There are also headers: notes about the request, like which language you prefer.
+
+Think of posting a parcel. Writing on the outside of the envelope is like the address bar: anyone handling it can see it. Things packed inside the box are like the body. Stickers such as "Fragile" or "Deliver in English" are like headers.
+
+Tiny example: the address /search?q=cats&page=2 carries q = "cats" and page = "2". A form that sends POST with colour=red and colour=blue gives one name with two values, so you ask for all values to get both.
+
+Words to know:
+- **Parameter**: a name and value sent by the browser, like q = cats.
+- **Query string**: the part of a web address after the question mark that holds parameters.
+- **Request body**: the hidden part of a request that can carry form data or files.
+- **Header**: a labelled note about the request, such as Accept-Language or Content-Type.
+- **GET vs POST**: GET asks to read something and should not change anything; POST sends data that may change things.
+- **Character encoding**: the rule for turning letters into bytes, such as UTF-8, so names like "Zoë" survive the trip.
+
+
 ## Where parameters come from
 
 `request.getParameter("q")` hides two sources:

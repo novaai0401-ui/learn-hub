@@ -8,6 +8,22 @@ objectives:
   - Define what makes it maintainable at scale
 ---
 
+## Explain it like I'm 10
+
+An automation framework is the structure your tests are built on: layers for tests, page interactions, helpers and reporting. Good structure keeps tests readable and easy to fix. Page objects and the screenplay pattern are two ways to organise interactions.
+
+It is like a well-run kitchen. Recipes are the tests. Prep stations handle chopping and sauces. A clear system means a new cook can find things and fix a dish without rebuilding the kitchen.
+
+Tiny example: a test says loginPage.signIn("ana"). The page object knows the field locators. If the button's label changes, you fix one line in the page object, not 40 tests. The screenplay pattern instead says "Ana attempts to sign in", built from small tasks an actor performs.
+
+Words to know:
+- Framework: the shared structure and code your tests use.
+- Layer: a level with one job, like tests, pages or utilities.
+- Page object: a class wrapping one page's locators and actions.
+- Screenplay pattern: organising tests around actors, tasks and questions.
+- Reporting: producing readable results.
+- Governance: rules for how the framework is used and changed.
+
 ## Layers
 
 ```

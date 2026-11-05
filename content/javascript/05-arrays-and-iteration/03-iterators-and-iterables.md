@@ -8,6 +8,21 @@ objectives:
   - Use Map and Set iteration order and early-exit return()
 ---
 
+## Explain it like I'm 10
+
+Many things can be stepped through one item at a time: lists, text, maps, sets. JavaScript has an agreed handshake for this. An iterable is something that can hand you a stepper; the stepper (iterator) gives you the next item each time you ask, and says when it is done.
+
+Think of a gumball machine. The machine is the iterable. Each turn of the knob is asking the iterator for "next", and you get one gumball, until it says "empty".
+
+Example: for each letter of "cat", JavaScript asks for next three times and gets c, a, t, then a "done" signal. Your own linked list can join in by following the same handshake.
+
+**Words to know**
+- **Iterable**: an object with a Symbol.iterator method that returns an iterator.
+- **Iterator**: an object with a next() method that returns the next value and a done flag.
+- **Symbol.iterator**: the special agreed name for "give me an iterator".
+- **for...of / spread**: language features that use the handshake to read every item.
+- **return()**: an optional iterator method called when a loop stops early, for clean-up.
+
 ## Two protocols
 
 * **Iterable**: has a `[Symbol.iterator]()` method that returns an iterator.

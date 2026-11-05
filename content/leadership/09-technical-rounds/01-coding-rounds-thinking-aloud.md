@@ -8,6 +8,22 @@ objectives:
   - Pace a 45-minute round and recover when stuck
 ---
 
+## Explain it like I'm 10
+
+In a coding interview, how you work matters as much as the final code. Saying your thinking aloud, in a useful way, lets the interviewer follow and help.
+
+**Picture it:** a cooking show. The chef does not cook in silence. They say "I am browning the onions first because it adds flavour", taste, and fix things as they go. A good show also keeps time: starter, main and pudding all fit in the hour.
+
+**Tiny example:** a 45-minute round leaves about 40 usable minutes: roughly 4 clarifying, 3 working a couple of examples by hand, 6 agreeing an approach before you type, 18 coding, 5 testing by tracing examples and edge cases, and 3 on complexity and follow-ups. Senior candidates are expected to drive this without being asked.
+
+**Words to know:**
+- **Thinking aloud**: explaining your reasoning as you work.
+- **Clarifying**: asking about inputs, limits and edge cases before coding.
+- **Brute force**: the simplest correct solution, often slow.
+- **Complexity**: how time or memory grows with input size.
+- **Edge case**: an unusual input, like an empty list.
+- **Dry run**: stepping through code by hand with an example.
+
 ## The phases
 
 | Phase | Minutes (of ~40 usable) | What you say |

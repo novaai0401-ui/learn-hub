@@ -8,6 +8,24 @@ objectives:
   - Design video upload, transcoding, adaptive bitrate streaming and delivery costs
 ---
 
+## Explain it like I'm 10
+
+This case study covers two systems. Typeahead (autocomplete) suggests the most popular completions as you type each letter. Video streaming handles uploading huge video files, converting them into many sizes, and playing them smoothly on any connection.
+
+Typeahead is like a word tree. Start at "c", go to "ca", then "cat"; at each branch a little sign already lists the top 5 popular words below it, so nobody has to search the whole tree. Video streaming is like cutting a long film into short clips at several picture qualities; your player picks the best quality your internet can handle for each next clip.
+
+Tiny example: you type "pi" and instantly see "pizza, pixel, piano, pigeon, pirate", read straight from the sign at the "pi" branch. On a slow train, the next 4-second clip loads at 480p instead of 1080p rather than freezing.
+
+Words to know:
+- **Trie**: a tree where each step down adds one letter of a word.
+- **Top-k**: the k most popular items, here stored at each tree node.
+- **Debounce**: waiting a moment after typing stops before sending a request.
+- **Transcoding**: converting a video into other sizes and formats.
+- **Bitrate ladder**: the set of quality levels a video is encoded at.
+- **Adaptive streaming**: the player switching quality based on network speed.
+- **DAG**: a set of tasks with "must happen before" links and no loops.
+- **Egress**: data sent out to viewers, usually the biggest cost.
+
 ## Typeahead (backend)
 
 **Requirements.** Suggest top 5 completions per prefix by popularity, p99 < 100 ms end to end, 10B queries/day ≈ 115k QPS (more as users type each letter), freshness within an hour for trends, no offensive suggestions.

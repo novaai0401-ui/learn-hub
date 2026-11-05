@@ -8,6 +8,24 @@ objectives:
   - Implement a circuit breaker and explain bulkheads and load shedding
 ---
 
+## Explain it like I'm 10
+
+In a system of many services, something is always slow or broken. Resilience patterns are habits that stop one sick part from taking down everything: finding healthy services, giving up after a while, retrying gently, and cutting off parts that keep failing.
+
+Think of calling a friend. You do not hold the phone forever (timeout). If the line is busy, you wait a bit longer each time, and a slightly random amount so everyone is not redialling at the same second (backoff with jitter). If your friend has not answered the last three times, you stop trying for ten minutes (circuit breaker). And you keep separate piggy banks so one expensive hobby cannot spend the lunch money (bulkheads).
+
+Tiny example: waits of 100, 200, then 400 milliseconds between three retries, then give up.
+
+Words to know:
+- **Service discovery**: finding the address of a healthy instance of a service.
+- **Timeout**: the longest you will wait for a reply.
+- **Deadline propagation**: passing "I give up at time T" down to the services you call.
+- **Exponential backoff**: doubling the wait between retries.
+- **Jitter**: a bit of randomness added to waits.
+- **Circuit breaker**: stops calling a failing service for a while (closed, open, half-open).
+- **Bulkhead**: separate resource pools so one problem cannot drain everything.
+- **Load shedding**: rejecting low-priority work early when overloaded.
+
 ## Service discovery
 
 | | Client-side | Server-side |

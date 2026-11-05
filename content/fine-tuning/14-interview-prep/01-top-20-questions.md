@@ -8,6 +8,22 @@ objectives:
   - Back answers with numbers you can compute on the spot
 ---
 
+## Explain it like I'm 10
+
+This lesson is a review: the twenty fine-tuning questions interviewers ask most, with crisp answers and the follow-up you should expect. It pulls the whole track together, from deciding whether to fine-tune, to SFT, LoRA, preference tuning, evaluation, cost and safety.
+
+Think of the night before a big exam, going through a sheet of the most likely questions with a friend. You already learned the chapters; now you practise saying each answer clearly, in a minute, and you guess what the examiner will ask next.
+
+Tiny example: "What is LoRA in one line?" Answer: freeze the original weights and train two thin matrices whose product is the change. Expected follow-up: "Why does one of them start at zero?" Because then the model starts exactly as the base.
+
+Words to know:
+- **SFT**: training on example question and answer pairs.
+- **Preference tuning**: training on better versus worse answer pairs, such as DPO.
+- **LoRA**: a small low-rank add-on trained instead of the full model.
+- **DPO**: a method that learns from preference pairs without a reward model.
+- **GRPO advantage**: an answer's score minus its group's average, divided by the spread.
+- **Follow-up**: the deeper question an interviewer asks after your first answer.
+
 Each answer is the version you would give out loud: a direct answer first, then the mechanism, then the trade-off.
 The *follow-up* line is what a good interviewer asks next.
 

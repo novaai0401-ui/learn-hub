@@ -8,6 +8,23 @@ objectives:
   - Know what native queries do to flushing and portability
 ---
 
+## Explain it like I'm 10
+
+Sometimes a query depends on what the user chose to filter, so you build it piece by piece in code. The Criteria API does this safely. Other times you need database features JPQL does not have, so you write plain SQL as a native query.
+
+Think of building a sandwich order on a screen. Only add "no onions" if they ticked the box, only add "extra cheese" if they asked. Criteria is building the order from ticked boxes. A native query is going into the kitchen and making something not on the menu, using the kitchen's own tools.
+
+Tiny example: if the user set minYear 2010, add published >= 2010; if they also set maxPrice 4500, add price_cents <= 4500. With nothing filled in, no conditions at all. A native query uses a window function to rank each author's books by price.
+
+**Words to know**
+- **Criteria API**: Java code that builds queries object by object.
+- **CriteriaBuilder / Predicate**: the builder, and a single condition.
+- **Dynamic filter**: conditions added only when needed.
+- **Type-safe**: mistakes are caught by the compiler.
+- **Native query**: a plain SQL query run through JPA.
+- **Window function / CTE / upsert**: SQL features such as ranking, WITH steps, and insert-or-update.
+- **Specification**: Spring Data's reusable wrapper around Criteria predicates.
+
 ## Criteria for dynamic filters
 
 When predicates depend on user input, concatenating JPQL strings is error-prone. Criteria builds the query as objects:

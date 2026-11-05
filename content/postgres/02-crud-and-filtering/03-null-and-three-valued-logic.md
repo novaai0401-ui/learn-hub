@@ -8,6 +8,23 @@ objectives:
   - Explain how NULL affects WHERE, aggregates, UNIQUE and NOT IN
 ---
 
+## Explain it like I'm 10
+
+NULL means "we do not know". It is not zero and not an empty word. Because it is unknown, comparing anything with NULL gives "unknown" too, not yes or no. Many SQL bugs come from forgetting this.
+
+Imagine a quiz where one student's score is missing. Is the missing score equal to 7? You cannot say yes, and you cannot say no. You can only say "I don't know". Postgres answers the same way, and WHERE only keeps rows whose answer is a clear yes.
+
+Tiny example: three pets have weights 4, 6 and NULL. "Weight not equal to 4" returns only the 6, because the unknown one might be 4. The average is 5, since the unknown is skipped, yet counting all rows still says 3.
+
+**Words to know**
+- **NULL**: a marker for a missing or unknown value.
+- **Three-valued logic**: answers can be true, false or unknown.
+- **IS NULL**: the correct way to test for a missing value.
+- **NOT IN trap**: if the list contains a NULL, NOT IN returns nothing at all.
+- **Aggregate**: a function like sum or average that combines many rows.
+- **COALESCE**: returns the first value that is not missing.
+- **NULLIF**: turns a chosen value into NULL, often to avoid dividing by zero.
+
 ## NULL compared to anything is NULL
 
 ```sql setup

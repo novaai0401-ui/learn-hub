@@ -8,6 +8,23 @@ objectives:
   - Transform arrays with $filter, $map and $reduce
 ---
 
+## Explain it like I'm 10
+
+Inside a group you need ways to combine values (add them, average them, collect them), and anywhere in a pipeline you need small calculators (multiply, compare, pick a month from a date, choose with an if).
+
+**Picture it:** after sorting coins into jars by country, you can count each jar, add up its value, note the biggest coin, or make a list of all years. Those are accumulators. A calculator you use on single coins, such as "value times 2" or "if older than 1950 say old", is an expression.
+
+**Tiny example:** sales on 3 Jan for 10 and 5 Jan for 20. Group by month: January total 30. To count only big sales, sum 1 when price is over 15 and 0 otherwise: 1.
+
+"First in group" only means something if you sorted before grouping.
+
+**Words to know:**
+- **Accumulator**: a group function such as `$sum`, `$avg`, `$min`, `$max`, `$push`, `$addToSet`, `$first`.
+- **Expression**: a calculation on values, like `$multiply`, `$cond`, `$month`.
+- **$cond**: if-then-else.
+- **"$field"**: a field's value in the current document.
+- **"$$var"**: a named variable, such as one defined in a sub-step.
+
 ```mongo setup
 db.sales.insertMany([
   { _id: 1, rep: "ann", region: "west", amount: 100, qty: 2, at: ISODate("2024-01-15T10:00:00Z"), items: ["pen", "ink"] },

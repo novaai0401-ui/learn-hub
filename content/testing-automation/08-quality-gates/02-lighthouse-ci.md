@@ -8,6 +8,23 @@ objectives:
   - Reduce run-to-run noise
 ---
 
+## Explain it like I'm 10
+
+Lighthouse measures how fast and healthy a web page is. Lighthouse CI runs it on every change and fails the build if scores or sizes go past set limits, called budgets. Speed numbers are noisy, so you run it several times. Careful: by default the check only looks at the best run, so you may need to ask for the middle one.
+
+It is like timing a runner. One run may be slow because of wind. You time three runs. If you only keep the best time, a runner who is slow two times out of three still looks fine; the middle time is fairer. You set a rule: "slower than 12 seconds means more training".
+
+Tiny example: the budget says the JavaScript bundle must stay under 300 kilobytes. A change adds a library and the bundle becomes 342, over by 42, so the check fails. Lab tests run on a set machine; field data comes from real users and can differ.
+
+Words to know:
+- Lighthouse: a tool that audits web pages for speed and quality.
+- Lighthouse CI: running Lighthouse automatically in CI.
+- Performance budget: a limit on a size or timing.
+- Assertion: a rule that fails if a budget is broken.
+- Noise: random variation in measurements.
+- Lab data: measurements from a controlled test.
+- Field data: measurements from real users.
+
 ## Setup
 
 ```bash

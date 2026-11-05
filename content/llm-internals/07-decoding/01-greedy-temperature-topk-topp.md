@@ -8,6 +8,27 @@ objectives:
   - Map these knobs to real API parameters
 ---
 
+## Explain it like I'm 10
+
+The model gives a list of chances for the next token, but something else has to actually choose one. That chooser is the decoder, and how it chooses changes the writing a lot.
+
+- **Greedy**: always take the top choice. Steady, but it can loop: "the dog sat on the dog sat on...".
+- **Pure sampling**: roll a die over every option. Lively, but sometimes you land on a silly rare token.
+- **Temperature**: makes the die more or less fair before you roll.
+- **Top-k**: only keep the k best options, then roll.
+- **Top-p (nucleus)**: keep the fewest best options whose chances add up to at least p, then roll. When the model is sure, that is just one or two; when it is unsure, many.
+
+Analogy: choosing an ice-cream flavour. Greedy always picks chocolate. Pure sampling might land on "pickle". Top-p says: only pick from the flavours that make up most of what people actually order.
+
+Tiny example: chances 0.4, 0.25, 0.2, 0.1, 0.05. With p = 0.5, keep the first two (0.4 + 0.25 = 0.65) and rescale them to about 0.62 and 0.38.
+
+Words to know:
+- **Decoder (decoding strategy)**: the rule for choosing the next token.
+- **Truncation**: cutting off unlikely options before sampling.
+- **Renormalise**: rescale the kept chances so they add up to 1 again.
+- **min-p**: keep only options at least a set fraction as likely as the top one.
+- **Deterministic**: gives the same result every time.
+
 ## The decoding problem
 
 The model gives a distribution over the next token; the **decoder** chooses one. The choice is not part of the

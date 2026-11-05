@@ -8,6 +8,21 @@ objectives:
   - Pick a strategy for a given requirement
 ---
 
+## Explain it like I'm 10
+
+Two more inheritance choices. Table-per-class gives each concrete subclass its own complete table, and searching all of them stacks results together. A mapped superclass just shares field definitions, without being an entity of its own, which is what most projects really want.
+
+Think of separate toy boxes: one full box for cars, one for boats, each with every label it needs. Finding "all vehicles" means emptying every box onto the floor. A mapped superclass is a stencil you use to draw the same "name" and "colour" labels on every box, but there is no "vehicle box" itself.
+
+Tiny example: card_payments and bank_payments each have id and amount. All payments needs UNION ALL of both. IDENTITY ids are forbidden here, because two tables could both produce id 1. A BaseEntity with id and createdAt adds those columns to every table that extends it.
+
+**Words to know**
+- **TABLE_PER_CLASS**: one full table per concrete class.
+- **UNION ALL**: stacking results from several queries.
+- **Concrete class**: a class you can create objects of.
+- **@MappedSuperclass**: a base class whose fields are mapped into subclasses' tables.
+- **Polymorphism**: treating different subclasses through their parent type.
+
 ## TABLE_PER_CLASS
 
 Every concrete class gets a full table with all inherited columns; there is no root table.

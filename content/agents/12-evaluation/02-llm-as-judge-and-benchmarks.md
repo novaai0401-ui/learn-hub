@@ -8,6 +8,24 @@ objectives:
   - Describe the major agent benchmarks and their caveats
 ---
 
+## Explain it like I'm 10
+
+Some answers cannot be checked with a simple rule, like "is this summary helpful?". So you ask another model to grade them using a clear checklist. Judges have habits that skew scores, so you check them against people. This lesson also explains two ways to measure reliability and the well-known agent tests.
+
+It is like a talent show judge. A good judge uses a scorecard, explains before scoring, and is checked against human graders. A bad judge always prefers the first act, the longest act, or acts that sound like themselves.
+
+Tiny example: an agent succeeds 3 times in 4 tries. Pass at 2 asks: in 2 tries, did at least one work? Very likely. Pass hat 2 asks: did both tries work? Much less likely, which is what a business needs.
+
+Words to know:
+- LLM as judge: using a model to grade outputs.
+- Rubric: the scorecard with clear criteria.
+- Pairwise comparison: the judge picks the better of two answers.
+- Position bias: favouring whichever answer comes first.
+- Calibration: checking the judge agrees with human graders.
+- pass at k: chance at least one of k tries succeeds.
+- pass hat k: chance all k tries succeed.
+- Benchmark: a shared public test set.
+
 ## LLM-as-judge
 
 When outcomes cannot be checked in code (tone, helpfulness, faithfulness of a summary), a model grades

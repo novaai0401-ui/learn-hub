@@ -8,6 +8,25 @@ objectives:
   - Rely on insertion order (3.7+) and know what breaks it
 ---
 
+## Explain it like I'm 10
+
+A dictionary stores pairs: a key and a value, like a word and its meaning. You look up by key, not position, and it stays fast with millions of entries.
+
+Think of coat pegs with names above them. To find Ann's coat you do not check every peg; from her name you work out exactly which peg is hers. A dict does that with a fingerprint of the key, called a hash. It also remembers the order coats were hung.
+
+Tiny example: ages holds ann 31 and bob 25. Asking for bob gives 25 at once; asking for zed with fallback -1 gives -1, not an error. Counting "the cat and the hat" ends with the: 2.
+
+Where the picture stops working: two keys can land on the same peg, so Python double-checks the name. And 1, 1.0 and True are equal, so they count as one key.
+
+Words to know:
+- **Key / value**: what you look up / what is stored.
+- **Hash**: a number from a key that says where to store it.
+- **Hash table**: storage that uses hashes for fast lookup.
+- **KeyError**: asking for a missing key.
+- **get / setdefault / pop / update**: read with fallback, insert if missing, remove and return, add many.
+- **Merge (|)**: combine dicts; the right side wins.
+- **View**: a live window onto keys, values or items.
+
 ## Lookup by hash
 
 A dict maps hashable keys to values via a hash table: `hash(key)` picks a slot, then `==`

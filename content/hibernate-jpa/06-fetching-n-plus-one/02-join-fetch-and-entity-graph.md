@@ -8,6 +8,22 @@ objectives:
   - Avoid duplicate parents and MultipleBagFetchException
 ---
 
+## Explain it like I'm 10
+
+To avoid N+1, ask Hibernate to load the related data in the same query. JOIN FETCH does this in a JPQL query, and an entity graph does it with an annotation on a repository method.
+
+Think of a school trip. Instead of driving back for each child's lunch, you pack the lunches into the same bus as the children.
+
+Tiny example: select a from Author a join fetch a.books loads 3 authors and all their books in one SQL statement. In Spring Data, @EntityGraph(attributePaths = "books") on findAll does the same. Because a join repeats the author once per book, the SQL returns an author with 2 books twice; Hibernate 6 removes the duplicate for you, while Hibernate 5 needed distinct.
+
+**Words to know**
+- **JOIN FETCH**: JPQL that loads an association in the same query.
+- **@EntityGraph**: an annotation listing associations to load with a query.
+- **attributePaths**: the association names in the graph.
+- **Collection fetch**: fetching a to-many association.
+- **Duplicates**: repeated parent rows from joining many children.
+- **DISTINCT**: removes duplicate parents; Hibernate 6 does it in memory automatically.
+
 ## JOIN FETCH
 
 ```java

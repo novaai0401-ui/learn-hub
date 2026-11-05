@@ -8,6 +8,21 @@ objectives:
   - Place a BFF relative to Next.js route handlers, micro-frontends and the API gateway
 ---
 
+## Explain it like I'm 10
+
+A Backend-for-Frontend is a thin server, often in Node, built and owned by a front-end team for their own app. It collects data from several backend services, handles login tokens safely, reshapes responses to exactly what the screen needs, and can cache results. It should not hold core business rules.
+
+Think of a personal shopper. Instead of you visiting the baker, the butcher and the greengrocer, the shopper visits all three and hands you one tidy bag with exactly what your recipe needs.
+
+Example: a product page needs details, price and reviews from three services. The BFF calls all three in parallel with a 300 ms timeout each. If reviews time out, it still returns details and price, with reviews marked unavailable.
+
+**Words to know**
+- **BFF (Backend-for-Frontend)**: a backend dedicated to one front end.
+- **Aggregation**: combining data from several services.
+- **Fan-out**: making many calls in parallel.
+- **Partial failure**: some calls fail while others succeed.
+- **Token handling**: keeping auth tokens on the server instead of in the browser.
+
 ## What and why
 
 A **BFF** is a server-side layer owned by a front-end team, shaped for one experience (web, mobile, partner portal). Instead of the browser making 7 calls to 5 microservices, joining data client-side and holding OAuth tokens, it makes one call to its BFF.

@@ -9,6 +9,22 @@ objectives:
   - Map the OWASP Top 10 to concrete Node controls
 ---
 
+## Explain it like I'm 10
+
+OWASP is a group that lists the most common web security problems. Injection is when user input is treated as code, for example as part of a database command or shell command. Prototype pollution is a JavaScript-specific trick that changes properties shared by every object. SSRF tricks your server into fetching addresses it should not.
+
+Think of a teacher reading out notes from pupils. If a note says "and also cancel homework for everyone" and the teacher just reads it as an instruction, that is injection.
+
+Example: building SQL as "WHERE name = '" + input + "'" with input "' OR '1'='1" returns every row. Using a placeholder (WHERE name = ?) treats the input as data only.
+
+**Words to know**
+- **OWASP Top 10**: a list of the most critical web security risks.
+- **SQL / NoSQL injection**: user input changing a database query.
+- **Command injection**: user input changing a shell command.
+- **Parameterised query**: sending input separately from the query text.
+- **Prototype pollution**: adding properties to Object.prototype via keys like __proto__.
+- **SSRF (server-side request forgery)**: making the server request internal or unintended URLs.
+
 ## OWASP Top 10 (2021) mapped to Node
 
 | Risk | Node-specific controls |

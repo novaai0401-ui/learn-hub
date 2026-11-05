@@ -8,6 +8,21 @@ objectives:
   - Compare the Edge and Node.js runtimes and pick one
 ---
 
+## Explain it like I'm 10
+
+Proxy, called middleware before Next 16, is code that runs before a request reaches a page. It can redirect, rewrite or add headers, for example sending logged-out users to the login page. A matcher says which paths it runs on. Next.js code can run in the lightweight Edge runtime or the full Node.js runtime, each with trade-offs; in Next 16, proxy itself always runs on Node.js.
+
+Think of a school gate guard. Before anyone reaches a classroom, the guard can say "go to reception first" or point you to a different room. The guard should be quick; long chats belong inside.
+
+Example: a proxy matching /dashboard/:path* checks for a session cookie; if missing, it redirects to /login.
+
+**Words to know**
+- **Proxy (formerly middleware)**: code that intercepts requests before routing.
+- **Matcher**: the path patterns the proxy runs on.
+- **Redirect / rewrite**: send the browser elsewhere / serve another path without changing the URL.
+- **Edge runtime**: a limited, fast-starting environment with web APIs only.
+- **Node.js runtime**: the full Node environment with all its modules.
+
 ## The rename (Next 16)
 
 | | `middleware.ts` (<= 15, deprecated in 16) | `proxy.ts` (16) |

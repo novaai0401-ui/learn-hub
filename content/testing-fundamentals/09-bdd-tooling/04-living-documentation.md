@@ -7,6 +7,22 @@ objectives:
   - Organise features by capability
 ---
 
+## Explain it like I'm 10
+
+Living documentation means your scenarios double as up-to-date documents of what the system does. Because they run as tests, they cannot quietly go out of date. Reports show which behaviours pass, and link scenarios to requirements.
+
+It is like a class noticeboard that updates itself. A printed timetable can be wrong after a change. A screen that checks each lesson every morning and shows the real timetable is always right.
+
+Tiny example: 12 scenarios tagged "billing" run nightly. The report says billing has 11 passing and 1 failing, linked to requirement 42. A manager reads the summary without opening any code.
+
+Words to know:
+- Living documentation: docs generated from tests, so they stay accurate.
+- Report: a readable summary of test results.
+- Traceability: linking tests to requirements.
+- Requirement: something the system must do.
+- Capability: a feature area, like billing or search.
+- Readable: written so non-programmers understand it.
+
 ## What makes docs "living"
 
 Static specs drift. A scenario fails when the system disagrees, so it stays true as long as it runs. Cyrille Martraire's book *Living Documentation* widens this: derive docs from the code and tests. Publish through Cucumber Reports, Serenity BDD (Java, TS), Pickles or Allure, ideally to a place business people visit.

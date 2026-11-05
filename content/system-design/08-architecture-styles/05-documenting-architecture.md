@@ -8,6 +8,22 @@ objectives:
   - Turn vague qualities into measurable NFRs and evaluate options with weighted scenarios
 ---
 
+## Explain it like I'm 10
+
+Good designs must be explained and remembered. This lesson covers C4 diagrams (pictures at four zoom levels), ADRs (short notes recording each big decision and why), quick trade-off reviews, and writing requirements that can be measured.
+
+Think of a city map app. You can zoom from the whole country, to the city, to a street, to one building; each level is for a different viewer. ADRs are like a diary entry: "we chose the red bike because it was cheaper; we accept it is heavier." And "the bus should be fast" is useless, while "the bus arrives within 5 minutes 99 times out of 100" can be checked.
+
+Tiny example: "search is fast" is vague; "99% of searches finish in under 300 ms at twice normal peak" is measurable.
+
+Words to know:
+- **C4 model**: four zoom levels of diagrams: context, containers, components, code.
+- **ADR (architecture decision record)**: a short document of one decision, its reasons and its costs.
+- **NFR**: non-functional requirement, a quality like speed or uptime.
+- **Quality-attribute scenario**: an NFR written as a situation with a measurable response.
+- **ATAM**: a method for weighing design options against prioritised quality goals.
+- **RPO / RTO**: how much data you may lose / how long recovery may take.
+
 ## The C4 model (Simon Brown)
 
 Four zoom levels, each for a different audience:

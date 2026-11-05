@@ -9,6 +9,22 @@ objectives:
   - Set timeouts and retries
 ---
 
+## Explain it like I'm 10
+
+A Tekton Pipeline does not just run Tasks one after another. It treats them as a graph: a Task starts as soon as all the Tasks it depends on are done. This lesson shows how skips, failures and "finally" Tasks behave.
+
+Think of making breakfast. You can boil the kettle and toast bread at the same time, but tea needs the kettle first, and the plate needs both tea and toast. If you skip toast because there is no bread, things depending only on toast are skipped too. Washing up always happens at the end, whatever went wrong.
+
+Tiny example: clone, then lint and test in parallel, then build after both. A "when" condition skips "deploy" if the branch is not main. If test fails, build never starts, and the "finally" task "notify" still runs and can read that the pipeline failed.
+
+Words to know:
+- **DAG**: directed acyclic graph, tasks with arrows and no loops.
+- **runAfter**: says one Task must wait for another.
+- **Result dependency**: using another Task's result also creates an ordering.
+- **when expression**: a condition that can skip a Task.
+- **finally task**: runs at the end regardless of success or failure.
+- **Aggregate status**: the overall result that finally tasks can read.
+
 ## Scheduling rules
 
 * A task starts when **all its dependencies have finished**. Dependencies are `runAfter` **and** implicit ones from

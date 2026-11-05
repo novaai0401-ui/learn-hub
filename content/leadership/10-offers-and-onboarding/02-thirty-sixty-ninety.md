@@ -8,6 +8,21 @@ objectives:
   - Present a 30/60/90 plan in an interview with concrete actions and outcomes
 ---
 
+## Explain it like I'm 10
+
+A 30/60/90-day plan says what you will do in your first three months in a new role: first learn, then contribute, then lead. Interviewers ask about it to see if you will start wisely.
+
+**Picture it:** joining a new football team. In the first month you learn the players, the drills and the coach's style. In the second you play well in your position and score a goal or two. In the third you start suggesting new tactics, because now people trust you.
+
+**Tiny example:** days 1 to 30: one-on-ones with every engineer, product and design partner; read past incidents. Days 31 to 60: fix one painful build issue. Days 61 to 90: propose a three-month technical roadmap. Changing big things in week one is a warning sign.
+
+**Words to know:**
+- **30/60/90 plan**: goals for the first 30, 60 and 90 days.
+- **Learn / contribute / lead**: the usual three phases.
+- **Quick win**: a small, visible improvement made early.
+- **Roadmap**: a plan of upcoming work over months.
+- **Listening tour**: early conversations to understand people and problems.
+
 ## Why interviewers ask
 
 "What would you do in your first 90 days?" tests whether you **listen before changing things**, understand that trust comes before influence, and can turn vague expectations into a plan. Michael Watkins's *The First 90 Days* popularised the framing; its core advice is to match your strategy to the situation (start-up, turnaround, realignment, sustaining success) and to secure early wins.

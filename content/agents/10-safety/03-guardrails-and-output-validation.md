@@ -8,6 +8,23 @@ objectives:
   - Explain SDK guardrails (OpenAI Agents SDK, NeMo Guardrails, Guardrails AI) at a high level
 ---
 
+## Explain it like I'm 10
+
+Guardrails are checks placed around an agent: on what the user sends in, on each tool call, on what tools send back, and on the final answer. They make sure answers have the right shape, hide private details, and stop the run completely if something dangerous shows up.
+
+It is like a bag check at the school gate and again at the exit. On the way in you check for anything not allowed. On the way out you check nothing secret leaves. A tripwire is the fire alarm: everybody stops at once.
+
+Tiny example from the lesson: the agent must return an invoice as JSON with a number "total" and a currency of EUR or USD. Its first reply is chatty text, its second has the total as a string, so each time it is told exactly what to fix. The third reply passes. Retries are limited, then it fails closed. An output containing a secret key like "sk-..." is blocked before anyone sees it.
+
+Words to know:
+- Guardrail: an automatic check on an agent's input or output.
+- Schema validation: checking data has the expected fields and types.
+- PII: details that identify a real person, like an email address.
+- Redaction: hiding sensitive text, such as replacing a card number with [card].
+- Tripwire: a guard that halts the whole run when triggered.
+- Re-ask: sending the model its mistakes and asking it to try again.
+- Fail closed: when unsure, block rather than allow.
+
 ## Four boundaries
 
 ```text

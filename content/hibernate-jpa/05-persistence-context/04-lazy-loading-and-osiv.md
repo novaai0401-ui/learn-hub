@@ -8,6 +8,22 @@ objectives:
   - Argue against open-session-in-view in production
 ---
 
+## Explain it like I'm 10
+
+Lazy loading means Hibernate does not load related data until you actually use it. That saves work, but if you try to use it after the database session has closed, you get an error. One Spring setting hides this by keeping the session open too long.
+
+Think of a library book with a note: "chapter 2 is in the back room, ask the librarian". If you read the note while the library is open, the librarian fetches it. If you read it at home, nobody can fetch it: that is LazyInitializationException. Keeping the library open all evening fixes it but wastes staff.
+
+Tiny example: load an Author and close the transaction, then call author.getBooks().size(), and it fails. With spring.jpa.open-in-view on, it works, but the web page runs hidden queries while rendering and holds a database connection the whole request.
+
+**Words to know**
+- **Lazy loading**: loading an association on first access.
+- **Proxy / placeholder**: a stand-in object that loads real data when used.
+- **LazyInitializationException**: error when lazy data is accessed after the session closed.
+- **FetchType.LAZY / EAGER**: load later, or load immediately.
+- **OSIV (open-session-in-view)**: keeps the session open through the whole web request.
+- **Fetch plan**: deciding up front which data a use case loads.
+
 ## What lazy means
 
 `@ManyToOne(fetch = LAZY)` puts a **proxy** (a generated subclass with only the id set) into the field.

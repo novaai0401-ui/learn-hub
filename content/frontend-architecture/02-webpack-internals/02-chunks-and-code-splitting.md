@@ -9,6 +9,25 @@ objectives:
   - Choose route-level vs component-level splitting and avoid over-splitting
 ---
 
+## Explain it like I'm 10
+
+Code splitting means not sending the whole app at once. Webpack cuts the bundle into pieces, called chunks, so the browser loads only what the current page needs, and the rest later.
+
+**Picture it:** a big picture book delivered in parts. You get the first chapter now. The chapter about dinosaurs comes only when you turn to it. Pictures used in every chapter are put in one shared envelope so they are not posted again and again.
+
+**Tiny example:** a settings page imported with `import()` becomes its own chunk, loaded only when someone opens settings. React, used everywhere, goes in a vendor chunk that rarely changes, so browsers can keep it cached.
+
+A preload hint says "you will need this right now"; prefetch says "you might need this soon, fetch it when idle".
+
+**Words to know:**
+- **Chunk**: one output file holding some modules.
+- **Entry chunk**: the chunk loaded first for an entry.
+- **Async chunk**: a chunk loaded later via dynamic `import()`.
+- **SplitChunksPlugin**: rules for pulling shared code into separate chunks.
+- **Vendor chunk**: third-party libraries.
+- **Runtime chunk**: webpack's small loader code.
+- **Prefetch / preload**: hints to fetch a chunk soon / right away.
+
 ## Three kinds of chunk
 
 - **Entry (initial) chunk**: the modules statically reachable from an entry. Loaded by `<script>` tags.

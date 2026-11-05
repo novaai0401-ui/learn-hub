@@ -8,6 +8,24 @@ objectives:
   - Measure self-consistency
 ---
 
+## Explain it like I'm 10
+
+AI judges have bad habits, just like people. They may be too kind, prefer whichever answer they see first, prefer longer answers, prefer their own writing, or give different scores to the same thing. You find these habits by swapping things around and seeing if the verdict changes.
+
+It is like a talent show judge who always prefers the first act. To test this, you show acts A then B, then B then A. If the judge picks whichever came first both times, that is position bias, not a real preference.
+
+Tiny example: you show 10 pairs in both orders. In 3 pairs, the winner flips when the order flips, a 30 percent flip rate. Those 3 are sent to a human.
+
+Words to know:
+- Bias: a steady tilt that makes judgements unfair.
+- Leniency: grading too kindly.
+- Position bias: favouring the answer in a certain position.
+- Length bias: favouring longer answers.
+- Self-preference: favouring answers from the same model.
+- Anchoring: being pulled by an earlier number or hint.
+- Flip rate: how often a verdict changes when a meaningless detail changes.
+- Escalation: passing unclear cases to a human.
+
 | Bias | What it looks like | Mitigation |
 |---|---|---|
 | Leniency / sycophancy | Passes too much | Require evidence, calibrate on labelled failures |

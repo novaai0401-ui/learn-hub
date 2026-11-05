@@ -8,6 +8,23 @@ objectives:
   - Explain ubiquitous language and why anemic models are a smell
 ---
 
+## Explain it like I'm 10
+
+Domain-driven design (DDD) is about shaping code around the real business. Two building blocks: entities, which have an identity that lasts, and value objects, which are defined only by their values.
+
+**Picture it:** you are an entity: you stay you even if you change your hair, school or name. A five-pound note is a value: any five-pound note is as good as another, and you do not care which one you get.
+
+**Tiny example:** a Customer with id 42 stays the same customer when their address changes. An Email value object checks its format when made and never changes; two Emails with "a@b.com" are equal. Passing raw strings everywhere instead, so an email and a name can be mixed up, is primitive obsession.
+
+**Words to know:**
+- **DDD**: domain-driven design, modelling software on the business domain.
+- **Entity**: an object with an identity that persists over time.
+- **Value object**: an immutable object compared by its values.
+- **Primitive obsession**: using plain strings and numbers for domain concepts.
+- **Branded type**: a TypeScript trick to make, say, an `Email` string a distinct type.
+- **Anemic domain model**: objects with data but no behaviour.
+- **Bounded context**: an area of the business where words have one meaning.
+
 ## Strategic context in one paragraph
 
 Domain-Driven Design (Eric Evans, 2003) has a **strategic** side (bounded contexts, context maps,

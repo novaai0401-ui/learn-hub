@@ -8,6 +8,26 @@ objectives:
   - Distinguish static factory methods, Factory Method and Abstract Factory
 ---
 
+## Explain it like I'm 10
+
+Creational patterns are well-known recipes for making objects. This lesson covers three. A singleton makes sure there is only ever one of something. A builder helps you make an object that has lots of options. A factory decides which kind of object to make for you.
+
+A singleton is like a school having exactly one head teacher. Everyone who asks "who is the head?" gets the same person. Java's enum is the safest way to guarantee this, because sneaky tricks like reflection or copying cannot make a second one.
+
+A builder is like ordering a pizza step by step: "large, no cheese, add olives, add basil, done". At "done" the shop checks the order makes sense, for example no more than 3 toppings, and then hands you a finished pizza that cannot be changed.
+
+A factory is a post office counter: say "by email" or "by text", and the clerk picks the right service.
+
+Example: asking the notifier factory for "SMS" gives a text sender that says "sms: hello"; asking for "pigeon" is refused.
+
+Words to know:
+- **Design pattern**: a reusable, named solution to a common design problem.
+- **Singleton**: a class with exactly one instance.
+- **Lazy initialization**: creating something only when it is first needed.
+- **Builder**: an object that collects options step by step, then builds the result.
+- **Factory**: code that decides which concrete class to create.
+- **Immutable**: cannot be changed after it is built.
+
 ## Singleton variants
 
 | Variant | Lazy | Thread-safe | Notes |

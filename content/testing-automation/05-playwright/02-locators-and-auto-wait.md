@@ -8,6 +8,22 @@ objectives:
   - Use retrying assertions rather than one-shot checks
 ---
 
+## Explain it like I'm 10
+
+A locator describes how to find something on the page, but does not search until you use it. When you act, Playwright waits until the element is ready, visible, enabled and still. Its assertions also keep re-trying until they pass or time out.
+
+It is like telling a friend "the red door at the end of the hall". They only go and look when you say "knock on it". Before knocking, they wait until the door is visible and nothing is in the way.
+
+Tiny example: a button is disabled for half a second while data loads. A click waits until it is enabled, then clicks. "Expect heading to have text Done" re-checks for up to 5 seconds. Using role and name, like "button, Save", is better than a fragile CSS path.
+
+Words to know:
+- Locator: a lazy description of how to find an element.
+- Lazy: not doing the work until needed.
+- Auto-wait: waiting automatically until an element can be acted on.
+- Actionability: the checks that an element is ready, like visible and enabled.
+- Web-first assertion: an assertion that retries until true.
+- Timeout: the maximum waiting time.
+
 ## Locators are lazy
 
 A `Locator` is a *recipe*, not an element handle. It re-resolves against the live DOM at each action, so a re-render between steps does

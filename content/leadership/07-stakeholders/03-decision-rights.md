@@ -8,6 +8,24 @@ objectives:
   - Apply disagree-and-commit and escalation paths
 ---
 
+## Explain it like I'm 10
+
+Many decisions stall because nobody knows who actually decides. Decision-rights tools like RACI and DACI make that explicit, so the right people are asked and one person makes the final call.
+
+**Picture it:** deciding the class party theme. If everyone thinks they decide, there is endless arguing. Better: one pupil runs the process, the teacher makes the final call, a few classmates give ideas, and everyone else is told the result.
+
+**Tiny example:** DACI for "pick a charting library": Driver is the lead engineer, Approver is the head of engineering (exactly one), Contributors are two team leads, Informed are all front-end engineers. If two Approvers are listed, the matrix is broken.
+
+Once a decision is made, "disagree and commit" means you say your view, then fully support the result.
+
+**Words to know:**
+- **Decision rights**: who is allowed to make which decisions.
+- **RACI**: Responsible, Accountable, Consulted, Informed.
+- **DACI**: Driver, Approver, Contributors, Informed.
+- **Accountable / Approver**: the single person who owns the final call.
+- **Disagree and commit**: support a decision you argued against.
+- **Escalation**: taking an unresolved decision to someone higher.
+
 ## Most stalled decisions are unclear decision rights
 
 When a cross-team decision drags on, the cause is usually not the technical question but that **nobody knows who decides**. Two common frameworks make it explicit.

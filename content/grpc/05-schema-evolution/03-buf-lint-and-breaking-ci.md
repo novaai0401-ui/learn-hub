@@ -8,6 +8,24 @@ objectives:
   - Implement a few lint rules to understand what they enforce
 ---
 
+## Explain it like I'm 10
+
+buf is a popular tool for working with .proto files. It checks style (lint), formats files, and compares your changes against the main branch to catch breaking changes before they are merged.
+
+Think of a teacher who marks homework against two lists: a style guide ("use full sentences") and a "do not change past answers" rule. If you rewrite an answer that someone else already relies on, the teacher stops it before it goes on the wall.
+
+Tiny example: buf.yaml says version: v2, lint uses STANDARD rules, breaking uses FILE rules. Running buf lint warns that a field should be snake_case. Running buf breaking --against main fails because field 3 changed type. In CI, that failure blocks the pull request.
+
+The Buf Schema Registry stores and shares schemas between teams.
+
+Words to know:
+- **buf**: a command-line tool for protobuf linting, formatting, breaking checks and code generation.
+- **Lint**: checking for style and best-practice problems.
+- **buf.yaml**: buf's configuration file.
+- **Breaking check**: comparing against an earlier version to find incompatible changes.
+- **CI pipeline**: automated checks that run on every change.
+- **Buf Schema Registry (BSR)**: a hosted store for proto schemas.
+
 ## buf.yaml (v2)
 
 ```yaml

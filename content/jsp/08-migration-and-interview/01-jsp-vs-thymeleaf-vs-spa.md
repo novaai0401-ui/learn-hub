@@ -8,6 +8,23 @@ objectives:
   - Translate common JSP constructs to Thymeleaf
 ---
 
+## Explain it like I'm 10
+
+There are several ways to build web pages. JSP builds the page on the server with Java. Thymeleaf also builds it on the server, but its templates are plain HTML files that open fine in a browser. A single-page app (SPA), such as one made with React, builds the page in the browser and only asks the server for data. Moving an old JSP app to something newer is best done a piece at a time.
+
+Think of replacing an old bridge. You do not knock it down and leave everyone stranded. You build the new bridge alongside, move one lane of traffic at a time, and remove the old one only when nothing uses it.
+
+Tiny example: an app has three pages: /home, /cart and /account. A gateway in front sends /cart to the new React app and the other two to the old JSP app. Next month /account moves too. Finally /home moves and the old app is switched off.
+
+Words to know:
+- **Thymeleaf**: a server-side template engine using natural HTML templates.
+- **Natural template**: a template that is still valid HTML when opened directly.
+- **SPA**: single-page application, where the browser renders pages with JavaScript.
+- **Server-side rendering**: building the HTML on the server before sending it.
+- **Strangler fig**: a migration pattern that replaces an old system route by route behind a router.
+- **Gateway**: the front door that decides which system handles each address.
+
+
 ## Comparison
 
 | | JSP | Thymeleaf | SPA (React) + REST |

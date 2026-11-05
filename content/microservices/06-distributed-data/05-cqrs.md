@@ -8,6 +8,23 @@ objectives:
   - Handle replays idempotently
 ---
 
+## Explain it like I'm 10
+
+CQRS means using one model for writing data and a separate model for reading it. The read model is shaped for fast queries and kept up to date from events, which means it can lag slightly behind.
+
+Think of a library. The back office keeps the detailed records of every book loan (the write model). The front desk has a printed list "most popular books this week", updated every few minutes (the read model). The list is fast to read, but might be a little out of date.
+
+Tiny example: when an order is placed, the write side saves it and emits OrderPlaced. A projection listens and updates a "customer order summary" table with total spent. A dashboard reads that table instantly. If the projection has a bug, you fix it and rebuild the table by replaying all past events.
+
+Words to know:
+- **CQRS**: Command Query Responsibility Segregation.
+- **Command**: a request that changes data.
+- **Query**: a request that reads data.
+- **Write model / read model**: the structures for changing data and for reading it.
+- **Projection**: code that builds a read model from events.
+- **Lag**: the delay before the read model catches up.
+- **Rebuild**: recreating a read model from the full event history.
+
 ## Idea
 
 Greg Young's Command Query Responsibility Segregation: separate models for changing and reading. Can be the same database with different code, or a denormalised read store (Elasticsearch, Redis) fed by events. Separate from event sourcing, though often paired.

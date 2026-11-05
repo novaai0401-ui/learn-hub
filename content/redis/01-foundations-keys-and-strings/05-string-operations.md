@@ -8,6 +8,23 @@ objectives:
   - Know when a string blob beats a hash and when it does not
 ---
 
+## Explain it like I'm 10
+
+A Redis string is really a box of bytes, up to 512 MB. It can hold text, a number, a picture or a packed-up object. You can add to the end, measure it, or read just a slice.
+
+Think of a long strip of paper tape. You can stick more tape on the end (APPEND), measure how long it is (STRLEN), read letters 3 to 6 (GETRANGE), or overwrite a few letters in the middle (SETRANGE).
+
+Tiny example: SET log "hi". APPEND log " there" makes it "hi there". STRLEN gives 8. GETRANGE log 0 1 gives "hi". Storing a user as one JSON string is simple, but changing one field means rewriting the whole string; a hash lets you change one field.
+
+**Words to know**
+- **Byte array**: a sequence of raw bytes.
+- **APPEND**: add bytes to the end of a string.
+- **STRLEN**: the length in bytes, not letters.
+- **GETRANGE / SETRANGE**: read or overwrite part of a string by position.
+- **Serialized blob**: an object packed into bytes, such as JSON.
+- **Hash**: a Redis map of fields, covered later.
+- Where the picture stops working: STRLEN counts bytes, so an accented letter can count as 2.
+
 ## Strings are byte arrays
 
 A Redis string is an arbitrary byte sequence, not text — binary-safe means `\0` and any encoding are

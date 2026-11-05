@@ -8,6 +8,22 @@ objectives:
   - Defend trade-offs on caching, boundaries, auth and deployment
 ---
 
+## Explain it like I'm 10
+
+Senior interviews ask you to design a whole Next.js system: an online shop with millions of products and many languages, a migration of a large old app, or an internal dashboard. You structure the answer: requirements, rendering per page, caching, data, deployment and trade-offs. The lesson also estimates how many servers you need for server rendering.
+
+Think of planning a huge school trip. How many pupils, which places, how many buses, what if a bus breaks down, and who is in charge of what.
+
+Example: 2,000 requests per second at peak, with 90% answered from cache, leaves 200 to render. At 60 ms of CPU each, that keeps 12 cores busy. Running pods at only 60% for headroom, you need about 20 one-core pods. With no cache at all, it would be about 200 pods.
+
+**Words to know**
+- **System design**: planning the architecture of a whole system.
+- **Requirements**: what the system must do and how well.
+- **Capacity planning**: estimating servers needed for expected load.
+- **Throughput**: requests handled per second.
+- **Headroom**: spare capacity for spikes.
+- **Migration plan**: steps to move from an old system to a new one safely.
+
 ## How to structure the answer
 
 ```text

@@ -8,6 +8,22 @@ objectives:
   - Choose the right form for readability and performance
 ---
 
+## Explain it like I'm 10
+
+Sometimes you only need to know whether a match exists, not see it. A semi join finds rows that have at least one partner. An anti join finds rows that have none. Both avoid duplicate rows that a normal join can create.
+
+Think of a class register. "Which children brought at least one library book?" is a semi join; you tick each child once, even if they brought five books. "Which children brought no book?" is an anti join.
+
+Tiny example: customers Ana, Bo and Cy. Ana has 3 orders, Bo has 1, Cy has 0. EXISTS returns Ana and Bo once each. NOT EXISTS returns Cy. NOT IN can go wrong: if any order has an empty customer id, it returns nobody.
+
+**Words to know**
+- **Semi join**: keep rows that have at least one match, each shown once.
+- **Anti join**: keep rows that have no match at all.
+- **EXISTS**: true if a small inner query finds any row.
+- **NOT EXISTS**: true if the inner query finds nothing.
+- **Subquery**: a query inside another query.
+- **NOT IN trap**: a single NULL in the list makes NOT IN return no rows.
+
 ## Semi join: "customers who have at least one order"
 
 ```sql setup

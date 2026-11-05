@@ -8,6 +8,22 @@ objectives:
   - Degrade gracefully with RemainingSteps
 ---
 
+## Explain it like I'm 10
+
+Graphs can loop: try, check, try again. But every loop needs a way to stop, or it runs forever and burns money.
+
+Think of practicing a basketball free throw. Shoot, check if it went in, shoot again. A good coach says "at most 3 tries". The gym also has a closing time, so even a forgetful coach cannot keep you there all night.
+
+Example: a writer node drafts, a checker grades it. If the grade is low and attempts are under 3, go back. After attempt 3, stop and return the best draft.
+
+Words to know:
+- **Cycle**: an edge that points back to an earlier node, making a loop.
+- **Termination**: the condition that ends the loop.
+- **Attempt counter**: a number in state that counts tries.
+- **Recursion limit**: a hard cap on total steps; the run errors when it is reached.
+- **RemainingSteps**: a value a node can read to see how many steps are left and finish gracefully.
+- **Reflection**: the model reviewing and improving its own output.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

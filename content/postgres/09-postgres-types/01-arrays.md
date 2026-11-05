@@ -8,6 +8,23 @@ objectives:
   - Convert between rows and arrays with unnest and array_agg
 ---
 
+## Explain it like I'm 10
+
+An array lets one column hold a small list, like the tags on a blog post. Postgres can search inside the list and turn it back into rows.
+
+Think of a lunchbox with compartments. One box, but inside are an apple, a sandwich and a biscuit. You can ask "does this lunchbox have an apple?" or "does it have both apple and biscuit?" without opening a separate box for each food.
+
+Tiny example: post 1 has tags {pg, sql}, post 2 has {pg}, post 3 has {js}. Asking which posts contain pg returns 1 and 2. Unnesting the tags and counting gives pg 2, sql 1, js 1.
+
+**Words to know**
+- **Array**: an ordered list of values of the same type in one column.
+- **ANY**: true if a value equals any element of the array.
+- **Containment (@>)**: true if one array holds all elements of another.
+- **Overlap (&&)**: true if two arrays share at least one element.
+- **unnest**: turns array elements into separate rows.
+- **array_agg**: the opposite, gathering rows into an array.
+- Where the picture stops working: real lunchboxes can mix anything, but a Postgres array holds only one type.
+
 ## Array basics
 
 ```sql setup

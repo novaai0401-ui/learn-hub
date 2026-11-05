@@ -8,6 +8,23 @@ objectives:
   - Choose between async def, def, to_thread and a process pool
 ---
 
+## Explain it like I'm 10
+
+FastAPI runs async def endpoints on a single event loop and plain def endpoints in a pool of helper threads. The key rule: never do slow blocking work inside async def, or every request waits.
+
+Think of one very fast chef (the event loop) who juggles many orders by starting the oven and moving on. If the chef stops to stare at one pot for 5 minutes, nobody else gets served. Plain def endpoints are handed to a team of about 40 helpers so the chef stays free.
+
+Tiny example: an async def endpoint calls time.sleep(2). Ten requests now take 20 seconds in total, one after another. Using await asyncio.sleep(2), they all finish in about 2 seconds. Or make it plain def, and the helpers handle it.
+
+**Words to know**
+- **async def**: a coroutine function that can pause with await.
+- **await**: pause here until the result is ready, letting other work run.
+- **Event loop**: the scheduler that runs async tasks.
+- **Blocking call**: code that holds the thread while waiting, like time.sleep or a sync database call.
+- **Thread pool**: a group of worker threads for sync code.
+- **AnyIO limiter**: caps the thread pool, at 40 by default.
+- **run_in_threadpool**: moves a blocking call off the loop.
+
 ## The rule FastAPI follows
 
 | You write | FastAPI runs it | Blocking call inside? |

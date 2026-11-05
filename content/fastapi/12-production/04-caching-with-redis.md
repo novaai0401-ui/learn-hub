@@ -8,6 +8,24 @@ objectives:
   - Explain stampedes, stale-fill races and Redis failure handling
 ---
 
+## Explain it like I'm 10
+
+A cache keeps quick copies of slow answers so you do not ask the database every time. Redis is a popular shared cache. This lesson covers how to use it from FastAPI safely, and what to do when it is out of date or down.
+
+Think of a class whiteboard where the teacher writes today's lunch menu copied from the kitchen's book. Pupils read the board instead of walking to the kitchen. If the kitchen changes the menu, the board must be wiped. If the board falls down, pupils can still walk to the kitchen, just more slowly.
+
+Tiny example: GET /products/1 looks for key shop:v1:product:1 in Redis. On a miss, it reads the database, stores it for 5 minutes (plus random extra in real code), and returns it. After a price change commits, the app deletes that key. A missing book is cached as "not found" briefly, so repeated lookups do not hammer the database. If Redis times out, the app falls back to the database.
+
+**Words to know**
+- **Cache-aside**: the app checks the cache, then loads and fills it on a miss.
+- **redis.asyncio**: the async Redis client for Python.
+- **Key design**: clear key names with a version and tenant.
+- **TTL with jitter**: expiry time plus a random amount.
+- **Invalidation**: removing stale entries after data changes.
+- **Negative caching**: caching "not found" results.
+- **Stampede**: many requests rebuilding the same entry at once.
+- **Fallback**: what to do when the cache is unavailable.
+
 ## Where a shared cache fits
 
 | Layer | Shared across workers and pods? | Good for |

@@ -8,6 +8,23 @@ objectives:
   - Use positional parameters and bash -c correctly
 ---
 
+## Explain it like I'm 10
+
+A script is a file full of commands you could have typed yourself. There are a few ways to run it, and they differ in one big way: does it run in a fresh helper, or right inside your current shell?
+
+Imagine a recipe card. You can hand it to a new cook in another kitchen (a fresh shell). Whatever mess they make stays in their kitchen. Or you can follow the card yourself in your own kitchen (source). Then any change, like moving the salt, stays with you. A third option, exec, is like handing your apron to the new cook and leaving: you are replaced.
+
+Tiny example: a script that sets NAME=Ana. Run it normally, and your shell still has no NAME afterwards. Source it, and NAME is Ana in your shell.
+
+The first line, starting with "#!", tells the computer which program should read the file.
+
+Words to know:
+- **Shebang**: the first line "#!" plus a program path, telling the kernel which interpreter to use.
+- **source**: run a file's commands inside the current shell.
+- **exec**: replace the current shell with another program.
+- **Positional parameters**: the arguments given to a script, called $1, $2 and so on.
+- **Exit status**: a number a program returns; 0 means success.
+
 ## The shebang is read by the kernel
 
 When you run `./deploy.sh`, the kernel's `execve()` looks at the first two bytes. If they are `#!`, it runs the

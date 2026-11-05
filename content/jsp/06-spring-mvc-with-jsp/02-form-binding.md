@@ -8,6 +8,23 @@ objectives:
   - Render errors and redisplay submitted values
 ---
 
+## Explain it like I'm 10
+
+Web forms send everything as text. Spring can take that text and fill a Java object for you, turning "9" into a number and checking it. If something is wrong, it collects the problems so the page can show "Age must be a number" next to the right box. Spring's form tags make the HTML form and the object match up.
+
+Think of a teacher copying answers from a paper quiz into a grade book. They check each answer fits the column, and if one does not, they put a sticky note next to it instead of guessing. They also only copy the questions that are on the quiz, so nobody can sneak in "give me an A" as an extra line.
+
+Tiny example: the form sends name = "Zara" and age = "ten". Name copies fine; age fails to become a number, so an error is recorded and the form is shown again with "Zara" still filled in. If someone also sends admin = true, an allow-list ignores it.
+
+Words to know:
+- **Data binding**: copying request parameters into an object's fields, converting types as needed.
+- **form:form / modelAttribute**: Spring's form tag and the name of the object it is tied to.
+- **BindingResult**: the object that holds binding and validation errors.
+- **form:errors**: a tag that prints those errors beside the right field.
+- **Mass assignment**: an attack that sets fields the form never meant to expose.
+- **Validation**: checking values follow rules, like "not blank" or "at least 1".
+
+
 ## The Spring form tag library
 
 ```jsp

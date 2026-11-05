@@ -8,6 +8,21 @@ objectives:
   - Distinguish a genuine bug from StrictMode noise
 ---
 
+## Explain it like I'm 10
+
+StrictMode is a development helper. It deliberately runs some things twice, including mounting, unmounting and mounting components again, to expose code that is not safe to repeat. None of this happens in the production build.
+
+Think of a fire drill. The school practises leaving the building to make sure everyone knows the way. If someone gets lost in a drill, it is better to find out now than in a real fire.
+
+Example: an effect subscribes to a chat room but has no cleanup. In StrictMode it subscribes twice and you see duplicate messages. Adding a cleanup that unsubscribes fixes it, and also fixes real bugs that would appear when users navigate away and back.
+
+**Words to know**
+- **StrictMode**: a wrapper that adds extra development checks.
+- **Double invocation**: calling render functions or effects twice on purpose.
+- **Mount / unmount**: a component appearing on or being removed from the screen.
+- **Idempotent**: safe to run more than once with the same result.
+- **Cleanup**: code that undoes an effect.
+
 ## What it does (development only)
 
 ```tsx

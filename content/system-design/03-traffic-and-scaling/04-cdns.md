@@ -8,6 +8,24 @@ objectives:
   - Use versioned URLs, surrogate keys and origin shield to protect the origin
 ---
 
+## Explain it like I'm 10
+
+A CDN is a network of servers spread around the world that keeps copies of your files close to users. A visitor in Tokyo gets the picture from a nearby server instead of one across the ocean, so pages load faster and your main server does less work.
+
+Think of a bakery chain. The main bakery (the origin) bakes the bread, and little corner shops in every town keep loaves on the shelf. If a shop runs out, it asks the main bakery for more. A label on each loaf says how long it stays fresh before the shop must check again.
+
+Tiny example: a file named app.3f9a.js can sit on shelves for a year, because a new version gets a new name. The home page is checked every time, but the shop just asks "has it changed?" and usually hears "no".
+
+Words to know:
+- **CDN**: content delivery network, a worldwide set of caching servers.
+- **Origin**: your own server that holds the real content.
+- **PoP**: point of presence, one CDN location.
+- **Cache-Control**: the header that says who may store a response and for how long.
+- **Cache key**: the label used to decide if two requests want the same stored copy.
+- **Invalidation (purge)**: telling the CDN to throw away a stored copy.
+- **Origin shield**: one middle CDN layer that collects misses so the origin is asked once.
+- **Edge compute**: small programs that run on CDN servers.
+
 ## How a CDN works
 
 ```text

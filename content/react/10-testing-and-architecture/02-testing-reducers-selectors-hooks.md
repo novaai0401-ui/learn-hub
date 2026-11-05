@@ -8,6 +8,21 @@ objectives:
   - Decide what to unit test and what to cover with RTL integration tests
 ---
 
+## Explain it like I'm 10
+
+Much of an app's logic lives in plain functions like reducers and selectors. These are easy to test: give an input, check the output, no screen needed. The lesson shows how to write such tests, use a table of cases, and decide which things to test in small unit tests and which in bigger integration tests.
+
+Think of testing a calculator's maths chip on its own before building it into the calculator. It is quick, and if a sum is wrong you know exactly where.
+
+Example: a table of cases for a cart reducer: add 1 apple to an empty cart gives 1 apple; add another gives 2; remove one gives 1.
+
+**Words to know**
+- **Unit test**: tests one small piece in isolation.
+- **Integration test**: tests several pieces working together.
+- **Testing pyramid**: many unit tests, fewer integration tests, few end-to-end tests.
+- **Table-driven test**: one test looping over a list of input and expected output pairs.
+- **State machine**: a model with defined states and allowed transitions.
+
 ## The testing pyramid for React apps
 
 | Layer | What | Tools |

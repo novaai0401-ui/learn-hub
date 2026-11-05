@@ -8,6 +8,23 @@ objectives:
   - Pick between shallow clone, partial clone and sparse checkout
 ---
 
+## Explain it like I'm 10
+
+Git keeps every version of every file forever, so big files like videos or huge datasets make a repository slow and heavy. This lesson covers tools to keep big repositories fast.
+
+Think of a library where every old edition of every book stays on the shelves. For thin books, fine. For giant picture atlases, the shelves overflow. Solutions: keep a card saying "the atlas is in the basement" (LFS), only borrow the latest editions (shallow clone), borrow catalog cards and fetch books when needed (partial clone), or only open the aisles you need (sparse checkout).
+
+Tiny example: a 2 GB game repo. With LFS, the 300 MB video becomes a tiny pointer file in Git. "git clone --filter=blob:none" downloads history without file contents until you need them.
+
+Words to know:
+- **Git LFS**: stores big files elsewhere, keeping small pointers in Git.
+- **File locking**: LFS feature so two people do not edit the same binary.
+- **Shallow clone**: only the most recent commits.
+- **Partial clone (blobless / treeless)**: skip file contents or folder lists until needed.
+- **Sparse checkout**: only some folders appear on disk.
+- **Cone mode**: the fast, folder-based sparse rule style.
+- **scalar / maintenance**: tools that keep huge repos tuned in the background.
+
 ## Why large files hurt
 
 Every version of every file lives in history, and a normal clone downloads **all of history**. A 200 MB video edited

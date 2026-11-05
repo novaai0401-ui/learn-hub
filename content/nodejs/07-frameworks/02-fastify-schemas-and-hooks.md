@@ -8,6 +8,22 @@ objectives:
   - Use plugins, decorators and encapsulation (and fastify-plugin to break it)
 ---
 
+## Explain it like I'm 10
+
+Fastify is a Node web framework focused on speed and structure. Each request goes through a fixed series of stages called hooks, where you can add logic. You describe request and response shapes with JSON Schema: requests are validated, and responses are turned into JSON faster and without leaking extra fields. Plugins keep their additions private unless you choose to share them.
+
+Think of a car assembly line with fixed stations. At each station you can add your own step. A template at the end checks the car matches the design and removes anything not on the spec sheet.
+
+Example: a response schema listing only id and name means a user object that also has passwordHash is sent as just { id, name }.
+
+**Words to know**
+- **Hook**: a function run at a lifecycle stage, like onRequest or preHandler.
+- **JSON Schema**: a standard format describing JSON data shapes.
+- **Ajv**: the validator Fastify uses for JSON Schema.
+- **Response schema**: a schema used to serialise responses quickly and safely.
+- **Plugin**: a reusable unit registering routes, hooks or decorators.
+- **Encapsulation**: plugin changes stay inside its scope unless explicitly shared.
+
 ## Why Fastify
 
 Fastify (v5 since Sept 2024, Node 20+) is built around **schemas**: route input is validated by Ajv-compiled functions and output is serialised by `fast-json-stringify` functions generated from the response schema. Routing is a radix tree (find-my-way) instead of a regex list. Result: typically 2-3x Express's throughput on JSON APIs, plus the safety of declared contracts. It also has first-class async handlers and a structured logger (pino) built in.

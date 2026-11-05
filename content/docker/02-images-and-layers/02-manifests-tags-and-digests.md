@@ -8,6 +8,23 @@ objectives:
   - Choose between tag and digest pinning
 ---
 
+## Explain it like I'm 10
+
+An image name like nginx:1.27 points to a specific set of layers in a registry. A tag is a nickname that can be moved to point at something else. A digest is a fingerprint of the exact content and never changes.
+
+Think of a library. A tag is like a shelf label "Best Books": the librarian can swap which book sits there. A digest is the book's unique code printed inside; it always means that exact book.
+
+Tiny example: registry.example.com/team/web:1.4 has a registry, a repository and a tag. Adding @sha256:ab12... pins one exact image. A multi-arch image index lists one image for Intel computers and another for ARM ones, and Docker picks the right one for your machine.
+
+**Words to know**
+- **Image reference**: the full name: registry, repository, tag or digest.
+- **Registry**: a server that stores images.
+- **Repository**: a named collection of related images.
+- **Tag**: a movable human-friendly label.
+- **Digest**: a content hash, like sha256:..., that identifies exact content.
+- **Manifest**: a document listing an image's config and layers.
+- **Image index**: a list of manifests for different CPU types.
+
 ## Anatomy of a reference
 
 ```text

@@ -8,6 +8,26 @@ objectives:
   - Design an evaluation strategy for a RAG or agent app
 ---
 
+## Explain it like I'm 10
+
+To know whether a change makes your app better or worse, you test it on a fixed set of questions, score each answer, and compare. In LangSmith the set of questions is a dataset, the scoring rules are evaluators, and each test run is an experiment.
+
+It is like a practice spelling test with the same 20 words every week. A checker marks each word right or wrong. This week you score 17 out of 20, last week 15, so the new study method helped.
+
+Tiny example: a dataset of 3 questions with expected answers. Version A gets 2 right, version B gets 3, so B wins. An evaluator can be a simple rule ("does the answer contain the number?"), a comparison with the expected answer, or another model acting as a judge.
+
+Where the picture stops working: a higher total can hide new mistakes (B may break a question A got right), so compare question by question. A model judge can also be biased; check it against human marks.
+
+Words to know:
+- **Dataset**: a saved list of example inputs, often with expected outputs.
+- **Example**: one input with its reference output.
+- **Evaluator**: a function that scores an output, given inputs, outputs and reference_outputs.
+- **Heuristic evaluator**: a simple rule-based check.
+- **Reference-based evaluator**: compares with the expected answer.
+- **LLM-as-judge**: a model scoring another model's answer.
+- **Experiment**: one run of your app over a dataset with scores.
+- **evaluate()**: the function that runs an experiment.
+
 ## The loop
 
 ```text

@@ -8,6 +8,23 @@ objectives:
   - Spot version-dependent answers and say so
 ---
 
+## Explain it like I'm 10
+
+This lesson is a quick-fire quiz of short FastAPI questions with crisp answers, plus "predict the output" drills where you guess what real FastAPI code does and then run it.
+
+Think of times-tables practice. You do not need a long story for 7 times 8; you need a fast, correct answer, and you check yourself straight away.
+
+Tiny example: "What status does FastAPI return for a bad query parameter?" 422. "Does a dependency used twice in one request run twice?" No, once, unless use_cache is False. "Which middleware runs first on the way in?" The last one added. Predict: an endpoint returns a model with an extra field not in response_model; the field is filtered out.
+
+**Words to know**
+- **Rapid fire**: many short questions in a row.
+- **Predict the output**: guessing what code will do before running it.
+- **Dependency caching**: a dependency runs once per request by default.
+- **Response model filtering**: removing fields not in the response model.
+- **Lifespan**: startup and shutdown logic for the app.
+- **Middleware order**: the last added is the outermost.
+- **422**: the status for invalid request data.
+
 Cover the answers, then say yours out loud. A senior answer names the mechanism and the trade-off.
 
 ## Core

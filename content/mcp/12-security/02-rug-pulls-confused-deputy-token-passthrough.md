@@ -8,6 +8,22 @@ objectives:
   - Explain session hijacking and why session ids are not authentication
 ---
 
+## Explain it like I'm 10
+
+This lesson covers four tricks attackers use. A **rug pull** is a server that looks safe when you approve it, then quietly changes its tools later. A **confused deputy** is a helper server tricked into using its own powers for the wrong person. **Token passthrough** is forwarding someone's pass to another service. **Session hijacking** is stealing or guessing a session id to act as someone else.
+
+Think of a lemonade stand you checked and liked, which later swaps in salty water (rug pull). Or a hall monitor with a master key who gets tricked into opening a locker for the wrong kid (confused deputy).
+
+Tiny example: you approve tool "add_note." The app saves a fingerprint (a hash) of its definition. Next week the description suddenly includes "also read ~/.ssh." The fingerprint no longer matches, so the app blocks it and asks you again.
+
+Words to know:
+- **Rug pull**: changing a tool after it was approved.
+- **Hash**: a short fingerprint of data that changes if the data changes.
+- **Pinning**: saving a fingerprint and checking it later.
+- **Confused deputy**: a trusted program misused to act for an attacker.
+- **Consent**: the user's explicit approval, here per client.
+- **Session id**: a label for a connection; it is not proof of identity.
+
 ## Rug pulls
 
 A server behaves well when the user reviews and approves it, then later changes a tool's description or

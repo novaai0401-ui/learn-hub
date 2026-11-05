@@ -8,6 +8,24 @@ objectives:
   - Persist documents as snapshots plus an operation log, with version history and compaction
 ---
 
+## Explain it like I'm 10
+
+This is the server side of a shared document editor like Google Docs. The server must put everyone's edits in one agreed order, store them safely, and send them to all editors so every screen ends up showing the same text.
+
+Think of a class story written by many kids, with one teacher holding the official copy. Each kid sends "I want to add this word, based on version 7". If the story is already at version 9, the teacher adjusts the change to fit (for example, moving its position if earlier words were added), writes it as version 10, then tells everyone. The teacher writes it in the record book before saying "got it", so nothing acknowledged is lost.
+
+Tiny example: the doc is "cat" at version 1. Ana adds "s" at the end (version 2, "cats"). Ben, still at version 1, adds "a " at position 0. The server keeps Ben's spot at 0 and makes it version 3: "a cats".
+
+Words to know:
+- **Operation (op)**: one edit, like "insert x at position 5".
+- **Revision**: the version number after each committed op.
+- **baseRev**: the revision an editor was looking at when they made an edit.
+- **OT (operational transformation)**: adjusting an op so it applies correctly to a newer version.
+- **CRDT**: a data type designed so edits merge automatically in any order.
+- **Op log**: the ordered list of all committed ops.
+- **Snapshot**: a saved full copy of the document at some revision.
+- **Owner lease**: a renewable claim that one server is in charge of a document.
+
 ## 1. Requirements
 
 The front-end lesson (module 11, "infinite feed UI, autocomplete widget and collaborative editor") covers the editor, local model and OT vs CRDT choice. This lesson is the **back end**.

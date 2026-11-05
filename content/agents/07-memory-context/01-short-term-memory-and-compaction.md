@@ -8,6 +8,23 @@ objectives:
   - Compare sliding windows, summaries, tool-result clearing and note files
 ---
 
+## Explain it like I'm 10
+
+A model can only read a limited amount of text at once. For an agent, that window is its working memory, and long tasks fill it up. So you have to shrink old parts of the conversation without breaking anything important.
+
+It is like a small whiteboard during a long lesson. When it fills up, you rub out old details and write a short summary in the corner. But if you rubbed out a question and left its answer, the answer would make no sense. So questions and answers are rubbed out together.
+
+Tiny example: a window holds 100 lines and you have used 95. You replace 60 old lines with a 5-line summary, and replace a long old file result with "[result cleared, re-run read_file to see]". Old tool results go first, because they are usually most of the text and can be fetched again.
+
+Words to know:
+- Context window: the most text a model can read in one go.
+- Working memory: the part of memory used for the task right now.
+- Sliding window: keep only the newest messages.
+- Summarization: replacing old messages with a short summary.
+- Compaction: shrinking the conversation while keeping it valid.
+- Tool pair: a tool request and its result, which must stay together.
+- Context rot: models getting worse as the window gets very full.
+
 ## Working memory = the message list
 
 Everything the model knows in a turn is in the context: system prompt, tool definitions, history, tool

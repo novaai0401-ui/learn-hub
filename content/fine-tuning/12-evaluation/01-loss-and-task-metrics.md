@@ -8,6 +8,22 @@ objectives:
   - Pick metrics that reflect the product goal
 ---
 
+## Explain it like I'm 10
+
+After fine-tuning, how do you know it worked? Loss is a quick general number for how surprised the model is by correct answers. But the real question is whether it does the job well, so we also use task scores: exact matches, word overlap, valid JSON, or code that passes tests.
+
+Think of a driving lesson. "How nervous did the learner look?" is like loss: useful, quick, but not the test. The driving test itself (did they park, stop at the light, signal) is the task metric. You need both, and the test is what decides.
+
+Tiny example: the gold answer is "Paris, France" and the model says "Paris". Exact match gives 0. Token F1 sees one of two words shared and gives partial credit. For code: if 3 of 20 tries pass the tests, pass@1 is 3 divided by 20, which is 0.15.
+
+Words to know:
+- **Held-out loss**: the loss on examples not used for training.
+- **Perplexity**: the exponential of the loss; only comparable with the same tokenizer and masking.
+- **Exact match**: score 1 only if the answer equals the gold answer after tidying.
+- **Token F1**: a partial-credit score based on shared words.
+- **Precision / recall**: how many predicted items were right, and how many right items were found.
+- **pass@k**: the chance that at least one of k code attempts passes the tests.
+
 ## Loss and perplexity
 
 Held-out loss (mean token NLL on a validation split) is the cheapest signal and the first thing to watch for

@@ -8,6 +8,21 @@ objectives:
   - Explain exactly which components re-render when a context value changes
 ---
 
+## Explain it like I'm 10
+
+When two components need the same data, you move that data up to their closest shared parent and pass it down. Passing it through many layers is called prop drilling. Context can skip layers, but every component reading it re-renders when its value changes, so it is not a full state manager.
+
+Think of two siblings who share a toy. Instead of each having half, a parent keeps it and hands it to whoever needs it. Context is like announcing over a loudspeaker: handy, but everyone listening reacts every time.
+
+Example: a search box and a results list both need the query, so it lives in their parent. Putting it in a context with lots of other values makes every reader re-render on each keystroke.
+
+**Words to know**
+- **Lifting state**: moving state to a common ancestor.
+- **Prop drilling**: passing props through components that do not use them.
+- **Composition**: passing components as children to avoid drilling.
+- **Context propagation**: how a new provider value reaches all consumers.
+- **Consumer**: a component reading a context.
+
 ## Where should state live?
 
 1. Find every component that reads or writes it.

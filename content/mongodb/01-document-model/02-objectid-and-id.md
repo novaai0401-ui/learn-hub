@@ -8,6 +8,23 @@ objectives:
   - Choose between ObjectId and a natural key for _id
 ---
 
+## Explain it like I'm 10
+
+Every document needs a name tag that no other document in its collection shares. MongoDB calls that tag `_id`. If you do not give one, your program makes one for you, called an ObjectId.
+
+**Picture it:** a library stamps each new book with a number. The first part of the number is the date it arrived, so newer books usually have bigger numbers. Two books can never share a number, and once stamped the number never changes.
+
+**Tiny example:** books stamped on Monday start with "Mon", books on Tuesday with "Tue". Sorting by stamp roughly sorts by arrival day, but two books stamped in the same second may come out in either order.
+
+Sometimes a book already has a natural unique number, like an ISBN, and you can use that as the tag instead.
+
+**Words to know:**
+- **_id**: the required, unique, unchangeable key of a document.
+- **ObjectId**: a 12-byte generated id that begins with a timestamp.
+- **Driver**: the library your app uses to talk to MongoDB; it usually creates the ObjectId.
+- **Natural key**: a real-world unique value, like an email, used as the id.
+- **E11000**: the error code for "this unique value already exists".
+
 ## Every document has an `_id`
 
 If you insert without `_id`, the **driver** (not the server) generates an `ObjectId`. `_id` is:

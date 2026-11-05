@@ -8,6 +8,23 @@ objectives:
   - Convert objects to text with Out-String and -join
 ---
 
+## Explain it like I'm 10
+
+The -f operator builds text from a template with numbered slots. You can also tell each slot how to show a number or date, how wide it should be, and how to line up.
+
+Think of a fill-in-the-blanks worksheet: "Hello {0}, you scored {1} points." You hand in a list of answers and each blank is filled in order. You can also write "show this as money" or "make this 5 letters wide" next to a blank.
+
+Tiny example: '{0} scored {1:F1}' -f 'Ana', 9.26 gives Ana scored 9.3. '{0,5}' -f 42 pads 42 to five characters. '{0:yyyy-MM-dd}' -f (Get-Date) gives a date like 2026-11-05.
+
+Different countries write numbers and dates differently, so the "culture" setting can change the output.
+
+Words to know:
+- **Composite formatting**: a template with {0}, {1} slots.
+- **Format string**: a code like N2 (number with 2 decimals) or yyyy (year).
+- **Alignment**: padding a value to a width, left or right.
+- **Culture**: regional settings for numbers, dates and currency.
+- **ToString()**: the method that turns any object into text.
+
 ## Composite formatting
 
 `'template' -f args` is .NET `String.Format`. Placeholders are `{index[,alignment][:format]}`.

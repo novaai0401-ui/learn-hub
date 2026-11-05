@@ -8,6 +8,23 @@ objectives:
   - Know when the builtin beats the hand-rolled loop
 ---
 
+## Explain it like I'm 10
+
+Two kinds of helpers here. The "walrus" (:= looks like a walrus face on its side) names a value in the middle of a check, so you work it out once and reuse it. The rest are built-ins for sorting, flipping and checking whole collections without writing loops.
+
+Imagine weighing a parcel. Without the walrus you weigh it to see if it is heavy, then weigh it again for the label. With it you weigh once, write the number on a sticky note, and use the note for both jobs.
+
+Tiny example: double 1, 5, 9, 12 and keep results above 8; the walrus doubles once: 10, 18, 24. Sorting ann 31, bob 25, cy 31 by age puts bob first, and ann stays before cy because ties keep their order.
+
+Words to know:
+- **Assignment expression (:=)**: names a value inside an expression.
+- **map / filter**: apply a function to every item / keep items that pass.
+- **sorted / reversed**: a sorted new list / walk backwards.
+- **Key function**: tells sort, min or max what to compare.
+- **Stable sort**: ties keep their original order.
+- **Lazy**: works items out only when asked.
+- **next with a default**: first match, or a fallback.
+
 ## Assignment expressions (`:=`)
 
 PEP 572 lets you bind a name **inside** an expression. The classic use is reading a value once

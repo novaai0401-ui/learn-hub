@@ -8,6 +8,21 @@ objectives:
   - Explain state preservation across conditional branches
 ---
 
+## Explain it like I'm 10
+
+React keeps a component's state only if, on the next render, the same type of component appears in the same place in the tree with the same key. Change the type, move it, or change its key, and React throws away the old state and starts fresh.
+
+Think of lockers in a hallway. React decides whose stuff is in a locker by the locker's position and the name tag on it, not by who you think should be there.
+
+Example: a ternary shows <Counter /> for Alice or <Counter /> for Bob in the same spot. The count carries over when you switch, because it is the same type in the same place. Give them key="alice" and key="bob" and each gets its own fresh count.
+
+**Words to know**
+- **Identity**: how React decides a component is "the same one" as before.
+- **Position**: where in the parent's children a component appears.
+- **Type**: which component or tag is rendered.
+- **key**: an explicit identity; changing it forces a reset.
+- **State preservation**: keeping state across renders.
+
 ## The rule
 
 State belongs to a **slot in the rendered tree**, identified by the path of `(type, key or index)` from the root. If the slot's identity is the same in the next render, state is preserved; otherwise it is destroyed.

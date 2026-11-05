@@ -8,6 +8,24 @@ objectives:
   - Use -Force and ShouldContinue appropriately
 ---
 
+## Explain it like I'm 10
+
+Some functions change things: they delete files, stop services or restart computers. ShouldProcess lets your function support -WhatIf ("tell me what you would do") and -Confirm ("ask me first"), just like built-in cmdlets.
+
+Think of a haircut. A careful hairdresser first shows you in the mirror where they would cut (WhatIf), and for big changes asks "are you sure?" (Confirm). Small trims can just happen; a shaved head always gets a question.
+
+Tiny example: with [CmdletBinding(SupportsShouldProcess)], code like if ($PSCmdlet.ShouldProcess('old.log','Delete')) { Remove-Item old.log } prints "What if: Performing Delete on old.log" when run with -WhatIf, and deletes nothing.
+
+ConfirmImpact says how risky an action is; $ConfirmPreference sets how risky something must be before PowerShell asks automatically.
+
+Words to know:
+- **SupportsShouldProcess**: enables -WhatIf and -Confirm on a function.
+- **ShouldProcess()**: the check that decides whether to really act.
+- **-WhatIf**: describe changes without making them.
+- **-Confirm**: ask before each change.
+- **ConfirmImpact**: Low, Medium or High risk level.
+- **-Force**: skip confirmation when the caller is sure.
+
 ## Why
 
 Any function that **changes state** (deletes files, stops services, calls an API that writes) should support `-WhatIf` (show what would happen) and `-Confirm` (ask first). Interviewers ask this to check you write production-safe tooling. PSScriptAnalyzer flags `Remove-`/`Set-`/`Stop-` functions without it (`PSUseShouldProcessForStateChangingFunctions`).

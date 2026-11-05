@@ -8,6 +8,20 @@ objectives:
   - Shield without isolating
 ---
 
+## Explain it like I'm 10
+
+A Scrum Master helps the Product Owner manage the backlog well and helps managers support the team instead of micromanaging it. Good relationships here protect the team's focus and make sure the right things get built.
+
+Think of a school trip. The teacher (Product Owner) decides where to go; the head teacher (management) approves money and time. A good helper makes sure the plan is clear and that nobody keeps changing the bus route mid-journey.
+
+Tiny example: the backlog has 120 points of work, and the team does about 30 points a Sprint. So the Scrum Master can show management it will take about 4 Sprints, which helps set realistic expectations.
+
+Words to know:
+- **Product Backlog management**: keeping the list of work clear and ordered.
+- **Stakeholder**: someone with interest in the product, like a manager or user.
+- **Micromanagement**: controlling every small detail of the team's work.
+- **Forecast**: a likely range, not a promise.
+
 ## With the PO
 
 Partners. Help the PO write outcome-based goals, keep about two Sprints of ready work, and say no with data. If absent, make the cost visible and agree a delegate. Traps: a proxy with no authority; a ticket manager; a PO who assigns work.

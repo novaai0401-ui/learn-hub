@@ -8,6 +8,21 @@ objectives:
   - Check whether a change is safe at N and N-1
 ---
 
+## Explain it like I'm 10
+
+During almost every deploy there is a period when the old version and the new version are both alive at the same time. That period is the compatibility window, and everything that talks between versions must keep working during it.
+
+Think of a school changing its timetable format. For a week, some teachers have the old printout and some have the new one. If the new one renames "Period 3" to "Block C" with no note, teachers using old sheets go to the wrong room. The change must be readable by both groups until everyone has the new sheet.
+
+Tiny example: v2 of an API adds a field "currency". v1 servers still running ignore it, fine. But if v2 removes the field "price", any v1 client or v1 message consumer still expecting "price" breaks. Old mobile apps can stay around for months, so their window is long.
+
+Words to know:
+- **Version N / N-1**: the new version and the one before it.
+- **Compatibility window**: the time both versions coexist.
+- **Backward compatible**: new code still accepts what old code sends.
+- **Forward compatible**: old code tolerates what new code sends.
+- **Schema**: the agreed shape of data in a database or message.
+
 During any non-recreate rollout, version N and version N-1 run together. They share: the database, caches, queues, other services, and clients. So **each change must work with the neighbouring version, in both directions**, since a rollback reverses the order.
 
 | Interface | Safe | Unsafe |

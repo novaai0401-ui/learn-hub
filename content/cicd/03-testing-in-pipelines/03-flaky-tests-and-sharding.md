@@ -8,6 +8,23 @@ objectives:
   - Balance test shards by duration with a greedy algorithm
 ---
 
+## Explain it like I'm 10
+
+A flaky test sometimes passes and sometimes fails with no code change, which makes people stop trusting the pipeline. Sharding splits a big test suite across several machines so it finishes faster.
+
+Flaky: like a doorbell that rings only some of the time. After a while nobody believes it, and when a real visitor comes, nobody answers. You either fix it or take it off the door until it is fixed (quarantine).
+
+Sharding: like four friends each marking a quarter of a pile of homework. To finish together, you split by how long each piece takes, not just by count.
+
+Tiny example: test "checkout timer" failed 6 times in the last 100 runs and then passed on rerun each time: flaky. It is quarantined: it still runs but no longer blocks merges, and a ticket is opened. The suite of 400 tests takes 20 minutes; split into 4 shards by past durations, each takes about 5.
+
+Words to know:
+- **Flaky test**: non-deterministic pass or fail.
+- **Rerun history**: records of tests failing then passing on retry.
+- **Quarantine**: temporarily stop a flaky test from blocking.
+- **Sharding**: splitting tests across parallel workers.
+- **Duration-based splitting**: balancing shards by how long tests took before.
+
 ## What flaky means
 
 A flaky test passes and fails on the **same code**. Causes, roughly by frequency in front-end and service suites:

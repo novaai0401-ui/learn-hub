@@ -8,6 +8,21 @@ objectives:
   - Apply the rule of three and recognise "the wrong abstraction"
 ---
 
+## Explain it like I'm 10
+
+Three short sayings. DRY: keep each piece of knowledge in one place. KISS: keep it simple. YAGNI: do not build things before you need them.
+
+**Picture it:** if the school's phone number is written on 30 posters and it changes, you must find all 30. Keeping it on one notice that posters point to is DRY. But do not glue two unrelated posters together just because they look similar; if they need to change for different reasons, they are different knowledge.
+
+**Tiny example:** a tax rate of 20 percent typed in five files is real duplication: one fact, five copies. Two functions that happen to look alike but serve different teams are not, and merging them can create the "wrong abstraction", which is worse than duplication.
+
+**Words to know:**
+- **DRY**: Don't Repeat Yourself, about knowledge, not identical text.
+- **KISS**: Keep It Simple, Stupid; prefer the plainest working design.
+- **YAGNI**: You Aren't Gonna Need It; skip speculative features.
+- **Single source of truth**: one authoritative place for a fact.
+- **Wrong abstraction**: a shared piece forced onto cases that differ, which grows tangled flags.
+
 ## DRY: one source of truth for each piece of knowledge
 
 Hunt and Thomas (The Pragmatic Programmer, 1999): "Every piece of knowledge must have a single,

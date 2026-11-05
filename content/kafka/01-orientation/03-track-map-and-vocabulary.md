@@ -8,6 +8,22 @@ objectives:
   - Trace one record from producer to consumer through the vocabulary
 ---
 
+## Explain it like I'm 10
+
+This lesson is the map for the whole Kafka track: what you should know first, how the modules build on each other, and the key words you must use precisely in an interview.
+
+Think of the first day at a new school. You get a building map, a timetable, and a list of words everyone uses ("homeroom", "period", "assembly"). Knowing the words exactly matters: if you say "classroom" when you mean "assembly hall", people get confused.
+
+Tiny example: tracing one record. A producer sends "order 7" with key "customer-3". The key decides it lands in partition 1. The leader broker for partition 1 writes it at offset 52, followers copy it, and then a consumer in the "billing" group reads offset 52 and commits 53, meaning "next I want 53".
+
+Words to know:
+- **Producer / consumer**: writes records / reads records.
+- **Key**: a value that decides which partition a record goes to.
+- **Partition / offset**: an ordered slice of a topic / a position in it.
+- **Leader / follower**: the replica that handles writes / copies that follow it.
+- **Replica**: one copy of a partition.
+- **Commit**: a consumer saving the next offset it will read.
+
 ## Prerequisites
 
 * JavaScript (all runnable cells are JS simulations; no imports, no network).

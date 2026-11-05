@@ -8,6 +8,22 @@ objectives:
   - Mock only at boundaries you own or cannot control
 ---
 
+## Explain it like I'm 10
+
+A test double is a stand-in for a real part of your app during a test, like a pretend payment service. Stubs return set answers, spies record calls, mocks check calls were made as expected, and fakes are simple working copies. Used too much, they make tests that pass while the real app is broken.
+
+It is like a stunt double in a film. They stand in for the star in risky scenes. But if every scene uses a double, you never see whether the real star can act.
+
+Tiny example: a spy wraps sendEmail. The code calls it once with "welcome". The spy records one call with "welcome", so the test can check it. But if you mock every part of your own code, the test only proves your code calls your mocks. For your own parts, a fake, like a little in-memory list of users, is usually better.
+
+Words to know:
+- Test double: any stand-in used in a test.
+- Stub: returns prepared answers.
+- Spy: records how it was called.
+- Mock: a double with expectations that are checked.
+- Fake: a light working version, like an in-memory store.
+- Over-mocking: replacing so much that the test no longer tests real code.
+
 ## The vocabulary (Gerard Meszaros)
 
 | Double | What it does | Assert on |

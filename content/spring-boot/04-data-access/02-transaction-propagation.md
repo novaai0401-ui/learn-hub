@@ -8,6 +8,23 @@ objectives:
   - Explain the "rollback-only" UnexpectedRollbackException trap
 ---
 
+## Explain it like I'm 10
+
+A transaction makes several database changes all-or-nothing. When one transactional method calls another, propagation decides: join the existing transaction, pause it and start a fresh one, or refuse.
+
+Think of a group project. REQUIRED means "if a group is already working, join it; otherwise start one". REQUIRES_NEW means "set the group's work aside, do my own separate piece, then come back". MANDATORY means "I only work inside an existing group". NEVER means "I refuse to work inside a group".
+
+Tiny example: placeOrder runs in a transaction and calls logAudit with REQUIRES_NEW. If placeOrder later fails and rolls back, the audit row is still saved. But if an inner REQUIRED method fails, it marks the shared transaction "rollback only", and the outer commit fails even if you caught the error.
+
+**Words to know**
+- **Transaction**: a group of changes that commit or roll back together.
+- **@Transactional**: marks a method to run inside a transaction.
+- **Transaction manager**: the Spring component that starts, commits and rolls back.
+- **Propagation**: the rule for how a method relates to an existing transaction.
+- **REQUIRED / REQUIRES_NEW / NESTED**: join, start a separate one, or use a savepoint inside the current one.
+- **SUPPORTS / MANDATORY / NEVER**: join if one exists, require one, or forbid one.
+- **Rollback-only**: a mark that forces the transaction to roll back.
+
 ## What the interceptor actually does
 
 `@Transactional` is implemented by `TransactionInterceptor`, which wraps your bean in a proxy (module 5). On every call:

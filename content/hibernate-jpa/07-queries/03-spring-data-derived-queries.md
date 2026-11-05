@@ -8,6 +8,22 @@ objectives:
   - Choose between derived methods, @Query and Specifications
 ---
 
+## Explain it like I'm 10
+
+Spring Data reads repository method names and builds queries from them. This lesson shows exactly what the names turn into, the meaning of exists, count and delete methods, and when a name gets too long.
+
+Think of ordering by saying a sentence: "find books by author and year, ordered by title". The shopkeeper splits it into parts and knows what to fetch. But a sentence 20 words long becomes hard to read; then it is better to write the order down clearly.
+
+Tiny example: findByAuthorAndYearOrderByTitle("Dahl", 1988) becomes a query with where author = ? and year = ? order by title. existsByIsbn returns true or false. deleteByAuthor("Dahl") loads every matching book first and deletes them one by one, which can be slow for many rows.
+
+**Words to know**
+- **Derived query**: a query built from a method name.
+- **Subject and predicate**: the find/count/exists part, and the By... conditions.
+- **existsBy / countBy**: return whether any match, or how many.
+- **deleteBy**: loads matching entities and removes each one, running lifecycle callbacks.
+- **@Modifying @Query**: a hand-written bulk update or delete in one statement.
+- **Rule of thumb**: switch to @Query when the name gets hard to read.
+
 ## Method name parsing
 
 ```java

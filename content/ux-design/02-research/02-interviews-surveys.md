@@ -8,6 +8,23 @@ objectives:
   - Avoid common survey biases and compute a margin of error
 ---
 
+## Explain it like I'm 10
+
+Interviews are conversations with users to learn their needs and stories. Surveys ask many people the same written questions. Both go wrong easily if questions hint at the answer you want or are confusing.
+
+It is like asking a friend about a film. "Wasn't that film amazing?" pushes them to say yes. "What did you think of the film?" lets them answer honestly. On a survey, "How happy and relaxed were you?" asks two things at once.
+
+Tiny example: bad, "Would you use a feature that saves you time?" Almost everyone says yes. Better, "Tell me about the last time you booked an appointment." A survey sent only to happy customers gives a falsely rosy result. Always ask permission before recording someone.
+
+Words to know:
+- Interview: a guided conversation with a user.
+- Survey: a set of written questions sent to many people.
+- Leading question: a question that pushes toward a certain answer.
+- Double-barrelled question: two questions in one.
+- Sampling bias: asking a group that does not represent everyone.
+- Consent: permission to take part and be recorded.
+- Research ops: the processes that support research, like recruiting and storing data.
+
 ## Interviews
 
 Run 5 to 15 semi-structured conversations, recruited by behaviour rather than demographics. Exclude

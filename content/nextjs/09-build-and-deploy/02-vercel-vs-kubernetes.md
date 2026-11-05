@@ -8,6 +8,22 @@ objectives:
   - Simulate per-pod vs shared ISR caches and tag invalidation
 ---
 
+## Explain it like I'm 10
+
+Vercel, the company behind Next.js, hosts Next.js apps and handles caching, scaling and deploys for you. If you host it yourself on Kubernetes or OpenShift with many copies of the server, you have to set up some of those pieces yourself, like a shared cache so every copy sees the same data, and matching keys and versions across copies.
+
+Think of a chain of ice-cream shops. If each shop keeps its own list of today's flavours, one shop may say "sold out" while another still sells it. They need one shared list.
+
+Example: three server pods each with their own cache. Revalidating a tag on pod 1 leaves pods 2 and 3 showing old prices. A shared cache handler fixes this.
+
+**Words to know**
+- **Vercel**: a hosting platform with built-in Next.js support.
+- **Kubernetes / OpenShift**: systems for running many container copies.
+- **Replica / pod**: one running copy of the server.
+- **Cache handler**: a pluggable store for Next.js caches, often shared like Redis.
+- **Encryption key**: the key Next.js uses to encrypt Server Action data; every pod must use the same one or actions fail.
+- **Version skew**: browsers running an old build talking to servers running a new one.
+
 ## What a platform does for you
 
 On Vercel: ISR/`use cache` storage is durable and shared, tag invalidation is global, static assets go to a

@@ -8,6 +8,23 @@ objectives:
   - Diagnose a failure with a decision table
 ---
 
+## Explain it like I'm 10
+
+A RAG system first finds documents, then writes an answer using them. If the answer is wrong, you need to know which part failed. So you test finding and writing separately.
+
+It is like a pupil doing homework from the library. If the homework is wrong, did they bring home the wrong book, or did they have the right book and misread it? You check the books they brought, and then check whether the answer matches the books.
+
+Tiny example: the right document was found, but the answer adds a fact not in it, so writing failed. Another time the right document was not found at all, so finding failed. A third check makes sure company A's search never returns company B's documents.
+
+Words to know:
+- RAG: retrieval-augmented generation, fetching documents to help write an answer.
+- Retrieval: the finding step.
+- Generation: the writing step.
+- Recall: of the needed documents, how many were found.
+- Faithfulness: whether the answer sticks to what the documents say.
+- Tenant: one customer in a shared system.
+- Tenant leak: one customer's data showing up for another.
+
 `rag` module 12 implements recall@k, MRR, nDCG and the triad metrics. This lesson is the testing workflow on top.
 
 ## Test the stages apart

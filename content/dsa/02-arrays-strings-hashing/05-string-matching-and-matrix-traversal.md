@@ -8,6 +8,23 @@ objectives:
   - Traverse a matrix in spiral order and rotate it 90° in place
 ---
 
+## Explain it like I'm 10
+
+This lesson covers finding a word inside a long text quickly, and walking through a grid in clever orders.
+
+**Picture it:** looking for the word "abab" in a long line of letters. The simple way restarts from scratch after every mismatch. KMP is like remembering "the last two letters I matched were 'ab', which is also how the word starts, so I can carry on from there." Rabin-Karp gives each chunk of text a number and only checks letters when the numbers match, updating the number as it slides along.
+
+**Tiny example:** a 3 by 3 grid 1 to 9. Spiral order goes round the edge: 1, 2, 3, 6, 9, 8, 7, 4, then the centre 5. Rotating it a quarter turn clockwise puts 7, 4, 1 on the top row.
+
+**Words to know:**
+- **Naive search**: try every starting position, checking every letter.
+- **KMP**: Knuth-Morris-Pratt, a linear-time search.
+- **Prefix function**: for each position, the longest part that is both a start and an end of the pattern so far.
+- **Rabin-Karp**: search using a rolling hash.
+- **Rolling hash**: a number for a window updated in one step as it slides.
+- **Matrix**: a grid of rows and columns.
+- **In-place rotation**: turning the grid without a second copy.
+
 ## Why naive search is O(n·m)
 
 Checking the pattern at every start position costs up to m comparisons per position. On text `aaaa…ab` with pattern `aaab`, every alignment matches almost fully before failing, so the work is O(n·m). `String.prototype.indexOf` in V8 uses fast heuristics (Boyer-Moore-Horspool style for longer patterns), but in interviews you are asked for a guaranteed linear algorithm.

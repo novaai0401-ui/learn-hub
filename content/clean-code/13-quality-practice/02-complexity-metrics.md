@@ -8,6 +8,21 @@ objectives:
   - Explain why metric targets get gamed
 ---
 
+## Explain it like I'm 10
+
+Complexity metrics are numbers that try to measure how hard code is to understand or test. Two common ones are cyclomatic complexity, which counts paths through code, and cognitive complexity, which also punishes deep nesting. They are hints, not verdicts.
+
+Think of a maze. Counting the forks tells you how many routes exist. But a maze with forks inside forks inside forks feels much harder than one with the same forks in a row. Cognitive complexity tries to capture that feeling.
+
+Tiny example: a function with 3 separate ifs has cyclomatic complexity 4. Put those 3 ifs inside each other and cyclomatic stays 4, but cognitive complexity goes up because each deeper level adds more.
+
+Words to know:
+- **Cyclomatic complexity**: the number of independent paths, roughly decisions plus one.
+- **Cognitive complexity**: a score for how hard code is to read, with nesting penalties.
+- **Decision point**: an if, loop, case, or logical and/or.
+- **Threshold**: a limit above which a tool warns.
+- **Goodhart's law**: once a number becomes a target, people game it.
+
 ## Cyclomatic complexity
 
 Thomas McCabe, 1976. It counts independent paths: 1 plus decision points. It approximates how many test cases cover branches. Weakness: a flat `switch` of 30 cases scores 31 and is trivial to read.

@@ -8,6 +8,24 @@ objectives:
   - Build a small typed DI container and compare it with React context
 ---
 
+## Explain it like I'm 10
+
+The module pattern keeps some code private and shares only what others need. Dependency injection means handing a piece of code the things it depends on, instead of it fetching them itself.
+
+**Picture it:** a module is a shop with a counter: you buy through the counter, you do not wander into the stockroom. Dependency injection is a chef who is handed ingredients rather than running out to buy them; in a practice kitchen you can hand over plastic food for testing.
+
+**Tiny example:** `makeGreeter({ clock, users })` is handed a clock and a user lookup instead of reading the real time and calling a global. In a test you pass a fake clock that says "9 o'clock", and it reliably says "Good morning, Ada". In React, a context can provide an API object to every component below it, and a test can provide a fake one.
+
+A container that wires everything automatically is useful only when the app is big enough to need it.
+
+**Words to know:**
+- **Module pattern**: hiding private details and exposing a public part.
+- **IIFE**: a function that runs immediately, once used to make private scope.
+- **ES modules**: JavaScript's built-in `import` and `export`.
+- **Dependency injection (DI)**: passing dependencies in from outside.
+- **Token**: a typed key used to look up a dependency.
+- **DI container**: a tool that creates and supplies dependencies automatically.
+
 ## The module pattern
 
 Before ES modules (ES2015), JavaScript had no module scope. The **module pattern** used an IIFE and a

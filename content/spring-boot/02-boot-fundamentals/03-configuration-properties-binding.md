@@ -8,6 +8,23 @@ objectives:
   - Implement a reflective property binder
 ---
 
+## Explain it like I'm 10
+
+Instead of pulling settings one by one, you can describe a group of settings as a small class and let Spring fill it in and check it when the app starts.
+
+Think of a permission slip with boxes for name, age and allergies. Rather than asking each question separately all over school, you hand over one form, it gets filled in neatly, and the office checks no box is left blank before the trip.
+
+Tiny example: settings app.pool.max-size=20 and app.pool.timeout=2s fill a PoolProperties class, and "2s" is turned into a real time length. If someone sets max-size=0 but the class says it must be at least 1 (@Min(1)), the app refuses to start, so you find out at once instead of on the first request.
+
+**Words to know**
+- **@Value**: injects one setting into one field.
+- **@ConfigurationProperties**: binds a group of settings with a common prefix onto a class.
+- **Prefix**: the shared start of setting names, like app.pool.
+- **Binding**: copying setting values into object fields, converting types.
+- **Constructor binding**: binding through the constructor, so the object can be immutable.
+- **Validation**: checking values with rules like @NotBlank at startup.
+- **Type-safe**: the compiler knows each setting's type.
+
 ## `@Value` vs `@ConfigurationProperties`
 
 ```java

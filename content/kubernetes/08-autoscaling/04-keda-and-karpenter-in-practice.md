@@ -9,6 +9,25 @@ objectives:
   - Simulate a consolidation pass with a disruption budget
 ---
 
+## Explain it like I'm 10
+
+This lesson puts two autoscalers to work. KEDA decides how many Pods to run based on events like queue lag. Karpenter decides which nodes to buy and when to remove or replace them to save money, without breaking apps.
+
+KEDA: like a post office hiring more sorters when the pile of letters grows. Each sorter can handle 100 letters, so 1,000 waiting letters means 10 sorters; but there are only 6 sorting tables (partitions), so hiring more than 6 is pointless.
+
+Karpenter: like a school ordering the right size of bus for today's trip, and swapping two half-empty buses for one full one when it is safe.
+
+Tiny example: Kafka lag 1,200, lagThreshold 100, topic has 6 partitions: KEDA wants 12 but caps at 6. With activationLagThreshold 10, a lag of 5 keeps it at zero. Karpenter consolidates two nodes at 30 percent into one, but a disruption budget limits it to 1 node at a time and Pods marked do-not-disrupt are left alone.
+
+Words to know:
+- **ScaledObject**: KEDA's object linking a workload to triggers.
+- **Trigger / target value**: the event source / the amount each Pod should handle.
+- **Activation threshold**: the level needed to scale from zero to one.
+- **NodePool**: Karpenter's rules for what nodes it may create.
+- **Consolidation**: replacing or removing nodes to reduce cost.
+- **Disruption budget**: a limit on how many nodes may be disrupted at once.
+- **do-not-disrupt**: an annotation protecting a Pod from voluntary disruption.
+
 ## KEDA: what actually decides the replica count
 
 KEDA's operator turns a `ScaledObject` into an HPA with an **External** metric per trigger, served by KEDA's metrics

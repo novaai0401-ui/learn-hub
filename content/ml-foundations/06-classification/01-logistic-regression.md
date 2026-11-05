@@ -8,6 +8,26 @@ objectives:
   - Train and threshold a logistic regression classifier
 ---
 
+## Explain it like I'm 10
+
+Logistic regression answers yes/no questions with a probability, like "spam? 92% yes". Despite its name it is a classifier, and the standard first model for two-class problems.
+
+It starts like linear regression: features times weights, added up, gives a score. But a score can be 7 or minus 3, and a probability must sit between 0 and 1. So the score goes through the **sigmoid**, a gentle S-shaped squash: very negative becomes nearly 0, zero becomes 0.5, very positive becomes nearly 1. Think of a dimmer switch rather than an on/off switch.
+
+To decide yes or no you pick a cut-off, usually 0.5. But if missing fraud is much worse than checking an innocent purchase, you might say yes at 0.1.
+
+Tiny example: a weight of 0.693 on "support tickets" means each extra ticket doubles the odds of the customer leaving, because e to the power 0.693 is about 2.
+
+Words to know:
+
+- **Logit**: the raw score before squashing.
+- **Sigmoid**: the S-shaped function mapping any number into 0 to 1.
+- **Odds / log-odds**: chance of yes over chance of no, and its log.
+- **Decision boundary**: where the model is exactly 50/50.
+- **Binary cross-entropy**: the loss punishing confident wrong answers.
+- **Threshold**: the probability cut-off for saying yes.
+- **Regularization**: a penalty keeping weights from growing too large.
+
 ## From a line to a probability
 
 Linear regression outputs any real number. For a probability we squash the linear score

@@ -7,6 +7,22 @@ objectives:
   - Spot the flawed claim in a design
 ---
 
+## Explain it like I'm 10
+
+This lesson gives five more grill rounds, each starting from a statement a candidate might make, such as "each service has its own database", and pushing into data, failure, migration, security and leadership judgement.
+
+Think of a debate coach who takes each of your claims and asks "and then what?" until you show you have thought it all the way through, including the messy parts.
+
+Tiny example: "Our mesh handles resilience." Follow-ups: "Does the mesh know which calls are safe to retry? Who sets the timeouts? What happens when mesh retries stack on top of your app's retries?" A strong answer: the mesh gives tools, but the application must decide idempotency, timeouts and budgets.
+
+The last round asks you to describe a bad architecture decision you made, which tests honesty and learning.
+
+Words to know:
+- **Grill round**: an escalating chain of interview questions.
+- **Lead-level judgement**: deciding well under uncertainty and owning the outcome.
+- **Migration plan**: the steps to move from one system to another.
+- **Retry amplification**: retries at several layers multiplying traffic.
+
 Cover the answers and say yours aloud first.
 
 ## Grill: "We use a saga for checkout."

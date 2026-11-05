@@ -8,6 +8,22 @@ objectives:
   - Implement equals/hashCode that stay stable across transient, managed and detached states
 ---
 
+## Explain it like I'm 10
+
+When a link is mapped on both sides, you must update both sides yourself. And entities placed in a Set need equals and hashCode that do not change when the database assigns an id.
+
+Think of two friends holding hands. If Ana says "I'm holding Bo's hand" but Bo's hand is empty, the picture is wrong. A helper method makes both hold on at once. Now think of a lost-property box sorted into labelled slots. If a coat's label changes after you put it in, you will look in the wrong slot and never find it again.
+
+Tiny example: author.addBook(book) adds the book to the list and sets book.author. A new Book has id null; if hashCode uses id, it lands in slot A. After saving, id becomes 5, hashCode changes, and set.contains(book) says false.
+
+**Words to know**
+- **Bidirectional sync**: keeping both sides of a link consistent.
+- **Helper method**: a method like addBook that updates both sides.
+- **equals / hashCode**: Java methods deciding sameness and the hash bucket used by sets.
+- **Generated id**: an id the database assigns on save.
+- **Business key**: a natural unique value, like an ISBN.
+- **Constant hashCode**: returning the same hash for all instances so it never changes.
+
 ## Keep both sides in sync
 
 Hibernate writes the **owning** side only, but your in-memory object graph is read by your own code within the

@@ -8,6 +8,22 @@ objectives:
   - Model library copies, loans, holds and fines with a state machine and a fine policy
 ---
 
+## Explain it like I'm 10
+
+Two popular design questions. Splitwise tracks shared expenses and who owes whom. A library system tracks books, loans, reservations and fines.
+
+**Picture it:** after a trip, friends add up who paid for what. Instead of everyone paying everyone, you work out net amounts so the fewest payments settle it. A library is like a sweet shop where sweets come back: you borrow, return, wait in a queue for popular ones, and pay a small fine if late.
+
+**Tiny example:** Ana paid 30 for three friends, so Ben and Cy each owe her 10. Ben paid 15 for himself and Cy, so Cy owes him 7.50. Net: Ana +20, Ben -2.50, Cy -17.50. Two payments settle it: Cy pays Ana 17.50, Ben pays Ana 2.50.
+
+**Words to know:**
+- **Split strategy**: how a bill is divided: equal, exact amounts, percentages or shares.
+- **Balance**: what each person is owed or owes overall.
+- **Debt simplification**: reducing the number of payments needed.
+- **Loan**: a borrowed copy with a due date.
+- **Hold**: a reservation queue for a book that is out.
+- **Fine policy**: the rule for charging late returns.
+
 ## Splitwise
 
 ### 1. Requirements

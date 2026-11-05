@@ -8,6 +8,24 @@ objectives:
   - Gradient-check every parameter with central differences
 ---
 
+## Explain it like I'm 10
+
+After the model guesses and we measure how wrong it was, we need to know which of its thousands of numbers to change, and by how much. The backward pass walks the model's steps in reverse, passing blame from the answer back to every part that helped.
+
+Imagine a relay race where the team lost by two seconds. The coach asks the last runner "how much of the delay was yours?", then the runner before, and so on, giving each their share. Each step of the model has a simple rule for passing blame back, and chaining those rules covers the whole model.
+
+Tiny example: if the output is a plus b, any blame on the output goes fully to both a and b. That is why at a residual connection the blame from two paths simply adds up.
+
+To check the rules, nudge a number slightly and see how the loss changes; that must match the computed blame. This is a gradient check.
+
+Words to know:
+- **Gradient**: how much the loss changes when one number changes a little.
+- **Backward pass / backpropagation**: computing all gradients by walking the model in reverse.
+- **Chain rule**: the maths rule for passing gradients through one step after another.
+- **Autodiff**: software that does the backward pass automatically, like PyTorch's `loss.backward()`.
+- **Gradient check**: comparing computed gradients with tiny-nudge measurements.
+- **Central difference**: nudging up and down by the same tiny amount and comparing the two results.
+
 ## The rules you need
 
 Reverse-mode autodiff walks the forward pass backwards, turning each output gradient `dy` into input and

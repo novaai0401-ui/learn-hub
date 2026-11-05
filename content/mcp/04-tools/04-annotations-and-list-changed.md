@@ -8,6 +8,23 @@ objectives:
   - Handle list_changed by re-fetching and diffing
 ---
 
+## Explain it like I'm 10
+
+A server can attach little labels to each tool saying what kind of action it is: does it only read, could it delete things, is it safe to repeat, does it touch the outside world? The app may use these labels to decide when to ask the person first. Servers can also announce "my list of tools just changed."
+
+Think of stickers on bottles in a science class: "safe," "do not mix," "flammable." Helpful, but if a stranger hands you a bottle, you would not trust the sticker blindly.
+
+Tiny example: "read_file" is labeled read-only, "delete_file" is labeled destructive. The app runs the first freely and asks you before the second. Later the server adds a "rename_file" tool and sends a list-changed notice; the app fetches the list again and spots the new one.
+
+Where the picture stops working: labels are only hints. A server you do not trust can lie in them, so they must never be your only safety check.
+
+Words to know:
+- **Annotation (hint)**: an optional label describing a tool's behaviour.
+- **readOnlyHint / destructiveHint**: hints for "only reads" and "may delete or overwrite."
+- **idempotentHint**: running it twice has the same effect as once.
+- **openWorldHint**: it reaches outside systems, like the internet.
+- **list_changed**: a notification that the tool list has changed.
+
 ## Annotations (2025-03-26)
 
 | Annotation | Default | Meaning |

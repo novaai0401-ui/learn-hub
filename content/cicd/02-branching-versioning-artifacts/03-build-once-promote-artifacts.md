@@ -8,6 +8,22 @@ objectives:
   - Externalise configuration, including for Next.js where some env vars are inlined at build time
 ---
 
+## Explain it like I'm 10
+
+Build once, promote means you build your app one time into a sealed package and move that same package through testing and into production. You never rebuild for each environment, because a rebuild could differ from what you tested.
+
+Think of a science fair project. You build it once, the judges test it, and that same project goes on the winners' table. If you built a fresh one for the table, the judges' approval would not apply to it.
+
+Tiny example: CI builds image shop with digest sha256:ab12 and tags it 1.8.0. QA runs sha256:ab12; tests pass. Production deploys sha256:ab12 too. Settings like API URLs come from the environment at startup. The trap: Next.js bakes variables named NEXT_PUBLIC_ into the code at build time, so they cannot change per environment unless you load them at runtime instead.
+
+Words to know:
+- **Artifact**: a built output, such as a container image or jar.
+- **Immutable**: never changed after creation.
+- **Tag**: a movable name for an image, like 1.8.0 or latest.
+- **Digest**: a fixed fingerprint of an image's exact contents.
+- **Promotion**: moving the same artifact to the next environment.
+- **Externalised configuration**: settings supplied at runtime, not baked in.
+
 ## The principle
 
 Build the artifact **once**, from one commit, then deploy that **same bytes** to dev, QA, staging and production. Only configuration differs. If you rebuild per environment you are testing something other than what you ship: a dependency could resolve differently, a base image could have moved, a compiler flag could differ.

@@ -8,6 +8,22 @@ objectives:
   - Read and write the store from inside nodes
 ---
 
+## Explain it like I'm 10
+
+Thread memory only lasts for one conversation. The Store is a separate place to keep facts about a user that should be remembered across every conversation.
+
+Think of a school. Each lesson's notes (threads) are separate. But the school office keeps a file on each student, like "allergic to peanuts", that every teacher can look up in any class.
+
+Example: in Monday's chat Ana says "call me Annie". It is saved in the Store under `("users", "ana")`. On Friday, in a brand-new chat, the app greets "Hi Annie".
+
+Words to know:
+- **Long-term memory**: facts kept across many conversations.
+- **Store**: LangGraph's key-value place for long-term memory.
+- **Namespace**: a folder-like path, such as user id plus topic, that groups items.
+- **Key**: the name of one item inside a namespace.
+- **put / get / search**: save an item, read one item, find items.
+- **Checkpointer**: by contrast, saves state per thread, not per user.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

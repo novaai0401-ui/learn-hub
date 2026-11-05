@@ -8,6 +8,21 @@ objectives:
   - Deduplicate in-flight requests and add retry around tasks
 ---
 
+## Explain it like I'm 10
+
+When you have many slow jobs, like 100 downloads, running them all at once can overload things, and running them one by one is slow. A promise pool runs only a few at a time and starts the next job as soon as one finishes. The lesson also covers running jobs strictly in order, each one getting the previous result, and sharing one request when several parts ask for the same thing at once.
+
+Think of a car wash with 3 bays. Ten cars arrive. Three go in; whenever one comes out, the next car enters. Results are written down in the order the cars arrived, not the order they finished.
+
+Example: two buttons both ask for user 7 at the same moment. Dedupe sends one request and gives both the same answer.
+
+**Words to know**
+- **Concurrency limit**: the maximum number of jobs running at the same time.
+- **Promise pool**: a runner that keeps up to N promises active.
+- **Series**: running jobs one after another.
+- **Task function (thunk)**: a function that starts the job only when called; a pool needs these because a promise has already started.
+- **Dedupe (in-flight)**: reusing the same pending promise for identical requests.
+
 ## The problem
 
 You have 100 URLs and must not open more than N requests at once. `Promise.all(urls.map(fetch))` starts all 100. A **pool** keeps exactly `limit` tasks in flight: when one finishes, start the next. Tasks must be **functions** returning promises (a promise has already started).

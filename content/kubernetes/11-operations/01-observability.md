@@ -9,6 +9,24 @@ objectives:
   - Choose alerts that page on symptoms, not causes
 ---
 
+## Explain it like I'm 10
+
+Observability means being able to see what your apps and cluster are doing, mainly through logs (text messages) and metrics (numbers over time), so you can spot and fix problems.
+
+Think of a car. The dashboard shows speed, fuel and temperature: metrics. The trip diary where the driver writes "strange noise at 10:05": logs. You glance at the dashboard all the time and read the diary when something looks wrong.
+
+Tiny example: containers write logs to stdout; the kubelet stores and rotates them, and an agent on each node ships them to a central store. Prometheus scrapes metrics. A counter of requests went 100, 150, then reset to 20 after a restart; rate() understands the reset and still gives the right per-second speed. Golden signals: latency, traffic, errors and saturation.
+
+Words to know:
+- **Log**: a timestamped text line.
+- **Log rotation**: replacing old log files to save space.
+- **Logging agent**: ships logs from each node, like Fluent Bit or Vector.
+- **metrics-server**: provides current CPU and memory for autoscaling.
+- **Prometheus**: collects and stores metrics over time.
+- **kube-state-metrics**: turns object states into metrics.
+- **ServiceMonitor**: tells Prometheus what to scrape.
+- **Counter / rate()**: an ever-growing number / its per-second speed.
+
 ## Logs
 
 ```text

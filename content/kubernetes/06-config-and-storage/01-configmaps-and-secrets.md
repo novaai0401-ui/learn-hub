@@ -9,6 +9,23 @@ objectives:
   - Know External Secrets, Sealed Secrets and the CSI Secrets Store
 ---
 
+## Explain it like I'm 10
+
+ConfigMaps hold settings for your app, and Secrets hold sensitive values like passwords. Both can be given to containers as environment variables or as files. Secrets need extra care because, by default, they are only encoded, not encrypted.
+
+Think of a classroom noticeboard (ConfigMap) where the timetable is pinned for anyone to read, and a locked drawer (Secret) for exam papers. But the default drawer lock is just a sticker saying "private": anyone who opens it can read the papers. Real protection means a proper lock (encryption at rest) and a strict list of who has keys (RBAC).
+
+Tiny example: ConfigMap "shop-config" holds LOG_LEVEL=info, mounted as a file. Change it and the file updates in the Pod after a short delay, but environment variables only change after a restart. Secret "db" holds password "c2VjcmV0", which is just base64 for "secret".
+
+Words to know:
+- **ConfigMap**: non-secret key-value configuration.
+- **Secret**: an object for sensitive values.
+- **Environment variable vs mounted file**: fixed at start / can update while running.
+- **base64**: an encoding anyone can reverse; not encryption.
+- **Encryption at rest**: encrypting Secrets in etcd.
+- **RBAC**: rules controlling who can read Secrets.
+- **External secret manager**: a vault outside the cluster that feeds Secrets in.
+
 ## ConfigMap
 
 ```yaml

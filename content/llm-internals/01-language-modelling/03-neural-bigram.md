@@ -8,6 +8,25 @@ objectives:
   - Explain why a neural model generalises where a table cannot
 ---
 
+## Explain it like I'm 10
+
+This lesson builds the same "which letter comes next?" model as the counting one, but the computer learns the numbers by trial and error: random guesses, check how wrong, nudge each number a little the right way, repeat.
+
+It is like tuning a guitar by ear. You pluck, hear that it is a bit flat, turn the peg a little, pluck again. Each turn is guided by how far off it sounded. Eventually it settles where counting would have put it.
+
+Tiny example: after "t" the model gives "h" only 20 percent, but "h" came next. The nudge rule says: raise the score for "h" a bit, lower the others a bit. Repeat hundreds of times and "h" climbs toward its true share.
+
+Why bother if it ends up the same? Because the learning version can later become a smarter function that looks at many earlier letters, which a counting table cannot do without growing enormous.
+
+Words to know:
+- **Weight matrix**: the learned grid of numbers; here, one row of scores per letter.
+- **One-hot**: a list of zeros with a single 1 marking which letter it is.
+- **Gradient**: the direction and size of the nudge that makes the error smaller.
+- **Gradient descent**: repeatedly nudging the numbers along the gradient.
+- **Embedding lookup**: picking out one row of the weight matrix for a given token.
+- **Scatter-add**: adding up all the nudges that land on the same row.
+- **Regularisation (L2)**: a gentle pull toward small numbers, which acts like smoothing.
+
 ## From counts to weights
 
 Give every character an index; one-hot encode the previous character; multiply by a V x V weight matrix W to get

@@ -8,6 +8,23 @@ objectives:
   - Interpret kafka-topics and kafka-consumer-groups output
 ---
 
+## Explain it like I'm 10
+
+This lesson starts a tiny Kafka on one computer and uses the command-line tools to make a topic, write some records into it, and read them back, the way an operator would check a real system.
+
+Think of setting up a toy post office in your bedroom. You build the building (start Kafka), put up a labelled mailbox (create a topic), drop letters in (produce), and read them out (consume). Then you look at the post office's notice board, which tells you which helper is reading which mailbox and how far behind they are.
+
+Tiny example: you create topic "orders" with 3 partitions, send "pizza", "pasta", "salad", then read them with a consumer group called "kitchen". The describe command shows each partition, the group's current offset and the lag, how many records are still unread.
+
+Words to know:
+- **Broker**: one Kafka server.
+- **KRaft**: Kafka's built-in way to manage itself without ZooKeeper.
+- **Topic**: a named stream of records, like a mailbox.
+- **Partition**: one slice of a topic, an ordered log of its own.
+- **Produce / consume**: write records / read records.
+- **Consumer group**: readers sharing the work of one topic.
+- **Lag**: how many records a group has not read yet.
+
 ## Running Kafka locally
 
 You cannot run a broker in this browser, so commands and output in this lesson are static and the runnable cells simulate the mechanism. Since **Kafka 4.0 (March 2025)** there is no ZooKeeper mode, so every local setup is KRaft.

@@ -8,6 +8,23 @@ objectives:
   - Keep URIs stable, opaque where needed, and free of verbs
 ---
 
+## Explain it like I'm 10
+
+A REST API is organised around resources: the things worth naming, such as customers, orders or invoices. Each resource gets an address called a URI. Good modelling makes the API easy to guess and stable over time.
+
+Think of a school's room plan. "Classrooms" is a corridor of many rooms (a collection). "Room 5" is one room (an item). "The head teacher's office" is a single special room (a singleton). "Room 5's cupboard" belongs inside room 5 (a sub-resource). Even an action like "fire drill" can be written down as a thing: "a fire drill record".
+
+Tiny example: /orders is the collection, /orders/42 is one order, /orders/42/items is its items. Instead of /cancelOrder?id=42, you can create /orders/42/cancellation.
+
+Words to know:
+- **Resource**: anything important enough to have its own address.
+- **URI**: Uniform Resource Identifier, the address of a resource.
+- **Collection / item**: a list of resources, and one member of it.
+- **Singleton**: a resource that exists only once, like /me.
+- **Sub-resource**: a resource that belongs to another.
+- **RFC 3986**: the standard defining URI syntax and rules.
+- **Stable URI**: an address that does not change over time.
+
 ## A resource is anything worth naming
 
 A resource is any concept a client needs to address: an order, a user's avatar, a search, a refund, the

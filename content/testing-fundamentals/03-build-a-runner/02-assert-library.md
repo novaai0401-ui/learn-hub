@@ -8,6 +8,23 @@ objectives:
   - Explain why failure messages matter
 ---
 
+## Explain it like I'm 10
+
+An assertion is a check that throws an error when something is not as expected. An assert library gives you many ready-made checks with clear messages. This lesson builds one, including deep equality, which compares the insides of objects, not just whether they are the same object.
+
+It is like checking two lunchboxes. Being the same box is one thing. Having the same food inside, in the same places, is deep equality. A good checker also tells you exactly what was different: "expected an apple, got a banana in slot 2".
+
+Tiny example: two lists, 1, 2, 3 and 1, 2, 3, are different objects but deeply equal. Two dates that look the same need special care, because they store a time number inside. Soft assertions collect several failures and report them all at the end.
+
+Words to know:
+- Assertion: a check that throws if a condition is false.
+- Matcher: a named check, like toBe or toEqual.
+- Deep equality: comparing values by their contents.
+- Reference equality: checking two names point to the very same object.
+- Error message: the text explaining what failed and why.
+- Soft assertion: a check that records a failure but keeps the test running.
+- Map and Set: built-in collections of key-value pairs and unique values.
+
 ## An assertion is a throw
 
 `assert` is a function which throws on mismatch. The runner catches. Everything else is the message quality and the equality definition.

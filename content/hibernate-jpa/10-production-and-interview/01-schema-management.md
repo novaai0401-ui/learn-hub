@@ -8,6 +8,23 @@ objectives:
   - Plan an expand/contract change for zero-downtime deploys
 ---
 
+## Explain it like I'm 10
+
+Your database structure changes over time. Hibernate can create or change tables itself, but in production you should use numbered migration scripts. For risky changes, you add the new thing first and remove the old thing later.
+
+Think of rebuilding a bridge while cars are crossing. You do not knock it down. You build the new lane beside it, move traffic over, then remove the old lane.
+
+Tiny example: ddl-auto=create wipes and rebuilds tables, fine for a demo. In production it is validate or none, and Flyway runs V3__add_email.sql. To rename name to full_name: add full_name, copy the data, update the app to write both, switch reads, then drop name in a later release.
+
+**Words to know**
+- **Schema**: the structure of tables and columns.
+- **ddl-auto**: create, create-drop, update, validate or none.
+- **validate**: checks the tables match the entities without changing them.
+- **Versioned migration**: a numbered script applied once, in order.
+- **Flyway / Liquibase**: migration tools.
+- **Expand / contract**: add the new structure, move to it, then remove the old.
+- **Backward compatible**: old and new app versions can both run against the schema.
+
 ## ddl-auto
 
 | Value | Effect | Use |

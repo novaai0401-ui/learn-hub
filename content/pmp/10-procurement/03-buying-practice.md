@@ -8,6 +8,21 @@ objectives:
   - Handle claims
 ---
 
+## Explain it like I'm 10
+
+Buying practice covers choosing whether to make something yourself or buy it, asking sellers for bids, picking the best one, and handling disagreements called claims. Clear documents and fair scoring keep it honest.
+
+Think of getting a birthday cake. Bake it yourself or buy it? If buying, ask 3 bakeries for prices, compare taste, price and delivery, and choose. If the cake is wrong, you complain using the order slip.
+
+Tiny example: bakery A scores 8 on quality and 6 on price; bakery B scores 6 and 9. Quality weight 60% and price 40% give A 7.2 and B 7.2. A tie means you look at another factor.
+
+Words to know:
+- **Make-or-buy analysis**: deciding to produce in-house or purchase.
+- **RFP, RFQ, RFI**: requests for proposal, quotation and information.
+- **Bidder conference**: a meeting where all sellers get the same information.
+- **Weighted scoring**: rating options by criteria with weights.
+- **Claim**: a dispute about contract terms, often settled by negotiation first.
+
 ## Practice
 
 **Documents:** RFI (information), RFQ (price for a known thing), RFP (solution proposals). **SOW:** describes the product. **Bidder conference:** all sellers get equal information. **Source selection:** weighted criteria, not only lowest price. **Claims:** disputes over changes; negotiate first, then alternative dispute resolution, litigation last. **Termination:** for cause or convenience. A contract change needs written agreement through the procurement authority, which may not be the PM.

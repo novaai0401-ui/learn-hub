@@ -8,6 +8,27 @@ objectives:
   - Structure an ML system design answer from requirements to monitoring
 ---
 
+## Explain it like I'm 10
+
+This page practises "what would you do?" questions: something is broken, or a system needs designing, and you work through it calmly in a sensible order.
+
+Story: a doctor does not hand out random medicine; she checks symptoms and runs the simplest tests first. Debugging a model works the same way. "Loss is NaN"? Check the data first, then the maths (like log of zero), then the optimizer (like a too-high learning rate), then the code.
+
+**System design** is like planning a school fair: who is it for and what must happen, how you will know it went well, what supplies you need, how it runs on the day, and how you will spot and fix problems. The worked example is a card-fraud detector.
+
+Key idea: decide with costs, not a default cut-off. Flag a transaction when the chance of fraud times the money at risk exceeds the cost of bothering a customer.
+
+Tiny example: with a 10-coin false-alarm cost, a 5% chance on a 300-coin purchase is an expected loss of 15 (flag it); 20% on a 20-coin purchase is 4 (let it through).
+
+Words to know:
+
+- **Triage**: checking the likeliest, cheapest causes first.
+- **NaN**: "not a number", a broken value.
+- **Learning curve**: error versus training-set size.
+- **Feature store**: a shared service computing features identically for training and serving.
+- **Point-in-time correct**: built only from data available at that moment.
+- **Expected cost**: chance of a loss times its size.
+
 ## Scenario 1: "Your model overfits. What now?"
 
 Do not list remedies at random. Work the problem:

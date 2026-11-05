@@ -8,6 +8,25 @@ objectives:
   - Avoid blocking the event loop
 ---
 
+## Explain it like I'm 10
+
+asyncio lets one worker juggle many tasks that mostly wait. Instead of standing still while one task waits, it switches to another that is ready, then comes back. It never calculates two things at once; it just never wastes time waiting.
+
+Think of a restaurant waiter. They take table 1's order, and while the kitchen cooks it they take table 2's, then carry out table 1's food. One waiter, many tables. "await" is the waiter saying "this will take a while, I will help someone else". If the waiter stops to cook a meal themselves (a blocking call), every table waits.
+
+Tiny example: task a waits 0.02 seconds and b waits 0.01. Run together, both start, b finishes first, and gather still returns results in the order asked: A, B. A semaphore of 2 means at most 2 downloads at once, even if you start 6.
+
+Words to know:
+- **Coroutine**: an async def function that can pause and resume.
+- **await**: pause here, letting others run.
+- **Event loop**: decides which coroutine runs next.
+- **Task**: a coroutine scheduled on the loop.
+- **gather**: run several together; results in order.
+- **TaskGroup**: runs tasks and cancels the rest if one fails.
+- **Timeout / cancellation**: give up after a limit / stop a task early.
+- **Semaphore**: caps how many run at once.
+- **Blocking call**: freezes the whole loop.
+
 ## Coroutines and the event loop
 
 `async def` defines a coroutine function; calling it creates a coroutine object that does

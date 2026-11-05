@@ -8,6 +8,23 @@ objectives:
   - Explain why partial field updates are safer than rewriting a JSON blob
 ---
 
+## Explain it like I'm 10
+
+A hash is a small labelled box inside one key, holding field-and-value pairs. It is a natural way to store a record, like a user with a name, age and city.
+
+Think of a student's report card. The card is one thing (the key), but it has rows: Maths: A, Art: B, Music: A. You can change the Art grade without rewriting the whole card.
+
+Tiny example: HSET user:1 name Ana age 10 city Leeds. HGET user:1 name gives Ana. HSET user:1 city York changes only the city. HDEL removes one field. HGETALL returns every pair. All values are strings, so "10" is text until you increment it.
+
+**Words to know**
+- **Hash**: a map of fields to values stored under one key.
+- **Field**: one label inside a hash, like "name".
+- **HSET / HGET**: set fields, or read one field.
+- **HMGET / HGETALL**: read several fields, or all of them.
+- **HDEL**: delete a field.
+- **Partial update**: changing one field without touching the rest.
+- **Listpack**: the compact memory format small hashes use, making them cheap.
+
 ## A hash is a small map inside a key
 
 `user:1001 → { name: "Ada", email: "...", plan: "pro" }`. Fields and values are strings; there is one

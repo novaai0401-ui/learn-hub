@@ -7,6 +7,23 @@ objectives:
   - Expand outlines to pickles
 ---
 
+## Explain it like I'm 10
+
+A parser reads text and turns it into a structure a program can use. This lesson builds a simple Gherkin parser that reads line by line and recognises features, background steps, scenarios, outlines, tags, tables and doc strings.
+
+It is like a school office sorting a pile of letters. They read each line: "this line starts with Feature, so a new folder"; "this starts with Given, so add it to the current scenario"; "this line starts with a bar, so it belongs to a table".
+
+Tiny example: three lines, "Feature: Cart", "Scenario: empty", "Given an empty cart", become one feature holding one scenario holding one step. A line starting with a hash is a comment and is ignored. A bar written with a backslash before it inside a table is kept as text, not a column break.
+
+Words to know:
+- Parser: code that turns text into a structure.
+- Line-oriented: reading one line at a time.
+- Keyword: a word like Feature or Given with special meaning.
+- Data table: rows of values written with bars.
+- Doc string: a block of multi-line text inside a step.
+- Scenario Outline: a template scenario filled from an Examples table.
+- Escape: marking a character to be read as plain text.
+
 ## Design
 
 Real Gherkin compiles text into an AST, then into **pickles**: flat, executable scenarios with Background prepended and outlines expanded. We do the same. Gherkin is line oriented, so a loop over lines with a current-target pointer suffices. Ours skips `Rule` and error reporting, which the real parser handles.

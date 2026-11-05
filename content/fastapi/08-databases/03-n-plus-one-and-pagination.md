@@ -8,6 +8,24 @@ objectives:
   - Explain the trade-offs of offset pagination and COUNT(*)
 ---
 
+## Explain it like I'm 10
+
+N+1 happens when you load a list with one query, then one more query per item. It is slow and easy to miss. Pagination returns results a page at a time, and the method you choose affects speed.
+
+Think of a teacher collecting homework. N+1 is calling each child to the desk one at a time. Fixing it means collecting all the sheets in one walk around the room. For pagination, offset is "skip 1,000 sheets, then give me 10", which means counting through them; keyset is "give me the 10 after sheet 1,000", which jumps straight there.
+
+Tiny example: 5 authors and their books makes 6 queries (1 for the list, 1 per author). Fetching all the books with one IN query makes it 2, which is what selectinload does. A cursor like "eyJpZCI6MTAwfQ" is "after id 100" wrapped in base64; clients pass it back unchanged.
+
+**Words to know**
+- **N+1**: one query plus one per item.
+- **selectinload**: loads related rows in a second query using an IN list.
+- **joinedload**: loads related rows in the same query with a join.
+- **Offset pagination**: skip N rows, then take some.
+- **Keyset (cursor) pagination**: continue after the last seen key.
+- **Opaque cursor**: an encoded position the client passes back untouched.
+- **Total count**: the number of all matching rows, which can be costly to compute.
+- Where the picture stops working: base64 hides nothing. Anyone can decode the cursor, so sign it if tampering matters.
+
 ## N+1, made visible
 
 `sqlite3`'s `set_trace_callback` lets us count every statement, which is the same idea as SQLAlchemy's

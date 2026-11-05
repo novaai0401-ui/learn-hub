@@ -8,6 +8,21 @@ objectives:
   - Implement a server that enforces the lifecycle
 ---
 
+## Explain it like I'm 10
+
+Before an app and a server start real work, they introduce themselves. In MCP editions up to 2025-11-25, this is a three-step greeting called the **initialize handshake**, where each side also lists what it can do.
+
+Think of two kids starting a game. One says "Hi, I play by these rules and I can do jumping and hiding." The other says "Hi, same rules, and I can do hiding and counting." The first says "Great, let's start." Only then does the game begin, and nobody asks for something the other said they cannot do.
+
+Tiny example: the client says "I can handle a list of folders (roots)." The server answers "I offer tools and resources." The client then says "initialized." Now the client may call tools; it must not ask for prompts, because the server never said it had them.
+
+Words to know:
+- **Handshake**: a fixed opening exchange before normal work.
+- **initialize**: the first request, carrying version and capabilities.
+- **initialized**: the notification that says "setup done, let's work."
+- **Capability**: a declared feature a side supports, such as tools or sampling.
+- **Lifecycle**: the phases of a connection: start, work, shut down.
+
 ## Three phases
 
 Up to and including 2025-11-25 a connection has a lifecycle:

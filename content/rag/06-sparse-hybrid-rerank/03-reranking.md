@@ -8,6 +8,24 @@ objectives:
   - Size the candidate set against a latency budget and know the real reranker APIs
 ---
 
+## Explain it like I'm 10
+
+Fast search finds maybe 50 possible answers but often puts a so-so one first. A reranker is a slower, smarter judge that reads the question and each candidate together and reorders them so the best answer is on top.
+
+Think of a talent show. In the first round, judges glance at hundreds of short videos and quickly pick 20 (fast search). In the final round, a careful judge watches each of those 20 performers live and ranks them properly (reranker). The careful judge cannot watch all hundreds, there is not enough time.
+
+Tiny example: for "How much does Pro cost?", fast search ranks first a page that says "Questions about how much Pro costs? See the pricing page", which mentions the question but does not answer it. The reranker notices the real pricing page actually contains "25 dollars" and moves it to first place.
+
+Where the picture stops working: the careful judge can only rank who reached the final. If the right answer was not in the first 20, reranking cannot rescue it.
+
+Words to know:
+- **Bi-encoder**: turns question and passage into vectors separately, then compares them; fast.
+- **Cross-encoder (reranker)**: reads question and passage together; accurate but slow.
+- **Two-stage retrieval**: fast search for candidates, then a reranker for the final order.
+- **Distractor**: a page that looks relevant but does not answer.
+- **ColBERT / late interaction**: a middle option that keeps one vector per word and matches word by word.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

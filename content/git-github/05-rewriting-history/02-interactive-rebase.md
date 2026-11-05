@@ -8,6 +8,23 @@ objectives:
   - Use commit --fixup with rebase --autosquash and rebase --exec
 ---
 
+## Explain it like I'm 10
+
+Interactive rebase lets you tidy a set of commits before sharing them: reorder them, merge small ones together, fix messages, or drop ones you do not want. Git gives you a to-do list and follows it top to bottom.
+
+Think of editing a photo album before showing it to your grandparents. You remove the blurry photo, glue two half-photos into one, and rewrite a caption. The album then looks clean and tells the story clearly.
+
+Tiny example: your list says "pick add login", "pick fix typo", "pick add logout". Changing the second line to "fixup" folds the typo fix into "add login". Adding "exec npm test" after each line runs tests after every commit, proving each one works.
+
+Words to know:
+- **Todo list**: the editable plan of commits Git will replay.
+- **pick / reword / edit**: keep a commit / change its message / pause to change it.
+- **squash / fixup**: combine into the previous commit, keeping / discarding the message.
+- **drop**: remove a commit.
+- **exec**: run a command at that point in the list.
+- **GIT_SEQUENCE_EDITOR**: a setting that lets a script edit the todo list instead of you.
+- **--autosquash**: automatically place "fixup!" commits next to their target.
+
 ## The todo list
 
 `git rebase -i <base>` opens a file listing the commits to replay, oldest first:

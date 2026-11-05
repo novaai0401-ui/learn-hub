@@ -8,6 +8,21 @@ objectives:
   - Build a detector that diffs server and client render output
 ---
 
+## Explain it like I'm 10
+
+Hydration is when React in the browser takes over HTML made by the server. If the browser draws something different from what the server sent, you get a hydration error. Common causes are things that differ between the two, such as the current time, random numbers, or reading browser-only values during render.
+
+Think of a jigsaw printed by the server and the browser checking each piece matches its own picture. If the clock on the server's picture says 10:00 and the browser's says 10:01, the pieces do not match.
+
+Example: rendering new Date().toLocaleTimeString() gives different text on server and client. Fix: show it after mount in an effect, or mark that one element to ignore the difference.
+
+**Words to know**
+- **Hydration**: attaching React to server-rendered HTML.
+- **Hydration mismatch**: client output differs from server HTML.
+- **Browser-only API**: something like window or localStorage that does not exist on the server.
+- **suppressHydrationWarning**: an attribute to ignore a known one-element text difference.
+- **Invalid nesting**: HTML like a div inside a p, which the browser repairs differently.
+
 ## What hydration is
 
 The server sends HTML. In the browser, React renders the same Client Components again and **attaches**

@@ -9,6 +9,25 @@ objectives:
   - Diagnose hot keys and big keys
 ---
 
+## Explain it like I'm 10
+
+One Redis server can fail or run out of room. Replication keeps copies. Sentinel watches and promotes a copy if the main one dies. Cluster splits the data across several servers.
+
+Think of a library. Replicas are photocopied branch libraries that follow the main one. Sentinels are guards who, if the main library closes, agree together which branch becomes the new main. Cluster is dividing books by the first letters of their title across 3 buildings.
+
+Tiny example: Cluster has 16,384 numbered drawers called slots. Each key goes into one drawer based on its name, and each server owns some drawers. Writing {user7}:cart and {user7}:profile with the same hash tag puts both in the same drawer.
+
+**Words to know**
+- **Replication**: copying data from a primary to replicas.
+- **Asynchronous**: the primary does not wait for replicas, so a few writes can be lost on failover.
+- **Sentinel**: a process that monitors Redis and runs failover.
+- **Failover**: promoting a replica when the primary fails.
+- **Cluster**: Redis spread over many primaries.
+- **Hash slot**: one of 16,384 buckets keys are mapped to.
+- **Hash tag**: the {part} of a key that decides its slot.
+- **Big key**: a single key holding so much data it causes slowdowns.
+- Where the picture stops working: Cluster does not sort keys alphabetically; it runs a math formula (CRC16) on the key name to pick the slot, so similar names can land far apart.
+
 ## Replication
 
 ```text

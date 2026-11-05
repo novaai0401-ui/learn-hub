@@ -8,6 +8,25 @@ objectives:
   - Implement a traversal that supports enter/exit, replaceWith and remove
 ---
 
+## Explain it like I'm 10
+
+A Babel plugin is a small object that says, "whenever you see this kind of thing in the code tree, call me". Writing one teaches you how code-changing tools really work.
+
+**Picture it:** a teacher marking essays with a rule: "every time you see the word 'very', cross it out." She walks through every sentence; when she lands on 'very', she acts. A Babel visitor does this for kinds of code, like every function call.
+
+**Tiny example:** a plugin that removes `console.log` calls. Its visitor watches call expressions. When the callee is `console.log`, it calls `path.remove()`. The output has the same code without the logs.
+
+You must check scope: if someone named their own variable `console`, removing calls on it would be wrong.
+
+**Words to know:**
+- **Visitor**: an object of functions keyed by node type.
+- **Path**: a wrapper around a node, with its parent and helper methods.
+- **path.replaceWith / path.remove**: swap the node / delete it.
+- **State**: data a plugin keeps while walking one file.
+- **Scope**: where a name is defined and visible.
+- **Binding**: a name's declaration in a scope.
+- **Macro**: a compile-time function that runs during the build.
+
 ## Anatomy of a plugin
 
 A plugin is a function receiving the Babel API (with `types` as `t`) and returning a `visitor`:

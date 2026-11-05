@@ -8,6 +8,21 @@ objectives:
   - Turn a forecast into a decision
 ---
 
+## Explain it like I'm 10
+
+Forecasting predicts what a project will cost in total, based on performance so far. Different formulas fit different stories: will the past continue, or was it a one-off? TCPI shows how efficient you must be from now on to hit a target.
+
+Think of saving for a 100-dollar toy. You meant to save 10 a week but have saved only 8. If that continues, it will take longer. To catch up, you must save more than 10 a week.
+
+Tiny example: budget 100, CPI 0.8. If performance continues, the estimate at completion is 100 divided by 0.8, which is 125. The variance at completion is 100 minus 125, so 25 over.
+
+Words to know:
+- **BAC**: budget at completion, the total planned budget.
+- **EAC**: estimate at completion, the forecast total cost.
+- **ETC**: estimate to complete, the remaining cost.
+- **VAC**: variance at completion, BAC minus EAC.
+- **TCPI**: to-complete performance index, the efficiency needed for the rest.
+
 ## Pick the EAC by the story
 
 | Scenario wording | Formula |

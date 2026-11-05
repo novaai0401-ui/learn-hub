@@ -8,6 +8,23 @@ objectives:
   - Know when a switch on a closed union is actually fine
 ---
 
+## Explain it like I'm 10
+
+The Open/Closed Principle says you should be able to add new behaviour by adding new code, not by editing code that already works.
+
+**Picture it:** a power strip. To use a new lamp, you plug it in. You do not open the strip and rewire it. The strip is closed to changes inside but open to new plugs.
+
+**Tiny example:** a discount calculator with a growing chain of "if student, if senior, if Black Friday". Every new discount means editing and re-testing the same function. Instead, keep a list of discount rules, each its own small piece; adding "staff discount" means adding one new rule to the list.
+
+A plain switch is still fine when the set of cases is small and stable.
+
+**Words to know:**
+- **Open for extension**: new behaviour can be added.
+- **Closed for modification**: existing tested code does not need editing.
+- **Registry**: a list or map where handlers are registered by name.
+- **Handler**: a small piece of code that deals with one case.
+- **Switch statement**: code that picks a branch by value; it grows with each new case.
+
 ## Definition
 
 Bertrand Meyer (1988) phrased OCP as "software entities should be open for extension but closed for

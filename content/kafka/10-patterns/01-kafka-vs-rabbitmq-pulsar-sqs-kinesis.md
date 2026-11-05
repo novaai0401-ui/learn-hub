@@ -8,6 +8,23 @@ objectives:
   - Justify a technology choice for a given workload
 ---
 
+## Explain it like I'm 10
+
+Kafka is not the only messaging system. RabbitMQ, Pulsar, Amazon SQS and Amazon Kinesis each solve similar problems in different ways. A senior engineer can explain the differences and pick the right one.
+
+Think of ways to send messages in a town. A post office (RabbitMQ, SQS) delivers each letter to one person and then forgets it. A town notice board (Kafka, Kinesis) keeps notices up for weeks so anyone can read them, in order, as often as they like. Pulsar is a notice board whose storage is kept in a separate warehouse, so the board itself is easy to grow.
+
+Tiny example: you need to send "resize this photo" jobs to whoever is free: a queue fits. You need ten different teams to replay the last week of orders: a log like Kafka fits.
+
+Words to know:
+- **Queue**: messages removed after one consumer handles them.
+- **Log / stream**: messages kept and replayable by many readers.
+- **RabbitMQ**: a message broker built around queues and routing.
+- **Pulsar**: a streaming system separating serving from storage.
+- **SQS**: Amazon's managed queue service.
+- **Kinesis**: Amazon's managed stream service.
+- **Retention**: how long messages are kept.
+
 ## The comparison
 
 | | Kafka | RabbitMQ | Pulsar | Amazon SQS | Amazon Kinesis Data Streams |

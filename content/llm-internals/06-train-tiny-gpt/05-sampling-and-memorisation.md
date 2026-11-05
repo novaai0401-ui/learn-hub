@@ -8,6 +8,27 @@ objectives:
   - Measure verbatim memorisation with n-gram overlap
 ---
 
+## Explain it like I'm 10
+
+Now we let the trained model write. Give it a prompt, ask for the next character, roll a weighted die, add it, repeat. With only 8 position slots, it sees just the last 8 characters.
+
+Temperature is a creativity dial. Turn it low and the model almost always picks its favourite, so the writing is safe and repetitive. Turn it high and unlikely picks happen more: more surprise, more nonsense.
+
+Our little model read the same short text hundreds of times, so much of what it writes is copied word for word. That is memorisation. Big models can do the same with text that appears many times online, which is why duplicates are removed from training data.
+
+Analogy: a parrot that has heard one nursery rhyme 200 times will mostly repeat chunks of that rhyme.
+
+Tiny example: if 43 out of 57 eight-letter chunks of the output appear exactly in the training text, the overlap is about 0.75: mostly copying.
+
+Words to know:
+- **Sampling**: picking the next token at random, weighted by the model's probabilities.
+- **Temperature**: a number that sharpens (low) or flattens (high) those probabilities.
+- **Argmax / greedy**: always picking the single most likely token.
+- **Context-window crop**: keeping only the most recent tokens the model can handle.
+- **Memorisation**: reproducing training text exactly.
+- **N-gram overlap**: the share of output chunks that appear word for word in the training text.
+- **Log-probability**: the logarithm of a probability, added up to score a whole continuation.
+
 ## Generation with your model
 
 The hidden setup rebuilds the model and runs `p = train(200)` (about a second), so every cell below starts from the

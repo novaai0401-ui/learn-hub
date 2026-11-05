@@ -8,6 +8,22 @@ objectives:
   - Order instructions so dependency installs survive source edits
 ---
 
+## Explain it like I'm 10
+
+Docker remembers the result of each build step. If a step and everything before it are unchanged, Docker reuses the saved result instead of redoing it. Once a step changes, every step after it runs again, so order matters.
+
+Think of building a tower of blocks. If you need to swap the third block, you must rebuild everything above it, even blocks that did not change. So put the blocks you rarely change at the bottom.
+
+Tiny example: a Node Dockerfile copies package.json, runs npm ci, then copies the source code. Changing one line of code only redoes the steps from COPY . . onward; npm ci stays cached. If you copied all the source before npm ci, every code change would reinstall every package, which can take minutes.
+
+**Words to know**
+- **Build cache**: saved results of earlier build steps.
+- **Cache hit / miss**: reused, or rebuilt.
+- **Invalidation**: when a change forces steps to rebuild.
+- **Layer ordering**: arranging steps from least to most often changed.
+- **BuildKit**: Docker's modern build engine.
+- **Checksum**: a fingerprint of file contents used to decide whether COPY changed.
+
 ## The rules
 
 For each instruction, the builder looks for a cached result whose **parent** is the same cached step and whose key

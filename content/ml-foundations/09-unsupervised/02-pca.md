@@ -8,6 +8,28 @@ objectives:
   - Explain what PCA preserves and what it cannot capture
 ---
 
+## Explain it like I'm 10
+
+PCA squashes data with many columns into fewer columns while keeping as much of the important spread as possible. It helps you draw, compress or speed up work on data with too many measurements.
+
+Story: photographing a pencil. From the side you see its full length; end-on it is a dot and you learn almost nothing. PCA finds the best camera angle, the direction where the data is most spread out, then the next best at right angles, and so on. Keeping the first few is like keeping the most informative photos.
+
+Tiny example: spreads along the directions of 5, 2.5, 1.2, 0.8, 0.3 and 0.2 (total 10). The first four cover 9.5 of 10, so four directions keep at least 90%.
+
+First centre the data on its average, and rescale columns measured in different units, or the biggest unit hogs the first direction.
+
+Where the picture stops working: PCA only finds straight-line directions. Data lying on a curve, like a rolled-up carpet, cannot be unrolled by it.
+
+Words to know:
+
+- **Principal component**: a chosen direction of biggest spread.
+- **Variance**: spread along a direction.
+- **Explained variance ratio**: share of total spread each component keeps.
+- **Covariance matrix**: how each pair of features varies together.
+- **Eigenvector / eigenvalue**: a direction and its amount of spread.
+- **SVD**: a stable way to compute the components.
+- **t-SNE / UMAP**: non-linear tools for 2-D pictures only.
+
 ## The idea
 
 Find orthogonal directions of **maximum variance**. Project the data onto the top k of them to reduce

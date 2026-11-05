@@ -8,6 +8,24 @@ objectives:
   - Configure visual regression with sensible thresholds and baseline management
 ---
 
+## Explain it like I'm 10
+
+Two special kinds of tests. Contract tests check that a service and the apps calling it still agree on what requests and responses look like. Visual regression tests take screenshots of the UI and compare them to approved pictures, catching accidental layout changes.
+
+Contract: like a pen pal agreement. You agree letters will always have a date at the top and a name at the bottom. Before changing your letter style, you check against every pen pal's written list of what they expect.
+
+Visual: like a spot-the-difference puzzle between yesterday's approved screenshot and today's.
+
+Tiny example: the web app (consumer) records a contract: "GET /user/7 returns id and name". The user service (provider) runs that contract in its pipeline. Before deploying, "can-i-deploy" asks whether this provider version satisfies every consumer in production. Separately, a button moved 3 pixels: the visual test shows 0.4 percent of pixels changed, above the 0.1 percent threshold, so a human must approve the new baseline.
+
+Words to know:
+- **Consumer / provider**: the caller / the service being called.
+- **Consumer-driven contract**: expectations written by the consumer.
+- **Pact**: a popular contract testing tool.
+- **can-i-deploy**: a check that versions are compatible before release.
+- **Baseline**: the approved reference screenshot.
+- **Threshold**: how much difference is allowed.
+
 ## Why contracts
 
 E2E tests that spin up a front end plus ten services are slow and flaky. **Consumer-driven contract testing** replaces many of them: the consumer (Next.js BFF or browser client) records the requests it makes and the minimal responses it relies on; the provider (Spring Boot API) replays those interactions against itself in its own CI.

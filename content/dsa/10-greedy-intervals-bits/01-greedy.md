@@ -8,6 +8,22 @@ objectives:
   - Recognise when greedy fails and DP is needed
 ---
 
+## Explain it like I'm 10
+
+A greedy algorithm makes the best-looking choice at each step and never looks back. It is fast, but only correct for certain problems, so you must be able to argue why.
+
+**Picture it:** giving change with coins 1, 5 and 10. Always grabbing the largest coin that fits gives the fewest coins. But with coins 1, 3 and 4, making 6 greedily gives 4 + 1 + 1 (three coins), while 3 + 3 is two. Greedy is not always right.
+
+**Tiny example:** jump game [2, 3, 1, 1, 4]: from each square you can jump up to its number. Track the furthest reachable square; it reaches the end, so the answer is yes. Kadane's method for the biggest sum stretch: keep a running sum, and restart when it drops below zero.
+
+**Words to know:**
+- **Greedy**: choosing the locally best option each step.
+- **Exchange argument**: proof that swapping any optimal choice for the greedy one is no worse.
+- **Jump game**: can you reach the end given jump lengths.
+- **Gas station**: find a start point to complete a circuit.
+- **Task scheduler**: order tasks with cool-downs to finish fastest.
+- **Kadane's algorithm**: maximum subarray sum in one pass.
+
 ## The greedy contract
 
 A greedy algorithm makes the locally best choice and never undoes it. It is correct only if you can show one of these:

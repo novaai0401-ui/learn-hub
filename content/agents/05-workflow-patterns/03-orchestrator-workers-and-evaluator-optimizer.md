@@ -8,6 +8,22 @@ objectives:
   - Explain how both differ from parallelization and from a free agent
 ---
 
+## Explain it like I'm 10
+
+Two slightly smarter patterns. In orchestrator-workers, a lead model decides what the smaller jobs are at run time, hands each to a worker, and joins the results. In evaluator-optimizer, one model writes a draft and another grades it against a checklist, and the draft is improved until it passes.
+
+The first is like a head chef who reads a new order and decides "you make the soup, you make the salad", then plates it all together. The second is like a pupil handing an essay to a teacher who marks it, writes "add an example", and hands it back, again and again.
+
+Tiny example: an offer must mention price, deadline and contact. Draft one has only the price, so the checker says "add: deadline, contact". Draft two adds the deadline; draft three adds the contact and passes. If it still failed after the round limit, you would stop anyway. The checker can be plain code, like this word check, which is more reliable than a model grader.
+
+Words to know:
+- Orchestrator: the lead model that splits the work and merges results.
+- Worker: a model call that does one assigned subtask.
+- Subtask: one small piece of a bigger job.
+- Evaluator: a model that grades work against stated criteria.
+- Optimizer: the model that revises the draft using the feedback.
+- Criteria: the clear checklist used for grading.
+
 ## Orchestrator-workers
 
 Like sectioning, but the **subtasks are not known in advance**: an orchestrator model reads the request,

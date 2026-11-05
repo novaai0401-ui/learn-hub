@@ -8,6 +8,23 @@ objectives:
   - Explain the gulfs of execution and evaluation
 ---
 
+## Explain it like I'm 10
+
+Don Norman wrote down basic rules for designing things people can use without instructions. Things should show what you can do with them, make the link between controls and results obvious, prevent wrong actions, and give feedback when you act.
+
+It is like a door. A flat plate says "push". A handle says "pull". If a door has a handle but you must push, people get it wrong; that is a bad signifier. And a light switch next to the right lamp is good mapping.
+
+Tiny example: a cooker with four burners in a square but knobs in a line confuses people. Placing knobs in the same square layout as the burners fixes the mapping. A button that changes to "Saved" gives feedback.
+
+Words to know:
+- Affordance: what actions an object makes possible.
+- Signifier: a visible clue showing what to do.
+- Mapping: the link between controls and their effects.
+- Constraint: a limit that prevents wrong actions.
+- Feedback: a response that shows what happened.
+- Conceptual model: the user's understanding of how it works.
+- Gulf of execution and evaluation: the gaps in knowing how to act, and knowing what happened.
+
 ## The vocabulary
 
 From Don Norman's *The Design of Everyday Things*:

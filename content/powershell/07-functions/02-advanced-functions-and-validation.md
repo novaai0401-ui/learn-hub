@@ -8,6 +8,25 @@ objectives:
   - Validate input declaratively with Validate* attributes
 ---
 
+## Explain it like I'm 10
+
+An advanced function is a normal function with extra powers that make it behave like a built-in cmdlet: standard options like -Verbose, required parameters, input checks, and different "modes" of use.
+
+Think of a form at a doctor's office. Some boxes are required, some must be a date, some only accept "yes" or "no", and there are two versions of the form for new and returning patients. The receptionist checks the form before you see the doctor.
+
+Tiny example: [CmdletBinding()] param([Parameter(Mandatory)][ValidateRange(1,10)][int]$Level). Calling it with -Level 12 fails before any of your code runs. $PSBoundParameters tells you which parameters the caller actually typed.
+
+Argument completers let the Tab key suggest valid values.
+
+Words to know:
+- **[CmdletBinding()]**: turns on cmdlet behaviour for a function.
+- **Common parameters**: shared options like -Verbose and -ErrorAction.
+- **[Parameter()]**: settings like Mandatory, Position and pipeline input.
+- **Parameter set**: one of several valid groups of parameters.
+- **Validation attribute**: a check like ValidateSet or ValidateRange.
+- **$PSBoundParameters**: a hashtable of parameters actually passed.
+- **ArgumentCompleter**: code that suggests values for Tab completion.
+
 ## [CmdletBinding()]
 
 Adding `[CmdletBinding()]` (or any `[Parameter()]` attribute) makes an **advanced function**. You get:

@@ -8,6 +8,22 @@ objectives:
   - Measure detection and mitigation time
 ---
 
+## Explain it like I'm 10
+
+Incident response is how a team handles a live outage: how serious it is, who does which job, how to stop the harm fast, and how to keep everyone informed.
+
+Think of a fire drill. Someone is in charge and gives directions, someone handles the phone to parents, someone checks the rooms. Nobody tries to find out why the fire started until everyone is safe. First put the fire out, then investigate.
+
+Tiny example: checkout errors jump to 20 percent after a deploy at 14:02. It is declared severity 1. The incident commander assigns one person to investigate and one to post updates every 15 minutes. The fastest mitigation is rolling back the deploy; errors drop at 14:11. Root cause analysis happens later.
+
+Words to know:
+- **Incident**: an unplanned problem affecting users.
+- **Severity (SEV)**: a level saying how bad an incident is.
+- **Incident commander**: the person coordinating the response.
+- **Mitigation**: an action that reduces user harm, even before the cause is known.
+- **Communications lead**: the person updating stakeholders.
+- **Status page**: a public page showing service health.
+
 An incident needs **structure**, because stress makes smart people chaotic. The Incident Command System, as adopted by Google, separates:
 
 - **Incident Commander**: coordinates and decides; does not debug.

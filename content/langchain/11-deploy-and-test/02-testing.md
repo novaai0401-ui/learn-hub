@@ -8,6 +8,23 @@ objectives:
   - Place integration tests and evals in CI sensibly
 ---
 
+## Explain it like I'm 10
+
+AI answers change from run to run, which makes testing tricky. The answer is a pyramid: lots of quick tests using a fake model that always says what you tell it, fewer tests against real models, and evaluations on top. Fake models let you check your wiring (prompts, tools, parsers, agent loops) quickly and for free.
+
+It is like rehearsing a school play with a stand-in actor who reads the script exactly. You can check the lights, the scene changes and the cues every time, without the lead actor. Then you have a few full dress rehearsals with the real cast.
+
+Tiny example: a fake model is scripted to reply "Call search('cats')", then "Cats purr". The test checks that search was called once with "cats" and the final answer is "Cats purr". Another test makes the main model fail and checks the backup was used.
+
+Where the picture stops working: a fake model proves your code is wired right, not that the real model answers well; that is what evals are for.
+
+Words to know:
+- **Test pyramid**: many fast tests at the bottom, fewer slow ones on top.
+- **Unit test**: a quick test of one small piece.
+- **Fake chat model (GenericFakeChatModel)**: a stand-in model that returns scripted replies.
+- **Integration test**: a test using real services.
+- **CI**: automatic tests that run when code changes.
+
 ## The pyramid
 
 | Layer | What | Speed | Determinism |

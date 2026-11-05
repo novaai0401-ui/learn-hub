@@ -8,6 +8,23 @@ objectives:
   - List what breaks when switching providers
 ---
 
+## Explain it like I'm 10
+
+There are many AI companies, and each has its own way to create a model in code. init_chat_model is one front door: you write a short name like "openai:gpt-5.4-mini" and it builds the right model for you. You can even leave the choice open and pick the model when the app runs.
+
+Imagine a universal TV remote. You press "Brand: Sony, Channel: 4" and it knows how to talk to that TV. Change the brand and the same remote still works.
+
+Where the picture stops working: different models are not exactly the same. Some count tokens differently, support different features, or need the prompt tweaked, so switching is never just a name change.
+
+Tiny example: free users get "small-model", paying users get "big-model". One app, one line that picks the name by the user's plan.
+
+Words to know:
+- **init_chat_model**: a function that builds a chat model from a "provider:model" name.
+- **Partner class**: the model class from one company's package, with all its special options.
+- **Provider prefix**: the part before the colon that says which company, like "anthropic".
+- **Configurable model**: a model whose name or settings you choose at run time instead of when writing the code.
+- **Router**: code that picks which model to use for each request.
+
 ## Two ways to get a model
 
 ```python

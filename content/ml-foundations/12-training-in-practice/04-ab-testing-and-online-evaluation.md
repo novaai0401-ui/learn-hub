@@ -8,6 +8,27 @@ objectives:
   - Explain peeking, multiple testing, novelty effects and guardrail metrics
 ---
 
+## Explain it like I'm 10
+
+A model that scores better in the lab might not help real people. An **A/B test** checks fairly: the old version for some users, the new for others, chosen at random, then compare.
+
+Story: you think a new lemonade sells better. Flip a coin per customer: heads get the old recipe (A), tails the new (B). Because the coin decides, the groups are alike in every other way, so a sales gap comes from the recipe or from luck.
+
+The **p-value** answers: "if the recipes were truly the same, how often would a gap this big appear?" Small means luck is unlikely. It is not the chance the new recipe is better.
+
+Plan the number of customers first: to spot an effect half as big you need about four times as many. And do not keep peeking and stop when it looks good; 20 peeks turn a 5% false-alarm rate into about 25%.
+
+Tiny example: 500 of 10,000 buy from A, 560 of 10,000 from B. That looks like a 12% gain, but the p-value is about 0.06: not yet convincing.
+
+Words to know:
+
+- **Control / treatment**: old and new versions.
+- **Guardrail metric**: a measure that must not get worse.
+- **Alpha**: the "convincing" cut-off, often 0.05.
+- **Power / MDE**: chance of detecting a real effect, and the smallest effect worth detecting.
+- **z-test**: the calculation comparing two rates.
+- **Interleaving / canary**: cheaper or safer online comparisons.
+
 ## Offline is a proxy, online is the truth
 
 A better offline AUC does not guarantee a better product. The offline metric may not match the business

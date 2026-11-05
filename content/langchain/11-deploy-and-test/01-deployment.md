@@ -8,6 +8,23 @@ objectives:
   - List the production concerns that do not go away with any platform
 ---
 
+## Explain it like I'm 10
+
+Deploying means putting your app on a server so other people can use it. You can write your own small web service, use an older tool called LangServe, or use LangChain's hosted platform, now called LangSmith Deployment, which runs agents with saved conversations for you. Whatever you pick, you still have to handle security, costs, limits and monitoring.
+
+It is like opening a lemonade stand. You can build your own stand, use an old kit that only gets repairs now, not new parts, or rent a ready-made booth at a fair that comes with tables and a till. Even in the booth, you still guard the cash box and watch the queue.
+
+Tiny example: a small server has routes like POST /threads (start a chat), POST /threads/42/runs (send a message to chat 42) and GET /threads/42 (read it).
+
+Words to know:
+- **Deployment**: running your app on a server for users.
+- **FastAPI**: a popular Python web framework.
+- **LangServe**: an older tool that served chains as web endpoints; now legacy.
+- **LangGraph Platform / LangSmith Deployment**: LangChain's hosted service for running agents.
+- **langgraph.json**: the config file that tells that platform what to run.
+- **Assistant / thread / run**: a configured agent / one conversation / one execution.
+- **Route**: a web address plus method, like POST /threads.
+
 ## Options
 
 | Option | What it is | When |

@@ -8,6 +8,22 @@ objectives:
   - Implement an SSRF URL guard and know its limits
 ---
 
+## Explain it like I'm 10
+
+The OWASP API Security Top 10 is a list of the ten most common and serious security risks in APIs. Knowing the list helps you design safer APIs and pass security reviews.
+
+Think of a top-ten list of ways burglars get into houses: unlocked back doors, spare keys under the mat, open windows. Knowing the list helps you check your own house. The API list includes things like "letting people see other people's data", "weak logins" and "no limits on how much someone can ask for".
+
+Tiny example: SSRF is when an API fetches a web address the user gave it, and an attacker passes an internal address like http://169.254.169.254 to read secret server data. A guard checks the address and blocks private ones. Unrestricted resource use is fixed by putting a number on everything: page size, upload size, time limits.
+
+Words to know:
+- **OWASP**: an open community that publishes security guidance.
+- **BOLA**: Broken Object Level Authorization, reaching other users' objects.
+- **Broken authentication**: weak or flawed login and token handling.
+- **SSRF**: Server-Side Request Forgery, making the server fetch an attacker's chosen address.
+- **Resource consumption**: requests that use too much time, memory or money.
+- **Exploit / fix**: a way to attack a weakness, and the change that closes it.
+
 ## The list
 
 | # | Risk | Example | Fix |

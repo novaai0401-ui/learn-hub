@@ -8,6 +8,21 @@ objectives:
   - Refactor a billing conditional with output locked
 ---
 
+## Explain it like I'm 10
+
+Lots of messy code is tangled if and else logic. This lesson shows moves that make conditions clearer: breaking a big condition into named parts, merging repeated ones, leaving early with guards, and sometimes replacing a big switch with separate small objects.
+
+Think of a school's rules for who can go on a trip. "If over 8 and has a permission slip and not grounded and ..." is hard to read. Giving it a name, `canGoOnTrip(child)`, and checking the "no" cases first makes it obvious.
+
+Tiny example: income tax with nested ifs (first 1000 at 0%, next 1000 at 10%, the rest at 20%) becomes a small table of bands. An income of 3000 still gives 100 plus 200, which is 300, and adding a band becomes a data change, not new code.
+
+Words to know:
+- **Decompose conditional**: pull each part of a complex condition into a named function.
+- **Consolidate conditional**: combine checks that lead to the same result.
+- **Guard clause**: an early return for a special case.
+- **Replace conditional with a table or polymorphism**: a table when only the numbers differ, separate objects when the behaviour differs.
+- **Special case / null object**: a stand-in object for "nothing" so callers do not need null checks.
+
 ## Moves
 
 - **Decompose conditional**: name the test and each branch.

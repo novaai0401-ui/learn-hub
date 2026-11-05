@@ -8,6 +8,22 @@ objectives:
   - Structure monorepos with project references and path aliases
 ---
 
+## Explain it like I'm 10
+
+tsconfig.json is the settings file for TypeScript. It says which JavaScript version to output, which built-in features exist in your environment, how imports are found, and whether TypeScript or another tool actually writes the final files. Big projects can be split into smaller linked projects.
+
+Think of a recipe card's top section: "for a gas oven, serves 4, uses metric". Change those and the same recipe is made differently.
+
+Example: an older target rewrites newer syntax like ?. and ?? into older code that old browsers understand. lib tells TypeScript that something like Array.includes exists; it adds no code. Often a bundler, not TypeScript, emits the files.
+
+**Words to know**
+- **target**: the JavaScript version syntax is compiled down to.
+- **lib**: which built-in API types are assumed to exist.
+- **module / moduleResolution**: the output module format and how imports are located.
+- **isolatedModules / verbatimModuleSyntax**: rules so each file can be compiled alone safely.
+- **paths**: import aliases.
+- **Project references**: linking smaller TypeScript projects that build separately.
+
 ## Who compiles your code?
 
 In most front-end stacks `tsc` only **type-checks** (`noEmit`); esbuild, SWC, Babel or Sucrase

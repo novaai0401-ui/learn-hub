@@ -8,6 +8,24 @@ objectives:
   - Map GoF patterns onto their functional equivalents
 ---
 
+## Explain it like I'm 10
+
+Function composition means building bigger behaviour by joining small functions end to end, where the output of one is the input to the next. Higher-order functions take or return other functions.
+
+**Picture it:** a car wash with stations: soap, rinse, dry. Each station does one thing. Put them in a line and you have a full wash. You can add "wax" without changing the others.
+
+**Tiny example:** trim, then lower-case, then check "not empty". Piping "  Hello " through gives "hello", which passes. Currying means a function like add(2) returns a new function that adds 2 to whatever you give it later.
+
+Many classic patterns, like Strategy or Command, often become just "pass a function" in JavaScript.
+
+**Words to know:**
+- **Higher-order function**: a function that takes or returns a function.
+- **pipe / compose**: join functions left-to-right / right-to-left.
+- **Closure**: a function that remembers variables from where it was made.
+- **Currying**: turning a many-argument function into a chain of one-argument functions.
+- **Partial application**: fixing some arguments now, the rest later.
+- **Validation pipeline**: a chain of checks run in order.
+
 ## pipe and compose
 
 `compose(f, g)(x) = f(g(x))` (right to left, as in maths and Redux's `compose` for enhancers).

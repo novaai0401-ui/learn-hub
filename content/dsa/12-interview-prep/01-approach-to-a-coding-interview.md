@@ -8,6 +8,25 @@ objectives:
   - Test with a quick harness comparing an optimised solution to a brute-force oracle
 ---
 
+## Explain it like I'm 10
+
+A coding interview goes better with a routine: clarify, start simple, improve, code, then test. This lesson gives that routine plus quick clues for which pattern a problem needs.
+
+**Picture it:** building flat-pack furniture. Read what it should look like and check the parts first. Get a wobbly version standing. Then tighten it up. Then sit on it to test. Skipping the first step is how you end up with a shelf upside down.
+
+**Tiny example:** "up to 100,000 numbers" means you need about n log n or better; n squared would be 10 billion steps. "Sorted array" hints binary search or two pointers. "All combinations" hints backtracking.
+
+Testing against an oracle means comparing your fast answer with a slow but obviously correct one on many random inputs.
+
+**Words to know:**
+- **Clarify**: ask about inputs, sizes and edge cases.
+- **Brute force**: simple, correct, slow solution.
+- **Optimise**: improve time or space using a pattern.
+- **Constraint**: a stated limit, like input size.
+- **Pattern trigger**: a clue in the problem pointing to a technique.
+- **Oracle**: a trusted reference implementation used in testing.
+- **Test harness**: code that runs many test cases automatically.
+
 ## The five steps (about 45 minutes)
 
 ```text

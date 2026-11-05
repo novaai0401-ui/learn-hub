@@ -8,6 +8,25 @@ objectives:
   - Recognise the restrictions on multikey and unique indexes
 ---
 
+## Explain it like I'm 10
+
+An index is a sorted list that helps the database jump straight to matching documents instead of reading every one. Different shapes of index suit different questions.
+
+**Picture it:** the index at the back of a book lists words in alphabetical order with page numbers. Without it, you would read every page. A book can have several indexes: one by person, one by place. Each one makes looking up faster but must be updated whenever pages change, so too many slow down writing.
+
+**Tiny example:** 1,000 users. With an index on email, finding "ana@x" takes a few steps instead of 1,000 checks.
+
+**Words to know:**
+- **B-tree**: the balanced, sorted tree structure most indexes use.
+- **Single-field / compound**: on one field / on several in order.
+- **Multikey**: an index on an array field, one entry per element.
+- **Unique**: forbids duplicate values.
+- **Partial / sparse**: indexes only documents matching a condition / only ones that have the field.
+- **TTL**: expires documents after a time.
+- **Text**: for word search with relevance scores.
+- **Hashed**: stores a hash for even spreading, not ordering.
+- **Wildcard**: indexes many unknown field names.
+
 ```mongo setup
 db.users.insertMany([
   { _id: 1, email: "ann@x.io", country: "IN", age: 31, tags: ["admin", "dev"], status: "active" },

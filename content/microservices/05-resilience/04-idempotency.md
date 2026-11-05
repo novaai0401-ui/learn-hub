@@ -8,6 +8,22 @@ objectives:
   - Deduplicate consumers
 ---
 
+## Explain it like I'm 10
+
+An operation is idempotent if doing it twice has the same effect as doing it once. Because messages and retries can repeat, services must make important actions idempotent, usually by remembering what they have already handled.
+
+Think of a lift button. Pressing "floor 3" five times still takes you to floor 3 once. A "pay £10" button is different: pressing it twice could pay £20, unless the shop keeps a list of receipts it already processed.
+
+Tiny example: a payment request carries the idempotency key abc. The service checks its table: not seen, so it charges and saves abc with the result. A retry with abc finds the saved result and returns it without charging again. A message consumer keeps an "inbox" table of message IDs it has processed. Two copies arriving at the same instant must not both pass the check, so the save must be atomic.
+
+Words to know:
+- **Idempotent**: repeating it has the same effect as doing it once.
+- **Idempotency key**: a unique ID marking one logical request.
+- **Inbox / dedupe table**: a record of message IDs already handled.
+- **Race condition**: two actions clashing because of timing.
+- **Unique constraint**: a database rule preventing duplicate keys.
+- **Stored response**: the saved result returned for repeats.
+
 ## Definition
 
 An operation is idempotent if doing it N times has the same effect as once. `GET`, `PUT`, `DELETE` are idempotent by HTTP semantics, `POST` is not. Because at-least-once delivery and retries are universal, you need this everywhere.

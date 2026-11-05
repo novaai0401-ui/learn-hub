@@ -8,6 +8,21 @@ objectives:
   - Back hypothetical answers with a real example where possible
 ---
 
+## Explain it like I'm 10
+
+Some questions are not "tell me about a time" but "what would you do if...". These scenario questions test your judgement on the spot.
+
+**Picture it:** a teacher asks, "If you arrived at school and the classroom was flooded, what would you do?" A good answer has an order: make sure everyone is safe, tell the right adult, find a dry room, then work out what caused it. Doing things in a sensible order matters more than any single step.
+
+**Tiny example:** "You join and find two senior engineers who refuse to work together." First 48 hours: meet each privately, listen, look for facts in their work, find the shared goal, then bring them together with clear roles.
+
+**Words to know:**
+- **Situational question**: a hypothetical "what would you do".
+- **Behavioural question**: a "tell me about a time" question about the past.
+- **Triage**: sorting problems by urgency and importance.
+- **First 48 hours plan**: your immediate actions in priority order.
+- **Stabilise**: stop the immediate harm before fixing root causes.
+
 ## Situational vs behavioral
 
 Behavioral: "Tell me about a time..." (past). Situational: "What would you do if..." (hypothetical). For situational questions use a structure, then **anchor it in experience**: "...and that's roughly what I did when X happened."

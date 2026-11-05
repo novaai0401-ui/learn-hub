@@ -8,6 +8,24 @@ objectives:
   - Reason about invocation counts, timers created, and memory as complexity
 ---
 
+## Explain it like I'm 10
+
+Debounce and throttle control how often a function runs when an event fires many times, like typing or scrolling. Front-end interviews often ask you to write them.
+
+**Picture it:** debounce is a lift that waits until nobody has pressed the button for 3 seconds before closing its doors. Every new press restarts the wait. Throttle is a sweet dispenser that gives at most one sweet per second no matter how fast you press.
+
+**Tiny example:** you type "cat" quickly with a 300 ms debounce. The search runs once, 300 ms after "t". With a 1-second throttle on scroll, 50 scroll events in one second give one call straight away and, at most, one more when the second is up.
+
+Leading mode runs on the first event instead of the last; cancel stops a waiting call; flush runs it now. Tests use a fake clock so you can jump time forward without waiting.
+
+**Words to know:**
+- **Debounce**: run only after events stop for a set time.
+- **Throttle**: run at most once per time interval.
+- **Leading / trailing**: run at the start / end of the burst.
+- **Cancel / flush**: drop a pending call / run it immediately.
+- **Timer**: a scheduled callback, like `setTimeout`.
+- **Fake clock**: a test clock you advance manually.
+
 ## What they do
 
 - **Debounce**: run once the calls have **stopped** for `wait` ms. Use it for search-as-you-type, resize end and autosave. Every call resets the timer.

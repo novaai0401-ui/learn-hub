@@ -9,6 +9,23 @@ objectives:
   - Set a performance budget from a target device and network, and enforce it
 ---
 
+## Explain it like I'm 10
+
+Speed is partly a feeling. Two pages that take the same time can feel very different. Showing progress, filling the wait, and avoiding flashes make waiting feel shorter, as long as you stay honest. Budgets help a team keep the speed they have won.
+
+It is like waiting for a bus. With a screen saying "2 minutes", the wait feels shorter than standing with no idea. But a sign that lies, "2 minutes" for 20, makes people angry.
+
+Tiny example: a list loads in 1.5 seconds. Showing a skeleton at once feels faster than a blank screen. But if data arrives in 100 milliseconds, flashing a spinner for that moment feels worse, so wait a short delay before showing it. Differences of under about 20 percent are often not noticed.
+
+Words to know:
+- Perceived performance: how fast something feels.
+- Measured time: how fast it is by the clock.
+- Skeleton: placeholder shapes shown while loading.
+- Progress indicator: something showing how much is done.
+- Flash: a loading state shown so briefly it just flickers.
+- Performance budget: an agreed limit on size or speed.
+- Just noticeable difference: the smallest change people can notice.
+
 ## Measured time and felt time
 
 Metrics say how long something took. Users judge how long it **seemed**, and whether they were left wondering. Maister's 1985

@@ -8,6 +8,22 @@ objectives:
   - Amend the last commit and explain when that is unsafe
 ---
 
+## Explain it like I'm 10
+
+This lesson is about undoing small local mistakes: throwing away an edit, taking a file out of the staging area, moving to another branch, and fixing the last commit you made.
+
+Git used to have one command, checkout, that did all of these jobs, like one remote control button that both changes the channel and turns off the TV. That was confusing, so Git added two clearer buttons: switch (change branch) and restore (put files back).
+
+Tiny example: you mess up notes.txt. "git restore notes.txt" brings back the last saved version. You staged it by mistake: "git restore --staged notes.txt". You forgot a file in your last commit: add it, then "git commit --amend" rewrites that commit to include it.
+
+Where the picture stops working: amend does not edit the old commit; it makes a new one with a new id, so do not amend a commit others already have.
+
+Words to know:
+- **restore**: put a file back to its version in the index or a commit.
+- **switch**: move to another branch.
+- **Unstage**: remove a change from the index but keep it in the file.
+- **Amend**: replace the last commit with a corrected one.
+
 ## checkout did too much
 
 `git checkout` both switched branches and overwrote files, so `git checkout name` meant different things depending

@@ -7,6 +7,23 @@ objectives:
   - Score extraction at field level
 ---
 
+## Explain it like I'm 10
+
+Two special kinds of tests. Conversation tests check a chat across many turns, often using a pretend user played by another model, and check the bot remembers what it should and forgets what it should. Structured output tests check that information pulled into fields, like name and date, is correct field by field.
+
+It is like a drama rehearsal with a stand-in actor playing the customer. And separately, like marking a filled-in form box by box.
+
+Tiny example: the bot pulls name "Ravi", date "5 May" and amount "200" from an email, but the true amount is 250. Two of three fields are right. A memory check makes sure Ravi's details never appear in a different user's session.
+
+Words to know:
+- Multi-turn: a conversation with several back-and-forth messages.
+- Simulated user: a model pretending to be a user for testing.
+- Memory check: testing what the bot remembers or forgets.
+- Structured output: an answer in fixed fields, like a form.
+- Extraction: pulling specific facts out of text.
+- Field precision and recall: of fields filled, how many were right; of true fields, how many were found.
+- Cross-session leak: information from one user's chat appearing in another's.
+
 ## Multi-turn
 
 A single turn cannot test memory, clarifying questions or recovery. Two approaches:

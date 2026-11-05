@@ -8,6 +8,21 @@ objectives:
   - Raise and dispatch domain events after a successful save
 ---
 
+## Explain it like I'm 10
+
+More DDD building blocks. An aggregate is a cluster of objects that must stay consistent together, changed only through one main object. A repository saves and loads whole aggregates. Domain events announce that something important happened.
+
+**Picture it:** a bicycle. You do not replace a single spoke from outside without the wheel knowing; you work through the bike, which keeps its parts fitting. A bike shop's storeroom (repository) stores whole bikes. When a bike is sold, a bell rings (domain event) so the till and the stock list can react.
+
+**Tiny example:** an order aggregate. You add lines only through the order, which refuses a fourth line or any change after the order is placed, and records events like "LineAdded" and "OrderPlaced". The repository saves the whole order at once, with a version number: if two people edit the same order, the second save is refused instead of quietly overwriting the first.
+
+**Words to know:**
+- **Aggregate**: a group of objects treated as one consistency unit.
+- **Aggregate root**: the single entry object that controls changes.
+- **Consistency boundary**: the edge within which rules are always enforced together.
+- **Repository**: an interface to load and save aggregates.
+- **Domain event**: a record that something meaningful happened, named in past tense.
+
 ## Aggregates
 
 An **aggregate** is a cluster of entities and value objects treated as one unit for data changes,

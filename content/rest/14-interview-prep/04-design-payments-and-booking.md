@@ -8,6 +8,23 @@ objectives:
   - Prevent double booking with holds, expiry and atomic overlap checks
 ---
 
+## Explain it like I'm 10
+
+"Design the API for X" is a common senior interview question. This lesson gives a repeatable structure for answering and works through two full examples: a payments API and a booking API.
+
+Think of planning a school play. You decide the characters (resources), what happens to them in each scene (states), the script lines (endpoints), what happens if an actor is missing (errors), and who may go backstage (security). The same checklist works for any play.
+
+Tiny example: booking a hotel room. First, a hold: POST /holds reserves room r1 for two nights for 10 minutes. Then POST /bookings with that hold and a payment method turns it into a booking, or gets 410 if the hold has expired. If two people try to hold overlapping nights, only one wins; the other gets 409. Money is stored in minor units, like 2500 for £25.00, and every create uses an idempotency key.
+
+Words to know:
+- **Resource**: a thing the API manages, like a payment or a booking.
+- **State machine**: the allowed states of a resource and how it moves between them.
+- **Endpoint**: one method and path, like POST /holds.
+- **Hold**: a temporary reservation that expires.
+- **Idempotency**: safe repeats of the same request.
+- **Concurrency**: handling many users acting at once.
+- **Webhook**: a callback to tell clients about events.
+
 ## The structure (say it out loud)
 
 1. **Clarify**: consumers (first-party apps, merchants, partners), scale, latency, consistency, compliance.

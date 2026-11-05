@@ -8,6 +8,22 @@ objectives:
   - Secure a remote cache shared by developers and CI
 ---
 
+## Explain it like I'm 10
+
+Build tools like Nx and Turborepo remember the results of tasks. If the inputs are exactly the same as before, they skip the work and reuse the saved output. A remote cache shares those saved results across the whole team and CI.
+
+Think of a class sharing homework answers for the same worksheet. If your worksheet is identical, word for word, to one already marked, you can reuse the marked answers. To know it is identical, you compare a fingerprint of the whole sheet. If someone sneaks a wrong answer into the shared pile, everyone copies it, so the pile must be protected.
+
+Tiny example: task "build shop" hashes its source files, dependencies, config and chosen environment variables into a1b2. Yesterday CI saved outputs under a1b2, so today's run downloads them in 2 seconds. If an environment variable that changes the output is not listed as an input, the cache may wrongly reuse an old build.
+
+Words to know:
+- **Task hash**: a fingerprint of all of a task's inputs.
+- **Cache hit / miss**: reuse found / must run the task.
+- **Local cache / remote cache**: on your machine / shared on a server.
+- **Outputs config**: which folders a task produces and should be cached.
+- **Env inputs**: environment variables included in the hash.
+- **Cache poisoning**: someone uploading bad outputs others then reuse.
+
 ## The task hash
 
 Before running `build` for a project, the tool computes a hash of everything that can influence the output:

@@ -8,6 +8,25 @@ objectives:
   - Generate tokens with secrets and compare them in constant time
 ---
 
+## Explain it like I'm 10
+
+Some tools are dangerous on data from strangers, because they can be tricked into running the stranger's code or leaking secrets. This lesson shows the risky tools and their safe replacements.
+
+Think of a school office. eval is a receptionist who obeys any note, even "open the safe"; literal_eval only accepts notes that are plain lists of facts. A pickle is a parcel whose contents can act as soon as you open it. SQL injection is writing extra commands in the "your name" box of a form. A secret token is a lock combination: it must come from a proper random dial, not a pattern someone could work out.
+
+Tiny example: literal_eval reads "{'a': [1, 2]}" but rejects "open('/etc/passwd').read()". Loading a pickle can print a message, or far worse, before you look inside. A 32-byte hex token is 64 characters, and a constant-time check gives no timing clues.
+
+Words to know:
+- **Untrusted input**: data from users or outside.
+- **eval / exec**: run text as code.
+- **ast.literal_eval**: safely read plain values from text.
+- **pickle**: object format unsafe to load from strangers.
+- **Remote code execution**: an attacker running their code in yours.
+- **SQL / shell injection**: sneaking commands in through input.
+- **Parameterized query**: values sent separately from the SQL.
+- **secrets**: unguessable random tokens.
+- **Constant-time comparison**: takes the same time whether or not it matches.
+
 ## eval and exec are code execution
 
 `eval(user_input)` runs arbitrary code; restricting `__builtins__` is not a sandbox (attackers

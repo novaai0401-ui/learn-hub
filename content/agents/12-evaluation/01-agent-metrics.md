@@ -8,6 +8,24 @@ objectives:
   - Prefer state-based outcome checks where possible
 ---
 
+## Explain it like I'm 10
+
+To know if an agent is good, you measure more than the final answer. You also check the steps it took, whether each tool call was correct, and how efficient it was.
+
+It is like marking a maths test. You check the final answer, but also the working: did they use the right method, in a sensible order, without pointless extra steps? Sometimes order matters, sometimes any order is fine.
+
+Tiny example: the expected tools were search, then book. The agent called search, search, book. Exact match fails, in-order match passes. It made 3 calls and 2 were needed, so 2 of 3 calls were right; it made both needed calls, so it found 2 of 2.
+
+Words to know:
+- Outcome: whether the final result is correct.
+- Trajectory: the sequence of steps the agent took.
+- Exact match: steps must be identical.
+- In-order match: the needed steps appear in order, extras allowed.
+- Any-order match: the needed steps appear, in any order.
+- Precision: of the calls it made, how many were right.
+- Recall: of the calls it should have made, how many it made.
+- Efficiency: how many turns, tokens or seconds it used.
+
 ## Layers of agent evaluation
 
 | Layer | Question | Metric examples |

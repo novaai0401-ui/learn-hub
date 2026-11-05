@@ -8,6 +8,25 @@ objectives:
   - Measure with timeit instead of guessing
 ---
 
+## Explain it like I'm 10
+
+Big-O describes how the time a job takes grows as the data grows. Some operations take the same time for 10 items or 10 million; others get slower and slower. Knowing which is which keeps programs from becoming surprisingly slow.
+
+Think of finding a friend in a hall. If you know their seat number, you walk straight there: same time however big the hall. If you check every seat, a bigger hall takes longer. If for every person you check every other person, a bigger hall takes much, much longer.
+
+Tiny example: "is 9,999 in this list?" may look at 10,000 items, but a set jumps straight there. Removing duplicates by checking a growing list does about half a million checks for 1,000 items; a set needs about 1,000. Taking from the front of a list shuffles everything; a deque does it instantly.
+
+Words to know:
+- **Big-O**: how work grows with data size.
+- **O(1)**: constant time.
+- **O(n)**: grows in step with size.
+- **O(n log n)**: a bit more than linear, like good sorting.
+- **O(n^2)**: quadratic, often an accident.
+- **Amortised**: cheap on average.
+- **Hash collision**: two keys in one spot, slowing lookup.
+- **timeit**: measures small pieces of code.
+- **Sliding window**: counting only the last stretch of time.
+
 ## The table interviewers expect
 
 | Operation | list | dict / set | deque |

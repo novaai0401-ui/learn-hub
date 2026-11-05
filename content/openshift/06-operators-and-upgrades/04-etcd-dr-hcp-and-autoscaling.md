@@ -9,6 +9,26 @@ objectives:
   - Configure ClusterAutoscaler and MachineAutoscaler and predict scale-up
 ---
 
+## Explain it like I'm 10
+
+etcd is the database where a cluster stores everything about itself. This lesson covers backing it up and restoring it, how voting among etcd members works, a newer design where control planes run as pods elsewhere (Hosted Control Planes), and how the cluster adds or removes machines automatically.
+
+etcd and quorum: like a club committee of 3 that needs at least 2 votes to make a decision. Lose one member, still fine. Lose two, the club is frozen until you restore from the last meeting's minutes (the backup).
+
+Hosted Control Planes: like many small shops sharing one central office building, instead of each shop needing its own office.
+
+Autoscaling: like a bus company adding buses when stops get crowded.
+
+Tiny example: you run the backup script daily. Two of three control plane nodes die, so etcd loses quorum. If the surviving member's data is good, you run a quorum restore from it; if the data is lost or corrupt, you restore the last snapshot on one node and rebuild the others. Pods are Pending for lack of space; the ClusterAutoscaler grows a MachineSet from 3 to 5 machines.
+
+Words to know:
+- **etcd**: the cluster's key-value database.
+- **Snapshot**: a point-in-time backup of etcd.
+- **Quorum**: a majority of etcd members.
+- **Hosted Control Planes (HCP)**: control planes running as pods on a management cluster.
+- **MachineSet**: a group of similar machines.
+- **ClusterAutoscaler / MachineAutoscaler**: cluster-wide scaling rules / per-MachineSet limits.
+
 ## etcd backup
 
 etcd holds every API object. OpenShift ships a script on each control-plane node:

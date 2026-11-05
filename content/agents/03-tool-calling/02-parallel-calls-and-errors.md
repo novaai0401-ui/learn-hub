@@ -8,6 +8,22 @@ objectives:
   - Shape tool results (size, truncation, structure) for the model
 ---
 
+## Explain it like I'm 10
+
+Sometimes a model asks for several tools in one go, like checking the weather in three cities. Your code can run them at the same time, then send back every answer, each labelled with which request it belongs to. If a tool breaks, you send back a clear error message instead of crashing.
+
+Imagine a teacher sending three pupils to fetch a ruler, chalk and a map. They go at the same time, not one after another. Each comes back and says what they fetched. If one says "the map cupboard was locked", the teacher can decide what to do next.
+
+Tiny example: requests 1, 2 and 3 ask for weather in Goa, Pune and Leh. Goa says 30 degrees, Pune 25, and Leh times out. You return three results: 30, 25, and "error: timed out, try again later".
+
+Words to know:
+- Parallel tool calls: several tool requests in a single model reply.
+- Concurrently: running at the same time instead of waiting for each one.
+- Call id: the label that matches each result to its request.
+- Timeout: giving up on a task that takes too long.
+- Observation: anything the model gets to read back, including an error.
+- Truncate: cut a long result short, with a note saying it was cut.
+
 ## Parallel tool use
 
 Modern models can return **several tool calls in one assistant turn** ("weather in Paris *and*

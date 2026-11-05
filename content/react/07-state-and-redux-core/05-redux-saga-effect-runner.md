@@ -8,6 +8,22 @@ objectives:
   - Build takeLatest and takeEvery from primitives and explain attached vs detached forks
 ---
 
+## Explain it like I'm 10
+
+redux-saga writes side effects as generator functions that pause and resume. Instead of doing work directly, a saga yields plain objects describing what it wants, like "call this API" or "dispatch this action", and a runner carries them out. This lesson builds a small runner to show how it all works.
+
+Think of a child writing instructions on cards for a helper: "fetch the milk", "tell Mum", "wait 5 minutes". The child hands over one card at a time and waits; the helper does the job and comes back with the result.
+
+Example: a saga yields take("SEARCH"), then call(api, "cat"), then put({ type: "RESULTS" }). takeLatest cancels the previous search if a new one starts.
+
+**Words to know**
+- **Generator**: a function that can pause with yield and resume.
+- **Effect**: a plain object describing a side effect.
+- **take / call / put**: wait for an action / call a function / dispatch an action.
+- **fork / cancel**: start a background task / stop it.
+- **takeLatest**: keep only the newest task for an action type.
+- **Effect runner**: code that interprets effects and resumes the generator.
+
 ## Effects are data
 
 A saga is a generator. It never calls the API or dispatches itself: it **yields a plain object describing the effect** (`call(fn, arg)` returns something like `{ type: "CALL", payload: { fn, args } }`), and the saga middleware performs it and resumes the generator with the result. That is the whole trick, and it is why sagas are easy to test: step the generator and compare objects.

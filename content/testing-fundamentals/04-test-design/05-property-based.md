@@ -8,6 +8,22 @@ objectives:
   - Compare with example-based tests
 ---
 
+## Explain it like I'm 10
+
+Instead of writing a few examples by hand, property-based testing states a rule that must always be true, then tries hundreds of random inputs. When it finds a failure, it shrinks the input to the smallest one that still fails, so the bug is easy to understand.
+
+It is like testing a sorting hat that lines children up by height. Instead of checking three classes, you invent a hundred random classes and check each line goes from short to tall. If one fails, you keep removing children until only the two who cause the trouble are left.
+
+Tiny example: the rule "reversing a list twice gives the original list" is tried on 100 random lists. Another rule, "encode then decode gives back the input", is called a round trip. In the lesson, the rule "sorting gives an ordered list" fails on a random list of many numbers, because sort() with no comparator sorts as text. The shrinker cuts it down to just [-1, -2], which shows the bug at a glance.
+
+Words to know:
+- Property: a rule that should hold for all inputs.
+- Generator: code that makes random inputs.
+- Invariant: something that never changes.
+- Shrinking: reducing a failing input to the smallest that still fails.
+- Round trip: going there and back, like encode then decode.
+- fast-check and Hypothesis: property-testing libraries for JavaScript and Python.
+
 ## From examples to properties
 
 An example test says `sort([3,1]) == [1,3]`. A property says *for all lists, the output is ordered and a permutation of the input*. The tool generates cases. When one fails, it **shrinks** to a minimal counterexample, so you debug `[1, 0]` and not a list of 80 numbers. QuickCheck (Koen Claessen and John Hughes, ICFP 2000) began this.

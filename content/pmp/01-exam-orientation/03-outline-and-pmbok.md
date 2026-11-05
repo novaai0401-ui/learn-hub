@@ -8,6 +8,22 @@ objectives:
   - Separate Seventh and Eighth edition structures
 ---
 
+## Explain it like I'm 10
+
+The exam outline lists 26 tasks a project manager does, grouped into three domains. The PMBOK Guide is PMI's reference book about project management, and it has changed a lot between editions. The exam follows the outline, not one edition of the book.
+
+Think of a school syllabus and a textbook. The syllabus says what will be tested; the textbook is one helpful source, and newer textbooks may organise things differently.
+
+Tiny example: People has 8 tasks, Process has 10, and Business Environment has 8, which adds up to 26. Risk and change control sit in Business Environment, not Process.
+
+Words to know:
+- **Task**: one thing a project manager is expected to do.
+- **Domain**: a group of tasks.
+- **PMBOK Guide**: "A Guide to the Project Management Body of Knowledge".
+- **Sixth edition**: the older version built around processes.
+- **Seventh edition**: the 2021 version built around 12 principles and 8 performance domains.
+- **Eighth edition**: the November 2025 version with 6 principles and 7 performance domains.
+
 ## The 26 tasks, paraphrased
 
 | People (8) | Process (10) | Business Environment (8) |

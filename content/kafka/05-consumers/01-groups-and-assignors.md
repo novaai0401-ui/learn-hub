@@ -8,6 +8,21 @@ objectives:
   - Explain why sticky assignment minimises movement on rebalance
 ---
 
+## Explain it like I'm 10
+
+A consumer group is a team of programs sharing the reading work of a topic. Each partition is given to exactly one member at a time. An assignor is the rule for deciding who gets which partitions.
+
+Think of a class splitting 6 chapters of a book among 3 readers so each chapter is read by exactly one person. One rule gives each reader a neat block (chapters 1 and 2, 3 and 4, 5 and 6). Another deals chapters out like cards. A "sticky" rule, when a new reader joins, moves as few chapters as possible so people do not lose their place.
+
+Tiny example: 6 partitions, 3 consumers, range assignor: A gets 0 and 1, B 2 and 3, C 4 and 5. A fourth consumer joins; sticky moves just one partition to it. A seventh consumer with only 6 partitions would sit idle.
+
+Words to know:
+- **Consumer group**: consumers with the same group id sharing a topic.
+- **Member**: one consumer in the group.
+- **Assignor**: the strategy that assigns partitions to members.
+- **Range / round-robin**: blocks per topic / dealt out evenly.
+- **Sticky / cooperative-sticky**: minimise movement / do it without stopping everyone.
+
 ## The group contract
 
 * Consumers with the same `group.id` form a **group**. Each partition of the subscribed topics is assigned to **exactly one** member.

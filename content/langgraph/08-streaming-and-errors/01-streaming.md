@@ -8,6 +8,22 @@ objectives:
   - Combine stream modes and parse the output
 ---
 
+## Explain it like I'm 10
+
+Instead of waiting for the whole graph to finish, streaming sends you pieces as they happen: each step's changes, the full state, the AI's words one by one, or your own progress notes.
+
+Think of a pizza tracker app. You can see "dough made, in the oven, out for delivery" as it happens. You could also watch the full pizza after each stage, or see the cheese being sprinkled bit by bit.
+
+Example: a two-step graph streamed in "updates" mode gives 2 small messages, one per step. In "values" mode it gives 3 full copies of the state: the input first, then one after each step.
+
+Words to know:
+- **Streaming**: getting output piece by piece while the run continues.
+- **values mode**: sends the full state after each step.
+- **updates mode**: sends only what each step changed.
+- **messages mode**: sends the AI's text token by token.
+- **custom mode**: sends your own events, such as "50 percent done".
+- **Token**: a small chunk of text the model produces.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

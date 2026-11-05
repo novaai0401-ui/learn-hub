@@ -8,6 +8,27 @@ objectives:
   - Describe data, tensor, pipeline parallelism and the pipeline bubble
 ---
 
+## Explain it like I'm 10
+
+Training a giant model needs two tricks: storing numbers more compactly, and splitting the work across many chips.
+
+**Smaller numbers.** A number can be stored with lots of detail (32 bits) or less (16 bits); smaller formats calculate much faster. bf16 keeps the same range of sizes as the 32-bit format but with fewer decimal places; fp16 is more detailed but cannot hold very tiny or very big numbers, so tiny gradients turn into zero unless you scale them up first. Fast maths runs in 16 bits, with a careful 32-bit master copy.
+
+**Splitting the work.** Even then, training needs about 16 bytes per model number, far more than one chip holds. So:
+- **Data parallel**: each chip has the whole model and practises on different pages.
+- **ZeRO / FSDP**: chips share the storage so each holds only a slice.
+- **Tensor parallel**: one big multiplication is split across chips.
+- **Pipeline parallel**: different layers live on different chips, like stations on an assembly line, with some idle "bubble" time at the start and end.
+
+Tiny example: a 7-billion-number model at 16 bytes each needs 112 GB; shared fully across 8 chips, that is 14 GB each.
+
+Words to know:
+- **fp32 / fp16 / bf16**: number formats of 32 or 16 bits.
+- **Underflow**: a number too small to store, so it becomes zero.
+- **Loss scaling**: multiplying the loss so small gradients stay above zero.
+- **All-reduce**: chips averaging their results with each other.
+- **Shard**: one slice of something split across chips.
+
 ## Number formats
 
 | Format | Exponent bits | Mantissa bits | Max | Smallest normal | Notes |

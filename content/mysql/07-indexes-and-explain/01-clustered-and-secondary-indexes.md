@@ -8,6 +8,22 @@ objectives:
   - Create single-column and composite indexes
 ---
 
+## Explain it like I'm 10
+
+An index helps the database find rows without reading the whole table. In InnoDB, the table itself is stored in primary-key order inside a tree structure; that is the clustered index. Other indexes store the indexed column plus the primary key, so using one usually means a second lookup in the main tree. Choosing a good primary key matters a lot.
+
+Think of a dictionary. The words are printed in alphabetical order, so the book itself is the index (clustered). A separate topic index at the back lists "animals: see pages 4, 9", so you look there, then flip to the page (secondary lookup).
+
+Example: find a user by email with an index on email. MySQL finds the email in that index, reads the primary key 42, then fetches row 42 from the clustered index.
+
+**Words to know**
+- **Index**: a structure that speeds up lookups.
+- **B+tree**: the balanced tree structure InnoDB uses for indexes.
+- **Clustered index**: the primary-key index that stores the full rows.
+- **Secondary index**: an index on other columns, pointing to the primary key.
+- **Random vs sequential primary key**: random keys like UUIDv4 cause scattered inserts.
+- **Full-text / spatial index**: indexes for word search / geographic data.
+
 ## The table *is* the primary-key index
 
 InnoDB stores every table as a **B+tree keyed by the primary key** (the clustered index). Leaf

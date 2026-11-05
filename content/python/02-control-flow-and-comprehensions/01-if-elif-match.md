@@ -8,6 +8,24 @@ objectives:
   - Know when match is clearer than an if chain
 ---
 
+## Explain it like I'm 10
+
+Programs often choose: if it rains, take an umbrella; otherwise, sunglasses. Python has "if" for yes-or-no choices and "match" for looking at the shape of a value and picking an action.
+
+An "if" chain is a teacher checking homework one question at a time: "maths? no. art? yes, it goes here", stopping at the first yes. "match" is a mail sorter who looks at the whole envelope ("small with a stamp goes here, parcel with two labels goes there") and can read the address off while sorting.
+
+Tiny example: score 85. Ninety or more? No. Eighty or more? Yes, grade B, and later checks are skipped. With match, the command "go north" fits the pattern "go, then a direction", and Python hands you "north".
+
+Words to know:
+- **if / elif / else**: try conditions in order; run the first true one.
+- **Indentation**: leading spaces that show which lines belong together.
+- **Conditional expression**: a one-line choice, "a if test else b".
+- **match / case**: compare a value against patterns.
+- **Pattern**: a description of what a value looks like.
+- **Capture**: a plain name in a pattern that grabs that part.
+- **Guard**: an extra "if" on a case.
+- **Wildcard (_)**: matches anything; the last resort.
+
 ## if / elif / else
 
 Blocks are defined by indentation (4 spaces by PEP 8). `elif` chains stop at the first true branch.

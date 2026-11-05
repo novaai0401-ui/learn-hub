@@ -8,6 +8,23 @@ objectives:
   - Solve sliding window maximum in O(n) with a monotonic deque
 ---
 
+## Explain it like I'm 10
+
+A queue is first in, first out, like a line at a shop. A deque lets you add and remove at both ends. A monotonic deque keeps only useful items to answer "biggest in the window" fast.
+
+**Picture it:** a queue at the ice-cream van. In JavaScript, removing from the front of an array makes everyone shuffle forward, which is slow for big queues. A ring buffer is a round table of seats where the "front" marker just moves around the circle, so nobody shuffles.
+
+**Tiny example:** numbers [1, 3, 2, 5], window of 3. The window [1, 3, 2] has max 3. Slide: [3, 2, 5] has max 5. The deque throws away smaller numbers when a bigger one arrives, because they can never be the max again while the big one is in the window.
+
+**Words to know:**
+- **Queue**: first in, first out.
+- **FIFO**: first in, first out.
+- **Enqueue / dequeue**: add to back / remove from front.
+- **shift()**: removes an array's first item, which costs O(n) in general.
+- **Ring buffer**: a fixed-size array used in a circle.
+- **Deque**: double-ended queue.
+- **Monotonic deque**: a deque kept in sorted order for window maximum or minimum.
+
 ## Queues in JavaScript
 
 `Array.prototype.shift` reindexes the array, which is O(n) in general. A BFS over 10⁵ nodes using `shift` can degrade to quadratic. Options:

@@ -8,6 +8,23 @@ objectives:
   - Use live regions and common patterns
 ---
 
+## Explain it like I'm 10
+
+Semantic HTML means using the right element for the job, like a real button for a button. Screen readers understand these. ARIA is a set of extra attributes for when HTML cannot express something. The first rule of ARIA: do not use ARIA if a normal HTML element does the job.
+
+It is like labelling boxes in a storeroom. Using a box that is already called "Tools" is better than putting a sticky note "tools" on a cereal box. ARIA is the sticky note, useful when no proper box exists.
+
+Tiny example: a div with a click handler looks like a button but cannot be reached by keyboard or announced as a button. Using a button element fixes all that for free. A live region announces "3 results found" when a search finishes.
+
+Words to know:
+- Semantic HTML: using elements for their meaning.
+- ARIA: attributes that add accessibility information.
+- Role: what an element is, like button or dialog.
+- Accessible name: what assistive technology calls an element.
+- State: a changing property, like expanded or checked.
+- Live region: an area announced when its content changes.
+- First rule of ARIA: use native HTML when you can.
+
 ## First rule of ARIA
 
 If a native element does the job, use it. ARIA only changes what is announced. It adds no behaviour: `role="button"` gives no keyboard support. "No ARIA is better than bad ARIA."

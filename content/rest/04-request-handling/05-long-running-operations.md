@@ -8,6 +8,23 @@ objectives:
   - Choose between polling, webhooks and streaming for completion
 ---
 
+## Explain it like I'm 10
+
+Some jobs, like making a big report, take too long to finish within one request. The API instead says "I have started, check back here", and gives the client a place to watch progress.
+
+Think of dropping a film off to be developed. The shop gives you a ticket and says "come back in an hour". You can phone to ask "is it ready?", or leave your number so they call you. When it is done, the ticket shows where to collect your photos.
+
+Tiny example: POST /reports returns 202 Accepted with Location: /operations/77 and Retry-After: 5. GET /operations/77 shows {"status":"running","progress":40}. Later it shows "succeeded" and a link to /reports/12. A DELETE or cancel request can stop it.
+
+Words to know:
+- **Long-running operation**: a job that outlives a single request.
+- **202 Accepted**: "received, will be processed later".
+- **Location header**: the address to check next.
+- **Retry-After**: how long to wait before asking again.
+- **Operation resource**: a resource describing the job's status and progress.
+- **Polling**: asking repeatedly whether it is done.
+- **Webhook / SSE**: the server pushes a message instead of you asking.
+
 ## The pattern
 
 Some work takes longer than any sane request timeout: exports, video transcoding, provisioning,

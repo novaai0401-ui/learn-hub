@@ -8,6 +8,23 @@ objectives:
   - Predict the consequences of adding partitions to a keyed topic
 ---
 
+## Explain it like I'm 10
+
+A Kafka topic is split into partitions, and those partitions are spread across several servers called brokers. This splitting is what lets Kafka handle huge amounts of data, but it also decides what order you can rely on.
+
+Think of a supermarket with several checkout lanes. One lane is a partition. Customers in the same lane are served in order, but there is no promised order between lanes. More lanes means more customers served at once. Each lane is staffed in one store branch (broker), with backup copies kept in other branches.
+
+Tiny example: topic "clicks" has 3 partitions on brokers 1, 2 and 3. All clicks from user "mia" go to partition 2 because of her key, so her clicks stay in order. Bob's clicks in partition 0 may be read before or after hers.
+
+Where the picture stops working: if you add partitions later, the same key may start going to a different lane, breaking per-key order across the change.
+
+Words to know:
+- **Broker**: a Kafka server that stores partitions.
+- **Partition**: an ordered, append-only slice of a topic.
+- **Replica placement**: which brokers hold copies of each partition.
+- **Ordering guarantee**: order is kept only within one partition.
+- **Throughput**: how much data per second the system handles.
+
 ## Partitions are the whole game
 
 A topic is just a name. The real objects are **partitions**: each is an independent ordered log, replicated across brokers. Partitions give you:

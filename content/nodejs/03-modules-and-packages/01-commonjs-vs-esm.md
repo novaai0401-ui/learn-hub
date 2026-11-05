@@ -9,6 +9,22 @@ objectives:
   - Explain circular dependency behaviour in each system
 ---
 
+## Explain it like I'm 10
+
+Node has two module systems. CommonJS uses require, which loads the file right there, as the code runs, and returns its exports object; a value you pull out into your own variable is a copy. ES modules use import and export, are linked before any code runs, and give live, read-only links. Node picks the system from the file extension and package.json.
+
+Think of sharing a class timetable. Copying one lesson time into your own notebook (destructuring from require) is a photocopy: later changes are not on it. ESM is a shared online calendar everyone sees updated, but only the owner can edit. Where the picture stops working: in CommonJS, if you keep the whole exports object and read a property later, you do see changes the module made to that object.
+
+Example: a file app.mjs is always ESM, app.cjs is always CommonJS, and app.js follows the "type" field in package.json. From Node 22.12 and 20.19, require() can load an ES module too, as long as that module uses no top-level await.
+
+**Words to know**
+- **CommonJS (CJS)**: require and module.exports.
+- **ES modules (ESM)**: import and export.
+- **"type" field**: package.json setting "module" or "commonjs" for .js files.
+- **Live binding**: an imported name that reflects later changes in the exporter.
+- **Circular dependency**: modules importing each other.
+- **require(esm)**: loading an ES module from CommonJS, supported in recent Node.
+
 ## How Node decides
 
 | File | Treated as |

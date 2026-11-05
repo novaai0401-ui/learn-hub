@@ -8,6 +8,23 @@ objectives:
   - Implement a secrets detector and a policy evaluator in JS
 ---
 
+## Explain it like I'm 10
+
+Pipelines run scanners to find security problems: in libraries you use, in your own code, in container images and in leaked secrets. Policy as code writes rules, like "no critical vulnerabilities in prod", as code that machines enforce automatically.
+
+Think of airport security. One scanner checks bags (container scan), another checks passports against a list of wanted names (library vulnerability scan), a guard reads your documents for forgery (code analysis), and a sniffer dog finds things you should not carry (secrets scan). The rule book about who may board is policy, and the gate machine enforces it.
+
+Tiny example: SCA finds lodash with a high vulnerability; SAST finds a SQL injection risk; secrets scanning finds an API key. Triage marks the lodash issue as unreachable and accepted for 30 days, recorded in the baseline. A Rego rule denies deploying any image with an unfixed critical CVE to prod.
+
+Words to know:
+- **SCA**: software composition analysis, scanning dependencies.
+- **SAST**: static analysis of your own source code.
+- **Container scan**: checking image packages for vulnerabilities.
+- **Secrets scan**: finding passwords or keys in code.
+- **Triage / baseline**: deciding what matters / the accepted known findings.
+- **OPA / Rego**: Open Policy Agent and its rule language.
+- **Admission policy**: rules checked before Kubernetes accepts a workload.
+
 ## Scanners and where they run
 
 | Kind | Examples | When |

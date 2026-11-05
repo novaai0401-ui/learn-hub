@@ -7,6 +7,22 @@ objectives:
   - Compute them from a deploy log
 ---
 
+## Explain it like I'm 10
+
+DORA metrics are a well-researched set of measures of how well a team delivers software. They balance speed (how often and how fast you ship) with stability (how often things break and how fast you recover).
+
+Think of a pizza delivery shop. How often they deliver, how quickly an order reaches you, how often they bring the wrong pizza, how fast they fix a wrong order, and how many extra unplanned trips they make because something went wrong.
+
+Tiny example: a change merged Monday at 9:00 reaches production Tuesday at 9:00. Its lead time for changes is 24 hours.
+
+Words to know:
+- **Deployment frequency**: how often you release to production.
+- **Lead time for changes**: time from code committed to running in production.
+- **Change fail rate**: share of deployments needing immediate repair, like a rollback.
+- **Failed deployment recovery time**: how quickly you recover from a bad deployment.
+- **Deployment rework rate**: share of deployments that were unplanned, made because of a production incident; added in 2024, making five metrics.
+- **DORA**: DevOps Research and Assessment, the research group behind these.
+
 ## DORA
 
 From the DORA research and *Accelerate*. The metrics today are five, in two groups:

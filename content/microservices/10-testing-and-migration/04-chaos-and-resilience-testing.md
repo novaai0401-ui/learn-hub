@@ -8,6 +8,23 @@ objectives:
   - Find a capacity limit with a load test
 ---
 
+## Explain it like I'm 10
+
+Chaos engineering means breaking things on purpose, in a controlled way, to find weaknesses before real outages do. Each experiment starts with a hypothesis and measures what happens. Load tests and game days are related practices.
+
+Think of a fire drill. You do not wait for a real fire to find out the back door is blocked. You plan the drill, predict "everyone will be outside in 3 minutes", ring the bell, time it, and fix what went wrong.
+
+Tiny example: hypothesis: "If one of three Payments pods dies, checkout success stays above 99.5 percent." Kill one pod during low traffic, with a stop button ready. Result: success drops to 97 percent because retries are not configured. Fix it, then run again. Fault injection can also add 300 ms delays or return errors.
+
+Words to know:
+- **Chaos engineering**: controlled experiments that inject failures.
+- **Hypothesis**: a prediction about how the system will behave.
+- **Steady state**: normal measured behaviour to compare against.
+- **Fault injection**: deliberately adding errors or delays.
+- **Blast radius**: how much of the system an experiment can affect.
+- **Load test**: pushing traffic to see how the system copes.
+- **Game day**: a planned team exercise simulating an incident.
+
 ## Method
 
 From Netflix's Principles of Chaos: define steady state as a measurable output, hypothesise it holds, inject a real-world event, and try to disprove it. Limit the blast radius, have an abort condition on the SLO, and automate once it is safe. Start in staging, end in production. Tools: Chaos Mesh, LitmusChaos, AWS FIS, and Istio fault injection.

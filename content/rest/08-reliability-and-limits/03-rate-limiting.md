@@ -8,6 +8,26 @@ objectives:
   - Design limits for a real API (keys, tiers, cost, distribution)
 ---
 
+## Explain it like I'm 10
+
+Rate limiting caps how many requests a client may make in a period of time. It protects the API from overload and keeps things fair between users. There are several counting methods, each with its own quirks.
+
+Think of a sweet jar with tokens. Each child gets a cup that refills with one token every minute, up to five tokens. Each sweet costs one token. You can grab a few quickly if your cup is full, but you cannot eat 100 at once. When the cup is empty, you hear "come back later".
+
+Tiny example: a limit of 5 requests per minute. The 6th request gets 429 Too Many Requests with Retry-After: 20. A simple "per calendar minute" counter lets someone send 5 at 0:59 and 5 more at 1:00, a burst of 10 in two seconds.
+
+When many servers share a limit, they need a shared counter, such as Redis.
+
+Words to know:
+- **Rate limit**: a cap on requests per time period.
+- **Fixed window**: count per fixed block of time.
+- **Sliding window / sliding log**: count over the last rolling period.
+- **Token bucket**: tokens refill steadily; each request spends one.
+- **Leaky bucket**: requests drain out at a steady rate.
+- **429 Too Many Requests**: the status for being over the limit.
+- **RateLimit headers**: headers telling clients their limit and what is left.
+- **Redis**: a fast shared data store often used for counters.
+
 ## Why and what
 
 Rate limits protect availability (one client cannot starve others), cost, and security (credential

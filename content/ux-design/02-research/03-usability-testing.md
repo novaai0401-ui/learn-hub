@@ -8,6 +8,23 @@ objectives:
   - Report findings with severity
 ---
 
+## Explain it like I'm 10
+
+In a usability test, you watch real people try to do tasks with your design and see where they struggle. You ask them to think aloud. You can sit with them, called moderated, or let them do it alone with recording software, called unmoderated.
+
+It is like watching a younger child try a new board game with only the rule book. You do not help; you watch where they get confused, and that shows which rules need rewriting.
+
+Tiny example: you ask 5 people to "book a haircut for Saturday". 3 cannot find the date picker. That is a clear problem. Testing with about 5 users finds many of the main problems in a design, which is why small tests repeated often work well. Where the picture stops working: 5 users is a guide for finding problems, not for measuring numbers like success rates precisely.
+
+Words to know:
+- Usability: how easy something is to use.
+- Usability test: watching people try tasks with a design.
+- Task: a goal you ask the participant to achieve.
+- Think-aloud: participants say their thoughts as they go.
+- Moderated test: a researcher runs the session live.
+- Unmoderated test: participants do it alone, recorded.
+- Participant: a person taking part in the test.
+
 ## Running a test
 
 1. Write realistic **tasks** as scenarios with goals, without using UI labels. "You need to send last month's

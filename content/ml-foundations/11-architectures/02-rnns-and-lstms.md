@@ -9,6 +9,28 @@ objectives:
   - Explain how LSTM gates and the cell state fix them, and the limits that led to transformers
 ---
 
+## Explain it like I'm 10
+
+A recurrent neural network (RNN) reads a sequence, such as a sentence or a stream of temperatures, one step at a time, keeping a running memory. An LSTM is an RNN with a much better memory.
+
+Story: reading a long story aloud, you keep a mental note of what has happened and update it after each sentence. That note is the **hidden state**, and you use the same reading skill for every sentence.
+
+A plain RNN rewrites its whole note each step, a little blurrily, like a photocopy of a photocopy. After 40 steps the first sentence is a smudge, and in training the feedback about it shrinks to almost nothing: **vanishing gradients through time**.
+
+An **LSTM** adds a notebook (the **cell state**) with gatekeepers deciding what to erase, what to write and what to read out. If nothing needs changing, the notebook is carried forward untouched, so information can survive hundreds of steps.
+
+Tiny example: over 5 steps, an LSTM with keep-gates 0.9, 0.99, 0.5, 0.95 and 1.0 passes back about 0.42 of the signal; a plain RNN in the same spot about 0.05.
+
+RNNs must read strictly in order, which is slow; transformers look at all words at once.
+
+Words to know:
+
+- **Hidden state**: the RNN's running summary.
+- **BPTT**: backpropagation through the unrolled time steps.
+- **Forget, input, output gates**: 0-to-1 switches controlling memory.
+- **GRU**: a simpler gated RNN.
+- **Attention**: every position looking at every other directly.
+
 ## Recurrence
 
 Sequences (text, audio, time series) have variable length and order matters. An RNN reads one step at a

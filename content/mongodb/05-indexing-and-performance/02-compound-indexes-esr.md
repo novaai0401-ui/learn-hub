@@ -8,6 +8,22 @@ objectives:
   - Spot queries that will sort in memory
 ---
 
+## Explain it like I'm 10
+
+A compound index sorts by several fields, one after another. The order you pick decides which queries it can help. The ESR rule is a simple recipe for that order.
+
+**Picture it:** a phone book sorted by surname, then first name. You can find all "Khan"s fast, and "Khan, Ali" fast. But you cannot quickly find everyone named "Ali", because Alis are scattered across every surname.
+
+**Tiny example:** tickets for company "acme", status "open", sorted by newest, with priority above 3. Put equal-match fields first (company, status), then the sort field (date), then the range field (priority). That way results come out already sorted and nothing is sorted in memory.
+
+**Words to know:**
+- **Compound index**: an index on several fields in a fixed order.
+- **Prefix**: the leading fields of an index; a query can use the index if it uses a prefix.
+- **ESR**: Equality fields first, then Sort fields, then Range fields.
+- **Range**: conditions like greater than or less than.
+- **In-memory sort**: sorting after fetching, which costs memory and time.
+- **totalKeysExamined / nReturned**: index entries looked at / documents returned; a big gap means waste.
+
 ```mongo setup
 db.tickets.insertMany([
   { _id: 1, tenant: "acme", status: "open",   priority: 3, createdAt: 10 },

@@ -9,6 +9,26 @@ objectives:
   - Explain how a Spliterator's splittability and characteristics affect parallelism
 ---
 
+## Explain it like I'm 10
+
+Some ways of using streams are much slower than others. This lesson covers avoiding wrapped numbers, stopping early, and when splitting work across threads helps or hurts.
+
+Wrapped numbers: marbles each in a gift box are slower to carry than loose ones. Primitive streams use loose numbers.
+
+Stopping early: if you only need the first marble bigger than 6, look until you find one and stop. But a "sort them all" step must look at every marble first, so it acts like a gate.
+
+Splitting work: imagine sharing out a pile of homework among friends. A neat stack of numbered pages is easy to split in half again and again. A chain of pages tied one after another must be walked to find the middle, so it splits badly. And if a friend stops to wait for a phone call, they hold up a team that the whole school shares.
+
+Example: 1000 minus the sum of 1 to 10 is 945. Starting every friend's pile at 1000 instead of 0 gives a wrong answer once the work is split.
+
+Words to know:
+- **Boxing**: wrapping a plain number in an object.
+- **Short-circuiting**: stopping early once the answer is known.
+- **Parallel stream**: a stream whose work is split across threads.
+- **Common ForkJoinPool**: the shared group of worker threads parallel streams use.
+- **Associative**: grouping does not change the answer, as with addition.
+- **Spliterator**: the part that walks a source and splits it into chunks.
+
 ## Boxing is the first cost
 
 `Stream<Integer>` holds `Integer` objects: every element is an allocation (outside the -128..127

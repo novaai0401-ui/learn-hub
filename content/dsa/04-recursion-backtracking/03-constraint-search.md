@@ -8,6 +8,24 @@ objectives:
   - Backtrack on a grid while marking and unmarking cells
 ---
 
+## Explain it like I'm 10
+
+Some backtracking problems have rules, like "queens must not attack each other". Checking the rules early and abandoning hopeless paths, called pruning, makes the search fast enough.
+
+**Picture it:** a maze. You walk forward; if you hit a dead end, you go back to the last fork and try another way. Pruning is noticing a dead end from the corner, so you never walk down it. In word search on a grid, you put a chalk mark on squares you are standing on so you do not use the same square twice, and rub it off when you step back.
+
+**Tiny example:** coins [2, 3, 5], make 8. Sorted, once a coin is too big for what is left, every bigger coin is too, so you stop looking. Answers: 2+2+2+2, 2+3+3, 3+5.
+
+For N-Queens, keep sets of used columns and diagonals so each check is one step.
+
+**Words to know:**
+- **Constraint**: a rule a solution must obey.
+- **Pruning**: cutting off branches that cannot lead to a solution.
+- **Combination sum**: choosing numbers, with reuse, to hit a target.
+- **N-Queens**: placing N queens on an N by N board so none attack.
+- **Diagonal key**: row minus column or row plus column, identifying a diagonal.
+- **Visited marking**: temporarily marking a cell as used.
+
 ## Pruning makes backtracking practical
 
 Combination sum (candidates reusable): sort the candidates, and break the loop as soon as `candidate > remaining`. Every later candidate is bigger too.

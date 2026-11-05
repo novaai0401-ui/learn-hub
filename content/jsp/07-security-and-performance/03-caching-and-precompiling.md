@@ -8,6 +8,23 @@ objectives:
   - Explain first-request translation cost and precompiling with JspC
 ---
 
+## Explain it like I'm 10
+
+Making pages fast means not doing work twice. Caching lets the browser keep a copy of a page and ask "has this changed?" instead of downloading it again. Precompiling means turning all the JSPs into Java ahead of time, so the first visitor does not wait while the server converts the page.
+
+Think of a library book. If you already have a copy, you just ask the librarian, "is my edition still the newest?" If yes, keep it; no need to carry a new one home. Precompiling is like the cook making the sauce before the restaurant opens, rather than when the first customer orders.
+
+Tiny example: a page has a version tag "v7". Your browser asks, "I have v7, anything new?" The server says "Not modified" with no page body, which saves time. Without precompiling, the first visitor might wait a second or more while the JSP is translated and compiled; with it, they wait about as long as everyone else.
+
+Words to know:
+- **Cache-Control**: a header telling browsers and proxies whether and how long to keep a copy.
+- **ETag**: a version label for a response, used to check whether it changed.
+- **Conditional GET / 304**: a request that says "send it only if changed", answered by "Not Modified".
+- **Buffer**: memory holding page output before it is sent.
+- **trimDirectiveWhitespaces**: a page setting that removes blank lines left by directives.
+- **JspC / precompiling**: translating and compiling JSPs at build time.
+
+
 ## HTTP caching
 
 | Content | Header |

@@ -8,6 +8,24 @@ objectives:
   - Resolve CODEOWNERS for a file by hand and in code
 ---
 
+## Explain it like I'm 10
+
+Branch protection and rulesets are GitHub rules that stop risky changes to important branches, like requiring reviews and passing tests before merging into main. CODEOWNERS is a file that says which people must review which parts of the code.
+
+Think of a school with a front gate rule: "No one enters without a badge and a teacher's okay." Different rooms have their own keyholders: the science teacher must approve anything in the lab. CODEOWNERS is that list of room keyholders.
+
+Tiny example: CODEOWNERS has "* @team-core" and then "/payments/ @team-pay". A change in payments/charge.js is matched by both lines, but the last matching line wins, so @team-pay must review.
+
+Where the picture stops working: unlike most rule lists where the first match wins, CODEOWNERS uses the last match.
+
+Words to know:
+- **Branch protection**: older per-branch settings like required reviews.
+- **Ruleset**: newer, layerable rules targeting branches, tags or pushes.
+- **Status check**: an automated test that must pass.
+- **Bypass**: people or apps allowed to skip a rule.
+- **Evaluate mode**: a ruleset that reports but does not block, for trying it out.
+- **CODEOWNERS**: a file mapping paths to required reviewers.
+
 ## What to protect
 
 For `main` (and `release/*`), the usual set:

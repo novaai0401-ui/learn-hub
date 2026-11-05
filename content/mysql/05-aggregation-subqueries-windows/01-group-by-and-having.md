@@ -8,6 +8,22 @@ objectives:
   - Explain ONLY_FULL_GROUP_BY and use GROUP_CONCAT / WITH ROLLUP in MySQL
 ---
 
+## Explain it like I'm 10
+
+Aggregation means summarising many rows into one, like counting or averaging. GROUP BY splits rows into groups first, so you get one summary per group. WHERE filters rows before grouping; HAVING filters the groups after. MySQL has a setting that stops you selecting columns that are not grouped or summarised.
+
+Think of sorting a bag of sweets by colour and counting each pile. WHERE is throwing out broken sweets before sorting. HAVING is only reporting piles with more than 5.
+
+Example: SELECT class, COUNT(*) FROM pupils GROUP BY class HAVING COUNT(*) > 20 lists big classes. COUNT(phone) skips NULLs, while COUNT(*) counts every row.
+
+**Words to know**
+- **Aggregate function**: COUNT, SUM, AVG, MIN, MAX.
+- **GROUP BY**: forms groups of rows sharing values.
+- **HAVING**: filters groups after aggregation.
+- **ONLY_FULL_GROUP_BY**: a mode requiring selected columns to be grouped or aggregated.
+- **Conditional aggregation**: like SUM(CASE WHEN ... THEN 1 ELSE 0 END).
+- **GROUP_CONCAT / WITH ROLLUP**: join group values into a string / add subtotal rows.
+
 ## Aggregates and NULL
 
 ```sql setup

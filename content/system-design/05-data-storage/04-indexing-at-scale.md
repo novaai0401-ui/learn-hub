@@ -8,6 +8,24 @@ objectives:
   - Explain bloom filters and inverted indexes
 ---
 
+## Explain it like I'm 10
+
+An index is an extra structure that helps a database find records quickly instead of reading everything. This lesson compares the two main ways databases store indexes and how indexing works when data is split across machines.
+
+Think of a book's index at the back: "volcano, pages 12 and 40". A B-tree is like a neat, sorted index you update in place each time. An LSM tree is like writing new notes on sticky pads, then every so often tidying the pads into a fresh sorted list: very fast to write, a bit more looking around to read. A bloom filter is a quick bouncer that can say "definitely not here" so you skip a pad.
+
+Tiny example: three docs: 1 "red apple", 2 "green apple", 3 "red car". The word index says red: 1, 3 and apple: 1, 2. Searching "red apple" means both lists, so the answer is doc 1.
+
+Words to know:
+- **Index**: a lookup structure that speeds up finding rows.
+- **B-tree**: a sorted tree index updated in place.
+- **LSM tree**: writes go to memory and sorted files that are merged later.
+- **Compaction**: merging and cleaning those sorted files.
+- **Amplification**: extra reads or writes the engine does beyond what you asked for.
+- **Bloom filter**: a tiny structure that says "definitely not" or "maybe" for a key.
+- **Secondary index**: an index on a field other than the main key.
+- **Inverted index**: a map from each word to the documents that contain it.
+
 ## Two engine families
 
 | | B-tree (Postgres, MySQL InnoDB) | LSM tree (RocksDB, Cassandra, ScyllaDB, HBase) |

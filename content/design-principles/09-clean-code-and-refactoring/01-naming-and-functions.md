@@ -8,6 +8,21 @@ objectives:
   - Remove flag arguments, output arguments and hidden side effects
 ---
 
+## Explain it like I'm 10
+
+Clean code is code that people can read and change easily. Two big parts of that are good names and small, focused functions.
+
+**Picture it:** labelled jars in a kitchen. "Sugar" is helpful. "Stuff2" is not. And a recipe step that says "make dinner" is too big; "boil water", "add pasta" are clear steps.
+
+**Tiny example:** `function d(x)` tells you nothing; `function daysUntilDue(invoice)` does. A function with lots of nested ifs can often use guard clauses: check the bad cases first and leave early, so the main path reads straight down. A function with a true/false argument, like `render(true)`, is unclear; two well-named functions are better.
+
+**Words to know:**
+- **Intention-revealing name**: a name that says what something is for.
+- **Level of abstraction**: how detailed a step is; one function should stay at one level.
+- **Guard clause**: an early return for invalid or special cases.
+- **Flag argument**: a boolean parameter that switches behaviour.
+- **Side effect**: a change outside the function, which should be clear from its name.
+
 ## Naming
 
 Phil Karlton's line: "There are only two hard things in Computer Science: cache invalidation and

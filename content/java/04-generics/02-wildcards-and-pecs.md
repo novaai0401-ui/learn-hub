@@ -8,6 +8,23 @@ objectives:
   - Read signatures like Collections.copy and Comparator.comparing
 ---
 
+## Explain it like I'm 10
+
+A list of whole numbers may not stand in for "a list of any numbers", though every whole number is a number. Wildcards are the question-mark types that let a method accept a wider family of lists safely, and PECS is the rule for picking the right one.
+
+Think of a fruit basket. If someone hands you "a basket of some kind of fruit", you can safely take fruit out of it, but you should not put a banana in; it might be an apples-only basket. Given "a basket for apples or any wider kind, like fruit", you can safely drop apples in, but anything you take out is just "a thing".
+
+So: if you only take things out, use "extends" (the basket produces). If you only put things in, use "super" (the basket consumes). Producer Extends, Consumer Super.
+
+Example: a sum helper reads from a list of 1, 2, 3 or of 1.5, 2.5: it uses extends. A filler that adds 1, 2, 3 into a list of Numbers or of Objects uses super.
+
+Words to know:
+- **Invariant**: a list of A is not a list of B, even if A is a kind of B.
+- **Wildcard (?)**: "some type I do not know exactly".
+- **? extends T**: some type that is T or a child of T; safe to read.
+- **? super T**: some type that is T or a parent of T; safe to write.
+- **PECS**: Producer Extends, Consumer Super.
+
 ## Generics are invariant
 
 `Integer` is a subtype of `Number`, but `List<Integer>` is **not** a subtype of `List<Number>`.

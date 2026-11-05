@@ -9,6 +9,22 @@ objectives:
   - Implement a token-bucket rate limiter and explain why it needs Redis behind a load balancer
 ---
 
+## Explain it like I'm 10
+
+Some patterns used to check text can take ages on certain inputs, and because Node has one main thread, one bad request can freeze the whole server. Third-party packages can also be risky if one is hijacked. helmet adds safety headers. Rate limiting caps how many requests a client may make, even across many servers.
+
+Think of a riddle that seems simple but makes the solver try millions of combinations. Ask it once and the solver is stuck all day, ignoring everyone else.
+
+Example: the pattern ^(a+)+$ checked against "aaaaaaaaaaaaaaaa!" roughly doubles its work for every extra a, while ^a+$ stays quick. For rate limiting, a token bucket holds 10 tokens and gains 1 per second. Each request spends one. Send 15 at once and 5 are rejected with 429. With several servers, the bucket lives in a shared store like Redis, or each server counts separately and the real limit multiplies.
+
+**Words to know**
+- **ReDoS**: regular-expression denial of service caused by catastrophic backtracking.
+- **Backtracking**: a regex engine retrying different ways to match.
+- **Supply-chain attack**: malicious code delivered through a dependency.
+- **helmet**: Express middleware that sets security headers.
+- **Rate limiting**: restricting how many requests are allowed per time.
+- **Token bucket**: a rate-limiting algorithm with refilling tokens.
+
 ## ReDoS: one request, one frozen process
 
 V8's default regex engine (Irregexp) is **backtracking**. For patterns with nested or overlapping quantifiers, a non-matching input can force it to try exponentially many ways to split the string. Since the regex runs synchronously on the main thread, one 30-character string can block every request for seconds or forever. This is a DoS with a single HTTP request.

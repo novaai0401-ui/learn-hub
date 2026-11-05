@@ -8,6 +8,24 @@ objectives:
   - Prefer printf over echo for anything non-trivial
 ---
 
+## Explain it like I'm 10
+
+The shell treats many characters as special: spaces split words, $ fetches values, * matches files. Quoting is how you say "treat this text plainly". Different kinds of quotes switch off different amounts of magic.
+
+Think of passing a note in class. Single quotes are a sealed envelope: nobody changes anything inside. Double quotes are a clear envelope: the words stay together, but the teacher may still fill in blanks like your name. A backslash is a tiny sticker on one letter saying "this one is ordinary".
+
+Tiny example: if NAME is Ana, then 'Hi $NAME' prints Hi $NAME, but "Hi $NAME" prints Hi Ana.
+
+Quotes are not part of the final word; the shell removes them after using them.
+
+Words to know:
+- **Single quotes**: keep everything exactly as written.
+- **Double quotes**: keep words together but still allow $ values.
+- **Backslash**: makes the next character ordinary.
+- **ANSI-C quoting ($'...')**: quotes that understand escapes like \n for a new line.
+- **Quote removal**: the step where the shell strips quotes out.
+- **printf vs echo**: two ways to print; printf behaves the same everywhere, echo does not.
+
 ## What quoting is for
 
 Quotes tell the shell which characters are **data** instead of **syntax**. Special characters include space, tab,

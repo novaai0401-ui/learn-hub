@@ -8,6 +8,27 @@ objectives:
   - Measure hybrid against each retriever alone and read the per-query wins
 ---
 
+## Explain it like I'm 10
+
+Hybrid search runs two searches at once, keyword search and meaning search, and merges their results. Each one catches what the other misses.
+
+Imagine two friends recommending films. One only looks at titles and names (keyword search); the other understands what films are about (meaning search). Their scores use different scales, so you cannot just add them. Instead you look at each friend's ranking: a film near the top of both lists is probably great.
+
+That is reciprocal rank fusion: each list gives a document 1 divided by (60 plus its position), and you add those up.
+
+Tiny example: document d4 is 4th in both lists, so it gets 1/64 plus 1/64, about 0.031. Document d1 is 1st in one list only, so it gets 1/61, about 0.016. d4 wins, because both friends agree.
+
+The other option is to rescale each list's scores to between 0 and 1 and mix them with a weight called alpha. It can win when tuned, but needs testing.
+
+Words to know:
+- **Hybrid search**: combining keyword and meaning-based results.
+- **Dense retrieval**: meaning-based search with embeddings.
+- **RRF (reciprocal rank fusion)**: merging lists by positions, not scores.
+- **k (in RRF)**: the number, usually 60, that softens the gap between first and second place.
+- **Min-max normalization**: rescaling scores so the lowest is 0 and the highest is 1.
+- **Alpha**: the weight deciding how much each search counts in a mixed score.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

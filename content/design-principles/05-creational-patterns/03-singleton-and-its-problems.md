@@ -8,6 +8,22 @@ objectives:
   - Replace a singleton with a single instance injected from the composition root
 ---
 
+## Explain it like I'm 10
+
+A singleton is a class that allows only one instance and lets anyone grab it from anywhere. It sounds tidy, but it often causes trouble.
+
+**Picture it:** a school with one shared whiteboard that anyone can scribble on from anywhere. It is handy, but when a sum is wrong, nobody knows who wrote it, and in tests you cannot give each pupil a fresh board.
+
+**Tiny example:** a cache singleton. Test A puts "user 1" in it. Test B, run afterwards, finds "user 1" already there and passes or fails depending on order. The fix is to create one cache at app start and pass it to whoever needs it, so tests can pass their own.
+
+**Words to know:**
+- **Singleton**: one instance plus a global way to reach it.
+- **Global state**: data any code can read and change.
+- **Hidden dependency**: code using something it never asked for in its parameters.
+- **Test isolation**: each test runs without being affected by others.
+- **Composition root**: the one place at app start where objects are created and wired together.
+- **Single instance**: having just one object, without global access.
+
 ## The pattern
 
 GoF intent: ensure a class has **only one instance** and provide a **global point of access** to it.

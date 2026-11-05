@@ -8,6 +8,23 @@ objectives:
   - Generate, sign and verify SBOMs and images in a pipeline
 ---
 
+## Explain it like I'm 10
+
+Your software is built from your code plus many other people's libraries and tools. Supply-chain security protects that chain: knowing what is inside (SBOM), proving how it was built (provenance, SLSA) and proving who built it (signing), then checking all this before running it.
+
+Think of a sandwich shop. The ingredients list on the wrapper is the SBOM. A sticker saying "made in kitchen 3 at 9:00 from today's bread" is provenance. A tamper-proof seal is the signature. The shop refuses any sandwich without an intact seal and a known kitchen.
+
+Tiny example: CI builds image shop:1.9, generates a CycloneDX SBOM, and cosign signs the image and attaches SLSA provenance. In the cluster, an admission policy checks the signature came from the company's CI workflow; an unsigned image is rejected.
+
+Words to know:
+- **Supply chain**: everything that goes into building and delivering software.
+- **SLSA**: a framework of build levels for supply-chain integrity.
+- **Provenance**: a record of how, where and from what an artifact was built.
+- **SBOM**: a list of all components in a piece of software.
+- **SPDX / CycloneDX**: SBOM formats.
+- **cosign / Sigstore**: tools and services for signing and verifying.
+- **Attestation**: a signed statement about an artifact.
+
 ## Threats
 
 | Attack | Real-world example | Control |

@@ -8,6 +8,23 @@ objectives:
   - Explain why $match goes early in every solution
 ---
 
+## Explain it like I'm 10
+
+Whiteboard puzzles test whether you can turn a plain question into a MongoDB query or pipeline, and whether you know the classic traps.
+
+**Picture it:** a quiz book of riddles about a school's records. "Who are the top two in each subject?" "Which names appear twice?" "Turn a list of subject marks into one row per pupil with a column per subject." Each riddle has a standard trick, like sorting first and then taking the first two of each group.
+
+**Tiny example:** marks: maths Ana 90, Ben 80, Cy 70. Sort high to low, group by subject, keep a list, slice the first two: Ana and Ben. For duplicates: group by pupil and subject, count, keep groups with count above 1.
+
+The other classic trap is two conditions on an array of objects: they can be met by different elements unless you use an element match.
+
+**Words to know:**
+- **Top N per group**: the best few items within each category.
+- **Duplicates**: documents sharing a value that should be unique.
+- **Pivot**: turning rows into columns.
+- **$elemMatch**: one element must satisfy all conditions.
+- **$match first**: filter early so later stages do less work.
+
 ```mongo setup
 db.scores.insertMany([
   { _id: 1, student: "ann", subject: "math", score: 91 },

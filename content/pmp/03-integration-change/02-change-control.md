@@ -8,6 +8,21 @@ objectives:
   - Handle change in agile
 ---
 
+## Explain it like I'm 10
+
+Change control is the process for handling requests to change a project. Instead of just doing every change someone asks for, you record it, study its impact, get a decision, and update the plans.
+
+Think of a class play. If someone wants to add a new scene, the director checks if there is time, costumes and rehearsal space before saying yes.
+
+Tiny example: a customer wants an extra report. You log it, find it adds 5 days and 2,000 dollars, take it to the change board, and if approved update the scope, schedule and budget.
+
+Words to know:
+- **Change request**: a formal proposal to change something.
+- **Impact analysis**: studying how a change affects scope, time, cost and risk.
+- **Change control board (CCB)**: the group that approves or rejects changes.
+- **Change log**: a record of all change requests and decisions.
+- **Configuration management**: tracking versions of project items.
+
 ## The sequence
 
 1. **Assess impact** across scope, schedule, cost, quality, risk.

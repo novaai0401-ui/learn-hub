@@ -8,6 +8,23 @@ objectives:
   - Compute bits per parameter with and without double quantization
 ---
 
+## Explain it like I'm 10
+
+Model weights are not spread evenly: most are close to zero and only a few are large, shaped like a bell curve. NF4 is a 4-bit rounding grid with marks packed close together near zero and spread out at the edges, so each mark is used about equally often. Double quantization then shrinks the little scale numbers too.
+
+Think of a shoe shop. Most customers wear middle sizes, so a clever shop stocks lots of sizes in the middle and only a few very small or very large ones. A shop that stocked every size equally would have empty shelves of giant boots and run out of the popular sizes.
+
+Tiny example: with 16 shelves (4 bits), NF4 places about 8 marks above zero, 7 below, and one at exactly zero. Each group of 64 weights also stores one scale number. Double quantization squeezes those scale numbers from 32 bits down to 8 bits each.
+
+Words to know:
+- **Normal distribution**: the bell-shaped spread where most values sit near the middle.
+- **Quantile**: a cut point that splits the values into equal-sized shares.
+- **NF4 (4-bit NormalFloat)**: a 16-value grid built from quantiles of the bell curve.
+- **Codebook**: the list of allowed values a number can be rounded to.
+- **Double quantization**: also quantizing the per-block scale numbers.
+- **Bits per weight**: the total storage cost of one weight, scales included.
+- **RMSE**: a single number summarising the average rounding error.
+
 ## Why a non-uniform grid
 
 Pretrained weights are roughly **zero-mean normal**. A uniform grid wastes levels in the tails where few weights

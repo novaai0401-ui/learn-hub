@@ -8,6 +8,23 @@ objectives:
   - Verify a webhook's X-Hub-Signature-256 correctly
 ---
 
+## Explain it like I'm 10
+
+This lesson covers GitHub's work-tracking and automation tools: issues and projects to plan work, the gh command-line tool, the APIs for programs to talk to GitHub, and webhooks that let GitHub notify your server when something happens.
+
+Think of a school office. Issues are request forms. Projects are the big board on the wall showing every form's status. The gh tool is a quick phone line to the office. The API is the official form programs can fill in. A webhook is the office calling you when your form is updated, with a secret password so you know the call is real.
+
+Tiny example: "gh pr list" shows open PRs. A GitHub App calls the REST API page by page, 100 items at a time. When a PR opens, GitHub sends your server a webhook with a signature header; your server recomputes the signature with the shared secret and rejects it if they do not match.
+
+Words to know:
+- **Issue / label / template**: a tracked task / a tag on it / a starting form.
+- **gh CLI**: GitHub's command-line tool.
+- **REST / GraphQL**: two API styles: many fixed URLs / one query language.
+- **Pagination**: getting results in pages.
+- **Rate limit**: how many API calls you may make per hour.
+- **GitHub App**: an installable integration with fine-grained permissions.
+- **Webhook signature**: an HMAC code proving the message came from GitHub.
+
 ## Issues and Projects
 
 Issues track bugs and work: labels, assignees, milestones, **sub-issues** and issue types, templates and **issue

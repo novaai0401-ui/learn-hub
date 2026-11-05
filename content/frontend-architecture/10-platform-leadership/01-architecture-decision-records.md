@@ -8,6 +8,23 @@ objectives:
   - Keep an ADR log consistent (statuses, supersession links) with automation
 ---
 
+## Explain it like I'm 10
+
+An architecture decision record is a short document that writes down one important decision: the situation, the options, what was chosen and what follows from it. An RFC is a proposal shared for comments before a big cross-team decision.
+
+**Picture it:** a family notebook on the fridge. "We chose the seaside for holiday because it was cheapest and Grandma can come. We will need to book trains early." Next year, when someone asks "why the seaside?", the answer is there. If you later decide on mountains, you write a new page that says it replaces the old one.
+
+**Tiny example:** ADR 7: "Use Module Federation for checkout and account." Options: iframes, build-time packages, federation. Decision: federation. Consequences: shared React versions must be managed. Status: accepted. A validator checks every superseded record points to its replacement.
+
+**Words to know:**
+- **ADR**: Architecture Decision Record.
+- **Context**: the situation and forces at the time.
+- **Options considered**: the alternatives weighed.
+- **Consequences**: what becomes easier or harder.
+- **Status**: proposed, accepted, deprecated or superseded.
+- **Superseded**: replaced by a later decision.
+- **RFC**: Request for Comments, a proposal for review.
+
 ## Why write decisions down
 
 Two years from now someone will ask "why are we on Module Federation and not multi-zones?". Without a record, the answer is folklore, and teams relitigate settled decisions or, worse, unknowingly break the constraints that drove them. An **Architecture Decision Record** (Michael Nygard, 2011) captures one decision, its context and consequences, in a short markdown file stored **in the repository** next to the code.

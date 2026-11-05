@@ -8,6 +8,22 @@ objectives:
   - Design for colour vision deficiency
 ---
 
+## Explain it like I'm 10
+
+Colour helps show meaning and mood. This lesson covers ways of describing colours in code, building palettes, naming colours by their job, like "danger", and never using colour alone to show meaning, because some people cannot tell colours apart.
+
+It is like traffic lights. They use red, amber and green, but also position: red is always on top. A colour-blind driver can still tell by position. Your interface needs that second clue too.
+
+Tiny example: an error field turns red. Add an icon and text, "Email is required", so someone who cannot see red still knows. In HSL, keeping hue and saturation and changing only lightness makes a set of shades. OKLCH keeps lightness steps looking even to the eye.
+
+Words to know:
+- HSL: hue, saturation, lightness, a way to describe colour.
+- OKLCH: a newer colour model where equal steps look equally different.
+- Palette: the set of colours used in a design.
+- Semantic colour: a colour named for its meaning, like success or danger.
+- Colour blindness: difficulty telling certain colours apart.
+- Contrast: difference in brightness between colours.
+
 ## Models
 
 RGB and hex describe screens. **HSL** is convenient, yet its lightness is not perceptual: yellow and blue at `L=50%`

@@ -8,6 +8,22 @@ objectives:
   - Treat every action as a public endpoint and secure it
 ---
 
+## Explain it like I'm 10
+
+A Server Action is a function that runs on the server but can be called from a form or a button in the browser, like a remote control. It is mainly for changing data, such as saving a comment. Forms using actions even work before JavaScript has loaded. Because anyone can call them, every action must check who is calling and what they send.
+
+Think of a suggestion box with a slot in the classroom. You drop in a note (the form); the office (server) reads it and acts. The office must still check who wrote it.
+
+Example: <form action={createPost}>. Submitting sends a POST that runs createPost on the server. It checks the user is signed in, checks the title is long enough, saves the post, calls updateTag("posts") so lists refresh, then redirects to the new post.
+
+**Words to know**
+- **Server Action / Server Function**: an async server function marked "use server" callable from the client.
+- **Mutation**: changing data.
+- **Progressive enhancement**: working without JavaScript, then improving with it.
+- **useActionState**: React hook for an action's result and pending state.
+- **Revalidation**: refreshing cached data after a write.
+- **Authorization check**: verifying the user may perform the action.
+
 ## What a Server Action is
 
 A function marked `"use server"` (in a file, or inline inside a Server Component) that the client can call.

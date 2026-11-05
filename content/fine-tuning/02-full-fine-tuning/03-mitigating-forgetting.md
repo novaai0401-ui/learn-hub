@@ -8,6 +8,22 @@ objectives:
   - Choose a mitigation for a given production constraint
 ---
 
+## Explain it like I'm 10
+
+If new training can erase old skills, how do we stop it? There is a menu of tricks: keep showing some old examples, move the numbers less, tie them to where they started, lock some of them, or add small removable parts instead of changing the original.
+
+Think of learning a new language while keeping your old one. You could keep chatting in your old language every day (replay). You could study the new one gently instead of cramming (a lower learning rate). Or imagine a rubber band tying each habit to where it started: you can stretch it, but it pulls you back (L2-SP). A smarter band is stiffer for the habits that matter most (EWC).
+
+Tiny example: if 1 sentence in every 5 that our toy model trains on is an old cat sentence, its cat score stays much healthier, while its fox score barely changes.
+
+Words to know:
+- **Replay (data mixing)**: mixing some old-style examples into the new training data.
+- **L2-SP**: a penalty that grows the further numbers move from their pretrained values.
+- **Weight decay**: a different penalty that pulls numbers toward zero, which would erase knowledge.
+- **EWC**: like L2-SP, but each number's band is as stiff as that number is important to the old task.
+- **Fisher information**: a measure of how much the old task cares about each number.
+- **PEFT**: training a small add-on while leaving the original model untouched.
+
 ## The menu
 
 | Mitigation | Idea | Cost |

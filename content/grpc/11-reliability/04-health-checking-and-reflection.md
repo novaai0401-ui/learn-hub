@@ -8,6 +8,23 @@ objectives:
   - Use server reflection with grpcurl and decide when to disable it
 ---
 
+## Explain it like I'm 10
+
+gRPC has a standard health service that tells callers whether a server, or a particular service on it, is ready. Reflection lets tools ask a server which services and methods it offers, so you can explore it without the .proto files.
+
+Think of a shop with a sign in the window: "Open", "Closed" or "Back in 5 minutes". Delivery vans and customers check the sign before going in. Reflection is like a menu by the door that lists everything the shop sells, so a visitor can order without a printed catalogue.
+
+Tiny example: calling grpc.health.v1.Health/Check with service "shop.Orders" returns SERVING or NOT_SERVING. Watch keeps you updated when it changes. Kubernetes can use a gRPC probe to restart or stop sending traffic to an unhealthy pod. With reflection on, grpcurl -plaintext localhost:50051 list shows every service.
+
+Words to know:
+- **Health service**: the standard grpc.health.v1.Health API.
+- **Check / Watch**: ask once, or stream status changes.
+- **SERVING / NOT_SERVING**: the main health statuses.
+- **Kubernetes probe**: a check that decides whether a pod is alive or ready.
+- **Client-side health checking**: clients avoiding unhealthy servers themselves.
+- **Server reflection**: a service describing the server's own API.
+- **grpcurl**: a command-line tool for calling gRPC servers.
+
 ## The standard health protocol
 
 ```protobuf

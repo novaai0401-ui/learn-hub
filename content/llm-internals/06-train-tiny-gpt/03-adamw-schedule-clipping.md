@@ -8,6 +8,25 @@ objectives:
   - Implement global-norm clipping and explain when it fires
 ---
 
+## Explain it like I'm 10
+
+Once we know which way to nudge each number, we still need good rules for how big each step should be. This lesson covers three.
+
+- **AdamW** is a smart stepper. It remembers which way each number has been moving lately and how bumpy that has been, so each number gets its own sensible step size. It also gently shrinks numbers toward zero every step (weight decay) so none grow too large.
+- **Warmup then cosine** is the speed plan. Start slow while things are wobbly, speed up to a top step size, then slowly ease down so the model settles neatly.
+- **Gradient clipping** is a speed limit. If one step would be huge because of a weird batch, we keep its direction but shorten it to a safe length.
+
+Analogy: driving a new car. Pull out of the drive gently, cruise on the open road, slow down smoothly as you arrive, and never exceed the limit even on a sudden downhill.
+
+Tiny example: with a speed limit of 1, a step of length 5 is scaled down by 5 to a length of 1, still pointing the same way.
+
+Words to know:
+- **Learning rate**: how big each update step is.
+- **Momentum**: a running average of recent gradients.
+- **Bias correction**: a fix so the running averages are not too small in the first steps.
+- **Weight decay**: shrinking weights a little each step; "decoupled" means applied directly to the weights.
+- **Global norm**: the overall length of all gradients together.
+
 ## Adam, then AdamW
 
 Adam keeps two running averages per parameter: the gradient (momentum, `m`) and its square (`v`):

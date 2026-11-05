@@ -8,6 +8,20 @@ objectives:
   - Combine object types with intersections safely
 ---
 
+## Explain it like I'm 10
+
+A union type means "this value is one of these kinds". An intersection type means "this value is all of these at once". With a union, you can only use what every option has in common until you check which one you have.
+
+Think of a mystery pet that is either a cat or a fish. You can safely say it eats. You cannot ask it to swim until you know it is the fish. An intersection is a pet that is both a pet and a show champion, so it has everything from both.
+
+Example: id: string | number. id.toUpperCase() is an error because numbers do not have it. After checking typeof id === "string", it is allowed.
+
+**Words to know**
+- **Union (A | B)**: a value that is A or B.
+- **Intersection (A & B)**: a value that is A and B at the same time.
+- **Common members**: fields or methods shared by every member of a union.
+- **Narrowing**: a check that tells TypeScript which member of the union you have.
+
 ## Unions are sets of possible values
 
 `string | number` is the set of all strings **plus** all numbers. On an un-narrowed union you can only

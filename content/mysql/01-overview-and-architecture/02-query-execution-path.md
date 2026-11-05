@@ -8,6 +8,22 @@ objectives:
   - Know what the optimizer decides and what it cannot change
 ---
 
+## Explain it like I'm 10
+
+When MySQL receives a query, it passes through stages. It accepts the connection, reads and checks the SQL, plans the fastest way to answer it, carries out that plan, and asks the storage engine to fetch or save the actual rows. Some slow queries cannot be rescued by the planner because of how they are written.
+
+Think of a restaurant order. The host seats you (connection), the waiter checks your order makes sense (parser), the head chef decides the best order to cook things (optimiser), the cooks follow the plan (executor), and the pantry hands over ingredients (storage engine).
+
+Example: SELECT * FROM orders WHERE customer_id = 7. The optimiser chooses an index on customer_id instead of reading every row. Wrapping the column in a function can stop it using that index.
+
+**Words to know**
+- **Parser**: checks SQL syntax and builds a structure from it.
+- **Optimiser**: chooses the execution plan.
+- **Execution plan**: the steps chosen to run a query.
+- **Executor**: runs the plan.
+- **Storage engine**: the component that stores and retrieves rows, usually InnoDB.
+- **Prepared statement**: a query parsed once and run many times with different values.
+
 ## The layered architecture
 
 ```

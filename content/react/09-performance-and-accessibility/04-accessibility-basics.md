@@ -8,6 +8,22 @@ objectives:
   - Use ARIA only where HTML cannot express the semantics
 ---
 
+## Explain it like I'm 10
+
+Accessibility means everyone can use your app, including people who use a keyboard instead of a mouse, a screen reader that reads the page aloud, or who have low vision. The best start is using the right HTML elements, adding labels, making everything reachable by keyboard, and moving focus sensibly, for example into a popup and back.
+
+Think of a building with stairs, a ramp and a lift. Using a real button element is like building the ramp in from the start, instead of bolting it on later.
+
+Example: a clickable div with the word "Save" cannot be reached with the Tab key, ignores Enter and Space, and a screen reader reads it as plain text, not as something you can press. A real button works with Tab, Enter and Space, and is announced as "Save, button".
+
+**Words to know**
+- **Semantic HTML**: elements that describe their meaning, like button, nav, label.
+- **Screen reader**: software that reads the page aloud.
+- **Label**: text tied to an input, telling users what it is for.
+- **Focus management**: controlling which element receives keyboard input.
+- **Focus trap**: keeping focus inside a modal while it is open.
+- **ARIA**: attributes that add accessibility information when HTML alone is not enough.
+
 ## Semantic HTML first
 
 ```tsx

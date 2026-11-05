@@ -8,6 +8,22 @@ objectives:
   - Implement a guarded migration state machine
 ---
 
+## Explain it like I'm 10
+
+Changing a database while the app keeps running is risky, because old and new app versions use the same data. Expand-contract is a safe recipe: first add the new thing alongside the old, move everyone over, then remove the old thing last.
+
+Think of moving house without missing any post. First you get the new address (expand). For a while, both addresses work and you tell everyone the new one. You check all letters now arrive at the new house. Only then do you close the old address (contract).
+
+Tiny example: rename column "name" to "full_name" in six phases: 1 add full_name, 2 app writes to both, 3 copy old rows across, 4 app reads full_name, 5 app stops writing name, 6 drop name. Phases 1 to 5 can be undone (after phase 5 an undo needs a catch-up copy); phase 6 is a one-way door, and a small state machine refuses to skip a phase or enter it unguarded.
+
+Words to know:
+- **Expand**: add new structures without removing old ones.
+- **Contract**: remove the old structures once nothing uses them.
+- **Dual write**: writing to both old and new columns.
+- **Backfill**: copying existing data into the new structure.
+- **Phase / guard**: one step / a condition that must be true before moving on.
+- **State machine**: rules for which step can follow which.
+
 ## The problem
 
 `ALTER TABLE users RENAME COLUMN name TO full_name` is fast and catastrophic: every running pod's query breaks instantly, and a rollback breaks again. Code and schema cannot change atomically together, so instead make each step compatible with the code on both sides. This is **parallel change**, or **expand/contract**.

@@ -8,6 +8,24 @@ objectives:
   - Deploy with sensible probes, resources, shutdown handling and autoscaling
 ---
 
+## Explain it like I'm 10
+
+To make an API fast, first find where time goes: the database, other services, or turning data into JSON. Then fix the biggest part. Finally, run it properly on Kubernetes with health checks, resource limits and auto-scaling.
+
+Think of a school lunch queue that moves slowly. Before buying a faster till, time each step: is it choosing food, paying, or finding a tray? Fix the slowest step first.
+
+Tiny example: a request takes 100 ms: 70 ms in the database, 20 ms in JSON conversion, 10 ms in other code. Adding an index cuts the database part to 10 ms. Letting Pydantic turn a response model into JSON in one fast call shrinks the JSON part. In Kubernetes, each pod asks for 0.5 CPU and 256 MB (with a 512 MB memory limit), and the autoscaler adds pods when average CPU passes 65 percent.
+
+**Words to know**
+- **Latency**: how long a request takes.
+- **Serialization**: turning objects into JSON.
+- **ORJSONResponse**: a faster JSON response using the orjson library.
+- **Profiling**: measuring where code spends time.
+- **Deployment**: a Kubernetes object that runs copies of your app.
+- **Probes**: Kubernetes health checks.
+- **Requests / limits**: the resources a pod asks for, and the most it may use.
+- **HPA**: Horizontal Pod Autoscaler, adds or removes pods based on load.
+
 ## Where the time goes
 
 ```text

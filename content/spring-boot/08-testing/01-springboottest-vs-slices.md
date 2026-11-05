@@ -8,6 +8,23 @@ objectives:
   - Keep the test context cache warm
 ---
 
+## Explain it like I'm 10
+
+Spring offers different sizes of test. A full test starts the whole app. A slice test starts only the part you are checking, like just the web layer or just the database layer, so it runs much faster.
+
+Think of testing a car. You could build the entire car and drive it round the track, which is thorough but slow. Or put only the engine on a test bench. Both are useful; you pick the right one for the question.
+
+Tiny example: @SpringBootTest loads every bean, so it is the slowest. @WebMvcTest loads only controllers and web pieces, and your services must be replaced with mocks, so it starts much faster. If two test classes use the same setup, Spring reuses the started context. Adding a different mock bean to one class forces a fresh start.
+
+**Words to know**
+- **@SpringBootTest**: starts the full application context.
+- **Slice test**: loads only one layer.
+- **@WebMvcTest**: a slice for controllers.
+- **@DataJpaTest**: a slice for JPA repositories.
+- **Application context**: the container holding all beans.
+- **Context cache**: Spring reuses a started context across tests with the same configuration.
+- **Testing pyramid**: many small fast tests, fewer big slow ones.
+
 ## The testing pyramid in Spring terms
 
 | Test | Loads | Speed | Use for |

@@ -8,6 +8,22 @@ objectives:
   - Compare Routes with Kubernetes Ingress and Gateway API
 ---
 
+## Explain it like I'm 10
+
+A Route is OpenShift's way to let people outside the cluster reach an app by a web address. It came before Kubernetes Ingress and does similar work, with a few extra features. OpenShift's built-in router reads Routes and sends traffic to the right app.
+
+Think of a school reception desk. Visitors arrive and say "I am here for room 12". The receptionist (the router) checks the list of signs (Routes), looks up which teachers belong to that classroom (the Service's list of pods), and walks the visitor straight to a teacher on duty (a pod).
+
+Tiny example: a Route with host "shop.apps.example.com" points to Service "shop" on port 8080. A visitor types that address; DNS sends them to the router, which matches the host and forwards to a shop pod. If you create a standard Ingress instead, OpenShift turns it into a Route automatically.
+
+Words to know:
+- **Route**: an OpenShift object exposing a Service on a hostname.
+- **Ingress**: the standard Kubernetes object for the same job.
+- **IngressController**: the operator-managed router (HAProxy) that serves Routes.
+- **Service**: a stable address for a group of pods.
+- **Host matching**: choosing a Route by the requested hostname and path.
+- **Wildcard domain**: the default "*.apps..." domain for Routes.
+
 ## A Route
 
 A **Route** (`route.openshift.io/v1`) maps an external hostname to a Service. It predates Kubernetes Ingress.

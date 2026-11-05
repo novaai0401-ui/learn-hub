@@ -8,6 +8,24 @@ objectives:
   - Size the worker fleet with Little's law and choose a storage engine for the queue
 ---
 
+## Explain it like I'm 10
+
+A job queue lets one part of an app say "please do this later" (send an email, resize a picture) and lets a team of workers do those jobs in the background, reliably, even when workers crash.
+
+Think of a bakery order spike. Orders go on a rail. A baker takes an order slip, and the slip is hidden for 10 minutes while they work. If they finish, they throw the slip away (ack). If they faint, the slip reappears on the rail after 10 minutes for someone else. If an order keeps failing (no flour for that cake), after a few tries it goes into a "problem orders" box for the manager.
+
+Tiny example: emails arrive at 100 per second and each takes 0.2 seconds. On average 100 x 0.2 = 20 are being worked on at once, so you need at least 20 worker slots, plus spare.
+
+Words to know:
+- **Job**: a unit of background work with a payload.
+- **Enqueue**: adding a job to the queue.
+- **Visibility timeout**: how long a received job stays hidden before it can be redelivered.
+- **Ack / nack**: telling the queue a job succeeded / failed.
+- **Dead-letter queue (DLQ)**: where jobs go after too many failed attempts.
+- **At-least-once**: a job is never lost but may run more than once.
+- **Little's law**: jobs in progress = arrival rate times average duration.
+- **Delayed job**: a job that only becomes runnable at a later time.
+
 ## 1. Requirements
 
 **Functional.** Producers enqueue jobs (`sendEmail`, `resizeImage`, `generateInvoice`) with a payload, optional delay, priority and dedupe key. Workers pull jobs, run them and ack. Failed jobs retry with backoff, then go to a dead-letter queue (DLQ) that operators can inspect and redrive.

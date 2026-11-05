@@ -8,6 +8,25 @@ objectives:
   - Explain why quorums alone are not linearizable
 ---
 
+## Explain it like I'm 10
+
+A quorum is "enough copies agreeing" before you count a write or trust a read. With several copies of data, you do not need all of them every time; you just need the writers and readers to overlap.
+
+Think of three teachers keeping copies of the class score. To record a new score, at least 2 teachers must write it down. To read the score, you ask at least 2 teachers. Because 2 plus 2 is more than 3, any 2 you ask always include at least one teacher who heard the latest score.
+
+Tiny example: N = 3 copies, W = 2, R = 2. One teacher is off sick, and both reading and writing still work. With W = 1 and R = 1, it is faster, but you might ask the one teacher who missed the update.
+
+Words to know:
+- **N**: the number of copies of each piece of data.
+- **W**: how many copies must confirm a write.
+- **R**: how many copies a read asks.
+- **R + W > N**: the overlap rule that makes reads see the latest confirmed write.
+- **Read repair**: fixing an out-of-date copy noticed during a read.
+- **Hinted handoff**: another node holds a write temporarily for a copy that is down.
+- **Anti-entropy**: a background job comparing copies and fixing differences.
+
+Where the picture stops working: even with overlap, edge cases (failed partial writes, reads during a write) mean quorums alone are not the strongest "one copy" consistency.
+
 ## The rule
 
 With **N** replicas, a write waits for **W** acks and a read queries **R** replicas. If `R + W > N`, every read set overlaps every write set in at least one replica, so a read sees the latest acknowledged write (given versions to choose the newest).

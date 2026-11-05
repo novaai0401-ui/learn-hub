@@ -9,6 +9,22 @@ objectives:
   - Know which bash 5.x features exist and which version added each one
 ---
 
+## Explain it like I'm 10
+
+This lesson covers a few advanced tools for programs talking to each other and for keeping an eye on running processes: two-way pipes, named pipes, checking whether a process is alive, and some newer bash features.
+
+Think of tin-can telephones. A normal pipe is a one-way tube: you can only speak into one end. A coprocess is a pair of tubes, so you and a helper can talk back and forth. A named pipe is a tube with a label on it, so anyone who knows the label can use it.
+
+Tiny example: mkfifo mytube makes a named pipe; one program writes into it and another reads from it. kill -0 1234 asks "is process 1234 still there?" without hurting it. timeout 5 cmd stops cmd after 5 seconds.
+
+Words to know:
+- **coproc**: starts a helper with pipes both to and from it.
+- **Named pipe (FIFO)**: a pipe that appears as a file name.
+- **kill -0**: checks if a process exists.
+- **pgrep / pkill**: find or signal processes by name.
+- **timeout**: runs a command with a time limit.
+- **EPOCHSECONDS**: a bash variable holding the current time as seconds.
+
 ## Coprocesses: a pipe in both directions
 
 A normal pipeline is one-way. `coproc NAME { cmd; }` (bash 4.0+) starts `cmd` in the background with **two** pipes:

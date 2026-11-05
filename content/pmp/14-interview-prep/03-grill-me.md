@@ -6,6 +6,23 @@ objectives:
   - Survive three levels of follow-up
 ---
 
+## Explain it like I'm 10
+
+This is a mock interview with tough follow-up questions that dig deeper into each answer. It trains you to stay calm and give clear, thoughtful answers when pushed.
+
+Think of a coach asking "Why?" again and again after each of your answers, until you really explain your thinking.
+
+Tiny example: "The critical path changed. What do you do?" Then: "Why that?" Then: "What if the sponsor refuses more money?" Each answer must build on the last.
+
+Words to know:
+- **Follow-up**: the next question based on your answer.
+- **Critical path shift**: when a different path becomes the longest.
+- **Sponsor**: the person who funds and champions the project.
+- **Trade-off**: balancing scope, time, cost and quality.
+- **Composure**: staying calm and structured when questions get harder.
+
+Why it helps: interviewers push to see how you think, not to catch you out, so a steady, reasoned answer matters more than a perfect one.
+
 Answer aloud before reading on.
 
 **Round 1: "Your CPI is 1.15. Good?"**

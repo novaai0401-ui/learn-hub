@@ -8,6 +8,22 @@ objectives:
   - Know what HTTP/2 and HTTP/3 change for API designers
 ---
 
+## Explain it like I'm 10
+
+HTTP has several versions, 1.1, 2 and 3. They all mean the same things (methods, status codes, headers), but they carry messages across the network in different ways, which affects speed.
+
+Think of sending lots of parcels between two towns. HTTP/1.1 is a single-lane road: one van at a time per road, so a slow van blocks everyone behind it. HTTP/2 is one big road where many small boxes from different orders share the trip, but if the road itself gets blocked, every box waits. HTTP/3 uses a new road type where a blockage only holds up that one order.
+
+Tiny example: a page needs 30 small files. With HTTP/1.1, the browser opens about six connections and queues the rest. With HTTP/2, all 30 travel together over one connection. Headers are also squeezed smaller so repeating them is cheap.
+
+Words to know:
+- **Connection**: a link between client and server that carries requests.
+- **Head-of-line blocking**: one slow item holding up everything behind it.
+- **Multiplexing**: many requests sharing one connection at once.
+- **HPACK / QPACK**: header compression for HTTP/2 and HTTP/3.
+- **TCP**: the classic reliable network transport.
+- **QUIC**: a newer transport used by HTTP/3.
+
 ## One semantics, three wire formats
 
 Since 2022 HTTP is specified as **semantics** (RFC 9110: methods, status codes, headers) plus one

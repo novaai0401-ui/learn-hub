@@ -8,6 +8,24 @@ objectives:
   - Use Bellman-Ford style relaxation for at-most-K-edges problems
 ---
 
+## Explain it like I'm 10
+
+Dijkstra's algorithm finds the cheapest route from one place to all others when roads have different lengths. It always extends the closest unfinished place first.
+
+**Picture it:** spilling water at one town on a map where roads are pipes of different lengths. The water reaches nearby towns first, and the moment it first arrives at a town is its shortest time. Dijkstra copies this by always picking the town with the smallest known distance next, using a heap.
+
+**Tiny example:** A to B costs 4, A to C costs 1, C to B costs 2. Start at A: C is 1. From C, B is 1 + 2 = 3, which beats 4. So the best route to B is 3, through C.
+
+Negative road costs break it, because a later road could make an already "finished" town cheaper. Bellman-Ford handles those, and can also limit the number of stops.
+
+**Words to know:**
+- **Weighted graph**: edges have costs.
+- **Dijkstra**: shortest paths with non-negative weights.
+- **Relaxation**: updating a distance when a cheaper route is found.
+- **Lazy deletion**: leaving old heap entries and skipping them when popped.
+- **Bellman-Ford**: repeatedly relaxes all edges; handles negative weights.
+- **Path reconstruction**: remembering each node's previous node to rebuild the route.
+
 ```js setup
 class PriorityQueue {
   constructor(cmp = (a, b) => a - b) { this.cmp = cmp; this.a = []; }

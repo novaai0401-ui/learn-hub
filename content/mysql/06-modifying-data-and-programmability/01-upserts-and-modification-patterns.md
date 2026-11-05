@@ -8,6 +8,22 @@ objectives:
   - Update from another table and delete in batches
 ---
 
+## Explain it like I'm 10
+
+An upsert means "insert this row, or update it if it already exists". MySQL has three ways that behave differently; one deletes and re-inserts, one silently skips, and one updates in place. The lesson also covers a portable version, updating one table using another, and deleting large amounts safely in batches.
+
+Think of a library card system. A new reader gets a new card; a returning reader gets their card updated. REPLACE is shredding the old card and printing a new one, which loses anything else written on it.
+
+Example: INSERT INTO stock (sku, qty) VALUES ('A1', 5) ON DUPLICATE KEY UPDATE qty = qty + 5. If A1 had 3, it now has 8.
+
+**Words to know**
+- **Upsert**: insert or update on conflict.
+- **ON DUPLICATE KEY UPDATE**: updates the existing row on a unique key clash.
+- **REPLACE**: deletes the old row and inserts a new one.
+- **INSERT IGNORE**: skips rows that would cause errors.
+- **Multi-table UPDATE / DELETE**: changing rows using a join.
+- **Batch delete**: deleting in limited chunks to avoid long locks.
+
 ## The MySQL upsert family
 
 ```sql

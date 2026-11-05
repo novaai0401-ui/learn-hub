@@ -8,6 +8,22 @@ objectives:
   - See utilisation's effect on wait
 ---
 
+## Explain it like I'm 10
+
+Little's Law links three numbers: average time to finish equals the amount of work in progress divided by how fast work finishes. It shows why limiting work in progress makes things finish faster. It also explains why keeping everyone 100% busy makes waits huge.
+
+Think of a water slide. If 20 kids are in the queue and 4 go down each minute, each kid waits about 5 minutes. Let fewer kids into the queue and each waits less.
+
+Tiny example: 20 items in progress, 4 finished per week, so about 5 weeks each. Halve it to 10 items with the same 4 a week, and it drops to about 2.5 weeks.
+
+Words to know:
+- **Little's Law**: average cycle time equals average WIP divided by average throughput.
+- **Stable system**: arrivals roughly match departures and work does not pile up.
+- **Utilization**: how busy people are; near 100%, waiting time explodes.
+- **Context switching**: losing time by jumping between tasks.
+
+Where the picture stops working: the law is about long-run averages, not a promise for any single item.
+
 ## The law
 
 **Average cycle time = average WIP / average throughput.** With 20 items and 4 finishing a week, the average item takes 5 weeks. Halve WIP while throughput holds and cycle time halves. It is about **long-run averages of a stable system**: arrivals roughly match departures, all started work finishes, and age does not grow. It is not a forecast of a single item. Multi-tasking also costs context switching (Weinberg's rule of thumb: each extra project takes away a chunk of capacity).

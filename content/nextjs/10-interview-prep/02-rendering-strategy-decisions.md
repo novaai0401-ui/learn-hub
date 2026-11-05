@@ -8,6 +8,21 @@ objectives:
   - Express the same choice in the previous model and with Cache Components
 ---
 
+## Explain it like I'm 10
+
+A common design question is "how would you render page X?" The answer comes from a few questions: is the content the same for everyone, how often does it change, how fresh must it be, and does search matter? The lesson turns those into a simple chooser you apply to real pages.
+
+Think of choosing how to make lunch for a class. Same sandwich for everyone, made the night before (static). Refreshed every hour (ISR). Made to order with your name on it (server-rendered per request). Assembled at your desk (client-rendered).
+
+Example: a blog post (same for all, changes rarely) is static with on-demand revalidation. A shopping cart (per user) is dynamic. A stock price ticker may stream or update on the client.
+
+**Words to know**
+- **SSR**: rendering on each request.
+- **SSG**: rendering at build time.
+- **ISR**: static pages refreshed after deploy.
+- **Personalised**: content that differs per user.
+- **Freshness**: how up to date the data must be.
+
 ## The four questions
 
 1. **Is the content the same for every visitor?** (personalisation -> request-time, at least for that part)

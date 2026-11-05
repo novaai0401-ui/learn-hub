@@ -8,6 +8,22 @@ objectives:
   - Write error messages that lead to a successful retry
 ---
 
+## Explain it like I'm 10
+
+An AI model can only keep so much text in mind at once. If a tool dumps a huge answer, it crowds out everything else. So good tools keep answers short, say when they cut things off, offer the next page, and write error messages that explain how to fix the problem.
+
+Think of asking a librarian for books about cats. A good librarian gives you the best 5 and says "there are 200 more, ask for page 2." A bad one drops 200 books on your desk. And if you ask for "catz," a good librarian says "did you mean cats?"
+
+Tiny example: a log search finds 5,000 lines. The tool returns the first 20 and adds "showing 20 of 5,000; narrow with a date or ask for offset 20." When a date is wrong, the error says "date must look like 2026-01-31," not just "bad input."
+
+Words to know:
+- **Context window**: the maximum text a model can consider at once.
+- **Token**: a small chunk of text the model counts, roughly part of a word.
+- **Token budget**: the amount of text you allow a result to use.
+- **Truncation**: cutting a result short.
+- **Pagination**: returning results in pages.
+- **Actionable error**: an error that says what to do next.
+
 ## Context is the scarce resource
 
 A tool that returns a 2 MB JSON dump wastes the model's context, raises cost and latency, pushes out the

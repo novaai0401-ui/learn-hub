@@ -8,6 +8,21 @@ objectives:
   - Weigh unclean.leader.election.enable for availability versus data loss
 ---
 
+## Explain it like I'm 10
+
+Consumers are only allowed to read records that every in-sync replica has. The boundary is called the high watermark. This lesson also covers the risky choice of letting an out-of-date replica become leader.
+
+Think of a class reading a story the teacher is dictating. Students can only read aloud the sentences every on-track classmate has written down. The teacher's own notebook may be ahead, but those newest sentences are not "official" yet, so nobody reads them.
+
+Tiny example: the leader has offsets 0 to 9, followers have 0 to 7. The high watermark is 8, so consumers see 0 to 7 only. If the leader dies and only a lagging follower that has just 0 to 5 survives, unclean election lets it lead: the cluster keeps working but offsets 6 and 7 are lost.
+
+Words to know:
+- **LEO (log end offset)**: the next offset a replica would write.
+- **HW (high watermark)**: the offset below which records are on all in-sync replicas.
+- **Committed record**: a record below the high watermark.
+- **Unclean leader election**: letting a replica outside the ISR become leader.
+- **Trade-off**: choosing availability (keep running) over durability (no data loss).
+
 ## LEO and HW
 
 * **LEO (log end offset)** of a replica: the next offset it would write.

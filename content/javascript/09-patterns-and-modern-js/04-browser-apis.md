@@ -8,6 +8,23 @@ objectives:
   - Reason about reflow, storage options and fetch error semantics
 ---
 
+## Explain it like I'm 10
+
+The browser gives JavaScript tools for working with the page: reacting to clicks, watching elements appear or change size, storing small bits of data, and fetching data from servers. It also has to redraw the page, and some code accidentally makes it redraw far too often.
+
+Think of a click on a button inside a list inside a page. The click travels down from the page to the button, then bubbles back up like a bubble in water. So one listener on the list can catch clicks on every button inside it.
+
+Example: a list of 100 to-do items. Instead of 100 click listeners, you put one on the list and check which item was clicked. Items added later work automatically.
+
+**Words to know**
+- **DOM**: the page's elements as a tree of objects JavaScript can read and change.
+- **Capture / target / bubble**: the three phases an event travels through.
+- **Event delegation**: one listener on a parent handling events from many children.
+- **IntersectionObserver / ResizeObserver / MutationObserver**: watch visibility / size / DOM changes.
+- **Reflow (layout)**: the browser recalculating positions and sizes.
+- **localStorage**: small key-value storage that survives page reloads.
+- **fetch**: the built-in way to request data; it only rejects on network failure, not on 404.
+
 > The runner is a Web Worker: there is no `document` or `window`. DOM code below is static; runnable cells simulate the logic.
 
 ## Event propagation and delegation

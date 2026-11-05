@@ -8,6 +8,21 @@ objectives:
   - Choose between HOC, render props, hooks and compound components
 ---
 
+## Explain it like I'm 10
+
+Three React patterns for sharing behaviour. A higher-order component wraps a component to add something. Render props let the caller decide what to draw. Compound components are a family of pieces that share hidden state.
+
+**Picture it:** a HOC is a phone case that adds a stand to any phone. Render props are a cake tin where you choose the filling: the tin does the shape, you decide what goes in. Compound components are a set of Russian dolls, or a radio-button group, where pieces only make sense together and quietly share which one is selected.
+
+**Tiny example:** `withDefaults(Button, { variant: "primary", size: "md" })` returns a new Button that uses those unless told otherwise. A `Toggle` owns the on/off switching and calls your function with `on`, and you decide whether to draw "[ON]" or a switch. `<Tabs><Tab/><Panel/></Tabs>` share the active tab through context.
+
+**Words to know:**
+- **HOC**: higher-order component, a function taking a component and returning a new one.
+- **Render prop**: a prop that is a function returning what to render.
+- **Inversion of control**: the caller, not the component, decides a key part.
+- **Compound components**: related components sharing state implicitly.
+- **Context**: React's way to pass data deep without passing props through every level.
+
 Components here are simulated as functions from props to strings, which is exactly what a function
 component is minus the JSX. Real React versions are shown in static fences.
 

@@ -8,6 +8,25 @@ objectives:
   - Explain how IVF and HNSW approximate nearest-neighbour search and what recall they trade for speed
 ---
 
+## Explain it like I'm 10
+
+RAG (retrieval-augmented generation) lets an AI chatbot answer questions using your own documents. Before answering, the system looks up the most relevant passages and hands them to the model, so it can quote real sources instead of guessing.
+
+Think of an open-book exam. The student (the AI model) is clever but has not read your company's handbook. So a helper first finds the three most relevant pages (retrieval), sticks them in front of the student, and the student writes an answer that cites those pages. The helper must only fetch pages that this student is allowed to see.
+
+Tiny example: you ask "how do I claim expenses?" The system turns that question into a list of numbers, finds the chunks whose numbers point in the most similar direction, also checks for exact word matches, picks the best 5, and the model answers with citations to those 5.
+
+Words to know:
+- **LLM**: large language model, the AI that writes the answer.
+- **RAG**: retrieving relevant text and adding it to the prompt before generating.
+- **Chunk**: a small piece of a document used as one unit of search.
+- **Embedding**: a list of numbers that represents a text's meaning.
+- **Cosine similarity**: a measure of how closely two embeddings point the same way.
+- **Vector index (HNSW, IVF)**: a structure for quickly finding similar embeddings.
+- **Hybrid retrieval**: combining meaning search with exact keyword search.
+- **Re-ranking**: re-scoring the top results with a more careful model.
+- **Prompt injection**: hidden instructions inside documents that try to hijack the model.
+
 ## Why RAG
 
 An LLM knows only what was in its training data, up to a cutoff, and nothing about your private documents. **Retrieval-augmented generation** (Lewis et al., 2020) retrieves relevant passages at question time and puts them into the prompt, so the model answers from **your** current data and can cite sources.

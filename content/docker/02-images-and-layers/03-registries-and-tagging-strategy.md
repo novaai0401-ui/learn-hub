@@ -8,6 +8,23 @@ objectives:
   - Promote the same digest across environments instead of rebuilding
 ---
 
+## Explain it like I'm 10
+
+Images are pushed to a registry so other machines can pull them. A good tag naming plan makes it clear exactly which code is running, and immutable tags stop anyone from quietly replacing an image.
+
+Think of numbered library copies. If two different books could both be labelled "copy 7", nobody could tell which one a pupil borrowed. A rule that "once a number is used, it can never be reused" keeps records honest.
+
+Tiny example: CI builds commit 3f9a1c2 and tags it web:sha-3f9a1c2 and web:1.4.2. The same image (same digest) is promoted from staging to production by re-tagging or copying, not rebuilt. If someone tries to push a different image as web:1.4.2 again, a registry with immutable tags refuses.
+
+**Words to know**
+- **Push / pull**: upload an image to a registry, or download it.
+- **docker tag**: add another name to an existing image.
+- **Git SHA**: the unique id of a code commit.
+- **Semver**: version numbers like 1.4.0 (major, minor, patch).
+- **Promotion**: moving the same image through environments.
+- **Immutable tag**: a tag that cannot be overwritten.
+- **latest**: a default tag that says nothing about which version it is.
+
 ## Push and pull
 
 ```bash

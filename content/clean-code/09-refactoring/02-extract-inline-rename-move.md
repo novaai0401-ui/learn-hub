@@ -8,6 +8,21 @@ objectives:
   - Replace loops with pipelines, knowing when not to
 ---
 
+## Explain it like I'm 10
+
+Four small moves do most refactoring work. Extract pulls lines into a new named piece. Inline does the opposite, folding a pointless piece back in. Rename gives something a clearer name. Move puts code where it belongs.
+
+Think of tidying a toy box. You group the Lego into its own bag (extract), tip out a bag that only had one toy (inline), relabel bags so the label is true (rename), and put the doll clothes with the dolls (move).
+
+Tiny example: a 40-line `printReport` has 10 lines adding up totals. Extract them into `calculateTotals()`. The printed output stays exactly the same, and now the totals can be tested alone.
+
+Words to know:
+- **Extract function / variable**: give a chunk of code or an expression its own name.
+- **Inline**: replace a call with its body when the name adds nothing.
+- **Rename**: change a name everywhere, ideally with the editor's safe rename tool.
+- **Move function / field**: shift code to the module or class that uses it most.
+- **Output locked**: the result must not change while you refactor.
+
 ## The workhorses
 
 | Move | Use when | Reverse |

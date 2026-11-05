@@ -7,6 +7,22 @@ objectives:
   - Separate mitigation from prevention
 ---
 
+## Explain it like I'm 10
+
+This lesson walks through realistic deployment incidents from the first symptom to stopping the harm and then preventing it from happening again.
+
+Think of a detective story. A clue appears ("customers say the page is slow"), the detective gathers evidence, makes the safest move first (lock the doors), and only then solves the mystery and changes the rules so it cannot happen again.
+
+Tiny example: after a deploy, 5 percent of requests fail. Step 1, mitigate: roll back or turn off the flag. Step 2, confirm errors drop. Step 3, investigate: the new version's readiness check passed before its cache had warmed up, so it received traffic too early. Step 4, prevent: make readiness wait for warm-up and add the error rate to canary analysis.
+
+Words to know:
+- **Symptom**: what users or alerts first notice.
+- **Mitigation**: a quick action that reduces harm.
+- **Investigation**: finding the contributing causes.
+- **Prevention**: changes that stop it happening again.
+- **Warm-up**: loading caches or connections before full traffic.
+- **Kill switch**: a flag that disables a feature immediately.
+
 | Symptom | Likely cause | Mitigate | Prevent |
 |---|---|---|---|
 | 502s on each deploy | Endpoint race, no drain | Slow the rollout | preStop, graceful shutdown |

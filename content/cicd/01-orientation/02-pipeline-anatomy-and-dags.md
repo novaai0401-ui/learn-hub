@@ -8,6 +8,22 @@ objectives:
   - Implement conditions and retries in a DAG executor
 ---
 
+## Explain it like I'm 10
+
+A pipeline is a set of automated jobs that runs when something happens, like a push. Jobs can depend on each other, and the whole shape forms a graph that says which jobs can run at the same time and which must wait.
+
+Think of getting ready for school. Showering and making toast can happen in parallel, but you must get dressed before putting on shoes, and you need both shoes and lunch before leaving. Drawing these "must come before" arrows gives a map with no loops: a DAG.
+
+Tiny example: lint and unit-test both start right after checkout (level 1). Build waits for both (level 2). Deploy waits for build (level 3). If unit-test fails once due to a hiccup, a retry rule runs it again; if deploy has the condition "only on main", it is skipped on other branches.
+
+Words to know:
+- **Trigger**: the event that starts a pipeline.
+- **Stage / job / step**: a phase / a unit of work on one machine / one command.
+- **Dependency**: one job needing another to finish first.
+- **DAG**: directed acyclic graph, arrows with no loops.
+- **Topological level**: a group of jobs that can run together because their dependencies are done.
+- **Condition / retry**: a rule to skip a job / to run a failed job again.
+
 ## Shared vocabulary across tools
 
 | Concept | Harness | Tekton | GitHub Actions | GitLab CI | Jenkins |

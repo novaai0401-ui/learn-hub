@@ -8,6 +8,22 @@ objectives:
   - Read a control chart
 ---
 
+## Explain it like I'm 10
+
+Quality means meeting requirements and being fit for use. Quality management plans how to achieve it, checks the process, and tests the results. Preventing problems is usually cheaper than fixing them.
+
+Think of baking cookies. Using a good recipe and measuring carefully is prevention. Tasting a cookie before serving is inspection. Throwing away a burnt batch is a failure cost.
+
+Tiny example: 100 defects come from 5 causes. Two causes create 80 of them. A Pareto chart shows fixing those 2 first gives the biggest improvement.
+
+Words to know:
+- **Quality versus grade**: meeting requirements versus the level of features.
+- **Cost of quality**: prevention, appraisal, and failure costs.
+- **Prevention over inspection**: stop errors rather than catch them.
+- **Pareto chart**: bars sorted to show the few causes making most problems.
+- **Control chart**: plots a process over time to spot unusual variation.
+- **Fishbone diagram**: a picture of possible causes of a problem.
+
 ## Vocabulary
 
 - **Quality:** how well a product meets requirements. **Grade:** a category of features. Low grade can be fine. Low quality never is.

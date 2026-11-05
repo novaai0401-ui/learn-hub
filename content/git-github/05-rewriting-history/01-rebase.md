@@ -8,6 +8,24 @@ objectives:
   - Resolve conflicts mid-rebase and recover with --abort
 ---
 
+## Explain it like I'm 10
+
+Rebase takes your commits and replays them one by one on top of a newer starting point, so your work looks as if you began it later. The replayed commits are brand-new commits with new ids.
+
+Imagine you built a Lego tower on an old table. Meanwhile the table got a new layer. Rebase is carefully taking your bricks off and stacking them again, in the same order, on the new top. It looks like the same tower, but every brick has been placed again.
+
+Tiny example: main is A-B-C and your feature started at A with X and Y. After "git rebase main", feature becomes A-B-C-X'-Y'. X' and Y' have the same changes as X and Y but new ids.
+
+The golden rule: do not rebase commits other people already have, because their copies still point at the old ones.
+
+Words to know:
+- **Rebase**: replay commits onto a new base.
+- **Base**: the commit your branch is built on.
+- **--onto**: choose exactly where to replay a chosen range of commits.
+- **continue / skip / abort**: go on after fixing a conflict / drop this commit / cancel.
+- **Stacked branches**: branches built on top of each other.
+- **--update-refs**: move those stacked branch names along during a rebase.
+
 ## What rebase does
 
 `git rebase main` (while on `feature`):

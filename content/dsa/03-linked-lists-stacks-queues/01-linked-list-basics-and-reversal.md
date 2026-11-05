@@ -8,6 +8,24 @@ objectives:
   - Use a dummy head to merge sorted lists and remove nodes
 ---
 
+## Explain it like I'm 10
+
+A linked list stores items as a chain: each item holds a value and a pointer to the next one. Adding or removing at a known spot is quick, but finding the tenth item means walking from the start.
+
+**Picture it:** a treasure hunt where each clue says where the next clue is. To reverse the hunt, you go along and turn each clue's arrow to point back the way you came, remembering the previous clue as you go.
+
+**Tiny example:** 1 then 2 then 3. Reversing: make 1 point to nothing, 2 point to 1, 3 point to 2. Now the start is 3. Merging two sorted chains, 1-4 and 2-3, gives 1-2-3-4 by always taking the smaller front item.
+
+A dummy head is a fake first clue that makes the start of the list behave like every other position, which removes special cases.
+
+**Words to know:**
+- **Node**: one item in the chain, with a value and a next pointer.
+- **Head / tail**: first / last node.
+- **Singly linked**: each node points only forward.
+- **Doubly linked**: each node points forward and back.
+- **Dummy head**: a placeholder node before the real head.
+- **Reverse in groups of k**: reversing each block of k nodes in turn.
+
 ## Structure and costs
 
 ```text

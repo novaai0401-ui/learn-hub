@@ -8,6 +8,22 @@ objectives:
   - Prove claims with a one-line experiment
 ---
 
+## Explain it like I'm 10
+
+This lesson collects the twenty bash questions interviewers ask most, with deeper answers and the follow-ups they use to test real understanding. It is a revision sheet for everything in the track.
+
+Think of a driving test. The examiner always checks the same key skills: mirrors, signalling, parking. If you can do those smoothly and explain why, you pass. These twenty questions are bash's mirrors and parking.
+
+Tiny example: "What is the difference between "$@" and "$*"?" A short answer is "one keeps each argument separate, one joins them". A senior answer adds a two-line demo with an argument containing a space.
+
+Each topic links back to concepts you have already met: quoting, exit codes, redirection, pipes, traps, text tools and portability.
+
+Words to know:
+- **Follow-up**: a deeper question asked after your first answer.
+- **Proof**: a tiny runnable command that shows your answer is true.
+- **Senior depth**: explaining why something works and where it breaks, not only what it does.
+- **Edge case**: an unusual input, like a file name with spaces, that breaks naive code.
+
 Each answer is the short version you'd say out loud, then the follow-up an interviewer usually asks. Lessons with
 the full treatment are in brackets.
 

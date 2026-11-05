@@ -8,6 +8,22 @@ objectives:
   - Describe Servlet 3.1 non-blocking I/O and when it matters
 ---
 
+## Explain it like I'm 10
+
+A server has a limited team of worker threads. If a request has to wait a long time, maybe for a slow service, a worker stands around doing nothing while others queue up. Async servlets let the worker hand the request off and go help someone else, and the answer is sent later when it is ready.
+
+Think of a pizza shop with three counter staff. If each one stood at the oven watching a pizza for ten minutes, the queue would grow out the door. Instead they give you a buzzer, go back to the counter, and when the pizza is done the buzzer goes off and you get it.
+
+Tiny example: 3 workers, 30 customers, each pizza takes 10 minutes. Waiting at the oven, only 3 are served per 10 minutes. With buzzers, workers just take orders, and the oven decides how fast pizzas come out. A buzzer that never rings needs a time limit, so after, say, 5 seconds you get a polite "sorry, timed out".
+
+Words to know:
+- **Async servlet**: a servlet that lets its request continue after the original thread is freed.
+- **startAsync / AsyncContext**: the call that starts this, and the handle you use to finish later.
+- **complete**: the call that says "the answer is finished"; it must happen exactly once.
+- **Timeout**: the longest time an async request may wait before the container ends it.
+- **Non-blocking I/O**: reading and writing data only when it is ready, using ReadListener and WriteListener, instead of waiting.
+
+
 ## The problem async solves
 
 In the classic model a container thread is pinned for the whole request. A servlet that waits 2 s

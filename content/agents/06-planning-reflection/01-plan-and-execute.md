@@ -8,6 +8,22 @@ objectives:
   - Choose between plan-and-execute and ReAct
 ---
 
+## Explain it like I'm 10
+
+Instead of deciding one step at a time, an agent can first write a whole plan, then work through it. If a step fails, it fixes the plan instead of starting again.
+
+It is like planning a picnic. First you write a list: buy bread, make sandwiches, pack the basket, walk to the park. Then you do each item. If the shop is out of bread, you change the plan to "buy wraps" and carry on. Some steps depend on others; you cannot pack sandwiches you have not made.
+
+Tiny example: plan is step 1 find flights, step 2 find hotel, step 3 total the cost. Step 2 fails because the hotel is full, so a replanner swaps in "find a different hotel" and step 3 runs after that.
+
+Words to know:
+- Plan-and-execute: write the plan first, then carry it out.
+- Planner: the part that writes the list of steps.
+- Executor: the part that does one step at a time.
+- Replanner: the part that repairs the plan when something goes wrong.
+- Decomposition: breaking a big task into smaller ones.
+- DAG: a map of steps where arrows show which step must come before which, with no loops.
+
 ## Why plan first
 
 A ReAct agent decides one step at a time. It is adaptive, but on long tasks it drifts, forgets the

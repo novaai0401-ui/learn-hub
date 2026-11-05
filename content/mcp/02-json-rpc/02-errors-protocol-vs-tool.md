@@ -8,6 +8,21 @@ objectives:
   - Explain why the distinction matters for model self-correction
 ---
 
+## Explain it like I'm 10
+
+Things go wrong in two very different ways. Sometimes the message itself is broken, like asking for a tool that does not exist. Other times the tool ran but failed, like a search finding no flight on that date. MCP reports these two kinds of failure differently.
+
+Picture a vending machine. If you push a button that is not there, the machine beeps and refuses: that is a protocol error. If you push a real button but that snack is sold out, the machine shows "sold out, try B4": that is a tool error, and it tells you what to do next.
+
+Tiny example: asking for tool "wether" (a typo) gets a protocol error. Asking "weather" for city "Atlantis" gets a normal answer marked isError with "unknown city, try a real city name." The AI model sees the second one and can fix its mistake and try again.
+
+Words to know:
+- **Error code**: a number that names the kind of failure, such as -32601 for "method not found."
+- **Protocol error**: a JSON-RPC error reply meaning the request could not be handled at all.
+- **Tool execution error**: a normal tool result with isError set to true.
+- **isError**: a yes/no flag in a tool result saying the tool failed.
+- **Self-correction**: the model reading an error and retrying with better input.
+
 ## The codes
 
 | Code | Name | Used for |

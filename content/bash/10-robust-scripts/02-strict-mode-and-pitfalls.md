@@ -8,6 +8,22 @@ objectives:
   - Write strict-mode code that does not die on false alarms
 ---
 
+## Explain it like I'm 10
+
+By default, bash keeps going even after a command fails. "Strict mode" is a set of switches that make a script stop on errors, complain about unknown variables, and notice failures inside pipes.
+
+Think of a careful baker who stops the moment an egg turns out bad, instead of baking the whole cake anyway. But the rule has odd exceptions: the baker does not stop if the egg was checked as part of a question like "is this egg good?", and some honest steps can look like failures.
+
+Tiny example: with set -e, a line like cp a b that fails ends the script. With set -u, using $nmae (a typo) is an error instead of a silent empty string. But ((count++)) when count is 0 counts as a failure and can stop the script by surprise.
+
+Words to know:
+- **set -e (errexit)**: exit when a command fails.
+- **set -u (nounset)**: treat unset variables as errors.
+- **pipefail**: a pipeline fails if any part fails.
+- **set -x**: print each command before running it.
+- **inherit_errexit**: carries -e into command substitutions.
+- **Where the picture stops working**: -e is not a reliable safety net; many contexts ignore it, so explicit checks still matter.
+
 ## The four switches
 
 | Option | Effect |

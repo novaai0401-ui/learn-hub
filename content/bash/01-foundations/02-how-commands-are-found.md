@@ -8,6 +8,23 @@ objectives:
   - Explain why cd, export and read cannot be external programs
 ---
 
+## Explain it like I'm 10
+
+When you type a word like "cd" or "ls", the shell has to decide what that word means. It checks a short list of places in a fixed order and uses the first match it finds.
+
+Think of a school office looking for "Sam". First they check nicknames on the board, then special school words, then people in this room, then the office staff, and finally the phone book of the whole town. Whoever they find first is the "Sam" who answers.
+
+Tiny example: if you make a nickname "ls" that means "ls with colours", typing ls uses your nickname, not the program on disk, because nicknames are checked first.
+
+Some jobs, like changing folder, must be done by the shell itself. A helper program cannot change the shell's folder for it, just as a visitor cannot move your desk for you after they leave.
+
+Words to know:
+- **Alias**: a short nickname that expands into a longer command.
+- **Keyword**: a word with special grammar meaning, like if or for.
+- **Function**: a small named recipe defined inside the shell.
+- **Builtin**: a command built into the shell itself.
+- **PATH**: the list of folders searched for program files.
+
 ## The lookup order
 
 For the first word of a simple command, bash checks, in order:

@@ -8,6 +8,22 @@ objectives:
   - Compute the next version and generate a changelog as semantic-release does
 ---
 
+## Explain it like I'm 10
+
+Semantic versioning is a rule for version numbers like 2.4.1, where each part tells users what kind of change happened. Conventional Commits is a format for commit messages that lets a pipeline work out the next version and changelog automatically.
+
+Think of a school year, term and week: 2.4.1. A new school year (major) means big changes, old timetables no longer work. A new term (minor) adds new subjects but keeps old ones. A new week (patch) only fixes small mistakes.
+
+Tiny example: current version 1.4.2. Commits since: "fix: rounding" and "feat: add coupons". The highest change is a feature, so the next version is 1.5.0. If one said "feat!: drop old API", it would be 2.0.0. Before 1.0.0 the rules are looser, since anything may change. A pre-release looks like 2.0.0-rc.1.
+
+Words to know:
+- **Semantic versioning (SemVer)**: MAJOR.MINOR.PATCH.
+- **Major / minor / patch**: breaking change / new feature / bug fix.
+- **Pre-release**: a version like 1.0.0-beta.2, ranked before the final.
+- **Conventional Commits**: messages like "type(scope): description".
+- **BREAKING CHANGE**: a footer or "!" marking a breaking change.
+- **Changelog**: a list of changes grouped by version.
+
 ## Semantic Versioning 2.0.0
 
 `MAJOR.MINOR.PATCH`: increment MAJOR for incompatible API changes, MINOR for backwards-compatible features, PATCH for backwards-compatible fixes. Details interviewers probe:

@@ -8,6 +8,24 @@ objectives:
   - Translate, squeeze and delete characters with tr
 ---
 
+## Explain it like I'm 10
+
+Linux comes with many small tools that each do one job on text: cut columns, sort lines, remove duplicates, swap characters, count, or show the first or last lines. Chained together, they answer many questions.
+
+Think of a set of kitchen gadgets: a slicer, a sorter, a sieve that removes repeats, a counter. Each is simple, but lined up on the bench they make a meal. Know each gadget's quirks: the sieve only catches repeats sitting next to each other, so you sort first.
+
+Tiny example: lines "b", "a", "b". sort gives a b b. sort | uniq -c gives 1 a and 2 b. wc -l counts 3 lines. tr a-z A-Z makes text uppercase.
+
+Language settings can change how sort orders letters, which surprises people.
+
+Words to know:
+- **cut**: picks columns by position or separator.
+- **sort**: orders lines; -n for numbers, -k for a chosen column.
+- **uniq**: removes adjacent duplicate lines.
+- **tr**: replaces or deletes single characters.
+- **head / tail**: first or last lines; tail -f follows a growing file.
+- **Locale**: language settings that affect sorting and character rules.
+
 ## cut
 
 ```bash run

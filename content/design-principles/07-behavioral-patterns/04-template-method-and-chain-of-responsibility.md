@@ -8,6 +8,22 @@ objectives:
   - Explain the Hollywood principle
 ---
 
+## Explain it like I'm 10
+
+Template method fixes the steps of a process and lets each version fill in some of them. Chain of responsibility passes a request along a line of handlers until one deals with it, which is how web server middleware works.
+
+**Picture it:** a recipe template: "prepare base, add topping, bake". A pizza fills in tomato and cheese; a cake fills in cream. The order of steps never changes. A chain is a school helpdesk: a question goes to the class teacher, then the year head, then the head teacher, each passing it on if they cannot help.
+
+**Tiny example:** support tickets: a bot handles password resets, tier 1 takes low-severity tickets, on-call is paged for severe ones, and anything left is "unhandled". A data importer is a template: it always parses, then validates, then saves; a CSV or TSV version only fills in "parse". In middleware, each step can act before and after the next one, like layers of an onion: in A, in B, out B, out A.
+
+**Words to know:**
+- **Template method**: a fixed algorithm with overridable steps.
+- **Hook**: an optional step a subclass may fill in.
+- **Chain of responsibility**: handlers linked so each may handle or pass on.
+- **Middleware**: functions a request passes through in order, as in Express.
+- **next()**: the call that passes control to the next handler.
+- **Onion order**: work before and after `next` runs in nested order.
+
 ## Template method
 
 Intent: define the skeleton of an algorithm in a base operation and let subclasses override specific

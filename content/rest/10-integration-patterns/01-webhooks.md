@@ -8,6 +8,23 @@ objectives:
   - Design delivery, retries, ordering and failure handling
 ---
 
+## Explain it like I'm 10
+
+A webhook is the reverse of a normal API call: when something happens, the provider's server calls your server to tell you. Webhooks must be signed so you know they are genuine, retried if they fail, and handled safely if they arrive twice or out of order.
+
+Think of a parcel company that rings your doorbell when a parcel arrives, instead of you phoning every hour. You check the driver's badge (signature) and the time on it, so nobody can replay yesterday's visit. If you are out, they come back later. Sometimes two notes about the same parcel arrive, so you keep a list of notes already handled.
+
+Tiny example: the provider sends POST /hooks with an event id evt_1, a timestamp and an HMAC signature of id, time and body. Your server checks the signature, rejects old timestamps, ignores evt_1 if already seen, puts the event in a queue, and replies 200 fast.
+
+Words to know:
+- **Webhook**: an HTTP call from a provider to your server when an event happens.
+- **Event payload**: the data describing what happened.
+- **HMAC signature**: a code made with a shared secret that proves who sent the message.
+- **Replay attack**: resending an old genuine message.
+- **Tolerance window**: how old a timestamp may be.
+- **Dedupe**: ignoring events you already processed.
+- **Queue-first**: store the event quickly, process it later.
+
 ## The contract
 
 A webhook is an HTTP POST from your system to a URL the customer registered, when an event happens.

@@ -8,6 +8,22 @@ objectives:
   - Explain the server, middleware and app layers
 ---
 
+## Explain it like I'm 10
+
+A Python web app and the web server need an agreed way to talk. WSGI is the older agreement: one request in, one response out, and wait. ASGI is the newer agreement that lets the app wait for slow things without blocking, and handle long connections.
+
+Think of a waiter. A WSGI waiter takes one table's order, stands at the kitchen until the food is ready, serves it, and only then moves on. An ASGI waiter takes an order, and while the food cooks, goes to serve other tables, coming back when the kitchen calls.
+
+Tiny example: an ASGI app is a function that receives a scope (a description such as "GET /hello"), a receive channel for incoming messages, and a send channel. It sends a start message with status 200, then a body message saying "hi".
+
+**Words to know**
+- **WSGI**: the older Python standard for synchronous web apps.
+- **ASGI**: the async standard supporting many connections and WebSockets.
+- **scope / receive / send**: request details, a way to read messages, and a way to send messages.
+- **Server (Uvicorn)**: the program that speaks HTTP and calls your ASGI app.
+- **Middleware**: a layer that wraps the app to add behaviour.
+- **Async**: code that can pause while waiting, letting other work run.
+
 ## WSGI: one call, one response
 
 WSGI (PEP 3333, 2003) is a **synchronous** function call:

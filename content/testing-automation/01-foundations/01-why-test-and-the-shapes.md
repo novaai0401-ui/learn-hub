@@ -8,6 +8,24 @@ objectives:
   - Choose the cheapest level that can catch a given bug
 ---
 
+## Explain it like I'm 10
+
+Automated tests are small programs that check your app still works, so you can change it without fear. Each test costs time to write, run and fix, so the goal is the most confidence for the least cost. Shapes like the pyramid and the trophy describe how many tests of each size to have.
+
+It is like checking a bicycle. You can spin each wheel quickly, cheap and fast. Or you can take the whole bike for a ride round the park, slow but convincing. You do lots of quick spins and a few rides.
+
+Tiny example: 2000 unit tests at 5 milliseconds each take 10 seconds. 40 end-to-end tests at 15 seconds each take 600 seconds, sixty times longer. Choosing the smallest level that can catch a given bug keeps the suite fast.
+
+Words to know:
+- Unit test: tests one small piece of code alone.
+- Integration test: tests several pieces working together.
+- End-to-end test: tests the whole real app, usually through a browser or phone.
+- Static check: tools like TypeScript that find bugs without running the code.
+- Test pyramid: many small tests, fewer big ones.
+- Testing trophy: a shape that puts most weight on integration tests.
+- Confidence: how sure you are the app works for users.
+- Test level: which size of test you choose for a check.
+
 ## What a test is for
 
 A test is an automated claim about behaviour. Its value is the **confidence** it gives you to change code, and its cost

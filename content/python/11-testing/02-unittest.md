@@ -8,6 +8,25 @@ objectives:
   - Run tests inline and read the result object
 ---
 
+## Explain it like I'm 10
+
+unittest is Python's built-in testing kit. You write test classes full of small methods, each checking one thing, and Python reports how many passed, failed or crashed. Setup and clean-up run around each test so every test starts fresh.
+
+Think of a driving test with a checklist. Before each part the examiner resets the car (setUp); each part checks one skill (a test method); afterwards they tidy up (tearDown). Some setup happens once for the day, like fuelling the car (setUpClass). A failure means you did the skill wrong; an error means the car broke down.
+
+Tiny example: a Stack starts with 1 pushed. Push 2 and pop: you get 2, with 1 item left. Popping an empty stack must raise an error mentioning "empty". A table-driven test checks "racecar" is a palindrome and "abc" is not, reporting each case separately.
+
+Words to know:
+- **TestCase**: a class grouping related tests.
+- **Test method**: a method named test_..., run automatically.
+- **Assertion methods**: assertEqual, assertIn, assertRaises and friends.
+- **setUp / tearDown**: before / after every test.
+- **setUpClass / tearDownClass**: once before / after the class.
+- **Fixture**: prepared state a test needs.
+- **subTest**: reports each looped case separately.
+- **Failure / error**: assertion did not hold / something else crashed.
+- **Skip**: do not run this test.
+
 ## Anatomy of a test case
 
 Each `test_*` method runs on a **fresh instance**, with `setUp` before and `tearDown` after.

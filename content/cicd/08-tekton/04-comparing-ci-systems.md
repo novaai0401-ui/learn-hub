@@ -8,6 +8,22 @@ objectives:
   - Argue a tool choice for a given organisation
 ---
 
+## Explain it like I'm 10
+
+There are many CI/CD systems, such as GitHub Actions, GitLab CI, Jenkins, Tekton and Harness. They do similar jobs but differ in where they run, how pipelines are written, how secrets work and how easily they deploy. This lesson compares them and shows how to choose.
+
+Think of different ways to get to school: walking, bike, bus or car. All get you there. Which is best depends on distance, cost, weather and who you travel with. A good answer explains why one fits your situation, not that one is always the best.
+
+Tiny example: the same pipeline, test then build then deploy, written four ways. In GitHub Actions it is jobs with "needs". In GitLab it is stages. In Jenkins it is a Jenkinsfile with stage blocks. In Tekton it is Tasks with runAfter. The graph is the same; only the dialect changes.
+
+Words to know:
+- **Execution model**: how and where jobs run, such as runners, agents or pods.
+- **Configuration**: how pipelines are written, usually YAML or Groovy.
+- **Extensibility**: plug-ins, actions or reusable tasks.
+- **Hosted / self-hosted**: run by the vendor / run by you.
+- **Jenkins**: an older, highly customisable CI server.
+- **GitLab CI / GitHub Actions**: CI built into those Git platforms.
+
 ## The comparison
 
 | | Harness | Tekton | Jenkins | GitHub Actions | GitLab CI |

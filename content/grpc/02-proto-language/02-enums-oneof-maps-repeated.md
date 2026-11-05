@@ -8,6 +8,23 @@ objectives:
   - Show that a map is exactly a repeated key/value entry message
 ---
 
+## Explain it like I'm 10
+
+Beyond simple fields, proto messages can have enums (a fixed list of choices), oneof (only one of several fields may be set), maps (key and value pairs) and repeated fields (lists).
+
+Think of a lunch order form. An enum is a tick box: "size: small, medium, large". A oneof is "choose ONE: sandwich or soup or salad"; if you tick two, the last one ticked wins. A map is a table "child name to allergy". Repeated is a list of extra toppings.
+
+Tiny example: enum Size { SIZE_UNSPECIFIED = 0; SMALL = 1; LARGE = 2; }. The first enum value must be zero and should mean "not set". oneof meal { string sandwich = 3; string soup = 4; }. map<string, string> allergies = 5;. repeated string toppings = 6;.
+
+Words to know:
+- **Enum**: a named list of number values.
+- **Zero value rule**: every enum must start with a value 0, used as the default.
+- **Open vs closed enum**: whether unknown numbers are kept or rejected.
+- **oneof**: a group where at most one field is set.
+- **Last-one-wins**: if several oneof fields arrive, the last one is kept.
+- **map**: key to value pairs, sent as a list of small entry messages.
+- **repeated**: a field that holds a list.
+
 ## Enums
 
 ```protobuf

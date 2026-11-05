@@ -10,6 +10,23 @@ objectives:
   - Explain what source maps contain and the risks of shipping them
 ---
 
+## Explain it like I'm 10
+
+Two stories about how your JavaScript reaches users. First, the V8 engine runs code quickly by starting with a simple interpreter and upgrading frequently used code to faster compiled versions, as long as your objects keep predictable shapes. Second, before code ships, build tools translate modern syntax for older browsers, add missing features, bundle files, and create maps back to your original code.
+
+Think of a new worker in a factory. At first they follow the manual step by step. Jobs they do often, they learn by heart and do much faster. If a job suddenly changes shape, they go back to the manual.
+
+Example: a function that always receives points shaped like x then y gets optimized. Feed it objects shaped y then x and it may slow down again.
+
+**Words to know**
+- **JIT (just-in-time) compiler**: turns hot code into fast machine code while the program runs.
+- **Tiers (Ignition, Sparkplug, Maglev, TurboFan)**: V8's steps from interpreter to most optimized.
+- **Deoptimization**: falling back to slower code when assumptions break.
+- **Transpiler (Babel)**: rewrites new syntax into older syntax.
+- **Polyfill (core-js)**: code that adds a missing built-in feature at runtime.
+- **browserslist**: a list of target browsers that tools use to decide what to transform.
+- **Source map**: a file mapping shipped code back to original source.
+
 ## The tiers
 
 V8 does not compile JavaScript once. It starts cheap and spends more effort only on hot code:

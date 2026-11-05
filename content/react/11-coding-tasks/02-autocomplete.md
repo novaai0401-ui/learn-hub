@@ -8,6 +8,22 @@ objectives:
   - Implement keyboard navigation and combobox ARIA attributes
 ---
 
+## Explain it like I'm 10
+
+An autocomplete is a search box that suggests matches as you type. Building one well means waiting for typing to pause, remembering past results, ignoring slow old replies, letting users move through suggestions with the arrow keys, and labelling it so screen readers understand it.
+
+Think of a helpful librarian. You start saying "dino...", she waits until you pause, then suggests "dinosaurs". If you had asked about "dog" earlier, she does not shout that answer over the new one.
+
+Example: you type "ca" then "cat". The "ca" reply arrives after the "cat" reply. A good autocomplete ignores the "ca" reply, so the list shows cat results.
+
+**Words to know**
+- **Debounce**: waiting for a pause in typing before searching.
+- **Cache**: storing results so repeat searches are instant.
+- **Race condition**: an old result arriving after a new one and overwriting it.
+- **Keyboard navigation**: arrow keys to move, Enter to choose, Escape to close.
+- **ARIA combobox**: the accessibility pattern for an input with a suggestion list.
+- **Virtual clock**: a fake timer used to test time-based logic.
+
 ## Requirements to confirm
 
 Minimum characters before searching? Debounce delay? Max suggestions? Highlight the match? Client cache? Keyboard support (yes, at senior level). Mouse selection. Loading, empty and error states.

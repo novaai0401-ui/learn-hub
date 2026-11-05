@@ -8,6 +8,24 @@ objectives:
   - Use contextlib helpers (suppress, ExitStack, redirect_stdout)
 ---
 
+## Explain it like I'm 10
+
+A context manager makes sure something is tidied up after use, whatever happens in the middle. The "with" statement sets things up, runs your block, and always runs the clean-up, even after an error.
+
+Think of borrowing a library book with a promise: "whatever happens, it goes back on the shelf". Even if you spill juice while reading, the book is still returned. Files, locks and bank transactions all need that promise.
+
+Tiny example: a Timer prints "enter a", your code runs, then it prints "exit a", even if your code fails. A transaction helper writes "begin", then "commit" if all went well or "rollback" if not. A clean-up step may also choose to swallow an error so the program carries on.
+
+Words to know:
+- **Context manager**: sets something up and always cleans up.
+- **with statement**: the block that uses one.
+- **__enter__ / __exit__**: the set-up / clean-up step.
+- **Suppress**: quietly swallow an error.
+- **contextmanager decorator**: builds one from a generator with one yield.
+- **try / finally**: finally always runs.
+- **ExitStack**: manages a changing number of context managers.
+- **redirect_stdout**: sends printed output elsewhere for a while.
+
 ## What `with` guarantees
 
 `with cm as x:` calls `cm.__enter__()` (its return value binds to `x`), runs the block, and

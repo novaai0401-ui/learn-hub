@@ -8,6 +8,25 @@ objectives:
   - Simulate metric deviation scoring and log clustering
 ---
 
+## Explain it like I'm 10
+
+Continuous verification watches your monitoring tools right after a deploy and automatically judges whether the new version is behaving worse than before. If it is, the pipeline can roll back without a human noticing first.
+
+Think of a doctor checking a patient after a new medicine. They compare today's temperature and heart rate with the patient's normal readings. Small wobbles are fine; a big jump means stop the medicine. A "sensitivity" setting decides how big a jump counts as alarming.
+
+Tiny example: the Verify step runs for 10 minutes after deploying. Health source: Prometheus. Baseline error rate 0.5 percent; new version 0.6 percent: OK. Logs show a brand-new error message appearing 200 times: flagged. With high sensitivity, that fails verification and triggers rollback.
+
+Where the picture stops working: if there is little traffic or the metrics are missing, the tool cannot judge well, and may pass a bad release.
+
+Words to know:
+- **Continuous verification (CV)**: automated post-deploy health analysis.
+- **Monitored service**: a service plus environment that Harness watches.
+- **Health source**: a metrics or logs tool, such as Prometheus or Datadog.
+- **Verify step**: the pipeline step that runs the analysis.
+- **Analysis type**: canary, rolling (load test) or simple comparisons.
+- **Sensitivity**: how strict the judgement is.
+- **Log clustering**: grouping similar log lines to spot new errors.
+
 ## What CV is
 
 **Continuous Verification** (CV) is the Harness step that decides automatically whether a deployment is healthy by querying your observability tools and comparing the new version against a baseline. It turns the canary analysis from module 04 into a pipeline step.

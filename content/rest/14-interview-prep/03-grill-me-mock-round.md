@@ -8,6 +8,23 @@ objectives:
   - Get the order of checks right, and explain why
 ---
 
+## Explain it like I'm 10
+
+This lesson is a mock interview where a strict interviewer asks about one endpoint, capturing a payment, and every answer leads to a harder question. At the end, you build the endpoint so it survives every follow-up.
+
+Think of building a sandcastle while a friend keeps pouring water on different sides. Each time, you add a wall where the water got in. By the end, your castle survives every wave, and you can explain why each wall is there.
+
+Tiny example: "Design POST /payments/{id}/capture." Then: "What if the client retries?" Use an idempotency key. "What if two captures race?" Only one state change from "requires capture" to "captured" is allowed, done in one atomic step, so the loser gets 409. "What if the bank times out?" Answer 202 with the capture marked pending and reconcile later. Other codes you meet: 412 for a stale ETag, 422 for a bad amount, 428 when If-Match is missing.
+
+The order of questions matters, because each fix uncovers the next risk.
+
+Words to know:
+- **Mock round**: a practice interview.
+- **Capture (payment)**: actually taking money that was earlier authorised.
+- **Race condition**: two actions clashing because of timing.
+- **Reconcile**: later checking records against the bank to fix mismatches.
+- **Escalating follow-up**: each question goes one step deeper.
+
 ## The round
 
 Answer each question before reading the model answer. The interviewer only moves on when the answer

@@ -8,6 +8,22 @@ objectives:
   - Predict which jobs run or are skipped after a failure
 ---
 
+## Explain it like I'm 10
+
+A workflow can have many jobs. "needs" says which jobs must finish first, outputs pass small values between jobs, and a matrix runs the same job many times with different settings.
+
+Think of a cooking class. You must chop before you fry, and fry before you serve: that is "needs". The chopper tells the fryer "there are 4 onions": an output. A matrix is making the same recipe in several kitchens at once, one with a gas stove, one electric.
+
+Tiny example: a matrix with node 18 and 20 on ubuntu and windows makes four jobs. An "exclude" removes windows with node 18, leaving three. With fail-fast on, if one fails the others get cancelled. The deploy job "needs: test", so it waits for all test jobs to pass.
+
+Words to know:
+- **needs**: a list of jobs that must finish before this one.
+- **Job output**: a value one job publishes for later jobs.
+- **if / status functions**: conditions like success(), failure() or always().
+- **Matrix**: a set of variables that multiplies into many jobs.
+- **include / exclude**: add extra combinations / remove some.
+- **fail-fast / max-parallel**: cancel others on failure / limit jobs running at once.
+
 ## needs and outputs
 
 ```yaml

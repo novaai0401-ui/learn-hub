@@ -7,6 +7,22 @@ objectives:
   - Cover states, accessibility and metrics unprompted
 ---
 
+## Explain it like I'm 10
+
+A design challenge is a timed interview task: you get a prompt and design a solution on a whiteboard, thinking aloud. This lesson gives a 45-minute structure and works through a real prompt: appointment booking for a dental clinic.
+
+It is like a cooking show challenge. You get a mystery basket and a time limit. You ask what the judges want, plan quickly, cook the main dish, and explain your choices as you go.
+
+Tiny example: clarify first: who books, patients or staff, on phones or computers? Define success, like "booked in under a minute". Sketch the main flow: choose treatment, pick a time, confirm. Then cover states, like no slots left, accessibility, and how you would measure it.
+
+Words to know:
+- Design challenge: a timed interview task to design something.
+- Prompt: the problem you are given.
+- Clarifying questions: questions to understand the problem first.
+- User flow: the steps a user takes to finish a task.
+- Success metric: a number that shows the design works.
+- Edge case: an unusual situation, like no available slots.
+
 ## Structure, for 45 minutes
 
 | Time | Step |

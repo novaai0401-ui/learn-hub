@@ -8,6 +8,23 @@ objectives:
   - Apply the RFC 9110 precedence between conditional headers
 ---
 
+## Explain it like I'm 10
+
+An ETag is a short label that changes whenever a resource changes. Clients can ask "has it changed since this label?" and, if not, the server replies "no change" without sending the data again. That saves time and bandwidth.
+
+Think of a library book with an edition number on the spine. You already have edition 7 at home. You phone and ask: "Is there anything newer than edition 7?" If not, the librarian says "you already have the latest", and nobody has to post you the book again.
+
+Tiny example: GET /profile returns ETag: "v7" and the data. Later the client sends If-None-Match: "v7". If nothing changed, the server sends 304 Not Modified with an empty body. If it did change, it sends 200 with the new data and ETag: "v8".
+
+Words to know:
+- **Validator**: a value used to check whether something changed.
+- **ETag**: an entity tag, a version label for a representation.
+- **Strong / weak ETag**: exact byte match, versus "meaning is the same".
+- **Last-Modified**: the time a resource last changed.
+- **Conditional request**: a request that depends on a validator.
+- **If-None-Match / If-Modified-Since**: "send only if different" headers.
+- **304 Not Modified**: "your copy is still good".
+
 ## Validators
 
 A **validator** lets a client ask "has this changed since I fetched it?" without downloading it again.

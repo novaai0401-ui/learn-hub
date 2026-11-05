@@ -8,6 +8,23 @@ objectives:
   - Handle hot partitions, cross-shard queries and resharding
 ---
 
+## Explain it like I'm 10
+
+Sharding means splitting a large dataset across many machines so each holds only part of it. Consistent hashing is a clever way to decide which machine gets which data, so adding a machine only moves a small slice instead of everything.
+
+Think of sorting kids into classrooms by birthday. If you assign by "number mod 3" and then open a fourth room, almost every kid has to move. Instead, imagine a round clock face with rooms placed at points around it. Each kid walks clockwise to the next room. Add a new room and only the kids just before it move over.
+
+Tiny example: 9,000 writes per second hit one popular key, but each shard can take 2,000. Splitting that key into 5 numbered buckets (key#0 to key#4) spreads it to about 1,800 per shard.
+
+Words to know:
+- **Shard (partition)**: one slice of the data living on one machine.
+- **Shard key**: the field used to decide which shard a record goes to.
+- **Hash**: a function that turns a key into a number that looks random but is always the same for that key.
+- **Consistent hashing**: placing machines and keys on a ring so few keys move when machines change.
+- **Virtual nodes**: many points on the ring per machine, so load spreads evenly.
+- **Hot partition**: one shard getting far more traffic than the others.
+- **Resharding**: moving data to a new layout of shards.
+
 ## Partitioning schemes
 
 | Scheme | Good | Bad | Used by |

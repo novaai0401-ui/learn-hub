@@ -8,6 +8,21 @@ objectives:
   - Write a property check
 ---
 
+## Explain it like I'm 10
+
+Code is testable when you can run it with chosen inputs and check its outputs easily. Code that secretly reads the clock, random numbers or a database has hidden inputs, which make tests slow or random. Passing those in from outside fixes it.
+
+Think of a science experiment. If the room temperature changes by itself, your results jump around. You control it, set it to 20 degrees, and now results repeat.
+
+Tiny example: `isWeekend()` reading today's date passes on Saturday and fails on Monday. `isWeekend(date)` lets the test pass in a fixed Saturday every time.
+
+Words to know:
+- **Hidden input**: something code reads that the caller did not pass in, like the time.
+- **Dependency injection**: handing code what it needs instead of letting it grab it.
+- **Pure function**: same inputs, same output, no side effects.
+- **Property-based testing**: checking a rule over many random inputs, like "sorting twice equals sorting once".
+- **Fake**: a simple stand-in for a real dependency during tests.
+
 ## Hidden inputs
 
 A function is hard to test when it has inputs or outputs not in its signature: clock, randomness, env vars, globals, network. Make them explicit.

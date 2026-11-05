@@ -8,6 +8,24 @@ objectives:
   - Explain why one protocol gives tracing and streaming for free
 ---
 
+## Explain it like I'm 10
+
+In LangChain almost every piece, whether a prompt, a model or a tidy-up step, follows the same small set of rules called the Runnable rules. Because they all speak the same "language", you can click any two together, and features like watching each step or streaming come for free.
+
+Think of a row of kitchen machines that all have the same plug and the same "start" button: a chopper, a blender, a bowl. Since every machine has the same button, you can line them up and press one button to run the whole line.
+
+Tiny example: step one adds 1, step two doubles. Join them with a pipe sign and give it 3: you get 3 + 1 = 4, then 4 x 2 = 8.
+
+Where the picture stops working: real Runnables can also run many inputs at once or hand out the answer bit by bit, which a kitchen line does not.
+
+Words to know:
+- **Runnable**: any piece that follows the shared rules.
+- **invoke**: run it once on one input.
+- **batch**: run it on a list of inputs and get a list back.
+- **stream**: get the output piece by piece as it is made.
+- **Pipe ( | )**: the sign that joins two Runnables so one's output feeds the next.
+- **Coercion**: LangChain quietly turning a plain function or dictionary into a Runnable so it can join the pipe.
+
 ## The protocol
 
 Every LangChain component (prompt, model, parser, retriever, tool, whole chain, whole agent) implements

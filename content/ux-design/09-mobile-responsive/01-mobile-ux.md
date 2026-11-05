@@ -8,6 +8,22 @@ objectives:
   - Provide alternatives to gestures
 ---
 
+## Explain it like I'm 10
+
+Phones are used with fingers, often one-handed, on the move. Mobile UX means big enough touch targets, putting key buttons where a thumb can reach, using gestures carefully, and remembering people may be distracted or outdoors.
+
+It is like designing a lunchbox for a child. The clips must be big enough for small fingers, the most-used part easiest to reach, and it should still work if they are walking and talking at the same time.
+
+Tiny example: a 20-pixel close icon is hard to tap. Making its touch area 44 to 48 pixels helps. Moving the main button to the bottom of the screen puts it in easy thumb reach. A swipe to delete needs a visible button too, because many people never discover gestures.
+
+Words to know:
+- Touch target: the area you can tap.
+- Thumb zone: the screen area easy to reach with a thumb.
+- Gesture: a touch movement, like swipe or pinch.
+- Discoverability: how easily users find a feature.
+- Context: where and how the device is being used.
+- Ergonomics: designing for the human body.
+
 ## Ergonomics
 
 Steven Hoober's observations show many people use one thumb, and they shift grip. The lower centre is easiest, so primary actions go low, with bottom sheets and tabs.

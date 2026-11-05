@@ -9,6 +9,24 @@ objectives:
   - Choose between lazy init, CDS, AOT and native image for startup time
 ---
 
+## Explain it like I'm 10
+
+Spring Boot 3 brought important changes, and interviewers expect you to know them. This lesson also explains what happens inside startup, how one jar file contains a whole web server, and how to start faster.
+
+Think of a school moving to a new building. Signs changed name (javax became jakarta), everyone needs newer shoes (Java 17 at least), and new tools arrived, like a ready-made form for reporting problems. Knowing the new map helps you find your way.
+
+Tiny example: import javax.persistence.Entity must become jakarta.persistence.Entity. An error reply can use ProblemDetail. An HTTP interface client lets you call another API by just writing an interface. java -jar app.jar starts Tomcat inside the jar.
+
+**Words to know**
+- **Jakarta EE**: the new name for Java enterprise APIs, with jakarta.* packages.
+- **Java 17 baseline**: Boot 3 needs at least Java 17.
+- **AOT**: ahead-of-time processing at build time to speed up startup.
+- **Native image**: an app compiled into a standalone program with GraalVM.
+- **Micrometer Observation**: one API for metrics and tracing.
+- **ProblemDetail**: a built-in standard error reply.
+- **Executable jar**: one file holding your app, its libraries and the embedded server.
+- **Embedded server**: Tomcat, Jetty or Undertow running inside your app.
+
 ## Boot 3 / Spring 6 checklist
 
 | Change | What it means in practice |

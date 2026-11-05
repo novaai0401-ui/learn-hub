@@ -8,6 +8,24 @@ objectives:
   - Shard photo metadata with IDs that embed their shard, and keep counters such as likes cheap
 ---
 
+## Explain it like I'm 10
+
+This case study designs a photo sharing app like Instagram: uploading photos from shaky phone networks, making smaller versions, storing them forever, and showing them quickly anywhere in the world.
+
+Think of a photo shop. Instead of handing your film to the front desk, you get a one-time locker code and drop it straight into the back room (a pre-signed upload). The darkroom then makes small, medium and large prints. The prints get copied to little kiosks in every town, so friends pick them up nearby. Each print has a permanent label; a new edit gets a new label rather than changing the old print.
+
+Tiny example: one 3 MB original plus its smaller versions (about 1 MB more) is roughly 4 MB per upload. 100 million uploads a day times 4 MB is about 400 TB of new storage every day.
+
+Words to know:
+- **Object storage**: cheap, durable storage for big files, like S3.
+- **Pre-signed URL**: a short-lived link that lets the phone upload straight to storage.
+- **Media pipeline**: background workers that process uploads into variants.
+- **Variant**: one resized or reformatted version of a photo.
+- **CDN**: servers worldwide caching the photos close to viewers.
+- **EXIF**: hidden photo data such as camera and location.
+- **Denormalised counter**: a stored like count updated separately from the like rows.
+- **Shard id in the id**: an id that also tells you which database holds the record.
+
 ## 1. Requirements
 
 **Functional.** Upload a photo with caption, view a photo, view a user's profile grid, follow users, home feed (the news-feed case study covers fan-out), like and comment.

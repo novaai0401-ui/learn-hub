@@ -8,6 +8,23 @@ objectives:
   - Explain strict stubs and inline mocking
 ---
 
+## Explain it like I'm 10
+
+Mockito is the main Java library for test doubles. It can stub methods to return set answers, verify calls were made, capture the arguments passed, and spy on real objects. Strict stubs warn you about setup that is never used.
+
+It is like hiring an actor for a rehearsal. You tell them "when asked your name, say Bob". Afterwards you ask "did anyone ask your name, and what exactly did they say?".
+
+Tiny example: when repo.find(1) is called, return user Ana. After the test, verify that email.send was called once. An argument captor grabs the actual message, so you can check it says "Welcome Ana". An unused stub fails under strict stubs.
+
+Words to know:
+- Mockito: a Java mocking library.
+- Mock: a fake object you control.
+- Stub: set what a mocked method returns.
+- Verify: check a method was called.
+- Argument captor: grabs arguments passed to a mock.
+- Spy: a real object with some parts watched or replaced.
+- Strict stubs: a mode that fails on unnecessary stubbing.
+
 ## Setup
 
 `org.mockito:mockito-junit-jupiter`, test scope. Version 5.24 at the time of writing.

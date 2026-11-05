@@ -8,6 +8,23 @@ objectives:
   - Explain the compatibility matrix between modern, legacy and dual-era peers
 ---
 
+## Explain it like I'm 10
+
+In the 2026-07-28 edition, MCP dropped the opening greeting. Instead, every single request carries its own little ID card in `_meta` saying which version it uses, what the client can do, and who is asking. The server does not need to remember anything from earlier messages.
+
+Think of a library with many desks. In the old way, you had to check in at one desk and always return to it. In the new way, you carry your library card every time, so any desk can help you.
+
+Tiny example: request 1 goes to server copy A, request 2 goes to copy B. Both read the version from the request and answer. If a request says version "1999-01-01," the server replies with an error listing the versions it does support.
+
+If the server must keep something going, like an open shopping cart, it hands back a handle (like a cart number) and the client sends it again next time.
+
+Words to know:
+- **Stateless**: each request carries everything needed; no stored conversation.
+- **server/discover**: a request that asks a server what it supports.
+- **UnsupportedProtocolVersionError**: the reply when a requested version is not supported.
+- **Handle**: an explicit id for something the server keeps, passed back by the client.
+- **Dual-era**: software that can speak both the old and new styles.
+
 ## What replaced the handshake
 
 In 2026-07-28 there is **no** `initialize`, no `notifications/initialized` and no `Mcp-Session-Id`.

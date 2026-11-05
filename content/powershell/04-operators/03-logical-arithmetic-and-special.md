@@ -8,6 +8,24 @@ objectives:
   - Recognise the PowerShell 7 operators and their 5.1 equivalents
 ---
 
+## Explain it like I'm 10
+
+This lesson collects PowerShell's other operators: logic (and, or, not), maths, number ranges, shortcuts for assigning, the different brackets, splatting, and a few operators only PowerShell 7 has.
+
+Think of a toolbox with many small tools. Logic tools combine yes and no answers. Maths tools add and divide. The range tool makes a row of numbers. Brackets are different kinds of containers. Splatting is packing all your settings into one lunchbox and handing over the box instead of every item.
+
+Tiny example: 1..5 gives 1 2 3 4 5. 7 / 2 gives 3.5, not 3. $x += 1 adds one. @(Get-Thing) always gives an array, even with one item. With $opts = @{ Path = 'a.txt' }, Get-Item @opts passes Path for you.
+
+PowerShell 7 adds ? : for quick if-else, ?? for "use this if empty", and && / ||.
+
+Words to know:
+- **-and, -or, -not, -xor**: combine true and false values.
+- **Range (..)**: a sequence of whole numbers.
+- **( ), $( ), @( )**: group, subexpression, and array subexpression.
+- **Splatting**: passing a hashtable or array of parameters with @.
+- **Ternary (? :)**: a short if-else expression.
+- **Null-coalescing (??)**: use the right side if the left is $null.
+
 ## Logical
 
 `-and`, `-or`, `-xor`, `-not` (also `!`). `-and`/`-or` short-circuit.

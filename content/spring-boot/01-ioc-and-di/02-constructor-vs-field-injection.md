@@ -8,6 +8,22 @@ objectives:
   - State the concrete failure modes of field injection
 ---
 
+## Explain it like I'm 10
+
+There are three ways an object can be given what it needs: through its constructor, through a setter method, or by Spring writing straight into a field. This lesson builds a mini container to show how it works, and why the constructor way is best.
+
+Think of a new pupil joining a class. Constructor injection is handing them their books at the classroom door, so they never sit down without them. Field injection is someone sneaking books onto their desk later; until then the desk is empty, and you cannot easily check what is missing.
+
+Tiny example: a Greeter needs a Clock. With a constructor, new Greeter(clock) cannot be made without a clock, and a test can pass in a fake clock that always says 9 o'clock. With field injection, a plain new Greeter() has a null clock and crashes when used.
+
+**Words to know**
+- **Constructor injection**: dependencies passed in when the object is created.
+- **Setter injection**: dependencies set later through methods.
+- **Field injection**: the container writes dependencies directly into fields.
+- **Reflection**: Java code inspecting and calling other code at runtime, which is how containers find constructors.
+- **Immutable / final**: a field that cannot change once set.
+- **Scanning**: the container looking through classes to find which ones to manage.
+
 ## Three ways to receive a dependency
 
 ```java

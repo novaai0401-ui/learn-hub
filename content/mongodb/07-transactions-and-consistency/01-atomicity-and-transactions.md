@@ -8,6 +8,24 @@ objectives:
   - Name the limits and costs of transactions
 ---
 
+## Explain it like I'm 10
+
+Atomic means "all or nothing". In MongoDB a change to one document is always all or nothing. For changes across several documents you can use a transaction, which costs more.
+
+**Picture it:** swapping stickers with a friend. If you hand yours over and the bell rings before you get theirs, that is bad. A transaction is the rule that either both stickers move or neither does.
+
+**Tiny example:** Ana has 50, wants to withdraw 30. One update that says "subtract 30 only if balance is at least 30" is safe on its own, no transaction needed. Moving 30 from Ana to Ben touches two documents, so it needs a transaction, or a design that keeps both in one document.
+
+Another trick: a version number. "Save only if version is still 4" catches a friend who changed it first.
+
+**Words to know:**
+- **Atomicity**: all of a change happens or none does.
+- **Transaction**: a group of operations committed together.
+- **Optimistic concurrency**: update only if a version field is unchanged; retry otherwise.
+- **Snapshot**: a consistent point-in-time view of data.
+- **TransientTransactionError**: a label meaning "retry the whole transaction".
+- **Commit**: make the transaction's changes permanent.
+
 ```mongo setup
 db.accounts.insertMany([
   { _id: "A", balance: 100, version: 1 },

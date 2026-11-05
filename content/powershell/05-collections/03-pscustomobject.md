@@ -8,6 +8,24 @@ objectives:
   - Explain why functions should output objects
 ---
 
+## Explain it like I'm 10
+
+[pscustomobject] lets you build your own objects with named properties. Good PowerShell functions output objects like this, not text, so other commands can sort, filter and export them.
+
+Think of a filled-in ID card: Name, Age, Class. If you hand someone an ID card, they can sort a pile of them by age or pick out one class. If you hand them a sentence like "Ana is 10 in 5B", they have to cut it apart first.
+
+Tiny example: [pscustomobject]@{ Name = 'Ana'; Age = 10 } makes an object. A list of them can go straight into Sort-Object Age or Export-Csv people.csv.
+
+You can add properties later, give the object a type name so it formats nicely, or add a property that is calculated each time it is read.
+
+Words to know:
+- **PSCustomObject**: a lightweight object with properties you choose.
+- **Add-Member**: adds a property or method to an existing object.
+- **ScriptProperty**: a property whose value comes from running code.
+- **Type name (PSTypeName)**: a label used for formatting and identity.
+- **Emit**: send an object to the output pipeline.
+- **Compare-Object**: finds differences between two sets of objects.
+
 ## Creating objects
 
 `[pscustomobject]@{ ... }` creates a `PSCustomObject` whose properties keep the hashtable literal's **order**. (Casting a hashtable variable, `[pscustomobject]$h`, uses that hashtable's order, which is undefined unless it is `[ordered]`.)

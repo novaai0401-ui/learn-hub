@@ -8,6 +8,26 @@ objectives:
   - Use all four forms of method reference and compose functions
 ---
 
+## Explain it like I'm 10
+
+A lambda is a tiny piece of behaviour you can pass around like a value, such as "double this number". Java needs to know what shape that behaviour has, so it uses functional interfaces: named shapes like "takes one thing, gives back one thing" or "takes one thing, answers yes or no".
+
+Think of a cookie factory with swappable machine parts. One slot takes a "shaper" part, another takes a "checker" part that says yes or no to each cookie. A lambda is the part you clip into the slot. You can also join parts together: "double it, then add 3".
+
+Example: double-then-add-3 turns 5 into 13. Add-3-then-double turns 5 into 16. Same parts, different order.
+
+A method reference is a short way to clip in an existing tool by name, like "use the to-uppercase tool".
+
+A lambda can use numbers from around it only if those numbers never change afterwards, because it keeps its own copy.
+
+Words to know:
+- **Lambda**: a short, nameless function, like "x becomes x times 2".
+- **Functional interface**: an interface with exactly one job, which a lambda fills.
+- **Supplier, Consumer, Function, Predicate**: makes a value / uses a value / turns one value into another / answers yes or no.
+- **Method reference**: naming an existing method to use as a lambda.
+- **Compose**: joining small functions into a bigger one.
+- **Effectively final**: never reassigned after it is set.
+
 ## Functional interfaces
 
 A **functional interface** has exactly one abstract method (default and static methods don't

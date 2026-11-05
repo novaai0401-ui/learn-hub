@@ -8,6 +8,23 @@ objectives:
   - Explain close ordering and suppressed exceptions
 ---
 
+## Explain it like I'm 10
+
+When you use something that must be tidied up afterwards, such as an open file or a network connection, you need a guarantee that the tidying happens even if something goes wrong halfway. Java gives two tools: a "finally" block and "try-with-resources".
+
+Think of borrowing paints in art class. Whether your picture turns out great, goes wrong, or you leave early, the rule is: the paint pots go back on the shelf before you leave. "finally" is that rule. Try-with-resources is even easier: the pots put themselves back automatically, last one borrowed goes back first.
+
+Example: you open pot A, then pot B. When you finish, B is put back, then A. If you spill paint while painting and the lid of B also jams while closing, the teacher hears about the spill first, with a little note attached about the jammed lid.
+
+One trap: if the tidy-up step itself says "here is my answer", it replaces whatever answer you were about to give, and can even hide a problem. So never return from finally.
+
+Words to know:
+- **try / catch / finally**: try something, handle a problem, then always run the tidy-up.
+- **Resource**: something that must be closed after use, like a file.
+- **AutoCloseable**: the promise "I have a close method", which try-with-resources uses.
+- **try-with-resources**: a try that closes its resources for you, in reverse order.
+- **Suppressed exception**: a second problem from closing, attached to the first one.
+
 ## `finally` always runs (almost)
 
 `finally` executes after `try`/`catch` whether the block completed normally, threw, or returned.

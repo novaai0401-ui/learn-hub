@@ -8,6 +8,24 @@ objectives:
   - Explain the rules of hooks from how a hook runtime stores state
 ---
 
+## Explain it like I'm 10
+
+A common front-end idea is to separate getting data from showing it. Custom React hooks are the modern way to package the "getting data and logic" part so many components can reuse it.
+
+**Picture it:** a puppet show. Someone backstage (container) decides what happens; the puppet on stage (presentational) just moves as told. A hook is like a reusable backstage helper you can hire for any show.
+
+**Tiny example:** a `UserCard` takes name and photo and draws them. A `useUser(id)` hook fetches the user and returns it. Any screen can call the hook and pass results to the card. With Server Components, the fetching part can run on the server and only the interactive parts are sent to the browser.
+
+React remembers each hook by its call order, which is why hooks cannot be called inside an if.
+
+**Words to know:**
+- **Container component**: handles data and logic.
+- **Presentational component**: just renders what it is given.
+- **Hook**: a function starting with `use` that taps into React features like state.
+- **Custom hook**: your own hook combining others.
+- **Server Component**: a component that runs on the server and sends no code to the browser.
+- **Client bundle**: the JavaScript downloaded by the browser.
+
 ## Container / presentational
 
 Dan Abramov popularised the split in 2015: **presentational** components receive data and callbacks

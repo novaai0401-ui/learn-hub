@@ -8,6 +8,22 @@ objectives:
   - Write once, negate and tap helpers
 ---
 
+## Explain it like I'm 10
+
+Functional programming is a style built from small functions that take input and give output without changing anything else. You then connect them like pipes, each one passing its result to the next. Code like this is easy to test because the same input always gives the same output.
+
+Think of a car wash. The car goes through soap, then brushes, then rinse, then dry. Each station does one thing and passes the car on. You can add, remove or reorder stations easily.
+
+Example: a slugify pipeline of "trim", then "lowercase", then "swap anything that is not a letter or digit for a dash", then "strip dashes at the ends" turns "  Hello, World! JS  " into "hello-world-js".
+
+**Words to know**
+- **Pure function**: same input gives same output, with no side effects.
+- **Side effect**: anything a function does beyond returning a value, like changing a global or logging.
+- **Higher-order function**: a function that takes or returns functions.
+- **pipe / compose**: join functions so each output feeds the next; pipe runs left to right, compose right to left.
+- **Point-free style**: defining functions by combining others without naming their arguments.
+- **once / tap**: helpers to run a function only once / peek at a value without changing it.
+
 ## Pure functions
 
 A pure function returns the same output for the same input and has no observable side effects (no mutation of arguments or outer state, no I/O). Pure code is trivially testable, cacheable (memoize) and safe to run in any order (React render must be pure; StrictMode double-invokes to catch impurity).

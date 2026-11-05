@@ -8,6 +8,23 @@ objectives:
   - Explain why adding nodes gives diminishing returns (Amdahl, coordination)
 ---
 
+## Explain it like I'm 10
+
+When an app gets more users than one computer can handle, you have two choices: buy a bigger computer, or add more computers. This lesson is about when each makes sense and what you must change to make "more computers" work.
+
+Think of a lemonade stand. Vertical scaling is giving your one helper a giant jug and faster hands. Horizontal scaling is hiring five more helpers with their own tables. Five helpers only work if any of them can serve any customer, so the recipe and the money box cannot live in one helper's pocket.
+
+Tiny example: one server handles 100 requests per second. Four identical servers can handle about 400, but only if a user's login does not live only on server 1. If half the work must happen in one place, even a huge team never gets more than twice as fast.
+
+Words to know:
+- **Vertical scaling**: making one machine bigger (more CPU, memory).
+- **Horizontal scaling**: adding more machines that share the work.
+- **Stateless service**: a server that keeps nothing about you between requests, so any copy can answer.
+- **Session**: the remembered facts about a logged-in user.
+- **Sticky session**: always sending one user to the same server.
+- **Amdahl's law**: the part of a job that cannot be shared limits how much extra helpers can speed it up.
+- **Autoscaling**: adding or removing servers automatically based on load.
+
 ## Scale up vs scale out
 
 | | Vertical (bigger box) | Horizontal (more boxes) |

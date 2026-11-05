@@ -8,6 +8,21 @@ objectives:
   - Explain microtask starvation and where rendering fits
 ---
 
+## Explain it like I'm 10
+
+JavaScript does one thing at a time. Jobs that are ready to run later wait in queues, and a loop keeps picking the next one when the current job is finished. There are two queues with different priority: the small urgent one (promise follow-ups) is always emptied before the big one (timers and events).
+
+Think of a teacher answering questions. Students with quick follow-up questions on the current topic (microtasks) are all answered first. Only then does the teacher take the next student from the main line (macrotask), like the one whose timer just went off.
+
+Example: log A, set a timer to log B, a promise then logs C, log D. The output is A, D, C, B: normal code first, then the promise follow-up, then the timer.
+
+**Words to know**
+- **Call stack**: the list of functions currently running.
+- **Event loop**: the cycle that takes the next waiting job when the stack is empty.
+- **Macrotask (task)**: a bigger queued job, like a setTimeout callback or a click.
+- **Microtask**: a high-priority queued job, like a promise then or queueMicrotask.
+- **Starvation**: microtasks that keep adding more microtasks, so tasks and rendering never get a turn.
+
 ## One turn of the loop
 
 1. Run one **macrotask** (a script, a timer callback, an event handler, a message) until the call stack is empty.

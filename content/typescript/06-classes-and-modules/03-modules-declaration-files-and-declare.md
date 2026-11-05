@@ -8,6 +8,22 @@ objectives:
   - Augment third-party modules and the global scope
 ---
 
+## Explain it like I'm 10
+
+A file with import or export is a module, with its own private space. A file without them is a script whose names are shared globally. Sometimes code exists but TypeScript cannot see its types, like a plain JavaScript library; declaration files and the declare keyword describe those types without providing code.
+
+Think of a museum audio guide. The paintings are already on the wall (the JavaScript). The guide (the declaration file) only describes them; it does not paint anything.
+
+Example: a library "confetti" has no types. A file confetti.d.ts saying declare module "confetti" with a function shape lets you import it safely.
+
+**Words to know**
+- **Module file**: a file with import or export, having its own scope.
+- **Script file**: a file whose top-level names are global.
+- **import type**: an import used only for types, erased from output.
+- **declare**: states something exists without providing code.
+- **Declaration file (.d.ts)**: a types-only file.
+- **Ambient module / global augmentation**: declaring types for a module or adding to global types.
+
 ## Module or script?
 
 A file with any top-level `import`/`export` is a **module** with its own scope. Without one it is a

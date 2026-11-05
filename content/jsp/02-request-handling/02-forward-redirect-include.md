@@ -8,6 +8,23 @@ objectives:
   - Apply POST-redirect-GET and explain what survives each transition
 ---
 
+## Explain it like I'm 10
+
+Sometimes the servlet that receives a request wants someone else to finish the job. There are three ways. Forward passes the request on inside the server. Include borrows another page's output and drops it into yours. Redirect tells the browser "go ask over there instead", so the browser makes a brand new request.
+
+Picture a shop. Forward is the cashier quietly passing your question to a colleague in the back; you never notice. Include is the cashier reading you a line from the price list and then carrying on. Redirect is the cashier saying "please go to counter 5", and you walk there yourself and ask again.
+
+Tiny example: after you submit an order (POST /order), the server redirects you to GET /order/7. If you then press refresh, you only reload the page showing order 7, instead of placing the order twice.
+
+Words to know:
+- **Forward**: hand the same request to another servlet or JSP inside the server; the address bar does not change.
+- **Include**: insert another resource's output into the current response.
+- **Redirect**: send the browser a reply telling it to request a different address.
+- **RequestDispatcher**: the Java object that performs forward and include.
+- **POST-redirect-GET**: after a form post, redirect to a normal page so refresh is safe.
+- **Flash attribute**: a short message kept just long enough to survive one redirect.
+
+
 ## Three ways to hand off
 
 ```

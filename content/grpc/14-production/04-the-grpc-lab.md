@@ -8,6 +8,22 @@ objectives:
   - Use the lab to reproduce deadline, streaming and schema-evolution behaviour for real
 ---
 
+## Explain it like I'm 10
+
+This lesson points you to a hands-on lab you can run on your own computer with real gRPC. You compare the real bytes with the encoder you built earlier, explore the server with command-line tools, and break things on purpose to see what happens.
+
+Think of a science class. You have learned the theory of magnets from the textbook. Now you go to the lab, use real magnets, predict what will happen, test it, and try breaking the rules to see what goes wrong.
+
+Tiny example: before running the lab, you predict that GetItemRequest(sku="apple") encodes to 0a 05 61 70 70 6c 65. Then client.py prints the real bytes from grpcio and you check they match. You can call methods with grpcurl, turn on debug tracing, or stop the server and watch the client retry and finally report UNAVAILABLE.
+
+Words to know:
+- **Lab**: a real, runnable project for experiments.
+- **workbench/grpc-lab**: the folder in this project containing the lab.
+- **grpcurl**: a command-line tool for calling gRPC servers.
+- **Debug tracing**: detailed internal logs from the gRPC library.
+- **Deliberate breakage**: causing a failure on purpose to learn from it.
+- **Prediction**: writing down what you expect before you run it.
+
 ## What is in the lab
 
 `workbench/grpc-lab/` (run it on your machine, not in the browser):

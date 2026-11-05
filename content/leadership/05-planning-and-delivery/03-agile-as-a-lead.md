@@ -8,6 +8,22 @@ objectives:
   - Describe the lead's role in planning, standups and retrospectives
 ---
 
+## Explain it like I'm 10
+
+Scrum and Kanban are two common ways teams organise work. A lead's job is to help the team flow smoothly, not to run meetings for their own sake.
+
+**Picture it:** a school canteen. Scrum is like planning a set menu every two weeks and checking how it went. Kanban is like a queue where cooks take the next order when ready, with a rule that only three dishes can be cooking at once so nothing burns. If too many dishes are started at once, every dish takes longer.
+
+**Tiny example:** Little's law: average waiting items equals arrival rate times time spent. If 10 tickets are in progress and the team finishes 5 a week, each ticket takes about 2 weeks. Halve the work in progress and, at the same pace, tickets finish in about 1 week.
+
+**Words to know:**
+- **Scrum**: fixed-length sprints with planning, daily stand-ups, review and retrospective.
+- **Kanban**: a continuous flow of work on a board, limited by WIP.
+- **Sprint**: a fixed work period, often two weeks.
+- **WIP limit**: a cap on how many items are in progress.
+- **Little's law**: WIP equals throughput times cycle time.
+- **Throughput**: items finished per unit of time.
+
 ## Scrum and Kanban in one table
 
 | | Scrum | Kanban |

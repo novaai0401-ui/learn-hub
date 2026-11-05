@@ -9,6 +9,23 @@ objectives:
   - Know what happens to PVCs on scale-down and deletion
 ---
 
+## Explain it like I'm 10
+
+A StatefulSet runs apps that need a stable identity and their own lasting storage, like databases. Each Pod gets a fixed name, a fixed network address and its own disk that stays with it, even when the Pod is replaced.
+
+Think of assigned lockers at school. Pupil 0 always has locker 0, pupil 1 locker 1. If pupil 1 is off sick and a substitute takes their place, the substitute is still called "pupil 1" and uses locker 1 with the same contents. A Deployment is more like shared coat hooks: any coat, any hook.
+
+Tiny example: StatefulSet "db" with 3 replicas creates db-0, db-1, db-2, started one at a time in order. A headless Service gives each a DNS name like db-1.db.default.svc. Each has its own disk data-db-1. With partition 2 during an update, only db-2 gets the new version first.
+
+Words to know:
+- **StatefulSet**: a controller for Pods with stable identity and storage.
+- **Stable network identity**: fixed Pod names and DNS names.
+- **Headless Service**: a Service with no single IP, giving per-Pod DNS.
+- **volumeClaimTemplates**: a template creating one disk per Pod.
+- **OrderedReady / Parallel**: start in order / all at once.
+- **Partition**: only Pods with an index at or above this number are updated.
+- **PVC retention policy**: whether disks are kept or deleted when Pods go.
+
 ## What you get
 
 | Guarantee | Meaning |

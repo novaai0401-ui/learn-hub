@@ -8,6 +8,22 @@ objectives:
   - Describe GitOps rollback and progressive delivery with Argo Rollouts
 ---
 
+## Explain it like I'm 10
+
+Drift is when the cluster stops matching Git, often because someone changed it by hand. Argo CD can detect drift and automatically put things back (self-heal). This lesson also covers fields other controllers legitimately change, rolling back with Git, and doing canaries under GitOps with Argo Rollouts.
+
+Think of a tidy bedroom and a parent who checks it against a photo. If a toy is moved, the parent puts it back. But some things are supposed to change, like the plant growing taller; the parent should ignore those, or they would cut the plant every day.
+
+Tiny example: Git says replicas 3, but the HPA scaled to 7. Without care, Argo CD fights the autoscaler, resetting to 3. Adding ignoreDifferences for /spec/replicas stops the fight. To roll back, revert the commit in Git, and Argo CD syncs back. Argo Rollouts replaces the Deployment with a Rollout that does 10, 50, 100 percent steps with analysis.
+
+Words to know:
+- **Drift**: actual state differing from Git.
+- **Sync status / health status**: matches Git or not / app working or not.
+- **Self-heal**: automatically reverting manual changes.
+- **Normalisation / ignoreDifferences**: ignoring fields owned by other controllers.
+- **HPA**: the autoscaler that changes replica counts.
+- **Argo Rollouts**: a controller for canary and blue-green under GitOps.
+
 ## Two statuses
 
 | Status | Values | Meaning |

@@ -8,6 +8,24 @@ objectives:
   - Locate allocation growth with tracemalloc snapshot diffs
 ---
 
+## Explain it like I'm 10
+
+Profiling measures where a program actually spends time and memory, instead of guessing. The rule: measure, fix the biggest problem, measure again. Python includes tools for counting and timing function calls and for finding which lines use memory.
+
+Think of a slow school morning. You could guess why you are late, or time each step: teeth 2 minutes, finding shoes 15 minutes. Now you know to fix the shoes. Memory profiling is checking which drawer keeps overflowing: photograph the drawers, wait, photograph again, and compare.
+
+Tiny example: profiling a report over 10 lines shows report called once, parse 10 times and normalize 30 times, so normalize is the place to look. A memory snapshot, then storing 5,000 long strings, then another snapshot points straight at the line that made them.
+
+Words to know:
+- **Profiling**: measuring where time or memory goes.
+- **cProfile / pstats**: records every call / sorts and reads the results.
+- **ncalls / tottime / cumtime**: call count / time in the function itself / including what it calls.
+- **Hotspot**: where most time goes.
+- **Sampling profiler**: peeks now and then, low overhead (py-spy).
+- **tracemalloc**: tracks memory allocations.
+- **Snapshot diff**: compare snapshots to see what grew.
+- **Finalizer (__del__)**: runs when an object is freed.
+
 ## The workflow
 
 1. Reproduce with realistic input and define a target (p95 latency, peak memory).

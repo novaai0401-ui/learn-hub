@@ -8,6 +8,25 @@ objectives:
   - Explain parameter bivariance pitfalls in callbacks
 ---
 
+## Explain it like I'm 10
+
+A function type describes what goes into a function and what comes out. You can say inputs are optional, give them defaults, or collect extras into a list. You can also describe a callback: a function you pass to another function.
+
+Think of a vending machine label: "insert coins (number), choose a snack (text), get a snack out". Some buttons are optional, like "add a straw".
+
+Example: greet(name: string, excited?: boolean): string. greet("Ana") is fine; excited is optional. greet(42) is an error.
+
+Where the picture stops working: for callback methods, TypeScript is a bit lenient about parameter types (bivariance) for historical reasons, so some wrong callbacks slip past.
+
+**Words to know**
+- **Parameter type**: the type of a function input.
+- **Return type**: the type of the function's output.
+- **Optional parameter (?)**: an input that may be left out.
+- **Default parameter**: an input with a fallback value.
+- **Rest parameter**: ...args collecting remaining inputs into an array.
+- **Callback**: a function passed to another function to be called later.
+- **Bivariance**: allowing a parameter type to be either wider or narrower; looser than strictly safe.
+
 ## Three ways to type a function
 
 ```typescript run

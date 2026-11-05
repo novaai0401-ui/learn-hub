@@ -8,6 +8,24 @@ objectives:
   - Modify and save XML safely
 ---
 
+## Explain it like I'm 10
+
+XML is a text format made of nested tags, common in configuration files. PowerShell's [xml] type loads it so you can walk through it with dots, search it with XPath, change values and save it.
+
+Think of a family tree drawn as nested boxes: a family box holds parent boxes, which hold child boxes. You can say "go to family, then parent, then child" with dots, or use a search like "find every child named Sam".
+
+Tiny example: $x = [xml]'<app><db host="local"/></app>'. $x.app.db.host gives local. $x.SelectNodes('//db') finds every db tag. Change $x.app.db.host = 'server1' and then $x.Save('app.xml').
+
+Namespaces are prefixes that keep tag names from clashing, and searches must name them correctly.
+
+Words to know:
+- **XML**: a text format of nested tags and attributes.
+- **Element / attribute**: a tag like <db>, and a named value on it like host="local".
+- **[xml]**: the type accelerator that parses XML text.
+- **XPath**: a query language for finding parts of XML.
+- **Select-Xml / SelectNodes**: commands and methods that run XPath.
+- **Namespace**: a unique prefix for tag names.
+
 ## Loading and navigating
 
 `[xml]$text` creates a `System.Xml.XmlDocument`. PowerShell adapts it so elements and attributes appear as properties.

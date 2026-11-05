@@ -8,6 +8,21 @@ objectives:
   - Type the this parameter and avoid losing it
 ---
 
+## Explain it like I'm 10
+
+Sometimes one function behaves differently depending on what you give it. Overloads let you write several "if you give me this, you get that" signatures, followed by one real body. TypeScript also lets you say what this must be inside a function.
+
+Think of a ticket machine. Insert a coin and you get a single ticket; insert a card and you get a return ticket. The machine is one box, but the instruction sticker lists both ways to use it.
+
+Example: parse(input: string): string[] and parse(input: number): number[]. Calling parse("a,b,c") is known to return a list of text, and parse(123) a list of numbers, so the caller never has to check which one came back. Often a union or a generic is simpler than overloads, and the lesson shows when.
+
+**Words to know**
+- **Overload**: one of several call signatures declared for the same function.
+- **Implementation signature**: the single real function body, not visible to callers.
+- **Call signature**: the inputs and output shape for one way of calling.
+- **this parameter**: a fake first parameter that types what this must be; it is erased.
+- **Generic**: a function with a type placeholder filled in at each call.
+
 ## Overloads
 
 An overload list is a set of **public signatures** followed by one **implementation signature** that

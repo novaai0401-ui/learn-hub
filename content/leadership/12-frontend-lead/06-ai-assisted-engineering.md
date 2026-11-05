@@ -8,6 +8,22 @@ objectives:
   - Measure impact with delivery and quality metrics, not "% of code written by AI"
 ---
 
+## Explain it like I'm 10
+
+AI coding assistants can write and explain code. A lead who introduces them must decide how to roll them out, protect company data and code, and measure whether they really help.
+
+**Picture it:** a school gets a new calculator for every pupil. The teacher tries it with one class first, sets rules ("not in the spelling test, never share exam papers with it"), and checks whether marks actually improve, rather than just counting how often the calculator is switched on.
+
+**Tiny example:** stage 1: ten volunteers for a month. Policy: no secrets or customer data in prompts, AI-written code reviewed like any other. Measure: review time and bug rates before and after, not "lines generated".
+
+**Words to know:**
+- **AI coding assistant**: a tool that suggests or writes code from prompts.
+- **Staged rollout**: introducing something to small groups first.
+- **Governance**: rules and checks for safe use.
+- **IP**: intellectual property, such as who owns the code.
+- **Data leakage**: sensitive information leaving the company through a tool.
+- **Vanity metric**: a number that looks good but does not show real value.
+
 ## Why this is asked
 
 Since 2024, "How are you using AI in your team, and how do you keep it safe?" has been a standard lead question. Interviewers look for **neither hype nor refusal**: a measured rollout, clear guardrails, and honest measurement.

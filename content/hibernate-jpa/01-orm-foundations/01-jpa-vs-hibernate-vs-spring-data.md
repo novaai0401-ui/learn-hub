@@ -8,6 +8,23 @@ objectives:
   - Know what an EntityManager is and what Hibernate's Session adds
 ---
 
+## Explain it like I'm 10
+
+Java programs think in objects; databases think in tables. An ORM is a translator between the two, so you can save and load objects without writing every SQL statement by hand. JPA, Hibernate and Spring Data are three layers of that translator.
+
+Think of a toy shop. JPA is the rule book that says how any shop must handle orders. Hibernate is one actual shop that follows the rule book and does the work. Spring Data is a friendly counter assistant who fills in the common forms for you, so you only say "find the toy called Robot".
+
+Tiny example: a Book object with title "Holes" is saved. Plain JDBC writes the INSERT yourself. JPA calls em.persist(book). Spring Data calls bookRepository.save(book). Hibernate writes the same INSERT underneath.
+
+**Words to know**
+- **ORM (object-relational mapping)**: turning objects into table rows and back.
+- **Impedance mismatch**: the ways objects and tables differ, like inheritance and object links.
+- **JPA**: the Java standard API for ORM, a specification.
+- **Hibernate**: the most popular implementation of JPA.
+- **Spring Data JPA**: generates repositories on top of JPA.
+- **SessionFactory / Session**: Hibernate's thread-safe factory, and the short-lived, single-thread unit of work it creates (EntityManager in JPA terms).
+- **JPQL**: JPA's query language about entities.
+
 ## The problem an ORM solves
 
 Java thinks in **object graphs**: references, inheritance, collections, identity by reference.

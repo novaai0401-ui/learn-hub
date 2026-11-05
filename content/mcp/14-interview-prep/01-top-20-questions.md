@@ -8,6 +8,23 @@ objectives:
   - Predict protocol behaviour from first principles
 ---
 
+## Explain it like I'm 10
+
+This lesson is practice for the questions interviewers ask most about MCP. A strong answer does three things: it names how the thing works, it names the trade-off (what you gain and what you give up), and it names which spec edition it applies to, because answers changed between editions.
+
+Think of a spelling bee where the judges ask follow-ups: "Use it in a sentence. What language does it come from?" Knowing the word is not enough; you need the why and the when.
+
+Tiny example: question "Why does each server get its own client?" A short answer: "So servers stay isolated." A senior answer: "One client per server keeps each connection's state and permissions separate, so one server cannot see another's traffic; the cost is more connections for the host to manage."
+
+There is also a "predict the wire" drill: guessing the exact messages the protocol would send.
+
+Words to know:
+- **Mechanism**: how something actually works underneath.
+- **Trade-off**: what you gain and what you pay for a choice.
+- **Follow-up**: a deeper question that tests real understanding.
+- **On the wire**: the actual messages sent between programs.
+- **Version-dependent**: an answer that differs by spec edition.
+
 Answer out loud first, then compare. A senior answer names the mechanism, the trade-off and the version.
 
 **1. What problem does MCP solve?**

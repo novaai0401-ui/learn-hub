@@ -8,6 +8,22 @@ objectives:
   - State complexity in terms of output size (n·2ⁿ, n·n!)
 ---
 
+## Explain it like I'm 10
+
+Backtracking is a way to list every possibility by making one choice, exploring everything that follows, then undoing that choice and trying the next.
+
+**Picture it:** getting dressed with 2 hats and 2 scarves. Pick hat 1, then try scarf 1, write it down, take the scarf off, try scarf 2, write it down, take it off. Then take hat 1 off and try hat 2. Choose, explore, unchoose.
+
+**Tiny example:** subsets of [1, 2]: [], [1], [2], [1, 2], which is 4, or 2 to the power 2. Orderings of [1, 2, 3]: 6, which is 3 times 2 times 1. If the list has a repeated number like [1, 1, 2], you sort it and skip a repeat at the same decision level so you do not list the same thing twice.
+
+**Words to know:**
+- **Backtracking**: trying options and undoing them to try others.
+- **Subset**: any selection of items, order ignored.
+- **Permutation**: an ordering of items.
+- **Combination**: a selection of exactly k items, order ignored.
+- **n choose k**: the number of ways to pick k from n.
+- **Output-sensitive complexity**: cost that depends on how many answers there are.
+
 ## The template
 
 Backtracking is DFS over a **decision tree**. At each node you make a choice, recurse, then undo the choice so that sibling branches start from a clean state.

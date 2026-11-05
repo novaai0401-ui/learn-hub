@@ -8,6 +8,25 @@ objectives:
   - Explain the gradient as the direction of steepest ascent
 ---
 
+## Explain it like I'm 10
+
+A **derivative** tells you how fast something changes when you nudge its input: on a hill, how steep the ground is where you stand. Machine learning uses it to know which way to adjust each number so mistakes shrink.
+
+Picture a foggy hillside. You cannot see the valley, but you can feel the slope underfoot. Step downhill, feel again, repeat. The slope in every direction at once is the **gradient**, and stepping against it is how models learn.
+
+The **chain rule** is about chains of machines. If machine A doubles a number and machine B triples it, nudging the start by 1 changes the end by 2 x 3 = 6. Slopes along a chain multiply. A neural network is a long chain, and backpropagation is the chain rule run from the end back to the start.
+
+Tiny example: for "x times x" at x = 3 the output is 9; at 3.001 it is about 9.006. The slope is 6, matching the rule "2 times x".
+
+Words to know:
+
+- **Derivative**: change in output per tiny change in input.
+- **Partial derivative**: the slope when you wiggle one input and hold the others still.
+- **Gradient**: all the partial derivatives in a list; it points uphill.
+- **Gradient descent**: repeatedly stepping opposite the gradient.
+- **Gradient check**: estimating a slope by nudging and measuring, to test a formula.
+- **Jacobian**: the table of slopes for many inputs and outputs.
+
 ## The derivative
 
 `f'(x) = lim (f(x+h) - f(x)) / h` as `h -> 0`: how much the output changes per unit change of the

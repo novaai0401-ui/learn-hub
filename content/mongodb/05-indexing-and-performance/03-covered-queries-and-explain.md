@@ -8,6 +8,23 @@ objectives:
   - Explain how the planner picks and caches a plan
 ---
 
+## Explain it like I'm 10
+
+This lesson is about seeing how a query really runs and making it as cheap as possible, sometimes so cheap that the documents are never opened.
+
+**Picture it:** you want to know every pupil's seat number. If the class list already has names and seat numbers, you read it and never open a single file. That is a covered query. The "explain" button is like the teacher writing down every step she took to find your answer.
+
+**Tiny example:** an index on name and age, and a query asking for name and age only, without the id. The answer comes straight from the index: zero documents examined.
+
+**Words to know:**
+- **Covered query**: every filtered and returned field is in the index, so no document is read.
+- **explain()**: shows the chosen plan; levels include queryPlanner, executionStats and allPlansExecution.
+- **Query planner**: the part that tries candidate indexes and picks a winner.
+- **Query shape**: a query's pattern ignoring the actual values; plans are cached per shape.
+- **hint()**: force a specific index.
+- **Hidden index**: an index kept but ignored by the planner, to test removing it.
+- **Collation**: rules for comparing text, such as case-insensitivity.
+
 ```mongo setup
 db.accounts.insertMany([
   { _id: 1, email: "ann@x.io", plan: "pro",  balance: 120 },

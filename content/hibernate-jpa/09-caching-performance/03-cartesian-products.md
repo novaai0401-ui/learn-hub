@@ -8,6 +8,22 @@ objectives:
   - Recognize the same problem in @EntityGraph and EAGER mappings
 ---
 
+## Explain it like I'm 10
+
+If you fetch two separate child lists in one query, the rows multiply. Every item from the first list is paired with every item from the second. This makes results huge and slow.
+
+Think of a party where every child must shake hands with every adult. With 3 children and 4 adults, that is 12 handshakes, even though you only wanted to know who came.
+
+Tiny example: an Author with 10 books and 5 awards. Join fetching both returns 10 times 5 = 50 rows just for one author. With 100 authors, that is 5,000 rows. The fix is to split it: one query fetches authors with books, a second fetches the same authors with awards. That gives about 10 plus 5 rows per author.
+
+**Words to know**
+- **Cartesian product**: every row of one set combined with every row of another.
+- **Collection fetch**: loading a to-many association with a join.
+- **MultipleBagFetchException**: Hibernate's error when you fetch two Lists at once.
+- **Bag**: an unordered List mapping that allows duplicates.
+- **Split query**: loading each collection in its own query.
+- **Row count**: the number of rows the database returns.
+
 ## Rows multiply
 
 An author with 3 books and 4 talks, fetched as `left join fetch a.books left join fetch a.talks` (Sets to dodge

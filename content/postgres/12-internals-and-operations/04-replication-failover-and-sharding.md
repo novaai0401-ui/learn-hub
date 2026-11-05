@@ -10,6 +10,25 @@ objectives:
   - Compare sharding options (Citus, application-level sharding, postgres_fdw)
 ---
 
+## Explain it like I'm 10
+
+Replication keeps copies of a database on other servers, for safety and to share reading work. Failover means switching to a copy when the main one dies. Sharding splits data across many servers when one is not enough.
+
+Think of a class with one teacher writing notes on the board and helpers copying them into their own notebooks. If the teacher falls ill, a helper with the latest notes takes over. Split-brain is when two people both think they are the teacher and write different things.
+
+Tiny example: the primary sends its log to a replica, which is 2 MB behind (lag). Logical replication can send only the orders table to a reporting server.
+
+**Words to know**
+- **Primary / replica**: the server taking writes, and a copy following it.
+- **Streaming (physical) replication**: copies the WAL byte for byte.
+- **Logical replication**: copies row changes for chosen tables.
+- **Sync vs async**: wait for the replica to confirm, or not.
+- **Replication slot**: makes the primary keep WAL until a replica has used it.
+- **Lag**: how far behind a replica is.
+- **Patroni**: a tool that manages automatic failover.
+- **CDC**: change data capture, streaming changes to other systems, for example with Debezium.
+- **Sharding / Citus / FDW**: splitting data across servers, or querying remote tables.
+
 ## Physical (streaming) replication
 
 ```sql setup

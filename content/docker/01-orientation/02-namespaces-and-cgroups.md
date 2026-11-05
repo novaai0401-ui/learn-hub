@@ -8,6 +8,23 @@ objectives:
   - Predict what a containerised process sees for PIDs and hostnames
 ---
 
+## Explain it like I'm 10
+
+Two Linux features make a normal program into a container. Namespaces control what it can see. Control groups, called cgroups, control how much it can use.
+
+Think of a child in a play tent in the living room. The tent walls stop them seeing the rest of the room (namespaces): inside, they think the tent is the whole house. A parent rule says "only 3 biscuits and 20 minutes of tablet" (cgroups): they can do what they like inside, but only within those limits.
+
+Tiny example: inside a container, the app sees itself as process 1 and only its own files, even though the host is running hundreds of processes. With a CPU limit of half a core, the app gets 50 ms of CPU time in every 100 ms window. If it wants more, it is paused until the next window: that is throttling.
+
+**Words to know**
+- **Namespace**: a kernel feature giving a process its own view of something, like process ids, network or files.
+- **PID namespace**: the process sees its own numbering, starting at 1.
+- **Mount / network namespace**: its own file tree, and its own network interfaces.
+- **cgroup**: a kernel feature limiting and measuring resources.
+- **cgroups v2**: the newer, unified version of cgroups.
+- **CFS quota**: CPU time allowed per period.
+- **Throttling**: pausing a process that used up its CPU quota.
+
 ## Namespaces: what the process can see
 
 | Namespace | Isolates | Effect in a container |

@@ -6,6 +6,22 @@ objectives:
   - Defend each answer through three levels of follow-up
 ---
 
+## Explain it like I'm 10
+
+This lesson is a pretend interview with a strict interviewer who keeps asking harder follow-ups. You practise defending your choices with reasons and evidence, not just definitions.
+
+It is like a spelling bee where each right answer earns a harder word. You learn to stay calm, back up your answer, and say how you would find out when you do not know.
+
+Tiny example: "How would you improve sign-up?" "Find where people drop off." "How?" "Analytics on each step, then usability tests." "Only 5 users?" "Five is enough to find big problems, not to measure rates; I would confirm with an A/B test." "And if the test is underpowered?" "Run longer or test a bigger change."
+
+Words to know:
+- Mock round: a practice interview.
+- Follow-up: a harder question building on your answer.
+- Drop-off: where users stop part way through a flow.
+- Analytics: data on how people use a product.
+- Usability test: watching people try tasks.
+- Underpowered: too few users to detect a real effect.
+
 Cover the answers, speak aloud, then compare.
 
 **Round 1: "Our checkout converts badly."**

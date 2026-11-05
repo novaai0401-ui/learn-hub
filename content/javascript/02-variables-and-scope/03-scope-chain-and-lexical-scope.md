@@ -8,6 +8,21 @@ objectives:
   - Predict output with shadowing and nested functions
 ---
 
+## Explain it like I'm 10
+
+When your code uses a name, JavaScript looks for it in the current area first, then in the area that surrounds it, and keeps going outward until it finds it or reaches the outside world. Which areas surround which is decided by where you wrote the code, not by who calls it.
+
+Think of Russian nesting dolls. If the smallest doll needs a crayon, it looks in its own pocket, then asks the doll around it, then the next one out. It never asks a doll sitting next door.
+
+Example: the outer function has colour "blue"; the inner function has colour "red". Inside the inner one, colour is red (the closer one hides the outer). If the inner one had no colour, it would find blue.
+
+**Words to know**
+- **Lexical scope**: scopes are decided by where code is written on the page.
+- **Scope chain**: the outward list of areas searched for a name.
+- **Environment record**: the engine's little table of names and values for one area.
+- **Shadowing**: an inner name with the same spelling hiding an outer one.
+- **Closure**: a function that keeps its surrounding area alive and usable after the outer function finishes.
+
 ## Environments, not "stack frames"
 
 Every function call and every block creates an **environment record**: a map from names to values plus a pointer to the **outer** environment (the one where the function was *written*, not where it was called). Identifier lookup walks that chain outward until the global environment; if nothing matches you get `ReferenceError: x is not defined`.

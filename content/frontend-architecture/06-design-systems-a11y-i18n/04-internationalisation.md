@@ -9,6 +9,24 @@ objectives:
   - Set up a translation workflow (extraction, keys, pseudo-localisation, CI checks)
 ---
 
+## Explain it like I'm 10
+
+Internationalisation means building a site so it can be shown in many languages and regions: translated text, local number and date formats, the right plural forms, and right-to-left layouts.
+
+**Picture it:** a cookbook printed for many countries. You cannot just swap words. "1 apple, 2 apples" works in English, but some languages have different word forms for 2, 5 or 21. Dates are 05/11 in one country and 11/05 in another. Arabic and Hebrew readers start from the right, so the page layout flips.
+
+**Tiny example:** a message "{count, plural, one {# item} other {# items}}" gives "1 item" and "3 items". `Intl.NumberFormat("de-DE")` prints 1234.5 as "1.234,5". A user wanting "fr-CA" falls back to "fr" if Canadian French is missing. Only the chosen language's messages are downloaded.
+
+**Words to know:**
+- **i18n**: internationalisation, 18 letters between i and n.
+- **Locale**: a language and region, such as en-GB.
+- **ICU MessageFormat**: a syntax for messages with plurals and variables.
+- **Plural rules**: each language's categories, like one, few, many, other.
+- **Intl APIs**: JavaScript's built-in formatters.
+- **RTL**: right-to-left scripts.
+- **Logical CSS properties**: `margin-inline-start` instead of `margin-left`.
+- **Pseudo-localisation**: fake translations to test layouts.
+
 ## Messages, not strings
 
 Never build sentences with concatenation: word order, plurals and gender differ by language. Use **ICU MessageFormat** (FormatJS/react-intl, i18next with ICU plugin, Lingui, next-intl):

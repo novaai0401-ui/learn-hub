@@ -8,6 +8,22 @@ objectives:
   - Estimate failover time
 ---
 
+## Explain it like I'm 10
+
+Active-active means running your service in two or more regions at the same time, all serving real users. If one region fails, the others keep going. The hard parts are having enough spare capacity and deciding what happens when two regions change the same data.
+
+Think of two ice-cream vans in different parks, both open. If one breaks down, its customers walk to the other, so that van must have enough ice cream for double the crowd. If both vans share one stock list and both sell the last chocolate cone at the same moment, someone must decide who really got it.
+
+Tiny example: three regions each normally run at 60 percent capacity. If one fails, its load spreads to the other two, which would go to 90 percent, still under 100. Each customer's account is "owned" by one region, so writes to that account go there, avoiding conflicts.
+
+Words to know:
+- **Region**: a geographic location with its own data centres.
+- **Active-active**: all regions serve traffic at once.
+- **N+1 capacity**: enough spare to lose one region.
+- **Data ownership**: one region is in charge of writes for a given record.
+- **Conflict resolution**: deciding which change wins when two collide.
+- **Global routing**: sending users to a healthy, nearby region.
+
 Active-active means two or more regions serve live traffic. It is mostly a **data** problem.
 
 **Capacity**: with `R` regions and total load `L`, losing one means each survivor needs `L / (R - 1)`. Two regions must each run at under 50%; three at under 67%. Cold failover into under-provisioned regions is how one regional failure becomes global.

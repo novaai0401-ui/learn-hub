@@ -8,6 +8,23 @@ objectives:
   - Decide when 2PC is acceptable versus sagas
 ---
 
+## Explain it like I'm 10
+
+Sometimes one action must change data in two different services, and it must happen in both or neither. Two-phase commit (2PC) is a protocol that gets everyone to agree before anything is made final.
+
+Think of a wedding. The officiant (coordinator) first asks each person "do you?" (phase one: prepare and vote). Only if both say yes does the officiant announce "you are married" (phase two: commit). Once you have said "I do", you cannot walk off on your own; you must wait for the announcement. If the officiant faints at that moment, everyone is stuck waiting.
+
+Tiny example: move 10 coins from account A in service 1 to account B in service 2. Both services prepare and vote yes, the coordinator writes "commit", then tells both to apply it.
+
+Words to know:
+- **Distributed transaction**: one all-or-nothing change spanning several databases.
+- **Coordinator**: the node that runs the vote and announces the decision.
+- **Participant**: a database or service taking part in the transaction.
+- **Prepare (vote)**: a participant promising it can commit if told to.
+- **In doubt**: having voted yes but not yet heard the decision.
+- **Blocking**: participants holding locks and waiting because the coordinator is gone.
+- **XA**: a standard interface for 2PC across databases.
+
 ## The problem
 
 "Debit account in service A and credit in service B atomically." Each service has its own database, so no single local transaction covers both. Options: 2PC (atomic, blocking), sagas (non-atomic, compensating), or redesign so the invariant lives in one service.

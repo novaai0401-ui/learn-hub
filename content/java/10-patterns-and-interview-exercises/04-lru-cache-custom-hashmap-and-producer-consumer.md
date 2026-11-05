@@ -8,6 +8,25 @@ objectives:
   - Implement a bounded blocking buffer with wait/notifyAll
 ---
 
+## Explain it like I'm 10
+
+Some interviews ask you to build famous tools yourself instead of using Java's. This lesson builds three: an LRU cache, a simple hash map, and a bounded buffer shared by two threads.
+
+The LRU cache is a shelf for 2 favourite books plus an index box to find any book instantly. Books are lined up from most to least recently read; reading one moves it to the front, and when a third arrives, the one at the back leaves. Each book knows its neighbours on both sides, so moving one is quick.
+
+The hash map is a row of drawers. A key's number picks a drawer holding a little chain of cards. When the drawers are three-quarters full, build twice as many and re-file every card.
+
+The bounded buffer is a mailbox for 2 letters. The postman waits if it is full; the reader waits if it is empty. Whoever changes it rings a bell, and anyone woken checks the mailbox again, because the bell does not promise it is their turn.
+
+Example: put 1 and 2, read 1, add 3: book 2 leaves.
+
+Words to know:
+- **LRU cache**: drops the least recently used item when full.
+- **Doubly linked list**: nodes pointing to next and previous.
+- **Sentinel node**: a dummy end node that removes special cases.
+- **Chaining**: colliding keys kept in a small list per bucket.
+- **wait / notifyAll**: pause until signalled / wake every waiter.
+
 ## LRU cache from scratch
 
 Interviewers usually forbid `LinkedHashMap`. The design: a `HashMap<K, Node>` for O(1) lookup

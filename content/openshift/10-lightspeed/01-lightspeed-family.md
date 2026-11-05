@@ -8,6 +8,22 @@ objectives:
   - Explain the shared design (RAG over Red Hat docs plus an LLM) and its implications
 ---
 
+## Explain it like I'm 10
+
+"Lightspeed" is the name Red Hat uses for its AI assistant products. There are several: one for OpenShift, one for writing Ansible automation, and one for Red Hat Enterprise Linux. This lesson explains what each is and what they share.
+
+Think of a family of helpful librarians in different libraries. One knows all about OpenShift, one helps you write Ansible playbooks, one knows RHEL. They all work the same way: when you ask a question, they first fetch relevant pages from trusted official books, then answer using those pages.
+
+Tiny example: you ask OpenShift Lightspeed "why is my pod pending?" It searches Red Hat's documentation for scheduling problems, adds the best passages to your question, and the language model writes an answer pointing to likely causes like insufficient CPU.
+
+Words to know:
+- **OpenShift Lightspeed**: an AI assistant inside the OpenShift console.
+- **Ansible Lightspeed**: an AI assistant for writing Ansible content, using IBM watsonx Code Assistant.
+- **RHEL Lightspeed**: AI help for Red Hat Enterprise Linux tasks.
+- **LLM**: a large language model that generates text.
+- **Retrieval (RAG)**: fetching relevant documents and giving them to the model.
+- **Insights**: Red Hat's older analytics service, partly renamed under Lightspeed.
+
 > **Assumption.** This module interprets "Lightspeed" as Red Hat's generative-AI assistant brand. Product names and
 > status change quickly: the facts below were checked in October 2026 against Red Hat sources. Re-check the release
 > notes before quoting a version in an interview.

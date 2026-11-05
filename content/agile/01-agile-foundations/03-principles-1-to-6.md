@@ -7,6 +7,21 @@ objectives:
   - Attach a concrete example to each
 ---
 
+## Explain it like I'm 10
+
+Behind the four values sit twelve principles that explain how to act on them. The first six are about delivering early and often, welcoming changing needs, frequent releases, business and developers working together daily, motivated people, and talking face to face.
+
+Think of a lemonade stand. You sell a cup today, notice people want it colder, add ice tomorrow, and you and your helper chat all day instead of sending notes.
+
+Tiny example: a big batch of 10 features shipped once means the first feature waits for the other 9. Shipping each when ready cuts the average wait a lot.
+
+Words to know:
+- **Principle**: a guiding rule behind a value.
+- **Batch size**: how much work goes out together; smaller batches mean faster feedback.
+- **Frequent delivery**: releasing working software every few weeks or more often.
+- **Face-to-face conversation**: the richest way to share understanding, video counting today.
+- **Motivated individuals**: people given trust and support to do the job.
+
 ## The twelve principles, in my words
 
 The Manifesto has twelve supporting principles. These are paraphrases; learn the ideas, not the wording.

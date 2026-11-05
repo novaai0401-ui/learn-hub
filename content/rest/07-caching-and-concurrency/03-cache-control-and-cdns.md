@@ -8,6 +8,24 @@ objectives:
   - Operate a CDN in front of an API (keys, Vary, purge, surrogate headers)
 ---
 
+## Explain it like I'm 10
+
+Caching means keeping a copy of a response so the next request can be answered without asking the origin server again. The Cache-Control header tells browsers and CDNs how long a copy stays fresh and who may keep it.
+
+Think of a fridge note on a carton of milk: "good until Friday". Before Friday you drink it without checking. After Friday you must check it is still fine before using it. Some cartons say "only for this family" (private), some say "do not store at all" (no-store).
+
+Tiny example: Cache-Control: public, max-age=60 lets any cache reuse the answer for 60 seconds. private, no-cache means only the browser may store it and must check with the server before each use. A CDN close to users can serve the copy quickly, and can be told to throw copies away (purge) when data changes.
+
+Words to know:
+- **Cache**: a stored copy of a response.
+- **Fresh / stale**: still usable without asking, versus needing a check.
+- **max-age / s-maxage**: freshness time for any cache, and for shared caches.
+- **no-store / no-cache**: never store, versus store but always check first.
+- **private / public**: only the user's browser, versus any cache.
+- **CDN**: a network of caching servers near users.
+- **Purge**: removing cached copies on demand.
+- **stale-while-revalidate**: serve the old copy while fetching a new one.
+
 ## The model (RFC 9111)
 
 A cache stores a response and serves it while **fresh**: `age < freshness_lifetime`. When stale it must

@@ -8,6 +8,23 @@ objectives:
   - Iterate safely while removing or adding items
 ---
 
+## Explain it like I'm 10
+
+Many confusing bugs share one cause: a single changeable object reachable from several places. Change it through one name and every other place sees the change, often unexpectedly. This lesson collects that bug's disguises.
+
+Think of a class sharing one whiteboard instead of each child having a notebook: one child writes, and everyone's "notes" change. A default list in a function, a row copied three times, and a list stored on a class rather than on each object are all secretly one shared whiteboard.
+
+Tiny example: a 3 by 3 grid made by repeating one row, then writing 1 in the first square, puts 1 at the start of every row. Two Teams sharing a class-level members list: add ann to one and the other has her too. Removing every 2 from 1, 2, 2, 3, 2, 4 while looping over it skips some. And += on a list inside a tuple raises an error yet still extends the list.
+
+Words to know:
+- **Mutable**: can be changed in place.
+- **Shared reference**: several places pointing at one object.
+- **Mutable default**: a default like [] made once and reused.
+- **Sentinel**: a unique "nothing was given" value.
+- **Class attribute**: stored on the class, shared by all instances.
+- **Mutating while iterating**: changing a collection mid-loop.
+- **Slice assignment (lst[:] = ...)**: replaces contents, keeps the same list.
+
 Module 3 introduced mutable default arguments. Interviewers love variants of the same root
 cause: **one mutable object reachable from several places**. This lesson is a gauntlet of them.
 

@@ -9,6 +9,23 @@ objectives:
   - Push back with evidence, an alternative and guardrails
 ---
 
+## Explain it like I'm 10
+
+Dark patterns are design tricks that push people into things they did not mean to do, like hidden charges or a cancel button that is hard to find. They harm users and are increasingly against the law. A design lead should spot them and refuse to build them.
+
+It is like a shop where the exit is hidden behind the sweets, the price tag leaves out a fee, and leaving the loyalty club needs a letter by post. You might buy more, but you will not trust that shop.
+
+Tiny example: a checkout adds a "protection plan" with a box already ticked. That is a sneak-into-basket pattern. India's consumer authority has guidelines listing thirteen such patterns, and the EU and US have rules too. A lead suggests an honest alternative: an unticked box with a clear price.
+
+Words to know:
+- Dark pattern: a design trick that misleads users.
+- Confirmshaming: guilt-tripping text, like "No, I hate saving money".
+- Drip pricing: revealing extra fees late.
+- Roach motel: easy to get into, hard to get out of, like a subscription.
+- False urgency: fake time pressure, like a fake countdown.
+- CCPA guidelines: rules from India's Central Consumer Protection Authority.
+- Ethics: deciding what is right and fair.
+
 > This lesson teaches a lead to spot legal risk, and is not legal advice. Status checked in October 2026; these rules move, so confirm before quoting.
 
 ## Taxonomy

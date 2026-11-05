@@ -8,6 +8,22 @@ objectives:
   - Navigate the track and know how the JavaScript simulations relate to real systems
 ---
 
+## Explain it like I'm 10
+
+System design is planning how lots of computers work together so an app does its job well, even when millions of people use it and some machines break. Every choice helps one thing and costs another, so the real skill is explaining why you picked what you picked.
+
+Picture planning a school lunch hall. Adding a second serving line means shorter queues (good), but now two lines must agree on how many pizzas are left (harder). There is no perfect plan, only a plan that fits what the school cares about most.
+
+Tiny example: a request passes through 3 helpers, and each works 9 days out of 10. All three must work, so the chain works only about 7 days out of 10 (0.9 x 0.9 x 0.9). Every extra link in a chain makes the whole thing a little less reliable.
+
+Words to know:
+- **Functional requirement**: what the app does, like "users can post a photo".
+- **Non-functional requirement**: how well it does it, like "fast" or "almost never down".
+- **Availability**: the share of time the system is up and answering.
+- **Latency**: how long one request takes.
+- **Trade-off**: gaining one quality by giving up some of another.
+- **Distributed system**: many computers cooperating over a network.
+
 ## What it is
 
 **System design** is choosing components, data flows and failure behaviour so that a system meets its **functional requirements** (what it does) under its **non-functional requirements** (how well: latency, throughput, availability, durability, consistency, cost, security, operability).

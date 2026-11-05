@@ -8,6 +8,22 @@ objectives:
   - Describe Git's snapshot model versus delta-based storage
 ---
 
+## Explain it like I'm 10
+
+Version control is a tool that remembers every saved version of a project, who changed what, and why. Without it, people email files around and end up with names like "final-v3-really-final", and nobody knows which copy is right.
+
+Picture a class writing one storybook together. Instead of passing one notebook around, every student gets a full copy of the whole book plus its full history, and a librarian helps everyone combine their pages later. That is a distributed system like Git. The older way was one notebook kept at the teacher's desk that everyone had to visit: a centralized system.
+
+Tiny example: Mia writes chapter 1 on Monday and Leo fixes a typo on Tuesday. Git keeps both moments as photos of the whole book, so you can go back to Monday's book at any time.
+
+Words to know:
+- **Repository**: the folder plus its entire saved history.
+- **Commit**: one saved photo of the whole project at a moment.
+- **Centralized**: one main server holds the history; you must reach it to save.
+- **Distributed**: every person has a complete copy of the history.
+- **Snapshot**: a full picture of all files, rather than a list of edits.
+- **Delta**: just the difference between two versions.
+
 ## The problem
 
 Without version control a team shares files by copying them: `report-final-v3-REALLY-final.docx`. You lose

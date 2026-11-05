@@ -8,6 +8,22 @@ objectives:
   - Carry the version through a REST round trip
 ---
 
+## Explain it like I'm 10
+
+Optimistic locking lets everyone work without waiting, but checks at save time whether someone else changed the row first. A version number on each row makes this work.
+
+Think of a shared class diary with a page number written in the corner. You copy page 3, make your edit, and before putting it back, check the corner still says 3. If someone already put back page 4, your copy is out of date, and you must start again.
+
+Tiny example: a Book has version 1. Ana and Bo both load it. Ana saves: update ... where id = 7 and version = 1, which sets version 2. Bo saves with version = 1, which updates 0 rows, so Hibernate throws an OptimisticLockException. Bo's app reloads and shows him the new data.
+
+**Words to know**
+- **Optimistic locking**: detect conflicts at write time rather than block.
+- **@Version**: a field Hibernate increases on every update.
+- **Version check**: the where version = ? part of the UPDATE.
+- **OptimisticLockException**: thrown when the version no longer matches.
+- **Across requests**: sending the version to the browser and back so the check spans web requests.
+- **Retry**: trying again after reloading fresh data.
+
 ## The mapping
 
 ```java

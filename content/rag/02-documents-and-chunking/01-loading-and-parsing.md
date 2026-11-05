@@ -8,6 +8,26 @@ objectives:
   - Choose a PDF parser and know the failure modes of each
 ---
 
+## Explain it like I'm 10
+
+Before a RAG system can search documents, it has to read them: PDFs, web pages, spreadsheets and office files. Turning those into clean text is called parsing. If parsing goes wrong, everything later goes wrong too, and nobody notices unless they actually read the extracted text.
+
+Imagine typing up a photocopied newspaper page. If you read straight across both columns, sentences get mixed. If you copy the page number and header on every page, junk lands mid-sentence. If you copy a price table as just "Pro 25 Free 0", nobody knows what the 25 means.
+
+Tiny example: a table row under the headers Plan, Price and Projects becomes "Plan: Pro; Price: 25; Projects: unlimited". Now that one line still makes sense on its own.
+
+We also keep labels with each piece of text, like a sticker saying where it came from: "Billing > Invoices, page 3".
+
+Words to know:
+- **Parsing**: turning a file into clean, structured text.
+- **OCR (optical character recognition)**: reading the letters out of a picture of a page.
+- **Metadata**: extra facts stored with the text, like source, page, date and who may see it.
+- **Boilerplate**: repeated junk such as menus, cookie banners and footers.
+- **Heading path**: the chain of headings above a piece of text, like a folder path.
+- **Row serialisation**: writing each table row as its own line that names every column.
+- **Layout-aware parser**: a parser that understands columns, tables and reading order.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

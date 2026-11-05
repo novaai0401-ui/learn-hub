@@ -8,6 +8,24 @@ objectives:
   - Write anonymous and local classes and understand "effectively final" capture
 ---
 
+## Explain it like I'm 10
+
+Java lets you put a class inside another class, or even inside a method. There are four kinds, and the big difference is whether the inner one secretly holds on to an outer object.
+
+Think of a backpack with pockets. A static nested class is just a label: it says "this belongs with backpacks" but is not attached to any one. An inner class is a pocket stitched onto one particular backpack: it always knows which backpack it is on, and it keeps that backpack from being thrown away. Lend the pocket out for a long time and the whole backpack must stay too: a memory leak.
+
+An anonymous class is a one-time helper you invent on the spot without a name. A local class is a helper with a name that only exists inside one method.
+
+Example: a helper made inside a method can use a number like 10 from that method only if the number is never changed afterwards. The helper keeps its own copy.
+
+Words to know:
+- **Static nested class**: a class inside another that holds no link to an outer object.
+- **Inner class**: a class tied to one outer object, which it can read.
+- **Anonymous class**: a nameless class written and used in one go.
+- **Local class**: a named class declared inside a method.
+- **Effectively final**: a variable never reassigned after it is set.
+- **Memory leak**: objects kept alive by mistake, so their memory is never freed.
+
 ## Static nested classes: just a namespaced class
 
 A `static` nested class has **no reference to an enclosing instance**. It is simply a class whose

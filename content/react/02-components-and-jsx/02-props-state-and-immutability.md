@@ -8,6 +8,22 @@ objectives:
   - Update nested objects and arrays immutably
 ---
 
+## Explain it like I'm 10
+
+Props are values a parent passes down to a child component, and the child must not change them. State is data a component owns and can update. Each render sees state as a fixed snapshot, and you update it by giving React a new value, not by editing the old one.
+
+Think of a teacher handing worksheets to pupils (props). Pupils should not rewrite the worksheet. The pupil's own notebook is state, but to change it you start a fresh page, so React can tell something changed.
+
+Example: count is 0. Calling setCount(count + 1) three times in one click still gives 1, because each call saw the snapshot 0. setCount(c => c + 1) three times gives 3.
+
+**Words to know**
+- **Props**: read-only inputs passed from parent to child.
+- **State**: data a component owns that can change between renders.
+- **One-way data flow**: data moves down via props; changes go up via callbacks.
+- **Snapshot**: the fixed state values seen during one render.
+- **Functional update**: passing a function to the setter that receives the latest value.
+- **Immutability**: making new objects instead of changing existing ones.
+
 ## One-way data flow
 
 Props flow **down**; events flow **up** via callbacks. A child never modifies its props.

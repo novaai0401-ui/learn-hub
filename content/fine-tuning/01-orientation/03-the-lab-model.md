@@ -8,6 +8,24 @@ objectives:
   - Know where the simulation simplifies a real transformer
 ---
 
+## Explain it like I'm 10
+
+It is hard to watch a giant model learn, because it needs expensive computers. So this track uses a pocket-sized model with about 1,600 numbers inside that trains in under a second on a normal laptop. Everything we try on it uses the same maths as the big ones.
+
+Think of a toy train set. It is not a real railway, but the tracks, switches and signals behave the same way, so you can safely see what happens when you change something.
+
+The toy model reads three letters and guesses the next one. We first teach it sentences about cats and dogs ("the cat sat on the mat"). Then we show it sentences about foxes and hens it has never seen, and measure how badly it guesses. That gap is what fine-tuning must close.
+
+Where the picture stops working: the toy has no attention, so it cannot look far back in a sentence like a real transformer can.
+
+Words to know:
+- **Character-level model**: a model that predicts one letter at a time instead of whole words.
+- **Gradient**: the direction each number should move to make the loss smaller.
+- **Backprop**: the method for calculating those gradients, written by hand here.
+- **Adam**: a popular rule for how big a step each number takes.
+- **Cross-entropy**: the standard loss for guessing; confident wrong guesses cost the most.
+- **Perplexity**: roughly "how many choices the model feels stuck between"; 1 means certain.
+
 ## Why a tiny model
 
 Fine-tuning claims like "it forgets the old task" or "LoRA rank 1 is not enough" are only convincing when you

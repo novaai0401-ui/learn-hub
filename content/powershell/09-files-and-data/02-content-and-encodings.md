@@ -8,6 +8,24 @@ objectives:
   - Control encodings and BOMs across 5.1 and 7
 ---
 
+## Explain it like I'm 10
+
+These commands read and write text files. The tricky part is encoding, the rule that turns letters into bytes, which differs between Windows PowerShell 5.1 and PowerShell 7. Line endings also differ between Windows and other systems.
+
+Think of writing a letter in a secret code. If you write in one code and your friend reads with another, the letters come out as gibberish. Encoding is choosing the code, and the two PowerShell versions picked different default codes.
+
+Tiny example: Get-Content log.txt reads lines one by one. Get-Content log.txt -Raw reads the whole file as one string. Set-Content out.txt 'hi' -Encoding utf8 writes with a clear encoding. In 5.1, "utf8" adds a hidden marker at the start; in 7 it does not.
+
+For big files, reading in batches with -ReadCount is much faster than one line at a time.
+
+Words to know:
+- **Get-Content / Set-Content / Add-Content**: read, replace or append file text.
+- **Out-File / >**: write output to a file.
+- **-Raw**: read the whole file as one string.
+- **Encoding**: the rule mapping characters to bytes, like UTF-8.
+- **BOM**: a byte order mark, a hidden marker at a file's start.
+- **Line ending**: CRLF on Windows, LF on Linux and Mac.
+
 ## Reading
 
 ```powershell run

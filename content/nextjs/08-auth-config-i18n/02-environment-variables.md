@@ -8,6 +8,23 @@ objectives:
   - Design runtime configuration for one image promoted across environments
 ---
 
+## Explain it like I'm 10
+
+Environment variables are settings given to the app from outside its code, like a database address or an API key. Server-only variables stay on the server. Variables starting with NEXT_PUBLIC_ are copied into the browser code when the app is built, which means changing them later requires a new build. That is a problem when one build is deployed to many environments.
+
+Think of printing a school leaflet. Anything printed on it (NEXT_PUBLIC_) is fixed once printed. If the phone number changes, you have to reprint. Server variables are like notes the office reads each morning, so they can change any day.
+
+Example: NEXT_PUBLIC_API_URL is "staging.example.com" at build. Deploying that same build to production still points at staging.
+
+Where the picture stops working: a page that is prerendered at build also bakes in the server values it read then, until it is re-rendered.
+
+**Words to know**
+- **Environment variable**: a named setting provided by the environment.
+- **NEXT_PUBLIC_**: a prefix that inlines a variable into client code at build time.
+- **Load order**: which .env file wins when several define the same name.
+- **Build once, deploy many**: shipping one build to staging and production.
+- **Runtime config**: values read when the server runs, not at build.
+
 ## Server vs browser
 
 - Variables **without** the prefix are available only on the server (`process.env.DB_URL`), read at runtime for dynamic code (and at build time for prerendered pages).

@@ -8,6 +8,22 @@ objectives:
   - Explain the four steps of new and how instanceof works
 ---
 
+## Explain it like I'm 10
+
+Every object can have a hidden link to another object, its prototype. If you ask an object for something it does not have, JavaScript follows that link and asks the prototype, then the prototype's prototype, and so on. This is how objects share methods without each carrying its own copy.
+
+Think of asking at home for a recipe. If you do not know it, you ask your parent; if they do not know, they ask grandma. Everyone can use grandma's recipe without copying it into their own book.
+
+Example: a dog object has name "Rex" but no speak method. Its prototype, Animal, has speak. So rex.speak() works. If you give rex its own speak, that one is used first and hides grandma's.
+
+**Words to know**
+- **Prototype ([[Prototype]])**: the hidden link from an object to the object it inherits from.
+- **.prototype**: a property on functions; objects made with new link to it.
+- **Prototype chain**: the line of linked objects searched for a property.
+- **Shadowing**: an object's own property hiding one with the same name further up.
+- **new**: makes an object, links it to a prototype, runs the constructor, and returns it.
+- **instanceof**: checks whether a prototype appears in an object's chain.
+
 ## Two different "prototypes"
 
 1. **`[[Prototype]]`** — the hidden link every object has to another object (or `null`). Read it with `Object.getPrototypeOf(obj)` (legacy: `obj.__proto__`).

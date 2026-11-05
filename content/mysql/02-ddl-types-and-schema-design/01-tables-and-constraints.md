@@ -8,6 +8,22 @@ objectives:
   - Describe foreign key actions (CASCADE, SET NULL, RESTRICT)
 ---
 
+## Explain it like I'm 10
+
+Creating a table means naming its columns, choosing what kind of data each holds, and adding rules called constraints. Rules include: each row has a unique ID, some columns cannot be empty, some values must be unique, values must pass a check, a default is used if none is given, and a value must match a row in another table.
+
+Think of a school form with rules printed on it: "pupil number (unique)", "name (required)", "age (must be 4 to 18)", "class (must be an existing class)".
+
+Example: inserting a pupil with class_id 99 fails if no class 99 exists, because of the foreign key. Deleting a class can be set to also delete its pupils, or to be refused.
+
+**Words to know**
+- **CREATE TABLE**: the statement that defines a table.
+- **Primary key**: the column or columns that uniquely identify each row.
+- **AUTO_INCREMENT**: automatically assigns the next number as an id.
+- **NOT NULL / UNIQUE / CHECK / DEFAULT**: must have a value / no duplicates / must pass a condition / fallback value.
+- **Foreign key**: a column that must match a key in another table.
+- **ON DELETE CASCADE / RESTRICT**: delete children too / refuse the delete.
+
 ## Anatomy of a table definition
 
 ```sql setup

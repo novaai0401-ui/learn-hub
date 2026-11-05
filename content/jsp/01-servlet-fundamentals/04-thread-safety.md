@@ -8,6 +8,23 @@ objectives:
   - Fix a racy counter with AtomicInteger and know why synchronized service() is wrong
 ---
 
+## Explain it like I'm 10
+
+A servlet is made only once, but lots of visitors use it at the same moment. If the servlet keeps a value in a shared spot, two visitors can overwrite each other's value and get mixed-up answers. This lesson is about spotting that danger and keeping each visitor's data separate.
+
+Imagine one whiteboard in a classroom and two kids answering questions on it at the same time. Ana writes her name, Ben rubs it out and writes his, and when the teacher reads the board for Ana's answer, it says "Ben". Each kid should use their own notebook instead.
+
+Tiny example: a counter starts at 0. Two visitors each read 0, each add 1, each write 1. Two visits happened, but the counter says 1, not 2.
+
+Words to know:
+- **Thread safety**: code that still gives correct results when many threads run it at once.
+- **Instance field**: a variable stored on the single servlet object, so it is shared by every request.
+- **Local variable**: a variable inside a method; each request gets its own copy, so it is safe.
+- **Race condition**: a bug where the result depends on which thread happens to go first.
+- **synchronized**: a Java keyword that lets only one thread at a time into a piece of code, which is safe but can make everyone wait.
+- **Atomic**: an operation that happens all at once, so no other thread can sneak in halfway.
+
+
 ## The problem in one picture
 
 ```

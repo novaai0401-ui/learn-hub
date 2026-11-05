@@ -8,6 +8,23 @@ objectives:
   - Implement a release gate with per-slice thresholds
 ---
 
+## Explain it like I'm 10
+
+Before a new model version goes live, it must pass a set of checks proving it is better at its job and not worse at anything important. That set is the regression suite. The release gate is the rule that says "ship" or "block", and statistics help tell a real improvement from luck.
+
+Think of a car inspection. The new model of car must be faster (the target), but it also must still have working brakes, lights and seatbelts. A faster car with broken brakes fails, no matter how fast. And one lucky lap time does not prove the car is faster; you need many laps.
+
+Tiny example: on 300 questions, the new model scores 1.6 points higher. We reshuffle the questions thousands of times and see the improvement sometimes drops to zero, so it might just be luck. Meanwhile, if safety drops 4 points against a 1-point allowance, the release is blocked.
+
+Words to know:
+- **Regression**: something that used to work getting worse.
+- **Regression suite**: a fixed set of tests across task, format, general skills and safety.
+- **Slice**: a subset of tests, for example one language or customer type.
+- **Paired comparison**: comparing two models on exactly the same examples.
+- **Bootstrap**: resampling the test set many times to see how much a score could vary by chance.
+- **Confidence interval**: the range a true difference likely falls within.
+- **Release gate**: automatic rules that decide whether a model may ship.
+
 ## What goes in the suite
 
 | Slice | Why | Example |

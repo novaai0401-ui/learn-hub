@@ -8,6 +8,21 @@ objectives:
   - Know which API invalidates which layer
 ---
 
+## Explain it like I'm 10
+
+Next.js can remember results in four places so it does not redo work. During one request, identical fetches are shared. A data cache keeps fetch results between requests. A full route cache keeps prerendered pages. And the browser keeps visited pages in a router cache. Knowing which layer answered tells you why data is fresh or stale.
+
+Think of finding a recipe. First, is it already on the table (this request)? Then, in the kitchen drawer (data cache)? Is the finished dish in the fridge (route cache)? Or did you leave a copy in your bag (browser cache)?
+
+Example: two components both fetch /api/user during one render; only one real request is made. Defaults changed between versions, so the lesson lists them.
+
+**Words to know**
+- **Request memoization**: deduping identical fetches within one render.
+- **Data Cache**: stored fetch results across requests and deploys.
+- **Full Route Cache**: stored HTML and payload for static routes.
+- **Router Cache**: the browser's cache of visited route payloads.
+- **Cache hit / miss**: found in the cache / not found.
+
 This lesson describes the **previous model** (App Router without `cacheComponents`), which is what most
 codebases on 14/15 run and what this project runs on 16. The next lesson maps it to `use cache`.
 

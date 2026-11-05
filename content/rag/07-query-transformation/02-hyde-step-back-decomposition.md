@@ -8,6 +8,25 @@ objectives:
   - Decompose a multi-hop question into sequential retrievals and answer it
 ---
 
+## Explain it like I'm 10
+
+Three more ways to change a question before searching, each fixing a different kind of hard question.
+
+- **HyDE**: questions and answers look different. So an AI first writes a pretend answer and we search with that. It is like describing the picture on a puzzle box to find matching pieces: your guess about the picture can be a bit wrong and still lead you to the right pieces.
+- **Step-back**: a very specific question ("refund two weeks after billing on a monthly plan?") is first turned into a general one ("what is the refund policy?"), so we fetch the whole rule.
+- **Decomposition**: a question needing two facts is split into steps. "Who is the CEO of the company that bought Orbital?" becomes "Who bought Orbital?" (Nimbus) and then "Who is Nimbus's CEO?".
+
+Tiny example: HyDE's pretend answer says Pro costs 20 dollars, which is wrong, but it still finds the real pricing page, which says 25. The final answer comes from the real page.
+
+Where the picture stops working: never show the pretend answer to the user, and if the AI knows nothing about the topic its guess can point the search the wrong way.
+
+Words to know:
+- **HyDE (hypothetical document embeddings)**: search using a made-up answer's embedding.
+- **Step-back prompting**: asking a more general question first.
+- **Multi-hop question**: one that needs facts from several documents, in order.
+- **Decomposition**: splitting a question into smaller sub-questions.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

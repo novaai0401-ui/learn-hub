@@ -8,6 +8,24 @@ objectives:
   - Recognise the performance and security limits
 ---
 
+## Explain it like I'm 10
+
+Clients often want only some items, in a certain order, with only some fields. Query strings, the part after "?" in a URL, carry those wishes. The server must accept only the options it allows, to stay safe and fast.
+
+Think of a library search form. You can tick "author: Dahl", "sort by newest", and "show only title and year". The librarian only accepts boxes on the official form. If someone scribbles "and give me everyone's library card numbers", the librarian ignores it.
+
+Tiny example: GET /books?author=dahl&year[gte]=1980&sort=-year,title&fields=title,year. That means: books by Dahl from 1980 onwards, newest first, then by title, showing only title and year. Unknown fields or operators get a clear 400 error.
+
+Words to know:
+- **Query string**: key and value pairs after ? in a URL.
+- **Filter**: a rule keeping only matching items.
+- **Operator**: a comparison like eq, gte or in.
+- **Sort key**: a field to order by, with - for descending.
+- **Sparse fieldset**: asking for only certain fields.
+- **Expansion**: including related resources inline.
+- **Allow-list**: a list of the only options accepted.
+- **Injection**: smuggling harmful commands into a query.
+
 ## Conventions
 
 | Need | Common forms |

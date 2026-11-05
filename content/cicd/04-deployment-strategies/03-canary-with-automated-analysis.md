@@ -8,6 +8,22 @@ objectives:
   - Explain why baseline comparison and sample size matter
 ---
 
+## Explain it like I'm 10
+
+A canary release sends a small share of real users to the new version first. The pipeline compares how the new version behaves against the old one and decides automatically to continue, pause or roll back.
+
+The name comes from miners who carried a canary as an early warning. Our version: before serving a new recipe to the whole school, give it to one table and compare their reactions to tables eating the usual lunch. If that table looks unwell, stop.
+
+Tiny example: step 1 sends 10 percent of traffic to the canary for 10 minutes. The baseline has 0.2 percent errors and 120 ms latency; the canary has 0.3 percent and 125 ms, within limits, so it moves to 50 percent. If the canary had 2 percent errors, it would roll back. With very few requests, numbers are noisy, so the judge waits for enough data.
+
+Words to know:
+- **Canary**: the new version receiving a small traffic share.
+- **Baseline**: the old version used for comparison.
+- **Traffic splitting**: sending set percentages to each version.
+- **Metric threshold / score**: a limit / a combined health score.
+- **Statistical noise**: random variation, misleading with small samples.
+- **Argo Rollouts / Flagger / Harness CV**: tools that automate canary analysis.
+
 ## How a canary works
 
 1. Deploy the new version to a small subset (1 pod out of 10, or 5% of requests through a mesh/ingress).

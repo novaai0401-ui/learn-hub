@@ -8,6 +8,21 @@ objectives:
   - Avoid bluffing, which costs more than not knowing
 ---
 
+## Explain it like I'm 10
+
+Good questions early can completely change the right design. And when you do not know something, how you handle it can still show strong thinking.
+
+**Picture it:** building a dog house. "How big is the dog?" changes everything; "what colour?" changes little. Ask the first kind. If someone asks you how a particular glue works and you do not know, saying "I am not sure, but I would guess it works like this, and I would check by testing it on scrap wood" is far better than bluffing or freezing.
+
+**Tiny example:** "Design an autocomplete." Strong clarifying questions: how many users, how fast must results show, does it need typo tolerance, is it on mobile? A good "I don't know": "I have not used that API, but here is how I would reason about it, and here is how I would confirm."
+
+**Words to know:**
+- **Clarifying question**: a question that pins down requirements.
+- **Assumption**: something you decide to treat as true and say aloud.
+- **Constraint**: a limit, like time, memory or traffic.
+- **Bluffing**: pretending to know; usually spotted.
+- **Reasoning aloud**: showing how you would work out an unknown answer.
+
 ## Clarifying questions that matter
 
 A clarifying question is good if **its answer would change what you build**. Group them so you do not miss a category:

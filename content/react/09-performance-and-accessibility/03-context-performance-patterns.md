@@ -8,6 +8,21 @@ objectives:
   - Build a context-delivered store with selector subscriptions
 ---
 
+## Explain it like I'm 10
+
+Every component reading a context re-renders when the context value changes. If the value is a new object every render, or holds many unrelated things, that causes lots of wasted renders. Fixes: keep the value stable, split it into several contexts, separate state from the functions that change it, or put a store in context and let components pick just the part they need.
+
+Think of a school loudspeaker. If every announcement goes to every classroom, everyone stops for news that is not theirs. Separate channels per class mean only the right class listens.
+
+Example: a context holds { user, theme }. Changing theme re-renders components that only use user. Splitting into UserContext and ThemeContext stops that.
+
+**Words to know**
+- **Provider value**: the value passed to a context provider.
+- **Memoised value**: a value kept identical with useMemo until its parts change.
+- **Context splitting**: using several smaller contexts.
+- **State/dispatch separation**: putting changing state and stable dispatch in different contexts.
+- **Selector-based store**: components subscribe to only the slice they select.
+
 ## Fix 1: memoise the value
 
 ```tsx

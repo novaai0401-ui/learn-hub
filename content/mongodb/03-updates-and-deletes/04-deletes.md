@@ -8,6 +8,22 @@ objectives:
   - Know when drop() or a TTL index beats deleteMany
 ---
 
+## Explain it like I'm 10
+
+Deleting removes documents. It sounds simple, but there are traps, cheaper ways to wipe a lot, and a gentler option called a soft delete.
+
+**Picture it:** cleaning a classroom. Throwing out one broken pencil is a delete. Saying "throw out everything matching nothing in particular" means throwing out everything, so an empty filter is dangerous. Removing the entire cupboard is a drop. Putting a "binned" sticker on an item but leaving it on the shelf is a soft delete. A rule like "milk cartons are thrown out after 7 days" is a TTL index.
+
+**Tiny example:** 100 sessions, each with a created time. A TTL index of one hour lets a background job remove old ones, roughly once a minute, not to the exact second.
+
+**Words to know:**
+- **deleteOne / deleteMany**: remove the first match / all matches.
+- **Empty filter**: `{}`, which matches every document.
+- **drop**: delete the whole collection and its indexes at once.
+- **Soft delete**: mark as deleted with a flag instead of removing.
+- **TTL index**: an index that automatically expires documents after a time.
+- **Partial index**: an index on only the documents matching a condition, such as "not deleted".
+
 ```mongo setup
 db.sessions.insertMany([
   { _id: 1, user: "ann", active: true },

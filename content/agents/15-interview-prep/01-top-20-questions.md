@@ -8,6 +8,22 @@ objectives:
   - Know which lesson to revisit for each weak spot
 ---
 
+## Explain it like I'm 10
+
+This lesson is a practice sheet for interviews. It gathers the twenty questions about agents that come up most often, each with a strong answer, the follow-up question an interviewer is likely to ask, and a link to the lesson with more detail.
+
+It is like revising for an exam with the twenty questions that appear most often. For each one you practise a clear answer: what it is, how it works, what you give up, and a real example. Then you practise the next question the examiner might ask.
+
+Tiny example: question one, "What is an agent?" A good short answer: "A model that chooses tool calls in a loop, watching the results, until it decides the goal is met. In a workflow, code picks the path instead." A likely follow-up: "Is a RAG chatbot an agent?" Answer: "Not if it always searches once in a fixed order; yes if the model decides when and what to search."
+
+Words to know:
+- Agent: a model that picks actions in a loop until done.
+- Workflow: a fixed path of steps written in code.
+- Trade-off: what you gain and what you give up with a choice.
+- Follow-up: the harder question an interviewer asks next.
+- MCP and A2A: standards for connecting agents to tools, and agents to other agents.
+- Lethal trifecta: private data, untrusted content and a way to send data out, all together.
+
 Say each answer out loud in under two minutes. A senior answer has a **definition**, the **mechanism**,
 a **trade-off** and a **production example**.
 

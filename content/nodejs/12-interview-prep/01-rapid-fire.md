@@ -7,6 +7,23 @@ objectives:
   - Predict async ordering puzzles under interview pressure
 ---
 
+## Explain it like I'm 10
+
+A quick-fire round of forty short Node.js questions covering the whole track, with model answers, plus a drill where you predict the order in which different kinds of scheduled callbacks run.
+
+Think of a sports warm-up: lots of short, sharp drills to check every muscle before the real match.
+
+Example: "Which runs first, process.nextTick or a resolved promise's then?" In plain CommonJS code, the nextTick queue runs before the promise microtask queue, so nextTick first.
+
+Where the picture stops working: the rule is "all queued nextTicks, then all promise callbacks, repeat", not one of each in turn. A nextTick scheduled inside a .then waits until every promise callback already queued has run. And setImmediate beats setTimeout only when you start inside an I/O callback.
+
+**Words to know**
+- **Rapid-fire**: many short questions answered quickly.
+- **process.nextTick**: a Node queue processed before promise microtasks.
+- **Microtask**: promise callbacks and queueMicrotask.
+- **setTimeout vs setImmediate**: timer phase versus check phase.
+- **Ordering drill**: predicting output order of mixed async calls.
+
 Answer out loud before reading the model answer. If you hesitate, go back to the lesson in brackets.
 
 ## Runtime (modules 01-02)

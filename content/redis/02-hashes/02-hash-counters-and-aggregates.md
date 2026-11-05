@@ -8,6 +8,23 @@ objectives:
   - Compare "one hash per entity" with "one key per counter" on round trips and memory
 ---
 
+## Explain it like I'm 10
+
+Each field in a hash can act as its own counter. HINCRBY adds to one field safely. That makes a hash a neat bag of related counters, like stats for one user or items in a shopping cart.
+
+Think of a scoreboard for a single football team: goals, corners, fouls. One board, many numbers, each updated with its own click.
+
+Tiny example: cart:7 holds apple 2 and pear 1. HINCRBY cart:7 apple 3 makes apple 5. HINCRBY cart:7 pear -1 makes pear 0, and you then HDEL it. For daily metrics, a key per day like stats:2026-11-05 holds fields for views and signups, and the whole key can expire later.
+
+**Words to know**
+- **HINCRBY**: atomically add a whole number to a hash field.
+- **HINCRBYFLOAT**: the same for decimals.
+- **Atomic**: done all at once with no interference.
+- **Aggregate**: a summary number, like a total for the day.
+- **Time bucket**: a key or field for one period, like an hour or a day.
+- **Grouping counters**: putting related counters in one hash saves memory and lets you read them together.
+- Where the picture stops working: a TTL applies to the whole hash, not to single fields, in most Redis versions.
+
 ## Atomic field increments
 
 `HINCRBY key field delta` creates the hash and the field as needed. Like `INCR`, it returns the new

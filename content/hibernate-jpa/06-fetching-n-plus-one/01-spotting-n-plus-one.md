@@ -8,6 +8,22 @@ objectives:
   - Count queries in a test to guard against regressions
 ---
 
+## Explain it like I'm 10
+
+N+1 is the most common Hibernate performance problem. You load a list with one query, then loop through it, and each item quietly triggers another query.
+
+Think of a teacher collecting homework. Instead of collecting all the sheets in one walk, she calls each child to her desk one by one. With 30 children, that is 30 trips plus the first one to take the register.
+
+Tiny example: load 10 authors (1 query), then print each author's books. Each author's lazy books list loads separately: 10 more queries, 11 in total. Switching to EAGER does not fix it; it just runs those extra queries straight away. A test can count statements and fail if there are more than 2.
+
+**Words to know**
+- **N+1 problem**: 1 query for the list plus N queries, one per item.
+- **Lazy association**: related data loaded on access.
+- **EAGER**: always load the association, which often still uses separate queries.
+- **Statement count**: number of SQL statements run.
+- **Statistics / assertion**: Hibernate counters a test can check.
+- **Association**: a mapped link between entities.
+
 ## The pattern
 
 ```java

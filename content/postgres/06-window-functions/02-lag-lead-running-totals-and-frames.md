@@ -8,6 +8,21 @@ objectives:
   - Explain the default frame and the ROWS vs RANGE difference
 ---
 
+## Explain it like I'm 10
+
+Window functions can peek at the row before or after, and keep a running total. A frame decides exactly which nearby rows the calculation can see.
+
+Imagine a reading log. Each day you write how many pages you read, and next to it "how many more than yesterday" (that is LAG), and "total so far" (a running total). The frame is like a ruler sliding down the page, saying "only look at the last 3 days".
+
+Tiny example: pages on day 1, 2, 3 are 10, 15, 12. Day-over-day change is blank, +5, -3. Running total is 10, 25, 37. Doing it per store means each store's total starts again from zero.
+
+**Words to know**
+- **LAG**: the value from an earlier row in the window.
+- **LEAD**: the value from a later row.
+- **Running total**: a sum that grows row by row.
+- **Frame**: the slice of rows, relative to the current one, that a window aggregate uses.
+- **ROWS vs RANGE**: count rows exactly, or include all rows with equal sort values; the default frame uses RANGE, which can surprise you with ties.
+
 ## Looking at neighbours
 
 ```sql setup

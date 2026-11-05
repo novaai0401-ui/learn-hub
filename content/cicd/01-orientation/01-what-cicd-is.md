@@ -8,6 +8,22 @@ objectives:
   - Know the prerequisites and the layout of this track
 ---
 
+## Explain it like I'm 10
+
+CI/CD is a set of habits and robot helpers that take code from a developer to users quickly and safely. Continuous integration means everyone merges small changes often and a machine tests each one. Continuous delivery means every passing change is ready to release at the push of a button. Continuous deployment means it goes out automatically, with no button.
+
+Think of a bakery. Integration is every baker adding their ingredient to the shared dough many times a day, with a taster checking each time. Delivery is having loaves boxed and ready by the door. Deployment is a conveyor belt that carries each good loaf straight onto the shop shelf.
+
+Tiny example: Lena pushes a 20-line change at 10:00. By 10:08 tests have passed and the build is stored. With delivery, a lead clicks "release" at 11:00. With deployment, it is live at 10:15 without anyone clicking.
+
+Words to know:
+- **Continuous integration (CI)**: merging and testing small changes frequently.
+- **Continuous delivery**: always keeping a releasable build, released by a human decision.
+- **Continuous deployment**: releasing every passing change automatically.
+- **Pipeline**: the automated series of steps from commit to production.
+- **Batch size**: how much change goes out at once.
+- **Feedback loop**: how quickly you learn whether a change works.
+
 ## The three terms interviewers deliberately mix up
 
 | Term | What is automated | Who decides to release |

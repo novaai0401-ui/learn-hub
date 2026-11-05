@@ -7,6 +7,21 @@ objectives:
   - Adapt events remotely
 ---
 
+## Explain it like I'm 10
+
+A distributed team works in different places, sometimes in different time zones. Agile still works, but events and communication need adjusting, such as finding overlapping hours, writing more things down, and using good online tools.
+
+Think of a pen-pal project with friends in 3 countries. You cannot all chat at once, so you agree on one shared hour, keep a shared notebook, and leave clear messages for the others.
+
+Tiny example: sites in London, New York and Bangalore. London and Bangalore overlap in the morning, London and New York in the afternoon; nobody overlaps all three well, so they rotate the meeting time to share the pain.
+
+Words to know:
+- **Distributed team**: members in different locations.
+- **Time zone overlap**: hours when everyone is working.
+- **Asynchronous communication**: messages people read and answer later.
+- **Rotating meeting time**: taking turns with inconvenient hours.
+- **Virtual whiteboard**: an online board for collaboration.
+
 ## What changes
 
 Principle 6's intent is rich communication, so substitute for it. Create a **working agreement**: core hours, response times, cameras, where decisions get written down. Prefer async-first for status and sync for ambiguity and conflict. Handoff notes matter for follow-the-sun work. Rotate meeting times so one region does not always suffer. A remote-friendly rule: if one is remote, all are remote in the meeting.

@@ -9,6 +9,26 @@ objectives:
   - Configure per-package log levels, profile-specific Logback and structured logging, and propagate a correlation ID
 ---
 
+## Explain it like I'm 10
+
+This lesson covers four production topics.
+
+- **Reactive and backpressure**: the consumer tells the producer "send me 10 more" so it is never flooded. Like a conveyor belt where the packer presses a button for more boxes only when ready.
+- **Virtual threads**: very cheap threads, so plain blocking code can serve many users. Often a simpler choice than reactive code.
+- **Spring Cloud**: helpers for config servers, finding services and gateways.
+- **API versioning, OpenAPI and logging**: keep old clients working, describe your API, and tag every log line with a request id.
+
+Tiny example: a subscriber calls request(2) and gets 2 items, then request(2) again. A log line carries correlationId=abc so you can find all lines for one request.
+
+**Words to know**
+- **Reactive streams**: a standard for asynchronous data with backpressure.
+- **Backpressure**: the consumer controls how fast data arrives.
+- **WebFlux**: Spring's reactive web framework.
+- **Virtual thread**: a lightweight Java thread managed by the JVM.
+- **Service discovery / gateway**: finding service addresses, and a single entry point for clients.
+- **OpenAPI**: a standard description of an HTTP API.
+- **MDC / correlation ID**: per-request values added to every log line.
+
 ## Reactive streams and backpressure
 
 WebFlux runs on Reactor (`Mono`, `Flux`) over Netty, using a few event-loop threads. Nothing may block those threads.

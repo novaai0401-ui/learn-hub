@@ -7,6 +7,22 @@ objectives:
   - Apply the patterns to three new domains
 ---
 
+## Explain it like I'm 10
+
+This lesson works through three more system designs: a payments ledger, a notification platform and a flash sale. Each includes rough numbers and an analysis of what can fail.
+
+Think of three big school events. The tuck shop must never lose track of a penny (ledger). The school must send messages to every parent by text, email or app, without spamming them (notifications). And on cake sale day, 500 pupils rush the table at the same moment for 50 cakes (flash sale).
+
+Tiny example: in the ledger, every payment is two entries that add up to zero, like -£10 from Ana and +£10 to the shop, and entries are never edited. The notification platform puts messages on a queue and respects each user's preferences. The flash sale holds 50 items in a fast counter, gives each buyer a short hold, and queues the rest.
+
+Words to know:
+- **Ledger**: an append-only record of money movements.
+- **Double-entry**: each movement recorded as matching debit and credit.
+- **Notification platform**: a shared service that sends messages across channels.
+- **Flash sale**: a short sale with huge demand for limited stock.
+- **Back-of-envelope numbers**: quick estimates of traffic and capacity.
+- **Failure analysis**: thinking through what breaks and how to cope.
+
 The order of an answer: clarify, numbers, contexts, data and flows, failure modes, operations, and trade-offs you rejected.
 
 ## Payments and ledger

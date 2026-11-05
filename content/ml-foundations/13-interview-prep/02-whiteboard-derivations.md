@@ -8,6 +8,26 @@ objectives:
   - Derive backprop for a two-layer network and check it numerically
 ---
 
+## Explain it like I'm 10
+
+Interviewers sometimes ask you to work out a formula on a whiteboard, step by step, to show you understand where it comes from rather than just remembering it. This page covers the ones they ask most.
+
+Story: a maths teacher who says "show your working". "The answer is 12" earns nothing; showing each step earns full marks and lets you catch your own mistakes. Here the answers are formulas like "the gradient of the loss is p minus y", and each step is a rule you already know, such as the chain rule.
+
+Two habits help: say the **shape** of every table of numbers (rows and columns) and your **assumptions** out loud. Then check the result numerically: nudge the input and see if the output moves as your formula predicts.
+
+Tiny example: softmax of scores 0 and log 2 gives probabilities one third and two thirds. Its slope table has two ninths (about 0.22) on the diagonal and minus two ninths off it, and each row adds to zero, because the probabilities must still sum to 1.
+
+Words to know:
+
+- **Derivation**: building a formula step by step from simpler rules.
+- **Softmax**: turns scores into probabilities summing to 1.
+- **Jacobian**: the table of how each output changes with each input.
+- **p minus y**: predicted probabilities minus the one-hot answer.
+- **Normal equation**: the direct formula for linear regression weights.
+- **Convex**: bowl-shaped, with one bottom.
+- **MLE**: parameters that make the data most likely.
+
 Write each derivation by hand first, then run the cell that checks it. Interviewers care that you state
 **shapes** and **assumptions** as you go.
 

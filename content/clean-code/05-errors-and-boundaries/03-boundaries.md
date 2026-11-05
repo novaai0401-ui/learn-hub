@@ -8,6 +8,21 @@ objectives:
   - Write learning tests
 ---
 
+## Explain it like I'm 10
+
+A boundary is where your code meets something you do not control: a user's input, another company's library, a web service, even the clock. Things coming in from outside can be messy or change without warning, so you check them once at the door and keep the inside tidy.
+
+Think of a front door with a mat. Mud stays at the door; the rest of the house stays clean. You wipe your feet once, not in every room.
+
+Tiny example: a form sends `"age": "12"` as text. At the boundary you turn it into a real number 12 or reject it. After that, every part of your code can trust it is a number.
+
+Words to know:
+- **Parse, don't validate**: turn raw input into a trusted type once, instead of just checking and passing the raw thing on.
+- **Adapter / wrapper**: your own small layer around a vendor library so you can swap it later.
+- **Anti-corruption layer**: a translator that keeps another system's model from leaking into yours.
+- **Learning test**: a test you write to learn how a library really behaves.
+- **Contract test**: a test that checks two systems still agree on their shared interface.
+
 ## The boundary idea
 
 A **boundary** is where your code meets something you do not control: HTTP, a database, a vendor SDK, the clock. Bad boundaries let foreign concepts spread

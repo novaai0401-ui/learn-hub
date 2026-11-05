@@ -9,6 +9,23 @@ objectives:
   - Describe the API request pipeline (authn, authz, admission, validation)
 ---
 
+## Explain it like I'm 10
+
+The control plane is the brain of a Kubernetes cluster. It stores what you want, decides where apps should run, and runs the loops that keep everything on track. The worker computers just do what it says.
+
+Think of a school office. The front desk (API server) takes every request and is the only one who writes in the official record book (etcd). The timetable planner (scheduler) decides which room each class goes to. Various staff (controllers) keep checking that every class has a teacher and fix gaps.
+
+Tiny example: you run "kubectl apply" for a Deployment with 3 replicas. The API server checks and stores it in etcd. A controller creates a ReplicaSet, which creates 3 Pods. The scheduler assigns each Pod to a node. The kubelet on each node starts the containers.
+
+Words to know:
+- **kube-apiserver**: the front door for every request.
+- **etcd**: the key-value database storing cluster state.
+- **kube-scheduler**: picks a node for each new Pod.
+- **kube-controller-manager**: runs built-in control loops.
+- **cloud-controller-manager**: talks to the cloud for load balancers and nodes.
+- **Quorum**: a majority of etcd members, needed to accept writes.
+- **kubelet**: the agent on each node that runs Pods.
+
 ## The picture
 
 ```text

@@ -8,6 +8,22 @@ objectives:
   - Say when not to write a test
 ---
 
+## Explain it like I'm 10
+
+A test is a small program that checks another program does what it should. Tests give you quick feedback, let you change code without fear, and record how the code is meant to behave. But they cannot prove there are no bugs; they only check the cases you tried.
+
+It is like a smoke alarm in a kitchen. It cannot cook for you and it will not catch every problem, but it warns you quickly when something burns. A fault found while cooking is cheap to fix; one found after the guests arrive is not.
+
+Tiny example: a function adds VAT. A test checks that 100 becomes 118. If someone later breaks it, the test fails in seconds instead of a customer finding it a month later. A test for a one-off script that will be deleted tomorrow may not be worth writing.
+
+Words to know:
+- Test: code that runs other code and checks the result.
+- Feedback: information telling you whether a change worked.
+- Defect: a mistake in the program, also called a bug.
+- Regression: something that used to work breaking after a change.
+- Sampling: tests check some inputs, never all of them.
+- Expected value: the benefit of a test weighed by how likely it is to matter.
+
 ## Start from zero
 
 A test is a program that runs another program and compares what happened with what should have happened. That is all. Everything else in this track (pyramids, mocks, Gherkin) is about choosing *which* comparisons are worth paying for.

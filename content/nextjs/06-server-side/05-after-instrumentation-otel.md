@@ -8,6 +8,21 @@ objectives:
   - Set up OpenTelemetry tracing and read the spans Next.js emits
 ---
 
+## Explain it like I'm 10
+
+Some work should not slow down the response, like logging or analytics. after() lets you run it after the response is sent. instrumentation.ts runs when the server starts and can report errors that happen during requests. OpenTelemetry is a standard way to record traces, showing how long each step of a request took, so you can find slow parts.
+
+Think of a waiter who serves your food first and then writes up the order notes. The kitchen also keeps a timeline of each dish: when it was ordered, cooked and served.
+
+Example: an orders route handler saves the order and returns 201 straight away; an after() callback writes the audit log once the response has gone, so the customer never waits for it. On a slow product page, a trace of 900 ms shows that one fetch to the pricing service took 610 ms of it.
+
+**Words to know**
+- **after()**: schedules work to run after the response finishes.
+- **instrumentation.ts**: a file with register() run at server start.
+- **onRequestError**: a hook called when a server error occurs.
+- **OpenTelemetry (OTel)**: an open standard for traces, metrics and logs.
+- **Trace / span**: the record of one request / one timed step inside it.
+
 ## `after()` (stable in 15.1)
 
 `after(callback)` from `next/server` schedules work to run **after the response (or prerender) is finished**:

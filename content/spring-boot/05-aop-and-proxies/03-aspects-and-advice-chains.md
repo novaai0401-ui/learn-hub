@@ -8,6 +8,23 @@ objectives:
   - Explain how @Order between @Transactional and a custom aspect changes behaviour
 ---
 
+## Explain it like I'm 10
+
+An aspect is a piece of code you want to run around many methods, like timing or logging, written once. Spring wraps each matching method in layers of these, and the order of layers matters.
+
+Think of an onion. The method is the centre, and each layer is a helper: one starts a stopwatch, one opens a transaction, one checks a cache. A call goes in through every layer and comes back out through them in reverse order.
+
+Tiny example: a timing aspect with @Around wraps every method in the service package and prints "took 12 ms". If it has a higher priority than @Transactional, the timing includes the commit; if lower, it does not.
+
+**Words to know**
+- **Aspect**: a class holding cross-cutting code, marked @Aspect.
+- **Cross-cutting concern**: something many parts need, like logging or security.
+- **Advice**: the code run at a join point; @Around wraps the call.
+- **Pointcut**: an expression that selects which methods the advice applies to.
+- **Join point**: a point in execution, in Spring always a method call.
+- **@Order**: sets which aspect is the outer layer.
+- **Interceptor chain**: the list of layers a call passes through.
+
 ## An aspect in Spring
 
 ```java

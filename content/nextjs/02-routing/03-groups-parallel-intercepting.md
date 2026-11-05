@@ -8,6 +8,21 @@ objectives:
   - Explain intercepting routes and the photo-modal pattern
 ---
 
+## Explain it like I'm 10
+
+Three advanced routing tools. Route groups let you organise folders without changing web addresses. Parallel routes let one layout show several independent pages side by side. Intercepting routes let a link open a page as a popup on top of the current page, while visiting the address directly shows the full page.
+
+Think of a photo app. Tap a photo in the gallery and it opens as a popup over the gallery (intercepted). Copy that link to a friend, and they see the photo on its own full page.
+
+Example: app/(marketing)/about/page.tsx is still /about. A layout with @team and @analytics slots shows both at once. A folder @modal/(.)photo/[id] intercepts /photo/7 when you click from the feed and shows it as a modal; refreshing shows the full photo/[id] page.
+
+**Words to know**
+- **Route group ((name))**: a folder that does not appear in the URL.
+- **Private folder (_name)**: a folder excluded from routing.
+- **Parallel route (@slot)**: a named slot rendered alongside others in a layout.
+- **default.tsx**: fallback for a slot with no matching page.
+- **Intercepting route ((.), (..))**: shows a route in the current layout on soft navigation.
+
 ## Route groups and private folders
 
 - `(marketing)/about/page.tsx` serves `/about`. Parentheses remove the folder from the URL.

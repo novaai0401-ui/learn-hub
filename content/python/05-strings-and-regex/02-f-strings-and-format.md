@@ -8,6 +8,24 @@ objectives:
   - Know what str.format and % formatting still offer
 ---
 
+## Explain it like I'm 10
+
+An f-string builds text with values dropped in, like filling the blanks on a form. You can also say how each value should look: decimal places, width, left or right alignment, commas in big numbers.
+
+Think of a certificate: "Awarded to ____ for scoring ____ points." An f-string fills the blanks. The format codes tell the printer "two decimal places for the score, and centre the name".
+
+Tiny example: name "widget", count 3, price 4.5 gives "widget: 3 x 4.5 = 13.5". Pi to two places is 3.14. 1234567.891 with commas and two places shows 1,234,567.89. Giving each column a width lines a receipt up neatly. Older styles, the format method and %, still appear in logging and saved templates.
+
+Words to know:
+- **f-string**: text starting with f; curly brackets hold values.
+- **Format spec**: the code after a colon saying how a value looks.
+- **Width / alignment**: space to fill / left, right or centre.
+- **Precision**: digits after the decimal point.
+- **!r**: the developer view, with quotes on text.
+- **= specifier**: shows the expression and its value.
+- **__format__**: a class's hook for its own format codes.
+- **str.format and %**: older template styles.
+
 ## f-strings evaluate expressions
 
 ```python run

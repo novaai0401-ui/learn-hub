@@ -8,6 +8,22 @@ objectives:
   - Debug failures only seen in CI
 ---
 
+## Explain it like I'm 10
+
+When a browser test fails, a trace is a recording of everything: each action, screenshots, network calls and console messages. You open it in the trace viewer to see exactly what went wrong. This lesson gives a sensible order for reading failures.
+
+It is like replaying a football match video to see why a goal was let in. You step through moment by moment instead of guessing from the final score.
+
+Tiny example: a test says "Timeout waiting for button Pay". The trace shows the page had an error message "server error 500" just before. So it is not a test bug but a backend failure. Sorting failures helps: a locator that never appeared, a backend error, or a wrong value in an assertion.
+
+Words to know:
+- Trace: a full recording of a test run.
+- Trace viewer: a tool to step through traces.
+- Artifact: a file saved by CI, like a trace or screenshot.
+- UI mode: Playwright's interactive mode for running and watching tests.
+- Console: where the page logs messages and errors.
+- Failure classification: sorting why a test failed.
+
 ## The trace
 
 A trace is a zip recording of each action with DOM snapshots before and after, console output, network and source location. It is

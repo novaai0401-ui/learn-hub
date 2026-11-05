@@ -8,6 +8,21 @@ objectives:
   - Diagnose common configuration mistakes
 ---
 
+## Explain it like I'm 10
+
+To use an MCP server, you tell your AI app where to find it. Each app, like Claude Desktop, Claude Code or VS Code, has its own config file or command. For a local server you give the command that starts it; for a remote server you give its web address.
+
+Think of saving contacts on a phone. For a friend nearby, you store "walk to house number 12" (a command to run). For a friend far away, you store a phone number (a URL). Different phones store contacts in slightly different menus, but the information is the same.
+
+Tiny example: a local server is listed as command "python" with argument "server.py." A remote one is listed as type "http" with url "https://example.com/mcp." An API key goes in an environment variable reference, not typed straight into a file you share with your team.
+
+Words to know:
+- **Config file**: a settings file, usually JSON, that lists servers.
+- **Command and args**: the program to launch and its inputs.
+- **Environment variable**: a named value provided outside the file, often for secrets.
+- **Scope**: where a setting applies: just you in one project, your whole team through a shared project file, or just you in every project.
+- **Committed**: saved into a shared code repository.
+
 ## Claude Desktop
 
 `claude_desktop_config.json` (Settings, Developer, Edit Config). Windows:

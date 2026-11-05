@@ -8,6 +8,24 @@ objectives:
   - Extend the design with TTL expiry, and contrast it with LFU
 ---
 
+## Explain it like I'm 10
+
+An LRU cache keeps a limited number of recent results and throws out the one not used for the longest time when full. It needs to look up and update in constant time.
+
+**Picture it:** a short shelf of three toys next to your bed. When you play with a toy, you move it to the front. When a new toy arrives and the shelf is full, the toy at the back, the one you have not touched for longest, goes back in the toy box.
+
+**Tiny example:** capacity 2. Put A, put B, get A (A moves to front), put C. B was least recently used, so B goes. Shelf: C, A.
+
+In JavaScript, a Map remembers insertion order, so deleting and re-adding a key moves it to the "newest" end, a handy shortcut. The classic version uses a map plus a doubly linked list. A TTL variant also throws out entries that are too old.
+
+**Words to know:**
+- **Cache**: fast storage of recent results.
+- **LRU**: least recently used.
+- **Capacity**: the maximum number of entries.
+- **Doubly linked list**: nodes with next and previous pointers, for O(1) moves.
+- **TTL**: time to live, an expiry age.
+- **LFU**: least frequently used, a different eviction rule.
+
 ## Requirements
 
 `get(key)` returns the value or −1 and marks the key most recently used. `put(key, value)` inserts or updates, evicting the **least recently used** entry when over capacity. Both must be **O(1)**.

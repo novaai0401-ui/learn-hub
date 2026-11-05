@@ -8,6 +8,24 @@ objectives:
   - Tell glob patterns and regular expressions apart
 ---
 
+## Explain it like I'm 10
+
+Globbing lets you name many files with one short pattern, such as "every file ending in .txt". The important surprise is that the shell turns the pattern into a list of names before the program even starts.
+
+Imagine a teacher who says "everyone whose name starts with J, stand up". The teacher, not the students, works out who that is, then calls their names one by one. The program you run only ever hears the list of names.
+
+Tiny example: a folder has a.txt, b.txt and c.jpg. Typing ls *.txt becomes ls a.txt b.txt. If no file matches, bash normally passes the pattern itself, "*.txt", which can surprise you.
+
+Globs look a bit like regular expressions but are a different, simpler language.
+
+Words to know:
+- **Glob**: a filename pattern using *, ? and [ ].
+- **\* and ?**: any run of characters, and exactly one character.
+- **[abc]**: one character from a set.
+- **nullglob / failglob**: settings for what happens when nothing matches.
+- **globstar**: lets ** match through many folder levels.
+- **Regular expression**: a separate, more powerful text-matching language.
+
 ## The shell expands globs, not the program
 
 `rm *.log` does not pass `*.log` to `rm`. Bash replaces the word with the sorted list of matching names, then runs

@@ -8,6 +8,22 @@ objectives:
   - Model mutually exclusive props with discriminated unions
 ---
 
+## Explain it like I'm 10
+
+React components are functions that receive props, a bundle of inputs, and return what to show. TypeScript describes those props so mistakes like a missing title or a wrong type are caught as you write. It also types children, event handlers, and props whose allowed set depends on another prop.
+
+Think of an order form for a cake. Flavour is required; message is optional. If you tick "delivery", an address box becomes required.
+
+Example: Button({ label, onClick }: { label: string; onClick: () => void }). Writing <Button /> without label is an error.
+
+**Words to know**
+- **Props**: the inputs passed to a component.
+- **children**: the content placed between a component's tags.
+- **Event handler type**: like React.MouseEvent for an onClick function.
+- **ComponentProps**: a helper to get the props type of an existing component or element.
+- **Discriminated props**: props that are a tagged union, so one prop decides which others are allowed.
+- **Polymorphic as prop**: lets a component render as a different element with matching props.
+
 > React is not loaded in this runtime, so component code is shown statically. The runnable cells
 > exercise the same types with plain functions.
 

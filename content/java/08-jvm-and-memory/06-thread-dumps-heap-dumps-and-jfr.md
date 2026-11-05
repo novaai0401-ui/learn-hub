@@ -9,6 +9,26 @@ objectives:
   - Use JFR for low-overhead production profiling and explain false sharing
 ---
 
+## Explain it like I'm 10
+
+When a running program is stuck, slow or eating memory, you need ways to look inside. A thread dump is a snapshot of what every thread is doing. A heap dump is a snapshot of every object in memory. JFR is a light recorder that keeps notes while the program runs.
+
+A thread dump is freezing a playground for a second and noting what every kid is doing: playing, queuing for the slide, or on a bench. If ten kids queue for the slide while one kid sits at the top on the phone, you have found the problem. Take a few snapshots apart; kids stuck in the same spot each time matter.
+
+A heap dump is emptying every backpack onto the floor to see what takes the room. JFR is a plane's black box: always recording, cheap enough to leave on.
+
+Example: three threads BLOCKED on lock 0xA, held by "refresher" during a network call. Fix: do not hold the lock during the call.
+
+False sharing is two kids writing on different lines of one small whiteboard, bumping elbows though they never touch each other's lines.
+
+Words to know:
+- **Thread dump**: every thread's state and current code.
+- **BLOCKED / WAITING**: waiting for a lock / for a signal.
+- **Heap dump**: a file with every object in memory.
+- **Retained size**: memory freed if an object went away.
+- **JFR**: the JVM's built-in low-overhead recorder.
+- **False sharing**: threads slowing each other via one cache line.
+
 ## The tool belt
 
 | Task | Command |

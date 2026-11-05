@@ -8,6 +8,22 @@ objectives:
   - Explain why memo fails with inline objects and children
 ---
 
+## Explain it like I'm 10
+
+Memoisation means remembering a result so you do not redo work. useMemo remembers a calculated value, useCallback remembers a function, and React.memo lets a component skip re-rendering when its props have not changed. They help only in certain cases, and add cost when used everywhere.
+
+Think of a student who writes the answer to a long sum on a sticky note. If the question is the same next time, they read the note. If the question changes, they must work it out again. Checking the note also takes a moment, so it is not worth it for 2 plus 2.
+
+Example: filtering 10,000 products only when the search text changes is a good use. Wrapping a simple "a plus b" is pure overhead.
+
+**Words to know**
+- **Memoisation**: caching a result based on inputs.
+- **useMemo**: caches a computed value until dependencies change.
+- **useCallback**: caches a function's identity until dependencies change.
+- **React.memo**: skips re-render when props are shallowly equal.
+- **Referential equality**: two values being the very same object.
+- **React Compiler**: a build tool that adds memoisation automatically.
+
 ## What they are
 
 ```tsx

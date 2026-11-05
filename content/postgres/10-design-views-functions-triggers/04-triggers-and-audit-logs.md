@@ -8,6 +8,24 @@ objectives:
   - Build an audit trail with to_jsonb and attach normalizing BEFORE triggers
 ---
 
+## Explain it like I'm 10
+
+A trigger is code that runs automatically when rows are inserted, updated or deleted. A common use is an audit log that records who changed what.
+
+Think of a doorbell camera. Every time someone opens the door, it automatically takes a picture and saves the time. Nobody has to remember to press anything.
+
+Tiny example: when alice's balance changes from 100 to 120, an AFTER trigger writes a row to the audit table saying "UPDATE, old 100, new 120". A BEFORE trigger can tidy data on the way in, like turning "  Ann@X.COM " into "ann@x.com".
+
+Triggers are hidden work, so too many can make writes slow and surprising.
+
+**Words to know**
+- **Trigger**: a function that runs on a table event.
+- **BEFORE / AFTER**: run before the row is saved (and possibly change it) or after.
+- **FOR EACH ROW / STATEMENT**: run once per changed row, or once per command.
+- **OLD / NEW**: the row before and after the change.
+- **Audit log**: a history table of changes.
+- **Trigger function**: the function a trigger calls.
+
 ## Anatomy
 
 ```sql setup

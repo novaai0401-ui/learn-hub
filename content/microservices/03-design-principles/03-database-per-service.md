@@ -8,6 +8,22 @@ objectives:
   - Implement API composition
 ---
 
+## Explain it like I'm 10
+
+In microservices, each service owns its own data, and other services may not read or write that database directly. They must ask through the service's API. Sharing one database quietly ties services together.
+
+Think of each classroom having its own locked cupboard. If any teacher can rearrange any cupboard, nobody can change their shelves without breaking someone else's lesson. So you ask the classroom's teacher: "Could you pass me the glue?"
+
+Tiny example: the Orders service needs a customer's name. Instead of reading the Customers table, it calls GET /customers/7. To show an order page with customer and shipping details, a composer calls Orders, Customers and Shipping, perhaps in parallel, and joins the answers. This is called API composition.
+
+Words to know:
+- **Database per service**: each service has private data storage.
+- **Shared schema**: several services using the same tables.
+- **Autonomy**: the freedom to change your own data structure.
+- **API composition**: combining answers from several services.
+- **Join**: matching related records together.
+- **Encapsulation**: hiding internals behind a clear interface.
+
 ## The rule
 
 A service's data is reached only through its API. Otherwise a column rename in one team breaks another team at runtime, and no contract exists to warn anyone.

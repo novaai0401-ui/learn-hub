@@ -8,6 +8,23 @@ objectives:
   - Explain which requests may not be cancelled
 ---
 
+## Explain it like I'm 10
+
+Sometimes you change your mind after asking for something. **Cancellation** lets one side say "stop working on request number 5, I no longer need it." The server should then stop as soon as it safely can.
+
+Think of ordering at a busy counter and then shouting "cancel my sandwich!" If the cook has not started, great. If it is already done and on its way, you might still get handed the sandwich, and you just do not eat it.
+
+Tiny example: the app asks for a long search, id 5, then sends "cancelled: 5." The server checks between steps, sees the cancel, and stops. If the result for id 5 arrives anyway because it was already finished, the app quietly ignores it.
+
+Where the picture stops working: in the older protocol versions you cannot cancel the opening handshake request (initialize); in the 2026-07-28 version over HTTP, simply hanging up the request's stream is the cancel; and cancelling is a polite request, not a guarantee.
+
+Words to know:
+- **notifications/cancelled**: the message asking to stop a request, naming its id.
+- **In-flight**: sent but not yet answered.
+- **Cooperative cancellation**: the worker checks regularly whether it was told to stop.
+- **Race condition**: two events crossing so the order is unpredictable.
+- **Disconnect**: the connection closing, which for HTTP can also signal cancellation.
+
 ## The message
 
 ```json

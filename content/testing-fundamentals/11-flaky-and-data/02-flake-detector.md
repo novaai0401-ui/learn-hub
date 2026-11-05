@@ -7,6 +7,22 @@ objectives:
   - Score flakiness from CI history
 ---
 
+## Explain it like I'm 10
+
+A flake detector finds flaky tests automatically. It reruns tests on the same code and looks at history: if a test both passes and fails on the same commit, it is flaky. It then scores tests by how often that happens.
+
+It is like a teacher noticing a pupil's answer changes every time they are asked the same question. One wrong answer might be a mistake; flipping back and forth means something else is wrong, like a broken calculator.
+
+Tiny example: test X runs 10 times on commit 5. It passes 8 times and fails 2. Mixed results on the same commit mean flaky, with a flake rate of 2 in 10. Test Y fails all 10 times; that is a real failure, not a flake.
+
+Words to know:
+- Flake detector: a tool that spots flaky tests.
+- Rerun: running a test again on the same code.
+- Commit: one saved version of the code.
+- History: the record of past runs.
+- Flake rate: how often a test flips on unchanged code.
+- Seeded fault: a deliberate bug added to test the detector.
+
 ## Same commit, mixed result
 
 The definition gives the algorithm: a test that both passed and failed at one commit is flaky. CI history gives this for free, with no reruns needed.

@@ -8,6 +8,24 @@ objectives:
   - Turn unstructured text into objects
 ---
 
+## Explain it like I'm 10
+
+A regular expression is a pattern that describes text, like "three digits after a dash". PowerShell uses the .NET regex engine, and Select-String is its tool for searching files, like grep but returning objects.
+
+Think of a treasure hunt with a clue card: "find a word that starts with a capital letter and ends in a number". Regex is the clue card. Select-String reads every page of a book with that card and hands you sticky notes saying page, line and the exact match.
+
+Tiny example: 'id=42' -match 'id=(\d+)' puts 42 into $Matches[1]. [regex]::Matches('a1 b2', '\d') finds 1 and 2. Select-String -Path app.log -Pattern 'ERROR' returns objects with LineNumber and Line.
+
+You can turn messy log lines into neat objects by capturing named parts.
+
+Words to know:
+- **Regex**: a pattern language for matching text.
+- **[regex]**: the .NET class with methods like Matches and Replace.
+- **Capture group**: part of a pattern in ( ) whose text you can reuse.
+- **Named group**: a group with a name, like (?<id>\d+).
+- **Regex options**: settings like IgnoreCase or Multiline.
+- **Select-String**: searches text or files and returns MatchInfo objects.
+
 ## The regex toolbox
 
 | Tool | Returns | Notes |

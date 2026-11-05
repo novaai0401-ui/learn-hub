@@ -9,6 +9,22 @@ objectives:
   - Configure Next.js multi-zones and explain hard vs soft navigation between zones
 ---
 
+## Explain it like I'm 10
+
+Independent releases are the point of micro-frontends, but they bring new risks: a new version might break what another piece expects, extra libraries slow pages, and errors become harder to trace. This lesson covers checks for all of that, plus Next.js multi-zones.
+
+**Picture it:** a relay race where each runner trains alone. Before race day, each runner checks the baton handover matches what the next runner expects (contract). The coach weighs everyone's kit so nobody carries extra (performance budget). Multi-zones are like separate race tracks joined by one entrance gate, each route sent to the right track.
+
+**Tiny example:** the checkout remote wants to release 5.0.0, which changes `CartPage` to version 3.0.0. A can-i-deploy check asks every live consumer what it expects. The shell still needs `CartPage` `^2.0.0`, so the deploy is blocked. The fix is expand and contract: offer the new page alongside the old one, move the shell over, then remove the old one later.
+
+**Words to know:**
+- **Contract**: the agreed interface between host and remote.
+- **Can-i-deploy**: a check that a version is compatible with what is live.
+- **Performance budget**: a size or speed limit enforced in CI.
+- **Multi-zones**: Next.js's way of serving several apps under one domain by path.
+- **Observability**: being able to see errors and performance per MFE.
+- **Release tag**: labelling errors with the version that caused them.
+
 ## Deploy pipeline per MFE
 
 ```text

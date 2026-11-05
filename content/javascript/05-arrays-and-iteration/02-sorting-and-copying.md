@@ -8,6 +8,21 @@ objectives:
   - Rely on sort stability
 ---
 
+## Explain it like I'm 10
+
+Sorting puts a list in order. JavaScript's sort, by default, compares items as text, which gives odd results for numbers. You fix it by giving sort a small comparing function. Some list methods change the original list; newer twins give you a sorted copy and leave the original alone.
+
+Think of lining up kids by height. If you sorted their heights as words, "10" would come before "9" because "1" comes before "9" in the alphabet. You need a rule that compares the actual numbers.
+
+Example: sorting 10, 9, 1 with default sort gives 1, 10, 9. With the rule "a minus b" you get 1, 9, 10. A stable sort keeps two kids of equal height in the order they were already standing.
+
+**Words to know**
+- **Comparator**: a function that says whether a comes before b (negative), after (positive), or ties (zero).
+- **Multi-key sort**: sort by one field, then break ties with another.
+- **Stable sort**: equal items keep their original relative order.
+- **Mutating method**: one that changes the original array, like sort or reverse.
+- **toSorted / with / at**: newer methods that return copies or read by position, including negative positions.
+
 ## Default sort compares strings
 
 Without a comparator, `sort` converts elements to strings and compares UTF-16 code units. It also **mutates** the array and returns the same reference.

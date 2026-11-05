@@ -8,6 +8,24 @@ objectives:
   - Pivot with FILTER (and know crosstab exists)
 ---
 
+## Explain it like I'm 10
+
+Three more interview favourites: find and remove duplicate rows, find people who logged in on days in a row, and turn rows into columns for a report.
+
+- **Duplicates**: like finding two identical stickers in your album and keeping just one.
+- **Streaks**: like checking a calendar for kids who came to swimming two days in a row.
+- **Pivots**: like turning a long list "Q1: 5, Q2: 7" into one line with columns Q1 and Q2.
+
+Tiny example: emails ann@x, ann@x, bo@x. Keep the row with the smallest id for each email and delete the other ann. Logins on 1 and 2 March count as consecutive. Sales per quarter become one row per region: EU shows q1 100 and q2 150, and APAC shows q1 0 because it sold nothing then.
+
+**Words to know**
+- **Duplicate**: rows that are the same on the columns you care about.
+- **ctid / id**: a way to tell otherwise identical rows apart.
+- **Consecutive days**: one day straight after another.
+- **LAG**: looks at the previous row's value.
+- **Pivot**: turning row values into column headings.
+- **FILTER**: lets each column sum only its own rows.
+
 ## Duplicates
 
 ```sql setup

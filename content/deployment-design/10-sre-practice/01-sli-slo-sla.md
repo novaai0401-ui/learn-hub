@@ -8,6 +8,21 @@ objectives:
   - Convert an SLO to an error budget
 ---
 
+## Explain it like I'm 10
+
+Three related ideas for measuring reliability. An SLI is a measurement of something users care about. An SLO is the goal you set for that measurement. An SLA is a contract with customers that says what happens if you miss it.
+
+Think of a pizza shop. The SLI is "how many minutes did each delivery take?" The SLO is the shop's own goal: "99 percent of pizzas arrive within 30 minutes". The SLA is the promise printed on the menu: "if it takes over 45 minutes, it is free". The SLA is looser than the SLO, so the shop notices problems before it has to pay.
+
+Tiny example: SLI = successful requests divided by all requests. Over 30 days, 999,200 of 1,000,000 succeeded: 99.92 percent. SLO is 99.9 percent: met. Small choices, like whether to count slow responses as failures, change the number a lot.
+
+Words to know:
+- **SLI**: service level indicator, a measured number.
+- **SLO**: service level objective, the target for an SLI.
+- **SLA**: service level agreement, a contract with consequences.
+- **Good event / valid event**: a request that counts as success / a request that counts at all.
+- **Measurement window**: the time period, like 30 days.
+
 - **SLI**: a measurement, ideally `good events / valid events`.
 - **SLO**: a target for it over a window, such as 99.9% of requests under 300 ms over 30 days.
 - **SLA**: a contract with consequences; it should be looser than the internal SLO.

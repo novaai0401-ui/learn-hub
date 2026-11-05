@@ -8,6 +8,23 @@ objectives:
   - Contrast rule-based programs with learned ones
 ---
 
+## Explain it like I'm 10
+
+Imagine teaching a computer to do something clever. You can write down every rule yourself, or show it lots of examples and let it work out the rules. The first is ordinary programming; the second is machine learning. We need it because many rules (what makes an email spam, what a cat looks like) are too messy to write by hand.
+
+Think of three nesting dolls. The biggest is AI: any trick that makes a machine seem smart. Inside it is machine learning: tricks that learn from examples. Inside that is deep learning: learning with big stacks of simple maths units called neural networks.
+
+Tiny example: 1 sweet costs 3 coins, 2 sweets cost 5, 3 sweets cost 7. Nobody tells you the price rule, so you try guesses until "2 coins per sweet plus 1 for the bag" fits every example. That guessing-until-it-fits is training.
+
+Words to know:
+
+- **Model**: a recipe that turns an input into a guess, with adjustable numbers inside.
+- **Parameters**: those adjustable numbers, like "2 per sweet" and "plus 1".
+- **Loss**: a score of how wrong the guesses are; smaller is better.
+- **Training**: changing the parameters to make the loss small.
+- **Neural network**: a model built from layers of simple adding-and-multiplying units.
+- **Gradient**: a hint telling each parameter which way to move to reduce the loss.
+
 ## Three nested circles
 
 | Term | What it means | Example |

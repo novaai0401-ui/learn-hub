@@ -8,6 +8,20 @@ objectives:
   - Use lazy initial state and know when it matters
 ---
 
+## Explain it like I'm 10
+
+useState gives a component a piece of memory that survives between renders, plus a function to change it. React stores each component's hooks in a list and matches them up by the order you call them. That is why hooks must always be called in the same order, never inside conditions or loops.
+
+Think of a row of numbered cubbies. The first hook call uses cubby 1, the second uses cubby 2. If you skip the first call one day, the second hook opens cubby 1 and finds the wrong thing.
+
+Example: const [name, setName] = useState("Ana"); const [age, setAge] = useState(10). If you put the first one inside an if that sometimes skips, age might read "Ana".
+
+**Words to know**
+- **useState**: a hook returning a value and a setter.
+- **Hook list**: React's per-component list of hook slots.
+- **Update queue**: pending state changes waiting for the next render.
+- **Rules of hooks**: call hooks at the top level, in the same order, only from components or custom hooks.
+
 ## The API
 
 ```tsx

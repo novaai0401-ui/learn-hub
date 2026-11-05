@@ -8,6 +8,25 @@ objectives:
   - Contrast nominal (ABC) and structural (Protocol) typing
 ---
 
+## Explain it like I'm 10
+
+Sometimes you want to promise "any object used here can do these things". An abstract base class is a parent you must inherit from and fill in. A protocol just lists the abilities, and anything with them fits.
+
+Think of a job advert. An abstract base class says "you must be a member of the Plumbers' Club, and members must know how to fix a pipe". A protocol says "anyone who can fix a pipe may apply". Plain duck typing is the everyday version: if it quacks like a duck, treat it as one.
+
+Tiny example: a Shape blueprint requires an area. Square provides it, so Square(3) describes itself as having area 9.00. A shape that forgot area cannot even be created. A SupportsClose protocol fits any object with a close method, so an unrelated Conn class works.
+
+Words to know:
+- **Duck typing**: using an object by what it can do.
+- **Abstract base class (ABC)**: a parent with required methods.
+- **abstractmethod**: marks a method subclasses must provide.
+- **Instantiation**: creating an object from a class.
+- **collections.abc**: ready-made ABCs that give free methods.
+- **Protocol**: required methods, matched by shape.
+- **Nominal / structural**: fits by family / by abilities.
+- **runtime_checkable**: lets isinstance check a protocol's methods exist.
+- **Static type checker**: checks types without running code.
+
 ## Duck typing first
 
 Python code usually asks "can it do X?" rather than "is it a Y?". Anything with a `.read()`

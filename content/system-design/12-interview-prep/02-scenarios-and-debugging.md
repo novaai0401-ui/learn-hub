@@ -8,6 +8,24 @@ objectives:
   - Propose immediate mitigation and long-term fixes separately
 ---
 
+## Explain it like I'm 10
+
+In scenario questions, the interviewer describes a problem in a running system, like "the site got slow after a deploy", and asks what you would do. They want to see calm, step-by-step thinking: first stop the damage, then find the cause.
+
+Think of a leaking tap at home. First you turn off the water (mitigate), then you work out which washer is broken (investigate), and later you buy better taps so it does not happen again (prevent). Calling a plumber who takes the sink apart while the kitchen floods is the wrong order.
+
+Tiny example: a struggling service fails every call. Three layers each try 4 times, so one user click becomes 4 x 4 x 4 = 64 calls on the poor service, making the outage worse. Retrying at only one layer fixes this.
+
+Words to know:
+- **Incident**: an unplanned outage or slowdown.
+- **Mitigation**: a quick action that reduces harm, like rolling back.
+- **Root cause**: the underlying reason the problem happened.
+- **p50 / p99**: the typical time / the slow-tail time that 99% of requests beat.
+- **Cascading failure**: one failing part dragging down the parts that call it.
+- **Retry storm**: layered retries multiplying load on a failing service.
+- **Span**: one timed step inside a trace of a request.
+- **Consumer lag**: how far a message reader is behind.
+
 ## A method for "the system is slow / down"
 
 ```text

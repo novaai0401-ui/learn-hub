@@ -8,6 +8,27 @@ objectives:
   - Explain why stacking linear layers without activations is still linear
 ---
 
+## Explain it like I'm 10
+
+A neural network is built from tiny calculators called neurons. Each adds up its inputs with different importance, then decides how strongly to "fire". Stack many in layers and the network can learn very complicated patterns, like recognising faces.
+
+Story: a neuron is a talent-show judge. She gives points for singing, dancing and costume, caring about each differently (the weights), adds them, then applies a rule such as "if the total is below zero, give nothing". That rule is the **activation**.
+
+The activation is essential. Without it, stacking layers is like multiplying by 2 then by 3: you could have just multiplied by 6. However many layers, you would only get one straight-line model.
+
+Tiny example: XOR means "output 1 if exactly one of two switches is on". No single straight line separates those cases, but two hidden ReLU neurons feeding one output neuron turn inputs (0,0), (0,1), (1,0), (1,1) into exactly 0, 1, 1, 0.
+
+Words to know:
+
+- **Neuron**: weighted sum plus bias, through an activation.
+- **Weight / bias**: how much each input counts, and a starting offset.
+- **ReLU**: keep positives, turn negatives into zero.
+- **Sigmoid / tanh**: smooth S-shaped squashing functions.
+- **GELU / SiLU**: smooth ReLU-like functions used in language models.
+- **Layer / MLP**: neurons computed as one matrix multiply, and a stack of layers.
+- **Forward pass**: running inputs through to outputs.
+- **Logits**: raw final scores before softmax.
+
 ## A neuron
 
 `a = φ(wᵀx + b)`: a weighted sum (a dot product), plus a bias, through a non-linear **activation** φ.

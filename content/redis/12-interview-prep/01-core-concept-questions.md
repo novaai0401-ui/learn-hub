@@ -8,6 +8,23 @@ objectives:
   - Recognise workloads Redis is the wrong choice for
 ---
 
+## Explain it like I'm 10
+
+This lesson gives clear model answers to the Redis questions interviewers ask most: how it compares with Memcached, why one thread is fast, how expiry works, what happens when memory is full, and when not to use it.
+
+Think of a quiz where each answer should be short, correct and give a reason. "Why is one barista fast?" Because every order is tiny, ingredients are on the counter (memory), and nobody waits for the others to agree on who goes next.
+
+Tiny example: Memcached stores simple strings and can use many threads; Redis has many data types, persistence and replication. Expiry deletes keys lazily on access and actively by sampling. At maxmemory, the eviction policy decides.
+
+**Words to know**
+- **Memcached**: a simpler in-memory cache with only string values.
+- **Single-threaded**: commands run one at a time on one main thread.
+- **Expiry**: automatic deletion of keys after their time is up.
+- **maxmemory**: the memory cap that triggers eviction or errors.
+- **Module**: an add-on that adds new types or commands to Redis.
+- **Redis Stack**: Redis bundled with popular modules like search and JSON.
+- **Valkey**: an open-source fork of Redis started after Redis changed its licence.
+
 ## Redis vs Memcached
 
 | | Redis | Memcached |

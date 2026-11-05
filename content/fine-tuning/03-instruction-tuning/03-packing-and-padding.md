@@ -8,6 +8,22 @@ objectives:
   - Explain cross-contamination and how position ids and padding-free attention fix it
 ---
 
+## Explain it like I'm 10
+
+Computers train on batches shaped like rectangles: every example in a batch must be the same length. Short examples get stuffed with blank filler, called padding, which costs work and teaches nothing. Packing fits several short examples into one row instead, so very little space is wasted.
+
+Think of packing lunch boxes. If every sandwich gets its own giant box, most of each box is air. Packing puts several sandwiches into one box. A careful packer sorts the biggest items first and drops each into the box with the least room that still fits it. You also need a divider so the jam from one sandwich does not soak into the next.
+
+Tiny example: examples of length 6, 5, 3 and 2 with rows of length 8. Padding uses 4 rows (32 slots, 16 wasted). Packing uses 2 rows: 6+2 and 5+3, with no waste.
+
+Words to know:
+- **Padding**: filler tokens that make sequences equal length.
+- **Packing**: placing several examples in one sequence.
+- **Best-fit decreasing (BFD)**: sort big to small, put each into the fullest bin it still fits.
+- **Attention**: how each token looks at earlier tokens; the "divider" stops looking across examples.
+- **Position ids**: numbers telling the model where each token sits; resetting them marks a new example.
+- **Truncation / max_length**: cutting sequences longer than a chosen limit.
+
 ## Padding wastes compute
 
 A batch is a rectangle: every sequence is padded to the longest one. With SFT data whose lengths range from

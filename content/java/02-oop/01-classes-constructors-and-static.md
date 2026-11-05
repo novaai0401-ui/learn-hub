@@ -8,6 +8,24 @@ objectives:
   - Distinguish static (per-class) from instance (per-object) state and methods
 ---
 
+## Explain it like I'm 10
+
+A class is a plan for making things, and each thing made from it is an object. A constructor is the set-up step that runs when a new object is made, so it starts life in a sensible state.
+
+Think of a cookie cutter (the class) and the cookies (the objects). Each cookie can have its own sprinkles, but the cutter is shared. Something marked "static" belongs to the cutter, not to any one cookie: for example a tally on the cutter counting how many cookies were ever made.
+
+Example: a bank plan says every account has an owner and a balance. Ann's account and Bob's account are two objects with their own balances. A static counter on the plan says "3 accounts made so far", one number shared by all.
+
+When you hand an object to a helper, you give them a copy of its address, not the house. They can repaint the house, and you will see it. But if they scribble a new address on their own copy, your copy still points at the same house.
+
+Words to know:
+- **Class**: the plan or blueprint.
+- **Object (instance)**: one real thing made from the plan with "new".
+- **Constructor**: the code that sets up a new object.
+- **Static**: belongs to the class itself, shared by every object.
+- **Field**: a piece of data an object stores.
+- **Pass-by-value**: methods always receive copies; for objects the copy is of the address.
+
 ## A class is a blueprint; `new` allocates an instance
 
 Fields hold state, methods hold behaviour, constructors initialize. If you write no constructor,

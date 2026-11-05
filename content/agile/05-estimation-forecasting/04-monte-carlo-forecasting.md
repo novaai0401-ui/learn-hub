@@ -8,6 +8,22 @@ objectives:
   - Report percentiles
 ---
 
+## Explain it like I'm 10
+
+Monte Carlo forecasting uses the team's past results to run thousands of pretend futures, then reports how likely each finish date is. Instead of one guess, you get odds, like "85% chance by March 10".
+
+Think of rolling dice. You cannot know one roll, but roll 1,000 times and you learn how often each total appears.
+
+Tiny example: last weeks the team finished 3, 5, 4, 2 and 6 items. To finish 20 items, the computer randomly picks past weeks again and again. In 85 of 100 runs it finishes within 6 weeks, so you say "85% confident in 6 weeks".
+
+Words to know:
+- **Monte Carlo simulation**: repeating random trials to see likely outcomes.
+- **Throughput**: items finished per week.
+- **Percentile**: the value below which a given share of results fall.
+- **Probabilistic forecast**: an answer with a confidence level, not a single date.
+
+Where the picture stops working: it assumes the future looks like the past; big changes in team or work break that.
+
 ## The idea
 
 Rather than estimate, resample your history. Take past throughput per week. To answer "when will 30 items finish?", repeatedly draw a random past week until 30 are done, and record the weeks. After thousands of trials, the percentiles give a probabilistic date: "85% chance by week X". This assumes the future resembles the past, the system is stable, and that items do not split much further; if refinement typically turns one item into two, scale the target accordingly.

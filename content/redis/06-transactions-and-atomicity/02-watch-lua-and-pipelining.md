@@ -8,6 +8,22 @@ objectives:
   - Contrast pipelining, MULTI/EXEC and Lua on atomicity and round trips
 ---
 
+## Explain it like I'm 10
+
+Sometimes you must check a value before changing it, with nobody sneaking in between. WATCH does an optimistic check, Lua scripts run your check-and-change logic inside Redis, and pipelining just sends many commands quickly without the safety of a transaction.
+
+Think of buying the last cookie. WATCH is noting the cookie count, then at the till, if the count changed, your purchase is cancelled and you try again. A Lua script is asking the shopkeeper to "check and sell in one move". Pipelining is passing a shopping list through the window in one go: faster, but other shoppers can still be served in between.
+
+Tiny example: stock is 1. Two buyers both WATCH it and read 1. The first EXEC succeeds; the second gets a nil reply and retries, seeing 0.
+
+**Words to know**
+- **WATCH**: abort the next EXEC if a watched key changes.
+- **Optimistic locking**: do not block; detect conflicts and retry.
+- **Check-and-set**: change a value only if it is still what you expected.
+- **Lua script (EVAL)**: a small program Redis runs atomically.
+- **Pipelining**: sending many commands without waiting for each reply.
+- **Round trip**: one message and its reply.
+
 ## WATCH: optimistic check-and-set
 
 MULTI cannot branch on a value. `WATCH key` fixes that optimistically: if any watched key is modified

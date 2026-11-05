@@ -9,6 +9,23 @@ objectives:
   - Read exit codes 0, 1, 137, 143
 ---
 
+## Explain it like I'm 10
+
+A Pod is the smallest thing Kubernetes runs: one or more containers that share a network and storage. This lesson follows a Pod from start to finish, what its statuses mean, how restarts work, and what exit codes tell you.
+
+Think of a lunchbox containing a sandwich and a drink. They travel together and are opened together (a Pod). The lunchbox can be "packing", "in use", "finished" or "spilled" (phases). If the sandwich keeps falling apart, the lunch lady waits longer each time before making a new one: 10 seconds, 20, 40, up to 5 minutes (back-off).
+
+Tiny example: a container exits with code 1 again and again; status shows CrashLoopBackOff. Another exits with 137, meaning it was killed, often by running out of memory. When you delete a Pod, it gets a polite stop signal, 30 seconds by default to finish, then a forced kill.
+
+Words to know:
+- **Pod**: a group of containers scheduled together.
+- **Phase**: Pending, Running, Succeeded, Failed or Unknown.
+- **Container state**: Waiting, Running or Terminated.
+- **restartPolicy**: Always, OnFailure or Never.
+- **CrashLoopBackOff**: repeated crashing with growing waits between restarts.
+- **Exit code**: the number a process ends with; 0 is success.
+- **SIGTERM / SIGKILL**: polite stop / forced stop.
+
 ## Why Pods and not containers
 
 A **Pod** is the smallest schedulable unit: one or more containers that share a network namespace, IP and volumes,

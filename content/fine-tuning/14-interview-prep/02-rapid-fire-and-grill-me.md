@@ -8,6 +8,21 @@ objectives:
   - Recognise answers that signal shallow understanding
 ---
 
+## Explain it like I'm 10
+
+This lesson trains speed and depth. First, forty short questions you should answer in seconds. Then mock "grill me" rounds where one answer leads to a deeper question, five levels down, on LoRA, DPO and evaluation, with notes on answers that sound shallow.
+
+Think of a quiz show's quick-fire round, followed by a tough interview where every answer leads to "and why is that?" The first checks you know the facts; the second checks you truly understand them, not just the words.
+
+Tiny example: "What does LoRA not save?" Quick answer: memory for activations, which still depend on sequence length and batch size. Grill-me follow-up: "So what do you do about it?" Gradient checkpointing, shorter sequences or smaller micro-batches.
+
+Words to know:
+- **Rapid fire**: short questions with one-line answers.
+- **Grill-me round**: a chain of follow-ups digging into one topic.
+- **Red flag**: an answer that signals shallow understanding.
+- **Reference model**: the frozen copy some methods compare against; some methods need none.
+- **Sanity check**: a quick test that something basic works, such as "adapter off gives the base output".
+
 ## Rapid fire
 
 Cover the right column and answer aloud.

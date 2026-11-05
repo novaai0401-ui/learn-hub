@@ -9,6 +9,22 @@ objectives:
   - Diagnose "exceeded quota" and "must specify limits" errors
 ---
 
+## Explain it like I'm 10
+
+When many teams share a cluster, you need fair limits. A ResourceQuota caps how much one project can use in total. A LimitRange sets default and maximum sizes for each container. ClusterResourceQuota caps several projects together.
+
+Think of a school canteen. The quota is "your class may take at most 30 meals". The limit range is "each plate gets one scoop by default, and no more than three". If someone shows up without asking for a size, they get the default scoop; if your class has already taken 30 meals, the next request is refused.
+
+Tiny example: a project's quota allows 4 CPU of requests (requests.cpu: 4). A LimitRange gives each container a default CPU request of 500m. Admission first fills in the default, then checks the quota. With 8 pods already using 4 CPU, the ninth pod is rejected with "exceeded quota".
+
+Words to know:
+- **ResourceQuota**: total limits for a namespace.
+- **ClusterResourceQuota**: a quota shared across several projects selected by label.
+- **LimitRange**: default and min/max sizes per container or pod.
+- **Request / limit**: guaranteed amount / maximum amount for a container.
+- **Admission**: checks the API server runs before saving an object.
+- **m (millicores)**: thousandths of a CPU; 500m is half a CPU.
+
 ## The objects
 
 ```yaml

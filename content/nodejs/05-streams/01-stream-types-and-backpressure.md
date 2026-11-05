@@ -9,6 +9,22 @@ objectives:
   - Explain why ignoring backpressure ends in an OOM kill
 ---
 
+## Explain it like I'm 10
+
+A stream moves data in small pieces instead of all at once, so you can process a huge file without loading it fully into memory. There are streams you read from, write to, both, and ones that transform data as it passes. Backpressure is how a slow writer tells a fast reader to pause so memory does not overflow.
+
+Think of filling a bathtub from a tap while it drains. When the water reaches a line on the side, you turn the tap off until it has drained, then turn it back on.
+
+Example: copying a 2 GB file. The writable stream asks you to slow down once about 64 KB is waiting (its highWaterMark on Linux and macOS since Node 22; 16 KB on Windows and older Node). When write() returns false, the reader pauses; when "drain" fires, it resumes. Memory stays small the whole time. Ignore false and keep writing, and the waiting data grows until the process runs out of memory.
+
+**Words to know**
+- **Readable / Writable / Duplex / Transform**: read from / write to / both / modify as it passes.
+- **Chunk**: one piece of streamed data.
+- **highWaterMark**: the buffer size where the stream asks you to slow down.
+- **Flowing vs paused mode**: data pushed automatically versus pulled on demand.
+- **write() returning false**: the signal to stop writing.
+- **drain**: the event saying it is safe to write again.
+
 The JavaScript track's [Node event loop lesson](/learn/javascript/07-async/06-node-event-loop-libuv-and-streams) introduced backpressure with a bounded channel. Here is how Node streams actually implement it.
 
 ## Four types

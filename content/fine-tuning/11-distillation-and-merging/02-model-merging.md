@@ -8,6 +8,24 @@ objectives:
   - Know when merging works (shared base) and the real mergekit config
 ---
 
+## Explain it like I'm 10
+
+Model merging combines two or more fine-tuned models into one by mixing their numbers, with no extra training. It works when all of them started from the same base model. You can also slide between the base and a fine-tune to trade new skill against old skills.
+
+Think of paint mixed from the same white base. One pot had blue added, another had yellow. Because both started from the same white, mixing them gives a sensible green. Two paints from totally different factories might not mix well at all.
+
+Tiny example: the base is 10, the maths fine-tune is 12, the code fine-tune is 11. The maths "task vector" is +2 and the code one is +1. Adding half of each gives 10 + 1 + 0.5 = 11.5, a model with a bit of both skills.
+
+Where the picture stops working: models are millions of numbers, and when two task vectors pull in opposite directions they can cancel out, which is why methods like TIES exist.
+
+Words to know:
+- **Merging**: combining model weights without training.
+- **Linear interpolation**: a weighted average between two models.
+- **Task vector**: fine-tuned weights minus base weights; the "skill" added.
+- **Task arithmetic**: adding or subtracting task vectors to add or remove skills.
+- **SLERP**: mixing along a curve instead of a straight line, keeping the size of the vectors.
+- **TIES**: trims small changes, picks a winning sign per number, and averages only agreeing values.
+
 ## Why merging works at all
 
 Two models fine-tuned **from the same base** stay in the same "basin" of the loss landscape, so averaging their weights

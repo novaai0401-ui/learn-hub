@@ -8,6 +8,23 @@ objectives:
   - Say precisely what MCP standardizes and what it does not
 ---
 
+## Explain it like I'm 10
+
+An AI helper is only as useful as the things it can reach: your files, your calendar, your company's ticket system. MCP (Model Context Protocol) is one shared way for AI apps to plug into those things, so each connection is built once instead of again for every app.
+
+Think of phone chargers. If every phone had its own plug and every wall socket was different, you would need a special cable for each pair. A single standard plug means any phone works with any charger.
+
+Tiny example: 3 AI apps and 4 tools. Without a standard, that is 3 times 4 = 12 custom connections. With MCP, each app learns MCP once and each tool speaks MCP once: 3 + 4 = 7 pieces of work.
+
+Where the picture stops working: MCP standardizes how the two sides talk, not what a tool does or whether it is safe to use.
+
+Words to know:
+- **Protocol**: an agreed set of rules for how two programs exchange messages.
+- **Server**: the program that offers tools or data.
+- **Client**: the part of an AI app that talks to one server.
+- **Tool, resource, prompt**: the three kinds of things a server can offer: actions, readable data, and ready-made message templates.
+- **M x N problem**: the explosion of custom links when every app must connect to every tool separately.
+
 ## The problem
 
 Before MCP, every AI application (a chat app, an IDE assistant, an agent framework) wrote its own

@@ -8,6 +8,20 @@ objectives:
   - Decide when memo, useMemo and useCallback are justified
 ---
 
+## Explain it like I'm 10
+
+A component re-renders when its own state changes, when its parent re-renders, when a context it reads changes, or when a hook it uses tells it to. Many unnecessary re-renders can be removed by rearranging components, before reaching for memoisation.
+
+Think of a family dinner. If the parent at the head of the table stands up, everyone at the table stands up too. Seat the busy toddler at their own little table, and the others can stay sitting.
+
+Example: a parent holds the mouse position and also renders a slow chart. Every mouse move re-renders the chart. Moving the mouse state into a small child component stops that.
+
+**Words to know**
+- **Re-render**: React calling a component function again.
+- **Parent re-render**: by default, children re-render when their parent does.
+- **Structural fix**: moving state down or passing children to limit re-renders.
+- **memo**: skips re-rendering if props are unchanged.
+
 ## The four causes (again, because interviews hinge on it)
 
 1. The component's own state changed.

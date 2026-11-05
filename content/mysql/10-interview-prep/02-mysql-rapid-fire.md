@@ -8,6 +8,22 @@ objectives:
   - Spot classic production gotchas
 ---
 
+## Explain it like I'm 10
+
+A quick-fire round of short MySQL and InnoDB questions that come up in senior interviews, a side-by-side comparison with PostgreSQL, and a few hands-on favourites: page-by-page results, month-over-month growth, and a median.
+
+Think of a quiz where each answer should be one or two clear sentences, like "why is COUNT(*) slow on a big InnoDB table?" or "why should money never be FLOAT?".
+
+Example: OFFSET 100000 makes the database read and throw away 100,000 rows. Keyset pagination instead says WHERE id > last_seen_id ORDER BY id LIMIT 20, which jumps straight to the right spot using the index.
+
+**Words to know**
+- **Rapid-fire**: many short questions answered quickly.
+- **Keyset (seek) pagination**: paging by remembering the last key seen.
+- **OFFSET pagination**: paging by skipping rows, which slows down deep pages.
+- **LAG**: a window function that reads the previous row, used for growth.
+- **Median**: the middle value once sorted (the average of the middle two when the count is even).
+- **PostgreSQL**: another popular open-source relational database.
+
 ## Keyset pagination (a favourite follow-up)
 
 `LIMIT 20 OFFSET 100000` reads and throws away 100,000 rows. Seek from the last key seen

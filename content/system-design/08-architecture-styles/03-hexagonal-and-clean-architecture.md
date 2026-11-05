@@ -8,6 +8,22 @@ objectives:
   - Judge when the extra layers pay off
 ---
 
+## Explain it like I'm 10
+
+Hexagonal and clean architecture are ways to arrange code so the important business rules sit in the middle and know nothing about databases, web frameworks or outside services. Those outside things plug in around the edges.
+
+Think of a game console and its controllers. The console (business rules) defines a socket shape (a port). Any controller that fits the socket (an adapter) works: a joystick, a steering wheel or a pretend test controller. You can swap controllers without opening up the console.
+
+Tiny example: placeOrder needs to charge a card. In real life it uses a real payment adapter; in a test you plug in a fake one that always says "card declined" and check that no order is saved.
+
+Words to know:
+- **Domain logic**: the business rules, like "an order needs a successful payment".
+- **Port**: an interface the domain defines for what it needs from outside.
+- **Adapter**: code that fulfils a port using a real technology (a database, an API).
+- **Dependency rule**: code dependencies point inward, toward the domain, never outward.
+- **Infrastructure**: databases, queues, HTTP frameworks and other technical parts.
+- **Test double (fake)**: a stand-in adapter used in tests.
+
 ## Ports and adapters
 
 Alistair Cockburn's **hexagonal architecture** puts domain logic in the centre. It talks to the outside world only through **ports** (interfaces it defines). **Adapters** implement ports for a specific technology.

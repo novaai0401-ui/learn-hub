@@ -8,6 +8,22 @@ objectives:
   - Use #private fields, static blocks and getters/setters
 ---
 
+## Explain it like I'm 10
+
+A class is a blueprint for making many objects of the same kind. In JavaScript, class is a neater way to write the prototype system underneath. Classes can extend other classes, have values shared by the class itself, and have truly private fields that outside code cannot see.
+
+Picture a cookie cutter. The class is the cutter; each cookie is an object. A gingerbread-man cutter can be a special version of a basic person cutter (extends). Some details are baked inside the cookie where nobody can poke them (private fields).
+
+Example: class BankAccount has a private #balance starting at 0. deposit(5) makes it 5. Code outside trying to read #balance gets a syntax error, so nobody can set it to a million.
+
+**Words to know**
+- **Class**: a blueprint for creating objects with shared methods.
+- **Constructor**: the setup function that runs when a new object is made.
+- **extends / super**: inherit from another class / call the parent's version.
+- **#private field**: a field only code inside the class can read or write.
+- **static**: a member that belongs to the class itself, not to each object.
+- **Getter / setter**: methods that run when a property is read or assigned.
+
 ## Sugar, with sharp edges
 
 A `class` still creates a constructor function whose `.prototype` holds the methods. But it is not *pure* sugar:

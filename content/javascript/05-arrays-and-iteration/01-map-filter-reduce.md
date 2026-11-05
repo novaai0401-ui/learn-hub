@@ -8,6 +8,22 @@ objectives:
   - Avoid the classic reduce and map pitfalls
 ---
 
+## Explain it like I'm 10
+
+Arrays are lists, and three tools cover most things you do with lists. Map changes every item into something new. Filter keeps only the items that pass a test. Reduce walks through the list and builds up one result, like a total.
+
+Picture a fruit stand. Map is peeling every apple. Filter is keeping only the red apples. Reduce is putting each apple on a scale one by one to get the total weight.
+
+Example: prices 2, 5, 8. Map with "double it" gives 4, 10, 16. Filter "more than 3" gives 5, 8. Reduce "add up, starting at 0" gives 15.
+
+**Words to know**
+- **Array**: an ordered list of values.
+- **map**: makes a new list by transforming each item.
+- **filter**: makes a new list with only items that pass a test.
+- **reduce**: combines all items into one value, using a running total called the accumulator.
+- **Initial value**: the starting point given to reduce; leaving it out causes bugs on empty lists.
+- **find / some / every**: get the first match / ask if any match / ask if all match.
+
 ## The vocabulary
 
 | Method | Returns | Mutates? |

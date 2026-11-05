@@ -9,6 +9,22 @@ objectives:
   - Explain esModuleInterop, node16/nodenext vs bundler resolution, exports conditions and the dual-package hazard
 ---
 
+## Explain it like I'm 10
+
+On very large codebases the TypeScript checker can become slow. You can speed it up by saving work between runs, splitting code into linked projects, skipping checks on library types, and avoiding type tricks that are expensive to compute. Separately, Node supports two module systems, and settings decide how TypeScript finds files and which version of a package is used.
+
+Think of a library that reshelves every book each morning. Saving work means only reshelving books that moved. Project references mean each floor has its own librarian.
+
+Example: incremental saves a build info file, so the next check only redoes the files you changed and the files that depend on them. A package can ship separate ESM and CommonJS files, and loading both by accident creates two copies of its state.
+
+**Words to know**
+- **incremental**: reuse saved results from the previous compile.
+- **skipLibCheck**: skip checking .d.ts files from libraries.
+- **Project references**: separate projects built in order with saved outputs.
+- **node16 / nodenext / bundler**: module resolution modes matching Node or bundlers.
+- **exports conditions**: package.json rules choosing files for import vs require.
+- **Dual-package hazard**: the same package loaded twice, once as ESM and once as CJS.
+
 ## Making tsc fast
 
 | Lever | Effect |

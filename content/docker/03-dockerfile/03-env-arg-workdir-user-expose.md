@@ -8,6 +8,23 @@ objectives:
   - Use WORKDIR, USER and EXPOSE correctly and know what EXPOSE does not do
 ---
 
+## Explain it like I'm 10
+
+These instructions set up the environment inside an image. ARG is a value only during build. ENV is a value that stays in the running container. WORKDIR sets the current folder, USER sets who runs the app, and EXPOSE notes which port it listens on.
+
+Think of preparing a classroom. ARG is a note used while setting up the room, then thrown away. ENV is a poster left on the wall for everyone. WORKDIR is which desk you sit at. USER is saying "a pupil runs this, not the head teacher". EXPOSE is a sign on the door saying "music room: door 3", which does not actually open anything.
+
+Tiny example: ARG NODE_VERSION=22 before FROM picks the base. ENV PORT=3000 is readable by the app. Each build stage starts with a clean set of ARGs, so you must declare them again. EXPOSE 3000 is documentation; you still need -p to publish.
+
+**Words to know**
+- **ARG**: a build-time variable.
+- **ENV**: an environment variable stored in the image.
+- **Build stage**: one FROM section of a multi-stage Dockerfile.
+- **Scope**: where a variable is visible.
+- **WORKDIR**: sets the working directory, creating it if needed.
+- **USER**: sets the user that runs later steps and the container.
+- **EXPOSE**: documents a port; it does not publish it.
+
 ## ARG vs ENV
 
 | | `ARG` | `ENV` |

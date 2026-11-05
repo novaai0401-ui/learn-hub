@@ -9,6 +9,24 @@ objectives:
   - Avoid common template pitfalls (quoting, indent, checksum annotations)
 ---
 
+## Explain it like I'm 10
+
+Helm is a package manager for Kubernetes. A chart is a package of templates, and you fill in values to produce the actual YAML. Helm also remembers each install as a release with numbered revisions, so you can upgrade or roll back.
+
+Think of a cake-mix box. The box (chart) contains the recipe with blanks: "add ___ eggs, ___ flavour". You give your choices (values), and you get a real cake (manifests). Each time you bake with new choices, Helm writes the date and choices in a notebook (revision), so you can bake yesterday's version again.
+
+Tiny example: chart default replicas 2. Your values file says 3. On the command line you add "--set replicas=5". The last one wins: 5. "helm upgrade --install shop ./chart --atomic" rolls back automatically if the upgrade fails. Charts can be stored in OCI registries like images.
+
+Words to know:
+- **Chart**: a Helm package of templates and default values.
+- **values.yaml**: default settings for a chart.
+- **Values precedence**: chart defaults, then values files, then --set.
+- **Template / helper**: a Go template file / a reusable template snippet.
+- **Release**: one installed instance of a chart.
+- **Revision**: one numbered version of a release.
+- **Hook**: a resource run at a lifecycle point, like pre-upgrade.
+- **--atomic**: roll back if the upgrade fails.
+
 ## Chart layout
 
 ```text

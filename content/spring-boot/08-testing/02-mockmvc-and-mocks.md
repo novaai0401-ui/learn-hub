@@ -8,6 +8,22 @@ objectives:
   - Build a hand-rolled stub and spy to understand what Mockito does
 ---
 
+## Explain it like I'm 10
+
+MockMvc lets you send pretend web requests to your controllers without starting a real server. Mocks are fake objects that stand in for real parts so you can test one piece on its own.
+
+Think of rehearsing a play. MockMvc is rehearsing on stage with no audience: everything works the same, but nobody bought tickets. A mock is a cardboard cut-out of another actor that says exactly the line you tell it to, so you can practise your scene.
+
+Tiny example: mockMvc.perform(get("/api/books/7")) checks you get status 200 and the title "Holes". The real BookService is replaced by a mock told to return "Holes" for id 7. Afterwards you verify the mock was called once with 7. A fake, by contrast, is a tiny working version, like a list in memory instead of a database.
+
+**Words to know**
+- **MockMvc**: a tool to run requests through Spring MVC without a server.
+- **Mock**: a fake object you program with answers and can check calls on.
+- **@MockitoBean**: puts a Mockito mock into the Spring context in place of a real bean.
+- **Stubbing**: telling a mock what to return.
+- **Verifying**: checking how a mock was called.
+- **Fake**: a simple real working implementation used for tests.
+
 ## MockMvc
 
 `MockMvc` calls `DispatcherServlet` directly with a `MockHttpServletRequest` — the whole MVC pipeline (mapping, binding, validation,

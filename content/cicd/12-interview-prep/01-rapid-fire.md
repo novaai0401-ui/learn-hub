@@ -7,6 +7,24 @@ objectives:
   - Spot pipeline anti-patterns quickly in a review
 ---
 
+## Explain it like I'm 10
+
+This lesson is a quick review of the whole CI/CD track: forty short questions with crisp answers, and a small linter that spots common mistakes in pipeline configs.
+
+Think of flash cards before an exam. Each card has one question and a short exact answer. Going through them fast shows what you know well and what needs another look. The linter is like a teacher with a red pen marking common errors.
+
+Tiny example: "Delivery versus deployment?" Delivery keeps every change releasable, released by a person; deployment releases automatically. "Why digests, not tags?" Digests cannot move. The linter flags a pipeline that uses image tag "latest" and deploys to prod without an approval.
+
+Words to know (quick reminders):
+- **CI / CD**: frequent integration / always releasable, or auto-released.
+- **DAG**: the dependency graph of jobs.
+- **Build once, promote**: the same artifact through every environment.
+- **Canary / blue-green / rolling**: small slice first / switch environments / gradual replace.
+- **Harness delegate**: the agent that runs tasks in your network.
+- **Tekton Task**: steps as containers in one pod.
+- **GitOps**: Git as source of truth, reconciled.
+- **Anti-pattern**: a common but harmful practice.
+
 ## How to use this lesson
 
 Cover the answer, say yours out loud in under 30 seconds, then compare. A strict interviewer interrupts long answers; lead with the distinction, then one example.

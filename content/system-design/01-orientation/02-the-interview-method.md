@@ -8,6 +8,23 @@ objectives:
   - Pick deep dives that show seniority
 ---
 
+## Explain it like I'm 10
+
+A system design interview is a 45 to 60 minute conversation where you design a big app out loud. Having a fixed set of steps stops you from rushing into drawing boxes before you know what you are building.
+
+It is like planning a birthday party. First you ask: how many guests, any allergies, what budget? Then you count (two pizzas per five kids). Then you plan the menu, the room and the games. Only at the end do you worry about "what if it rains?" Skipping the questions means you might bake a cake nobody can eat.
+
+Tiny example: for "design a photo app" you might spend 5 minutes on questions, 3 on rough numbers, 5 on the API, 5 on the data, 10 on the main drawing, about 15 on the hardest parts, 5 on what could break, and 2 on what you gave up and would change next.
+
+Words to know:
+- **Requirements**: the list of what the system must do and how well.
+- **Estimate**: a quick, rough calculation to see how big the problem is.
+- **API**: the menu of requests clients can send to the system.
+- **Data model**: the shapes of the records you store and how you look them up.
+- **Deep dive**: zooming in on one hard part of the design.
+- **Cursor pagination**: fetching the next page by remembering the last item you saw, not a page number.
+- **Idempotency key**: a ticket number on a request so sending it twice only counts once.
+
 ## The eight steps
 
 ```text

@@ -7,6 +7,21 @@ objectives:
   - Survive three levels of follow-up
 ---
 
+## Explain it like I'm 10
+
+This lesson starts with quick drills and then moves into mock "grill" rounds, where an interviewer takes a confident claim, like "we use retries", and keeps asking harder follow-ups.
+
+Think of a friend saying "my bike has brakes". A curious mechanic asks: "Front or back? What if they are wet? What if you are going downhill fast? What if the cable snaps?" Each answer leads to a sharper question.
+
+Tiny example: the claim "We use Kafka, so we get exactly-once." The grill: "Exactly-once between which points? What about the database write in your consumer? What happens if the consumer crashes after writing but before committing the offset?" The strong answer: Kafka's guarantees cover Kafka; end-to-end you need idempotent consumers.
+
+Words to know:
+- **Rapid fire**: short questions with one-line answers.
+- **Grill**: a chain of escalating follow-up questions.
+- **Exactly-once**: a delivery promise that is only true within limits.
+- **Offset**: a consumer's position in a Kafka partition.
+- **SLO alerting**: alerting based on service level objectives.
+
 ## Rapid fire
 
 | Q | A |

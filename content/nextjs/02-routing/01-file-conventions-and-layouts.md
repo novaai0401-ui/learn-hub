@@ -8,6 +8,21 @@ objectives:
   - Build a resolver that maps a URL to its wrapping chain
 ---
 
+## Explain it like I'm 10
+
+In the App Router, folders become parts of the web address, and specially named files inside a folder decide what shows: the page itself, a layout that wraps it, a loading screen, an error screen, and a "not found" screen. Layouts nest, so a page sits inside its folder's layout, which sits inside its parent's layout.
+
+Think of nesting picture frames. The outer frame is the whole site's layout. Inside is a frame for the dashboard section. Inside that is the picture, the page.
+
+Example: app/layout.tsx, app/dashboard/layout.tsx and app/dashboard/settings/page.tsx. Visiting /dashboard/settings shows the settings page inside both layouts.
+
+**Words to know**
+- **Segment**: one folder, matching one part of the URL.
+- **page.tsx**: makes a route publicly visitable.
+- **layout.tsx**: UI that wraps children and stays mounted across navigations.
+- **template.tsx**: like layout, but remounts on each navigation.
+- **loading / error / not-found**: special files for those states.
+
 ## Folders are segments, special files are UI
 
 A folder under `app/` is a **route segment**. A route is public only when its folder has `page.tsx`

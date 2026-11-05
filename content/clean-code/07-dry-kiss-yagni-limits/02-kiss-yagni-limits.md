@@ -8,6 +8,21 @@ objectives:
   - Use reversibility to decide what to design up front
 ---
 
+## Explain it like I'm 10
+
+KISS says "keep it simple" and YAGNI says "you aren't gonna need it": do not build things for imagined futures. Both are good advice, but both have limits. Simple is not the same as easy or familiar, and some decisions are so expensive to undo later that thinking ahead is worth it.
+
+Think of packing for a trip. Bringing a snow suit "just in case" to a beach holiday is YAGNI. But forgetting your passport because "maybe I won't need it" is a mistake you cannot fix at the airport.
+
+Tiny example: adding a plugin system for 1 report type is speculation; delete it. But choosing a database ID format is hard to change after a million rows exist, so spend 10 minutes thinking now.
+
+Words to know:
+- **KISS**: prefer the least complicated thing that works.
+- **YAGNI**: do not add features until they are really needed.
+- **Speculative generality**: hooks and options added for futures that never arrive.
+- **Reversibility**: how cheap a decision is to undo; cheap ones can wait, expensive ones deserve thought.
+- **Simple versus easy**: simple means few tangled parts; easy means familiar to you.
+
 ## Simple is not easy
 
 Rich Hickey separates **simple** (one concern, not interleaved) from **easy** (familiar, near at hand). A global variable is easy and not simple. KISS read as "use what is

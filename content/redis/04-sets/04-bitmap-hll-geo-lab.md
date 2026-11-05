@@ -9,6 +9,23 @@ objectives:
   - Reproduce a GEOSEARCH BYRADIUS ... ASC WITHDIST result
 ---
 
+## Explain it like I'm 10
+
+This is a hands-on practice lesson for bitmaps, HyperLogLog and geo search. The browser tool cannot run those commands, so you rebuild their logic in small JavaScript programs to really see how they work.
+
+Think of building a toy model of a clock with cardboard to understand how the real one ticks. You are not using the real clock, but the gears move the same way.
+
+Tiny example: bit 0 in Redis is the leftmost bit of the first byte, so setting bit 0 makes the byte 10000000, which is 128, not 1. A retention check with AND on two days' bitmaps 1101 and 1011 gives 1001, so 2 users came back. A full-size HyperLogLog uses about 12 KB (16,384 tiny counters), with an error near 0.81 percent; small ones start in a smaller "sparse" form.
+
+**Words to know**
+- **Lab**: an exercise lesson focused on practice.
+- **Most significant bit**: the leftmost, biggest-value bit in a byte.
+- **Bit addressing**: working out which byte and which bit an offset refers to.
+- **Retention**: users who came back on a later day.
+- **Standard error**: the typical size of an estimate's mistake.
+- **GEOSEARCH BYRADIUS**: returns places within a distance of a point.
+- **Model**: code that copies the rules of a real system.
+
 ## Why this lab is in JavaScript
 
 The course emulator does **not** implement `SETBIT`, `BITCOUNT`, `BITOP`, `PFADD`/`PFCOUNT` or the

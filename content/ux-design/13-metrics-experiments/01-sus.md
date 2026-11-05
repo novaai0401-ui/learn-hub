@@ -8,6 +8,22 @@ objectives:
   - Report task success with a confidence interval
 ---
 
+## Explain it like I'm 10
+
+The System Usability Scale, SUS, is a quick ten-question survey people fill in after using a product. It gives a score from 0 to 100. This lesson also covers measuring whether people complete tasks and how long they take.
+
+It is like a ten-question feedback card after a school trip, with answers from "strongly disagree" to "strongly agree". You turn the answers into one score so you can compare trips.
+
+Tiny example: each answer is 1 to 5. For odd questions, the positive ones, score the answer minus 1. For even questions, the negative ones, score 5 minus the answer. Add the ten, then multiply by 2.5. A total of 28 becomes 70. Around 68 is often quoted as average. Also, 8 of 10 users finished the task, an 80 percent success rate.
+
+Words to know:
+- SUS: System Usability Scale, a ten-item usability survey.
+- Likert scale: answers from strongly disagree to strongly agree.
+- Task success: whether a user completes a task.
+- Time on task: how long a task takes.
+- Benchmark: a reference score to compare against.
+- Positive and negative items: questions worded so agreeing is good or bad.
+
 ## SUS
 
 John Brooke's 10-item scale (1996), alternating positive and negative statements, each 1 to 5. Odd items score `r - 1`, even items `5 - r`. Sum and multiply by 2.5, giving 0 to 100. **It is not a percentage.** Sauro's benchmark mean is about 68.

@@ -8,6 +8,23 @@ objectives:
   - Build a 1:1 agenda that prioritises the report's topics
 ---
 
+## Explain it like I'm 10
+
+Delegation means handing someone not just a task, but the goal and the freedom to decide how. A one-on-one is a regular private chat between a lead and a team member that is mainly about the team member.
+
+**Picture it:** asking a friend to "buy these five items" is a task. Saying "we need snacks for six people for under ten pounds, you choose" is delegating the outcome. A new helper may need the list; an experienced one just needs the goal.
+
+**Tiny example:** four levels of delegation: Tell ("do it this way"), Recommend ("look into it, I decide"), Decide and inform ("you choose, tell me what"), and Own ("it's yours, shout if you need help"). You pick the level by two things: how skilled the person is, and how risky the task is. A junior changing the live CDN setup gets "Tell"; a junior building a small internal page gets "Decide and inform", because mistakes there are cheap lessons.
+
+In a one-on-one, the team member brings the agenda: worries, growth, ideas. Status updates belong elsewhere.
+
+**Words to know:**
+- **Delegation**: giving someone responsibility for an outcome.
+- **Level of delegation**: how much decision power you hand over.
+- **Micromanagement**: controlling every detail of someone's work.
+- **One-on-one (1:1)**: a regular private meeting between a lead and a report.
+- **Report**: a person whose work you lead.
+
 ## Why leads struggle to delegate
 
 Senior engineers became leads by being the best at doing the work. The trap is to keep doing it: you take the hardest tickets, review every PR, and make every decision. The team's throughput is then capped at yours, people stop growing, and you burn out. *The Manager's Path* calls out exactly this transition: your job shifts from doing to enabling.

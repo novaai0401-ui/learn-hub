@@ -8,6 +8,22 @@ objectives:
   - Compute how many instances a failed dependency removes
 ---
 
+## Explain it like I'm 10
+
+Health checks are small questions the platform asks your app regularly: "Have you finished starting? Are you still alive? Are you ready for visitors?" Answering them well prevents both dead apps getting traffic and healthy apps being restarted by mistake.
+
+Think of a nurse checking on a patient. "Are you awake yet?" is startup. "Is your heart beating?" is liveness; if not, take action. "Are you ready to see visitors?" is readiness; if not, ask visitors to wait, but do not panic.
+
+Tiny example: the liveness check only asks "is the process responding?" The readiness check also asks "can I reach my database?" If liveness checked the database too, a 30-second database outage would make every app restart at once, which makes things worse: a cascade failure.
+
+Words to know:
+- **Probe**: a regular health check by the platform.
+- **Startup probe**: waits until the app has finished starting.
+- **Liveness probe**: restarts the app if it is stuck.
+- **Readiness probe**: removes the app from traffic until ready.
+- **Shallow / deep check**: checks only itself / also checks dependencies.
+- **Cascade failure**: one failure triggering many others.
+
 Probe syntax is in the Kubernetes track (`03-pods/03-probes`) and Docker's `HEALTHCHECK` in its track. The design points:
 
 | Probe | Failure action | Question |

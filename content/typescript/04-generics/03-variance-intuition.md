@@ -8,6 +8,23 @@ objectives:
   - Use `in`/`out` variance annotations on type parameters
 ---
 
+## Explain it like I'm 10
+
+Variance is about when a container of one type can be used where a container of a related type is expected. A box of dogs can be used where a box of animals is expected if you only read from it. But if someone could put a cat into your "box of animals", it was unsafe to hand over a box of dogs. With functions, the direction flips for inputs.
+
+Think of a vet who treats any animal versus a vet who treats only dogs. If you need someone to treat your dog, the any-animal vet is fine. If you need someone for any animal, the dog-only vet is not.
+
+Example: a function that accepts Animal can be used where one accepting Dog is needed, not the other way round.
+
+Where the picture stops working: TypeScript lets arrays go the risky way (Dog[] as Animal[]) for convenience, which is technically unsound.
+
+**Words to know**
+- **Covariant**: subtype relation goes the same direction (outputs, reading).
+- **Contravariant**: the relation flips (inputs, parameters).
+- **Invariant**: must be exactly the same type.
+- **Soundness**: the guarantee that type-correct code never has type errors at runtime.
+- **in / out annotations**: markers declaring a type parameter's variance.
+
 ## The vocabulary
 
 Given `Dog` is a subtype of `Animal`:

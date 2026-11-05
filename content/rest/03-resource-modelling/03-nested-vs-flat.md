@@ -8,6 +8,23 @@ objectives:
   - Use nesting as a scoping (and authorization) tool, not a hierarchy dump
 ---
 
+## Explain it like I'm 10
+
+Sometimes one resource belongs to another, like a customer's orders. You can show that by nesting the address, or keep addresses flat and filter instead. Each shape has trade-offs, and nesting must be checked on the server.
+
+Think of finding a toy. "Toy box in Ana's room, second shelf, red car" is a nested address. "Red car number 17" is a flat one. Nested addresses show where things belong, but long chains are hard to use, and if you move the toy to Leo's room its address breaks.
+
+Tiny example: /customers/5/orders lists customer 5's orders. /orders/42 is the one true address of order 42. If someone asks for /customers/5/orders/42 but order 42 belongs to customer 9, the server must say "not found", not hand it over.
+
+A good rule of thumb is to nest only one level deep.
+
+Words to know:
+- **Nested URI**: a path that shows parent and child, like /customers/5/orders.
+- **Flat URI**: a top-level path, often filtered, like /orders?customer=5.
+- **Canonical URI**: the single official address of a resource.
+- **One-level rule**: avoid nesting deeper than parent and child.
+- **Authorization**: checking whether the caller may access this resource.
+
 ## Two shapes
 
 ```text

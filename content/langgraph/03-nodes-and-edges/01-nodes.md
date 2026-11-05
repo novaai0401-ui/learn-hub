@@ -8,6 +8,21 @@ objectives:
   - Know every legal node return value
 ---
 
+## Explain it like I'm 10
+
+A node is just a function: it reads the state and gives back the changes it wants. It can also read extra settings about this particular run, like which customer it is serving.
+
+Think of a worker at a sandwich shop. They look at the order ticket (state), add their part (cheese), and also glance at a sticky note from the manager saying "this shop is the downtown branch" (config or context). The sticky note is not part of the sandwich.
+
+Example: a node gets `state = {"question": "refund?"}` and context `tenant = "shop_a"`. It returns `{"answer": "Shop A refunds in 7 days"}`.
+
+Words to know:
+- **Node**: a function that takes state and returns an update.
+- **Update**: a dictionary of only the keys that change.
+- **Config**: per-run settings passed when you call the graph, such as a thread id.
+- **Runtime context**: typed per-run data, like a user or tenant, that is not stored in state.
+- **Tenant**: one customer organization in an app shared by many.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

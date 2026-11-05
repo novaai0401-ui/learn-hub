@@ -8,6 +8,23 @@ objectives:
   - Avoid the exhausted-iterator bug
 ---
 
+## Explain it like I'm 10
+
+Every Python loop follows one simple deal: "give me a helper that hands out items, then keep asking it for the next one until it says none are left". This explains why some things can be looped over many times and others only once.
+
+Think of a book and a bookmark. The book (an iterable) can be read again and again. The bookmark (an iterator) remembers your page and moves forward one page each time you ask. At the end, that bookmark is used up; to reread, you need a fresh bookmark.
+
+Tiny example: from the list 10, 20, 30, ask its helper twice and get 10 and 20; ask for the rest and get 30; ask again and get nothing. The list itself can hand out a new helper any time. A map of squares summed once gives 14; summed again it gives 0.
+
+Words to know:
+- **Iterable**: something you can loop over.
+- **Iterator**: the helper that remembers your place.
+- **iter() / next()**: get a fresh iterator / get the next item.
+- **StopIteration**: the "I have run out" signal.
+- **Single-pass**: can be gone through only once.
+- **Exhausted**: already handed out everything.
+- **yield from**: hands out every item of another iterator.
+
 ## What `for` really does
 
 ```python

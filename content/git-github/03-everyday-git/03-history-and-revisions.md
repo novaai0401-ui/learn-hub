@@ -8,6 +8,23 @@ objectives:
   - Search history by content with -S and -G
 ---
 
+## Explain it like I'm 10
+
+Git's history is a long chain of commits, and this lesson teaches the short ways to name a commit and to search history for the change you need.
+
+Think of a family tree. "My parent" is one step back, "my grandparent" is two steps back. In Git, "HEAD~1" means one step back and "HEAD~2" means two. If a commit has two parents (a merge), "^2" means the second parent, like "my other parent".
+
+Tiny example: main has commits A, B, C, D. "HEAD~2" is B. "main..feature" means "commits on feature that are not on main". "git log -S total" finds the commit that added or removed the word "total".
+
+Words to know:
+- **Revision**: any way of naming a commit, like an id, branch or HEAD~3.
+- **~ (tilde)**: go back along first parents.
+- **^ (caret)**: pick which parent of a merge commit.
+- **A..B**: commits reachable from B but not from A.
+- **A...B**: commits on either side but not on both.
+- **Pickaxe (-S / -G)**: search for commits that changed a given string or pattern.
+- **--first-parent**: follow only the main line through merges.
+
 ## Naming commits
 
 | Syntax | Meaning |

@@ -8,6 +8,21 @@ objectives:
   - Plan an incremental migration where both routers coexist
 ---
 
+## Explain it like I'm 10
+
+Next.js has two ways to organise pages. The older Pages Router uses a pages folder and special data functions. The newer App Router uses an app folder, Server Components, and nested layouts. Both can live in one project while you move pages over one by one.
+
+Think of a school moving from an old building to a new one. For a while, some classes are in the old building and some in the new, but each class has exactly one room.
+
+Example: pages/blog.tsx and app/shop/page.tsx can both exist. /blog is handled by the old router, /shop by the new one. You cannot have the same path in both.
+
+**Words to know**
+- **Pages Router**: the original router, using the pages directory.
+- **App Router**: the newer router, using the app directory and Server Components.
+- **getServerSideProps / getStaticProps**: Pages Router functions for loading data.
+- **Incremental migration**: moving routes gradually.
+- **Route ownership**: which router serves a given path.
+
 ## Two routers, one framework
 
 The **Pages Router** (`pages/`) is the original model (Next 9-12 era, still supported in 16). The

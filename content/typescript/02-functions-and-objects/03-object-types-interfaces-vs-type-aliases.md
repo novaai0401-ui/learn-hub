@@ -8,6 +8,25 @@ objectives:
   - Explain declaration merging and when it matters
 ---
 
+## Explain it like I'm 10
+
+Most data is objects with named fields. TypeScript lets you describe their shape: which fields exist, which are optional, which cannot be changed, and what to expect for fields whose names you do not know ahead of time. There are two ways to name such a shape, interface and type, and they are mostly alike with a few real differences.
+
+Think of a form with boxes: Name (required), Email (optional), ID (printed, cannot be changed).
+
+Example: interface User { readonly id: number; name: string; email?: string }. A user without a name is an error; changing id is an error.
+
+Where the picture stops working: readonly is only checked before the code runs, and it is shallow. A readonly list field cannot be swapped for a new list, but you can still push into the list.
+
+**Words to know**
+- **Object type**: a description of an object's fields and their types.
+- **Optional member (?)**: a field that may be missing.
+- **readonly member**: a field that cannot be reassigned.
+- **Index signature**: a rule for any key, like { [key: string]: number }.
+- **interface**: a named object shape that can be extended and merged.
+- **type alias**: a name for any type, including unions.
+- **Intersection (&)**: combining types so a value must satisfy all of them.
+
 ## Object type members
 
 ```typescript run

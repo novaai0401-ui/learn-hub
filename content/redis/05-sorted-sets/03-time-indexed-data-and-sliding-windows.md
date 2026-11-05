@@ -8,6 +8,22 @@ objectives:
   - Understand uniqueness constraints on members and how to make them unique
 ---
 
+## Explain it like I'm 10
+
+If you use the time as the score, a sorted set becomes a timeline. You can ask "what happened in the last minute?" and throw away old entries. This also powers a fair rate limiter.
+
+Think of a bouncer with a notebook who writes the exact time each person enters. To check "has this person come in more than 3 times in the last minute?", the bouncer crosses out entries older than a minute and counts what is left.
+
+Tiny example: a user makes requests at seconds 10, 30, 55 and 65. At second 65, remove anything older than second 5, count 4, and if the limit is 3, refuse. You can also schedule a job by giving it a future time as its score and picking it up once that time passes.
+
+**Words to know**
+- **Timestamp**: a number representing a moment in time.
+- **Time-indexed data**: entries sorted by when they happened.
+- **ZREMRANGEBYSCORE**: delete members within a score range, here old times.
+- **Sliding window**: a time span, like "the last 60 seconds", that moves with now.
+- **Rate limiter**: a rule capping how many actions are allowed per time span.
+- **Delayed delivery**: holding a job until its scheduled time.
+
 ## Timestamp as score
 
 With score = unix time, a sorted set is a time-ordered index. Members must be **unique**, so if two

@@ -8,6 +8,23 @@ objectives:
   - Explain thread-pool and GC sizing effects of CPU limits
 ---
 
+## Explain it like I'm 10
+
+You can limit how much memory and CPU a container may use. If it goes over the memory limit, the kernel kills it. Programs like Node.js and Java must be told their limits so they stay inside them gracefully.
+
+Think of a child with a lunchbox that only fits so much. If they try to stuff in more, the lid pops and everything falls out (killed for out of memory). A sensible child knows the box size and packs a bit less, leaving room for the drink.
+
+Tiny example: --memory=512m. A Node app should set its heap to about 384 MB, leaving room for buffers and native memory. A Java app uses MaxRAMPercentage=75 to use about 384 MB of heap; by default it takes only 25%. If heap plus everything else grows past 512 MB, the kernel OOM-kills it with exit code 137. --cpus=1.5 gives one and a half cores' worth of time.
+
+**Words to know**
+- **--memory**: the hard memory limit.
+- **--cpus**: the CPU time limit, in cores.
+- **OOM kill**: the kernel killing a process for using too much memory.
+- **Heap**: memory a runtime uses for objects.
+- **V8 heap / max-old-space-size**: Node's object memory and its size setting.
+- **MaxRAMPercentage**: the JVM setting for heap as a share of the container limit.
+- **Headroom**: memory left for things outside the heap.
+
 ## Flags
 
 ```bash

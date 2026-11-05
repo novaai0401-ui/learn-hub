@@ -8,6 +8,24 @@ objectives:
   - Assert on contracts (status, schema, headers), not implementation
 ---
 
+## Explain it like I'm 10
+
+Testing an API means sending it requests and checking the answers. FastAPI's TestClient does that without a real server. pytest organises the tests, and async tests use httpx with a special transport.
+
+Think of a flight simulator. Pilots practise real controls and real responses, but no plane leaves the ground. TestClient is the simulator for your API.
+
+Tiny example: client.post("/items", json={"name": "Lamp", "price": 10}) returns 201, and a GET of the new id returns the same item. A fixture creates the client for each test, and using it as `with TestClient(app)` runs the app's lifespan. An async test uses AsyncClient with ASGITransport(app), which skips the lifespan unless you add LifespanManager. Good tests check the status code and the body, plus the headers that are part of the contract, like WWW-Authenticate.
+
+**Words to know**
+- **TestClient**: sends requests to your app in tests without a network.
+- **pytest**: Python's popular test framework.
+- **Fixture**: a reusable setup function pytest gives to tests.
+- **httpx.AsyncClient**: an async HTTP client used for async tests.
+- **ASGITransport**: lets httpx call an ASGI app directly.
+- **pytest-anyio / pytest-asyncio**: plugins for running async tests.
+- **Assert**: check that something is true.
+- **Test pyramid**: many small fast tests, fewer big slow ones.
+
 ## TestClient (the default for most suites)
 
 ```python

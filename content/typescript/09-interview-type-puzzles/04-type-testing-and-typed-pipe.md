@@ -9,6 +9,22 @@ objectives:
   - Implement pipe and compose at runtime, including the empty case
 ---
 
+## Explain it like I'm 10
+
+Types can have bugs too, so you can test them. Helper types check "is A exactly equal to B?", and a special comment checks that a line is supposed to fail. The lesson also types pipe, which chains functions so each output feeds the next input, and checks the chain fits together.
+
+Think of a domino line. Each domino must face the right way to knock over the next. Typing pipe means checking every pair of dominoes lines up before you push the first.
+
+Example: pipe(toNumber, double, toText) is fine if toNumber gives a number and double takes a number. Swapping double for a function that takes text is a type error.
+
+**Words to know**
+- **Type test**: a compile-time check that a type is what you expect.
+- **Equal<A, B>**: a helper that is true only when types match exactly.
+- **@ts-expect-error**: a comment asserting the next line has a type error.
+- **tsd / expectTypeOf**: tools for writing type tests.
+- **pipe / compose**: chain functions left to right / right to left.
+- **Overloads**: several signatures, one per chain length.
+
 ## Why test types
 
 Libraries (and shared app utilities like `useForm<T>` or a typed API client) export types as part of their contract. A refactor that turns a return type into `any` passes every runtime test. Type tests are files that **fail to compile** if the types regress; they run as part of `tsc --noEmit` in CI.

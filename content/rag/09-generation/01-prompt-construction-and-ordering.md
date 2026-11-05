@@ -8,6 +8,28 @@ objectives:
   - Explain lost in the middle and measure reordering strategies
 ---
 
+## Explain it like I'm 10
+
+After finding the right passages, we still have to hand them to the AI in a good way. This lesson is about how to lay out the prompt, how many passages fit, and where to put the most important one.
+
+Think of packing a school bag with a weight limit. You put in the most useful books first, skip one that does not fit, and keep going with smaller ones. Then think of a long list of notes: people remember the first and last items best and tend to skim the middle. AI models behave a bit like that too.
+
+Tiny example: you have 6 passages, with r1 the best. Putting r1 and r2 at the two ends of the list and the weakest ones in the middle helps the model notice the best ones.
+
+Good prompt habits:
+- Mark each source clearly with an id, so the model can cite it.
+- Tell the model to say "I don't know" when the sources do not answer.
+
+Where the picture stops working: newer models skim the middle less than older ones, but the effect has not fully gone, so ordering is still worth doing.
+
+Words to know:
+- **Prompt**: everything sent to the AI in one request.
+- **Token budget**: the most tokens you are willing to send.
+- **Packing**: choosing which passages fit inside the budget.
+- **Lost in the middle**: models use information at the start and end better than in the middle.
+- **Abstention**: answering "I don't know" instead of guessing.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

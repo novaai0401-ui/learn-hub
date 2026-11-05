@@ -8,6 +8,26 @@ objectives:
   - Explain when the closed form fails and what to use instead
 ---
 
+## Explain it like I'm 10
+
+Linear regression draws the best straight line (or flat sheet, with more inputs) through data points, so you can predict a number. It is the simplest learning model and a great baseline.
+
+Picture laying a stiff ruler over dots on paper so that, overall, the dots are as close to it as possible. "Close" means squaring each vertical miss and averaging: the mean squared error. For a line there is a formula that jumps straight to the best ruler position in one calculation, no trial and error. That formula is the **normal equation**.
+
+Tiny example: points (0, 1), (1, 3.1), (2, 4.9), (3, 7.2), (4, 8.8). The best line starts at about 1.06 and rises about 1.97 per step.
+
+The formula has limits: it gets slow with huge numbers of features, it wobbles when two features are near copies, and most models have no such formula, which is why the next lesson uses gradient descent.
+
+Words to know:
+
+- **Weight**: how much the prediction changes per unit of a feature.
+- **Intercept (bias)**: the prediction when all features are zero.
+- **Bias trick**: a column of ones so the intercept acts like a weight.
+- **Closed form**: an answer computed directly, without iterating.
+- **Residual**: actual minus predicted.
+- **R squared**: share of variation explained; 1 is perfect.
+- **Multicollinearity / VIF**: near-copy features, and a score of how badly that inflates weight uncertainty.
+
 ## The model
 
 `ŷ = w₁x₁ + ... + w_d x_d + b = Xw + b`. One weight per feature plus an intercept. The **bias trick**:

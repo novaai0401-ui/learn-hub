@@ -8,6 +8,22 @@ objectives:
   - Write a deframer that handles messages split across or packed into DATA frames
 ---
 
+## Explain it like I'm 10
+
+Every gRPC message is wrapped in a tiny 5-byte header before it is sent. The header says whether the message is compressed and how long it is. This lets the receiver find where each message ends, even when a stream carries many messages.
+
+Think of a train of carriages. Before each carriage, a small sign says "this carriage is compressed: yes or no" and "it is 120 seats long". The station can then count off exactly 120 seats and know the next sign follows. HTTP/2 might cut the train at random points to fit its tracks, but the signs let you rebuild every carriage.
+
+Tiny example: a 3-byte message is sent as 00 00 00 00 03, followed by the 3 bytes. The first 00 means "not compressed"; the next four bytes are the length 3, biggest byte first. A deframer collects bytes until it has 5 for the header, then that many more for the message.
+
+Words to know:
+- **Framing**: marking where each message starts and ends.
+- **Length prefix**: a size written before the data.
+- **Compressed flag**: one byte saying whether the message is compressed.
+- **Big-endian**: the largest byte is written first.
+- **DATA frame**: the HTTP/2 frame that carries body bytes.
+- **Deframer**: code that splits a byte stream back into messages.
+
 ## The format
 
 From the gRPC over HTTP/2 protocol spec (`PROTOCOL-HTTP2.md` in the grpc repo):

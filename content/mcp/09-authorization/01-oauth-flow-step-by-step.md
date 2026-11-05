@@ -8,6 +8,22 @@ objectives:
   - Implement PKCE S256 and the authorization URL with the resource parameter
 ---
 
+## Explain it like I'm 10
+
+Remote MCP servers often need to know who you are and what you allowed. MCP uses **OAuth 2.1**: you log in on a separate sign-in service, and the app receives a pass (an access token) it shows the server. The app never sees your password.
+
+Think of a theme park. The ride (the MCP server) says "show a wristband." The sign says which ticket booth gives them. You go to the booth (the authorization server), prove who you are, and get a wristband for that park only. Then you show it at the ride.
+
+Tiny example: the client calls the server and gets 401 "you need a token." The 401 points to a document listing the right sign-in service. The client opens that service in the browser with a secret-check code, Mia signs in, and the client swaps the returned code for a token meant just for this server.
+
+Words to know:
+- **Access token**: a pass proving permission to use a server.
+- **Authorization server**: the service that signs you in and issues tokens.
+- **401**: the HTTP code for "not authenticated."
+- **Protected Resource Metadata**: a document saying which authorization server protects a server.
+- **PKCE**: a check proving the app swapping the code is the one that started the login.
+- **Resource indicator**: a parameter naming which server the token is for.
+
 ## Roles
 
 | OAuth role | In MCP |

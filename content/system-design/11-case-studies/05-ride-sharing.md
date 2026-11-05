@@ -8,6 +8,24 @@ objectives:
   - Model the trip lifecycle as a state machine with strong consistency on assignment
 ---
 
+## Explain it like I'm 10
+
+This case study designs a ride-sharing app like Uber: tracking millions of drivers on a map, finding the nearest ones to a rider, making sure only one driver gets each trip, and following the trip from start to finish.
+
+Think of a town map divided into numbered squares. Every few seconds each driver says "I'm in square 42". To find drivers near you, look in your square and its neighbours, because someone just across the line may be closer than someone at the far side of your own square. When a driver says yes to a trip, it is like grabbing the last chair: only the first grab counts.
+
+Tiny example: two matchers try to give driver Dan to trip 1 and trip 2 at the same moment. The rule "assign only if Dan has no trip yet" lets trip 1 win and trip 2 fails, so it picks another driver.
+
+Words to know:
+- **Geospatial index**: a structure for quickly finding things near a location.
+- **Geohash**: a short code for a map square; nearby places usually share a prefix.
+- **Quadtree / H3**: other ways of cutting a map into cells (squares, hexagons).
+- **Haversine distance**: the formula for distance between two points on a globe.
+- **Matching**: choosing which driver gets an offer for a ride.
+- **State machine**: a set of allowed states (requested, accepted, on trip, done) and moves between them.
+- **Compare-and-set**: an update that only succeeds if the value is still what you expected.
+- **Surge**: raising prices when demand is much higher than supply in an area.
+
 ## Requirements
 
 Rider requests a ride, sees ETA and price; nearby drivers get offers; one accepts; live tracking; payment at the end. 5M active drivers sending location every 4 s ≈ 1.25M updates/s; match in < 1 s p99; a driver must never be assigned two trips.

@@ -8,6 +8,22 @@ objectives:
   - Write a multi-stage Dockerfile with a JRE runtime and container-aware JVM flags
 ---
 
+## Explain it like I'm 10
+
+A Spring Boot app usually ships as one big jar file. If you put that jar in an image as one layer, every small code change re-uploads everything. Splitting the jar into layers means only your changed code needs re-uploading.
+
+Think of a school bag where you keep heavy textbooks that never change, and a thin homework folder that changes daily. If you had to carry the whole bag to the teacher every day to swap one sheet, that is wasteful. Instead, the teacher keeps the textbooks, and you only bring the folder.
+
+Tiny example: a 78 MB fat jar becomes four layers: dependencies (75 MB), spring-boot-loader, snapshot-dependencies, and application (2.7 MB). After a code change, only the 2.7 MB application layer is pushed. The runtime image uses only a JRE, not the full JDK and Maven.
+
+**Words to know**
+- **Jar**: a Java archive file holding compiled code.
+- **Fat jar**: a jar containing the app and all its libraries.
+- **Layered jar**: a jar that can be extracted into separate layers.
+- **jarmode=tools extract**: the Spring Boot command to split the jar into layers.
+- **JDK / JRE**: tools for building Java, and the smaller set for running it.
+- **Maven**: a Java build tool.
+
 ## The fat-jar problem
 
 `COPY target/app.jar /app.jar` puts 60-90 MB (mostly dependencies) in **one** layer. Change one line of code and the

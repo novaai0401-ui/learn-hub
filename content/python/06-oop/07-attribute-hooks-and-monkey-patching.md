@@ -8,6 +8,26 @@ objectives:
   - Explain monkey patching, when it is acceptable, and inspect code with dis
 ---
 
+## Explain it like I'm 10
+
+This lesson covers stepping in when someone looks up an attribute, and swapping parts of code while a program runs (monkey patching): handy in tests, risky if you forget to put things back.
+
+Think of a library desk. One librarian checks every single request (__getattribute__). Another only helps when a book is not on the shelf (__getattr__). Monkey patching is secretly swapping a book on the shelf: everyone gets the swap until you swap it back.
+
+Tiny example: a lazy proxy delays creating an expensive connection until someone first uses it, then prints "creating target". Replacing Client.fetch with a version returning "patched" changes every client everywhere until restored.
+
+Where the picture stops working: if the every-request librarian asks the desk about itself, it loops forever, so it must use the plain built-in lookup instead.
+
+Words to know:
+- **__getattribute__**: runs on every attribute lookup.
+- **__getattr__**: runs only when normal lookup fails.
+- **Recursion**: a function calling itself, here by accident.
+- **Proxy**: a stand-in passing requests to a real object.
+- **Lazy**: does work only when first needed.
+- **Monkey patching**: replacing attributes at run time.
+- **mock.patch**: patches in tests and restores automatically.
+- **Bytecode / dis**: Python's low-level instructions / a viewer for them.
+
 ## Two hooks, very different
 
 * `__getattribute__(self, name)` runs on **every** attribute access.

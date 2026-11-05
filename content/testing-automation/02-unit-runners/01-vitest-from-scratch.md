@@ -8,6 +8,24 @@ objectives:
   - Run it in CI with the right reporters
 ---
 
+## Explain it like I'm 10
+
+Vitest is a fast tool for running JavaScript and TypeScript tests. It shares setup with the Vite build tool, re-runs tests as you save files, and fits easily into CI. This lesson installs it, writes a first test, and covers its newer features.
+
+It is like a kitchen timer that also tastes the food. Every time you change the recipe, it quickly tastes again and tells you if something is off.
+
+Tiny example: you write a test checking sum of 2 and 3 is 5. Save the file, and in watch mode Vitest runs it at once and shows a green tick. In CI, you split 40 test files across 3 machines with --shard=1/3 and so on, called sharding. Each machine works out its own share without talking to the others.
+
+Words to know:
+- Vitest: a test runner built on Vite.
+- Vite: a fast build tool for web apps.
+- Config: a file of settings.
+- Watch mode: re-running tests automatically when files change.
+- CI: continuous integration, automatic checks on every change.
+- Sharding: splitting tests across machines.
+- Browser mode: running tests in a real browser instead of a pretend one.
+- Pool: the set of worker processes or threads running tests.
+
 ## Why Vitest
 
 Vitest reuses Vite's transform pipeline and config, so TypeScript, JSX and ESM work with no Babel setup, and its API is

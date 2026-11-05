@@ -8,6 +8,22 @@ objectives:
   - Walk a tree and generate series with WITH RECURSIVE
 ---
 
+## Explain it like I'm 10
+
+A subquery is a query inside another query. It can return one value, a list, or a whole temporary table. A correlated subquery refers to the outer query's row and runs per row. CTEs, written with WITH, give a subquery a name so the main query is easier to read. Recursive CTEs can walk through trees, like an org chart.
+
+Think of a family tree. A recursive CTE starts with grandma, then finds her children, then their children, and keeps going until there are no more.
+
+Example: WITH dept_avg AS (SELECT dept, AVG(salary) AS avg_sal FROM emp GROUP BY dept) names the department averages so the main query can join to them. A recursive CTE starting at Root (who has no manager) lists every employee under them with a depth: 0 for Root, 1 for Mia and Pia, 2 for their reports.
+
+**Words to know**
+- **Subquery**: a query nested inside another.
+- **Scalar subquery**: returns exactly one value.
+- **Correlated subquery**: references columns from the outer query.
+- **Derived table**: a subquery used in FROM.
+- **CTE (Common Table Expression)**: a named subquery defined with WITH.
+- **WITH RECURSIVE**: a CTE that refers to itself to walk hierarchies.
+
 ## Kinds of subquery
 
 ```sql setup

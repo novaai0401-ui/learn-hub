@@ -8,6 +8,23 @@ objectives:
   - Set identity, default branch, editor, pull behaviour and useful aliases
 ---
 
+## Explain it like I'm 10
+
+Before you use Git you install it and tell it a few things about you, like your name and email, so every saved change is labelled with its author. Git keeps these settings at different levels, from "the whole computer" down to "just this one project".
+
+Think of house rules. The city has rules, your family has rules, and your bedroom has its own rules. If your bedroom rule says "lights out at 9" and the family rule says "lights out at 10", the bedroom rule wins in your room, because the closest rule wins.
+
+Tiny example: your global setting says your email is sam@home.example, but in the work project you set sam@work.example. Commits in the work project use the work email; everywhere else uses the home one.
+
+Words to know:
+- **Config**: a stored setting that changes how Git behaves.
+- **System level**: settings for every user on the machine.
+- **Global level**: settings for you, in every project.
+- **Local level**: settings for one repository only.
+- **Worktree level**: settings for one extra checkout of a repository.
+- **Precedence**: the rule for which setting wins when two disagree (the most specific one).
+- **Identity**: the name and email stamped on your commits.
+
 ## Install
 
 | OS | Command |

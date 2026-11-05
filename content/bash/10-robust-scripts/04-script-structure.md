@@ -8,6 +8,22 @@ objectives:
   - Apply the security checklist for shell scripts
 ---
 
+## Explain it like I'm 10
+
+A production script should follow a familiar shape so anyone can read it, run it safely twice, and trust it to clean up after itself. This lesson gives a template and the habits behind it.
+
+Think of a well-run school trip. There is a plan at the top, a clear list of rules, a register of who came, a clean-up at the end no matter what happens, and a lock so two buses do not leave for the same trip at once.
+
+Tiny example: a backup script that starts with strict mode, prints logs to the error channel, checks that tar exists, makes a temp file with mktemp, removes it with a trap, writes the result to a new file and then renames it so readers never see half a file.
+
+Words to know:
+- **Template**: a standard skeleton to start every script from.
+- **die / usage**: helpers that print an error or help text and stop.
+- **mktemp**: makes a unique temp file safely.
+- **flock**: a lock so only one copy runs at a time.
+- **Atomic write**: write to a temp file, then rename, so readers see all or nothing.
+- **Idempotent**: safe to run twice with the same result.
+
 ## The template
 
 ```bash

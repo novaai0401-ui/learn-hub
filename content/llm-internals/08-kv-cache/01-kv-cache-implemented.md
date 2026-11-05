@@ -8,6 +8,26 @@ objectives:
   - Count multiply-adds with and without the cache
 ---
 
+## Explain it like I'm 10
+
+Writing one token at a time, the simple way redoes the work for every earlier token at every step, though those results never change. A KV cache saves each earlier token's key and value the first time, so each new step only does the work for the one new token.
+
+Imagine adding up a shopping list. With each new item, you could re-add the whole list, or keep a running total on a sticky note and add just the new item. The sticky note is the cache. Same answer, far less work.
+
+Where the picture stops working: the cache keeps every past key and value, not one total, so it grows with each token and each new token still looks through all of it.
+
+Tiny example: writing token number 100 without a cache means redoing 100 tokens' worth of projections; with a cache, you do one token's worth and look up the other 99.
+
+Two phases appear. **Prefill** reads the whole prompt at once and fills the cache. **Decode** then adds one token per step, trading computing for memory.
+
+Words to know:
+- **KV cache**: stored keys and values of all past tokens, per layer.
+- **Query**: not cached, because only the newest token's query is ever needed.
+- **Prefill**: processing the prompt in one parallel pass.
+- **Decode step**: generating one new token using the cache.
+- **Multiply-adds**: the basic arithmetic operations used to measure work.
+- **Exact optimisation**: a speed-up that gives exactly the same results.
+
 ## The waste in naive generation
 
 Without a cache, generating token t+1 runs the full forward over all t tokens again, although keys and values of

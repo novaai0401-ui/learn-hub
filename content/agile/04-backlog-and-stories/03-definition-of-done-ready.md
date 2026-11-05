@@ -7,6 +7,20 @@ objectives:
   - Explain why DoR is not in the Guide and its danger
 ---
 
+## Explain it like I'm 10
+
+The Definition of Done is the team's shared checklist for when any piece of work is truly finished, such as tested, reviewed and documented. The Definition of Ready is an optional checklist for when an item is clear enough to start. Done is part of Scrum; Ready is not.
+
+Think of tidying your room. "Done" means bed made, toys away, floor clear, not just "I moved stuff around". "Ready" is like having bin bags before you start.
+
+Tiny example: a feature works on one laptop but has no tests and was never reviewed. By the Definition of Done it is not done, so it is not part of the Increment.
+
+Words to know:
+- **Definition of Done (DoD)**: the quality standard every Increment must meet.
+- **Definition of Ready (DoR)**: an optional team agreement about when items can be pulled in.
+- **Increment**: work that meets the DoD.
+- **Gate**: a strict rule that blocks progress; a too-strict DoR can become one.
+
 ## Done
 
 The DoD is a formal description of the Increment's state when it meets the required quality. It creates transparency: everyone knows what Done means. A real example:

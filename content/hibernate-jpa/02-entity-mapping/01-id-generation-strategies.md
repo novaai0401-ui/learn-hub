@@ -8,6 +8,23 @@ objectives:
   - Argue why SEQUENCE is the default recommendation on Postgres
 ---
 
+## Explain it like I'm 10
+
+Every row needs a unique id. Hibernate can get ids in several ways, and each costs different amounts of database work. One popular way quietly stops Hibernate from sending many inserts together.
+
+Think of numbering raffle tickets. IDENTITY is asking the office for a number each time you sell one, so you must walk there before every sale. SEQUENCE with a pool is taking 50 numbers at once and handing them out yourself. UUID is each seller making a random code so long that clashes practically never happen, with no trip at all.
+
+Tiny example: saving 100 books with IDENTITY needs 100 separate inserts, because each must run to get its id. With SEQUENCE and allocationSize 50, Hibernate asks the sequence only 3 times (on a brand-new sequence the very first answer covers just one id, then each answer covers 50) and can batch the inserts.
+
+**Words to know**
+- **@GeneratedValue**: tells Hibernate to create the id.
+- **IDENTITY**: the database makes the id during the INSERT.
+- **SEQUENCE**: a database counter object Hibernate asks for numbers.
+- **allocationSize / pooled optimizer**: how many numbers to reserve per trip.
+- **TABLE**: ids from a special table; portable but slow.
+- **UUID**: a 128-bit random identifier.
+- **JDBC batching**: sending many statements in one go.
+
 ## Why the strategy matters
 
 Hibernate must know an entity's id **at persist time**, because the persistence context is a map keyed by id.

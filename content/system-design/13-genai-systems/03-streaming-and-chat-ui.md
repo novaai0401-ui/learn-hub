@@ -8,6 +8,24 @@ objectives:
   - Design a chat UI that renders incrementally, stays responsive and accessible, and renders model output safely
 ---
 
+## Explain it like I'm 10
+
+Streaming means showing an AI's answer word by word as it is produced, instead of making the user wait for the whole thing. This lesson covers how the words travel from the model to the screen without getting stuck, and how to design a chat interface that stays smooth and safe.
+
+Think of a relay of kids passing notes down a line from the kitchen to your table. If any kid in the line waits to collect the whole stack before passing it on, the stream stops being a stream. On your table, instead of rewriting the page for every single word, you add new words in small batches each moment, so your hand does not get tired.
+
+Tiny example: an answer of 600 tokens at 50 tokens per second takes 12 seconds to finish, but the first words can appear in under one second. If 100 tokens arrive each second, updating the screen about 60 times a second instead of 100 keeps it smooth.
+
+Words to know:
+- **Streaming response**: sending output in pieces as it is produced.
+- **SSE**: server-sent events, a simple one-way stream over HTTP.
+- **Buffering**: a hop holding data until it has a lot, which breaks streaming.
+- **BFF**: a small server between the browser and the model provider.
+- **AbortController**: the browser tool that cancels a request, used by a Stop button.
+- **Animation frame**: one screen repaint, about every 16 milliseconds.
+- **Virtualised list**: drawing only the messages that are on screen.
+- **Sanitiser**: code that strips dangerous HTML from model output before showing it.
+
 ## Why stream
 
 A 600-token answer at 50 tokens/s takes 12 s to finish but can start appearing in under a second (lesson 02). Streaming turns a 12 s wait into reading at the speed of generation, which is why every chat product does it. The design work is making the stream survive every hop between the model and the pixels.

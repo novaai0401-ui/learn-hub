@@ -8,6 +8,22 @@ objectives:
   - Handle a rejected push without creating a mess
 ---
 
+## Explain it like I'm 10
+
+A remote is another copy of your repository somewhere else, usually on a server like GitHub. Fetch downloads new commits from it, pull downloads and combines them into your branch, and push uploads your commits.
+
+Imagine a shared library and your own bookshelf. Fetch is checking what new books arrived at the library and bringing home copies, without mixing them into your shelf yet. Pull is fetching plus putting them into your shelf. Push is giving your new books to the library. The librarian refuses your push if the library has books you have not seen yet, so nobody's books get lost.
+
+Tiny example: origin/main has commit D that you do not. Your push is rejected. You run "git pull", get D, combine it, then push again.
+
+Words to know:
+- **Remote**: a named link to another repository, often called origin.
+- **HTTPS / SSH**: two ways to connect, by token or by key.
+- **Remote-tracking branch**: your local record of a remote branch, like origin/main.
+- **Refspec**: a rule mapping remote branch names to local ones.
+- **Bare repository**: a repository with history only and no working files, like a server copy.
+- **Upstream remote**: in a fork, the original project you copied.
+
 ## Remotes
 
 A remote is a named URL plus refspecs in `.git/config`:

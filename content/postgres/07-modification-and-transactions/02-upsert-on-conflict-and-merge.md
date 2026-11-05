@@ -8,6 +8,23 @@ objectives:
   - Use MERGE for multi-branch synchronization and know how it differs from ON CONFLICT
 ---
 
+## Explain it like I'm 10
+
+An upsert means "insert this, or if it already exists, update it", done safely in one step. MERGE goes further and syncs a whole table with another list of changes.
+
+Think of a sticker album. You get a sticker. If the slot is empty, you stick it in. If the slot already has one, you add 1 to "how many spares I have". Checking first and then sticking can go wrong if your friend sticks one in at the same moment.
+
+Tiny example: stock for "pen" is 5. An upsert of 3 pens finds pen already there and makes it 8. A new item "glue" gets inserted with 3. EXCLUDED means "the row I tried to insert".
+
+**Words to know**
+- **Upsert**: insert-or-update in one atomic action.
+- **ON CONFLICT**: the clause that says what to do when a unique key already exists.
+- **EXCLUDED**: the row you proposed, available inside DO UPDATE.
+- **Race condition**: a bug where two actions at the same time interfere.
+- **MERGE**: a statement that inserts, updates or deletes based on matching a source list.
+- **COPY**: a fast way to load many rows at once.
+- **Unlogged table**: a faster table that is not crash-safe.
+
 ## Why not SELECT then INSERT?
 
 ```sql setup

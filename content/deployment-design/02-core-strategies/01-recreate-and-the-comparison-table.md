@@ -8,6 +8,21 @@ objectives:
   - Justify recreate where it is correct
 ---
 
+## Explain it like I'm 10
+
+There are several ways to swap an old version of an app for a new one. This lesson gives the whole map in one table, then looks at the simplest: recreate, which means stopping the old version completely and then starting the new one.
+
+Think of changing a shop's display. Recreate is closing the shop for an hour, emptying the window and putting in the new display. Rolling is changing one shelf at a time while open. Blue-green is building the new display in a second window, then pulling the curtain across. Canary is showing the new display to a few customers first.
+
+Tiny example: an internal reporting tool used only 9 to 5 can be recreated at 8 p.m. with 2 minutes of downtime. It is simple, cheap, and avoids running two versions at the same time, which matters if they cannot share the database safely.
+
+Words to know:
+- **Recreate**: stop all old instances, then start new ones; brief downtime.
+- **Rolling update**: replace instances a few at a time.
+- **Blue-green**: run two full environments and switch traffic.
+- **Canary**: send a small share of traffic to the new version first.
+- **Downtime**: a period when the service is unavailable.
+
 ## The map
 
 | Strategy | What moves | Mixed versions? | Extra capacity | Rollback speed | Needs |

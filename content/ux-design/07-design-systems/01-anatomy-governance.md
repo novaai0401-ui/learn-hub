@@ -8,6 +8,23 @@ objectives:
   - Measure adoption and version safely
 ---
 
+## Explain it like I'm 10
+
+A design system is a shared kit of rules, styles and ready-made components that many teams use to build consistent products. It has foundations, like colours and spacing, components, like buttons, and patterns, like a sign-in flow. Governance decides how it is looked after and changed.
+
+It is like a Lego set with instructions. Every builder uses the same bricks and colours, so everything fits together. Someone decides which new bricks join the set, and how builders suggest new ones.
+
+Tiny example: 6 product teams use one Button component. A central team owns it. A product team needs a "loading" state, proposes it, and it is added in version 2.3 so all teams get it. A breaking change gets a major version.
+
+Words to know:
+- Design system: shared standards and components for building products.
+- Foundations: base choices like colour, type and spacing.
+- Component: a reusable piece of interface, like a button.
+- Pattern: a common solution made of components, like a form.
+- Governance: the rules for owning and changing the system.
+- Centralised or federated: one team owns it, or many teams share ownership.
+- Semantic versioning: numbering releases as major, minor and patch.
+
 ## Layers
 
 Style guide, pattern library and design system differ: a **design system** combines principles, tokens, components, patterns,

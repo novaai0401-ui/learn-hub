@@ -8,6 +8,23 @@ objectives:
   - Compare runs row by row
 ---
 
+## Explain it like I'm 10
+
+An eval harness is the small program that runs your AI system on every example, scores each answer, and prints a report. Most eval tools share the same four parts: a dataset, a task, scorers, and a report.
+
+It is like a school sports day. The dataset is the list of races. The task is a runner running one race. The scorers are the timekeepers. The report is the results board. Compare this year's board with last year's to see who got better.
+
+Tiny example: 3 questions. The task gives answers; a scorer checks each and marks 1, 1 and 0. The report says 2 out of 3. Last week it was 3 out of 3, so diffing the two runs shows question 3 got worse.
+
+Words to know:
+- Eval harness: the code that runs and scores evaluations.
+- Dataset: the list of examples to test on.
+- Task: the function that produces an output from an input.
+- Scorer: a function that grades one output.
+- Report: the summary of scores.
+- Diff: a comparison showing what changed between two runs.
+- Fake LLM: a stand-in model with prepared answers, used so tests run here.
+
 Every tool in module 9 has the same anatomy: a **dataset**, a **task** (your app), **scorers**, and a **report**. The `agents` track (12/03) builds a harness for agents; here it is general, with failure handling.
 
 ```python run

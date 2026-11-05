@@ -8,6 +8,22 @@ objectives:
   - List the expansion order and use it to predict tricky cases
 ---
 
+## Explain it like I'm 10
+
+Command substitution runs a command and pastes its output into your line. Bash also has other expansions, like making lists from braces or turning ~ into your home folder, and they always happen in a fixed order.
+
+Think of filling in a form in steps: first copy the template (braces make several copies), then write your home address where it says ~, then fill in names and answers, then split, then match file names. Doing the steps in another order would give a different form.
+
+Tiny example: today=$(date +%A) stores the day, like Monday. file{1,2,3}.txt becomes file1.txt file2.txt file3.txt. Trailing new lines from the command are removed.
+
+Words to know:
+- **Command substitution, $(cmd)**: replace with the output of cmd.
+- **Backticks**: an older way to write the same thing.
+- **Brace expansion**: making several words from a pattern like {a,b}.
+- **Tilde expansion**: turning ~ into a home folder path.
+- **Expansion order**: the fixed sequence bash uses for all these steps.
+- **eval**: feed text back through the shell's reader again, which can be dangerous.
+
 ## Command substitution
 
 `$(cmd)` runs `cmd` in a **subshell** and is replaced by its stdout, with **all trailing newlines removed**.

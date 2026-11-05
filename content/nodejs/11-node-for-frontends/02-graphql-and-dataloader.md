@@ -9,6 +9,22 @@ objectives:
   - Protect a GraphQL endpoint (depth/complexity limits, persisted queries) and know its caching trade-offs
 ---
 
+## Explain it like I'm 10
+
+GraphQL is a way for the front end to ask for exactly the data it needs in one request, described by a schema. Each field is filled by a resolver function. Done naively, this can cause many repeated database calls, called the N+1 problem. DataLoader fixes it by collecting requests made at the same moment and fetching them together.
+
+Think of a class ordering lunch. If each pupil phones the canteen separately, that is 30 calls. A class monitor collects everyone's order and makes one call.
+
+Example: a query for 10 posts and each post's author. Naively: 1 query for posts plus 10 for authors (N+1 = 11). With DataLoader: 1 for posts plus 1 batched query for the 10 authors.
+
+**Words to know**
+- **GraphQL**: a query language for APIs with a typed schema.
+- **Schema**: the types and fields an API offers.
+- **Resolver**: a function that produces a field's value.
+- **N+1 problem**: one query for a list, then one more per item.
+- **DataLoader**: a utility that batches and caches loads within one tick.
+- **Persisted query / depth limit**: pre-registered queries / a cap on nesting to block abusive queries.
+
 ## The model
 
 GraphQL is a typed query language over a schema; the client asks for exactly the fields it needs in one request, typically `POST /graphql`.

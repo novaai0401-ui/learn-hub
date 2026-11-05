@@ -8,6 +8,23 @@ objectives:
   - Explain and fix duplicate React ("Invalid hook call"), CSS leakage and publicPath issues
 ---
 
+## Explain it like I'm 10
+
+Module Federation 2.0 adds a runtime library and a manifest file, so apps can decide which remotes to load while running. This lesson also covers the classic ways federation goes wrong.
+
+**Picture it:** a TV that reads a channel guide each morning instead of having channels fixed at the factory. If a channel is off air, the TV shows a "back soon" card instead of going blank. But if two remote controls fight over the same TV, things go haywire, like two Reacts on one page.
+
+**Tiny example:** a registry says checkout lives at `checkout/4.2.1/mf-manifest.json`. To roll back, you change the registry to `4.2.0` without rebuilding the host. If 4.2.1 fails to load, the loader retries, then tries the last-known-good version, and finally an error boundary shows a fallback. If the remote bundles its own React, hooks break with "invalid hook call".
+
+**Words to know:**
+- **MF 2.0**: the newer federation runtime and tooling.
+- **Manifest**: a file describing a remote's modules and shared libraries.
+- **Runtime remote**: a remote URL chosen while the app runs.
+- **Registry**: a service mapping remote names to versions and URLs.
+- **Error boundary**: a React component that catches rendering errors and shows a fallback.
+- **Invalid hook call**: React's error, often from two copies of React.
+- **CSS leak**: one MFE's styles affecting another.
+
 ## Module Federation 2.0
 
 Module Federation 2.0 (2024, the `@module-federation/*` packages maintained by the original author and ByteDance's web infra team) decouples federation from webpack internals:

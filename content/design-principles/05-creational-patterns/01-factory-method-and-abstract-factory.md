@@ -8,6 +8,22 @@ objectives:
   - Use a factory to keep families of objects consistent (themes, platforms)
 ---
 
+## Explain it like I'm 10
+
+Creational patterns are about how objects get made. A factory hides which exact class is created, so the rest of the code does not need to know.
+
+**Picture it:** you order "a drink" from a vending machine and press "cola". You do not build the can yourself. An abstract factory is like a themed party kit: pick "pirate" and you get matching plates, cups and hats, never a pirate cup with a princess plate.
+
+**Tiny example:** a parser factory: give it "csv" and it returns a CSV parser; give it "kv" and you get a parser that turns "a=1;b=2" into an object; ask for "xml" and it says "unsupported". Adding xml later means registering one new parser, not editing every caller. For a UI kit, a "dark theme factory" makes a dark button and a dark checkbox that match.
+
+**Words to know:**
+- **Creational pattern**: a pattern about creating objects.
+- **Factory method**: a function or method that decides which class to make.
+- **Abstract factory**: an object that creates a whole family of related objects that belong together.
+- **Concrete class**: an actual implementation, not just an interface.
+- **Product**: the object the factory creates.
+- **Registration**: adding new product types to the factory's list.
+
 ## The problem
 
 `new ConcreteThing()` scattered across the code couples every caller to a concrete class and its

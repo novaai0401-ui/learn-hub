@@ -8,6 +8,23 @@ objectives:
   - Choose a config repository layout and the CI to GitOps hand-off
 ---
 
+## Explain it like I'm 10
+
+GitOps means the wanted state of your clusters lives in Git, and a tool inside the cluster keeps pulling from Git and fixing anything that does not match. Argo CD is the most popular such tool. CI builds images; Argo CD deploys them.
+
+Think of a gardener with a garden plan pinned on the shed. Every few minutes the gardener compares the real garden with the plan and plants or removes things to match. To change the garden, you do not dig yourself; you change the plan, and the gardener follows.
+
+Tiny example: an Application says "take folder apps/shop/prod from the config repo and apply it to namespace shop". CI builds image 1.9 and opens a PR changing the tag in that folder. After merge, Argo CD sees Git says 1.9 while the cluster runs 1.8: OutOfSync. It syncs, and the status turns Synced and Healthy.
+
+Words to know:
+- **GitOps**: Git as the source of truth, reconciled automatically.
+- **Pull vs push delivery**: the cluster fetches changes / a pipeline pushes them in.
+- **Argo CD**: a GitOps controller for Kubernetes.
+- **Application**: an Argo CD object linking a repo path to a destination.
+- **Sync**: making the cluster match Git.
+- **OutOfSync / Synced**: differs from Git / matches Git.
+- **Config repo**: the Git repo holding deployment manifests.
+
 ## Principles
 
 OpenGitOps (CNCF) defines four principles:

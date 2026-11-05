@@ -8,6 +8,22 @@ objectives:
   - Run stories in CI
 ---
 
+## Explain it like I'm 10
+
+Storybook is a workshop where you show each UI component on its own, in different states, called stories. Those stories can also be tests: play functions click and type, and add-ons run checks like accessibility.
+
+It is like a toy shop display shelf where each toy is shown in every colour and size. Shoppers, designers and testers can all see them. A shop helper can also press every button on each toy to check it works.
+
+Tiny example: a Button has 3 stories: primary, disabled and loading. A play function clicks the primary one and checks an action fires. A smoke test renders all 3 stories and fails if any throws an error.
+
+Words to know:
+- Storybook: a tool for building and showing UI components alone.
+- Story: one example state of a component.
+- Play function: code in a story that interacts with it.
+- Addon: a plug-in that adds features to Storybook.
+- Vitest addon: runs stories as Vitest tests.
+- Smoke test: a quick check that things render at all.
+
 ## Setup
 
 ```bash

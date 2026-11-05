@@ -8,6 +8,21 @@ objectives:
   - Choose between managed deployment and self-hosting
 ---
 
+## Explain it like I'm 10
+
+Once a graph works on your laptop, you need to run it as a service many users can call. LangGraph has a server that hosts graphs, a config file that tells it what to run, and a visual tool called Studio to watch and debug.
+
+Think of moving a lemonade stand from your kitchen to a shop. You need a sign saying what you sell (config), a counter where customers order (server), a way to check who may order (auth), and a window to watch the work (Studio). If a customer orders twice quickly, you must decide what to do (double-texting).
+
+Example: a user sends "hi" then "wait, cancel that" one second later. The server can reject, queue, interrupt or rollback the first run.
+
+Words to know:
+- **langgraph.json**: the file listing your graphs, dependencies and settings.
+- **Agent Server**: the service that runs graphs with threads, runs and saved state.
+- **SDK**: a client library to call the server from code.
+- **Studio**: a visual app for seeing and debugging graphs.
+- **Double-texting**: a new message arriving while a run is still going.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

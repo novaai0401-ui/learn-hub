@@ -8,6 +8,22 @@ objectives:
   - Communicate root cause and fix like a lead
 ---
 
+## Explain it like I'm 10
+
+Interviewers describe real production problems and ask how you would find the cause. This lesson covers prices staying old after edits, pages suddenly getting slow, streaming working locally but not in production, errors after a deploy, failed upgrades, and memory growing until the server is killed, each with a step-by-step way to investigate.
+
+Think of a detective. First collect clues (what changed, where, when), form a guess, test it, then fix and make sure it cannot happen again.
+
+Example: "Prices are stale after admin updates." Check the layers one by one: does a hard reload fix it (browser cache)? Do the response headers show a CDN or Next cache HIT? Does it depend on which pod answered? If the save simply never revalidates, the fix is to call updateTag (or revalidateTag with "max") for the price tag in the Server Action that saves.
+
+**Words to know**
+- **Triage**: deciding what to check first.
+- **Stale data**: cached data that is out of date.
+- **TTFB**: time to first byte from the server.
+- **Buffering proxy**: a proxy that holds the whole response, which breaks streaming.
+- **ChunkLoadError**: the browser asking for a file from an old deploy.
+- **OOMKilled**: a container stopped for using too much memory.
+
 ## Scenario 1: "Prices are stale after the admin updates them"
 
 Walk the layers from the user outward:

@@ -8,6 +8,24 @@ objectives:
   - Assert on tool arguments and forbidden calls
 ---
 
+## Explain it like I'm 10
+
+An agent is an AI that takes several steps and calls tools. To test it, first check that the final result is right. Then check the path it took: tools in a sensible order, correct inputs, and no forbidden tools.
+
+It is like checking a delivery driver. First: did the parcel arrive? Then: did they follow the route rules, use the right van, and never drive through the school zone?
+
+Tiny example: the expected path is "look up order", then "issue refund for order 17". The agent looked up order 17, then refunded order 71. The final-state check sees the wrong order was refunded, and the argument check shows why. Because agents vary, you run the test 5 times.
+
+Words to know:
+- Agent: an AI that loops through steps and tool calls.
+- Trajectory: the list of steps the agent took.
+- Tool call: a request by the model to run a function.
+- Argument: an input value passed to a tool.
+- Forbidden call: a tool the agent must never use in this case.
+- Final state: what the world looks like after the run.
+- Contract test: checking a tool's inputs and outputs match its agreed shape.
+- MCP: a standard way for programs to offer tools to AI apps.
+
 `agents` 12/01 covers exact, in-order and any-order trajectory matching with precision and recall. Here is the test engineering.
 
 ## Outcome first, path second

@@ -8,6 +8,24 @@ objectives:
   - Match patterns and regexes with [[ ]] and capture groups
 ---
 
+## Explain it like I'm 10
+
+An "if" in bash does not check a true or false value. It runs a command and looks at whether that command succeeded. There are three common tools for asking questions, each with its own rules.
+
+Think of three different referees. One old referee, [ ], is a separate person who follows strict, old-fashioned rules. A newer one, [[ ]], is part of bash and understands patterns safely. A third, (( )), only judges number questions.
+
+Tiny example: [[ $name == A* ]] asks "does name start with A?". (( age >= 10 )) asks a number question. [ -f notes.txt ] asks "is there a file called notes.txt?".
+
+The newer [[ ]] can also match a regular expression and save the matched parts.
+
+Words to know:
+- **test / [ ]**: a command that checks files, strings or numbers.
+- **[[ ]]**: bash's safer test with pattern matching.
+- **(( ))**: a test for maths comparisons.
+- **=~**: match text against a regular expression.
+- **BASH_REMATCH**: the array holding parts of the last regex match.
+- **Operator**: a symbol or flag like -f, ==, or -lt that names the check.
+
 ## `if` tests a command
 
 `if` runs a command and checks its status. `[` is just a command (a builtin, also `/usr/bin/[`) whose last argument

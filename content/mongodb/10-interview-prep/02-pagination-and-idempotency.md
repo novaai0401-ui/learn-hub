@@ -8,6 +8,21 @@ objectives:
   - Make an event consumer idempotent with upserts and unique keys
 ---
 
+## Explain it like I'm 10
+
+Two everyday problems: showing results page by page without slowing down, and making sure a message processed twice does not cause double effects.
+
+**Picture it:** reading a long list of high scores. Instead of counting from the top each time ("skip 200, show 10"), you remember the last score and name you saw and say "show me the 10 after that". For the second problem, imagine a postman who sometimes delivers the same letter twice. If each letter has a number and you tick numbers off, a repeat changes nothing.
+
+**Tiny example:** scores 90 Ana, 90 Ben, 80 Cy. The last item on page one was 90 Ben, so page two asks for scores below 90, or equal to 90 with a name after Ben. For credits: event 7 adds 10 coins. If event 7 arrives three times, a record of seen event ids keeps the total at 10.
+
+**Words to know:**
+- **Keyset pagination**: next page by "after the last key".
+- **Tiebreaker**: a unique field added to the sort.
+- **At-least-once delivery**: a message can arrive more than once.
+- **Idempotent**: safe to apply repeatedly.
+- **Event id**: a unique number per message used to detect repeats.
+
 ```mongo setup
 db.articles.insertMany([
   { _id: 1, score: 90, title: "a" },

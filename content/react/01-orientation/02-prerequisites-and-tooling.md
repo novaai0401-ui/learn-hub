@@ -8,6 +8,20 @@ objectives:
   - Describe the build pipeline from TSX to the browser
 ---
 
+## Explain it like I'm 10
+
+Before React, you need comfortable JavaScript: functions, arrays, objects, modules and promises. You also need to know which React version you are talking about, because features changed between versions. And your code goes through build tools before the browser runs it.
+
+Think of learning to cook a dish. You need to know how to chop and measure first (JavaScript), which edition of the recipe book you are using (React version), and that the oven turns raw dough into bread (the build tool turns your code into something browsers run).
+
+Example: you write a component in a .tsx file. A tool turns the HTML-like tags into plain JavaScript, bundles files together, and a dev server shows the result in your browser.
+
+**Words to know**
+- **TSX / JSX**: HTML-like syntax inside TypeScript or JavaScript.
+- **Bundler**: a tool that combines and prepares code for the browser, like Vite or webpack.
+- **Dev server**: a local server that rebuilds and reloads as you edit.
+- **Version milestone**: a release that introduced key features, like React 18 or 19.
+
 ## JavaScript you must be fluent in
 
 React is "just JavaScript", so most React bugs are JavaScript bugs: closures, reference equality, `this`-free functions, array methods, destructuring, spread, modules, promises and `async/await`. If any of those feel shaky, do the JavaScript track first, especially closures and the event loop.

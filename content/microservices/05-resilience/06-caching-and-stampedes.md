@@ -8,6 +8,23 @@ objectives:
   - Explain why a cache hides a capacity dependency
 ---
 
+## Explain it like I'm 10
+
+Caching keeps a copy of data close by so you do not ask the slow source every time. But caches must be refreshed when data changes, and when a popular item expires, many requests can hit the source at once. That rush is called a stampede.
+
+Think of a school notice board with today's lunch menu. Pupils read the board instead of asking the cook. When the menu is taken down at noon and not replaced yet, 300 pupils run to the kitchen at once. Better: one pupil goes to ask, and everyone else waits for the new notice.
+
+Tiny example: cache-aside: check the cache for product 7; if missing, read the database and store the result for 60 seconds. When the product changes, an event deletes the cache entry. Single flight means that if 100 requests miss at once, only one fetches from the database and the other 99 share its answer.
+
+Words to know:
+- **Cache**: a fast store of copies.
+- **Cache-aside**: the app checks the cache, then loads and stores on a miss.
+- **TTL**: time to live, how long an entry stays.
+- **Invalidation**: removing or updating stale entries.
+- **Cache stampede**: many requests hitting the source when an entry expires.
+- **Single flight**: only one request fetches, others wait for it.
+- **Caching as a dependency**: when the system cannot cope if the cache disappears.
+
 ## Strategies
 
 * **Cache-aside:** read cache, on miss load and fill. The common default.

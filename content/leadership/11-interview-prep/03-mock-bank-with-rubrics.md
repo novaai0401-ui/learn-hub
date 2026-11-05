@@ -8,6 +8,21 @@ objectives:
   - Plan a mock loop that covers every competency
 ---
 
+## Explain it like I'm 10
+
+This lesson is a practice kit: twenty leadership questions, each with a description of what a strong, average and weak answer look like, and a way to run your own mock interviews.
+
+**Picture it:** practising for a music exam. You have the list of pieces, the examiner's marking guide, and a friend who plays examiner. You play, they mark against the guide, and you see exactly which bar to practise.
+
+**Tiny example:** question: "Tell me about your biggest failure." The rubric has five points: you owned it in the first sentence, put a number on the impact, limited the damage, fixed the system, and changed your own habits. Each point you clearly hit scores one. Hitting 3 of 5 is 60 percent, which lands in "lean hire"; 4 or 5 is "strong".
+
+**Words to know:**
+- **Mock interview**: a practice interview that copies the real thing.
+- **Rubric**: a guide describing what each score level looks like.
+- **Band**: a score range: strong, lean hire, lean no or no hire.
+- **Self-scoring**: grading your own recorded answers against the rubric.
+- **Mock loop**: several practice rounds arranged like a real interview day.
+
 ## How to use this bank
 
 1. Pick a question; answer aloud in 2–3 minutes (record yourself or use a peer).

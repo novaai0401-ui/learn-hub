@@ -8,6 +8,22 @@ objectives:
   - Write a QLoRA training script and estimate its memory
 ---
 
+## Explain it like I'm 10
+
+QLoRA combines two ideas: keep the big base model in a tiny 4-bit form and frozen, and train only small LoRA adapters on top at normal precision. That lets you fine-tune a large model on a single affordable GPU.
+
+Think of a huge encyclopedia that you shrink into a pocket edition to save space. You never write in it. Instead you stick small notes on the pages (the adapters) at full clarity. When you read, you look at the pocket page and the note together. Because the notes were written while looking at the pocket edition, they even correct some of its small print errors.
+
+Tiny example: a 7 billion parameter model trained fully needs about 112 GB of memory for its numbers and optimizer. With LoRA it needs about 14 GB, and with QLoRA about 4 to 5 GB, before counting activations.
+
+Words to know:
+- **QLoRA**: LoRA trained on top of a frozen 4-bit (NF4) base model.
+- **Compute dtype**: the precision (bf16) the maths actually runs in after unpacking the 4-bit weights.
+- **Paged optimizer**: optimizer memory that can spill to the computer's normal RAM during spikes instead of crashing.
+- **8-bit optimizer**: storing the optimizer's running averages in 8 bits to save memory.
+- **Activations**: the in-between results saved during the forward pass for use in training.
+- **Gradient checkpointing**: saving fewer activations and recomputing them later, trading time for memory.
+
 ## The recipe
 
 QLoRA (Dettmers et al., 2023) fine-tuned a 65B model on one 48 GB GPU with three ideas:

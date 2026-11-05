@@ -8,6 +8,21 @@ objectives:
   - Find engagement gaps
 ---
 
+## Explain it like I'm 10
+
+A stakeholder is anyone who affects or is affected by the project. Stakeholder management means finding them early, understanding their interest and influence, and working to engage them well throughout.
+
+Think of planning a school disco. Students, teachers, parents, the caretaker and the neighbours all care in different ways. Forgetting the caretaker means the hall is locked.
+
+Tiny example: a stakeholder is "resistant" today but needs to be "supportive". That gap tells you to meet with them, understand their worries, and involve them.
+
+Words to know:
+- **Stakeholder**: anyone involved or affected.
+- **Stakeholder register**: a list of stakeholders and details about them.
+- **Power-interest grid**: plots stakeholders by influence and interest.
+- **Engagement assessment matrix**: compares current and desired engagement.
+- **Engagement levels**: unaware, resistant, neutral, supportive, leading.
+
 ## Identify early, and keep identifying
 
 A **stakeholder** is anyone who affects, is affected by, or thinks they are affected by the project. Missing one late is a classic source of rework. The **stakeholder register** holds identity, role, interests, influence, expectations and classification. It may be sensitive, so limit access.

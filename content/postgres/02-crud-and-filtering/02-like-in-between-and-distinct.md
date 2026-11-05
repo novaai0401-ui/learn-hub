@@ -8,6 +8,23 @@ objectives:
   - Know which predicates can use a B-tree index
 ---
 
+## Explain it like I'm 10
+
+These are handy ways to filter. LIKE finds text that matches a pattern, IN checks if a value is in a list, BETWEEN checks a range, and DISTINCT removes repeated rows.
+
+Imagine a toy box. "Find every toy whose name starts with 'Ro'" is LIKE (robot, rocket). "Find toys that are red, blue or green" is IN. "Find toys that cost from 2 to 5 coins" is BETWEEN. "Tell me each colour once, not once per toy" is DISTINCT.
+
+Tiny example: from products, pick names containing "cable" or "keyboard" that cost under 60. Then, for each category, show only the single most expensive product using DISTINCT ON.
+
+**Words to know**
+- **Pattern**: a text shape where % means "anything here" and _ means "exactly one character".
+- **LIKE / ILIKE**: pattern match; ILIKE ignores upper and lower case.
+- **IN**: true if the value equals any item in a list.
+- **BETWEEN**: true if the value lies within a range, including both ends.
+- **DISTINCT**: drops duplicate rows.
+- **DISTINCT ON**: a Postgres extra that keeps the first row for each group, after sorting.
+- **Index**: a lookup shortcut; some patterns, like a leading %, cannot use a normal one.
+
 ## Pattern matching
 
 `%` matches any sequence, `_` matches one character. `ILIKE` is case-insensitive. `~` is a POSIX

@@ -8,6 +8,23 @@ objectives:
   - Migrate incrementally with the strangler fig pattern
 ---
 
+## Explain it like I'm 10
+
+A monolith is one big app deployed as a single piece. Microservices split it into many small apps that each own their own data and can be deployed alone. In between sit the modular monolith and older SOA. This lesson is about when splitting helps and how to do it safely.
+
+Think of a restaurant. A monolith is one kitchen where every cook shares one fridge: easy to coordinate, but crowded as the staff grows. Microservices are separate food stalls, each with its own fridge: they work independently, but now they have to phone each other for ingredients, and calls can fail. If every stall still shares one fridge, you got the hassle without the freedom.
+
+Tiny example: orders and billing both write to the same "payments" table. That is a warning sign: two services secretly coupled through shared data.
+
+Words to know:
+- **Monolith**: one application deployed as one unit.
+- **Modular monolith**: one deployable split into clearly separated modules.
+- **Microservices**: many small, independently deployable services.
+- **Bounded context**: an area where a word has one clear meaning.
+- **Distributed monolith**: services that must still change and deploy together.
+- **Strangler fig**: replacing a monolith piece by piece behind a router.
+- **Conway's law**: systems end up shaped like the teams that build them.
+
 ## The spectrum
 
 | Style | Deploy unit | Data | Strengths | Costs |

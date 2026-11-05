@@ -8,6 +8,23 @@ objectives:
   - Override handlers per test
 ---
 
+## Explain it like I'm 10
+
+MSW, Mock Service Worker, fakes the server by catching network requests and sending back prepared answers. Your app's code makes real requests and never knows the difference. This lesson sets it up for tests in Node.
+
+It is like a pretend post office in a school play. Children post real letters, and the pretend post office writes back with prepared replies. The children's letter-writing is real; only the post office is make-believe.
+
+Tiny example: a handler says "for GET /api/user, reply with name Sam". The component fetches /api/user and shows "Hello Sam". If a request has no handler, the test fails loudly so you notice.
+
+Words to know:
+- MSW: Mock Service Worker, a library for mocking network requests.
+- Network mocking: faking server responses at the network level.
+- Handler: a rule that matches a request and returns a response.
+- Request: a message sent to a server.
+- Response: the server's reply.
+- setupServer: MSW's function for using handlers in Node.
+- Unhandled request: a request with no matching handler.
+
 ## Why at the network?
 
 `vi.mock("./api")` skips your client code, its URL, headers, serialisation and error mapping. Stubbing `fetch` ties tests to

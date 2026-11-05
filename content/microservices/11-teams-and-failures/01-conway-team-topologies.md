@@ -8,6 +8,23 @@ objectives:
   - Spot cognitive overload
 ---
 
+## Explain it like I'm 10
+
+Conway's law says that systems end up shaped like the communication structure of the organisation that builds them. Team Topologies is a model with four types of teams and three ways they interact, used to design teams and architecture together.
+
+Think of a group project where four friends each write one chapter without talking. The book will have four very separate chapters. If you want a book with a different shape, you have to change how the friends work together.
+
+Tiny example: a company with a frontend team, a backend team and a database team tends to build three layers that need every team for every feature. Reorganising into stream-aligned teams for Checkout, Search and Accounts tends to produce those three services. A platform team then offers shared tools as a self-service product.
+
+Words to know:
+- **Conway's law**: system design mirrors organisational communication.
+- **Stream-aligned team**: owns a flow of business change end to end.
+- **Platform team**: provides internal services and tools to other teams.
+- **Enabling team**: helps other teams learn new skills.
+- **Complicated-subsystem team**: owns a part needing deep specialist knowledge.
+- **Interaction modes**: collaboration, X-as-a-Service, and facilitating.
+- **Inverse Conway manoeuvre**: shaping teams to get the architecture you want.
+
 ## Conway
 
 Melvin Conway, 1968: organisations design systems that copy their communication structures. **Inverse Conway:** shape teams for the architecture you want.

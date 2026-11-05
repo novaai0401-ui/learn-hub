@@ -8,6 +8,24 @@ objectives:
   - Write multi-line text with here-strings
 ---
 
+## Explain it like I'm 10
+
+Strings are pieces of text. In single quotes, text is kept exactly as written. In double quotes, PowerShell fills in variable values and small expressions. The backtick ` is the escape character.
+
+Think of two kinds of envelopes. A single-quoted envelope is sealed: what you wrote is what arrives. A double-quoted envelope lets the post office fill in blanks like your name. But the post office only fills in the name itself, not a part of it, unless you put the part inside $( ).
+
+Tiny example: $n = 'Ana'. 'Hi $n' prints Hi $n. "Hi $n" prints Hi Ana. "Name: $user.Name" prints the whole user object followed by .Name; you need "$($user.Name)".
+
+Here-strings let you write many lines of text at once.
+
+Words to know:
+- **String**: a piece of text.
+- **Expansion (interpolation)**: replacing $variables in double-quoted text.
+- **Subexpression $( )**: runs code inside a string and inserts the result.
+- **Backtick (`)**: the escape character, as in `n for a new line.
+- **Here-string**: multi-line text between @" and "@ or @' and '@.
+- **String method**: a built-in action on text, like .ToUpper().
+
 ## Single vs double quotes
 
 | | `'single'` | `"double"` |

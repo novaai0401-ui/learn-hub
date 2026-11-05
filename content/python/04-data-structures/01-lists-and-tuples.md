@@ -8,6 +8,23 @@ objectives:
   - Choose tuple vs list and use tuples as records and dict keys
 ---
 
+## Explain it like I'm 10
+
+Lists and tuples both keep things in a row. A list can change: add, remove, reorder. A tuple is fixed once made, which suits small records like a point on a map.
+
+Think of numbered lockers in a corridor. Going straight to locker 5 is instant, and adding a locker at the far end is quick. Squeezing one in at the very front means every other locker shuffles along, which takes longer the more there are. A tuple is a sealed lunch box with fixed compartments: you can look, not swap.
+
+Tiny example: list 3, 1, 4. Adding 1 at the end is quick; putting 2 at the front moves everything. The point (3, 4) splits into x 3 and y 4 and can be a key in a map of places. Careful: a list's sort changes the list and returns None.
+
+Words to know:
+- **List / tuple**: a changeable / fixed ordered row.
+- **Dynamic array**: items side by side in memory, with spare room.
+- **O(1) / O(n)**: same time at any size / slower as size grows.
+- **Amortised**: cheap on average despite an occasional slow step.
+- **append / extend / insert / pop / remove**: add one, add many, add at a place, take by place, take by value.
+- **Hashable**: fixed enough to be a dict key.
+- **deque**: fast at both ends.
+
 ## A list is a dynamic array of references
 
 CPython's list stores pointers to objects in a contiguous, over-allocated array. That gives O(1)

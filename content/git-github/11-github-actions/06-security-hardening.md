@@ -8,6 +8,23 @@ objectives:
   - Lint a workflow for the most common mistakes
 ---
 
+## Explain it like I'm 10
+
+Workflows run with access to your code and tokens, so a careless workflow can let attackers in. Hardening means giving the robot the least power it needs and never trusting text that outsiders control.
+
+Think of a school robot that reads notes from anyone and follows them. If a stranger writes "open the office door" on a note and the robot treats notes as orders, trouble follows. Hardening teaches the robot: treat outsiders' notes as plain words, carry only the keys you need, and only use tools from trusted makers checked by exact serial number.
+
+Tiny example: a step runs "echo ${{ github.event.issue.title }}". A user titles an issue with a command inside, and it runs. Fix: pass the title through an environment variable and quote it. Also pin "actions/checkout" to a full commit id, not "@v4", and set "permissions: contents: read".
+
+Words to know:
+- **Least privilege**: give only the permissions truly needed.
+- **Pinning to a SHA**: referencing an action by an exact commit id.
+- **Script injection**: untrusted text ending up executed as code.
+- **pull_request_target / workflow_run**: triggers that run with more power, risky with fork code.
+- **Self-hosted runner**: your own machine running jobs, risky with untrusted code.
+- **Cache poisoning**: an attacker planting bad files in a shared cache.
+- **Linter**: a tool that checks files for risky patterns.
+
 ## The checklist
 
 1. **Least privilege**: set `permissions:` at workflow level to `contents: read` (or `{}`), and grant more per job.

@@ -8,6 +8,22 @@ objectives:
   - Explain replay, fan-out and retention as consequences of the log model
 ---
 
+## Explain it like I'm 10
+
+Kafka is a system that lets many programs share a stream of events, like "order placed" or "button clicked". It stores them in a log: a list where new entries are only ever added to the end, and old entries stay put for a while so anyone can read them.
+
+Think of a class diary on the wall. Every event is written on the next line, never erased early. Each reader keeps their own bookmark, so the teacher, the nurse and the coach can all read the same diary at their own speed. A traditional queue is more like a box of letters: when one person takes a letter out, it is gone for everyone else.
+
+Tiny example: lines 0, 1 and 2 say "Ana joined", "Ben joined", "Ana left". The attendance app has read up to line 2; the email app is still at line 1.
+
+Words to know:
+- **Event / record**: one message, such as "order 42 placed".
+- **Log**: an append-only, ordered list of records.
+- **Append-only**: new data is only added at the end.
+- **Offset**: a record's line number in the log.
+- **Message queue**: a system where a delivered message is removed for others.
+- **Consumer**: a program that reads records.
+
 ## What Kafka is
 
 Apache Kafka is a **distributed, partitioned, replicated commit log**. Producers append records to the end of a log; consumers read from a position (an **offset**) they control. Records are not deleted when read. They are deleted later by a **retention policy** (time, size, or compaction).

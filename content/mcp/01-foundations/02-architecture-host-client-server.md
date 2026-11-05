@@ -8,6 +8,23 @@ objectives:
   - Trace a user question through host, model, client and server
 ---
 
+## Explain it like I'm 10
+
+MCP has three jobs, and it helps to give each one a name. The **host** is the app you use, like a chat window. Inside it, a **client** is a little messenger that talks to exactly one **server**, and the server is the thing that owns a tool or some data.
+
+Picture a hotel front desk (the host). For every outside service, room service, taxi, laundry, the desk keeps a separate phone line (a client). Each line goes to one company (a server). The taxi company never hears the laundry calls.
+
+Tiny example: you ask "What is on my calendar and do I have new email?" The host has two clients, one for a calendar server and one for an email server. The AI model decides which tools to use, the host passes the requests down the right line, and the answers come back up.
+
+Where the picture stops working: the AI model is not a server; it lives with the host, which decides what the model sees.
+
+Words to know:
+- **Host**: the AI application the user runs, which holds the model and the clients.
+- **Client**: a connection object that speaks to one server only.
+- **Server**: a program that exposes tools, resources or prompts.
+- **Isolation**: keeping servers apart so one cannot see another's traffic.
+- **Namespace**: adding a prefix to names so two servers' tools do not clash.
+
 ## The three roles
 
 | Role | What it is | Examples |

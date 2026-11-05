@@ -9,6 +9,28 @@ objectives:
   - Explain heap vs direct ByteBuffer and the FFM Arena/MemorySegment model
 ---
 
+## Explain it like I'm 10
+
+Two topics: java.time, Java's date and time toolkit with different types for different questions, and off-heap memory, which lives outside the garbage-collected heap, plus the newer API for using it and calling native code safely.
+
+Time types are different ways to say "when". "This exact moment everywhere" is an Instant. "My birthday, 4 July" is a LocalDate, with no time zone. "9 am in New York" is a ZonedDateTime, which knows New York's clock rules.
+
+Daylight saving makes this tricky. On the day clocks jump forward, "add one day" lands at the same clock time tomorrow, but "add 24 hours" lands an hour later on the clock, because an hour was skipped. Some clock times never happen; others happen twice.
+
+For tests, give code a pretend clock you can move forward.
+
+Off-heap memory is a storage unit outside your house: the garbage collector does not tidy it directly; a plain direct buffer is emptied only when its small key tag is thrown away, maybe late. An Arena gives each unit a clear rental period and empties it at the end.
+
+Example: 31 January 2024 plus one month gives 29 February.
+
+Words to know:
+- **Instant**: one exact point on the UTC timeline.
+- **LocalDate / ZonedDateTime**: a date with no zone / a date-time with zone rules.
+- **Duration / Period**: exact elapsed time / calendar days and months.
+- **Clock**: a replaceable time source.
+- **Direct ByteBuffer**: a buffer outside the heap.
+- **FFM API, Arena, MemorySegment**: native memory access, its lifetime owner, a safe region.
+
 ## Which type?
 
 | Type | Represents | Use for |

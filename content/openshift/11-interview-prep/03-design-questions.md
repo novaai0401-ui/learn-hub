@@ -9,6 +9,22 @@ objectives:
   - Present an AI-assisted operations rollout with governance
 ---
 
+## Explain it like I'm 10
+
+This lesson works through large OpenShift design questions: a shared platform for many teams, a micro-frontend delivery platform with server rendering, running many clusters with GitOps and upgrades, and bringing in an AI assistant safely.
+
+Think of designing a big shared school building for 40 classes. Each class needs its own room and fair use of the hall, the corridors must be safe, and repairs must happen without closing the whole school. You plan rules, sizes and routines before building.
+
+Tiny example: 40 teams, each with dev, test and prod projects, so 120 projects. Each project gets a quota and a LimitRange. A capacity check: if each team needs 8 CPU in prod and you want 30 percent headroom, you need about 40 times 8 times 1.3, roughly 416 CPU of worker capacity for prod.
+
+Words to know:
+- **Multi-tenant platform**: one cluster shared safely by many teams.
+- **Tenant**: one team or customer using the platform.
+- **Micro-frontend**: a web app split into parts owned by different teams.
+- **SSR**: server-side rendering, building pages on the server.
+- **Multi-cluster GitOps**: managing many clusters from Git.
+- **Headroom**: spare capacity for growth and failures.
+
 ## Design 1: multi-tenant platform for 40 teams
 
 ```text

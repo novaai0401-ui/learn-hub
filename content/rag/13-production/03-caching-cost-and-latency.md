@@ -8,6 +8,27 @@ objectives:
   - Apply prompt caching, streaming and model routing to cut cost and latency
 ---
 
+## Explain it like I'm 10
+
+This lesson is about making RAG faster and cheaper. Most of the time and money goes on the AI writing the answer, so the biggest wins are sending it less text and reusing work you have already done.
+
+Think of a school cafeteria. Making each meal from scratch is slow. Keeping popular dishes ready (a cache) is fast. But if the cook serves "chicken soup" to someone who asked for "chicken salad" because the words look similar, that is a mistake.
+
+Kinds of caches:
+- **Exact cache**: the same question, word for word, gets the saved answer. Safe but rarely hits.
+- **Semantic cache**: a similar-looking question gets the saved answer. Hits more often, but "How much is Pro?" and "How much is Starter?" look alike and have different answers.
+- **Prompt caching**: the provider remembers the fixed beginning of your prompt, so repeats are cheaper.
+
+Tiny example: a fixed 20,000-token beginning sent 100 times at 3 dollars per million tokens costs 6 dollars without caching. With caching, the first send costs a bit extra and the other 99 cost one tenth, about 0.67 dollars in total.
+
+Words to know:
+- **Latency**: waiting time.
+- **Streaming**: showing the answer word by word as it is written.
+- **Model routing**: using a small model for easy work, a big one only when needed.
+- **Cache hit / false hit**: reusing a saved result / reusing one that was wrong for this question.
+- **TTL**: how long a cached item is kept.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

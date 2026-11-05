@@ -8,6 +8,22 @@ objectives:
   - Predict the result of widening, narrowing and overflow
 ---
 
+## Explain it like I'm 10
+
+A computer cannot read the words we write in a program. Java solves this in two steps: first a translator turns your program into a neat set of in-between instructions, and then a helper program on each computer follows those instructions. Inside the program, the simplest pieces of information are plain numbers, single letters and yes/no answers.
+
+Think of a recipe written in a universal picture language. Any kitchen in the world that has a picture-reading cook can make the dish.
+Each simple value lives in a box of a fixed size. A small box holds numbers only up to 127. If you squeeze 200 into it, the number gets chopped and comes out strange. If you count past the biggest number a box can hold, it wraps around to the most negative number, like an odometer rolling over, except it lands on the most negative number, not zero.
+
+Example: 7 sweets shared by 2 kids gives 3 each with 1 left over, because whole-number division drops the fraction.
+
+Words to know:
+- **Bytecode**: the in-between instructions the translator produces, the same for every computer.
+- **JVM**: the program on your computer that reads bytecode and runs it.
+- **Primitive**: a simple value such as a number, a letter or true/false, not a bigger object.
+- **Cast**: telling Java to move a value into a different-sized box, even if some of it gets cut off.
+- **Overflow**: going past the biggest number a box can hold, so it wraps around.
+
 ## Source → bytecode → JVM
 
 Java is **compiled to bytecode** (`javac Hello.java` produces `Hello.class`) and the bytecode is

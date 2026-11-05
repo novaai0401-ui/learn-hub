@@ -7,6 +7,22 @@ objectives:
   - Replace boolean soup with a union
 ---
 
+## Explain it like I'm 10
+
+Types can stop bugs before the program even runs, if you design them so that wrong combinations simply cannot be written. Using plain strings and numbers for everything lets mistakes slip through, because the computer cannot tell an email from a name.
+
+Think of a shape-sorter toy. The square block only fits the square hole, so a toddler cannot put it in the wrong place. Good types are shaped holes for your data.
+
+Tiny example: an order with `isPaid: true` and `isCancelled: true` at the same time makes no sense, yet two booleans allow it. A single status that is exactly one of "pending", "paid" or "cancelled" makes the nonsense impossible.
+
+Words to know:
+- **Primitive obsession**: using raw strings and numbers where a small meaningful type would be safer.
+- **Illegal state**: a combination of values that should never happen.
+- **Union type**: a type that is exactly one of a few named options.
+- **Value object**: a small type like `Email` or `Money` that checks itself when created and is compared by value.
+
+Where the picture stops working: types only check what you model; a wrongly modelled rule is still a bug.
+
 ## Illegal states
 
 If a type permits a combination that makes no sense, a bug will eventually produce it. `{ loading: true, error: "x", data: {...} }` is representable, but meaningless.

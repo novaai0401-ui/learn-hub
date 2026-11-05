@@ -9,6 +9,22 @@ objectives:
   - Plan a multi-minor upgrade that minimises node pool replacements
 ---
 
+## Explain it like I'm 10
+
+Upgrading a Kubernetes cluster means moving its parts to a newer version, one step at a time. The parts are allowed to differ in version only within certain limits, called the version skew policy, and you must upgrade them in the right order.
+
+Think of a school updating its rule book. The head office (control plane) gets the new rules first. Classrooms (nodes) can follow the old rules for a while, but not too far behind. And you cannot jump from rule book 1 to rule book 4 in one go; you go 2, then 3, then 4.
+
+Tiny example: from 1.31 to 1.33. First check for removed APIs your manifests still use. Upgrade the control plane to 1.32, then to 1.33, one minor at a time. The nodes can stay at 1.31 meanwhile, because kubelets may be up to three minor versions older than the API server (but never newer), so they need only one upgrade at the end, straight to 1.33. Add-ons like the CNI and ingress controller must support the new version too.
+
+Words to know:
+- **Minor version**: the middle number, like 33 in 1.33.
+- **Version skew policy**: allowed version differences between components.
+- **Upgrade order**: control plane first, then nodes.
+- **Removed API**: an old API version no longer served.
+- **Node pool strategy**: in-place, surge or blue-green replacement of nodes.
+- **Add-on compatibility**: plug-ins working with the new version.
+
 ## The skew policy
 
 | Component | Allowed versions relative to kube-apiserver (X) |

@@ -8,6 +8,23 @@ objectives:
   - Discuss multi-tenancy, multi-cluster and DR at senior level
 ---
 
+## Explain it like I'm 10
+
+This lesson works through big Kubernetes design questions: running a Next.js front end and a Spring Boot API in production, delivering micro-frontends, a cluster shared by many teams, surviving region failures, and calculating how much capacity you need.
+
+Think of planning a new school building. Before drawing anything, you ask how many pupils, which subjects and what happens in a fire drill. Then you design rooms, corridors, exits and how many teachers you need, and explain why each choice is right for this school.
+
+Tiny example: the API needs 600 requests per second at peak, and one Pod handles 100 at 70 percent CPU. You need 6 Pods, plus headroom for one zone failing across 3 zones, so about 9. If each Pod requests 1 CPU and each node gives 7 usable CPU, that is 2 nodes of Pods, so you plan 3 nodes, one per zone.
+
+Words to know:
+- **Design question**: an open-ended "how would you build this" question.
+- **Requirements**: what the system must do and handle.
+- **Multi-tenant**: shared by many teams.
+- **Micro-frontends**: a UI split into independently deployed parts.
+- **Resilience / DR**: surviving failures / recovering from disasters.
+- **Capacity maths**: estimating Pods and nodes from load.
+- **Headroom**: spare capacity for spikes and failures.
+
 ## Design 1: "Deploy our Next.js front end and Spring Boot API on Kubernetes"
 
 A strong answer covers these layers, briefly and in order:

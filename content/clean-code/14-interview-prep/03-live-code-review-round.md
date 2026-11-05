@@ -8,6 +8,21 @@ objectives:
   - Fix without changing correct behaviour
 ---
 
+## Explain it like I'm 10
+
+In a live code-review round, the interviewer shows you a pull request and watches you review it out loud. They want to see what you notice first, how you rank problems, and how you would fix them safely, ideally by pulling the pure logic out first.
+
+Think of a doctor's check-up. A good doctor first checks breathing and heartbeat, the life-and-death things, before mentioning that your shoelace is untied.
+
+Tiny example: the PR has a security hole, a missing test, and a badly named variable. Start with the security hole (blocker), then the test, and mention the name last as a nit.
+
+Words to know:
+- **Pull request (PR)**: the change under review.
+- **Triage**: sorting issues by how serious they are.
+- **Pure core**: logic with no side effects, extracted so it can be tested easily.
+- **Blocker versus nit**: must fix before merging versus optional polish.
+- **Thinking aloud**: saying your reasoning so the interviewer can follow.
+
 ## How the round works
 
 The interviewer shares a diff and watches how you think. Open with intent ("what is this for, what are the callers?"), then scan for correctness and security before style. Say severities out loud.

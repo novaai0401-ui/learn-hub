@@ -8,6 +8,24 @@ objectives:
   - Choose a memory strategy for a product
 ---
 
+## Explain it like I'm 10
+
+A model forgets everything between calls. If you want it to remember a chat, you must send the earlier messages again each time. That is short-term memory. Remembering facts across different chats, like "Ana likes cats", is long-term memory. Older LangChain had memory classes for this; LangChain 1.x saves the chat with a checkpointer and keeps lasting facts in a store.
+
+Think of a goldfish helper who forgets each minute. You keep a notebook per conversation and read it out each time (short-term). You also keep an address book about each friend that every notebook can use (long-term).
+
+Tiny example: thread "a1" holds Ana's chat and thread "b2" holds Ben's; they never mix. The store keeps ("users", "ana") -> {"pet": "cat"}, so any new chat with Ana can look it up.
+
+Words to know:
+- **Stateless**: keeps no memory between calls.
+- **Short-term memory**: the messages of one conversation (thread).
+- **Long-term memory**: facts kept across conversations.
+- **ConversationBufferMemory**: an old class that stored the whole chat.
+- **RunnableWithMessageHistory**: an older wrapper that loads and saves history per session id.
+- **Checkpointer**: saves a thread's state after each step.
+- **Store**: a place for long-term facts, grouped under a namespace.
+- **Namespace**: a label path, like ("users", user_id), for grouping stored items.
+
 ## Models are stateless
 
 "Memory" is whatever messages and facts you put back into the prompt. Three layers:

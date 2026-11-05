@@ -8,6 +8,24 @@ objectives:
   - Use quickselect for k-th smallest in average linear time
 ---
 
+## Explain it like I'm 10
+
+Merge sort and quicksort are fast sorting methods that split the problem into smaller pieces. Quickselect uses the same idea to find, say, the 3rd largest item without sorting everything.
+
+**Picture it:** merge sort: split a pile of exam papers in half again and again until each pile has one paper, then merge pairs of piles by always taking the lower score off the top. Quicksort: pick one paper as a pivot, put lower scores to its left and higher to its right, then do the same on each side.
+
+**Tiny example:** [5, 2, 4, 1]. Merge sort: [5, 2] becomes [2, 5], [4, 1] becomes [1, 4], merge to [1, 2, 4, 5]. Counting inversions, pairs out of order, falls out of merging: here there are 5.
+
+Quicksort is slow, n squared, when the pivot is always the smallest or largest, so pivots are often chosen at random.
+
+**Words to know:**
+- **Divide and conquer**: split, solve parts, combine.
+- **Merge**: combine two sorted lists into one.
+- **Pivot**: the item used to split in quicksort.
+- **Partition**: rearranging around the pivot; Lomuto and Hoare are two ways.
+- **Quickselect**: find the k-th item in average O(n).
+- **Inversion**: a pair in the wrong order.
+
 ## Merge sort
 
 Split in half, sort each half, and merge. T(n) = 2T(n/2) + n = **Θ(n log n) in every case**. It needs **O(n) extra space** for merging and is **stable** (take from the left on ties). Linked lists merge without extra arrays, which makes merge sort the go-to for sorting a list.

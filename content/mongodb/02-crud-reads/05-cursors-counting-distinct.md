@@ -8,6 +8,23 @@ objectives:
   - Use distinct and understand its array-flattening behaviour
 ---
 
+## Explain it like I'm 10
+
+After finding documents you usually want them in an order, a limited number at a time, or just a count or a list of unique values.
+
+**Picture it:** a teacher sorts test papers by score, skips the first 10, and hands you the next 5. To skip 10, she still has to flip past them, so skipping 10,000 is slow. A faster way: remember the last score you saw and ask for "scores just below 82".
+
+**Tiny example:** scores 90, 85, 85, 70. If two pupils both scored 85 and you page only by score, one may be shown twice or lost. Adding the pupil's id as a tie-breaker fixes it.
+
+**Words to know:**
+- **sort / skip / limit**: order results, jump over some, cap how many; always applied in that order.
+- **Tiebreaker**: a unique second sort field so order is stable.
+- **Keyset pagination**: fetch the next page by "after the last value seen" instead of skipping.
+- **countDocuments**: exact count for a filter.
+- **estimatedDocumentCount**: fast approximate total from collection metadata.
+- **distinct**: the unique values of one field, with arrays flattened.
+- **In-memory sort**: sorting without an index, capped at 100 MB.
+
 ```mongo setup
 db.employees.insertMany([
   { _id: 1, name: "Ada", dept: "eng", salary: 120, level: 3, skills: ["go", "js"], address: { city: "London", country: "UK" }, start: ISODate("2019-02-01T00:00:00Z") },

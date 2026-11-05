@@ -8,6 +8,26 @@ objectives:
   - Implement a token-bucket rate limiter with an injectable clock and per-key buckets
 ---
 
+## Explain it like I'm 10
+
+Three hands-on concurrency puzzles: make two threads take strict turns printing numbers, build a buffer where producers and consumers wait in separate lines, and build a rate limiter allowing only so many requests per second.
+
+Taking turns is two kids sharing one microphone to count aloud: one says odd numbers, the other even. The trick is a "whose turn" sign that only the microphone holder may change. Waiting a bit and hoping does not work; check the sign every time you wake.
+
+Separate lines: at a bakery, people dropping off bread and people picking it up queue apart, so the baker calls just the right line instead of shouting for everyone.
+
+The rate limiter is a jar of tokens. Each request takes one; with none left, the request is refused. The jar refills at 2 tokens a second and never holds more than 3, so bursts stay short.
+
+Example: 5 quick requests with 3 tokens give yes, yes, yes, no, no. Half a second later, 1 token is back.
+
+Words to know:
+- **Strict alternation**: threads taking turns in a fixed order.
+- **Semaphore**: permits threads take and give back.
+- **Condition**: a named waiting line attached to a lock.
+- **signal / await**: wake one waiter / wait in a condition's line.
+- **Token bucket**: requests spend tokens that refill over time.
+- **Injectable clock**: a time source you can fake in tests.
+
 ## Strict alternation between two threads
 
 The classic prompt: "thread 1 prints the odd numbers, thread 2 the even ones, and the output must

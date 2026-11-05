@@ -8,6 +8,25 @@ objectives:
   - Distinguish str (text) from bytes (encoded data)
 ---
 
+## Explain it like I'm 10
+
+A string is a piece of text. Python keeps it as a row of characters you can count, pick from and cut up, but never change in place.
+
+Imagine a word spelled with letter beads glued onto a stick. You can point at a bead, count beads, or copy a stretch of beads onto a new stick. You cannot pull a bead off; to "change" the word you make a new stick.
+
+Tiny example: in "interview", bead 0 is "i", the last bead is "w", and beads 0 to 4 give "inter". Backwards it reads "weivretni". To build a long sentence, collect short pieces in a pile and glue them once. Text also has a byte form for saving: "café" is 4 letters but 5 bytes.
+
+Words to know:
+- **String (str)**: text.
+- **Index**: a position number, starting at 0; -1 is the last.
+- **Slice**: a copied stretch, written start:stop:step.
+- **Immutable**: cannot be changed after it is made.
+- **join**: glues a list of strings with a separator.
+- **bytes**: text turned into raw numbers.
+- **Encoding (UTF-8)**: the rulebook from letters to bytes and back.
+- **Escape sequence**: a code like \n for "new line".
+- **Raw string**: text where backslashes stay as they are.
+
 ## Strings are sequences
 
 A `str` is an immutable sequence of Unicode code points. Everything you can do with a sequence

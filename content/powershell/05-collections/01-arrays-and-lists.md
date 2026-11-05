@@ -8,6 +8,24 @@ objectives:
   - Use [System.Collections.Generic.List[T]]
 ---
 
+## Explain it like I'm 10
+
+An array holds several items in order. In PowerShell, arrays have a fixed size, so "adding" one secretly builds a new, bigger array each time. For lists that grow, a List is much faster.
+
+Think of a row of seats at the cinema. The row has a fixed number of seats. If a friend arrives, you cannot add a seat; the whole group has to move to a longer row. Do that for 10,000 friends and it takes ages. A List is like a bench that stretches.
+
+Tiny example: $a = 1,2,3. $a[0] is 1, $a[-1] is 3, $a[0..1] is 1 and 2. $a += 4 copies everything into a new array. $list = [System.Collections.Generic.List[int]]::new(); $list.Add(4) just adds.
+
+The best habit is to let a loop's output become the array: $squares = foreach ($n in 1..3) { $n * $n }.
+
+Words to know:
+- **Array**: a fixed-size, ordered collection.
+- **Index**: an item's position, starting at 0; negative counts from the end.
+- **Slice**: several items picked by a range of indexes.
+- **+=**: on arrays, creates a new copy with one extra item.
+- **List[T]**: a growable list of type T.
+- **Typed array**: an array that only holds one type, like [int[]].
+
 ## Arrays
 
 `1, 2, 3` (the comma operator) or `@(1, 2, 3)` creates an `Object[]`. Arrays are **fixed size**.

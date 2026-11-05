@@ -9,6 +9,22 @@ objectives:
   - Use PDBs and spread to survive drains and node upgrades
 ---
 
+## Explain it like I'm 10
+
+Zero-downtime deploys means users never see errors while you update your app. The tricky part is that when Kubernetes stops an old Pod, it tells the Pod to stop and tells the network to stop sending traffic at about the same time, and these do not happen in a guaranteed order.
+
+Think of a shop closing at night. Ideally you first lock the door so no new customers come in, then serve everyone inside, then switch off. But here the "lock the door" message and the "switch off" message arrive almost together, so a few customers might walk in just as you switch off. The fix is to wait a few seconds after hearing "close" before stopping service.
+
+Tiny example: a preStop hook sleeps 10 seconds, so routers stop sending traffic. Then Spring Boot or Node gets SIGTERM and finishes in-flight requests in up to 20 seconds. terminationGracePeriodSeconds is 40 to cover both plus spare. A readiness probe keeps new Pods out until they are warmed up. A PodDisruptionBudget keeps at least 2 Pods running during node maintenance.
+
+Words to know:
+- **Termination race**: endpoint removal and SIGTERM happening concurrently.
+- **preStop hook**: a step run before the stop signal.
+- **Graceful shutdown**: finishing requests before exiting.
+- **terminationGracePeriodSeconds**: time before a forced kill.
+- **Readiness probe**: controls when a Pod gets traffic.
+- **PodDisruptionBudget (PDB)**: limits voluntary disruptions.
+
 ## The race
 
 When a Pod is deleted, two things happen **in parallel**:

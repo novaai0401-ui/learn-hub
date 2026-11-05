@@ -8,6 +8,22 @@ objectives:
   - Select a relevant subset of tools for a request
 ---
 
+## Explain it like I'm 10
+
+This lesson covers two ideas. First, you can tell a model whether it must use a tool, may use one, or must not. Second, the tools themselves should be designed so a model finds them easy and safe to use.
+
+Think of a toolbox for a new helper. You give them a few clearly labelled tools, not two hundred unlabelled ones. A good tool even makes mistakes hard, like a plug that only fits one way round. And if a big shared toolshed exists, a standard catalogue helps any helper find what is inside.
+
+Tiny example: a support bot has 300 tools. For the question "where is my order?", your code first picks the 5 that mention orders and shows only those to the model.
+
+Words to know:
+- Tool choice: the setting that forces, allows or forbids tool use.
+- Agent-computer interface: how tools look from the model's side, like a user interface for a model.
+- Poka-yoke: designing something so the wrong use is hard or impossible.
+- Namespace: a prefix that groups related tools, like "github_" for all GitHub tools.
+- Actionable error: an error message that says how to fix the problem.
+- MCP: a shared standard that lets programs offer tools to any model app.
+
 ## tool_choice
 
 | Anthropic | OpenAI | Meaning | Use for |

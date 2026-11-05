@@ -8,6 +8,21 @@ objectives:
   - Explain what a soft navigation fetches
 ---
 
+## Explain it like I'm 10
+
+This lesson follows what happens from the moment a browser asks for a page until the page is usable. On the first visit the server sends complete HTML, then JavaScript makes it interactive. Moving between pages afterwards is lighter: the browser fetches only what changed.
+
+Think of visiting a theme park. The first time, you queue at the gate, get a map and a wristband (full page load). After that, walking between rides inside the park is quick (soft navigation).
+
+Example: opening a lesson page in this project, such as /learn/nextjs/01-orientation/03-request-lifecycle, loads HTML, CSS and JS. Clicking a link to the next lesson fetches only a small RSC payload for the part that changed, and the shared layout stays on screen.
+
+**Words to know**
+- **Request**: the browser asking the server for something.
+- **Hard navigation**: a full page load from the server.
+- **Soft navigation**: a client-side page change without reloading everything.
+- **Hydration**: making server HTML interactive with JavaScript.
+- **RSC payload**: the data describing Server Component output, fetched on soft navigation.
+
 ## First load (hard navigation)
 
 ```text

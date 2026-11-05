@@ -8,6 +8,21 @@ objectives:
   - Handle errors and use await correctly inside loops
 ---
 
+## Explain it like I'm 10
+
+async and await let you write waiting code that reads top to bottom like normal steps, while still not freezing the program. An async function always gives back a promise, and await means "pause this function here until that promise is done".
+
+Think of baking. You put the cake in the oven and wait, but the kitchen does not stop: someone else can wash dishes meanwhile. And if you need both a cake and cookies, you put both in at once instead of waiting for the cake first.
+
+Example: fetching a user takes 1 second and fetching news takes 1 second. Awaiting one then the other takes 2 seconds. Starting both and awaiting them together takes about 1 second.
+
+**Words to know**
+- **async function**: a function that always returns a promise.
+- **await**: pause the async function until a promise settles, then continue with its value.
+- **Sequential vs parallel**: one after another, versus started together.
+- **try / catch**: the way to handle a rejected awaited promise.
+- **Promise.all**: wait for several promises together.
+
 ## The rules
 
 * An `async` function **always returns a promise**: return values fulfill it, thrown errors reject it.

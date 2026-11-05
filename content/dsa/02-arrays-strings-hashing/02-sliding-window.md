@@ -8,6 +8,24 @@ objectives:
   - Explain why the variable window is O(n) despite nested loops
 ---
 
+## Explain it like I'm 10
+
+A sliding window looks at a stretch of neighbouring items, then slides along, adding one item on the right and dropping one on the left, instead of starting over each time.
+
+**Picture it:** looking at a long train through a window that shows three carriages. As the train moves, one carriage appears on the right and one disappears on the left. You keep a running count of passengers by adding the new carriage and subtracting the old one.
+
+**Tiny example:** numbers [2, 1, 5, 1, 3], window size 3. First sum 2+1+5 = 8. Slide: minus 2, plus 1 gives 7. Slide: minus 1, plus 3 gives 9. Biggest is 9, with only a few additions.
+
+A variable window grows on the right until a rule breaks, then shrinks on the left until it is fine again, like finding the longest stretch of letters with no repeats.
+
+**Words to know:**
+- **Window**: a contiguous range of items between two indexes.
+- **Fixed window**: always the same length.
+- **Variable window**: grows and shrinks to keep a condition true.
+- **Expand / shrink**: move the right edge out / the left edge in.
+- **Substring**: a contiguous piece of a string.
+- **Frequency map**: a count of each character inside the window.
+
 ## When to reach for it
 
 Use a sliding window for a **contiguous** subarray or substring with a condition such as "at most k distinct", "no repeats", or "sum ≥ target", where **growing the window makes it less valid and shrinking makes it more valid** (monotonic validity). If negative numbers break that monotonicity (sum ≥ target with negatives), switch to prefix sums.

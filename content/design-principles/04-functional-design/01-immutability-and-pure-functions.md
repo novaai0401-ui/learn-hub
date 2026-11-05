@@ -8,6 +8,22 @@ objectives:
   - Know the limits of readonly, Object.freeze and const
 ---
 
+## Explain it like I'm 10
+
+A pure function always gives the same answer for the same inputs and changes nothing outside itself. Immutable data is never changed in place; you make a new copy with the change instead.
+
+**Picture it:** a calculator: 2 plus 3 is 5 every time, and pressing it does not change your homework. Immutability is like a photo album where, instead of drawing on an old photo, you print a new edited copy and keep the original.
+
+**Tiny example:** a todo list [buy milk]. Adding "walk dog" by pushing into the same list changes it for everyone holding it. Making a new list [buy milk, walk dog] leaves the old one intact, so React can spot the change just by comparing "same list or new list?".
+
+**Words to know:**
+- **Pure function**: same input gives same output, with no side effects.
+- **Side effect**: changing something outside, like a variable, file or screen.
+- **Immutability**: never modifying existing data.
+- **Reducer**: a pure function that takes state and an action and returns new state, used by Redux.
+- **Reference equality**: checking if two values are the very same object.
+- **Memoisation**: caching a pure function's results.
+
 ## Pure functions
 
 A function is **pure** if (1) the same inputs always give the same output and (2) it has no

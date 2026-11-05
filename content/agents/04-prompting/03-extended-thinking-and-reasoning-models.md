@@ -8,6 +8,22 @@ objectives:
   - Decide when a reasoning model is worth its cost in an agent
 ---
 
+## Explain it like I'm 10
+
+Some newer models are built to think quietly before they answer. You can let them think more for hard problems and less for easy ones. Thinking costs money and time, so it is a dial you turn on purpose.
+
+It is like a chess player who is allowed to think before each move. For a simple move they think a moment; for a tricky one they think longer. You can say "think a lot" or "think a little". And if they pause halfway to look something up, they need their earlier thoughts handed back unchanged to carry on.
+
+Tiny example: an easy question like "capital of France?" needs almost no thinking. A puzzle with five clues gets a high effort setting, uses more thinking tokens, and costs more but is more often right.
+
+Words to know:
+- Reasoning model: a model trained to think through steps before replying.
+- Extended thinking: the model's private working-out, returned as thinking blocks.
+- Effort: a setting for how hard the model should think.
+- Budget tokens: an older setting that capped how many tokens thinking could use.
+- Interleaved thinking: thinking between tool calls, not only at the start.
+- Thinking block: a piece of the reply holding the model's working-out, which must be sent back unchanged.
+
 ## What changes with reasoning models
 
 Reasoning models (Claude with extended thinking, OpenAI o-series and GPT-5-class models with reasoning

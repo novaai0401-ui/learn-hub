@@ -8,6 +8,22 @@ objectives:
   - Use just-in-time context (handles, search tools) instead of pre-loading
 ---
 
+## Explain it like I'm 10
+
+Every turn, someone must decide what the model gets to read: instructions, tools, memories, documents and history. Context engineering is choosing the smallest set of useful information that fits, and fetching extra things only when needed.
+
+It is like packing a school bag. You cannot carry every book you own, so you pack what today's lessons need. For a big book, you might carry a library ticket instead and fetch it if the lesson needs it. Agent Skills work like a list of book titles; the full book is only opened when that subject comes up.
+
+Tiny example: your budget is 1,000 tokens. Instructions take 200, the last messages 500, and you add two short memories of 100 each. A 5,000-token file is shown as a handle, "file 7, use read_file to open", instead of being pasted in.
+
+Words to know:
+- Context engineering: deciding what goes into the model's window each turn.
+- Token budget: the most tokens you allow for the context.
+- Pre-loading: putting everything in up front.
+- Just-in-time retrieval: fetching information only when it is needed.
+- Handle: a short reference that stands for a big item kept elsewhere.
+- Progressive disclosure: showing a summary first and details only on request.
+
 ## From prompt engineering to context engineering
 
 Prompt engineering is writing good instructions. **Context engineering** is curating the *entire*

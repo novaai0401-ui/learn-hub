@@ -8,6 +8,24 @@ objectives:
   - Pick the right agent stream mode
 ---
 
+## Explain it like I'm 10
+
+Waiting ten seconds for a full answer feels slow. Streaming shows the answer piece by piece as the model writes it. You can stream a chain's final output, stream detailed events from every step inside it, or stream an agent's progress in different modes.
+
+It is like watching someone write on a whiteboard instead of waiting for them to hand you a finished poster. Events are like a commentator saying "now they picked up the red pen" for every move.
+
+Tiny example: the model sends "Hel", "lo", " there". Adding the chunks together gives "Hello there". With events you can keep only the model's tokens and ignore the retriever's and parser's events. A web server can send these to a browser as they arrive.
+
+Words to know:
+- **Streaming**: sending output a piece at a time.
+- **stream / astream**: the normal and async ways to stream.
+- **Chunk**: one piece of a streamed output.
+- **AIMessageChunk**: a piece of a model message; chunks join with +.
+- **astream_events**: a stream of events from every step in a chain.
+- **Event**: a record like "model started" or "new token".
+- **Stream mode**: what an agent streams, such as each update or each message token.
+- **SSE (server-sent events)**: a simple way for a server to push a stream to a browser.
+
 ## Three levels
 
 | API | Yields | Use |

@@ -9,6 +9,27 @@ objectives:
   - Choose SecureRandom over Random for security-sensitive values
 ---
 
+## Explain it like I'm 10
+
+Serialization turns an object into bytes so it can be saved or sent. Deserialization turns bytes back into an object. Java has a built-in way, but reading bytes from someone you do not trust is dangerous.
+
+Think of flat-pack furniture. Serialization packs a chair into a box with instructions; deserialization builds a chair from a box. Java's built-in builder makes whatever the instructions name, and skips the safety check a normal new chair gets. A trickster can send instructions that combine parts already in your workshop into something harmful. So accept only boxes on an approved list, or use a simpler format like JSON.
+
+Fields marked "transient", like a password, are left out of the box and come back empty. A version number on each box (serialVersionUID) checks that old boxes match the current design.
+
+Also: normal Random is predictable, like dice someone has learned to read. Use SecureRandom for secret codes.
+
+Example: user "ana" with password "s3cret" comes back as "ana" with no password.
+
+Words to know:
+- **Serialization / deserialization**: object to bytes / bytes to object.
+- **Serializable**: a marker allowing a class to be serialized.
+- **transient**: a field that is not saved.
+- **serialVersionUID**: a version number for a serializable class.
+- **Gadget chain**: existing classes misused together to run attacker code.
+- **ObjectInputFilter**: an allow-list for deserialization.
+- **SecureRandom**: an unpredictable random generator.
+
 ## How built-in serialization works
 
 A class opts in by implementing the **marker interface** `java.io.Serializable`. `ObjectOutputStream`

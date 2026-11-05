@@ -8,6 +8,23 @@ objectives:
   - Use container queries for components
 ---
 
+## Explain it like I'm 10
+
+Responsive design means one website that adapts to any screen, from phone to big monitor. You start with the small screen, add breakpoints where the content needs them, use text that grows smoothly, and let components adapt to the space they are given.
+
+It is like water poured into different cups. It takes the shape of each cup. A good page flows into a narrow phone or a wide screen without spilling over.
+
+Tiny example: at 375 pixels wide, cards stack in one column. When the layout has room for two cards side by side, a breakpoint switches to two columns. Fluid type uses clamp so a heading grows from 24 to 40 pixels as the screen widens. A container query lets a card change layout based on its own box width.
+
+Words to know:
+- Responsive design: layouts that adapt to screen size.
+- Mobile first: designing for small screens first.
+- Breakpoint: a width where the layout changes.
+- Fluid type: font size that scales with the screen.
+- clamp: a CSS function setting a minimum, preferred and maximum value.
+- Container query: styles based on a component's container size.
+- Viewport unit: a CSS unit based on the window size.
+
 ## Principles
 
 Mobile-first means base CSS for small screens, then `min-width` queries that add. Set breakpoints where the content breaks, not by device list.

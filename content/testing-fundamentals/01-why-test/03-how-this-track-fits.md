@@ -7,6 +7,21 @@ objectives:
   - Understand the build-it-yourself approach
 ---
 
+## Explain it like I'm 10
+
+This lesson is the map of the track. Some testing basics are already covered in another track called Clean Code, so here we go deeper instead of repeating. We also build our own small testing tools so you understand how real ones work inside.
+
+It is like learning to ride a bike after already learning to balance. You do not start again from standing still; you build on it. And taking a bike apart once helps you understand every bike you ride later.
+
+Tiny example: before any tool, you write a test by hand: call the function add with 2 and 3, and if the answer is not 5, print "fail". That is all a test runner does at heart; later lessons add the comfortable extras.
+
+Words to know:
+- Track: a series of lessons on one subject.
+- Clean Code: another track in this course about writing readable code.
+- Test runner: a program that finds tests, runs them and reports results.
+- Assertion: a check that throws an error when a result is wrong.
+- Deepen: going further into a topic instead of repeating basics.
+
 ## Do not repeat, deepen
 
 The Clean Code track has a compact testing module. Read these first or alongside this track:

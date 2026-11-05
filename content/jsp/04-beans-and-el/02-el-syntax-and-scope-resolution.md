@@ -8,6 +8,23 @@ objectives:
   - Implement the page → request → session → application lookup EL performs
 ---
 
+## Explain it like I'm 10
+
+Expression Language, or EL, is a short way to show data in a page by writing ${something} instead of Java code. You can reach inside objects with a dot, like ${user.name}. When you write a plain name, EL hunts for it through four storage areas in a fixed order and uses the first one it finds.
+
+Think of looking for your lost hat. You check your own pocket first, then your school bag, then your locker, then the school's lost-and-found. You stop as soon as you find a hat, even if there is another hat further along.
+
+Tiny example: "colour" is "red" in the request and "blue" in the session. ${colour} shows red, because request is checked before session. ${sessionScope.colour} goes straight to the session and shows blue.
+
+Words to know:
+- **EL**: Expression Language, the ${...} syntax for reading values in JSP.
+- **Dot and bracket**: user.name and user["name"] both read a property; brackets also work for map keys and list positions.
+- **Scope**: a storage area: page, request, session or application.
+- **Scope resolution order**: page, then request, then session, then application.
+- **EL implicit objects**: built-in names like param, header, cookie, sessionScope, which are different from the JSP implicit objects.
+- **#{...}**: deferred syntax, evaluated later by frameworks like JSF rather than straight away.
+
+
 ## Syntax
 
 ```jsp

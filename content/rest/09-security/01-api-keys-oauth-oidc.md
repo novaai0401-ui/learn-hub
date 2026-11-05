@@ -8,6 +8,24 @@ objectives:
   - Compute and verify a PKCE S256 challenge
 ---
 
+## Explain it like I'm 10
+
+APIs need to know who is calling (authentication) and what they may do (authorization). API keys are simple secrets for programs. OAuth lets a user give an app limited access without sharing their password. OpenID Connect adds a standard way to learn who the user is.
+
+Think of a hotel. An API key is like a staff badge. OAuth is like the front desk giving you a key card that opens only your room and the gym, for three days, without you ever seeing the master key. OpenID Connect is the desk also handing you a signed card saying "this guest is Ana Smith".
+
+Tiny example: an app sends the user to sign in, gets back a short code, and swaps it for an access token. PKCE adds a secret the app made up at the start, so a stolen code is useless to anyone else.
+
+Words to know:
+- **Authentication (AuthN)**: proving who you are.
+- **Authorization (AuthZ)**: deciding what you may do.
+- **API key**: a secret string that identifies a calling program.
+- **OAuth 2.0 / 2.1**: standards for granting limited access with tokens.
+- **Access token / refresh token**: a short-lived pass, and a longer-lived way to get a new one.
+- **Authorization code + PKCE**: the main OAuth flow for apps, protected by a one-time secret.
+- **Client credentials / device code**: flows for server-to-server use and for devices like TVs.
+- **OIDC ID token**: a signed statement about who the user is.
+
 ## AuthN vs AuthZ
 
 * **Authentication**: who is calling? (API key, OAuth access token, mTLS certificate, session cookie)

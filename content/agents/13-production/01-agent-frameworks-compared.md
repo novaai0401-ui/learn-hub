@@ -8,8 +8,23 @@ objectives:
   - Choose a framework (or none) for a given project
 ---
 
-> API names below were checked against official docs and READMEs in late 2026; these libraries ship
-> breaking changes often, so pin versions and re-check before copying.
+## Explain it like I'm 10
+
+Many libraries help you build agents. Underneath, they all do the same things: call a model, offer tools, run a loop with limits, and keep some memory. This lesson writes the same small order-lookup agent in several of them, so you can see what each one does for you and what it hides.
+
+It is like building the same toy house with different construction kits. One kit is plain bricks, so you do everything yourself. Another comes with ready-made walls and roofs. Fancy kits are quicker, but you have less control and must learn their special pieces, and the pieces change often.
+
+Tiny example from the lesson: you write a plain function get_order(order_id: str) with a short comment. A decorator like @function_tool reads its name, its comment and its inputs, and builds the tool description for the model for you. With the plain SDK you write that description and the loop yourself.
+
+Words to know:
+- SDK: a library for calling a model service directly.
+- Framework: a bigger library that provides the loop, memory and other parts.
+- Abstraction: a simpler layer that hides details.
+- Graph: in LangGraph, a set of steps joined by arrows that decide what runs next.
+- Decorator: a label placed on a function that adds behaviour, like turning it into a tool.
+- Crew: in CrewAI, a team of role-playing agents.
+- Handoff: passing the conversation to another agent.
+- Lock-in: being stuck with one tool because switching is hard.
 
 ## The concepts are the same everywhere
 

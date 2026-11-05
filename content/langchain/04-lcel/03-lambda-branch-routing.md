@@ -8,6 +8,24 @@ objectives:
   - Know when routing belongs in LangGraph instead
 ---
 
+## Explain it like I'm 10
+
+You can turn any ordinary function into a chain step. And sometimes a chain needs to choose a path: a maths question goes one way, a poem request another. That choice is called routing.
+
+It is like a school office. A note comes in, the secretary reads it and sends it to the right room: the nurse, the library or the head teacher. The secretary does not do the job; they just decide where it goes.
+
+Tiny example: a classifier says the message "Bonjour" is French. A small function looks at that label and returns the French chain; "Hello" gets the English chain.
+
+Where the picture stops working: if routes need to loop back, keep state or wait for people, a simple router is not enough; that belongs in LangGraph.
+
+Words to know:
+- **RunnableLambda**: wraps a plain function so it acts as a Runnable.
+- **@chain**: a decorator (a tag above a function) that does the same job, and lets the function call other Runnables.
+- **Trace name**: the label a step shows in recordings; naming steps makes them easy to find.
+- **RunnableBranch**: picks the first route whose test is true, with a default at the end.
+- **Classifier**: a step that labels input, for example by language or topic.
+- **Routing**: choosing which chain to run for an input.
+
 ## RunnableLambda and @chain
 
 Any function becomes a Runnable with `RunnableLambda(fn)` (or implicitly when piped). It takes **one**

@@ -8,6 +8,25 @@ objectives:
   - Answer "what changed recently" questions precisely
 ---
 
+## Explain it like I'm 10
+
+The MCP rulebook (the "spec") has been rewritten several times as people learned what worked. Each edition is named by the date it came out, like 2024-11-05 or 2026-07-28, so you can tell at a glance which one is newer.
+
+Think of a board game that ships new rulebook editions. Players agree at the start which edition they are using, so nobody argues halfway through. Newer editions add pieces and sometimes remove rules that caused trouble.
+
+Tiny example: Ana's app knows the 2025-06-18 rules and Ben's server knows 2025-06-18 and 2025-11-25. They agree on 2025-06-18, the newest edition both know.
+
+Where the picture stops working: agreeing once at the start is how editions up to 2025-11-25 work; in the 2026 edition every message names its edition again.
+
+The biggest recent change: older editions had the two sides set up a long-lived conversation first; the 2026 edition makes every message carry what it needs, so any server copy can answer it. That is called going stateless.
+
+Words to know:
+- **Spec (specification)**: the official written rules of the protocol.
+- **Revision**: one dated edition of the spec.
+- **Negotiation**: the two sides agreeing on which revision to use.
+- **Stateless**: the server does not need to remember earlier messages to answer the next one.
+- **Deprecated**: still allowed for now, but on its way out.
+
 ## Versions are dates
 
 An MCP protocol version is a `YYYY-MM-DD` string naming the date of the **last backwards-incompatible

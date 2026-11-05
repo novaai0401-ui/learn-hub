@@ -8,6 +8,24 @@ objectives:
   - Explain the failure modes of RAG and how to detect them
 ---
 
+## Explain it like I'm 10
+
+RAG means "look it up, then answer". First find the right pieces of your documents, then give them to the model with the question, and ask it to answer only from those pieces and say which ones it used. Then check that every piece it named is really one of the pieces it was given.
+
+It is like an open-book test where you must write the page number next to each answer. The teacher can flip to that page and check. Naming a page that does not exist, or that says something else, loses marks.
+
+Tiny example: the question "When is the library open?" retrieves [doc1: "Open 9 to 5"] and [doc2: "Closed Sundays"]. The answer is "9 to 5, not Sundays [doc1][doc2]". If it cited [doc7], the check would flag it.
+
+Where the picture stops working: a correct citation shows the source was used, not that the answer is fully right; the model can still misread the page.
+
+Words to know:
+- **RAG (retrieval-augmented generation)**: answering using retrieved documents.
+- **Grounded answer**: an answer based only on the given sources.
+- **Citation**: a marker linking a claim to its source id.
+- **Source id**: a short label given to each retrieved chunk.
+- **Hallucination**: the model stating something not in the sources.
+- **Agentic RAG**: an agent that decides when to search, using a retriever as a tool.
+
 ## The canonical chain
 
 ```python

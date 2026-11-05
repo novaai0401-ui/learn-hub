@@ -8,6 +8,24 @@ objectives:
   - Explain where TLS terminates in a typical architecture
 ---
 
+## Explain it like I'm 10
+
+HTTP is the language browsers and servers use to ask for and send web pages. It has had three big versions, each making it faster to fetch many files. TLS is the lock that keeps those messages secret and proves you are talking to the real site.
+
+Imagine a checkout lane where the cashier serves one customer fully before the next (HTTP/1.1, so browsers open about six lanes). HTTP/2 lets one cashier juggle many baskets at once, but if one item falls off the conveyor belt, the whole belt stops. HTTP/3 gives every basket its own little belt, so one dropped item only delays that basket.
+
+Tiny example: a page needs 30 small files. Six lanes taking one file at a time need 5 rounds. One lane juggling all 30 at once needs about 1 round.
+
+Words to know:
+- **HTTP**: the request and response rules of the web.
+- **Multiplexing**: sending many requests over one connection at the same time.
+- **TLS**: encryption plus identity checking for internet connections (the padlock).
+- **Round trip (RTT)**: the time for a message to go to the server and back.
+- **QUIC**: a newer transport built on UDP that HTTP/3 uses.
+- **0-RTT**: sending data in the very first message to a server you have visited before.
+- **mTLS**: both sides show certificates, not just the server.
+- **TLS termination**: the place where encrypted traffic is unlocked.
+
 ## The versions
 
 | | HTTP/1.1 (RFC 9112) | HTTP/2 (RFC 9113) | HTTP/3 (RFC 9114) |

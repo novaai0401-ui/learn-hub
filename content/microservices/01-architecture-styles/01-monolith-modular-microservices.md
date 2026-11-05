@@ -8,6 +8,22 @@ objectives:
   - Explain what a distributed monolith is
 ---
 
+## Explain it like I'm 10
+
+There are three main ways to organise a software system. A monolith is one program deployed as one piece. A modular monolith is still one program, but with strict walls between its parts. Microservices are many small programs, each deployed and owning its data separately, talking over the network.
+
+Think of a restaurant. A monolith is one big kitchen where everyone shares every shelf. A modular monolith is the same kitchen with clearly marked stations: pastry here, grill there, no borrowing. Microservices are separate food trucks, each with its own fridge, passing orders through a window.
+
+Tiny example: calling a function inside one program takes well under a microsecond. Calling another service over the network might take 1 to 5 milliseconds, thousands of times longer, and it can fail. Ten such calls in a row can add 50 ms and ten new ways to break.
+
+Words to know:
+- **Monolith**: one application deployed as a single unit.
+- **Modular monolith**: one deployment with enforced internal module boundaries.
+- **Microservice**: a small, independently deployable service owning its own data.
+- **Deployment boundary**: what is released together.
+- **Data boundary**: who owns and may change which data.
+- **Network hop**: one call across the network between services.
+
 ## The definition that survives follow-ups
 
 A **service** is an independently deployable unit that owns its data and is reached over a network. Size is not the definition. "Micro" is about the scope of a change, not lines of code.

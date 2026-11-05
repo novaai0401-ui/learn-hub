@@ -9,6 +9,22 @@ objectives:
   - Explain priority, preemption and why system-critical classes exist
 ---
 
+## Explain it like I'm 10
+
+You can steer where Pods run. Affinity pulls Pods towards certain nodes or other Pods. Taints push Pods away from nodes unless they tolerate it. Topology spread keeps copies evenly spread. Priority decides who gets space when the cluster is full.
+
+Think of a lunch hall. Affinity: "I want to sit near the window" or "near my friend". Anti-affinity: "not at the same table as my brother". A taint is a "reserved for teachers" sign; only people with a pass (toleration) sit there. Spread: classes split evenly across tables. Priority: if the hall is full, a teacher may ask a pupil to move.
+
+Tiny example: 3 web Pods with anti-affinity on hostname land on 3 different nodes. A GPU node has taint "gpu=true:NoSchedule"; only Pods tolerating it go there. topologySpreadConstraints with maxSkew 1 across 3 zones keeps the zone counts within 1 of each other. A high-priority Pod can preempt lower ones.
+
+Words to know:
+- **nodeSelector / node affinity**: simple / rich rules for choosing nodes.
+- **Pod affinity / anti-affinity**: run near / away from other Pods.
+- **Taint / toleration**: repel Pods / allow a Pod despite the taint.
+- **NoSchedule / PreferNoSchedule / NoExecute**: block / avoid / also evict.
+- **topologySpreadConstraints / maxSkew**: even spreading / allowed imbalance.
+- **PriorityClass / preemption**: Pod importance / evicting lower-priority Pods.
+
 ## Attract vs repel
 
 * **nodeSelector / node affinity**: the *Pod* says "I want nodes like X" (attraction).

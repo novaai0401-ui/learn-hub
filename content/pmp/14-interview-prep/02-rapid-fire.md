@@ -6,6 +6,23 @@ objectives:
   - Answer in one line
 ---
 
+## Explain it like I'm 10
+
+Rapid fire is a drill of many short questions answered quickly, such as definitions and quick formulas. It builds fast, accurate recall under pressure.
+
+Think of times-tables practice. You do not work out 6 times 7; you just know it is 42.
+
+Tiny example: "What is SPI?" Answer: "EV divided by PV; below 1 means behind schedule." "What is the critical path?" Answer: "The longest path, which sets the shortest duration."
+
+Words to know:
+- **Recall**: remembering without looking.
+- **Drill**: fast repeated practice.
+- **Self-score**: checking your own answers.
+- **Crisp answer**: short and accurate.
+- **Formula recall**: knowing key sums like CPI equals EV divided by AC without a sheet.
+
+Why it helps: in a real interview, a quick, confident definition leaves more time for the harder follow-up questions that show your judgment.
+
 | Question | Answer |
 |---|---|
 | CPI below 1? | Over budget |

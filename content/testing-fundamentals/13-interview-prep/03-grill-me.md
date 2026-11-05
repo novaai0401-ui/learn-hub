@@ -6,6 +6,22 @@ objectives:
   - Defend your positions under pressure
 ---
 
+## Explain it like I'm 10
+
+This lesson is a pretend interview with a strict interviewer. You give an answer, and they push with harder follow-ups on the same topic: coverage, flakiness, TDD, BDD, doubles, contracts, strategy and race conditions.
+
+It is like a spelling bee where each right answer earns a harder word. You learn to stay calm, give a clear first answer, then go deeper, and admit what you would need to check.
+
+Tiny example: "Is 90 percent coverage good?" "It shows what ran, not what was checked." "So how do you know tests are good?" "Mutation testing." "What does it cost?" "Run time, so run it on changed code first." A good answer shape: short claim, reason, example, trade-off.
+
+Words to know:
+- Grill: a chain of tough follow-up questions.
+- Chain: a series of questions on one topic.
+- Coverage: the share of code that ran in tests.
+- Flakiness: tests passing and failing at random.
+- Contract: the agreed shape of messages between services.
+- Answer shape: a structure for answers: claim, reason, example, trade-off.
+
 ## Chain 1: coverage
 
 **Q: Our coverage is 95%, yet we keep having incidents. Why?**

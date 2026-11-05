@@ -8,6 +8,24 @@ objectives:
   - Measure performance correctly instead of guessing
 ---
 
+## Explain it like I'm 10
+
+Debugging means pausing a script to look inside while it runs. Performance means measuring how long code takes. This lesson covers breakpoints, reading errors clearly, and timing tools.
+
+Think of watching a magic trick in slow motion. A breakpoint is pressing pause at a chosen moment, like "pause when the card is touched" or "pause at step 12". Measuring is using a stopwatch to see which part of the trick is slow.
+
+Tiny example: Set-PSBreakpoint -Script .\run.ps1 -Line 12 pauses at line 12. Set-PSBreakpoint -Variable total pauses whenever $total changes. Measure-Command { 1..10000 | ForEach-Object { $_ } } shows how many milliseconds a block took.
+
+PowerShell 7 shows errors more simply and has Get-Error for full detail.
+
+Words to know:
+- **Breakpoint**: a place where the script pauses for inspection.
+- **Line / command / variable breakpoint**: pause at a line, a command call, or a variable change.
+- **Call stack**: the list of functions that led to the current point.
+- **Wait-Debugger**: pauses a script so you can attach from elsewhere.
+- **$ErrorView / Get-Error**: control error display and show full details.
+- **Measure-Command / Stopwatch**: tools for timing code.
+
 ## Breakpoints: three kinds
 
 `Set-PSBreakpoint` creates one breakpoint per call, of one of three kinds:

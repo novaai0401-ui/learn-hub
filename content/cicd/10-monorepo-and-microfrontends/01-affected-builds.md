@@ -8,6 +8,22 @@ objectives:
   - Wire affected runs into a pipeline with the right base commit
 ---
 
+## Explain it like I'm 10
+
+In a monorepo, many projects live in one Git repository. Running every test for every change gets slow, so tools like Nx and Turborepo work out which projects a change actually affects and only build and test those.
+
+Think of a big apartment building's water pipes. If a pipe leaks on floor 3, you only check flats connected to that pipe, not every flat in the building. A project graph is the map of which pipes connect which flats.
+
+Tiny example: apps shop and admin both use library ui; library utils is used only by admin. You change ui. Affected projects: ui, shop and admin. You change only the README in docs: nothing affected. But if you change a global file like the root tsconfig or package-lock, everything is affected.
+
+Words to know:
+- **Monorepo**: one repository containing many projects.
+- **Project graph**: which projects depend on which.
+- **Affected projects**: those changed plus everything depending on them.
+- **Base / head**: the two commits compared to find changes.
+- **Global inputs**: files that affect every project when changed.
+- **Nx / Turborepo**: monorepo build tools.
+
 ## Why
 
 A front-end monorepo with 40 apps and libraries cannot run every lint, test and build on every PR. Tools compute a **project graph** (from `package.json` dependencies, TS path imports, and explicit config) and run tasks only for projects affected by the change, plus everything that depends on them.

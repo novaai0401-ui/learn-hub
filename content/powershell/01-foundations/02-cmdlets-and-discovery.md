@@ -8,6 +8,22 @@ objectives:
   - Use Get-Command, Get-Help and Get-Member to learn any command
 ---
 
+## Explain it like I'm 10
+
+PowerShell commands follow a simple naming pattern, Verb-Noun, like Get-Process or Stop-Service. Three commands help you discover everything else: one to find commands, one to read their manual, and one to see what an object contains.
+
+Think of a big library. Get-Command is the catalogue: "show me every book about services". Get-Help is reading the back cover and instructions. Get-Member is opening a box you were handed and listing what is inside.
+
+Tiny example: Get-Command -Noun Service lists Get-Service, Start-Service and friends. Get-Help Get-Service -Examples shows sample uses. Get-Service | Get-Member shows that each service has Name and Status properties.
+
+Words to know:
+- **Cmdlet**: a built-in PowerShell command written in .NET.
+- **Verb-Noun**: the naming pattern, using an approved list of verbs.
+- **Alias**: a short nickname, like ls for Get-ChildItem.
+- **Get-Command**: finds commands by name, verb or noun.
+- **Get-Help**: shows documentation and examples.
+- **Get-Member**: lists an object's type, properties and methods.
+
 ## Command types
 
 | Type | What it is | Example |

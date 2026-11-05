@@ -8,6 +8,22 @@ objectives:
   - Distinguish wire-incompatible, silently-wrong and source-incompatible changes
 ---
 
+## Explain it like I'm 10
+
+Schemas change over time. Some changes are safe, and some silently corrupt data. This lesson writes data with one schema and reads it with another to show exactly what happens at the byte level.
+
+Think of numbered lockers at school. Renaming the label on locker 3 from "Sam" to "Samuel" changes nothing: the stuff is still in locker 3. But if you decide locker 3 now belongs to someone else, they open it and find Sam's things. Field numbers are the lockers, names are just labels.
+
+Tiny example: renaming field 2 from age to years is safe. Moving age from number 2 to number 5 breaks old readers, who no longer find it. Changing age from int32 to string makes old bytes unreadable or wrong. Reusing number 2 for a new field "score" makes old data appear as a score.
+
+Words to know:
+- **Schema evolution**: changing a schema while keeping old data and clients working.
+- **Writer / reader schema**: the schema used to encode, and the one used to decode.
+- **Safe change**: one that old and new code both handle correctly.
+- **Renumbering**: changing a field's number, which breaks compatibility.
+- **Type change**: changing a field's type, which is often unsafe.
+- **Field number reuse**: giving an old number to a new field, which corrupts meaning.
+
 ## Two directions
 
 * **Backward compatible**: new code can read data written by old code (new server, old clients).

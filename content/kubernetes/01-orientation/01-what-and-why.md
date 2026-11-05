@@ -9,6 +9,24 @@ objectives:
   - Understand why the runnable cells are JavaScript simulations
 ---
 
+## Explain it like I'm 10
+
+Kubernetes is a system that runs your apps across many computers and keeps them running. You tell it what you want, like "three copies of my web app", and it keeps checking and fixing things until reality matches.
+
+Think of a school bus company. You tell the manager "I need 3 buses on route A every morning". The manager does not care which exact bus; if one breaks down, another is sent. You never drive the buses yourself; you just state what you need.
+
+Tiny example: you ask for 3 copies of "shop". One computer crashes and takes one copy with it. Kubernetes notices only 2 are running and starts a new one on another computer, without anyone waking up.
+
+Where the picture stops working: Kubernetes does not build your code, choose your database, or make a badly written app reliable; it only runs and looks after what you give it.
+
+Words to know:
+- **Container**: a packaged app with everything it needs to run.
+- **Cluster**: a group of computers managed together.
+- **Node**: one computer in the cluster.
+- **Desired state**: what you have asked for.
+- **Declarative**: you describe the result, not the steps.
+- **Self-healing**: automatically replacing failed copies.
+
 ## The one-minute answer
 
 Kubernetes (K8s) is an **API-driven control system for running containers across a fleet of machines**.

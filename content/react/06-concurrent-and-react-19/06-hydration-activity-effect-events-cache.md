@@ -8,6 +8,22 @@ objectives:
   - Describe what Activity hides and keeps, the stability of useEffectEvent, and the scope of cache()
 ---
 
+## Explain it like I'm 10
+
+Hydration is when React in the browser takes HTML that the server already made and attaches behaviour to it, without redrawing it. If the browser's render does not match the server's HTML, that is a mismatch. The lesson also covers three newer tools: Activity hides parts of the screen while keeping their state, useEffectEvent lets an effect read the latest values without re-running, and cache shares results within one server request.
+
+Think of a printed colouring page (server HTML). Hydration is adding stickers that make the buttons actually work, without reprinting the page. If the picture you expected differs from the printed one, something is off.
+
+Example: the server prints a time "10:00" and the browser renders "10:01". React reports a hydration mismatch.
+
+**Words to know**
+- **Hydration**: attaching React to server-rendered HTML.
+- **hydrateRoot**: the API that starts hydration.
+- **Hydration mismatch**: client render differs from server HTML.
+- **Activity**: a component to hide content while preserving its state.
+- **useEffectEvent**: a function called from effects that always sees fresh values without being a dependency.
+- **cache**: memoises a function per server request in Server Components.
+
 ## Hydration
 
 Server rendering sends HTML. **Hydration** makes it interactive: the client renders the same tree, and instead of creating DOM nodes React **adopts** the existing ones, attaching event listeners and fibers.

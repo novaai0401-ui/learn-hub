@@ -8,6 +8,23 @@ objectives:
   - Configure a SecurityFilterChain bean with requestMatchers
 ---
 
+## Explain it like I'm 10
+
+Spring Security protects your app by putting a line of checkpoint filters in front of it. Each request passes through them: who are you, are you allowed, is this request safe?
+
+Think of a school entrance with a row of checks. First, the guard checks your badge to see who you are. Next, a teacher checks whether you are allowed into this classroom. If you have no badge, you are told "please identify yourself" (401). If you have a badge but the room is not for you, you are told "you can't go in here" (403).
+
+Tiny example: DELETE /api/admin/cache with no token gets 401. With a valid user token but no ADMIN role, it gets 403. With an admin token, the request reaches the controller.
+
+**Words to know**
+- **Filter chain**: a sequence of filters each request passes through.
+- **DelegatingFilterProxy**: the servlet filter that hands off to Spring's security filters.
+- **FilterChainProxy**: Spring Security's filter that runs the right security chain.
+- **SecurityFilterChain**: the configured list of security rules.
+- **Authentication**: proving who you are.
+- **Authorization**: checking what you may do.
+- **401 / 403**: not authenticated, and authenticated but forbidden.
+
 ## Where Security lives
 
 ```

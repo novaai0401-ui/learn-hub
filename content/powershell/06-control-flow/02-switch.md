@@ -8,6 +8,24 @@ objectives:
   - Process arrays and files with switch
 ---
 
+## Explain it like I'm 10
+
+switch compares a value against many cases. PowerShell's switch is more powerful than most: every matching case runs, it can loop over a list, and it can match with wildcards, regular expressions, or even read a file line by line.
+
+Think of a mail sorter where a letter can go into several trays if it fits more than one rule, unless you say "stop" after the first. If you drop a whole sack of letters in, the sorter handles each letter in turn.
+
+Tiny example: switch (5) { {$_ -gt 3} { 'big' } 5 { 'five' } } prints both big and five. Adding break after 'big' stops at the first match. switch -Wildcard ('report.txt') { '*.txt' { 'text' } } prints text.
+
+switch -File reads a file and checks each line, which is a fast way to parse logs.
+
+Words to know:
+- **switch**: a statement that matches a value against cases.
+- **Case**: one condition and its block.
+- **Fall-through**: every matching case runs unless you break.
+- **-Wildcard / -Regex**: match using wildcards or regular expressions.
+- **$Matches**: holds the regex match parts inside a -Regex case.
+- **-File**: loop over the lines of a file.
+
 ## Basics, and "all matches run"
 
 Unlike C#, PowerShell's `switch` does not stop at the first match: **every** matching clause runs. Use `break` to stop (or `continue` to move to the next input item).

@@ -9,6 +9,24 @@ objectives:
   - Explain reclaim policies and volumeBindingMode WaitForFirstConsumer
 ---
 
+## Explain it like I'm 10
+
+Containers lose their files when they restart. Volumes give them storage. Some volumes are temporary and vanish with the Pod; persistent ones outlive it. You ask for persistent storage with a claim, and Kubernetes finds or creates a matching disk.
+
+Think of borrowing a library locker. You fill in a request slip: "I need a medium locker that only I use" (PersistentVolumeClaim). The librarian either finds a free matching locker (a PersistentVolume) or orders a new one from the locker supplier (StorageClass with a CSI driver). When you are done, the rule on the locker says whether it is emptied or kept (reclaim policy).
+
+Tiny example: a PVC asks for 10 Gi, ReadWriteOnce, class "fast". With WaitForFirstConsumer, the disk is not created until the Pod is scheduled, so the disk is made in the same zone as the node. Later you edit the PVC to 20 Gi and the volume expands.
+
+Words to know:
+- **Volume**: storage mounted into a Pod.
+- **emptyDir**: temporary storage that lives as long as the Pod.
+- **PersistentVolume (PV)**: a piece of real storage in the cluster.
+- **PersistentVolumeClaim (PVC)**: a request for storage.
+- **StorageClass**: describes how to create storage dynamically.
+- **Access modes**: ReadWriteOnce, ReadOnlyMany, ReadWriteMany, ReadWriteOncePod.
+- **Reclaim policy**: Delete or Retain when the claim is removed.
+- **WaitForFirstConsumer**: delay creating storage until a Pod uses it.
+
 ## Volume kinds
 
 | Volume | Lifetime | Use |

@@ -8,6 +8,25 @@ objectives:
   - Reason about maxThreads, maxConnections, acceptCount and what happens when the pool saturates
 ---
 
+## Explain it like I'm 10
+
+A server like Tomcat has a fixed number of worker threads to run requests. Connections arrive, wait in a queue, then a free worker picks each one up. If too many arrive, the queue fills and new visitors are turned away. Also, because workers share the same servlet, shared values can get mixed up between them.
+
+Think of a theme park ride with a limited number of seats (the workers) and a queue line with ropes (the waiting list). When the line is full, staff close the entrance. Each ride takes a few minutes, so the line moves at a steady speed.
+
+Tiny example: 4 workers, each request takes 1 second. 8 people arrive at once: 4 go now, 4 wait 1 second. If the queue only holds 2, then 2 of the waiting people are refused.
+
+Where the picture stops working: with NIO connectors, an idle open connection does not hold a worker, so the number of open connections can be much bigger than the number of workers.
+
+Words to know:
+- **Connector**: the Tomcat part that accepts network connections, such as the NIO connector.
+- **Thread pool / maxThreads**: the set of reusable workers and its size limit.
+- **acceptCount**: how many connections can wait in the operating system's queue when all workers are busy.
+- **maxConnections**: how many connections Tomcat keeps open at once.
+- **Saturation**: when the server is fully busy, so requests queue or get refused.
+- **Queueing delay**: time a request waits before any worker starts on it.
+
+
 ## From socket to servlet
 
 ```text

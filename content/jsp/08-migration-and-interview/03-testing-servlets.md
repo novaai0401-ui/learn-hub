@@ -8,6 +8,23 @@ objectives:
   - Decide what belongs in an embedded-container integration test
 ---
 
+## Explain it like I'm 10
+
+To check that a servlet works, you do not want to start a whole server every time. Instead, you give the servlet pretend requests and responses and look at what it wrote back. Spring offers ready-made pretend objects and a tool that runs your controllers as if real requests arrived. Only some tests need a real server running.
+
+Think of a fire drill. You do not need a real fire to check that everyone knows the way out; a pretend alarm is enough most of the time. Now and then you do one big full drill with the whole school, but that is slow, so not every day.
+
+Tiny example: a fake request has the parameter user = "kim". You call doPost, then check the fake response: status 302, redirect to /home, and the session holds "kim". Next, a request without login asks for /secret and should get 401 or a redirect to the login page.
+
+Words to know:
+- **Unit test**: a small, fast test of one piece of code on its own.
+- **Fake**: a simple hand-written stand-in object, like a pretend request.
+- **Mock / Mockito**: a stand-in made by a library that can record and check calls.
+- **MockHttpServletRequest**: Spring's ready-made fake request.
+- **MockMvc**: a Spring tool for testing controllers without a real server.
+- **Testing pyramid**: many fast small tests, fewer bigger ones, very few full-system tests.
+
+
 ## The testing pyramid for servlet code
 
 | Level | Tool | What it proves | Speed |

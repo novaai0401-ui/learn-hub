@@ -8,6 +8,22 @@ objectives:
   - Know what direct calls skip
 ---
 
+## Explain it like I'm 10
+
+Next.js route handlers and Server Actions are server code your app calls. You can test them as ordinary functions in Node by handing them a fake request and faking things like cookies or the logged-in user.
+
+It is like testing a vending machine's coin slot by itself on a workbench. You hand it a pretend coin and check it says "accepted", without needing the whole machine in a shop.
+
+Tiny example: a GET handler for /api/orders is called with a fake request that has no login. It should return 401. With a fake admin session, it returns 200 and a list. A logged-in user who is not an admin gets 403. A Server Action that saves a todo is called with fake form data, and you check it asked Next to refresh the /todos page.
+
+Words to know:
+- Route handler: a Next.js function that answers HTTP requests.
+- Server Action: a server function called directly from a form or component.
+- Request: the incoming message, with method, headers and body.
+- Status code: a number showing the result, like 200 OK or 401 not logged in.
+- Request context: extras like cookies and headers.
+- Authorise: check the user is allowed to do this.
+
 ## Route handlers
 
 A route handler is a function from `Request` to `Response`, so you can call it directly in a Node environment. In current Next.js, `params` is a Promise.

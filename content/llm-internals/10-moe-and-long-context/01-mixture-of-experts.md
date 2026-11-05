@@ -8,6 +8,26 @@ objectives:
   - Compute total vs active parameters for Mixtral-style models
 ---
 
+## Explain it like I'm 10
+
+A Mixture of Experts model swaps one big "thinking" block for many smaller expert blocks plus a router. For each token, the router picks just one or two experts to handle it. It holds lots of knowledge, but each token uses only a small part, so it stays fast.
+
+Picture a hospital. A receptionist (the router) sends each patient to the right one or two specialists instead of to every doctor. Many doctors, but each visit takes the time of two.
+
+The danger: the receptionist sends almost everyone to one popular doctor, who gets better and more popular while others sit idle. The fix is a small penalty for uneven use, and a cap on how many patients each doctor takes per batch; extra patients skip that step.
+
+Tiny example: Mixtral has 8 experts and picks 2 per token. It stores about 47 billion numbers but uses about 13 billion for each token.
+
+Where the picture stops working: every doctor must still be in the building, so MoE saves thinking time, not memory.
+
+Words to know:
+- **Expert**: one of several separate MLP blocks.
+- **Router (gate)**: a small layer that scores experts and picks the top few per token.
+- **Top-k routing**: sending each token to its k best-scoring experts.
+- **Load-balancing loss**: a penalty that pushes the router to use experts evenly.
+- **Capacity factor**: sets the most tokens each expert accepts; overflow tokens are dropped.
+- **Total vs active parameters**: everything stored versus what one token actually uses.
+
 ## Sparse experts
 
 A Mixture-of-Experts (MoE) layer replaces the single MLP in a block with E expert MLPs and a small **router**

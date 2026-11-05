@@ -8,6 +8,23 @@ objectives:
   - Choose session guarantees for user-facing features
 ---
 
+## Explain it like I'm 10
+
+A consistency model is a promise about what you will see when you read data that lives in several copies. Some promises are strong (always the newest), some are weak (it will catch up eventually), and there are useful ones in between.
+
+Think of a class group chat. The strongest promise is that everyone sees every message in the same order the instant it is sent. A gentler one is "you always see your own messages" (read-your-writes). Another is "a reply never shows up before the question it answers" (causal). The weakest is "everyone will see everything sooner or later" (eventual).
+
+Tiny example: Ali and Ben both edit a note while offline. Ali's copy has counts Ali:2, Ben:1 and Ben's has Ali:1, Ben:2. Neither is ahead on both, so the edits happened at the same time and must be merged.
+
+Words to know:
+- **Consistency model**: the rule for which versions of data reads may return.
+- **Eventual consistency**: copies agree eventually if writes stop.
+- **Causal consistency**: things that depend on each other are seen in order.
+- **Read-your-writes**: you always see your own changes.
+- **Monotonic reads**: you never see data go back in time.
+- **Vector clock**: a small set of counters, one per machine, used to tell order from same-time edits.
+- **CRDT**: a data type designed so copies can be merged automatically with no conflicts.
+
 ## The ladder
 
 ```text

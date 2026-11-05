@@ -8,6 +8,27 @@ objectives:
   - Train a neuron and an MLP using only the engine
 ---
 
+## Explain it like I'm 10
+
+An **autograd engine** works out gradients for you automatically. You write normal maths; it figures out how every number affected the final result. PyTorch does exactly this, and in this lesson you build a tiny one.
+
+Story: every number is a bead on a string, and each bead remembers which beads made it and how: "I am 4, made by multiplying 2 and -3, then adding 10." Ask the last bead "who is to blame for you?" and it passes blame to the beads that made it, they pass it to theirs, and so on. Each bead only knows its own small rule.
+
+Order matters: a bead must collect all its blame before passing any on. So the engine first lines beads up from first-made to last-made (a **topological sort**), then works backwards along the line.
+
+One crucial detail: a bead used twice must **add** the blame from both uses, not overwrite one with the other.
+
+Tiny example: f = x times x plus x, at x = 3, is 12. The blame on x is 3 + 3 from the multiply plus 1 from the add: 7.
+
+Words to know:
+
+- **Autograd**: automatic gradient computation.
+- **Node (Value)**: a number in the graph that remembers its inputs.
+- **Closure**: a saved little function that passes blame to a node's inputs.
+- **Topological sort**: each node placed after the nodes it depends on.
+- **Accumulation (+=)**: adding contributions from every path.
+- **zero_grad**: clearing old gradients before the next step.
+
 ## The idea
 
 Every arithmetic operation creates a new node that remembers its inputs (`_prev`) and a closure

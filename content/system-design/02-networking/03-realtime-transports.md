@@ -8,6 +8,23 @@ objectives:
   - Handle reconnection, ordering and fan-out across many servers
 ---
 
+## Explain it like I'm 10
+
+Normally a browser asks and the server answers. But chat messages, notifications and live scores need the server to tell you things the moment they happen. This lesson compares four ways to get that "push" feeling.
+
+Think of waiting for a letter. Short polling is walking to the mailbox every 5 minutes. Long polling is standing at the mailbox until the postman comes, then walking back and standing again. Server-Sent Events is a chute from the post office that drops letters straight into your house, one way only. A WebSocket is a walkie-talkie: both sides can talk any time.
+
+Tiny example: 1,000 people polling every 10 seconds make 100 requests per second, even when nothing is new. With a WebSocket each person keeps one open line, and messages flow only when there is news.
+
+Words to know:
+- **Polling**: the client repeatedly asking "anything new?"
+- **Long polling**: the server holding a request open until it has news or times out.
+- **SSE (Server-Sent Events)**: one long response where the server keeps sending events.
+- **WebSocket**: a two-way connection that stays open.
+- **Gateway**: a server that holds many open connections for users.
+- **Fan-out**: delivering one message to many receivers.
+- **Backoff with jitter**: waiting longer, by a slightly random amount, before each retry so everyone does not reconnect at once.
+
 ## The four options
 
 | | Direction | Transport | Reconnect | Good for |

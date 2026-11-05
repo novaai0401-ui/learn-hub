@@ -7,6 +7,20 @@ objectives:
   - Place each practice at a level from line to system
 ---
 
+## Explain it like I'm 10
+
+This track is about the small, everyday choices inside code: names, functions, comments, errors. A sister track, Design Principles, is about the bigger shape: how parts of a system depend on each other. You need both, because good bricks in a bad building still fall down, and a good plan built from crumbly bricks does too.
+
+Picture building a house. The architect decides where the rooms go (design). The builder decides how each wall is laid, straight and neat (clean code). A crooked wall is annoying; a kitchen placed with no door is much worse to fix later.
+
+Tiny example: renaming a variable from `d` to `daysLate` takes 1 minute. Moving a whole module because it depends on the wrong thing might take 1 week. So big-shape mistakes cost the most.
+
+Words to know:
+- **Design principle**: a rule of thumb about how parts of a system fit together.
+- **Clean-code practice**: a habit for writing one function or file well.
+- **Level**: how zoomed in you are, from a single line up to the whole system.
+- **Style debate**: arguing about cosmetic choices that a tool could just decide.
+
 ## Two tracks, different grain
 
 The [Design Principles track](/learn/design-principles/01-orientation/01-what-and-why) teaches SOLID, GoF patterns,

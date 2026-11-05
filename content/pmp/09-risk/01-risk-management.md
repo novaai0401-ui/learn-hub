@@ -8,6 +8,22 @@ objectives:
   - Pick a response for threats and opportunities
 ---
 
+## Explain it like I'm 10
+
+A risk is an uncertain event that could affect the project, for good or bad. Risk management means finding risks, judging them, planning responses, and watching them. Good risks are opportunities.
+
+Think of a picnic. Rain is a threat: bring an umbrella. A sunny day might let you add games, an opportunity: pack a frisbee.
+
+Tiny example: rain has a 30% chance and would ruin 100 dollars of food. That makes it a high-priority risk. You could avoid it (move indoors) or mitigate it (bring a tent).
+
+Words to know:
+- **Risk**: an uncertain event that could affect objectives.
+- **Issue**: a risk that has already happened.
+- **Risk register**: a list of risks, owners and responses.
+- **Threat responses**: avoid, transfer, mitigate, accept, escalate.
+- **Opportunity responses**: exploit, share, enhance, accept, escalate.
+- **Probability and impact**: how likely a risk is and how bad or good it would be.
+
 ## Language
 
 **Risk:** an uncertain event or condition that would affect an objective, for good or ill. **Issue:** something happening now. **Assumption:** believed true. The outline expects you to notice when a risk has become an issue.

@@ -8,6 +8,21 @@ objectives:
   - Deliver a 90-second "tell me about yourself" with a clear arc
 ---
 
+## Explain it like I'm 10
+
+Most interviews begin with "tell me about yourself" and include "why are you leaving?" and "why us?". These check your story, your motivation, and whether you have done your homework.
+
+**Picture it:** moving to a new school. If you say "my old school was awful", people worry you will complain about this one too. If you say "I want a school with a strong science club, and yours won the regional prize", they see you are moving towards something and chose them on purpose.
+
+**Tiny example:** "tell me about yourself" in about 90 seconds: who you are now, two highlights, what you want next, and why this role fits that.
+
+**Words to know:**
+- **Toward story**: explaining a move by what you want next.
+- **Away story**: explaining a move by what you dislike; best avoided.
+- **Arc**: the thread that connects your past roles to this one.
+- **Elevator pitch**: a short, rehearsed summary of you.
+- **Research evidence**: specific facts about the company that show genuine interest, like a product, a blog post or a recent launch.
+
 ## Tell me about yourself
 
 A 60–90 second **arc**, not a CV recital:

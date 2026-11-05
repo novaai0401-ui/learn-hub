@@ -8,6 +8,23 @@ objectives:
   - Read headers and cookies with Header and Cookie
 ---
 
+## Explain it like I'm 10
+
+When a client sends data, like a new book, it travels in the request body, usually as JSON. FastAPI reads it into a Pydantic model and checks it. Headers and cookies carry extra information too.
+
+Think of posting a parcel. The address is the path, the contents of the box are the body, labels on the outside are headers, and a loyalty card you show every time is a cookie.
+
+Tiny example: POST /books with {"title": "Holes", "pages": 240} becomes a Book object. If "pages" is "lots", FastAPI replies with a 422 error. With Body(embed=True), the client must send {"book": {...}} instead. A header like X-Request-Id: abc becomes a function argument.
+
+**Words to know**
+- **Request body**: the data sent inside a request.
+- **JSON**: a text format for data with keys and values.
+- **Pydantic model**: a class describing the expected shape of data.
+- **embed**: wrap a single body under a named key.
+- **Header**: a named piece of information sent with a request.
+- **Cookie**: a small value the browser stores and sends back each time.
+- **Form data**: data sent by HTML forms, needing an extra package.
+
 ## A model parameter is the body
 
 ```python run

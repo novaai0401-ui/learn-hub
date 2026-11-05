@@ -9,6 +9,22 @@ objectives:
   - Set up workspaces and explain phantom dependencies
 ---
 
+## Explain it like I'm 10
+
+Package managers like npm, pnpm and yarn download the libraries your project uses. You say which versions are acceptable using a numbering system called semver. A lockfile records the exact versions actually chosen, so every install is the same. They lay out the downloaded files differently and can manage many packages in one repo.
+
+Think of a shopping list that says "milk, any brand, at least 1 litre". The receipt (lockfile) records exactly which milk you bought, so next time you buy the same one.
+
+Example: "^1.2.3" allows 1.2.4 or 1.9.0 but not 2.0.0. npm ci installs exactly what the lockfile says and fails if it does not match package.json.
+
+**Words to know**
+- **Semver**: version numbers MAJOR.MINOR.PATCH with rules for compatibility.
+- **Range**: like ^1.2.3 or ~1.2.3, the allowed versions.
+- **Lockfile**: exact resolved versions for the whole dependency tree.
+- **npm ci vs npm install**: install from lockfile strictly / update as needed.
+- **Peer dependency**: a package you must provide yourself, like react for a React library.
+- **Workspaces**: multiple packages managed in one repository.
+
 ## Semver ranges
 
 `MAJOR.MINOR.PATCH`: breaking, feature, fix. Ranges in `package.json`:

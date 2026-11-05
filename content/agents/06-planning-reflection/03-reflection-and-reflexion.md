@@ -8,6 +8,23 @@ objectives:
   - Explain when self-critique fails and what to ground it in
 ---
 
+## Explain it like I'm 10
+
+An agent can look at its own attempt, find what went wrong, and try again. This works best when something outside the agent, like a test, says whether the attempt really worked, because a model judging itself can fool itself.
+
+It is like baking a cake. You can taste it yourself and guess, but a thermometer in the middle tells you for sure if it is cooked. Reflexion adds a notebook: after each failed cake you write "too much sugar last time", and you read your notes before the next try.
+
+Tiny example: try 1 writes add(a, b) as abs(a) + abs(b). The tests say 2 of 3 pass, because add(-1, 1) gave 2 instead of 0. The agent notes "do not take abs; negatives must stay negative". Try 2 reads that note, writes a + b, and all 3 tests pass.
+
+Words to know:
+- Reflection: the agent critiquing its own work.
+- Self-refine: improving an answer using the model's own feedback.
+- Reflexion: keeping written lessons from past failed tries and using them next time.
+- Episodic memory: memory of specific past attempts.
+- Test oracle: something outside the model that decides pass or fail.
+- Grounding: tying feedback to real evidence, not just the model's opinion.
+- Sandbox: a safe closed-off place to run code.
+
 ## Three flavours
 
 | Technique | Loop | Feedback source |

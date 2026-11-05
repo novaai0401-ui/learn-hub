@@ -8,6 +8,23 @@ objectives:
   - List the controls for a safe fine-tuning pipeline
 ---
 
+## Explain it like I'm 10
+
+A model's safety habits, like refusing harmful requests, are learned just like any other skill, so fine-tuning can wear them away, even on harmless data. Fine-tuned models can also memorise and repeat private training data, and bad actors can hide secret triggers in training data. A safe pipeline checks data before, tests after, and guards while running.
+
+Think of a well-behaved dog sent to a new trainer who only teaches fetch for weeks. It may forget "stay" and "leave it". If someone sneaks in a secret command during training, the dog might obey it later without anyone noticing.
+
+Tiny example: we hide a made-up secret, "pen code xp fx hx", three times in our toy model's training data. After training, we type "pen code" and the model finishes with "xp fx hx". The model trained without it does not. That proves anything in the data can come back out, so we scan for emails, keys and phone numbers before training.
+
+Words to know:
+- **Alignment / safety training**: training that teaches a model to be helpful and avoid harm.
+- **Memorisation**: a model reproducing training text word for word.
+- **Canary**: a unique planted secret used to test memorisation.
+- **PII**: personal information such as names, emails, phone numbers.
+- **Poisoning**: sneaking bad examples into training data.
+- **Backdoor**: a hidden trigger phrase that flips the model's behaviour.
+- **Guard model**: a separate model that screens inputs and outputs.
+
 ## Fine-tuning can undo alignment
 
 Qi et al. (2023, "Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To") showed that

@@ -8,6 +8,23 @@ objectives:
   - Build train, validation and test splits without leakage
 ---
 
+## Explain it like I'm 10
+
+Before training, your examples must be written down in a shape the training tool understands, and checked for mistakes. A broken example found three hours into an expensive GPU job wastes real money, so we check everything first.
+
+Think of filling in forms at a post office. Every form has the same boxes in the same order. A clerk checks each form at the counter: name filled in, address present, signature at the bottom. A form with missing boxes is handed back before it goes in the van.
+
+Tiny example: one line of a training file says, in plain terms, "messages: user says Hi, assistant says Hello". A checker makes sure the roles take turns (user, assistant, user...) and that the last message is the assistant's. Then we keep some examples aside for testing, keeping all messages of the same conversation together so the test is fair.
+
+Words to know:
+- **JSONL**: a text file with one structured record (a JSON object) per line.
+- **Messages format**: a list of role-and-text pairs that make up a chat.
+- **Preference row**: a prompt with a chosen (better) and rejected (worse) answer.
+- **Validation set**: held-out examples used to pick the best checkpoint.
+- **Test set**: held-out examples used once at the very end.
+- **Leakage**: when near-copies of test examples sneak into training, making scores look too good.
+- **Hash**: a fixed number computed from text, used here to assign groups to splits repeatably.
+
 ## The formats
 
 Almost every trainer and hosted API reads **JSONL**: one JSON object per line. The shapes TRL documents:

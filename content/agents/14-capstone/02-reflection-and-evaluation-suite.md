@@ -8,6 +8,23 @@ objectives:
   - Check citation faithfulness automatically
 ---
 
+## Explain it like I'm 10
+
+Part one's agent had a weakness: it could cite a source that did not really answer the question, then save that wrong fact as a note. Part two adds a critic that rejects such answers, deletes the bad note and retries with a rewritten search. Then an evaluation suite proves whether this change truly helps.
+
+It is like a pupil whose report had a wrong fact. A friend now checks each fact against the question before it goes in. Then the teacher gives both versions the same quiz, with a clean desk for every question, and compares scores fairly.
+
+Tiny example from the lesson: asked "How are agent transfers represented?", the first agent grabs a page that only shares the word "agent". The critic rejects it, rewrites the question to "handoffs", and finds the right page. On 4 test tasks, success rises from 0.75 to 1.00, while tool calls rise from 13 to 17. On "Who won the 1998 world cup?", which no source answers, saying "not found" counts as a success.
+
+Words to know:
+- Critic: a step that checks findings and rejects weak ones.
+- Ungrounded: not supported by the cited source.
+- Baseline: the original version you compare against.
+- Evaluation suite: a set of tests run on both versions.
+- Fresh environment: a clean start for each task, here by clearing memory.
+- Abstention: choosing not to answer when there is no evidence.
+- Citation faithfulness: whether the cited source really says what is claimed.
+
 ## The bug part 1 shipped
 
 Ask the part-1 agent "How are agent transfers represented?" and it cites the **Claude Agent SDK** doc

@@ -8,6 +8,23 @@ objectives:
   - Implement optimistic update with rollback
 ---
 
+## Explain it like I'm 10
+
+Designs often show only the perfect, full screen. Real screens also have empty, loading, error and partial states. This lesson covers each, when to use a skeleton instead of a spinner, and optimistic UI, which shows success before the server confirms.
+
+It is like a new photo album. Before any photos, it should say "Add your first photo" instead of being blank. While photos load, grey boxes in their places show where they will appear.
+
+Tiny example: you tap "like". The heart fills at once, and the request goes in the background. If it fails, the heart empties again and a message says "Could not save, try again". A skeleton of grey bars suits loading a list; a spinner suits a short unknown wait.
+
+Words to know:
+- Empty state: what a screen shows when there is no data.
+- Loading state: what shows while data is coming.
+- Error state: what shows when something fails.
+- Skeleton screen: grey placeholder shapes in the layout.
+- Spinner: a turning icon showing activity.
+- Optimistic UI: showing the expected result before the server confirms.
+- Rollback: undoing the optimistic change if it fails.
+
 ## The state checklist
 
 Every data view has at least: loading, empty (first use), empty (no results), partial, error, success, stale, offline, too much data, long

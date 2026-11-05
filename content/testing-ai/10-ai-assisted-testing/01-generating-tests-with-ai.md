@@ -8,6 +8,23 @@ objectives:
   - Build a filter such as TestGen-LLM's
 ---
 
+## Explain it like I'm 10
+
+AI can write tests for your code, which saves time, but the tests are often wrong in sneaky ways. They may check nothing useful, copy the bug into the expected answer, or not even run. So every AI test is checked by people and by automatic filters before it is kept.
+
+It is like a new helper who writes quiz questions for your class. Some are great. Some have the wrong answer in the key, some test nothing, and some are copies. You keep only the ones that work and actually catch mistakes.
+
+Tiny example: a discount function wrongly takes 10 off 100 and gives 0. An AI that reads the code writes a test expecting 0, so the bug becomes a green test. A test written from the rule "10% off 100 is 90" catches it. Filters help too: of 10 AI tests, 2 do not build, 1 passes only sometimes, and 2 add no new coverage. The other 5 survive and go to a person for review.
+
+Words to know:
+- AI-generated test: a test written by an AI model.
+- Review checklist: a list of things to check before accepting a test.
+- Filter pipeline: automatic steps that remove bad tests.
+- Survivor: a test that passed all filters.
+- Coverage: which lines of code the tests actually run.
+- Flaky: a test that sometimes passes and sometimes fails with no code change.
+- Assertion: the line in a test that checks the result.
+
 > **Status: established** with human review. Fully unreviewed generation is not.
 
 ## Established: useful, with review

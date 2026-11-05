@@ -8,6 +8,23 @@ objectives:
   - Create, query and refresh materialized views, including CONCURRENTLY
 ---
 
+## Explain it like I'm 10
+
+A view is a saved query you can use like a table. A materialized view saves the answer too, so it is fast to read but can become out of date until refreshed.
+
+Think of a recipe card versus a cake. A view is the recipe: every time you read it, you bake fresh, so it is always current but takes effort. A materialized view is a cake baked this morning: quick to grab, but if new ingredients arrive, it is still this morning's cake until you bake again.
+
+Tiny example: a view of sales totals per region always reflects new sales. A materialized view counting sales says 3; you add a fourth sale and it still says 3 until you run REFRESH, then 4.
+
+**Words to know**
+- **View**: a named query that runs each time you select from it.
+- **Updatable view**: a simple view you can insert or update through.
+- **security_barrier / security_invoker**: options controlling whose permissions a view uses and how safely it filters.
+- **Materialized view**: a view whose results are stored on disk.
+- **REFRESH MATERIALIZED VIEW**: recomputes the stored results.
+- **CONCURRENTLY**: refreshes without blocking readers, needing a unique index.
+- **Stale**: out of date.
+
 ## Views
 
 ```sql setup

@@ -8,6 +8,23 @@ objectives:
   - Predict execution order when several middleware are stacked
 ---
 
+## Explain it like I'm 10
+
+Middleware is a way to add your own small steps into an agent's loop without rewriting the agent. You can run code before the model is asked, after it answers, wrapped around the model call, or wrapped around each tool call. That is how you add things like logging, switching models or changing the prompt.
+
+Picture airport checkpoints. Every passenger (each step of the agent) goes through the same gates: a ticket check before boarding, a bag check, a stamp on landing. You can add a new gate without rebuilding the plane. When several gates stack up, the order matters.
+
+Tiny example: a "before model" step counts messages; if there are more than 10, a wrap-around step swaps in a bigger model. A tool wrapper writes "called search at 10:02" to a log every time.
+
+Words to know:
+- **Middleware**: code plugged into fixed points in the agent loop.
+- **Hook**: one of those fixed points.
+- **before_model / after_model**: run just before or after each model call.
+- **wrap_model_call / wrap_tool_call**: surround a call, so you can change it, retry it or skip it.
+- **before_agent / after_agent**: run once at the start or end of a whole run.
+- **Decorator form / class form**: writing middleware as a tagged function or as a class.
+- **Dynamic prompt**: a system prompt built fresh for each call.
+
 ## Why middleware
 
 The agent loop is fixed; middleware lets you change **what happens around** each step without forking

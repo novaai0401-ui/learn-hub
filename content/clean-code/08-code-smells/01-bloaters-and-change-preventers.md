@@ -8,6 +8,21 @@ objectives:
   - Write a long parameter list detector
 ---
 
+## Explain it like I'm 10
+
+A code smell is a warning sign that something in the code might need fixing. It is not proof of a bug, just a reason to look closer. This lesson covers two families: bloaters, where things grow too big, and change preventers, where one change forces many edits.
+
+Think of a backpack. A bloater is a backpack stuffed until it will not zip. A change preventer is when packing one extra sock means repacking the whole bag, or visiting five different bags.
+
+Tiny example: a function with 9 parameters is a bloater. If adding a new payment type means editing 6 different files, that is shotgun surgery, a change preventer.
+
+Words to know:
+- **Long method / large class**: something doing too much to understand at once.
+- **Long parameter list**: too many inputs to keep in your head.
+- **Data clump**: the same few values always travelling together, begging to be one type.
+- **Divergent change**: one class edited for many unrelated reasons.
+- **Shotgun surgery**: one change scattered across many places.
+
 A smell is a **hint**, not a bug: a reason to look closer. The summary table lives in the
 [smells and refactoring catalogue](/learn/design-principles/09-clean-code-and-refactoring/03-code-smells-and-refactoring-catalogue). Here we look at how to detect them.
 

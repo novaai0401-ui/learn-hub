@@ -9,6 +9,22 @@ objectives:
   - Walk through OAuth 2.0 authorization code + PKCE and what OIDC adds
 ---
 
+## Explain it like I'm 10
+
+After you log in, a server must remember who you are. A session stores that on the server and gives the browser a cookie with an ID. A JWT is a signed token holding your details that the server checks without looking anything up. OAuth lets you log in through another service, like "Sign in with Google", without giving this app your password.
+
+Think of a cinema. A session is a cloakroom ticket: the number means nothing alone; staff look it up. A JWT is a wristband printed with your seat and a tamper-proof stamp. OAuth is a friend vouching for you at the door.
+
+Example: a JWT has three parts: header, payload { sub: "42", exp: ... }, and signature. Change sub to "1" and the signature no longer matches, so it is rejected. Where the picture stops working: anyone can read a wristband. A JWT payload is encoded, not hidden, so never put secrets in it, and the server, not the token, picks the allowed algorithm.
+
+**Words to know**
+- **Session**: server-side login state referenced by a cookie.
+- **JWT (JSON Web Token)**: a signed token with claims.
+- **HS256**: signing with a shared secret using HMAC-SHA256.
+- **Access / refresh token**: short-lived token for requests / longer-lived token to get new ones.
+- **Cookie flags**: HttpOnly, Secure and SameSite settings.
+- **OAuth 2.0 / OIDC / PKCE**: delegated authorisation / identity layer on top / protection for the code exchange.
+
 ## Sessions vs tokens
 
 | | Server session (cookie with an opaque ID) | JWT access token |

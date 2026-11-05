@@ -8,6 +8,23 @@ objectives:
   - Know when a WIP commit or a worktree is better
 ---
 
+## Explain it like I'm 10
+
+Stash puts your unfinished changes in a safe side pocket so your folder becomes clean, then lets you take them back out later. It is handy when you must quickly switch to something else.
+
+Imagine you are building a puzzle on the dining table and dinner is ready. You slide the half-done puzzle onto a tray and put it on the shelf. After dinner you bring the tray back. Inside, Git stores that tray as special commits.
+
+Tiny example: halfway through a feature, a bug report arrives. "git stash push -m 'half login'" cleans your folder. You fix the bug, commit, then "git stash pop" brings your half login back.
+
+Words to know:
+- **Stash**: saved, uncommitted changes kept on a special ref.
+- **refs/stash**: the ref where stashes live.
+- **push -m**: stash with a message to remember what it is.
+- **-u (untracked)**: include new files Git is not tracking.
+- **apply vs pop**: bring changes back and keep the stash / and delete it.
+- **stash branch**: make a new branch from a stash.
+- **Worktree**: a second checkout folder, often a better choice than stashing.
+
 ## What a stash is
 
 `git stash push` saves your uncommitted changes and resets to a clean HEAD. Internally it creates a commit `W`

@@ -8,6 +8,22 @@ objectives:
   - Bootstrap the uncertainty in the corrected estimate
 ---
 
+## Explain it like I'm 10
+
+If a judge agrees with humans, how much is real skill and how much is luck? Cohen's kappa measures agreement after removing what chance alone would give. And if you know how often the judge is right on good and bad answers, you can correct its pass rate to estimate the true one.
+
+It is like a weather forecaster in a desert who always says "sunny". They are right most days, but that is easy. Kappa asks how much better than that easy guess they really are.
+
+Tiny example: a judge says 80 of 100 answers pass. You know it catches 90 percent of truly good answers and 80 percent of truly bad ones. Working backwards gives a true pass rate of about 86 percent, and a bootstrap gives the uncertainty around it.
+
+Words to know:
+- Agreement: how often two graders give the same label.
+- Cohen's kappa: agreement adjusted for chance.
+- TPR, true positive rate: of truly good items, the share the judge passes.
+- TNR, true negative rate: of truly bad items, the share the judge fails.
+- Bias correction: adjusting a raw rate using known judge errors.
+- Bootstrap: estimating uncertainty by resampling the data many times.
+
 ## Agreement beyond chance: kappa
 
 Raw agreement flatters when one class dominates. Cohen's kappa subtracts chance agreement:

@@ -8,6 +8,24 @@ objectives:
   - Calculate an error budget
 ---
 
+## Explain it like I'm 10
+
+Metrics are numbers measured over time, such as requests per second or error rate. An SLO is a target, such as "99.9 percent of requests succeed". Burn rate tells you how fast you are using up the small amount of failure the target allows.
+
+Think of a pocket-money budget. If you are allowed to spend £10 a month on sweets, that is your "error budget". Spending £5 in the first two days is a fast burn rate: at that pace you will run out long before the month ends.
+
+Tiny example: SLO 99.9 percent over 30 days allows 0.1 percent failures. If the error rate suddenly hits 1.4 percent, the burn rate is 14, meaning the whole month's budget would be gone in about two days. Latency percentiles are calculated from histograms, which can be added up across servers; ready-made percentiles cannot.
+
+Words to know:
+- **Metric**: a number measured over time.
+- **RED**: Rate, Errors and Duration, for request-driven services.
+- **USE**: Utilisation, Saturation and Errors, for resources.
+- **SLI**: Service Level Indicator, the measured quantity.
+- **SLO**: Service Level Objective, the target for the SLI.
+- **Error budget**: how much failure the SLO allows.
+- **Burn rate**: how fast the error budget is being used.
+- **Histogram vs summary**: bucket counts that can be combined, versus precomputed percentiles that cannot.
+
 ## What to measure
 
 **RED** per service: rate, errors, duration. **USE** per resource: utilisation, saturation, errors. Google's four golden signals add saturation.

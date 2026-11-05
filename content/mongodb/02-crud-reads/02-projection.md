@@ -8,6 +8,24 @@ objectives:
   - Explain why projection matters for covered queries and network cost
 ---
 
+## Explain it like I'm 10
+
+When you look something up, you often need only a few fields, not the whole document. Projection is how you tell MongoDB which fields to send back.
+
+**Picture it:** you ask the school office for a class list. You do not want each pupil's whole file, just names and seat numbers. The office copies only those two columns, so the paper is lighter and private details stay in the office.
+
+**Tiny example:** a user document has name, email, password hash and 20 other fields. A projection of name and email returns just those two (plus the id, unless you say no). You can also ask for only the first item of a list.
+
+You either list what to include or what to leave out, not both, with the id as the one exception.
+
+Where the picture stops working: the office still has to find every file first; projection trims what is sent, it does not make finding faster on its own.
+
+**Words to know:**
+- **Projection**: the choice of fields a query returns.
+- **Inclusion / exclusion**: listing fields to keep, or fields to drop.
+- **Covered query**: a query answered entirely from an index, without opening documents.
+- **$slice**: return only part of an array.
+
 ```mongo setup
 db.employees.insertMany([
   { _id: 1, name: "Ada", dept: "eng", salary: 120, level: 3, skills: ["go", "js"], address: { city: "London", country: "UK" }, start: ISODate("2019-02-01T00:00:00Z") },

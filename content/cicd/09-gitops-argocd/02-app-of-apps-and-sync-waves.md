@@ -8,6 +8,22 @@ objectives:
   - Implement Argo CD's sync ordering
 ---
 
+## Explain it like I'm 10
+
+With many apps and clusters, you need ways to manage Argo CD itself. An "app of apps" is one Application that creates other Applications. ApplicationSets generate Applications from a template. Sync waves control the order resources are applied.
+
+Think of a school opening day. One master checklist says "set up each classroom" (app of apps). A template "classroom checklist" is copied for each room on a list (ApplicationSet). And order matters: unlock the building first, then turn on the lights, then let children in (waves).
+
+Tiny example: a root Application points to a folder holding 12 Application files, so a new cluster is bootstrapped with one apply. An ApplicationSet with a list of clusters [eu, us] creates "shop-eu" and "shop-us". The database migration Job has wave -1, the app has wave 0, so the migration finishes first. A PreSync hook runs before everything.
+
+Words to know:
+- **App of apps**: an Application that manages other Applications.
+- **ApplicationSet**: generates Applications from generators like lists or Git folders.
+- **Generator**: the source of parameters for an ApplicationSet.
+- **Sync phase**: PreSync, Sync and PostSync.
+- **Sync wave**: a number ordering resources within a phase; lower first.
+- **Resource hook**: a Job run at a phase, such as a migration.
+
 ## App of apps
 
 One root Application points at a folder that contains **Application manifests**. Syncing the root creates the child Applications, which then sync their own workloads. Bootstrapping a cluster becomes "apply one Application".

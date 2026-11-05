@@ -8,6 +8,22 @@ objectives:
   - Design long-running operations clients can poll, wait on and cancel
 ---
 
+## Explain it like I'm 10
+
+This lesson covers three common gRPC API patterns: page tokens for long lists, field masks for updating only some fields, and long-running operations for slow jobs.
+
+Think of three helpers at a library. The page helper gives you 20 books and a bookmark slip; hand the slip back to get the next 20. The update helper takes a note saying "change only the cover and the title" so nothing else is touched. The repair helper takes a big job and gives you a ticket to check on later.
+
+Tiny example: ListBooks(page_size=20) returns books and next_page_token "abc". ListBooks(page_token="abc") gets the next 20. UpdateBook with update_mask paths ["title"] changes only the title. A big ExportLibrary call returns an Operation with name "operations/9" and done false; later done becomes true with the result inside.
+
+Words to know:
+- **Page token**: an opaque bookmark for the next page.
+- **page_size**: how many items to return per page.
+- **FieldMask / update_mask**: the list of fields to change.
+- **Partial update**: changing only some fields.
+- **Long-running operation (LRO)**: a job that returns an Operation to poll.
+- **google.longrunning.Operation**: the standard message for an LRO's status and result.
+
 ## Pagination (AIP-158)
 
 ```protobuf

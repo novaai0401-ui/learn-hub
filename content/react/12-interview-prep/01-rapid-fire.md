@@ -8,6 +8,21 @@ objectives:
   - Drill weak areas with a self-scoring quiz
 ---
 
+## Explain it like I'm 10
+
+This lesson is a quick-fire quiz: about forty short questions with crisp answers covering how React renders, hooks, concurrent features, React 19, Redux and performance. It ends with a self-check drill and a small runnable puzzle.
+
+Think of practising times tables with flashcards. Each card is short; the goal is to answer quickly and correctly, and spot which ones you still hesitate on.
+
+Example: "Why do keys matter?" Answer in one line: keys tell React which list item is which, so state and DOM stay with the right item when the list changes.
+
+**Words to know**
+- **Rapid-fire**: many short questions asked quickly.
+- **Reconciliation**: React comparing old and new trees to update the screen.
+- **Concurrency**: React's ability to pause and prioritise rendering work.
+- **Batching**: grouping updates into one render.
+- **Self-check drill**: questions you answer on your own and then compare.
+
 ## Rendering and reconciliation
 
 | Question | Answer |

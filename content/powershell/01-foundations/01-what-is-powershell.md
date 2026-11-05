@@ -8,6 +8,22 @@ objectives:
   - Inspect the type and members of any value
 ---
 
+## Explain it like I'm 10
+
+PowerShell is a shell and a scripting language made by Microsoft. Its big idea is that commands pass whole objects to each other, not just lines of text. There are two versions in use: the older Windows PowerShell 5.1 and the newer, cross-platform PowerShell 7.
+
+Think of passing things between friends. Older shells pass notes with words on them, so the next friend has to read and guess. PowerShell passes the actual toy, with its parts already labelled: colour, size, name. Nobody has to guess.
+
+Tiny example: Get-Process gives a list of process objects. Each one has a Name and an Id you can read directly, like $p.Name, instead of cutting text into columns. The neat table you see on screen is only drawn at the end.
+
+Words to know:
+- **Shell**: a program where you type commands.
+- **Object**: a bundle of named values (properties) and actions (methods).
+- **Property**: one named value on an object, like Name.
+- **.NET**: the Microsoft platform whose objects PowerShell uses.
+- **Windows PowerShell 5.1 / PowerShell 7**: the old Windows-only version and the new version for every system.
+- **Host / formatting**: the program showing output, which turns objects into text only for display.
+
 ## The one-sentence answer
 
 PowerShell is a command shell and scripting language built on **.NET**. Every command emits **.NET objects**, not lines of text, and the pipeline passes those objects, with their properties and methods, to the next command.

@@ -8,6 +8,26 @@ objectives:
   - Explain CLIP contrastive training and the vision-encoder-plus-projector design
 ---
 
+## Explain it like I'm 10
+
+Transformers read sequences of tokens, so to read a picture we turn it into tokens too. A Vision Transformer cuts the image into a grid of small square patches, flattens each patch into a list of numbers, and treats each patch like a word.
+
+Picture a jigsaw puzzle laid out in rows. Each piece is described by a list of its colours, and the model reads the pieces in order, with a note of where each one sat.
+
+Tiny example: a 224 by 224 picture cut into 16 by 16 patches gives 14 rows of 14, so 196 tokens. Double the width and height and you get four times as many tokens, which costs four times as much.
+
+To connect pictures with words:
+- **CLIP** trains a picture reader and a text reader so a photo and its matching caption end up with similar number codes.
+- **Chat models that see** usually take a picture reader's patch codes, pass them through a small translator layer, and slot them into the text as "image tokens".
+
+Words to know:
+- **Patch**: a small square piece of the image.
+- **Patch embedding**: turning a flattened patch into a list of numbers the model uses.
+- **ViT (Vision Transformer)**: a transformer that reads image patches.
+- **Contrastive learning**: training matching pairs to be similar and mismatched pairs to differ.
+- **Projector**: a small layer mapping image features into the language model's number space.
+- **Multimodal**: handling more than one kind of input, such as text and images.
+
 ## An image is a sequence of patches
 
 The Vision Transformer (Dosovitskiy et al. 2020, "An Image is Worth 16x16 Words") cuts an H x W x C image into

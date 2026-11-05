@@ -8,6 +8,23 @@ objectives:
   - Unpack iterables and mappings into calls and assignments
 ---
 
+## Explain it like I'm 10
+
+Sometimes you do not know how many things will be handed to a function. Python lets it scoop up "any number of extras" into one group, and lets you spread a group back out when calling. You can also demand that some arguments be given by name, or only by position.
+
+Imagine a party where the host says "bring whatever presents you like". They all go in one basket (the single star). Gifts with name tags, like "from Sam: a kite", go in a labelled box (the double star). Tipping the basket onto the table is unpacking.
+
+Tiny example: avg(1, 2, 4) collects three numbers and returns 2.33. A rectangle needs width and height; a star spreads the pair (3, 4) into both slots, giving 12. "first, then the rest" splits 1, 2, 3, 4 into 1 and [2, 3, 4].
+
+Words to know:
+- ***args**: extra positional arguments, as a tuple.
+- ****kwargs**: extra named arguments, as a dict.
+- **Positional argument**: passed by its place.
+- **Keyword-only**: must be named; comes after a lone star.
+- **Positional-only**: must be by place; comes before a slash.
+- **Unpacking (* and **)**: spreading a group into separate pieces.
+- **Forwarding**: passing all received arguments on to another function.
+
 ## *args collects positionals, **kwargs collects keywords
 
 ```python run

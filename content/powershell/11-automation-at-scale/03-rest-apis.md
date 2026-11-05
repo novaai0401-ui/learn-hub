@@ -8,6 +8,24 @@ objectives:
   - Know the 5.1 vs 7 web cmdlet differences
 ---
 
+## Explain it like I'm 10
+
+Web services offer REST APIs: you send an HTTP request to a web address and get data back, usually JSON. PowerShell's Invoke-RestMethod sends the request and turns the JSON answer into objects for you.
+
+Think of ordering by post from a catalogue. You write an order (request), address it, include a password if needed (headers), and the shop sends back a parcel (response). A big order may come in several parcels (pages), and if the post office is busy, you wait and try again.
+
+Tiny example: Invoke-RestMethod https://api.example.com/users/1 returns an object with .name. To send data: Invoke-RestMethod -Method Post -Body ($obj | ConvertTo-Json) -ContentType 'application/json'. Invoke-WebRequest gives the full response, including status code and headers.
+
+Words to know:
+- **REST API**: a web service you talk to with HTTP requests.
+- **Invoke-RestMethod**: sends a request and returns parsed data.
+- **Invoke-WebRequest**: returns the full response object.
+- **Header**: extra information sent with a request, like an auth token.
+- **Body**: the data sent with a POST or PUT.
+- **Pagination**: results split across several pages.
+- **Retry with backoff**: trying again with growing waits.
+- **Status code**: a number like 200 (ok) or 429 (too many requests).
+
 > The cells cannot reach the network, so the real calls are in static fences, and the runnable cells test the logic (body building, pagination, retry/backoff) against a fake transport function with the same shape.
 
 ## The two cmdlets

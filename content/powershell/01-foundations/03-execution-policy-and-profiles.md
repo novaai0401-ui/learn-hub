@@ -8,6 +8,23 @@ objectives:
   - Know the four profile paths and when they load
 ---
 
+## Explain it like I'm 10
+
+This lesson covers how a PowerShell script file is run, a setting called execution policy that decides when scripts may run, and profile files that run automatically when PowerShell starts.
+
+Think of a school gate with a friendly guard. The guard asks "is this note signed?" before letting a script in. But the guard is a reminder, not a wall: anyone can still read the note aloud themselves. A profile is like your morning routine card that you follow every time you arrive.
+
+Tiny example: running .\hello.ps1 starts a script in the current folder. A dot and a space first, . .\setup.ps1, runs it in your current session so its variables stay. An ampersand, & "C:\My Tools\run.ps1", runs a path that has spaces.
+
+Where the picture stops working: execution policy is not a security boundary; it only prevents accidents.
+
+Words to know:
+- **.ps1 file**: a PowerShell script.
+- **Execution policy**: a setting like RemoteSigned that controls when scripts run.
+- **Profile**: a script that runs each time PowerShell starts.
+- **Dot-sourcing**: running a script inside the current scope.
+- **Call operator (&)**: runs a command or path held in a string.
+
 ## Running a script
 
 PowerShell never runs a script from the current folder by bare name; you must say `.\deploy.ps1`. This stops someone dropping a malicious `ls.ps1` into a folder you happen to be in.

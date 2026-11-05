@@ -8,6 +8,23 @@ objectives:
   - Apply AttributeConverter for custom value types
 ---
 
+## Explain it like I'm 10
+
+Each Java field type maps to a database column type. You can adjust columns, skip fields, store large data, handle dates properly, and write converters for your own types.
+
+Think of packing a suitcase with labelled pockets. Socks go in the small pocket, shoes in the big one. Some things you never pack, like your goldfish (@Transient). For a strange item, you write a note on how to fold it so it fits (a converter).
+
+Tiny example: String maps to varchar(255), int to integer, LocalDate to date, Instant to a timestamp with time zone. A Money value (currency plus cents) is turned into one text column by an AttributeConverter, so 19.99 euros is stored as "EUR:1999" and read back into Money.
+
+**Words to know**
+- **Type mapping**: which SQL type a Java type becomes.
+- **@Column attributes**: length, nullable, unique, precision and scale.
+- **@Transient**: a field Hibernate does not store.
+- **transient keyword**: a Java keyword for serialization; Hibernate also skips it, but the purpose differs.
+- **@Lob**: marks large text or binary data.
+- **java.time**: modern date and time classes like LocalDate and Instant.
+- **AttributeConverter / @Convert**: custom code turning a field into a column value and back.
+
 ## Default type mapping (Hibernate 6, Postgres)
 
 | Java | Column | Note |

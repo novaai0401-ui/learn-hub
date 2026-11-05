@@ -8,6 +8,22 @@ objectives:
   - Explain why $lookup is not a free JOIN
 ---
 
+## Explain it like I'm 10
+
+Two stages for working with lists and with other collections. One splits a document's list into one document per item. The other pulls in matching documents from another collection, like a join.
+
+**Picture it:** a lunchbox with three snacks. Unwinding it gives three little trays, each with a copy of the name label and one snack. A lookup is like checking a pupil's name against the library's borrowing book and stapling their borrowed books to their card; pupils who borrowed nothing get an empty list, not removed.
+
+**Tiny example:** order with items [pen, cup] becomes two documents. Customers Ana and Ben; only Ana has orders. A lookup gives Ana [order1] and Ben []. Filtering for an empty list finds customers without orders.
+
+Lookups are fast only when the other collection has an index on the matched field.
+
+**Words to know:**
+- **$unwind**: one output document per array element; empty arrays vanish unless you ask to keep them.
+- **$lookup**: add an array of matching documents from another collection.
+- **Left outer join**: keep every left-side row even with no match.
+- **Sub-pipeline**: a pipeline run inside a lookup for richer matching.
+
 ```mongo setup
 db.customers.insertMany([
   { _id: 1, name: "Ann", tier: "gold" },

@@ -8,6 +8,24 @@ objectives:
   - Use Rule and Scenario Outline
 ---
 
+## Explain it like I'm 10
+
+Gherkin is a plain-language format for writing behaviour examples that a computer can also run. It uses keywords like Feature, Scenario, Given, When and Then, plus extras for shared setup, tables of examples, and tags.
+
+It is like a recipe card format that every cook in the kitchen agrees on. Title at the top, ingredients, then steps in order. Because the format is fixed, a machine can read it too.
+
+Tiny example: "Feature: Login. Scenario: wrong password. Given a user Sam. When Sam logs in with the wrong password. Then an error is shown." A Scenario Outline with an Examples table can run the same steps for 3 different passwords. A tag like "at smoke" lets you run only quick checks.
+
+Words to know:
+- Gherkin: the language used to write BDD scenarios.
+- Feature: the top-level description of a capability.
+- Scenario: one example.
+- Given, When, Then: setup, action and expected outcome.
+- Background: steps that run before every scenario in a feature.
+- Rule: a group of scenarios for one business rule.
+- Examples table: rows of values for a scenario outline.
+- Tag: a label used to filter scenarios.
+
 ## A full example
 
 ```gherkin

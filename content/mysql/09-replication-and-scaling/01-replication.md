@@ -8,6 +8,22 @@ objectives:
   - Explain read-your-writes problems caused by replica lag
 ---
 
+## Explain it like I'm 10
+
+Replication keeps copies of a database on other servers. The main server records every change in its binary log, and replica servers read that log and apply the same changes. This helps with spreading reads and with recovering from failures. Replicas can fall behind, so an app might read slightly old data.
+
+Think of a teacher writing on the main whiteboard while assistants copy it onto whiteboards in other rooms. The copies are a few seconds behind; a pupil in another room may not see the newest line yet.
+
+Example: a user updates their name on the primary, then the page reads from a replica that is 2 seconds behind and shows the old name. Reading your own writes from the primary fixes it.
+
+**Words to know**
+- **Primary / replica**: the server taking writes / a server copying it.
+- **Binlog format (statement / row / mixed)**: recording SQL statements, changed rows, or a mix.
+- **GTID**: a global transaction id that tracks which changes a replica has applied.
+- **Semi-synchronous replication**: the primary waits for a replica to receive a change before confirming.
+- **Group Replication**: a group of servers agreeing on changes together.
+- **Replica lag**: how far behind a replica is.
+
 ## The pipeline
 
 ```

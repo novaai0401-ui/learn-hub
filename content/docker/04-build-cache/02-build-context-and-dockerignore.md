@@ -8,6 +8,22 @@ objectives:
   - Predict which paths a set of .dockerignore patterns excludes, including negation
 ---
 
+## Explain it like I'm 10
+
+When you build an image, Docker sends a folder of files, called the build context, to the builder. A .dockerignore file lists what to leave out. Without it, you may send huge folders and even secret files into your image.
+
+Think of packing for a school trip. You lay out the whole bedroom on the floor for the packer. Without a "do not pack" list, they might pack your diary, your game console, and your secret password note.
+
+Tiny example: a Next.js project has node_modules, .next, .git and .env. Without .dockerignore, the context can be about 412 MB and COPY . . could copy .env into the image. Listing node_modules, .git, .next and .env* shrinks it to about 1 MB. A line starting with ! makes an exception.
+
+**Words to know**
+- **Build context**: the files sent to the builder.
+- **.dockerignore**: a file listing paths to exclude from the context.
+- **Pattern**: a rule like **/*.log that matches file paths.
+- **Exception (!)**: a rule that re-includes something excluded earlier.
+- **Secret leak**: a password or key accidentally included in an image.
+- **COPY . .**: copies the whole context into the image.
+
 ## The context
 
 `docker build .` sends the directory `.` (the **context**) to the builder. With BuildKit only the files actually

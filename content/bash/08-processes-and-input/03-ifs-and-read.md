@@ -8,6 +8,23 @@ objectives:
   - Know read's options for prompts, timeouts and single characters
 ---
 
+## Explain it like I'm 10
+
+read takes one line of input and puts it into variables. IFS is the setting that says which characters separate the pieces of that line.
+
+Think of cutting a sandwich. IFS is where the knife goes. If IFS is a comma, "ham,cheese,bread" becomes three pieces. read is the hand that puts each piece onto a separate plate.
+
+Tiny example: IFS=, read -r name age <<< "Ana,10" sets name to Ana and age to 10. The -r flag stops backslashes being treated as special, which you almost always want.
+
+For file names, which can contain almost any character, the only fully safe separator is the NUL character, a "zero" byte that cannot appear in a name.
+
+Words to know:
+- **IFS**: Internal Field Separator, the characters that split fields.
+- **read**: reads one line into one or more variables.
+- **-r, -a, -d, -p, -t, -s**: options for raw input, array, end character, prompt, time limit and silent typing.
+- **Field**: one piece of a split line.
+- **NUL**: a zero byte, used as a safe separator between file names.
+
 ## IFS
 
 `IFS` (Internal Field Separator, default space-tab-newline) is used by **word splitting** of unquoted expansions, by

@@ -8,6 +8,21 @@ objectives:
   - Explain ISR failure behaviour and its cost model
 ---
 
+## Explain it like I'm 10
+
+Incremental Static Regeneration lets a static page be refreshed without rebuilding the whole site. After a set time, the next visitor still gets the old page instantly, while Next.js makes a fresh one in the background for later visitors. You can also say "refresh now" after data changes.
+
+Think of a bakery window. The bread on display is replaced every hour. The first customer after the hour still gets a loaf from the window while a fresh batch bakes; the next customer gets the fresh one.
+
+Example: revalidate every 60 seconds. At 0 s the page is built. At 70 s a visitor gets the old page and triggers a rebuild. Once that rebuild finishes (say 5 s later, at 75 s), visitors get the new page.
+
+**Words to know**
+- **ISR**: regenerating static pages after deployment.
+- **revalidate**: seconds after which a page is considered stale.
+- **Stale-while-revalidate**: serve the old version while making a new one.
+- **On-demand revalidation**: refreshing by path or tag from code, such as after an edit.
+- **Virtual clock**: a fake timer to simulate time passing.
+
 ## Time-based ISR is stale-while-revalidate
 
 With `revalidate = 60`, the page generated at `t=0` is **fresh** until `t=60`. The first request after

@@ -8,6 +8,21 @@ objectives:
   - Detect stale or commented-out code
 ---
 
+## Explain it like I'm 10
+
+A comment is a note written in code for people, not the computer. Good comments explain why something was done, which the code itself cannot say. Bad comments repeat the code, or go out of date and start lying.
+
+Think of sticky notes on a fridge. "Milk is in the fridge" is pointless; you can see it. "Don't use the top shelf, it's broken" is useful, because you cannot see that by looking. And an old note saying "eggs inside" when there are none is worse than no note.
+
+Tiny example: `i++ // add one to i` adds nothing. `// retry 3 times: the bank API drops about 1 in 50 calls` tells you a reason you would never guess.
+
+Words to know:
+- **Why-comment**: a note explaining a reason or decision.
+- **Stale comment**: a note that no longer matches the code.
+- **Commented-out code**: old code left in as comments; version control already remembers it.
+- **TODO**: a note promising future work, which often never happens unless tracked.
+- **Smell**: a sign that something might be wrong, worth a closer look.
+
 ## The two extremes
 
 One school says a comment is a failure to express yourself in code. Ousterhout's school says comments carry information code

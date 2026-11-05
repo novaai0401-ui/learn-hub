@@ -8,6 +8,23 @@ objectives:
   - Introspect tables with information_schema
 ---
 
+## Explain it like I'm 10
+
+Apps change, so tables must change too: a new column, a renamed one, a stricter rule. ALTER TABLE makes those changes. Some changes are instant; others make Postgres rewrite or lock the whole table, which can freeze a busy app.
+
+Picture repainting a classroom. Adding a new poster takes a second. Moving every desk to a new layout means the class must wait outside. Knowing which job is which matters when the room is full.
+
+Tiny example: a customers table with 2 rows gets a new column "email", and "phone" is renamed to "phone_number". Then you ask the catalog (information_schema) to list the table's columns and rules, and it shows the primary key and the NOT NULL checks.
+
+**Words to know**
+- **ALTER TABLE**: the command that changes an existing table's shape or rules.
+- **Rewrite**: Postgres copying the whole table to a new version, which is slow on big tables.
+- **Lock**: a "please wait" sign that stops others using the table during a change.
+- **DROP**: removes a table or column; a dropped column is hidden at once, and its old bytes are cleaned up later.
+- **TRUNCATE**: empties a table fast but keeps its shape.
+- **Catalog / information_schema**: tables where Postgres describes your own tables, like a map of the building.
+- **Dependency**: something, such as a view, that relies on the table and blocks a careless drop.
+
 ## Schema evolution with ALTER TABLE
 
 ```sql setup

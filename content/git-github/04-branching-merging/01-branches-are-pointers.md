@@ -8,6 +8,21 @@ objectives:
   - Create a branch from any start point, including an orphan branch
 ---
 
+## Explain it like I'm 10
+
+A branch in Git is not a copy of your files. It is just a sticky note with a commit id written on it, and the note moves forward each time you commit on that branch.
+
+Imagine a choose-your-own-adventure book. A branch is a bookmark called "dragon-path" on page 12. Making a new branch just adds another bookmark; it costs almost nothing. Deleting a branch removes the bookmark, not the pages, though pages no bookmark can reach may later be thrown away.
+
+Tiny example: main points at commit 5. "git branch feature" makes a bookmark also on 5. You commit twice on feature; feature moves to 7 while main stays at 5. "git branch --merged" lists bookmarks whose pages are already included in your current branch, so they are safe to delete.
+
+Words to know:
+- **Branch**: a movable name pointing at one commit.
+- **Start point**: the commit a new branch begins from.
+- **Safe delete (-d)**: delete only if the work is already merged.
+- **Forced delete (-D)**: delete even if the work is not merged.
+- **Orphan branch**: a branch whose first commit has no parent, a fresh start.
+
 ## A branch is a movable name
 
 `refs/heads/feature` holds one commit id. Committing on `feature` writes a new commit whose parent is the old tip

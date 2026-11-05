@@ -8,6 +8,22 @@ objectives:
   - Explain the single-threaded poll model and graceful shutdown
 ---
 
+## Explain it like I'm 10
+
+Programs talk to Kafka through client libraries. This lesson compares the Node.js options and explains how the Java client uses threads, plus the client settings that matter most in production.
+
+Think of different brands of walkie-talkie that all speak to the same radio tower. Some are lighter, some are better maintained, some have more features. You pick one that is still supported and works well with your app.
+
+Tiny example: a Node service using kafkajs processes each partition in order but runs partitions in parallel, so partition 0 and partition 1 can be handled at the same time while each stays ordered. In Java, the consumer is not safe to share between threads, so you either run one consumer per thread or hand records to worker threads carefully and commit only finished offsets.
+
+Words to know:
+- **Client library**: code your app uses to talk to Kafka.
+- **kafkajs / node-rdkafka / Confluent JS client**: Node.js options with different maintenance status and engines.
+- **librdkafka**: a C library some clients wrap.
+- **Thread**: one line of execution inside a program.
+- **Per-partition worker**: one worker handling each partition in order.
+- **Poll loop**: the repeated "fetch records" call a consumer makes.
+
 ## Choosing a Node client (status as of late 2026; verify before you adopt)
 
 | Client | Implementation | Notes |

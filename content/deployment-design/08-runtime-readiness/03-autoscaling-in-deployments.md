@@ -8,6 +8,22 @@ objectives:
   - Explain how autoscaling and rollouts interact
 ---
 
+## Explain it like I'm 10
+
+Autoscaling automatically adds or removes copies of your app based on load, such as CPU use. This lesson covers the formula behind it, why it always reacts a little late, and how it interacts with deployments and disruption limits.
+
+Think of a café that opens more tills when the queue grows. The manager checks the queue every few minutes, decides how many tills are needed, and it takes time for staff to arrive and set up. So during a sudden rush, the queue grows before help arrives.
+
+Tiny example: 4 copies at 90 percent CPU, target 60 percent. Desired = 4 times 90 divided by 60 = 6 copies. New copies take 40 seconds to start, so there is a lag. During a rolling update, the autoscaler and the rollout both change counts at once; the rollout's own maxUnavailable limits how many copies go down, while a disruption budget only limits evictions such as node drains, not the rollout.
+
+Words to know:
+- **Autoscaling**: changing capacity automatically.
+- **HPA**: Kubernetes' Horizontal Pod Autoscaler, which changes copy count.
+- **Target utilisation**: the level the autoscaler aims for.
+- **Scaling lag**: delay between load rising and capacity arriving.
+- **PDB (PodDisruptionBudget)**: a limit on how many copies may be down voluntarily.
+- **Headroom**: spare capacity to absorb spikes.
+
 HPA, VPA, KEDA and Karpenter details are in the Kubernetes track's module 8. The formula:
 
 ```text

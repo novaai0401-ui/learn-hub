@@ -8,6 +8,23 @@ objectives:
   - Choose alternatives
 ---
 
+## Explain it like I'm 10
+
+Cucumber is the best-known tool for running Gherkin scenarios. This lesson sets it up for JavaScript and TypeScript, covers its World object, hooks and custom parameter types, and shows how it can drive a browser with Playwright.
+
+It is like putting on a play. Gherkin is the script. Cucumber is the stage manager reading each line and cueing the actor. Playwright is the actor who actually presses the buttons in a browser.
+
+Tiny example: a step "Given a balance of $20" needs to turn "$20" into a money value. A custom parameter type called money does that once, so every step can use it. Steps stay thin: they call helper code instead of holding all the logic themselves.
+
+Words to know:
+- Cucumber: a tool that runs Gherkin scenarios.
+- TypeScript: JavaScript with type checking.
+- World: the per-scenario shared object.
+- Hook: code run before or after scenarios, like opening a browser.
+- Parameter type: a custom rule turning step text into a value.
+- Playwright: a library for controlling browsers.
+- Thin steps: step definitions that call helpers instead of holding logic.
+
 ## Setup
 
 ```bash

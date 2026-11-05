@@ -8,6 +8,21 @@ objectives:
   - Compare freeze, seal and preventExtensions
 ---
 
+## Explain it like I'm 10
+
+An object is a collection of named slots, each holding a value. Each slot also has hidden settings: can it be changed, does it show up when you list the slots, and can it be deleted or reconfigured. You can also lock a whole object at different strengths.
+
+Think of a set of labelled drawers. Each drawer has small switches on the back: "can be refilled", "shows in the inventory list", "can be removed". Locking the whole cabinet can mean no new drawers, no removing drawers, or nothing changes at all.
+
+Example: a user object has name "Zoe". Set the name slot to not writable and trying to change it to "Max" does nothing (or errors in strict mode). Freeze the object and nothing in it can change.
+
+**Words to know**
+- **Property**: one named slot on an object.
+- **Property descriptor**: the hidden settings of a slot: value, writable, enumerable, configurable.
+- **Enumerable**: whether the slot appears when you list or loop over keys.
+- **Object.defineProperty**: the tool to create or change a slot with exact settings.
+- **freeze / seal / preventExtensions**: three lock levels, from "no changes at all" down to "no new slots".
+
 ## Keys are strings or symbols
 
 Any other key is converted with `ToString`: `obj[1]` and `obj["1"]` are the same property; `obj[{}]` is `obj["[object Object]"]`. Use `Map` when keys must be arbitrary values.

@@ -8,6 +8,22 @@ objectives:
   - Define the production metrics that matter for agents
 ---
 
+## Explain it like I'm 10
+
+Observability means you can see what your app did on every run: which steps ran, how long each took, what the AI was asked and what it said, and what it cost. LangSmith records all of that.
+
+Think of a delivery company that tracks every parcel: when it left, which van, which stops, how long each took. When a parcel is late, they can see exactly where it got stuck.
+
+Example: a run takes 9 seconds. The trace shows the `research` node took 7 seconds and used the most tokens, so that is where to look first.
+
+Words to know:
+- **Observability**: being able to understand a system from what it records.
+- **Trace**: the full record of one run.
+- **Span**: one timed piece inside a trace, such as one node or one model call.
+- **Latency**: how long something takes.
+- **Tracing**: turning on recording, often with an environment variable.
+- **LangSmith**: LangChain's platform for traces, monitoring and evaluation.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

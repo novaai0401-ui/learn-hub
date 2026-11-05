@@ -8,6 +8,23 @@ objectives:
   - Write an entrypoint script that ends with exec "$@"
 ---
 
+## Explain it like I'm 10
+
+ENTRYPOINT says which program a container runs. CMD gives default arguments, or a default command. Arguments you type after docker run replace CMD. Writing them in the wrong form can stop the app hearing "please stop" signals.
+
+Think of a music box. ENTRYPOINT is the box itself; it always plays music. CMD is the default song card. Putting in your own card (docker run arguments) changes the song, but it is still the same box. Swapping the box needs --entrypoint.
+
+Tiny example: ENTRYPOINT ["python", "app.py"] and CMD ["--port", "8000"]. docker run img runs python app.py --port 8000. docker run img --port 9000 runs python app.py --port 9000. In shell form, a shell becomes the main process and may not pass the stop signal on to python.
+
+**Words to know**
+- **ENTRYPOINT**: the executable the container always runs.
+- **CMD**: default arguments, or the default command if there is no ENTRYPOINT.
+- **Exec form**: a JSON array, run directly without a shell.
+- **Shell form**: a plain string wrapped in /bin/sh -c.
+- **argv**: the list of words a program is started with.
+- **Signal**: a message from the system, like SIGTERM meaning "please stop".
+- **Entrypoint script**: a small script that sets up and then uses exec to hand over to the app.
+
 ## The roles
 
 * **ENTRYPOINT**: the executable the container *is*. Overridden only with `docker run --entrypoint`.

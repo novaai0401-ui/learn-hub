@@ -8,6 +8,23 @@ objectives:
   - Decide between broad and deep hierarchies
 ---
 
+## Explain it like I'm 10
+
+Information architecture is how content is organised and labelled so people can find things. It has four parts: how things are grouped, what they are called, how you move around, and how you search. Good structure matches the way users think.
+
+It is like a library. Books are grouped by subject. Shelves have clear signs. There are aisles and a map to walk through. And there is a catalogue computer to search. If the signs use words visitors do not know, they get lost.
+
+Tiny example: a shop labels a menu "Solutions" when users look for "Products". Renaming it helps. A menu with 7 clear top items, each with a few under it, is usually easier than 2 items with 30 hidden below each.
+
+Words to know:
+- Information architecture: organising and labelling content so it can be found.
+- Organisation system: how content is grouped.
+- Labelling system: the names used for groups and links.
+- Navigation system: menus and links for moving around.
+- Search system: how people search content.
+- Mental model: a user's own picture of how something works.
+- Breadth and depth: how many items per level versus how many levels.
+
 ## Four systems
 
 Rosenfeld and Morville's *Information Architecture* names four systems:

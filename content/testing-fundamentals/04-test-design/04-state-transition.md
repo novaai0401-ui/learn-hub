@@ -8,6 +8,23 @@ objectives:
   - Use coverage levels for transitions
 ---
 
+## Explain it like I'm 10
+
+Some programs behave differently depending on what happened before. State transition testing draws the program as states, like boxes, and events that move it between them, like arrows. Then you test each allowed move, and check that forbidden moves are refused.
+
+It is like a traffic light. It goes green, then amber, then red, then green again. It must never jump from green straight to red without amber. You test each proper change, and you test that a wrong one is blocked.
+
+Tiny example: an order can be new, paid, shipped or cancelled. "Pay" moves new to paid. "Ship" moves paid to shipped. "Ship" from new must be rejected. Covering every arrow once gives transition coverage.
+
+Words to know:
+- State: a situation the system can be in.
+- Event: something that happens and may change the state.
+- Transition: a move from one state to another.
+- Invalid transition: a move that must not be allowed.
+- State machine: a model of states and transitions.
+- Transition coverage: the share of arrows your tests have exercised.
+- Model-based testing: generating tests from such a model.
+
 ## Behaviour that depends on history
 
 The same event gives different results depending on the past: a second "pay" on an order must not charge twice. Inputs alone do not determine output, so model the **states**, **events** and **transitions**.

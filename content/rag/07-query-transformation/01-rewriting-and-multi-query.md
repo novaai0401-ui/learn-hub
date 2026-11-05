@@ -8,6 +8,29 @@ objectives:
   - Weigh the recall gain against latency and LLM cost
 ---
 
+## Explain it like I'm 10
+
+People type messy questions, full of chit-chat, typos and their own words. Documents use the company's official words. This lesson uses an AI model to tidy up the question before searching.
+
+Imagine asking a librarian "hey so is there like a way to get cash back for the yearly thing??". A good librarian translates that in their head to "refund for annual plan" and then searches the catalogue. Sometimes they also try a few different phrasings, just in case, and combine what they find.
+
+Techniques:
+- **Rewriting**: turn the messy question into one clean search query.
+- **Multi-query**: write 3 different phrasings, search for each, and merge the lists.
+- **Self-query**: pull rules out of the question, like "category: billing", and use them as filters.
+
+Tiny example: "cash back for the yearly thing" matches nothing, while the rewrite "refund annual plan" finds both refund pages.
+
+Where the picture stops working: the AI can drift and change the question, for example turning a question about Pro pricing into one about Enterprise pricing, so keep the original query in the mix. Also never let the AI decide who is allowed to see what; the server adds that rule.
+
+Words to know:
+- **Query**: the text you search with.
+- **Query rewriting**: rephrasing a question into a better search.
+- **Multi-query / RAG-Fusion**: several phrasings, results merged with RRF.
+- **Intent drift**: a rewrite that no longer means what the user asked.
+- **Self-query**: extracting structured filters from a question.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

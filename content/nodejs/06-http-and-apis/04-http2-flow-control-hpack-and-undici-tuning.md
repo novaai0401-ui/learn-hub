@@ -9,6 +9,22 @@ objectives:
   - Tune undici Agent/Pool options (connections, pipelining, timeouts, allowH2) for a service
 ---
 
+## Explain it like I'm 10
+
+Inside HTTP/2, data travels as small frames, each tagged with which request (stream) it belongs to. Flow control windows limit how much a sender may send before the receiver says "more please", per stream and per connection. HPACK shrinks repeated headers using shared tables. The lesson ends with the undici settings that matter for outgoing traffic.
+
+Think of a conveyor belt carrying parcels for many customers, each with a customer label. Each customer can only accept a few parcels at a time and waves for more. Repeated address labels are replaced by short codes both sides already know.
+
+Example: the default window is 65,535 bytes (about 64 KB), so the sender pauses after that much until the receiver sends a WINDOW_UPDATE. A header sent before, like a long authorization token, can be sent again as a one-byte index number. For undici, the big fix is timeouts: it waits up to 300 seconds for headers by default, so you lower that and cap connections per server.
+
+**Words to know**
+- **Frame**: the basic unit of HTTP/2 data.
+- **Stream**: one request and response inside a connection.
+- **Flow-control window**: how many bytes may be sent before acknowledgement.
+- **WINDOW_UPDATE**: a frame that grants more window.
+- **HPACK**: HTTP/2 header compression with static and dynamic tables.
+- **undici pool options**: settings like connections, pipelining and timeouts.
+
 Lesson 02 gave the one-screen view of HTTP/2. Interviewers who probe further ask "how does flow control work?" or "why does HPACK help with cookies?". This lesson models both.
 
 ## Frames, streams and the connection

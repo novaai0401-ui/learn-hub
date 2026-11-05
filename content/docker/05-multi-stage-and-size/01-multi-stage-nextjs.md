@@ -8,6 +8,22 @@ objectives:
   - Calculate final image size from stage contents
 ---
 
+## Explain it like I'm 10
+
+A multi-stage build uses several FROM sections in one Dockerfile. Early stages install tools and build the app. The final stage copies only what is needed to run, so the shipped image is small.
+
+Think of baking. You use a messy kitchen with bowls, flour and mixers (build stages), but you only carry the finished cake to the party (final stage). Nobody needs to bring the mixer.
+
+Tiny example: stage deps installs packages, stage build runs next build with output standalone, and stage runner copies only the standalone server, static files and public folder. A single-stage image with all node_modules is about 1.2 GB; the standalone image on a slim base is about 200-250 MB, or about 150 MB on distroless.
+
+**Words to know**
+- **Multi-stage build**: a Dockerfile with several FROM stages.
+- **Stage**: one FROM section, often named with AS.
+- **COPY --from**: copies files from an earlier stage.
+- **Next.js standalone output**: a build mode producing a minimal server with only needed files.
+- **Runtime image**: the final image that runs in production.
+- **Image size**: how much space the image uses, which affects pull time.
+
 ## The idea
 
 Each `FROM` starts a new stage. Only the **last stage** (or `--target`) becomes the image; earlier stages are

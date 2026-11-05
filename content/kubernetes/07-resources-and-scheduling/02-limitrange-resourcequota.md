@@ -9,6 +9,22 @@ objectives:
   - Predict quota failures during a rolling update
 ---
 
+## Explain it like I'm 10
+
+When many teams share a cluster, each namespace needs guardrails. A LimitRange sets default and maximum sizes for each container. A ResourceQuota caps the total a whole namespace can use.
+
+Think of a class pizza party. The LimitRange says each child gets 2 slices unless they ask otherwise, and no more than 4. The ResourceQuota says the class gets 40 slices in total. If the class has eaten 40, the next child gets nothing, even if they only want 1.
+
+Tiny example: a namespace quota of 10 CPU requests. A Deployment of 10 Pods at 0.9 CPU uses 9. A rolling update with maxSurge 1 needs an 11th Pod, which would make 9.9: fine. With maxSurge 2, 10.8 exceeds quota, so the extra Pod is refused and the rollout stalls. Once a quota tracks CPU, every Pod must declare a CPU request, which a LimitRange default can supply.
+
+Words to know:
+- **LimitRange**: per-container or per-Pod defaults and bounds.
+- **ResourceQuota**: total limits for a namespace.
+- **Object count quota**: limits on numbers of things, like Services.
+- **Default request / limit**: values filled in when a container sets none.
+- **Admission**: where defaults are applied and quotas checked.
+- **Exceeded quota**: the error when a namespace is full.
+
 ## LimitRange: per-object defaults and bounds
 
 ```yaml

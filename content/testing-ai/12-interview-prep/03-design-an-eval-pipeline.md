@@ -7,6 +7,23 @@ objectives:
   - Defend thresholds and costs
 ---
 
+## Explain it like I'm 10
+
+This lesson works through a design interview question: build the testing setup for a customer-support AI assistant. It goes step by step, from asking questions and defining quality, through datasets, judges and numbers, to how the design itself could fail. A second scenario uses AI to deal with a flaky browser test suite.
+
+It is like planning a school fair. First ask who comes and what success means. Then plan the stalls, who checks each one, how you count visitors, and what you do if it rains.
+
+Tiny example: quality means "correct policy, polite, no private data shared". You build 300 test conversations, check format with code, use a judge for politeness, and gate releases on a confidence interval. A gate decision might be: pass rate rose, but one must-pass safety case failed, so block.
+
+Words to know:
+- System design: planning the parts of a system and how they fit.
+- Requirements: what the system must do.
+- Pipeline: steps that run in order, each feeding the next.
+- Judge: an AI model used to grade outputs.
+- Gate: an automatic decision to allow or block a release.
+- Feedback loop: feeding real failures back into the tests.
+- Flaky suite: tests that fail at random.
+
 *"Design the eval pipeline for a support agent with RAG and refund tools, 1M requests a month."*
 
 ## 1. Clarify

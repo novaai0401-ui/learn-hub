@@ -8,6 +8,22 @@ objectives:
   - Convert a neutral history into each provider's format
 ---
 
+## Explain it like I'm 10
+
+When your code talks to a real model service, the conversation must be written in that company's exact format. Anthropic and OpenAI both support tools, but they wrap tool requests and tool results in slightly different envelopes.
+
+It is like posting letters to two countries. Both deliver mail, but one wants the address on the front and the other wants it on the back with a different stamp. If you keep your own neutral notes, you can copy them onto either country's form.
+
+Tiny example: the model asks for a weather tool and gets back "sunny". In one format, the result goes into a user message as a block that says "tool result for request 7: sunny". In the other, it goes in a separate message marked as a tool reply for call 7. Same meaning, different wrapping.
+
+Words to know:
+- API: the set of rules for how your code talks to a service over the internet.
+- Message: one entry in the conversation, with a role such as user or assistant.
+- Content block: one piece inside a message, like text or a tool request.
+- Tool use id: a label that links a tool result to the request it answers.
+- Wire format: the exact shape of the data sent over the network.
+- Converter: code that translates one format into another.
+
 ## Anthropic Messages API
 
 * Request: `system` (top-level string or blocks), `messages` (alternating `user` / `assistant`),

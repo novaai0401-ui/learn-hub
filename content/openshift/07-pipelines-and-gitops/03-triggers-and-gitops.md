@@ -9,6 +9,23 @@ objectives:
   - Split CI (Tekton) and CD (Argo CD) with a promotion flow
 ---
 
+## Explain it like I'm 10
+
+This lesson connects pipelines to real events and to deployment. Tekton Triggers start pipelines when something happens, like a Git push. Pipelines as Code keeps pipeline files in the app's repo. OpenShift GitOps (Argo CD) keeps clusters matching what Git says.
+
+Think of a doorbell system. The EventListener is the doorbell. The TriggerBinding reads the visitor's name tag. The TriggerTemplate is the instruction card: "for this visitor, start this pipeline with these details". Interceptors are the peephole: they check the visitor is genuine before opening.
+
+Tiny example: GitHub sends a push webhook. An interceptor checks its signature and that the branch is main. The binding pulls out the commit id, and the template creates a PipelineRun that builds the image and updates a Git config repo. Argo CD notices the change and deploys it to staging, with sync waves ordering the database before the app.
+
+Words to know:
+- **EventListener**: a service that receives events.
+- **TriggerBinding**: extracts fields from the event.
+- **TriggerTemplate**: creates resources such as a PipelineRun.
+- **Interceptor**: filters or validates events.
+- **Pipelines as Code (PaC)**: pipelines defined in the app repo's .tekton folder.
+- **Argo CD / OpenShift GitOps**: a tool syncing cluster state from Git.
+- **Sync wave**: ordering for applying resources.
+
 ## Tekton Triggers
 
 ```text

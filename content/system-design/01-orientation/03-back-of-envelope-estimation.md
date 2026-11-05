@@ -8,6 +8,23 @@ objectives:
   - Use latency orders of magnitude to reject designs quickly
 ---
 
+## Explain it like I'm 10
+
+Back-of-envelope estimation means doing quick, rough maths to learn how big a system must be. You are not after the exact answer; you want to know whether you need one computer or a thousand, before choosing a design.
+
+Think of planning a class trip. Thirty kids, two sandwiches each, so about sixty sandwiches. You do not need to know who likes cheese yet; the rough number tells you whether one lunchbox is enough or you need a whole van.
+
+Tiny example: a day has about 100,000 seconds. If 1,000,000 people each do 10 things a day, that is 10,000,000 actions, or about 100 per second on average. Busy hours might be twice that, so plan for roughly 200 per second.
+
+Words to know:
+- **QPS**: queries per second, how many requests arrive each second.
+- **DAU**: daily active users, how many different people use the app in a day.
+- **Peak factor**: how much busier the busiest moment is than the average.
+- **Replication factor**: how many copies of each piece of data you keep.
+- **Bandwidth**: how much data flows per second.
+- **Order of magnitude**: a rough size measured in powers of ten (10, 100, 1,000).
+- **Latency numbers**: rough times for basic operations, like reading memory versus crossing an ocean.
+
 ## Numbers to carry in your head
 
 | Quantity | Approximation |

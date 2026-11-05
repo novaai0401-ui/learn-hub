@@ -8,6 +8,28 @@ objectives:
   - Measure and fix calibration
 ---
 
+## Explain it like I'm 10
+
+Two different questions about a scoring model: does it put things in the right order, and can you trust its percentages?
+
+**Ranking (ROC-AUC)**: a teacher lines students up by how likely they are to pass. AUC is the chance that, picking one student who passed and one who failed, the passer was placed higher. 0.5 is a coin flip; 1.0 is perfect.
+
+Tiny example: if 20 of 24 pass/fail pairs are in the right order, AUC is 20/24, about 0.83.
+
+**PR-AUC** is better when positives are rare, like 20 needles in 10,000 bits of hay: ROC-AUC can look excellent while most of what you flag is still hay.
+
+**Calibration**: a forecaster is calibrated if, on days she says "80% rain", it rains about 8 times in 10. A model can rank perfectly yet say "99%" when the truth is 70%. Calibration fixes the numbers without changing the order.
+
+Words to know:
+
+- **TPR / FPR**: share of positives caught, and of negatives wrongly flagged.
+- **ROC curve**: TPR against FPR as the threshold moves.
+- **PR-AUC (average precision)**: precision summarised across recall levels.
+- **Reliability diagram**: predicted chance versus what really happened.
+- **Brier score**: average squared gap between probability and outcome.
+- **ECE**: average calibration gap across bins.
+- **Platt, isotonic, temperature scaling**: ways to remap scores into honest probabilities.
+
 ## ROC curve and AUC
 
 Sweep the threshold from high to low; at each one plot **TPR** (recall) against **FPR**. A random

@@ -9,6 +9,22 @@ objectives:
   - Diagnose 429s and protect the control plane from a noisy controller
 ---
 
+## Explain it like I'm 10
+
+Every action in Kubernetes goes through the API server. If one program floods it with requests, everyone else could suffer. API Priority and Fairness sorts requests into groups and gives each group a fair share, so one noisy client cannot starve the rest.
+
+Think of a school canteen at lunch. Teachers have their own short line, important visitors have another, and pupils share the rest, with each class getting turns so one huge class cannot block everyone. When a line is completely full, latecomers are told "come back in a minute".
+
+Tiny example: a buggy controller lists all Pods 50 times a second. Its requests match a FlowSchema that puts them in the "workload-low" level, which has a few seats. Those queues fill, and the controller starts getting HTTP 429 "too many requests", while kubectl from admins, in a higher level, keeps working.
+
+Words to know:
+- **FlowSchema**: rules sorting requests into priority levels.
+- **PriorityLevelConfiguration**: a level with its own share of capacity.
+- **Seat**: one unit of concurrent request capacity.
+- **Fair queuing**: taking turns between flows.
+- **Shuffle sharding**: assigning flows to a few random queues to isolate noisy ones.
+- **429**: the HTTP code for "too many requests".
+
 ## The problem
 
 Every client of the API server shares one pool of concurrency: kubelets, controllers, operators, CI pipelines and

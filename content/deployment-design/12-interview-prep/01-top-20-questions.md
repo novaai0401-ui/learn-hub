@@ -7,6 +7,23 @@ objectives:
   - Name the trade-off, not only the mechanism
 ---
 
+## Explain it like I'm 10
+
+This lesson collects the twenty deployment design questions asked most in senior interviews, with answers that still hold up when the interviewer digs deeper. It reviews the whole track.
+
+Think of preparing for a driving test. You practise the twenty manoeuvres examiners always ask for: parking, roundabouts, emergency stops. You also learn why each rule exists, because the examiner may ask "and what if the road is wet?"
+
+Tiny example: "Deploy versus release?" Short answer: deploy puts code on servers; release exposes behaviour to users, often via flags. Follow-up: "Why separate them?" So you can deploy anytime, release gradually, and turn off a bad feature without redeploying.
+
+Words to know (quick reminders):
+- **Blast radius**: how much harm a bad change can do.
+- **Rolling / blue-green / canary**: replace gradually / switch environments / test on a slice.
+- **Expand-contract**: safe database changes in phases.
+- **GitOps**: Git as the source of truth, reconciled automatically.
+- **SLO / error budget**: a reliability target / the failures it allows.
+- **RPO / RTO**: acceptable data loss / acceptable downtime.
+- **DORA**: five delivery performance metrics (throughput and instability).
+
 Structure: state the constraint, the mechanism, the trade-off, then what you measure.
 
 1. **Deploy vs release?** Deploy places code on infrastructure; release exposes behaviour to users. Flags and traffic rules separate them, so a deploy is routine and a release is a reversible business decision. *Follow-up: "Can a dark deploy still cause an outage?"* Yes: startup migrations, connection growth and memory all happen with the flag off.

@@ -8,6 +8,22 @@ objectives:
   - Test interrupt flows and individual paths
 ---
 
+## Explain it like I'm 10
+
+Testing an AI graph means checking the plain code, checking each step, and checking the path the agent took, not just the final answer. Evaluations score many examples to catch quality drops.
+
+Think of testing a toy car. Check each wheel spins (unit test). Check the whole car rolls (integration). Check it took the right route around the track, not just that it reached the finish (trajectory test).
+
+Example: for "refund my order", the test checks the agent went lookup, then refund, then reply, and never called `delete_account`.
+
+Words to know:
+- **Unit test**: checks one small piece, like one node, alone.
+- **Integration test**: checks several pieces working together.
+- **Fake model**: a stand-in AI with fixed answers, so tests are repeatable.
+- **Trajectory**: the sequence of nodes or tool calls the agent made.
+- **Evaluation (eval)**: scoring the app's outputs on a set of examples.
+- **LangSmith**: LangChain's service for tracing and evaluating apps.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

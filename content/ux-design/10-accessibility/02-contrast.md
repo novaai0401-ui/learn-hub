@@ -8,6 +8,22 @@ objectives:
   - Explain limits of the formula and APCA
 ---
 
+## Explain it like I'm 10
+
+Text must stand out enough from its background to be readable, especially for people with low vision. WCAG uses a formula to calculate contrast between two colours, giving a ratio from 1 to 1, no contrast, up to 21 to 1, black on white.
+
+It is like writing on a chalkboard. White chalk on a dark board is easy to read. Light grey chalk on a light grey board is not. The formula measures how far apart the brightness of the two is.
+
+Tiny example: normal text needs at least 4.5 to 1 for level AA. Large text needs at least 3 to 1. Black on white is 21 to 1. A pale grey on white might be only 2.5 to 1 and fail.
+
+Words to know:
+- Contrast ratio: how different two colours' brightness is.
+- Relative luminance: a colour's brightness as the eye sees it, from 0 for black to 1 for white.
+- sRGB: the standard colour space for screens.
+- Gamma: a curve that maps stored colour values to real light.
+- AA and AAA: WCAG levels; AA needs 4.5 to 1 for normal text.
+- Large text: about 24 pixels, or about 18.7 pixels if bold.
+
 ## Formula
 
 For each sRGB channel `c` in 0..1, linearise, then weigh:

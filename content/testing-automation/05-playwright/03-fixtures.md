@@ -8,6 +8,22 @@ objectives:
   - Combine fixtures with page objects
 ---
 
+## Explain it like I'm 10
+
+Fixtures are reusable setup pieces, like a logged-in page or a test database, that Playwright hands to each test that asks for them. They know what they depend on and clean up after themselves. Page objects wrap a page's actions into simple named methods.
+
+It is like a school lunch counter. You ask for a sandwich; the counter knows a sandwich needs bread first, makes both in order, and clears the plate after you finish.
+
+Tiny example: a test asks for todoPage. That needs a page, which needs a browser. The resolver builds browser, then page, then todoPage, and tears them down in reverse. A fixture nobody asks for is never built. If a needs b and b needs a, that is a cycle, and it reports an error.
+
+Words to know:
+- Fixture: setup that is provided to tests on request.
+- Dependency injection: giving a test what it needs instead of it building it.
+- Scope: how long a fixture lives, per test or per worker.
+- Teardown: cleanup after use.
+- Page object: a class wrapping a page's actions and locators.
+- Cycle: things that depend on each other in a loop.
+
 ## Why fixtures
 
 `beforeEach` hooks run whether a test needs them or not, and they share state through outer variables. A **fixture** is declared

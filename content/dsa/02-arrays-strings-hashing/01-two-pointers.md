@@ -8,6 +8,24 @@ objectives:
   - Compact arrays in place with read/write pointers
 ---
 
+## Explain it like I'm 10
+
+Two pointers means keeping two positions in a list and moving them cleverly, instead of comparing every pair. It turns many slow problems into fast ones.
+
+**Picture it:** a row of children sorted by height. You want two whose heights add up to exactly 2 metres. Put one finger on the shortest and one on the tallest. Too short together? Move the left finger up to someone taller. Too tall? Move the right finger down. You never need to go back.
+
+**Tiny example:** sorted [1, 3, 4, 6, 9], target 10. Start 1 and 9: 10, found in one step. Target 7: 1+9 is 10, too big, move right to 6; 1+6 is 7, found.
+
+The other shape is two fingers moving the same way, a slow one marking where to write and a fast one reading ahead, used to remove zeros in place.
+
+**Words to know:**
+- **Pointer**: here, just an index into the array.
+- **Opposite-end pointers**: start at both ends and move inward.
+- **Same-direction pointers**: a slow writer and a fast reader.
+- **In-place**: changing the array without making a copy.
+- **3Sum**: find all triples that add to zero, by fixing one and using two pointers.
+- **Sorted input**: needed for the opposite-end trick to be safe.
+
 ## Two shapes
 
 ```text

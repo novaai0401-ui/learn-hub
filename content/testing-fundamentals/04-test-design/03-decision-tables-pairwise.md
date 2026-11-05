@@ -8,6 +8,22 @@ objectives:
   - Explain when pairwise is justified
 ---
 
+## Explain it like I'm 10
+
+When the result depends on several conditions together, a decision table lists every combination and the expected outcome. When there are too many combinations, pairwise testing picks a smaller set where every pair of values still appears at least once.
+
+It is like a school's rule for a free lunch: you get one if you are under 10, or if your family has a voucher. A table with every yes and no combination makes sure no case is forgotten. Some rows can be merged when one condition does not matter.
+
+Tiny example: 3 settings, each with 3 choices, give 27 combinations. A pairwise set can cover every pair of choices with about 9 tests. Most bugs involve one or two settings together, so this catches most of them for a third of the work.
+
+Words to know:
+- Condition: a yes or no question that affects the result.
+- Decision table: a grid of condition combinations and the expected result.
+- Rule: one column or row of the table.
+- Collapse: merging rules where a condition does not matter.
+- Pairwise testing: covering every pair of values at least once.
+- Combinatorial explosion: combinations growing far too fast to test them all.
+
 ## Decision tables
 
 When behaviour depends on *combinations* of conditions, enumerate them. Free shipping: member, or order at least 50, but never for a remote address.

@@ -8,6 +8,24 @@ objectives:
   - Use [ordered] and know when order matters
 ---
 
+## Explain it like I'm 10
+
+A hashtable stores values under keys, like a dictionary stores meanings under words. You look up a value by its key instead of by position.
+
+Think of a coat check at a theatre. You hand over a coat and get ticket number 7. Later you show ticket 7 and get your coat at once, without searching every hook. The hooks are not in any guaranteed order, unless you ask for an "ordered" coat check.
+
+Tiny example: $age = @{ Ana = 10; Leo = 11 }. $age['Ana'] or $age.Ana gives 10. $age.Mia = 9 adds a new key. [ordered]@{ ... } keeps keys in the order you wrote them.
+
+Changing a hashtable while looping over it causes an error, so loop over a copy of its keys instead.
+
+Words to know:
+- **Hashtable**: a collection of key and value pairs, written @{ }.
+- **Key**: the name you look things up by.
+- **Value**: what is stored under a key.
+- **[ordered]**: makes a hashtable remember insertion order.
+- **Lookup table**: using a hashtable for fast "what goes with this?" checks.
+- **Enumerate**: go through items one by one, with .GetEnumerator() for pairs.
+
 ## Basics
 
 A hashtable maps keys to values. Keys are **case-insensitive** strings by default.

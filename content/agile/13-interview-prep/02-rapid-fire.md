@@ -6,6 +6,20 @@ objectives:
   - Answer fast and exact
 ---
 
+## Explain it like I'm 10
+
+Rapid fire is a drill of many short questions you answer quickly. It builds instant recall of Scrum facts and quick agile maths, like forecasting from velocity.
+
+Think of quick-fire quiz rounds on TV. No time to look things up; you just know or you don't.
+
+Tiny example: "WIP 6, throughput 2 a week, cycle time?" Answer: 3 weeks. "Daily Scrum timebox?" Answer: 15 minutes. "Who orders the Product Backlog?" Answer: the Product Owner. Cover the answer column, say yours out loud, then check; any card you miss goes back in the pile for tomorrow.
+
+Words to know:
+- **Recall**: remembering without looking.
+- **Quick maths**: simple sums used in agile, such as dividing work by velocity.
+- **Timebox**: an event's maximum length.
+- **Drill**: repeated practice.
+
 Cover the answers.
 
 | Q | A |

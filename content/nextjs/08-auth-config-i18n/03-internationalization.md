@@ -9,6 +9,22 @@ objectives:
   - Set up next-intl (routing, proxy, request config, useTranslations/getTranslations, navigation)
 ---
 
+## Explain it like I'm 10
+
+Internationalisation means making your site work in several languages and regions. Usually the language is part of the address, like /en/about and /fr/about. The proxy can pick a language from the browser's preferences and redirect. Libraries like next-intl provide translations, and special tags tell search engines about each language version.
+
+Think of a museum with signs in several languages. You enter through the French door or the English door, and every sign inside matches that language.
+
+Example: a visitor whose browser prefers French visits /about. The proxy redirects to /fr/about, and the page loads French messages: "À propos".
+
+**Words to know**
+- **i18n**: short for internationalisation.
+- **Locale**: a language and region, like en-GB.
+- **[lang] segment**: a dynamic route segment holding the locale.
+- **Accept-Language**: a request header listing the browser's preferred languages.
+- **hreflang**: tags linking language versions for search engines.
+- **next-intl**: a translation library for Next.js.
+
 ## Pages vs App Router
 
 The Pages Router had built-in `i18n: { locales, defaultLocale }` in `next.config`. The **App Router does not**:

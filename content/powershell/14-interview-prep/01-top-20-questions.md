@@ -8,6 +8,22 @@ objectives:
   - Prove key claims with code
 ---
 
+## Explain it like I'm 10
+
+This lesson gathers the PowerShell questions that come up most in DevOps and Windows automation interviews, with senior-level answers, follow-up questions and small runnable proofs.
+
+Think of the most common questions in a driving test: the examiner will almost always ask about mirrors, signals and parking. Interviewers do the same with PowerShell: objects in the pipeline, error kinds, scopes, arrays and remoting.
+
+Tiny example: "Why is += on an array slow?" A short answer: it copies the whole array each time. A senior answer adds a two-line proof ($b = $a; $a += 2 leaves $b unchanged, because += built a brand-new array) and names a List or loop output as the fix.
+
+Each answer links back to concepts from earlier in the track, so this is a revision map too.
+
+Words to know:
+- **Senior-level answer**: explains why, the trade-offs, and where it breaks.
+- **Follow-up**: a deeper question that tests real understanding.
+- **Runnable proof**: a small piece of code that shows your claim is true.
+- **DevOps**: the practice of building, shipping and running software with automation.
+
 Read the question, answer aloud, then compare. Each answer ends with the follow-up an interviewer typically asks next.
 
 ### 1. What is PowerShell and how is it different from cmd or bash?

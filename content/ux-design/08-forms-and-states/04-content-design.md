@@ -8,6 +8,23 @@ objectives:
   - Compute a readability score and know its limits
 ---
 
+## Explain it like I'm 10
+
+Content design is writing the words in an interface: buttons, labels, messages and help. Words are part of the design. Good microcopy is short, clear, says what happens next, and matches the product's voice. Readability can even be measured.
+
+It is like signs in a school. "Exit" on a door is better than "Egress portal". A button that says "Send message" is clearer than "Submit". A friendly tone helps, but the sign must still be clear.
+
+Tiny example: a button says "OK". Better: "Delete 3 photos". A readability score counts words per sentence and syllables per word; shorter sentences and simpler words score as easier to read.
+
+Words to know:
+- Content design: designing the words of a product.
+- Microcopy: small bits of interface text, like button labels.
+- Voice: the product's consistent personality in writing.
+- Tone: how the voice adapts to the situation.
+- Readability: how easy text is to read.
+- Readability formula: a calculation of reading difficulty from sentence and word length.
+- Plain language: simple words and short sentences.
+
 ## Words are interface
 
 Most UI is text. NN/g's eye-tracking work shows people scan, so front-load the useful word. **Content design** decides what to say, where, and

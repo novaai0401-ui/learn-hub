@@ -8,6 +8,23 @@ objectives:
   - List the structural requirements of an entity class and why they exist
 ---
 
+## Explain it like I'm 10
+
+An entity is a Java class that Hibernate stores in a table. Annotations on the class tell Hibernate the table name, the id and the columns. Hibernate can even write the CREATE TABLE for you.
+
+Think of a form template. The class is the blank template with labelled boxes. Each filled-in form is one row in a filing cabinet, and the cabinet drawer is the table.
+
+Tiny example: @Entity @Table(name = "books") class Book with @Id Long id and @Column(nullable = false) String title. Hibernate produces CREATE TABLE books (id bigint primary key, title varchar(255) not null). Saving Book("Holes") adds one row.
+
+**Words to know**
+- **Entity**: a class mapped to a database table.
+- **@Entity / @Table**: mark the class and name its table.
+- **@Id**: marks the primary key field.
+- **@Column**: sets details for one column, like nullable or length.
+- **DDL**: data definition language, the SQL that creates tables.
+- **ddl-auto**: a setting that lets Hibernate create or update tables.
+- **No-arg constructor**: an empty constructor an entity must have so Hibernate can create instances.
+
 ## The entity in the workbench
 
 ```java

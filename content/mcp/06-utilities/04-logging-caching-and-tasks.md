@@ -8,6 +8,22 @@ objectives:
   - Explain tasks (experimental in 2025-11-25, an extension in 2026-07-28)
 ---
 
+## Explain it like I'm 10
+
+This lesson covers three helpers. **Logging** lets a server send diary notes to the app, from "debug" chatter to "emergency" alarms, and the app can say which levels it wants. **Caching hints** (2026-07-28) tell the app how long an answer stays fresh. **Tasks** let a really long job run in the background and be checked on later.
+
+Think of a school day. Logging is the teacher's notes home, and you can ask for "only important ones." Caching is the lunch menu that says "good all week," so you need not ask every day. A task is a science project handed in now and graded next week, with a ticket to ask "is it marked yet?"
+
+Tiny example: the app sets level "warning"; a "debug" note is dropped and an "error" note is shown. The tool list comes back with ttlMs 60000, so the app reuses that list for one minute.
+
+Words to know:
+- **Log level**: severity, from debug up to emergency (syslog levels).
+- **logging/setLevel**: the request choosing the minimum level to receive.
+- **ttlMs**: how many milliseconds a result stays fresh.
+- **cacheScope**: who may share the cached answer.
+- **Task**: a long-running operation tracked by id.
+- **Extension**: an optional add-on feature negotiated on top of core MCP.
+
 ## Logging
 
 Legacy: a server declaring `logging` accepts `logging/setLevel {level}` and sends

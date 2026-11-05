@@ -9,6 +9,24 @@ objectives:
   - Explain pg_hba.conf rules, scram-sha-256 and SSL settings
 ---
 
+## Explain it like I'm 10
+
+This lesson is about who may do what. Roles are accounts. Privileges say which tables they can read or change. Row-level security goes further and decides which rows each person sees. pg_hba.conf decides who can connect at all.
+
+Think of a school building. The front gate guard checks you may enter (authentication). Your key card opens certain rooms (privileges). In the classroom, you only see your own exam paper, not your friend's (row-level security).
+
+Tiny example: a reporting role can only SELECT. With a tenant policy, a user from shop 1 asking for all orders sees only shop 1's orders. A table owner skips these rules unless you force them.
+
+**Words to know**
+- **Role**: a user or a group; Postgres treats them the same.
+- **GRANT / REVOKE**: give or take away a privilege.
+- **Privilege**: permission for an action, like SELECT on a table.
+- **Default privileges**: privileges given automatically to future tables.
+- **Row-level security (RLS)**: policies that filter which rows a role sees or changes.
+- **Policy**: one RLS rule.
+- **pg_hba.conf**: the file deciding who may connect and how they prove it.
+- **SSL**: encryption for the connection.
+
 ## Roles: users and groups are the same thing
 
 ```sql setup

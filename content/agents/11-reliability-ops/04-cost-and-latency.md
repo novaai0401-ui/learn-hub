@@ -8,6 +8,24 @@ objectives:
   - Choose the right lever for a cost or latency target
 ---
 
+## Explain it like I'm 10
+
+Agents can get slow and expensive, because they call models many times with more and more text. This lesson shows where the money and seconds go, and the tricks to cut both.
+
+It is like running a food stall. Reusing ingredients you already chopped saves time. Asking a junior cook for easy orders and the head chef only for hard ones saves money. Showing customers their food as each part is ready makes the wait feel shorter, even though cooking takes just as long.
+
+Tiny example from the lesson: every turn sends the same 10,000-token instructions. With prompt caching, the first turn costs a little extra (1.25 times) to store them, and later turns read them for about a tenth of the price. Over 10 turns that saves about 75%, but for a single turn caching costs more, not less.
+
+Words to know:
+- Latency: how long you wait.
+- Token: a small chunk of text; you pay per token.
+- Prompt caching: the service remembering an identical start of a prompt so it is cheaper next time.
+- Response caching: saving full answers to reuse for the same question.
+- Model routing: sending each request to the cheapest model that can handle it.
+- Cascade: try a small model first and move to a bigger one only if it is unsure.
+- Streaming: showing the answer piece by piece as it is written.
+- Batch API: sending many requests to run later at about half the price.
+
 ## Where it goes
 
 Per run: `sum over turns (input_tokens * p_in + output_tokens * p_out) + tool costs`, and input grows

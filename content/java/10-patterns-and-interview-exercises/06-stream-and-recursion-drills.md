@@ -8,6 +8,26 @@ objectives:
   - Write an iterative binary search with the overflow-safe midpoint and lower-bound semantics
 ---
 
+## Explain it like I'm 10
+
+These short warm-ups open many Java interviews: stream puzzles about salaries and letters, Fibonacci numbers, and binary search. The code is short; the real test is the tricky cases.
+
+Stream puzzles: "top 3 earners?" or "second-highest salary?" The catch: if two people tie for the top, the second-highest distinct salary is the next different number. For "first letter that appears only once", you must remember the order letters appeared.
+
+Fibonacci is 0, 1, 1, 2, 3, 5, 8, each number the sum of the two before. The naive way is asking two friends, who each ask two more, repeating the same questions thousands of times. Writing answers in a notebook (memoisation), or just counting forward, is far faster.
+
+Binary search is "think of a number from 1 to 100; higher or lower?" Each guess halves the range. Find the middle carefully: adding two huge numbers first can overflow.
+
+Example: in "programming", the first letter appearing only once is "p".
+
+Words to know:
+- **distinct**: keeping one of each value.
+- **Memoisation**: remembering answers already worked out.
+- **Recursion**: a method calling itself on a smaller problem.
+- **Binary search**: finding a value in a sorted list by halving.
+- **Lower bound**: the first position whose value is at least the key.
+- **Overflow**: a number too big for its type, wrapping around.
+
 ## Stream puzzles interviewers type into a shared editor
 
 These come up in nearly every Java 8+ screen. The answer is short; the follow-up questions are

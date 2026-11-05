@@ -9,6 +9,26 @@ objectives:
   - Describe unnamed and automatic modules for gradual migration
 ---
 
+## Explain it like I'm 10
+
+The Java module system lets a library say clearly what it needs and what it shares. Before modules, every public class in every jar was usable by anyone, and missing pieces only showed up while the program ran.
+
+Think of a block of flats. Each flat (a module) has a door sign listing the flats it visits (requires) and the rooms guests may enter (exports). Some rooms are opened only to inspectors, who may look in every drawer, even private ones (opens). Frameworks like Jackson and Hibernate are those inspectors.
+
+Since Java 17, Java's own flats are firmly locked. Old tools that wandered into private rooms are now turned away with an error. The real fix is updating the tool; a command-line flag can open the room as a stopgap.
+
+Example: an exported but not opened package can be used normally, but only its public parts inspected. An opened but not exported package can only be inspected at runtime.
+
+Most apps still run as one big "unnamed" flat on the classpath.
+
+Words to know:
+- **Module**: named packages with declared needs and exports.
+- **module-info.java**: the file describing a module.
+- **requires / exports**: needs another module / shares packages.
+- **opens**: allows deep reflection, including private members.
+- **Strong encapsulation**: blocking access to anything not exported or opened.
+- **--add-opens**: a flag that opens a package anyway.
+
 ## Why modules
 
 Before Java 9 the classpath was a flat list: any public class was usable by anyone, duplicates

@@ -8,6 +8,22 @@ objectives:
   - Explain why retries alone do harm
 ---
 
+## Explain it like I'm 10
+
+A flaky test passes and fails at random on the same code. Flakes waste time and teach people to ignore failures. This lesson covers measuring flakiness, when retries help or hide problems, quarantining with a clear process, and the usual root causes.
+
+It is like a doorbell that sometimes rings by itself. You note how often it happens, put a "being fixed" sign on it so people do not panic, and find out whether it is the wiring, the weather or a loose button.
+
+Tiny example: a test ran 50 times on the same commit and failed 5, a 10 percent flake rate. It goes into quarantine with an owner and a deadline. A retry that passes is recorded as a flake, not quietly counted as a pass.
+
+Words to know:
+- Flaky test: a test with random pass or fail on unchanged code.
+- Flake rate: how often it flips.
+- Retry: re-running a failed test.
+- Quarantine: moving a flaky test aside while it is fixed.
+- Root cause: the real reason, like timing or shared data.
+- Owner: the person responsible for fixing it.
+
 ## What a flake costs
 
 A flaky test passes and fails on the same code. If each of 200 tests independently fails 0.5% of the time, the chance of a green run is `0.995^200`, about 37%. People start rerunning without looking, and then a true failure is ignored too.

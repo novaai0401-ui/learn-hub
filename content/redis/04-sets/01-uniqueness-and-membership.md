@@ -8,6 +8,24 @@ objectives:
   - Pick sets for dedup, tagging and membership problems
 ---
 
+## Explain it like I'm 10
+
+A set is a bag of unique items with no order. Adding the same thing twice does nothing. Checking "is this in the bag?" is instant.
+
+Think of a guest list at a party. Writing Ana's name twice does not invite her twice. The door person can quickly check, "Is Bo on the list?"
+
+Tiny example: SADD visitors Ana Bo Ana stores 2 names. SISMEMBER visitors Bo says 1 (yes). SCARD visitors says 2. SREM removes Bo. SPOP takes out a random name, like pulling a raffle ticket. SMOVE moves a name from "waiting" to "admitted" in one step.
+
+**Words to know**
+- **Set**: an unordered collection of unique strings.
+- **SADD / SREM**: add or remove members.
+- **SISMEMBER**: check whether one item is in the set.
+- **SCARD**: count the members.
+- **SMEMBERS**: list all members; can be slow on huge sets.
+- **SPOP / SRANDMEMBER**: remove a random member, or just peek at one.
+- **SMOVE**: move a member from one set to another atomically.
+- **Allow-list**: a set of things permitted, like approved user ids.
+
 ## Add, check, count
 
 A set holds unique strings. `SADD` ignores duplicates and returns how many were **actually added**.

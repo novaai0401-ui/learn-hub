@@ -7,6 +7,20 @@ objectives:
   - Decide when to move to pure Kanban
 ---
 
+## Explain it like I'm 10
+
+Scrum and Kanban can be combined. A Scrum team can use Kanban ideas, like a board with WIP limits and flow metrics, inside its Sprints. The Sprint rhythm stays, but work flows more smoothly.
+
+Think of a school term with weekly lessons (Scrum's rhythm), where you also follow a rule of only working on 2 homework tasks at once (Kanban's limit).
+
+Tiny example: the team finishes about 6 items a week and the Sprint is 2 weeks, so it forecasts about 12 items for the Sprint, using throughput instead of story points.
+
+Words to know:
+- **Kanban Guide for Scrum Teams**: an official guide on adding flow to Scrum.
+- **Throughput forecasting**: predicting from counts of finished items.
+- **Service level expectation**: how long most items should take, such as 85% within 5 days.
+- **Flow-based Sprint Planning**: planning using flow data.
+
 ## Combining
 
 The **Kanban Guide for Scrum Teams** by Scrum.org keeps Scrum intact and adds flow: WIP limits, explicit workflow, and four flow metrics used inside the events. Planning uses throughput to forecast. The Daily Scrum looks at age. The Retrospective tunes workflow. The Sprint stays. **Scrumban** generally means adopting Kanban's pull while keeping some Scrum cadence.

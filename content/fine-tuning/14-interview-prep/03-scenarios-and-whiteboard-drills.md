@@ -8,6 +8,22 @@ objectives:
   - Calculate training and inference memory quickly
 ---
 
+## Explain it like I'm 10
+
+This lesson practises real interview situations. You walk through design discussions like "should we fine-tune?", "our model got worse at everything else" and "make it refuse less but stay safe". Then you do LoRA maths and GPU memory sums on a whiteboard, with checked answers.
+
+Think of a driving test that is not just questions on paper: the examiner sits in the car and says "take the next left, now park". You must decide, explain why, and do it, step by step, out loud.
+
+Tiny example: "Should we fine-tune?" A good start is three questions: what fails today and how is it measured, is the failure missing knowledge or wrong behaviour, and what limits do we have on cost, speed and data? Memory drill: a 70 billion parameter model stored at about 4 bits (half a byte) each takes roughly 36 GB, before adapters and activations.
+
+Words to know:
+- **Scenario**: an open-ended problem you talk through like a design meeting.
+- **Requirements**: what the system must do, and under what limits.
+- **Baseline**: the simple version you compare against, such as prompting alone.
+- **Whiteboard drill**: working maths by hand, step by step.
+- **Eval plan**: how you will measure whether the change worked.
+- **De-risk**: reduce the chance of a bad launch, for example with canaries and rollbacks.
+
 ## Scenario 1: "Should we fine-tune?"
 
 > A fintech support team uses a large hosted model with a 3,500-token system prompt to classify incoming messages into

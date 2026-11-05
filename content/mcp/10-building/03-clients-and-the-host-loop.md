@@ -8,6 +8,21 @@ objectives:
   - Use the official Python SDK Client
 ---
 
+## Explain it like I'm 10
+
+The host app runs a repeating loop to let the AI use tools. It finds the tools, shows them to the model, lets the model pick one, runs it through MCP, hands back the result, and repeats until the model gives a final answer or a step limit is hit.
+
+Think of a cooking robot following a recipe with a helper. The robot looks at what tools are in the kitchen, decides "I need the mixer," the helper fetches and runs it, tells the robot "done, batter ready," and the robot decides the next step. A rule says "no more than 10 steps," so it cannot loop forever.
+
+Tiny example: Mia asks "What is 2 plus 3, then doubled?" Step 1: the model calls add(2, 3) and gets 5. Step 2: it calls multiply(5, 2) and gets 10. Step 3: it answers "10." If a tool fails, the error is fed back so the model can try again.
+
+Words to know:
+- **Host loop (agent loop)**: the repeated cycle of model call, tool call, result.
+- **Discovery**: listing tools from every connected server.
+- **Tool conversion**: turning MCP tool definitions into the model API's format.
+- **Step limit**: a maximum number of loop rounds.
+- **Tool result**: the output fed back to the model after a call.
+
 ## The loop every host runs
 
 1. Connect one client per configured server (initialize or discover).

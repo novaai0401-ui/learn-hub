@@ -8,6 +8,22 @@ objectives:
   - Spot when a list is the wrong structure (uniqueness, random access, ranking)
 ---
 
+## Explain it like I'm 10
+
+Often you only want the most recent few things, like the last 5 notifications. You add new items to the front and trim the list so it never grows past a size.
+
+Think of a small noticeboard that fits five notes. Each time a new note goes up at the top, the oldest at the bottom is taken down.
+
+Tiny example: LPUSH feed "liked photo" then LTRIM feed 0 4 keeps only the newest 5. After 7 events, the list still holds 5. LREM feed 0 "spam" removes every "spam" entry. A list can hold "Ana" twice, so if you need no repeats, a set is the better tool.
+
+**Words to know**
+- **Capped list**: a list kept at a maximum length.
+- **LTRIM**: keep only items between two positions, deleting the rest.
+- **Activity feed**: a list of recent events for a user.
+- **LREM**: remove items equal to a value; the count says how many and from which end.
+- **Set**: a collection with no duplicates and no order.
+- **Index**: a position in the list, starting from 0; -1 means the last item.
+
 ## LPUSH + LTRIM: the "last 5 events" idiom
 
 Unbounded lists are memory leaks. The canonical fix is to push, then immediately trim to the window

@@ -8,6 +8,25 @@ objectives:
   - Describe what Tekton Chains signs and how provenance is verified
 ---
 
+## Explain it like I'm 10
+
+Tekton Triggers start pipelines automatically when events like Git pushes arrive. Tekton Chains watches finished runs and signs a record of what was built and how, which helps prove your software supply chain is trustworthy.
+
+Triggers: like a school doorbell system. The listener hears the bell, a guard checks the visitor is genuine (interceptor), someone reads the visitor's details (binding), and a form is filled to start the right activity (template).
+
+Chains: like a notary who watches you bake a cake and then stamps a certificate saying "baked at 10:00 from these ingredients by this kitchen".
+
+Tiny example: GitHub sends a push event. The GitHub interceptor checks the signature; a CEL interceptor keeps only pushes to main. The binding extracts the commit id, and the template creates a PipelineRun. When it finishes, Chains signs the image and stores provenance next to it.
+
+Words to know:
+- **EventListener**: receives incoming events.
+- **Interceptor**: validates or filters events (GitHub, CEL and others).
+- **TriggerBinding**: pulls values out of the event.
+- **TriggerTemplate**: creates resources using those values.
+- **Tekton Chains**: signs TaskRun results and images.
+- **Provenance**: a record of how an artifact was built.
+- **SLSA**: a framework of levels for supply-chain security.
+
 ## Tekton Triggers
 
 ```text

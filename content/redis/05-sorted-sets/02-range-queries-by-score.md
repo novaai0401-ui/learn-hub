@@ -8,6 +8,23 @@ objectives:
   - Count members in a range with ZCOUNT without transferring them
 ---
 
+## Explain it like I'm 10
+
+Besides "top 10", a sorted set can answer "who scored between 50 and 80?". That makes it a quick way to look things up by a number, like price or age.
+
+Think of a shelf of jars sorted by height. You can say "give me every jar between 10 cm and 20 cm", or "everything taller than 30 cm", without measuring every jar again.
+
+Tiny example: prices pen 2, cup 5, lamp 30, desk 120. ZRANGEBYSCORE prices 3 50 gives cup and lamp. Using "(5" means "more than 5, not equal", so only lamp. +inf means "no upper limit". ZCOUNT prices 0 10 gives 2. LIMIT 0 1 returns just the first match, for paging.
+
+**Words to know**
+- **Range query**: finding items between two values.
+- **ZRANGEBYSCORE / ZRANGE BYSCORE**: list members whose score is in a range.
+- **Exclusive bound**: written with "(", excludes the edge value.
+- **-inf / +inf**: no lower or upper limit.
+- **LIMIT offset count**: skip some results and return a set number, for pagination.
+- **ZCOUNT**: count members in a score range.
+- **Secondary index**: an extra lookup structure to find records by something other than their key.
+
 ## By score, not by rank
 
 `ZRANGEBYSCORE key min max [WITHSCORES] [LIMIT offset count]` — or the modern

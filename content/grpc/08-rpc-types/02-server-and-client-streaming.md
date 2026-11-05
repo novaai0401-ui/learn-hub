@@ -8,6 +8,24 @@ objectives:
   - Know the streaming APIs in grpcio, grpc-go, grpc-java and grpc-js
 ---
 
+## Explain it like I'm 10
+
+gRPC can stream. In server streaming, the client sends one request and gets many replies over time. In client streaming, the client sends many messages and gets one reply at the end.
+
+Think of a radio request show. Server streaming: you phone in once ("play songs by Queen") and they play song after song. Client streaming: you post lots of postcards one by one, and at the end the host reads out a total: "you sent 12 postcards".
+
+Tiny example: rpc ListOrders(ListRequest) returns (stream Order); lets the server send orders one at a time as it finds them. rpc Upload(stream Chunk) returns (UploadResult); lets the client send a big file in 64 KB chunks and get back "received 10 MB".
+
+In Python, a server stream is often a generator that yields each reply.
+
+Words to know:
+- **Server streaming**: one request, many responses.
+- **Client streaming**: many requests, one response.
+- **stream keyword**: marks a streaming side in the .proto file.
+- **Generator**: a function that yields values one at a time.
+- **Request iterator**: the object a server reads incoming stream messages from.
+- **Chunked upload**: sending a large file in pieces.
+
 ## Server streaming: one request, many responses
 
 ```protobuf

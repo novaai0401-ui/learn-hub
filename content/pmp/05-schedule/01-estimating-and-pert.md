@@ -8,6 +8,22 @@ objectives:
   - Compute PERT mean, standard deviation and a path confidence range
 ---
 
+## Explain it like I'm 10
+
+Scheduling turns work packages into activities with order and durations. Dependencies show which activities must wait for others. PERT is a way to estimate time using three guesses: best case, most likely and worst case.
+
+Think of making breakfast. You must boil the water before making tea, but you can toast bread at the same time. For time: "best 3 minutes, usually 5, worst 13".
+
+Tiny example: PERT expected time is best plus 4 times most likely plus worst, all divided by 6. So 3 plus 20 plus 13 is 36, divided by 6 is 6 minutes.
+
+Words to know:
+- **Activity**: a piece of work with a duration.
+- **Dependency**: a link saying one activity must wait for another.
+- **Finish-to-start**: the next activity starts after the first finishes; the most common type.
+- **Mandatory versus discretionary**: required by nature versus chosen by preference.
+- **PERT**: a three-point estimate weighted toward the most likely.
+- **Standard deviation**: how spread out the estimate is, worst minus best divided by 6.
+
 ## From work package to schedule
 
 A WBS names deliverables. The schedule needs **activities**: the actions that produce those deliverables. Decompose, sequence, estimate, then calculate. The **schedule management plan** says how; the **schedule baseline** is the approved version you measure against.

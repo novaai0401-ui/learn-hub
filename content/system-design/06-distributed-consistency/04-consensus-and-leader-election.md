@@ -8,6 +8,24 @@ objectives:
   - Use fencing tokens and leases to make leader election safe for external resources
 ---
 
+## Explain it like I'm 10
+
+Consensus is how a group of machines agrees on one answer, like "who is the leader" or "what is the next entry in the log", even when some machines crash or messages are slow. Raft is a popular, easy-to-follow recipe for it.
+
+Think of a class choosing a team captain. Everyone waits a random little while; if they have not heard from a captain, they stand up, say "vote for me in round 5", and vote for themselves. Each kid votes once per round. Whoever gets more than half becomes captain and keeps saying "I'm still here" so nobody starts a new vote. A captain from an older round must sit down if they hear about a newer round.
+
+Tiny example: 5 nodes need 3 votes to win. If the leader has stored entry 7 on itself and 2 others, that is 3 of 5, so entry 7 is committed.
+
+Words to know:
+- **Consensus**: machines agreeing on one value despite failures.
+- **Leader election**: choosing which node is in charge.
+- **Term**: a numbered round of leadership that only goes up.
+- **Majority (quorum)**: more than half of the nodes.
+- **Heartbeat**: a regular "I'm alive" message from the leader.
+- **Log replication**: the leader copying its list of commands to followers.
+- **Commit**: an entry is safe once a majority has stored it.
+- **Fencing token**: a number that grows with each new lock holder, so storage rejects an old, paused leader.
+
 ## Why consensus
 
 Leader election, configuration, locks and replicated logs all need nodes to **agree on one value despite failures**. FLP (1985) shows deterministic consensus is impossible in a fully asynchronous system with even one crash, so practical protocols (Paxos, Raft, Zab) are always **safe** and are **live** when timing is reasonable (partial synchrony).

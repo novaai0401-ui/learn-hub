@@ -8,6 +8,23 @@ objectives:
   - Recognise the prototype-injected-into-singleton problem and its fixes
 ---
 
+## Explain it like I'm 10
+
+A bean's scope says how many copies Spring makes and how long they live. Its lifecycle is the exact order of steps from being built to being thrown away, with hooks where your code can run.
+
+Think of school equipment. The single school piano is shared by everyone all year (singleton). Pencils are handed out new each time someone asks (prototype). A class register is made fresh for each lesson (request scope). Before the piano is used, it gets tuned (an init hook), and before it is sold, it gets cleaned (a destroy hook).
+
+Tiny example: a singleton holds a prototype. You expect a new pencil each time, but the piano grabbed one pencil when it was built and keeps reusing it. That is the prototype-in-singleton trap.
+
+**Words to know**
+- **Scope**: the rule for how many instances exist and for how long.
+- **Singleton**: one shared instance per container, the default.
+- **Prototype**: a new instance every time one is requested.
+- **Request / session scope**: one instance per web request, or per user session.
+- **Lifecycle**: the ordered steps of creating, initialising and destroying a bean.
+- **@PostConstruct / @PreDestroy**: methods run right after setup, and just before shutdown.
+- **InitializingBean / init-method**: other ways to run setup code.
+
 ## Scopes
 
 | Scope | Instances | Notes |

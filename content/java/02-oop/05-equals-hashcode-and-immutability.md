@@ -8,6 +8,22 @@ objectives:
   - Build an immutable class with defensive copies
 ---
 
+## Explain it like I'm 10
+
+By default Java says two objects are equal only if they are literally the same object. For things like points or money we want "equal if the values match". To do that you must teach Java two things together: how to compare (equals) and how to compute a shelf number (hashCode).
+
+Picture a library with numbered shelves. To find a book fast, the librarian works out a shelf number from the book, goes to that shelf, and then compares the books there one by one. If two copies of the same book get different shelf numbers, the librarian looks on the wrong shelf and says "not here", even though it is. So equal things must always get the same shelf number. Different books may share a shelf; that is fine.
+
+Example: Point(1, 2) and another Point(1, 2) should count as one item in a set. If only equals is taught, the set wrongly holds two.
+
+An immutable object never changes after it is made. If a book's shelf number could change while it sits on the shelf, nobody could find it again.
+Words to know:
+- **equals**: the rule for "do these two mean the same thing?"
+- **hashCode**: a number used to pick a bucket in a hash set or map.
+- **Contract**: rules both methods must follow together.
+- **Immutable**: cannot be changed after creation.
+- **Defensive copy**: making your own copy of a list so outsiders cannot change your data.
+
 ## Default `equals` is identity
 
 `Object.equals` returns `this == other` and `Object.hashCode` is an identity hash. For value

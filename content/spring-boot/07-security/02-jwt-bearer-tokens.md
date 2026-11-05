@@ -8,6 +8,24 @@ objectives:
   - Configure oauth2ResourceServer().jwt() and map scopes to authorities
 ---
 
+## Explain it like I'm 10
+
+A JWT is a small signed pass that proves who you are. The server checks the signature and the details on the pass, like expiry, instead of looking you up every time.
+
+Think of a theme park wristband. It is printed with your name, your ticket type and today's date, plus a special stamp only the park can make. Staff check the stamp is real and the date is today. They do not phone the ticket office each time.
+
+Tiny example: the token has three parts separated by dots: header, payload {"sub":"ana","exp":...} and signature. The server recomputes the signature with its secret key. If someone changes "ana" to "admin", the signature no longer matches and the token is rejected. A token past its exp time is rejected too.
+
+**Words to know**
+- **JWT (JSON Web Token)**: a compact, signed token holding claims.
+- **Bearer token**: whoever holds the token can use it, sent in the Authorization header.
+- **Claim**: a fact inside the token, like sub (subject) or exp (expiry).
+- **Signature**: a code proving the token was not changed.
+- **HS256**: signing with a shared secret using HMAC-SHA256.
+- **iss / aud**: who issued the token, and who it is meant for.
+- **Resource server**: an API that accepts and checks tokens.
+- Where the picture stops working: the payload is only encoded, not secret; anyone can read it.
+
 ## Anatomy
 
 ```

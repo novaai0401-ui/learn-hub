@@ -8,6 +8,22 @@ objectives:
   - Explain static membership and the KIP-848 consumer group protocol
 ---
 
+## Explain it like I'm 10
+
+A rebalance is when a consumer group reshuffles who reads which partition, because someone joined, left or seemed to have died. Older protocols made everyone stop during the shuffle; newer ones move only what is needed.
+
+Think of a relay team handing out lanes. The old way: whenever anyone joins, everybody stops running, hands back their lane, and waits for new lanes. The cooperative way: only the runners whose lanes are changing stop; the rest keep running. Static membership is like having a name tag so a runner who steps out briefly to tie a shoe keeps their lane.
+
+Tiny example: 3 consumers, 6 partitions. Consumer C restarts. With static membership and a 60-second session timeout, it rejoins with the same id within 20 seconds, and no rebalance happens.
+
+Words to know:
+- **Rebalance**: redistributing partitions among group members.
+- **Eager protocol**: everyone gives up all partitions, then gets new ones.
+- **Incremental cooperative**: only moved partitions are paused.
+- **Static membership**: a fixed member id that survives restarts.
+- **Session timeout / max.poll.interval.ms**: how long before a silent or slow member is removed.
+- **KIP-848**: the newer consumer protocol where the broker computes assignments.
+
 ## Triggers
 
 * A member joins or leaves (`close()`), or the subscription changes.

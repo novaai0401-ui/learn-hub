@@ -8,6 +8,24 @@ objectives:
   - Instrument with OpenTelemetry and expose meaningful health checks
 ---
 
+## Explain it like I'm 10
+
+Observability means being able to tell what your running API is doing. Logs tell stories, metrics give numbers, and traces follow one request across services. Health endpoints let the platform check on you.
+
+Think of a delivery company. The driver's diary is the logs. The dashboard of deliveries per hour and late deliveries is the metrics. A tracking number that shows every stop a parcel made is a trace.
+
+Tiny example: every log line is JSON with request_id=abc, so you can find all lines for one request. Metrics count requests per route template, like /orders/{oid}, not /orders/7, /orders/8, which would create thousands of series. A trace follows one request from the browser through the orders service to the inventory service. /livez says "process alive"; /readyz says "database reachable and not shutting down".
+
+**Words to know**
+- **Structured logs**: logs as key-value data, like JSON.
+- **Correlation id / request id**: one id linking all logs for a request.
+- **RED metrics**: rate, errors and duration.
+- **Prometheus**: a common metrics system.
+- **Route template**: the path pattern, not the filled-in path.
+- **OpenTelemetry**: a standard for traces, metrics and logs.
+- **Propagation**: passing trace ids between services in headers.
+- **Health / readiness endpoint**: checks for "alive" and "ready for traffic".
+
 ## Structured logs with correlation
 
 ```python run

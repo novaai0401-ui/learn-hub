@@ -8,6 +8,27 @@ objectives:
   - Debug training instabilities and inference latency systematically
 ---
 
+## Explain it like I'm 10
+
+Senior interviews often give an open problem instead of a fact question: "Design a service that runs a big chat model for lots of users" or "Plan a training run with this many chips" or "Training suddenly broke, what do you do?" This lesson walks through four, with the maths behind each answer.
+
+It is like planning a school trip. Start from what is needed (how many students, how far), work out how many buses, then plan for problems like a breakdown. A good answer is organised, uses numbers, and explains choices.
+
+The four scenarios:
+- **Serving a big model**: work out how many tokens per second are needed, how much memory the weights and caches take, and how many machines that means.
+- **Planning a training run**: turn chips and days into a compute budget, then pick model size and data amount.
+- **Loss spikes**: check the logs, roll back, find the cause, prevent it next time.
+- **Slow inference**: compare the speed you get with the speed memory allows, then find the missing trick, such as no KV cache.
+
+Tiny example: 200 requests per second, each producing 300 tokens, means 60,000 output tokens per second to serve.
+
+Words to know:
+- **System design**: planning how parts of a large service fit together.
+- **Throughput**: how much work is done per second.
+- **MFU**: the fraction of a chip's top speed that training actually uses.
+- **Loss spike**: a sudden jump in training error.
+- **Capacity planning**: working out how many machines are needed.
+
 ## Scenario 1: serve a 70B chat model
 
 > "Design inference for a 70B model: 200 requests per second peak, 1,500 input and 300 output tokens on average,

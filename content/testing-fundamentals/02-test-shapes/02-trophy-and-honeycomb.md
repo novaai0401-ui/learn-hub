@@ -8,6 +8,23 @@ objectives:
   - Choose a shape by where bugs live
 ---
 
+## Explain it like I'm 10
+
+The pyramid is not the only shape. The testing trophy, common for front ends, puts most weight on tests that check several parts together. The honeycomb, used for microservices, puts most weight on testing each service on its own at its edges, with its own real database, and keeps tests that need other teams' services rare. The right shape depends on how your system is built.
+
+It is like choosing shoes. Running shoes, hiking boots and slippers are all shoes, but the best one depends on where you are walking.
+
+Tiny example: a web page is mostly buttons and forms joined together, so testing a whole form with a pretend server catches more bugs than testing each tiny function. For a system of 20 small services, you start one service with a real database, call its API, and check the answers. Agreement between services is checked with contract tests instead of running them all together.
+
+Words to know:
+- Testing trophy: a shape that favours integration tests, with static checks at the base.
+- Honeycomb: a shape for microservices that favours integration tests of each service at its edges.
+- Integrated test: a test that passes or fails depending on another system, kept rare in the honeycomb.
+- Microservice: a small, separate service that does one job.
+- Static analysis: checks that read code without running it, like type checking.
+- Architecture: how a system's parts are arranged.
+- Integration test: a test of several parts working together.
+
 ## The testing trophy
 
 Kent C. Dodds proposed the trophy for front-end work, with four layers: **static** at the base (TypeScript, ESLint), then **unit**, a big **integration** band, and a small **end-to-end** cap. His guiding idea: the more your tests resemble the way your software is used, the more confidence they give. In a component app, rendering a form and clicking through it (React Testing Library plus a fake network with MSW) catches what isolated hook tests miss.

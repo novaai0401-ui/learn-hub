@@ -8,6 +8,23 @@ objectives:
   - Size pools with Little's law and fail fast instead of queueing for 30 seconds
 ---
 
+## Explain it like I'm 10
+
+A database session only borrows a real connection when it actually runs a query, and keeps it until the transaction ends. If requests hold connections while waiting on something slow, the pool runs out and every request waits.
+
+Think of 5 library desks. Students borrow a desk to read. If a student sits at a desk and then waits 10 minutes for a friend to phone back, the desk is wasted. Soon all 5 desks are taken by people waiting, and new students give up after the waiting limit.
+
+Tiny example: the default pool is size 5, overflow 10, timeout 30 seconds, so 15 connections at most. Each request opens a transaction, then calls a slow service taking 3 seconds. At 10 requests a second, demand is about 30 connections, so requests wait 30 seconds and then fail with "QueuePool limit reached". The fix is to call the slow service before starting the transaction. Little's law: connections needed = requests per second times seconds each holds one.
+
+**Words to know**
+- **Connection checkout**: borrowing a connection from the pool.
+- **QueuePool**: SQLAlchemy's default pool type.
+- **pool_size / max_overflow**: normal number of connections, and extra allowed.
+- **pool_timeout**: how long to wait for a free connection.
+- **Pool exhaustion**: all connections in use.
+- **Little's law**: items in a system = arrival rate times time spent.
+- **Fail fast**: give up quickly instead of waiting long.
+
 ## When does a session hold a connection?
 
 An `AsyncSession` does **not** own a connection for its whole life. With SQLAlchemy 2.0's default

@@ -8,6 +8,22 @@ objectives:
   - Build a module graph from an entry, order it, wrap modules and emit a runnable bundle
 ---
 
+## Explain it like I'm 10
+
+Webpack is a bundler: it starts at one file, follows every import to find all the files the app needs, and packs them into a few files the browser can load.
+
+**Picture it:** packing for a trip from a single list that says "see also the beach list" and "see also the medicine list". You follow every "see also" until you have everything, then pack it into a few suitcases. Some items need preparing first, like folding clothes (loaders). Others are jobs on the whole packing, like weighing every suitcase (plugins).
+
+**Tiny example:** `index.js` imports `app.js`, which imports `button.js` and `styles.css`. Webpack builds a map of these four, uses a CSS loader to turn the stylesheet into something JavaScript can import, and writes `main.js`.
+
+**Words to know:**
+- **Entry**: the starting file.
+- **Output**: where bundles are written and how they are named.
+- **Module graph**: the map of files and their imports.
+- **Loader**: transforms one file type, such as TypeScript or CSS, before it joins the graph.
+- **Plugin**: hooks into the whole build to do wider jobs, such as writing HTML or minifying.
+- **Mode**: development or production settings.
+
 ## The five core concepts
 
 ```js

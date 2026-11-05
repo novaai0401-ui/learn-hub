@@ -8,6 +8,24 @@ objectives:
   - Compare shadow responses and explain the risks
 ---
 
+## Explain it like I'm 10
+
+An A/B test shows two versions of something to different users to learn which works better for the business. Shadow traffic copies real requests to a new version in secret, without users ever seeing its answers, to test it safely.
+
+A/B test: two lemonade stands with different signs; you count which sells more. Each customer must always see the same sign, or the results get muddled.
+
+Shadow: a trainee chef cooks every order alongside the real chef, but only the real chef's dish is served. You compare the two dishes to see if the trainee is ready.
+
+Tiny example: users are split by hashing their id: user 17 always lands in group B. You need, say, 8,000 users per group to spot a 2 percent difference. Separately, a new search service receives shadow copies of every query; its answers are compared to the old ones, and it must not send emails or charge cards, because those side effects would really happen.
+
+Words to know:
+- **A/B test**: an experiment comparing versions on a business metric.
+- **Sticky assignment**: a user always gets the same variant.
+- **Sample size**: how many users are needed for a trustworthy result.
+- **Shadow / mirror traffic**: copied requests whose responses are thrown away.
+- **Side effect**: something a request changes outside itself, like a payment.
+- **Response diffing**: comparing old and new answers.
+
 ## A/B test
 
 A **canary** asks "is it safe?" and lasts minutes. An **A/B test** asks "is it better?" and lasts days. Users must be stably assigned, so hash a user id with an experiment salt.

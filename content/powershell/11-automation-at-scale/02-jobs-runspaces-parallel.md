@@ -8,6 +8,24 @@ objectives:
   - Avoid shared-state bugs and over-parallelising
 ---
 
+## Explain it like I'm 10
+
+When work is slow, like checking 100 servers, doing several pieces at once can save time. PowerShell offers background jobs in separate processes, lighter thread jobs, runspaces, and ForEach-Object -Parallel in PowerShell 7.
+
+Think of washing up after a party. One person washing every plate takes ages. You can hire helpers from another house (process jobs, slow to arrive), or ask people already in the kitchen (threads, quick to start). Too many helpers fight over one sink, so you limit how many work at once.
+
+Tiny example: 1..10 | ForEach-Object -Parallel { Start-Sleep 1; $_ } -ThrottleLimit 5 takes about 2 seconds instead of 10. Inside the block you must use $using:name to read an outside variable.
+
+Threads sharing one list can corrupt it, so shared data needs thread-safe collections.
+
+Words to know:
+- **Start-Job**: runs work in a separate background process.
+- **Start-ThreadJob**: runs work on a thread in the same process.
+- **Runspace / RunspacePool**: PowerShell's engine instance, and a pool of them.
+- **ForEach-Object -Parallel**: runs a block for many items at once.
+- **Throttle limit**: the maximum number of tasks at the same time.
+- **Thread safety**: code that works correctly when used by many threads.
+
 ## Options
 
 | Mechanism | Isolation | Startup cost | Availability |

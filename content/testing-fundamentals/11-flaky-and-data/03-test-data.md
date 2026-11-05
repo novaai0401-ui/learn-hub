@@ -8,6 +8,23 @@ objectives:
   - Handle production data safely
 ---
 
+## Explain it like I'm 10
+
+Tests need data, like users and orders. Good test data is easy to create, clear about what matters, separate between tests, and never contains real private customer details. Patterns like builders, factories and Object Mother help.
+
+It is like setting up a play. You need props for each scene. A prop box with ready-made sets saves time. Each scene gets its own props so nothing goes missing. And you never use someone's real diary as a prop.
+
+Tiny example: a builder starts with a normal user and lets you change one thing: "a user, but aged 15". A test runs inside a database transaction that is rolled back, so the next test starts clean. Real emails are masked into made-up ones before use.
+
+Words to know:
+- Test data: the inputs and records tests use.
+- Builder: code that makes objects with sensible defaults you can change.
+- Object Mother: a helper with named ready-made objects.
+- Fixture: prepared data or setup for tests.
+- Factory: a function that creates test objects.
+- Isolation: each test having its own data.
+- Masking: replacing private details with fake ones.
+
 ## Patterns
 
 | Pattern | Use | Danger |

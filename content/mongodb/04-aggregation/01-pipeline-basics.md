@@ -8,6 +8,24 @@ objectives:
   - Map GROUP BY / HAVING / ORDER BY onto stages
 ---
 
+## Explain it like I'm 10
+
+Sometimes you need answers, not just documents: totals, averages, counts per group. The aggregation pipeline is a line of steps; documents flow in, each step changes them, and results come out.
+
+**Picture it:** a factory belt with stations. Station one keeps only red apples. Station two puts them into crates by farm and counts each crate. Station three lines the crates up biggest first. Station four labels each crate with just farm name and count.
+
+**Tiny example:** orders: Pune 10, Pune 20, Delhi 30, all paid. Group by city and average: Pune 15, Delhi 30. To keep only cities averaging over 20, add another filter step after grouping, which is how SQL's HAVING is done here.
+
+**Words to know:**
+- **Pipeline**: an ordered list of stages.
+- **Stage**: one step, like a station on the belt.
+- **$match**: filter documents.
+- **$group**: combine documents that share a key and compute values per group.
+- **$sort**: order documents.
+- **$project**: reshape, keep, rename or compute fields.
+- **Field path**: `"$price"` meaning "the value of the price field".
+- **_id: null**: group everything into one single group.
+
 ```mongo setup
 db.orders.insertMany([
   { _id: 1, customer: "ann", status: "paid",     total: 120, items: 3, city: "Pune" },

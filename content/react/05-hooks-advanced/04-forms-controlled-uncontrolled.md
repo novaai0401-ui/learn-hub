@@ -8,6 +8,22 @@ objectives:
   - Validate forms with a pure function and know when to reach for a library
 ---
 
+## Explain it like I'm 10
+
+There are two ways to handle form inputs in React. Controlled: React state holds the value, and every keystroke updates it. Uncontrolled: the input keeps its own value, and you read it when needed, for example when the form is submitted. The lesson covers when to use each, validation, and newer form features.
+
+Think of a puppet versus a toy with batteries. A controlled input is a puppet: it only moves when you move it. An uncontrolled input runs on its own, and you check what it is doing when you want.
+
+Example: a controlled name field has value={name} and onChange that calls setName. An uncontrolled one has defaultValue="Ana", and on submit you read new FormData(form).get("name").
+
+**Words to know**
+- **Controlled input**: value comes from React state.
+- **Uncontrolled input**: the DOM keeps the value; React reads it via refs or FormData.
+- **defaultValue**: the starting value for an uncontrolled input.
+- **FormData**: a browser object holding a form's field values.
+- **Validation**: checking input is acceptable.
+- **Form action**: React 19's way to pass a function to a form's action.
+
 ## Controlled
 
 React state is the source of truth; the input displays `value` and reports changes.

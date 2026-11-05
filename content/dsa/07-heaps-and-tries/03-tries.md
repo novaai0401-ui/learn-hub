@@ -8,6 +8,24 @@ objectives:
   - Support wildcard search with DFS over children
 ---
 
+## Explain it like I'm 10
+
+A trie, or prefix tree, stores words letter by letter in a tree, so words that start the same share a path. It is perfect for autocomplete and "does any word start with this?".
+
+**Picture it:** a tree of road signs. From the start, a sign for "c" leads to a junction with signs "a" and "o". Following c, a, t reaches a flag saying "a word ends here: cat". Following c, a, r reaches "car". The shared "ca" road is built only once.
+
+**Tiny example:** insert "car", "cat", "dog". Searching "ca" as a prefix: yes, two words below it. Searching "ca" as a whole word: no, there is no end flag after "a". A wildcard search for "c.t" tries every letter at the dot.
+
+For autocomplete, each node can keep its top 3 most popular words.
+
+**Words to know:**
+- **Trie**: a tree keyed by characters.
+- **Prefix**: the start of a word.
+- **End-of-word marker**: a flag saying a full word ends at this node.
+- **startsWith**: checking if any stored word has a prefix.
+- **Autocomplete**: suggesting completions for what has been typed.
+- **Wildcard**: a symbol, like a dot, that matches any letter.
+
 ## Structure
 
 Each node has a map of children (character to node) and an `end` flag. A word of length L takes O(L) to insert or search, **independent of how many words are stored**. Shared prefixes are stored once.

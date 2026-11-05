@@ -8,6 +8,27 @@ objectives:
   - Evaluate embeddings with cosine similarity
 ---
 
+## Explain it like I'm 10
+
+An **embedding** turns a word (or any item) into a short list of numbers, chosen so similar things get similar lists. Then a computer can see "cat" is closer to "dog" than to "carburettor". Every chatbot starts this way.
+
+The old way, **one-hot**, gives each word its own switch on a panel of 50,000 switches, so every word is equally different from every other.
+
+Story: you learn about a new classmate from who they hang out with; two children who always sit with the same friends are probably alike. **word2vec** learns the same way: words that keep appearing near the same neighbours get similar numbers.
+
+Training is a guessing game. Shown "king" and a real neighbour "rules", the computer should say "together". Shown "king" and a random word like "meows", it should say "not together". Those random pairs are **negative samples**, sparing it from scoring all 50,000 words each time.
+
+Tiny example: looking up word number 2 in a 4-row table just reads row 2, the same as multiplying a one-hot switch panel by the table.
+
+Where the picture stops working: word2vec gives one fixed list per word, so river "bank" and money "bank" are mixed. Transformers make lists that change with context.
+
+Words to know:
+
+- **Embedding layer**: the lookup table of learned vectors.
+- **Skip-gram**: predicting neighbours from the centre word.
+- **Cosine similarity**: comparing embeddings by direction.
+- **Static / contextual embeddings**: one vector per word, or one depending on the sentence.
+
 ## From one-hot to dense vectors
 
 One-hot vectors for a 50,000-word vocabulary are 50,000-dimensional, sparse, and every pair of words is

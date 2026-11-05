@@ -8,6 +8,26 @@ objectives:
   - Tune learning rate, number of trees and depth with early stopping
 ---
 
+## Explain it like I'm 10
+
+Gradient boosting builds a strong model from many weak ones, added one at a time, each fixing the mistakes the earlier ones left. It is the usual winner on spreadsheet-style data.
+
+Story: a team paints a wall to match a picture. The first painter covers it in one average colour. The second looks only at where it still differs and paints a light correction; the third corrects what is still wrong, and so on. Each is unskilled, but together they get very close. Painting each correction lightly (the **learning rate**) stops anyone overdoing it.
+
+Where the picture stops working: add painters forever and they start copying smudges and dust in the picture, which is overfitting. So you watch a separate check picture and stop when it stops improving.
+
+Tiny example: true values 1, 2, 5, 8. Start at the average, 4. Leftover errors are -3, -2, 1, 4. A one-question tree says "left about -2.5, right about +2.5". Adding half of that gives 2.75, 2.75, 5.25, 5.25: closer.
+
+Words to know:
+
+- **Weak learner / stump**: a very simple model, like a one-split tree.
+- **Residual**: truth minus current prediction.
+- **Negative gradient**: the residual's general form for any loss.
+- **Shrinkage**: how much of each new tree to add.
+- **Early stopping**: stop when validation loss stops improving.
+- **Histogram binning**: bucketing values to search splits fast.
+- **Hessian**: the loss's curvature, which XGBoost also uses.
+
 ## The idea
 
 Build an additive model `F(x) = F₀ + η h₁(x) + η h₂(x) + ...` one weak learner at a time. Each new tree

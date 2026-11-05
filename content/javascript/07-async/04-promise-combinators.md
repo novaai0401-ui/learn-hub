@@ -8,6 +8,21 @@ objectives:
   - Cancel async work with AbortController and AbortSignal.timeout
 ---
 
+## Explain it like I'm 10
+
+When you have several promises at once, combinators decide how to wait for them as a group. Wait for all and fail if any fail; wait for all and report each result; take whichever finishes first; or take the first one that succeeds. There is also a standard way to say "stop, I no longer need this".
+
+Think of four ways to run a relay with friends. "All": everyone must finish or the team loses. "All settled": you write down how each friend did. "Race": first across the line, win or trip. "Any": the first to finish successfully wins.
+
+Example: three weather servers. Promise.any gives you the first good answer even if one server is down. AbortController lets you cancel the slow ones once you have it.
+
+**Words to know**
+- **Promise.all**: fulfils with every result, or rejects as soon as one fails.
+- **Promise.allSettled**: waits for all and reports each as fulfilled or rejected.
+- **Promise.race**: settles like the first promise to settle.
+- **Promise.any**: fulfils with the first success; rejects only if all fail.
+- **AbortController / AbortSignal**: an object for sending a cancel signal to async work.
+
 ## The four combinators
 
 | Combinator | Fulfills when | Rejects when | Typical use |

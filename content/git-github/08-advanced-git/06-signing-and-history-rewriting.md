@@ -8,6 +8,23 @@ objectives:
   - Plan a safe history rewrite with filter-repo
 ---
 
+## Explain it like I'm 10
+
+Git's author name is just text anyone can type, so someone could make a commit that claims to be from you. Signing a commit adds a cryptographic signature that proves it came from a key you own. This lesson also covers cleaning secrets out of old history.
+
+Think of a letter signed with a pen versus sealed with a unique wax seal only you own. Anyone can write your name; only you can make your seal. And if you accidentally mailed your house key inside a letter, you must ask everyone to replace their copies and also change the lock.
+
+Tiny example: you set Git to sign with your SSH key; GitHub shows a green "Verified" badge on your commits. You discover a password in an old commit: "git filter-repo" rewrites history without it, and you also rotate the password, because copies may already exist.
+
+Words to know:
+- **Signing**: attaching a cryptographic proof to a commit or tag.
+- **GPG / SSH signing**: two kinds of keys used to sign.
+- **allowed_signers**: a file mapping people to trusted SSH keys for verification.
+- **Verified badge**: GitHub's mark that a signature checks out.
+- **Vigilant mode**: GitHub marking unsigned commits as unverified.
+- **filter-repo**: a tool to rewrite history, for example removing a file everywhere.
+- **Rotate**: replace a leaked secret with a new one.
+
 ## Authorship is just text
 
 `user.name` and `user.email` are whatever the committer typed. Anyone can create a commit "by" your email. Signing

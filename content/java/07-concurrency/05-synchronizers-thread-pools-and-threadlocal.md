@@ -9,6 +9,28 @@ objectives:
   - Explain why ThreadLocal leaks or bleeds data in thread pools
 ---
 
+## Explain it like I'm 10
+
+Synchronizers help threads wait for each other in organised ways. This lesson also builds a tiny thread pool by hand, and warns about ThreadLocal, a per-thread storage box that can leak in pools.
+
+The tools, as playground rules:
+- A semaphore is a bouncy castle with 2 wristbands: take one to go in, hand it back when you leave.
+- A countdown latch is a race start: "go when all 3 helpers say ready". It works once only.
+- A cyclic barrier is a group walk: everyone waits at each corner until the whole group arrives, again and again.
+
+A home-made thread pool is just a few workers taking jobs from a queue, plus one "STOP" job each at home time.
+
+ThreadLocal is a personal locker per worker. Pool workers never leave, so if worker 1 forgets to empty the locker after helping Alice, the next customer, Bob, may find Alice's things. Always empty it when the job ends.
+
+Example: with 2 wristbands and 20 kids, never more than 2 bounce at once.
+
+Words to know:
+- **Semaphore**: permits limiting how many threads run something at once.
+- **CountDownLatch**: a one-time gate that opens when a count hits zero.
+- **CyclicBarrier**: a reusable meeting point for a fixed group of threads.
+- **ThreadPoolExecutor**: Java's configurable thread pool.
+- **ThreadLocal**: a value stored separately for each thread.
+
 ## The synchronizers
 
 | Tool | Idea | Reusable? | Typical use |

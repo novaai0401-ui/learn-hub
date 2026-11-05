@@ -8,6 +8,23 @@ objectives:
   - Compare Redis Streams with lists and with Kafka
 ---
 
+## Explain it like I'm 10
+
+A stream is a log that only grows at the end, like a diary of events. Each entry gets an ID. Many readers can read it, and consumer groups let a team of workers share the entries, each confirming when it has finished one.
+
+Think of a class job board where every new task is written at the bottom with a number. A team of helpers each takes the next task. When done, they tick it. If a helper goes home without ticking, the teacher sees an untouched task under their name and gives it to someone else.
+
+Tiny example: XADD orders * item pen creates entry 1700000000000-0. Worker A reads it through group "ship" and it goes into the pending list. XACK marks it done. An unacknowledged entry stays pending and can be claimed by worker B.
+
+**Words to know**
+- **Stream**: an append-only log of entries with IDs.
+- **Entry ID**: a time-based ID like milliseconds-sequence.
+- **Consumer group**: a set of workers sharing a stream, each entry going to one worker.
+- **Consumer**: one worker in a group.
+- **XACK**: acknowledge that an entry is processed.
+- **Pending entries list (PEL)**: entries delivered but not yet acknowledged.
+- **Kafka**: a separate, bigger log system built for very high volume and long retention.
+
 ## A log, not a queue
 
 Streams are not supported by the emulator; this section is static.

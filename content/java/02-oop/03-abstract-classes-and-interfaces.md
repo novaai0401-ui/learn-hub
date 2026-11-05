@@ -8,6 +8,26 @@ objectives:
   - Resolve a default-method conflict with Interface.super.method()
 ---
 
+## Explain it like I'm 10
+
+An abstract class is a half-finished plan: some parts are built and some are left blank for each child class to fill in. An interface is a promise list: "anything that signs this can do these things". A class can have only one parent class, but can sign many promise lists.
+
+Think of a school report template. The header and footer are already printed, and each teacher fills in the middle. That is an abstract class. Now think of badges: "Can Swim", "Can Walk". A robot can wear both badges. Those are interfaces.
+
+Badges can come with a default way of doing the job. If two badges both give a default for "move" (walk and swim), the robot must decide for itself, maybe "walk then swim".
+
+Example: the Sales report fills its middle with "revenue: 120" and the Audit report with "all clear", while both share the same header.
+
+An interface with exactly one blank job can be filled in with a tiny one-line rule called a lambda.
+
+Words to know:
+- **Abstract class**: a class you cannot create directly, with some methods left for children.
+- **Interface**: a list of abilities a class promises to provide.
+- **Default method**: a ready-made version of an ability inside an interface.
+- **Diamond problem**: two interfaces giving different defaults for the same method.
+- **Functional interface**: an interface with exactly one blank method.
+- **Lambda**: a short, nameless piece of behaviour.
+
 ## Abstract classes: shared state and partial implementation
 
 An `abstract` class cannot be instantiated. It may hold fields, constructors, concrete methods and

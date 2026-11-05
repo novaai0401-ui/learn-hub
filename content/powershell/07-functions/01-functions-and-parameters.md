@@ -8,6 +8,25 @@ objectives:
   - Explain that all uncaptured output is returned
 ---
 
+## Explain it like I'm 10
+
+A function is a named, reusable block of code. You give it parameters so callers can pass values in. Everything a function outputs, not only what follows "return", becomes its result.
+
+Think of a juice machine. You choose the fruit and the size (parameters), with a default size if you do not say. A switch is a yes or no button, like "add ice". Whatever drops into the cup is the result, including any drops that leaked out along the way.
+
+Tiny example: function Get-Greeting { param($Name = 'friend') "Hi $Name" }. Get-Greeting -Name Ana prints Hi Ana; Get-Greeting prints Hi friend. If the function also writes a stray number, that number becomes part of the output too.
+
+Comment-based help lets Get-Help explain your function.
+
+Words to know:
+- **Function**: a named block of code you can call.
+- **Parameter**: a named input, declared in param( ).
+- **Positional / named**: passing values by order or by -Name.
+- **Default value**: what a parameter holds if not given.
+- **Switch parameter**: a true or false flag present or absent.
+- **$args**: the extra arguments when no parameters are declared.
+- **return**: leaves the function; output still includes everything emitted.
+
 ## Defining and calling
 
 ```powershell run

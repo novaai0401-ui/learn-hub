@@ -8,6 +8,23 @@ objectives:
   - Count auxiliary space, including recursion depth and hidden copies
 ---
 
+## Explain it like I'm 10
+
+Big-O is a way to describe how much slower a program gets as its input gets bigger. It ignores small details and focuses on the overall trend.
+
+**Picture it:** handing out sweets. Giving one to each child in a class of 30 takes 30 steps; with 60 children, 60 steps. That grows in a straight line, called O(n). Making every child shake hands with every other child grows much faster: double the children, about four times the handshakes, called O(n squared). Looking up a name in a sorted register by repeatedly opening the middle grows very slowly, called O(log n).
+
+**Tiny example:** for 1,000 items: O(1) is 1 step, O(log n) about 10, O(n) 1,000, O(n log n) about 10,000, O(n squared) 1,000,000.
+
+Space works the same way, and the pile of unfinished function calls in recursion counts too.
+
+**Words to know:**
+- **Big-O**: an upper bound on growth, ignoring constants.
+- **n**: the size of the input.
+- **Growth class**: a family like constant, logarithmic, linear, quadratic.
+- **Auxiliary space**: extra memory beyond the input.
+- **Call stack**: memory holding function calls that have not finished yet.
+
 ## The notation
 
 - **O(f(n))** is an upper bound: the cost grows no faster than f(n), up to a constant, for large n.

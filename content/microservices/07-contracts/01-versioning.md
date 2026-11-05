@@ -8,6 +8,22 @@ objectives:
   - Plan deprecation
 ---
 
+## Explain it like I'm 10
+
+Services change, but other services rely on them. Compatibility rules decide which changes are safe. Backward compatibility means new code still understands old messages; forward compatibility means old code can cope with new messages.
+
+Think of a family recipe book passed between kitchens. Adding an optional "serving suggestion" line is harmless: kitchens that do not care ignore it. Renaming "sugar" to "sweetener" breaks kitchens that look for "sugar". A good cook reads what they know and ignores the rest.
+
+Tiny example: adding an optional field "nickname" to a response is safe. Removing "email" breaks clients that need it. Making a new request field required breaks old clients that do not send it. Deprecation means announcing removal with a date, then removing only after callers have moved.
+
+Words to know:
+- **Backward compatible**: new versions accept what old versions produced or sent.
+- **Forward compatible**: old versions cope with what new versions produce.
+- **Tolerant reader**: a consumer that ignores unknown fields.
+- **Breaking change**: a change that makes existing callers fail.
+- **Deprecation**: marking something as going away.
+- **Schema rules**: agreed rules about which changes are allowed.
+
 ## Compatibility
 
 * **Backward:** new provider works with old consumers.

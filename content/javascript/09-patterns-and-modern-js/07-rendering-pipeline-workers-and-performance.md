@@ -9,6 +9,22 @@ objectives:
   - Offload work to Web Workers with transferables, and explain SharedArrayBuffer and its COOP/COEP requirement
 ---
 
+## Explain it like I'm 10
+
+To show a page, the browser reads the HTML and CSS, works out where everything goes, and paints pixels. Scripts can block that, and some JavaScript forces the browser to redo layout over and over. The browser also offers ways to measure how fast the page feels, and Web Workers to run heavy work on a separate thread so the page stays smooth.
+
+Think of a painter decorating a room. If you keep asking "how wide is that wall?" between every brush stroke while also moving the furniture, they must re-measure every time. Ask all your questions first, then move furniture, and it goes quickly. A Web Worker is a second painter working in another room.
+
+Example: reading the width of 50 boxes and setting each one's height in the same loop forces a fresh layout on almost every read (49 times, since the very first read comes before any write). Reading all 50 first, then writing all 50, forces none: the browser lays out once, afterwards.
+
+**Words to know**
+- **Critical rendering path**: steps from HTML and CSS to pixels on screen.
+- **defer / async scripts**: load scripts without blocking; defer keeps order and waits for parsing.
+- **Layout thrashing**: forcing repeated layout by mixing reads and writes.
+- **Core Web Vitals (LCP, INP, CLS)**: measures of loading, responsiveness and visual stability.
+- **Web Worker**: a background thread for JavaScript.
+- **Transferable / SharedArrayBuffer / Atomics**: ways to move or share memory with workers safely.
+
 ## The critical rendering path
 
 From bytes to pixels:

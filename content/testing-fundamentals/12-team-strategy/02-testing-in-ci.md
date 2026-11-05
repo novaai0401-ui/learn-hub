@@ -8,6 +8,23 @@ objectives:
   - Use test impact analysis
 ---
 
+## Explain it like I'm 10
+
+CI, continuous integration, runs your tests automatically on every change. A good pipeline runs fast checks first and stops early on failure, splits slow tests across machines, runs only tests affected by the change, and blocks merges when key checks fail.
+
+It is like an airport security line. Quick checks first, like your ticket. If you have no ticket, you do not go further. Several lanes run at once to save time. And a strict gate at the end stops anyone without clearance.
+
+Tiny example: lint takes 1 minute, unit tests 3, browser tests 20. Running lint first means a typo fails in 1 minute, not 24. Splitting browser tests across 4 machines makes them about 5 minutes. A change to the cart file runs only cart-related tests.
+
+Words to know:
+- CI: continuous integration, automatic checks on every change.
+- Pipeline: steps that run in a set order.
+- Fail fast: run quick checks first and stop early.
+- Sharding: splitting tests across several machines.
+- Test selection: running only tests affected by a change.
+- Gate: a check that must pass before merging.
+- Caching: reusing earlier work to save time.
+
 ## Pipeline
 
 ```text

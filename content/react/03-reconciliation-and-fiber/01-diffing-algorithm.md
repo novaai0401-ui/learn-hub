@@ -8,6 +8,21 @@ objectives:
   - Explain why changing element type at the same position remounts the subtree
 ---
 
+## Explain it like I'm 10
+
+After a render, React has a new description of the screen and compares it with the old one to find the smallest set of changes. Comparing every possible pair would be far too slow, so React uses two shortcuts: different element types mean "replace", and keys tell it which list items match.
+
+Think of spot-the-difference between two pictures. Instead of comparing every pixel to every other pixel, you compare things in the same spot, and name tags help you match people who moved.
+
+Example: old list A, B, C; new list C, A, B with keys. React sees the same three items, so it rebuilds none of them. Its rule only walks forward: C is kept where it is, and A and B are marked as moved after it (two moves, even though moving C alone would do).
+
+**Words to know**
+- **Reconciliation**: React's process of comparing old and new element trees.
+- **Diffing**: finding the differences between two trees.
+- **Heuristic**: a practical shortcut rule that is usually right.
+- **Remount**: destroying a component and creating a fresh one.
+- **O(n)**: work that grows in step with the number of elements.
+
 ## Two heuristics
 
 A general tree diff is O(n³). React gets O(n) by assuming:

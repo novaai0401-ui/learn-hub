@@ -8,6 +8,25 @@ objectives:
   - Count attention parameters and FLOPs
 ---
 
+## Explain it like I'm 10
+
+One attention can only gather one kind of information at a time. Multi-head attention runs several small ones side by side, each looking for something different, then combines them.
+
+Imagine a team of detectives reading the same sentence. One only watches the word just before. One looks for who the sentence is about. One matches opening and closing brackets. Their reports are stapled together and summarised. Splitting the work this way costs about the same as one big detective.
+
+Tiny example: a model width of 8 split into 2 heads gives each head 4 numbers to work with. Both heads run at once, their outputs are joined back into 8 numbers, and a final mixing step blends them.
+
+A common mistake is reshaping the numbers in the wrong order: the shapes still fit, but positions get scrambled and the model quietly learns worse.
+
+Words to know:
+- **Head**: one of the parallel attentions, working on a slice of the numbers.
+- **Head size**: the model width divided by the number of heads.
+- **Reshape / transpose**: rearranging a grid of numbers into a new layout without changing the values.
+- **Output projection (Wo)**: the final mix that combines all heads' results.
+- **FLOPs**: a count of arithmetic operations, used to measure compute cost.
+- **Fused kernel**: one fast GPU routine that does several steps at once without storing the big middle results.
+- **Induction head**: a pair of heads that spots a repeated pattern and copies what came next last time.
+
 ## Why several heads?
 
 One softmax per position produces one weighted average: one "kind" of lookup. Multi-head attention runs H

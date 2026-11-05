@@ -8,6 +8,23 @@ objectives:
   - Know the 5.1 vs 7 JSON differences
 ---
 
+## Explain it like I'm 10
+
+CSV and JSON are two popular formats for storing data as text. PowerShell can turn objects into CSV or JSON and back again, so you can save data, share it, or call web APIs easily.
+
+Think of two ways to write down a class list. CSV is a simple table: a header row, then one line per student with commas between columns. JSON is like nested labelled boxes: a student box holding a name and a box of hobbies.
+
+Tiny example: a CSV with "Name,Age" then "Ana,10". Import-Csv gives an object with Name Ana and Age "10" (text, not a number). Converting an object to JSON gives {"Name":"Ana","Age":10}. ConvertTo-Json only goes 2 levels deep by default and squashes deeper boxes into plain text (silently on 5.1, with a warning on 7), so pass -Depth.
+
+Words to know:
+- **CSV**: comma-separated values, a table as text.
+- **JSON**: JavaScript Object Notation, nested data as text.
+- **Import-Csv / Export-Csv**: read and write CSV files as objects.
+- **ConvertTo-Json / ConvertFrom-Json**: turn objects into JSON and back.
+- **-Depth**: how many nested levels ConvertTo-Json writes.
+- **-Compress**: write JSON on one line.
+- **-AsHashtable**: read JSON into hashtables instead of objects.
+
 ## CSV
 
 `Import-Csv` / `ConvertFrom-Csv` turn each row into a `PSCustomObject` whose properties are the header names. **Every value is a string**; cast when you compute.

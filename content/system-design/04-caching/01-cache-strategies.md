@@ -8,6 +8,23 @@ objectives:
   - Explain the race conditions of cache-aside and the delete-not-update rule
 ---
 
+## Explain it like I'm 10
+
+A cache is a small, fast store that keeps copies of data you will probably need again, so you do not have to fetch it from the slow database every time. The tricky part is deciding when to fill it and what to do when the data changes.
+
+Think of your school desk and the library. Books you use every day sit on your desk (the cache); everything else is in the library (the database). Cache-aside means: check your desk first, and if the book is not there, walk to the library and bring a copy back. When a book gets a new edition, you throw away your desk copy rather than trying to scribble the changes in, so you fetch a fresh one next time.
+
+Tiny example: you ask for "user 7" three times. The first is a miss (one database read); the next two are hits. That is 2 hits, 1 miss, 1 database read.
+
+Words to know:
+- **Cache**: a fast store of copies of data.
+- **Hit / miss**: the data was in the cache / it was not.
+- **Cache-aside**: the app checks the cache, and on a miss reads the database and fills the cache.
+- **Write-through**: writing to the cache and database together.
+- **Write-behind**: writing to the cache now and to the database later.
+- **Write-around**: writing only to the database and letting reads fill the cache.
+- **Race condition**: a bug where the result depends on which of two things happens first.
+
 ## Cache layers
 
 ```text

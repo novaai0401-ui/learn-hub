@@ -8,6 +8,23 @@ objectives:
   - Compute a z-score for two error rates
 ---
 
+## Explain it like I'm 10
+
+A canary release sends a small share of real traffic to the new version and compares it to the old one. Canary analysis is the careful maths that decides whether the difference you see is a real problem or just random noise.
+
+The name comes from coal miners, who took a canary into the mine as an early warning. In our version, imagine tasting a new soup recipe with 5 friends while 95 others get the old soup. If 1 of the 5 frowns, is the soup bad or did that friend just dislike onions? You need enough tasters before deciding.
+
+Tiny example: old version: 10 errors in 10,000 requests (0.1 percent). Canary: 2 errors in 500 requests (0.4 percent). It looks four times worse, but with only 500 requests, a statistical test may say "not sure yet, wait for more data" rather than "roll back".
+
+Words to know:
+- **Canary**: a small slice of traffic on the new version.
+- **Baseline**: the old version, used for comparison.
+- **Threshold**: a fixed limit, like "error rate below 1 percent".
+- **Noise**: random variation that is not a real change.
+- **Minimum sample**: enough requests before deciding.
+- **Two-proportion test**: a check whether two rates truly differ.
+- **Promote / roll back**: move fully to new / return to old.
+
 The canary workflow and Argo Rollouts YAML are in the CI/CD track (`04-deployment-strategies/03-canary-with-automated-analysis`). Here we ask the question an interviewer pushes on: **how do you know the difference is real?**
 
 ## Noise

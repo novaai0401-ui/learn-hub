@@ -8,6 +8,22 @@ objectives:
   - Use data-modifying CTEs to move rows atomically
 ---
 
+## Explain it like I'm 10
+
+A CTE gives a name to a step of your query, written with WITH at the top. You can build a big answer step by step, like a recipe, and even change data inside one.
+
+Think of baking: "Step 1: mix the batter. Step 2: pour into cups. Step 3: bake." Each step has a name you can refer to later. Without names, you would cram everything into one long, confusing sentence.
+
+Tiny example: WITH totals AS (each customer's spending), avg AS (the average of those totals), then select customers whose total beats the average. Another CTE deletes small orders and puts them into an archive table in one safe move.
+
+**Words to know**
+- **CTE (common table expression)**: a named, temporary result defined with WITH.
+- **Materialization**: working out a CTE's result once and storing it, instead of folding it into the main query.
+- **Optimization fence**: a barrier that stops the planner from rearranging work across it.
+- **MATERIALIZED / NOT MATERIALIZED**: hints telling Postgres whether to store a CTE.
+- **Data-modifying CTE**: a WITH step that inserts, updates or deletes rows.
+- **Atomic**: all steps succeed together or none happen.
+
 ## WITH: named subqueries
 
 ```sql setup

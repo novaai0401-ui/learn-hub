@@ -8,6 +8,23 @@ objectives:
   - Avoid peeking
 ---
 
+## Explain it like I'm 10
+
+When two versions are tested on the same cases, only the cases where they disagree tell you which is better. McNemar's test uses just those cases. And if you compare many prompts or many scores, one will look like a winner by luck, so you must adjust for that.
+
+It is like comparing two players taking the same 100 penalty shots. When both score or both miss, you learn nothing. Only shots where one scored and the other missed matter. And if you try 20 players, one will look great just by luck.
+
+Tiny example: on 100 cases, version B fixes 8 cases and breaks 2. Only those 10 flips matter. Testing twenty prompts at a 5 percent false alarm level gives about one false winner on average, so you correct for it (Bonferroni or Benjamini-Hochberg) or confirm the winner once on fresh held-out cases.
+
+Words to know:
+- Paired test: comparing two versions on the same items.
+- McNemar's test: a test that looks only at items where the versions disagree.
+- Multiple comparisons: doing many tests at once, which raises false alarms.
+- False positive: a result that looks real but is luck.
+- Bonferroni: test each comparison at the false alarm level divided by how many you run.
+- Benjamini-Hochberg: a method that controls the share of false winners.
+- Peeking: checking results again and again and stopping when it looks good.
+
 ## McNemar: only flips carry information
 
 For binary outcomes on the same cases, the cases where both pass or both fail say nothing about which is better. Let b be A-pass, B-fail and c the reverse. Under no difference each flip is a fair coin, so use an exact binomial test on b + c.

@@ -8,6 +8,23 @@ objectives:
   - Deploy gRPC on Kubernetes with correct Services, probes, ingress and shutdown
 ---
 
+## Explain it like I'm 10
+
+In bigger systems, gRPC traffic is often balanced by smart proxies like Envoy, or by a service mesh. Clients can also get balancing rules straight from a control plane using a protocol called xDS. This lesson covers these options and the Kubernetes setup they need.
+
+Think of a city's traffic system. Envoy is a clever traffic officer at each junction who reads every car's destination and sends it down the best road. A service mesh puts such an officer next to every building. Proxyless xDS is giving every driver a live sat-nav fed by the city control room, so no officer is needed.
+
+Tiny example: with "power of two choices", the balancer picks two random servers and sends the request to whichever has fewer active requests. That simple trick spreads load almost as well as checking every server. Outlier detection removes a server that keeps failing.
+
+Words to know:
+- **Envoy**: a popular L7 proxy that understands gRPC.
+- **Service mesh (Istio, Linkerd)**: proxies beside every service, managed together.
+- **xDS**: APIs that send routing and balancing config to proxies or clients.
+- **Proxyless gRPC**: gRPC clients using xDS directly, without a sidecar.
+- **Gateway API / Ingress**: Kubernetes ways to route outside traffic in.
+- **Power of two choices**: pick two at random, choose the less busy.
+- **Outlier detection**: ejecting servers that keep failing.
+
 ## Envoy as a gRPC load balancer
 
 ```yaml

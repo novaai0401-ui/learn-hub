@@ -8,6 +8,28 @@ objectives:
   - Identify and close data-leak paths specific to RAG
 ---
 
+## Explain it like I'm 10
+
+Some documents are private. A RAG system must never answer someone using a document they are not allowed to open. Because the AI reads whatever search hands it, the permission check has to happen during the search, before the AI sees anything.
+
+Think of a school library with a staff-only shelf. A student asks a question. The librarian must only search the shelves that student may use. If the librarian reads a staff-only book and then "carefully" retells it, the secret is already out.
+
+Tiny example: Bob is in the "public" group and Alice is in "staff". For the same question, a search with no filter gives Bob an internal billing page: a leak. Adding a filter "only documents Bob's groups allow" inside the search returns only public pages for Bob.
+
+Sneaky leak paths: a saved answer reused for another person, shared chat memory, summaries made from secret documents, and logs.
+
+Multi-tenancy means one system serving many companies, each of whose data must stay separate.
+
+Where the picture stops working: telling the AI "only answer if the user is an admin" is not a lock. A trick message hidden in a document can talk it out of that.
+
+Words to know:
+- **ACL (access control list)**: who may open a document.
+- **Permission-aware retrieval**: searching only what the user may see.
+- **Tenant**: one customer organisation.
+- **Multi-tenancy**: many tenants sharing one system safely.
+- **Row-level security**: the database itself enforcing which rows each user sees.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

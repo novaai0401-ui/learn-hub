@@ -8,6 +8,30 @@ objectives:
   - Run the real frameworks (RAGAS, DeepEval, TruLens, Phoenix) and know their costs and biases
 ---
 
+## Explain it like I'm 10
+
+The last lesson scored the search step. This one scores the answer. Each score points at a different part to fix, like a car dashboard where each warning light means a different problem.
+
+Imagine marking a student's essay with four questions:
+- Did they only say things their books support? (faithfulness)
+- Did they actually answer the question asked? (answer relevance)
+- Were the useful books near the top of their pile? (context precision)
+- Did their pile hold everything needed for the full answer? (context recall)
+
+Tiny example: retrieved pages a, x and b, where a and b are useful. Useful pages appear at positions 1 and 3. Precision at position 1 is 1 out of 1, at position 3 it is 2 out of 3, so context precision is the average, about 0.83. Put x first instead and the score drops to about 0.58.
+
+One trap: if the system wisely says "I don't know", a naive faithfulness score can count that as 0 and make a safer system look worse. Count those answers separately.
+
+Words to know:
+- **Faithfulness**: share of answer claims supported by the retrieved text.
+- **Answer relevance**: how well the answer addresses the question.
+- **Context precision**: whether relevant passages are ranked first.
+- **Context recall**: how much of the reference answer the retrieved text covers.
+- **Reference answer**: a known correct answer written ahead of time.
+- **RAGAS**: a popular tool that computes these scores with an AI judge.
+- **Abstention rate**: how often the system says "I don't know".
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

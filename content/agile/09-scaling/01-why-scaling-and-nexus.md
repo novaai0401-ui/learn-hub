@@ -7,6 +7,21 @@ objectives:
   - Describe Nexus
 ---
 
+## Explain it like I'm 10
+
+Scaling means using agile across many teams working on one product. It is hard because communication paths grow very fast as people are added. The first step is often to reduce the need to scale. Nexus is one framework that extends Scrum to 3 to 9 teams.
+
+Think of passing notes in class. With 3 kids there are 3 pairs. With 10 kids there are 45 pairs. Adding people adds many more conversations.
+
+Tiny example: communication paths are n times (n minus 1), divided by 2. For 5 people, that is 10; for 50 people, 1,225.
+
+Words to know:
+- **Scaling**: coordinating several agile teams on one product.
+- **Descaling**: simplifying the product or organisation so fewer teams need to coordinate.
+- **Nexus**: a Scrum.org framework for 3 to 9 Scrum teams.
+- **Nexus Integration Team**: the group making sure all teams' work combines.
+- **Integrated Increment**: the combined work of all teams.
+
 ## First, descale
 
 Communication paths grow as n(n-1)/2. Most scaling pain is dependency pain. Before picking a framework, try feature teams, modular architecture and fewer products. Conway's Law says systems mirror organisation communication structures, so team design is architecture design.

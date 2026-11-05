@@ -8,6 +8,22 @@ objectives:
   - Explain when each framework misleads and how to use it as a conversation tool
 ---
 
+## Explain it like I'm 10
+
+There is always more to do than time allows. RICE and WSJF are scoring formulas that help a team decide what to do first, and make the reasons visible in a debate.
+
+**Picture it:** choosing which chores to do on Saturday. Walking the dog helps the whole family, matters a lot, and takes 20 minutes. Cleaning the attic helps a little and takes all day. Scoring each chore by benefit divided by effort puts the dog walk first.
+
+**Tiny example:** RICE: reach 500 users times impact 2 times confidence 0.8, divided by effort 4 weeks: 500 times 2 times 0.8 is 800, divided by 4 is 200. WSJF: cost of delay 12 divided by job size 3 is 4; another job with 8 divided by 1 is 8, so the small job goes first.
+
+**Words to know:**
+- **RICE**: Reach, Impact, Confidence, Effort, from Intercom.
+- **WSJF**: Weighted Shortest Job First, from the SAFe framework.
+- **Cost of delay**: the value lost by waiting.
+- **Job size**: the effort to complete the work.
+- **Backlog**: the list of work not yet started.
+- **Confidence**: how sure you are about the other estimates.
+
 ## RICE (Intercom)
 
 Created at Intercom by Sean McBride for product prioritization:

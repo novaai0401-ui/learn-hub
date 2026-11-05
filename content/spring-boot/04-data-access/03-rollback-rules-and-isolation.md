@@ -8,6 +8,23 @@ objectives:
   - Know the pitfalls of readOnly, timeout and optimistic locking with @Version
 ---
 
+## Explain it like I'm 10
+
+This lesson answers: which errors undo a transaction, how much one transaction sees of others running at the same time, and what readOnly and timeout really change.
+
+Think of a cake sale. If you drop the cake (a sudden unexpected error), the sale is cancelled. But if you just run out of change (an expected, "checked" problem), Spring by default still keeps the sale, unless you have said otherwise. Isolation is how much you can see of other stalls' sales while they are still counting.
+
+Tiny example: a method throws IllegalStateException, a runtime error, so it rolls back. It throws IOException, a checked error, so it commits, unless you write rollbackFor = IOException.class. At READ COMMITTED you never see another transaction's unsaved changes.
+
+**Words to know**
+- **Rollback**: undoing all changes in a transaction.
+- **Runtime (unchecked) exception**: an error the compiler does not force you to handle; rolls back by default.
+- **Checked exception**: an error you must declare; commits by default.
+- **rollbackFor / noRollbackFor**: change which errors roll back.
+- **Isolation level**: how strictly transactions are separated.
+- **Dirty read / non-repeatable read / phantom**: seeing uncommitted data, a value changing, or new rows appearing.
+- **readOnly / timeout**: hints that a transaction will not write, and a limit on how long it may run.
+
 ## Default rollback rule
 
 Spring rolls back on **`RuntimeException` and `Error`** only. A checked exception **commits** the transaction (an EJB legacy:

@@ -8,6 +8,25 @@ objectives:
   - Know what the wrappers, Struct, Empty and FieldMask are for
 ---
 
+## Explain it like I'm 10
+
+Protocol Buffers comes with a set of ready-made message types for common needs, like a point in time, a length of time, "any message", or "nothing". Using them means every team and language agrees on the same shape.
+
+Think of standard school forms everyone already knows: a date-of-birth box, a time box, a "see attached sheet" box, and a blank form for "no information needed". Instead of every class inventing its own date box, they all use the standard one.
+
+Tiny example: google.protobuf.Timestamp holds seconds and nanoseconds since 1970 and turns into "2026-11-05T09:30:00Z" in JSON. Duration holds a length like "1.5s". Empty is used for "no input" or "no output". Any can hold any message plus a label saying what type it is.
+
+Wrapper types like Int32Value let you tell "zero" apart from "not set".
+
+Words to know:
+- **Well-known types**: standard messages shipped with protobuf.
+- **Timestamp / Duration**: a moment in time, and a length of time.
+- **Any**: a container holding any message and its type URL.
+- **Struct / Value**: messages that hold free-form JSON-like data.
+- **FieldMask**: a list of field paths, used for partial updates.
+- **Empty**: a message with no fields.
+- **Wrapper types**: messages wrapping one scalar to show presence.
+
 ## The common ones
 
 Imported from `google/protobuf/*.proto`, shipped with protoc and every runtime:

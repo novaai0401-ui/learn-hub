@@ -8,6 +8,23 @@ objectives:
   - Compare polling relays with Debezium's outbox event router
 ---
 
+## Explain it like I'm 10
+
+Often a service must save something in its database and also tell other services via Kafka. Doing these as two separate writes is risky: one can succeed and the other fail. The outbox pattern fixes this by writing the message into the database too, then a separate process publishes it.
+
+Think of a shop that must both put money in the till and write a receipt for head office. If the shopkeeper does the till, then gets distracted before writing the receipt, head office never knows. Instead, the receipt is written in the same till book at the same moment, and a courier later copies every new receipt to head office.
+
+Tiny example: in one database transaction you insert order 5 and an outbox row "OrderPlaced 5". Debezium reads the database log, sees the outbox row and publishes it to Kafka. If the app crashes, both or neither were saved.
+
+Where the picture stops working: the courier may deliver a receipt twice, so consumers must handle duplicates.
+
+Words to know:
+- **Dual write**: writing to two systems without one shared transaction.
+- **Outbox table**: a table holding messages waiting to be published.
+- **Polling publisher**: a job that reads the outbox and sends messages.
+- **CDC**: reading the database's change log to publish changes.
+- **Debezium**: a CDC tool for Kafka Connect.
+
 ## The dual-write problem
 
 ```java

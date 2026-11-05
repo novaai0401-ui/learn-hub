@@ -8,6 +8,25 @@ objectives:
   - Implement an approval gate that pauses and resumes an agent
 ---
 
+## Explain it like I'm 10
+
+An agent should only be able to do what its job needs. Your code checks each action against allow, ask and deny rules, and deny always wins. Risky code runs in a sealed-off box, and serious actions pause until a person says yes.
+
+It is like a babysitter's house rules. "You may use the kitchen. Ask me before taking the kids to the park. Never use the car." For anything big, the babysitter phones you, says exactly what they plan, and waits for your answer.
+
+Tiny example from the lesson: "npm test" is allowed, "git push" needs asking, and reading ".env.local" is denied, even though "read anything" is also allowed, because deny is checked first. When the agent wants to issue a refund, the run pauses, shows the exact call, and continues only after you approve.
+
+Words to know:
+- Least privilege: giving only the access a task needs.
+- Allow, ask, deny rules: run freely, need approval, or never run.
+- Scoped credentials: short-lived keys that only work for limited actions.
+- Sandbox: a sealed place where code runs without touching the real system.
+- Human in the loop: a person approves certain steps.
+- Interrupt and resume: pausing a run and continuing it later.
+- Audit log: a record of what was done and who approved it.
+
+Where the picture stops working: text rules on shell commands can be tricked, so the real lock is the sandbox.
+
 ## Least privilege, concretely
 
 * **Per-agent, per-task toolsets**: the summariser gets read tools only.

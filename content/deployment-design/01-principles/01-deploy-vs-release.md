@@ -8,6 +8,21 @@ objectives:
   - Explain what this track adds to the CI/CD, Kubernetes and Docker tracks
 ---
 
+## Explain it like I'm 10
+
+Deployment design is planning how new versions of software get from a developer's laptop to real users safely. A key idea: deploying (putting new code on the servers) is not the same as releasing (letting users actually see the new behaviour).
+
+Think of a school play. Setting up new scenery backstage is deploying: it is in the building, but the audience cannot see it. Opening the curtain is releasing. You can set up early, check everything, and open the curtain only when ready, or close it again quickly.
+
+Tiny example: on Monday you deploy version 2 to all servers with the new checkout button switched off. On Wednesday you switch it on for 5 percent of users. If something breaks, only those 5 percent are affected: that is a small blast radius.
+
+Words to know:
+- **Deploy**: put a new version of code onto servers.
+- **Release**: make new behaviour visible to users.
+- **Rollout**: the process of moving traffic or users to the new version.
+- **Blast radius**: how many users or systems a bad change can hurt.
+- **Feature flag**: a switch in code that turns behaviour on or off without redeploying.
+
 ## Start from zero
 
 A running service is a **version of code** plus **configuration** plus **data**, on some **infrastructure**, receiving **traffic**. Every change to production changes at least one of those five. Deployment design is the discipline of changing them while users keep working, and of being able to undo the change when you are wrong.

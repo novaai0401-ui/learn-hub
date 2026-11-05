@@ -8,6 +8,22 @@ objectives:
   - Set policy for heals
 ---
 
+## Explain it like I'm 10
+
+A locator is how a test finds something on a page, like a button. When the page changes, the locator breaks. Self-healing tools guess the new locator by finding the most similar element. That saves time but can hide a real bug.
+
+It is like a delivery driver who cannot find house 12, so they leave the parcel at the house that looks most similar. Usually it is just a repainted door. But sometimes house 12 really is gone, and pretending otherwise hides a real problem.
+
+Tiny example: the "Buy now" button's id changed from "buy" to "purchase". The healer finds it with 75 percent similarity, a harmless fix. Another time a bug removed the button; the healer picks "Cancel order" with 50 percent similarity, and the test carries on while the shop is broken. So low-confidence heals should fail for a person to check.
+
+Words to know:
+- Locator: the rule a test uses to find an element.
+- Self-healing: automatically repairing a broken locator.
+- Similarity score: how alike two elements are.
+- Threshold: the minimum score accepted.
+- Triage: sorting cases into accept, review or fail.
+- Masked bug: a real failure hidden by an automatic fix.
+
 > **Status:** attribute-based healing is an established product category with contested value. Agentic healing is emerging.
 
 When a locator breaks, a healer tries to find the most similar element from stored attributes and continues. Tools such as Healenium (open source), and many commercial platforms, work this way; Playwright's healer works at the test-code level.

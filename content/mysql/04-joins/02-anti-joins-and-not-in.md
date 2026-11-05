@@ -8,6 +8,21 @@ objectives:
   - Explain why NOT IN over a nullable column returns no rows
 ---
 
+## Explain it like I'm 10
+
+A semi-join asks "which rows have at least one match?" An anti-join asks "which rows have no match at all?" There are several ways to write them. One common way, NOT IN with a list that contains NULL, quietly returns no rows at all, which surprises many people.
+
+Think of finding pupils who did not hand in homework. You compare the class list with the pile of homework. If one homework sheet has no name on it (NULL), NOT IN says "I can't be sure about anyone", and lists nobody.
+
+Example: customers 1, 2, 3; orders by customers 1 and NULL. WHERE id NOT IN (SELECT customer_id FROM orders) returns nothing. NOT EXISTS, or a LEFT JOIN with IS NULL, correctly returns 2 and 3.
+
+**Words to know**
+- **Semi-join**: rows with at least one match, often EXISTS or IN.
+- **Anti-join**: rows with no match.
+- **EXISTS / NOT EXISTS**: tests whether a subquery returns any row.
+- **NOT IN trap**: any NULL in the list makes the condition unknown for all rows.
+- **LEFT JOIN ... IS NULL**: another anti-join pattern.
+
 ## Semi-join: "has at least one"
 
 ```sql setup

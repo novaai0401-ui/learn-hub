@@ -8,6 +8,23 @@ objectives:
   - Explain why model attributes are visible as ${name} in the JSP
 ---
 
+## Explain it like I'm 10
+
+In Spring MVC, a controller method handles a request and then just says a short name for the page to show, like "books". Something called a view resolver turns that short name into the real JSP file path. The data the controller wants to show is put in a model, and Spring copies it so the JSP can read it with ${...}.
+
+Think of a library where you ask the desk for "dinosaurs" and the librarian knows that means shelf 5, row 2. You do not need the exact location; you give a simple name and they find it. The book cart you hand over with it is like the model.
+
+Tiny example: the controller adds books = [Dune, Emma] to the model and returns "books". The resolver adds a front part and an end part: /WEB-INF/jsp/ + books + .jsp. The JSP then shows ${books} as two titles.
+
+Words to know:
+- **Controller**: the Spring class whose methods handle web requests.
+- **Logical view name**: the short name a controller returns, like "books".
+- **View resolver**: the Spring part that turns a logical name into a real view, usually by adding a prefix and suffix.
+- **Model**: a map of data the controller hands to the view.
+- **Request attribute**: data stored on the request; the model ends up here so EL can read it.
+- **DispatcherServlet**: Spring's main servlet that receives requests and routes them to controllers.
+
+
 ## The request path
 
 1. `DispatcherServlet` finds the handler (`@GetMapping("/books")`).

@@ -8,6 +8,24 @@ objectives:
   - Know when cherry-picking is the wrong tool
 ---
 
+## Explain it like I'm 10
+
+Cherry-pick copies one chosen commit from somewhere else and applies it to the branch you are on, as a new commit. It is often used to send an important fix to an older release.
+
+Imagine your friend's recipe book has one great cookie recipe. You do not copy the whole book; you copy just that one page into your own book. Your page is a new copy, written in your book, with the same recipe.
+
+Tiny example: a bug fix commit f00d is on main. Version 1.2 is still in use, so you switch to release-1.2 and run "git cherry-pick -x f00d". A new commit appears there with the same change and a note "cherry picked from f00d" so people can trace it.
+
+Where the picture stops working: the copy gets a new id, so Git may later see two commits with the same change; "git cherry" helps spot those.
+
+Words to know:
+- **Cherry-pick**: apply the change from one commit as a new commit.
+- **Backport**: bring a fix to an older release branch.
+- **-x**: add a "cherry picked from" line for provenance.
+- **-n**: apply the change without committing yet.
+- **-m**: pick which parent to compare against when cherry-picking a merge.
+- **git cherry**: list which commits are already applied upstream.
+
 ## What it does
 
 `git cherry-pick <commit>` computes that commit's diff against its parent and applies it on HEAD as a **new commit**

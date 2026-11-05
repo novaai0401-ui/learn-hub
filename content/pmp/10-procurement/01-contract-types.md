@@ -8,6 +8,21 @@ objectives:
   - Choose an agile contract form
 ---
 
+## Explain it like I'm 10
+
+Procurement is buying goods or services from outside. Contract types decide who carries the risk of cost overruns. Fixed-price contracts put more risk on the seller; cost-reimbursable ones put more on the buyer.
+
+Think of hiring a friend to paint your fence. "I'll pay you 50 dollars for the whole fence" means they lose if it takes longer. "I'll pay for paint plus 10 dollars an hour" means you pay more if it takes longer.
+
+Tiny example: under a cost-plus-fixed-fee deal, costs are 900 and the fee is 100, so you pay 1,000. If costs rise to 1,100, you pay 1,200; the seller's fee stays 100.
+
+Words to know:
+- **Firm fixed price**: one set price; the seller carries the risk.
+- **Fixed price incentive fee**: fixed price with bonus or penalty sharing.
+- **Cost plus fixed fee**: the buyer pays costs plus a set fee.
+- **Time and materials**: paid by hours and materials used.
+- **Agile contracts**: forms that allow changing scope, like capped time and materials.
+
 ## The risk ladder
 
 | Type | Short | Who bears cost risk | Fits |

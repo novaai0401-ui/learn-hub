@@ -8,6 +8,22 @@ objectives:
   - Decide between reusable workflow, composite action and a custom action
 ---
 
+## Explain it like I'm 10
+
+When many repositories need the same CI steps, copying them everywhere is painful. GitHub offers two ways to share: reusable workflows (a whole workflow another workflow can call) and composite actions (a bundle of steps used like a single step).
+
+Think of a school with many classes. A reusable workflow is a complete lesson plan another teacher can run as-is, just filling in the topic. A composite action is a short routine, like "hand out worksheets, take attendance", that teachers drop into their own lesson plan.
+
+Tiny example: the platform team publishes "build-and-test.yml" with "on: workflow_call" and an input "node-version". A product repo calls it with node-version 20. Separately, a composite action "setup-tools" runs three setup steps, used as one "uses:" line. Both are referenced by a tag or commit, so updates are controlled.
+
+Words to know:
+- **workflow_call**: the trigger that makes a workflow reusable.
+- **Inputs / secrets / outputs**: values passed in, credentials passed in, values passed back.
+- **secrets: inherit**: pass all caller secrets automatically.
+- **Composite action**: an action.yml with "runs: using: composite".
+- **JavaScript / Docker action**: actions written as code or as a container.
+- **Versioning**: pinning shared automation to tags or commit ids.
+
 ## Reusable workflows
 
 A workflow with `on: workflow_call` can be called by other workflows **as a job**. It brings its own jobs, runners,

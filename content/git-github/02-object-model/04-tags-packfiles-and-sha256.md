@@ -8,6 +8,27 @@ objectives:
   - Create a SHA-256 repository and know the interoperability limits
 ---
 
+## Explain it like I'm 10
+
+This lesson covers four behind-the-scenes ideas: tags that label releases, packfiles that squeeze many objects together, garbage collection that throws away things nothing points to, and the newer SHA-256 hash.
+
+Tags: a sticky note on a commit is a lightweight tag. A signed, dated certificate with a message is an annotated tag; it is a real object of its own.
+
+Packfiles: instead of keeping thousands of separate jars on a shelf, Git packs them into one box and, for similar files, stores one full copy plus small "what changed" notes.
+
+Garbage collection: like cleaning your room, Git removes objects no branch, tag or recent history can reach, after a safety waiting period.
+
+Tiny example: v1.0 is an annotated tag saying "first release, by Ana". Later, 500 loose objects become one packfile, and an abandoned experiment nobody points to is eventually cleaned up.
+
+Words to know:
+- **Lightweight tag**: just a name pointing at a commit.
+- **Annotated tag**: a tag object with tagger, date and message.
+- **Loose object**: one object stored in its own file.
+- **Packfile**: many objects compressed together into one file.
+- **Delta compression**: storing a file as changes from a similar file.
+- **Reachable**: findable by following pointers from a branch, tag or reflog.
+- **gc**: Git's clean-up and repacking command.
+
 ## Tag objects
 
 A **lightweight** tag is just a ref (`refs/tags/v1`) pointing at a commit. An **annotated** tag (`git tag -a`) is a

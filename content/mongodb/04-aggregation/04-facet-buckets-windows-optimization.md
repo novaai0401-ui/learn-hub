@@ -8,6 +8,21 @@ objectives:
   - Order stages so indexes are used and the stream stays small
 ---
 
+## Explain it like I'm 10
+
+Four extra tools: running several reports over the same data at once, grouping numbers into ranges, computing running totals and ranks without merging rows, and ordering stages so the pipeline is fast.
+
+**Picture it:** a teacher with a stack of tests. One pass can both count them and pick the top three (facet). She can sort them into piles 0-50, 50-80, 80-100 (buckets). She can write each pupil's rank on their own paper without combining papers (window). And she throws out absent pupils first, before doing any work (match first).
+
+**Tiny example:** scores 40, 70, 90. Buckets give one in each pile. Running total by order: 40, 110, 200.
+
+**Words to know:**
+- **$facet**: run several sub-pipelines on the same input and return all results.
+- **$bucket**: group values into ranges you choose.
+- **$setWindowFields**: compute values like running totals or ranks across neighbouring documents while keeping each one.
+- **$sort + $limit**: sorting with a limit keeps only the top few in memory.
+- **explain**: a report showing how the database ran a query and whether it used an index.
+
 ```mongo setup
 db.listings.insertMany([
   { _id: 1, city: "Pune",   price: 40,  rating: 4.5, day: 1 },

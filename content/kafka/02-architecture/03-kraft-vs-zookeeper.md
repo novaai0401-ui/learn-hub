@@ -8,6 +8,23 @@ objectives:
   - Size a controller quorum and reason about its fault tolerance
 ---
 
+## Explain it like I'm 10
+
+A Kafka cluster needs someone to keep the master list of facts: which topics exist, which broker leads each partition, who is alive. That keeper is the controller. Kafka used to rely on a separate system called ZooKeeper for this; now it uses its own built-in method, KRaft, and Kafka 4.0 removed ZooKeeper completely.
+
+Think of a school office keeping the official class lists. Before, the school paid another company to store the lists. Now a small committee of office staff keeps them, and they vote: as long as most of the committee agrees, the list is official.
+
+Tiny example: 3 controllers vote. If one is sick, the other 2 are still a majority and keep working. If 2 are sick, the remaining 1 cannot decide alone, so changes stop. Odd numbers like 3 or 5 are used for this reason.
+
+Words to know:
+- **Metadata**: facts about the cluster, like topics and leaders.
+- **Controller**: the component that manages metadata and leadership.
+- **ZooKeeper**: the old external coordination service.
+- **KRaft**: Kafka's own Raft-based metadata system.
+- **Quorum**: the group of controllers that vote.
+- **Majority**: more than half the voters, needed to make progress.
+- **Migration**: moving a cluster from ZooKeeper to KRaft.
+
 ## What the controller does
 
 Some component must decide partition leaders, track the ISR, create topics, and tell brokers about changes. That is the **controller**.

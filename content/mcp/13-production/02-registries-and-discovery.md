@@ -8,6 +8,24 @@ objectives:
   - Validate a server.json-like manifest
 ---
 
+## Explain it like I'm 10
+
+How do people find MCP servers? A **registry** is a catalogue of servers with details on how to install or connect to each. The official MCP Registry uses a file called server.json to describe a server, and names are checked so nobody can pretend to be someone else. Companies often keep their own approved list on top.
+
+Think of an app store. Each app has a listing page, and the store checks that "Acme Maps" really comes from Acme. A school might keep its own shorter list: "only these apps on school tablets."
+
+Where the picture stops working: an app store hands you the app itself, but the MCP Registry stores only the description; the actual code lives elsewhere, such as npm or PyPI, or at a web address.
+
+Tiny example: a server's server.json says its name is "io.github.mia/notes," its version is 1.2.0, and it installs as a PyPI package. Because the name starts with Mia's GitHub account, the registry checks she controls that account before publishing.
+
+Words to know:
+- **Registry**: a catalogue of published servers.
+- **server.json**: the manifest file describing a server for the registry.
+- **Manifest**: a file listing what something is and how to run it.
+- **Namespace**: the name prefix tied to an owner, like a domain or GitHub account.
+- **Sub-registry**: a downstream catalogue built from the main one.
+- **MCPB bundle**: a packaged local server that installs with one click.
+
 ## The official MCP Registry
 
 `registry.modelcontextprotocol.io` (preview since September 2025) is an open **metaregistry**: it stores

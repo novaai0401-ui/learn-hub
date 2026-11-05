@@ -7,6 +7,22 @@ objectives:
   - Map any tool onto the common shape
 ---
 
+## Explain it like I'm 10
+
+There are many tools for testing AI apps. They look different but share the same idea underneath: a set of examples, a task to run, scorers to grade, and a report. This lesson helps you pick one by asking what you need.
+
+It is like choosing a sports kit. A football, cricket and tennis kit look different, but each has something to play with, rules, a scoreboard and a results sheet. You pick based on the game you are playing, your team, and your budget.
+
+Tiny example: a team needs tests in CI, written as config files, with no paid service. One tool fits that well. Another team wants a hosted dashboard to share results with managers, so a hosted tool fits better.
+
+Words to know:
+- Eval tool: software that runs and scores AI evaluations.
+- Dataset: the list of test examples.
+- Scorer: the function that grades an output.
+- CI: continuous integration, automatic checks run on every change.
+- Hosted: run by a company on its servers, often with a web dashboard.
+- Open source: code anyone can read, use and change.
+
 APIs below were checked against official docs in October-November 2026. These tools move quickly, so verify before you quote one.
 
 | Tool | Form | Best at | Notes |

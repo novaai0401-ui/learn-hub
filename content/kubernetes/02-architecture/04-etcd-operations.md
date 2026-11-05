@@ -9,6 +9,23 @@ objectives:
   - Reason about RPO, encryption keys and what a restore does to running workloads
 ---
 
+## Explain it like I'm 10
+
+etcd is the database that stores everything about a Kubernetes cluster. Running it well means keeping it fast, cleaning out old versions so it does not fill up, and taking backups you know how to restore.
+
+Think of a class diary where every change is written as a new line rather than erasing the old one. That gives history, but the diary gets thick. Compaction is crossing out old lines no one needs. Defragmentation is actually tearing out the crossed-out pages so the diary is thinner again. If the diary hits its size limit, the teacher stops accepting new entries until it is cleaned.
+
+Tiny example: etcd's space quota (2 GiB by default) is reached, raising the NOSPACE alarm; the cluster becomes read-only. You compact old revisions, defragment each member, then disarm the alarm. Daily snapshots let you rebuild the cluster if all members are lost.
+
+Words to know:
+- **Raft**: the voting method etcd members use to agree.
+- **Leader**: the etcd member handling writes.
+- **MVCC / revision**: keeping each change as a numbered version.
+- **Compaction**: dropping old revisions.
+- **Defragmentation**: giving freed disk space back.
+- **NOSPACE alarm**: raised when etcd hits its storage quota.
+- **Snapshot**: a point-in-time backup of etcd.
+
 ## What etcd actually stores
 
 Quorum and failure tolerance are in [The control plane](/learn/kubernetes/02-architecture/01-control-plane). This

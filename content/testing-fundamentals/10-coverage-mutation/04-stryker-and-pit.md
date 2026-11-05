@@ -8,6 +8,22 @@ objectives:
   - Roll it out cheaply
 ---
 
+## Explain it like I'm 10
+
+Stryker for JavaScript and PIT for Java are the main real tools for mutation testing. This lesson shows how to set them up, what results they report, how they calculate scores, how to make them fast enough, and where it is worth using them.
+
+It is like moving from a home fire drill to a professional fire inspector who checks every room with special equipment. They are thorough but slow, so you start with the most important rooms.
+
+Tiny example: Stryker reports 80 killed, 10 survived, 5 timed out and 5 with no coverage. Timed-out mutants count as detected, just like killed ones, because the mutant usually caused an endless loop. Those with no coverage were never run by any test. You can make the build fail if the score drops below a set break threshold.
+
+Words to know:
+- Stryker: a mutation testing tool for JavaScript and TypeScript.
+- PIT: a mutation testing tool for Java.
+- Mutant status: killed, survived, timeout, no coverage and so on.
+- Mutation score: the share of mutants detected.
+- Break threshold: the score below which the build fails.
+- Incremental run: only testing mutants in changed code to save time.
+
 ## StrykerJS
 
 ```bash

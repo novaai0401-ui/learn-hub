@@ -8,6 +8,23 @@ objectives:
   - Configure log drivers and rotation so logs do not fill the disk
 ---
 
+## Explain it like I'm 10
+
+When a container crashes, hangs or misbehaves, you need a calm order of checks. Docker gives you tools to read logs, inspect settings, run commands inside, and watch events and resource use.
+
+Think of a car that will not start. You check the dashboard lights first (logs), then the car's manual settings (inspect), then open the bonnet (exec), and check what happened recently (events). For a car with no bonnet to open, you bring a mechanic's toolkit trailer (a debug container).
+
+Tiny example: a container exits at once. docker logs says "cannot connect to db". docker inspect shows exit code 1 and the DB_HOST setting is localhost, which inside a container means itself, not the database. In a distroless container with no shell, docker debug or a netshoot container joined to its network lets you test connections.
+
+**Words to know**
+- **Triage**: deciding what to check first.
+- **docker logs**: shows a container's output.
+- **docker inspect**: shows full container details, with templates to pick fields.
+- **docker exec**: runs a command inside a running container.
+- **docker events / stats**: a live feed of actions, and live resource use.
+- **docker debug**: attaches a toolbox shell to any container.
+- **netshoot**: an image packed with networking tools for debugging.
+
 ## The triage order
 
 ```bash

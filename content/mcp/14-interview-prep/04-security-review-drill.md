@@ -8,6 +8,22 @@ objectives:
   - Verify fixes with tests
 ---
 
+## Explain it like I'm 10
+
+In this drill you play security inspector. You get a deliberately unsafe MCP server and host setup, find every problem, rank them from most to least dangerous, fix them, and prove the fixes work with tests.
+
+Think of a home safety check. You walk through the house: a door that does not lock, a stove left on, a ladder with a loose rung. You fix the stove first because it is the most dangerous, then the door, then the ladder, and you test each fix.
+
+Tiny example: you find three issues. A command tool runs any shell command (critical). A log tool accepts "../../etc/shadow" and reads files outside the log folder (high). Logs print secret tokens from requests (medium). You fix them in that order, then a test confirms "../../etc/shadow" is now refused.
+
+Words to know:
+- **Security review**: a structured search for weaknesses.
+- **Severity**: how bad a problem is: critical, high, medium, low.
+- **Finding**: one discovered issue with its evidence and impact.
+- **Remediation**: the fix for a finding.
+- **Regression test**: a test that keeps a fixed bug from coming back.
+- **Path traversal**: using "../" to reach files outside the allowed folder.
+
 ## The scenario
 
 A team built `ops-mcp`, a remote server for on-call engineers. Review this code and configuration. Write your

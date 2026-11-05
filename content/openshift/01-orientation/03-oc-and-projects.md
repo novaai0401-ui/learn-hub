@@ -8,6 +8,22 @@ objectives:
   - Configure self-provisioning and the project request template
 ---
 
+## Explain it like I'm 10
+
+oc is the command-line tool for OpenShift. It can do everything kubectl does, plus OpenShift-only things like logging in and starting builds. A project is OpenShift's friendly wrapper around a Kubernetes namespace, with extra rules that let users create their own spaces safely.
+
+Think of a library card that also works at the swimming pool. kubectl is the library card; oc is the same card with extra powers. A project is like a locker you can request from the front desk: you get your own space, with your name on it and a few rules already set up.
+
+Tiny example: "oc login" then "oc new-project shop-dev". OpenShift creates a namespace called shop-dev, makes you its admin, and applies the default template, for example a quota. "oc get pods" works exactly like kubectl.
+
+Words to know:
+- **oc**: OpenShift's command-line tool.
+- **kubectl**: the standard Kubernetes command-line tool.
+- **Namespace**: a named area inside a cluster that separates resources.
+- **Project**: a namespace plus OpenShift metadata and self-service creation.
+- **Project request**: asking the cluster to create a project for you.
+- **Project template**: default objects added to every new project.
+
 ## oc is kubectl plus OpenShift
 
 `oc` embeds the `kubectl` commands (`oc get`, `oc apply`, `oc logs` behave the same) and adds OpenShift ones:

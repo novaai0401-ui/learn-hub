@@ -10,6 +10,24 @@ objectives:
   - Use lock_timeout and statement_timeout defensively
 ---
 
+## Explain it like I'm 10
+
+When the database is slow or stuck, you need to see what it is doing. Postgres has views that show active queries, who is blocking whom, and which queries cost the most over time.
+
+Think of a traffic control room. One screen shows every car on the road right now (pg_stat_activity). Another shows which car is blocking a junction (pg_locks). A daily report lists the roads with the worst jams overall (pg_stat_statements).
+
+Tiny example: query A has been "waiting" for 5 minutes. pg_blocking_pids shows query B holds the lock. Setting lock_timeout to 2 seconds makes a migration fail fast instead of queueing behind B and blocking everyone after it.
+
+**Words to know**
+- **pg_stat_activity**: one row per connection, showing its state and query.
+- **pg_locks**: lists locks held and wanted.
+- **pg_blocking_pids**: returns which processes are blocking a given one.
+- **pg_stat_statements**: an extension that totals time and calls per query shape.
+- **Slow query log**: logging queries that take longer than a limit.
+- **Spill**: a sort or hash too big for work_mem, written to disk.
+- **JIT / parallel query**: compiling expressions at runtime, and splitting a query across workers.
+- **lock_timeout**: give up waiting for a lock after a set time.
+
 ## pg_stat_activity: who is doing what
 
 ```sql setup

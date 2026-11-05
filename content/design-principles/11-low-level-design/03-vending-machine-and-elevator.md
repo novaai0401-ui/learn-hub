@@ -8,6 +8,22 @@ objectives:
   - Design an elevator controller with a pluggable scheduling strategy
 ---
 
+## Explain it like I'm 10
+
+Two design questions that are really about states. A vending machine moves between waiting, has-money, dispensing and so on. An elevator decides which floor to go to next.
+
+**Picture it:** a vending machine is like a board game where each square has its own rules. On "waiting" you can only insert money; on "has money" you can pick an item or ask for a refund. An elevator is like a bus that keeps going in one direction picking people up until nobody further wants to go that way, then turns around.
+
+**Tiny example:** you pick a 65-cent drink, then insert a 100-cent coin. The machine dispenses it and returns 35 cents, largest coins first: 25 and 10. If the item is sold out, the machine says "unavailable" when you pick it, and cancelling while paying refunds your coins. An elevator at floor 3 going up with calls at 5, 7 and 1 stops at 5, 7, then goes down to 1.
+
+**Words to know:**
+- **State pattern**: each state is an object deciding what actions do.
+- **Transition**: moving from one state to another.
+- **Change-making**: working out which coins to return.
+- **SCAN**: the elevator sweeps to the end in one direction, then reverses.
+- **LOOK**: like SCAN, but turns as soon as there are no more requests ahead.
+- **Dispatcher**: the part choosing which elevator answers a call.
+
 ## Vending machine
 
 **Requirements**: select a product, insert coins (5, 10, 25, 100 cents), dispense when paid, return

@@ -8,6 +8,23 @@ objectives:
   - Predict COPY destination paths and know when ADD extracts
 ---
 
+## Explain it like I'm 10
+
+A Dockerfile is the recipe for building an image. FROM picks a starting image, RUN runs commands during the build, COPY puts your files in, and ADD is a COPY with extra surprises.
+
+Think of baking a cake. FROM is choosing a ready-made sponge to start from. RUN is mixing and baking steps. COPY is placing your own decorations on top. ADD is a helper who, if you hand them a wrapped box, unwraps it automatically, and if you give them an address, goes and fetches something from the internet, which you may not want.
+
+Tiny example: FROM node:22-slim, then COPY package.json /app/, then RUN npm ci. Joining apt-get update and apt-get install in one RUN keeps them in one layer, so the package list is never stale. With WORKDIR /app, COPY src ./src copies the contents of src into /app/src.
+
+**Words to know**
+- **Dockerfile**: a text file of build instructions.
+- **FROM**: sets the base image.
+- **Base image**: the image you build on.
+- **RUN**: runs a command and saves the result as a layer.
+- **Shell form vs exec form**: a plain string run by a shell, or a JSON list run directly.
+- **COPY**: copies files from the build context into the image.
+- **ADD**: like COPY, but also unpacks local archives and can download URLs.
+
 ## FROM
 
 ```dockerfile

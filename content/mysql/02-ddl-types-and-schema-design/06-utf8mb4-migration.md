@@ -9,6 +9,22 @@ objectives:
   - Diagnose mojibake, double-encoding and "Illegal mix of collations"
 ---
 
+## Explain it like I'm 10
+
+In MySQL, the old "utf8" character set can only store characters up to 3 bytes, so emoji and some rare characters fail. utf8mb4 stores all characters. Moving a live database to utf8mb4 needs care: indexes have size limits, the connection's character set must match, and different collations on joined columns can cause errors or slow queries.
+
+Think of a label printer that only has three letter slots per character. Most letters fit, but an emoji needs four, so it gets cut off.
+
+Example: inserting a smiley into a utf8 column fails with "Incorrect string value", or in non-strict mode the text is silently cut off at the smiley. A VARCHAR(255) index in utf8mb4 needs up to 1,020 bytes, which used to exceed the old 767-byte limit.
+
+**Words to know**
+- **utf8 (utf8mb3)**: MySQL's older 3-byte UTF-8 subset.
+- **utf8mb4**: full UTF-8, up to 4 bytes per character.
+- **Character set vs collation**: which characters / how they compare.
+- **Index key length limit**: the maximum bytes an index entry may use.
+- **Connection charset**: the character set the client uses to talk to the server.
+- **Collation mismatch**: comparing columns with different collations.
+
 ## Why `utf8` cannot store emoji
 
 UTF-8 encodes a code point in **1 to 4 bytes**. MySQL's historic `utf8` is really

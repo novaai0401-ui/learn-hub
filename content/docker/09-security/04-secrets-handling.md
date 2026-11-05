@@ -8,6 +8,23 @@ objectives:
   - Explain why env vars are a weak but common run-time secret channel
 ---
 
+## Explain it like I'm 10
+
+Secrets, like passwords and keys, can leak from containers in many sneaky ways: build arguments, image layers, environment variables, logs. This lesson shows where they leak and the safe patterns at build time and run time.
+
+Think of a secret password for a club. Writing it on your homework (a layer) means anyone who sees the homework knows it, even if you scribble over it later. Saying it aloud in class (logs) is no better. Instead, whisper it only when needed, and never write it down.
+
+Tiny example: ARG NPM_TOKEN then RUN npm ci leaves the token visible in docker history. A file copied in and deleted in a later step is still in an earlier layer. Instead, use RUN --mount=type=secret at build time. At run time, mount the secret as a file from Kubernetes or Docker secrets, rather than an environment variable that shows in docker inspect.
+
+**Words to know**
+- **Secret**: sensitive data such as passwords, tokens or keys.
+- **Build arg**: a build-time value that can be recorded in image history.
+- **docker history / inspect**: commands that reveal build steps and container config.
+- **Layer leak**: a secret remaining in an earlier image layer.
+- **Secret mount**: a file available only during one build step.
+- **Runtime secret**: a secret given to a running container, ideally as a file.
+- **Secret manager**: a service that stores and hands out secrets, like Vault.
+
 ## Where secrets leak
 
 | Channel | Who can read it |

@@ -8,6 +8,23 @@ objectives:
   - Explain equivalent mutants
 ---
 
+## Explain it like I'm 10
+
+Mutation testing checks whether your tests really catch bugs. It makes small changes to your code, like swapping plus for minus, and runs your tests. If the tests fail, the change was caught. If they still pass, your tests missed something.
+
+It is like a fire drill. You start a pretend fire to see if the alarm goes off. If it stays silent, the alarm needs fixing.
+
+Tiny example: code says "if total greater than 100, free delivery". A mutant changes it to "greater than or equal to 100". If no test tries exactly 100, the mutant survives. Adding that test kills it. Some mutants change nothing a user could ever notice; those are equivalent mutants and cannot be killed.
+
+Words to know:
+- Mutation testing: adding small bugs to see if tests catch them.
+- Mutant: a copy of the code with one small change.
+- Mutation operator: a rule for making changes, like flipping greater to less.
+- Killed: a test failed on the mutant.
+- Survived: all tests passed on the mutant.
+- Mutation score: killed mutants divided by total mutants.
+- Equivalent mutant: a change that behaves exactly like the original.
+
 ## The idea
 
 If you inject a bug and tests still pass, the tests are weak. A **mutant** is your program with one small change. Tests **kill** it by failing; otherwise it **survives**. [Test design](/learn/clean-code/11-testing/01-test-design) has a tiny version. Here we build a real pipeline.

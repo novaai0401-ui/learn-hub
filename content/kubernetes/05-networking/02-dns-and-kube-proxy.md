@@ -9,6 +9,23 @@ objectives:
   - Explain connection-level load balancing and its consequence for long-lived connections
 ---
 
+## Explain it like I'm 10
+
+Inside a cluster, apps find Services by name through DNS, which CoreDNS provides. kube-proxy then makes the Service's address actually reach a Pod, usually by writing network rules on every node.
+
+Think of a school directory. You look up "music room" and get room number 12 (DNS). But room 12 is actually a sign on a door that leads to whichever music teacher is free; the corridor monitor (kube-proxy) redirects you there.
+
+Tiny example: a Pod looks up "shop". Because of search domains and the ndots:5 setting, it first tries shop.default.svc.cluster.local and gets 10.96.0.15. kube-proxy's rules rewrite that address to one of the Pod IPs. But a gRPC client opens one long-lived connection and sends everything over it, so all its requests stick to one Pod: load balancing happens per connection, not per request.
+
+Words to know:
+- **CoreDNS**: the cluster's DNS server.
+- **Service DNS name**: name.namespace.svc.cluster.local.
+- **Search domains / ndots**: suffixes tried automatically / how many dots before a name is treated as complete.
+- **kube-proxy**: programs Service rules on each node.
+- **iptables / IPVS / nftables**: Linux mechanisms kube-proxy can use.
+- **NAT**: rewriting a packet's destination address.
+- **HTTP/2 / gRPC**: protocols that reuse one connection for many requests.
+
 ## DNS records
 
 CoreDNS (a Deployment in `kube-system`, behind the `kube-dns` Service) serves:

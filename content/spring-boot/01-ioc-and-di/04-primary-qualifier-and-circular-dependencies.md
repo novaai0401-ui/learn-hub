@@ -8,6 +8,22 @@ objectives:
   - Implement cycle detection in the mini container
 ---
 
+## Explain it like I'm 10
+
+Sometimes Spring finds two beans that could fill the same need and has to pick one. And sometimes two beans need each other, which makes a loop. This lesson covers how Spring chooses and how it notices loops.
+
+Think of asking for "a pen" when there is a blue pen and a red pen. Marking one as the usual choice (@Primary) or saying "the red one" by name (@Qualifier) settles it. A loop is like two children each refusing to sit until the other sits first; nobody ever sits.
+
+Tiny example: PoliteGreeter and CasualGreeter both fit the Greeter role. Without a hint, Spring stops with an error. Mark CasualGreeter @Primary and it is chosen. If A needs B in its constructor and B needs A, neither can ever be built, so startup fails. Old Spring could patch up loops made with fields or setters, but Spring Boot 2.6 and later refuses those too by default.
+
+**Words to know**
+- **Candidate**: a bean that matches the type being asked for.
+- **@Primary**: marks the default bean when there are several candidates.
+- **@Qualifier**: picks a bean by a name or label.
+- **Injection point**: the constructor parameter or field that needs a bean.
+- **Circular dependency**: beans that depend on each other in a loop.
+- **Cycle detection**: noticing a loop while building beans.
+
 ## Several beans, one injection point
 
 `GreetingService` needs a `Greeter`; two components implement it. Resolution order:

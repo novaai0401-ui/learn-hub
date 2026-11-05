@@ -8,6 +8,22 @@ objectives:
   - Spot outdated advice written for the old exam
 ---
 
+## Explain it like I'm 10
+
+The PMP is a well-known exam for project managers. In July 2026 it changed: fewer tasks to know, more weight on the business world around a project, and more agile and hybrid questions. Knowing the format helps you plan your time and avoid surprises on exam day.
+
+Think of a school test where the teacher announces, "This year there are more questions on the real world and fewer on memorised steps." You would study differently.
+
+Tiny example: 180 questions in 240 minutes is about 1.3 minutes each. After 45 questions at an even pace you should be near minute 60, after 90 near minute 120.
+
+Words to know:
+- **PMP**: Project Management Professional, a certification from PMI.
+- **PMI**: the Project Management Institute, which runs the exam.
+- **Exam content outline**: PMI's official list of what the exam covers.
+- **Domain**: a big area of the exam: People, Process, or Business Environment.
+- **Pretest question**: an unscored question PMI is trying out.
+- **Case-study question**: a longer scenario with several questions about it.
+
 ## What changed, and when
 
 Facts in this lesson come from PMI's *PMP Examination Content Outline, July 2026* (read 2026-10-31). The new exam went live on **9 July 2026** according to several training providers; PMI's document itself is labelled "July 2026". Anything written before that date describes a different exam.

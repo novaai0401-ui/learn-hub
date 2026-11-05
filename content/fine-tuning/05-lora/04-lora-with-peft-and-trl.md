@@ -8,6 +8,22 @@ objectives:
   - Compute trainable parameters for a real architecture
 ---
 
+## Explain it like I'm 10
+
+So far we built LoRA by hand. Real projects use ready-made libraries that do the same thing in a few lines. This lesson shows the real code: describe the adapter, describe the training, start the trainer, then save, load, swap or merge adapters. It also shows how to count how many numbers you are actually training.
+
+Think of baking. You learned to make bread by hand, so you understand the dough. Now you use a bread machine: you set the recipe card (adapter settings) and the program (training settings), press start, and the machine does the kneading.
+
+Tiny example: a model has 28 layers, and each layer has 7 matrices that get an adapter. Add up the small LoRA pieces for every matrix in every layer, and you get the total you train, usually well under 1% of the model.
+
+Words to know:
+- **PEFT**: a Hugging Face library for parameter-efficient methods such as LoRA.
+- **TRL**: a Hugging Face library with trainers for SFT, DPO and RL.
+- **LoraConfig / SFTConfig**: settings objects for the adapter and for the training run.
+- **SFTTrainer**: the class that runs supervised fine-tuning.
+- **Unsloth / Axolotl**: alternative tools; one is faster at low memory, the other uses a single settings file.
+- **All-linear**: put an adapter on every ordinary matrix layer of the model.
+
 ## The code
 
 Versions verified against the docs in October 2026: TRL 1.x (`SFTTrainer`, `SFTConfig`), PEFT 0.21.x (`LoraConfig`; 0.21.2 on PyPI),

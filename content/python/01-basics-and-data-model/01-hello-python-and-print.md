@@ -8,6 +8,24 @@ objectives:
   - Understand that variables are names bound to objects
 ---
 
+## Explain it like I'm 10
+
+Python is a way of writing instructions for a computer in words that look a lot like English. The computer reads them one line at a time, top to bottom. The first thing most people learn is how to make it show something on screen.
+
+Think of a recipe card: you start at step 1 and work down. Giving a value a name is like sticking a label on a jar. The label is not the jar, and two labels can sit on the same jar.
+
+Tiny example: put the label "x" on 40, then move it to 42, and print "x is 42". Stick labels "a" and "b" on one shopping bag, drop an apple in through "b", and looking in "a" shows the apple too, because it is the same bag.
+
+Words to know:
+- **Interpreter**: the program that reads and runs Python.
+- **Bytecode**: a simpler form of your code that the interpreter runs.
+- **print()**: shows values on screen.
+- **Argument**: a value you hand to a function.
+- **sep / end**: what print puts between items / at the end.
+- **Variable**: a name label stuck on a value.
+- **Object**: the actual thing in memory a name points at.
+- **None**: Python's "nothing here" value.
+
 ## Python runs top to bottom
 
 Python is an interpreted, dynamically typed language. The interpreter compiles your source into

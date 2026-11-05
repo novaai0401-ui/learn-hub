@@ -8,6 +8,24 @@ objectives:
   - Redact or block PII and cap model and tool calls
 ---
 
+## Explain it like I'm 10
+
+LangChain ships ready-made middleware for common jobs. One shrinks a long chat by replacing old messages with a short summary. One pauses the agent before a risky tool so a person can approve, edit or reject it. One hides personal details like emails. Others cap how many model or tool calls a run may make.
+
+It is like a class trip with rules. A helper writes a short diary of the morning so nobody has to remember everything. Before buying tickets, the teacher must sign. Name tags are covered in photos. And there is a limit: at most 3 snack stops.
+
+Tiny example: when the chat passes 1,000 tokens, everything except the last 5 messages becomes one summary. The agent wants send_email; it pauses; you change the recipient to team@example.com and resume, and the edited email is sent.
+
+Words to know:
+- **SummarizationMiddleware**: replaces old messages with a summary when a trigger is hit.
+- **Trigger / keep**: when to summarise, and how many recent messages to keep as they are.
+- **Human-in-the-loop (HITL)**: a person reviews an action before it runs.
+- **Interrupt**: the agent pausing and waiting for input.
+- **Command(resume=...)**: how you send the decision and continue.
+- **PII**: personal information, like emails or phone numbers.
+- **Redact / mask / block**: remove it, partly hide it, or refuse to continue.
+- **Call limit**: the most model or tool calls allowed in a run.
+
 ## The built-ins (langchain.agents.middleware)
 
 ```python

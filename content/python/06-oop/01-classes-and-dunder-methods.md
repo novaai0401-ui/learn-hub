@@ -8,6 +8,24 @@ objectives:
   - Overload operators and container protocols (__len__, __getitem__, __contains__)
 ---
 
+## Explain it like I'm 10
+
+A class is a blueprint for your own kind of thing, with its own data and actions. Each thing made from it is an instance. Special double-underscore methods let your things work with +, ==, len and printing.
+
+Think of a star-shaped cookie cutter. The cutter is the class; each cookie is an instance. All share the shape, but each can have its own sprinkles. Special methods teach your cookies the house rules: "when asked how many, say this", "when two are added, do this".
+
+Tiny example: Vec(1, 2) plus Vec(3, 4) gives Vec(4, 6), because you taught + how to add arrows. Vec(1, 2) == Vec(1, 2) is true because you taught == to compare the numbers. A Deck that knows its length and how to hand out card i can be looped over and searched for free.
+
+Words to know:
+- **Class / instance**: the blueprint / one object made from it.
+- **Attribute**: data attached to an object or class.
+- **Class vs instance attribute**: shared by all / owned by one.
+- **__init__**: setup that runs when an instance is made.
+- **Dunder method**: a method Python calls for built-in syntax.
+- **__repr__ / __str__**: developer view / friendly view.
+- **__eq__ / __hash__**: equality / the fingerprint for sets and dicts.
+- **NotImplemented**: "I cannot handle this; try the other side".
+
 ## Classes are objects too
 
 A class body runs once and its names become **class attributes**, shared by every instance.

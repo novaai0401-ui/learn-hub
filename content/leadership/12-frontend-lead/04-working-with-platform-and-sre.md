@@ -8,6 +8,22 @@ objectives:
   - Describe a healthy escalation and on-call split
 ---
 
+## Explain it like I'm 10
+
+Front-end teams rely on platform teams, who provide shared tools and infrastructure, and SRE teams, who look after reliability. A good lead knows how to work with them and what the front-end itself must own.
+
+**Picture it:** a school play. The stage crew (platform) builds lights and sound everyone uses. The safety officer (SRE) makes sure nothing falls down. The actors (front-end) still own their performance: if they forget lines, that is on them, not the crew.
+
+**Tiny example:** real-user monitoring shows 1,000 page loads, 950 of them under 2.5 seconds. That is a 95 percent "good load" SLI, which the front-end team owns and can set a target for.
+
+**Words to know:**
+- **Platform team**: builds shared internal tools and infrastructure.
+- **SRE**: Site Reliability Engineering, focused on reliability and operations.
+- **Team Topologies**: a book naming team types and how they interact: collaboration, X-as-a-service, facilitating.
+- **RUM**: real-user monitoring, measuring what actual users experience.
+- **SLI**: a measured reliability number.
+- **Shared on-call**: teams taking turns to respond to alerts together.
+
 ## Vocabulary that lands well
 
 *Team Topologies* (Skelton and Pais, 2019) names four team types (stream-aligned, platform, enabling, complicated-subsystem) and three interaction modes:

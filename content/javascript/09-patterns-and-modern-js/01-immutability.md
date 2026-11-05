@@ -8,6 +8,22 @@ objectives:
   - Know shallow vs deep copy tools and their limits
 ---
 
+## Explain it like I'm 10
+
+Immutability means not changing data in place. Instead, when something changes, you make a new version and leave the old one as it was. This makes it easy to spot changes (just check if it is a new object) and avoids surprises when two parts of the program share data.
+
+Think of a drawing on paper. Instead of rubbing out and redrawing, you trace a fresh copy with the change. And instead of retracing every part, you reuse the untouched parts as they are, like reusing stickers.
+
+Example: state holds user Ada, whose prefs say theme "light", plus two todos. To switch to "dark" and tick todo 2, you make a new state, a new user, new prefs and a new todo 2, but todo 1 is the very same object as before. Comparing old and new with === shows exactly which parts changed.
+
+**Words to know**
+- **Immutable**: cannot be changed after creation.
+- **const**: stops a variable from being reassigned; it does not freeze the object.
+- **Object.freeze**: makes an object's own properties unchangeable (shallowly).
+- **Structural sharing**: new versions reusing unchanged parts of the old version.
+- **Shallow vs deep copy**: copying only the top level versus copying everything nested.
+- **structuredClone**: a built-in deep copy for most data types.
+
 ## const is not immutability
 
 `const` prevents **reassigning the binding**; the object it points to can still change. `Object.freeze` makes an object's own properties non-writable and non-configurable, but only one level deep.

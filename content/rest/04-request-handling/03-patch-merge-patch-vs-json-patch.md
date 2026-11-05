@@ -8,6 +8,22 @@ objectives:
   - Make PATCH safe with atomic application and If-Match
 ---
 
+## Explain it like I'm 10
+
+PATCH changes part of a resource instead of replacing all of it. But the server needs to know how to read your change. Two standard formats exist: merge patch, which is simple, and JSON Patch, which is a precise list of steps.
+
+Think of correcting a form. Merge patch is handing back a sticky note with only the boxes you want changed: "phone: 0123". To clear a box, you write "null". JSON Patch is a numbered instruction list: "1. replace phone with 0123. 2. remove the second email. 3. check the name is still Ana". If any step fails, none of them happen.
+
+Tiny example: the profile {"name":"Ana","pets":["cat","dog"]}. Merge patch {"pets":["fish"]} replaces the whole pets list. JSON Patch [{"op":"add","path":"/pets/-","value":"fish"}] adds one fish to the end.
+
+Words to know:
+- **PATCH**: an HTTP method for partial changes.
+- **Merge patch (RFC 7396)**: a JSON object of fields to set, with null to remove.
+- **JSON Patch (RFC 6902)**: a list of operations like add, remove, replace, move, copy and test.
+- **JSON Pointer**: a path into a JSON document, like /pets/0.
+- **Atomic**: all changes happen, or none do.
+- **Accept-Patch**: a header listing patch formats a server supports.
+
 ## Why PATCH needs a format
 
 `PUT` replaces the whole representation; a client that omits a field it did not know about deletes it

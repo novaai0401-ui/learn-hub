@@ -8,6 +8,24 @@ objectives:
   - Measure the recall vs work trade-off and define recall@k for ANN
 ---
 
+## Explain it like I'm 10
+
+To find the vectors nearest a question, the simplest way is to compare the question with every stored vector. That is perfectly accurate, but it gets slow with hundreds of millions of them. IVF speeds things up by only checking a few groups.
+
+Imagine looking for a friend at a huge school. Brute force means checking every classroom. IVF means the school is split into neighbourhoods, each with a meeting spot. You see which meeting spots are closest to where your friend probably is, and only search those neighbourhoods.
+
+Tiny example: 2,000 vectors split into 32 groups of about 60. Checking only the nearest group means looking at about 60 vectors instead of 2,000, but you may miss friends sitting just over the border in the next group. Checking 4 groups finds more of them for about 4 times the work.
+
+Words to know:
+- **Brute force (exact k-NN)**: comparing the query with every vector.
+- **ANN (approximate nearest neighbour)**: faster search that may miss a few true neighbours.
+- **ANN recall@k**: what share of the true top-k the fast search found.
+- **k-means**: a method that groups points around centre points.
+- **Centroid**: the centre point of a group.
+- **nlist**: how many groups we create.
+- **nprobe**: how many nearest groups we search per query.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

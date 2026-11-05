@@ -9,6 +9,23 @@ objectives:
   - Avoid service worker update and versioning traps
 ---
 
+## Explain it like I'm 10
+
+Three tools to keep a site fast. Budgets stop pages from slowly getting bigger. Caching headers tell browsers and CDNs how long to keep files. Service workers are scripts that can serve files even when offline.
+
+**Picture it:** a school bag weight limit checked at the gate (budget). Labels on lunchbox food: "eat within a year, never changes" for a sealed snack, versus "check with the cook first" for today's soup (caching headers). A service worker is a helper standing at the classroom door who can hand you a stored copy if the kitchen is closed.
+
+**Tiny example:** a CI check fails if the main bundle goes over 170 KB compressed. A hashed file `app.a1b2.js` is sent with `Cache-Control: max-age=31536000, immutable`. The HTML page gets `no-cache`, meaning "always check with the server", so new releases are found quickly.
+
+**Words to know:**
+- **Performance budget**: a limit on size or timing enforced automatically.
+- **Cache-Control**: the header controlling caching.
+- **max-age**: seconds a response stays fresh.
+- **immutable**: the file will never change.
+- **ETag / validator**: a version tag used to ask "has this changed?".
+- **stale-while-revalidate**: use the old copy while fetching a new one.
+- **Service worker**: a background script intercepting network requests.
+
 ## Budgets
 
 A budget is a limit the build is not allowed to exceed, checked on every PR:

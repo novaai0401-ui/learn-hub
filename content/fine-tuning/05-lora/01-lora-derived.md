@@ -8,6 +8,22 @@ objectives:
   - Count LoRA parameters for any matrix and rank
 ---
 
+## Explain it like I'm 10
+
+Changing every number in a giant model is expensive. LoRA is a shortcut based on one observation: the change fine-tuning needs is usually simple, so it can be described with far fewer numbers. LoRA freezes the original and trains only two thin pieces whose product is the change.
+
+Think of a huge mosaic wall. Instead of repainting thousands of tiles one by one, you lay a thin, clear sheet on top with a simple pattern made from a few thin strips: a few columns of colours and a few rows of strengths. Multiplied together they tint every tile; the number of strips is the rank. The wall is untouched, and the sheet peels off.
+
+Tiny example: a grid of 4,096 by 4,096 numbers has about 16.8 million entries. LoRA with rank 16 uses two thin strips totalling about 131,000 numbers, under 1% of the size. The second strip starts at zero, so on day one the sheet is perfectly clear and the model behaves exactly like before.
+
+Words to know:
+- **Matrix**: a grid of numbers; a model's layers are mostly matrices.
+- **Rank**: how many independent patterns a matrix can express; low rank means simple.
+- **LoRA (low-rank adaptation)**: training two small matrices A and B whose product is the update.
+- **Alpha**: a constant that, divided by the rank, sets how strongly the update is applied.
+- **Merging**: adding the update into the original grid so serving needs no extra step.
+- **Singular values**: numbers that measure how much each independent pattern contributes.
+
 ## The hypothesis
 
 Fine-tuning changes a pretrained weight matrix `W₀ ∈ ℝ^{d×k}` into `W₀ + ΔW`. Aghajanyan et al. (2020) showed

@@ -8,6 +8,24 @@ objectives:
   - Explain MMLU, HellaSwag, GSM8K, HumanEval and the unbiased pass@k estimator
 ---
 
+## Explain it like I'm 10
+
+How do we grade a base model? One way is perplexity on text it never saw: how surprised it is by each next token. Lower means it predicts better. Two catches. Give every token enough earlier text by sliding the window along. And tokenizers chop text differently, so fair comparisons measure per byte, not per token.
+
+The other way is benchmarks: standard tests. Some are multiple choice (which answer does the model find most likely?), some are maths problems marked on the final number, and some are coding tasks where we run the code against tests.
+
+Analogy: school exams. Different subjects, a fixed marking scheme, and they only mean something if nobody saw the questions in advance. A model that read the test in training is like a student who saw the answer sheet.
+
+Tiny example: pass@k for code. If 3 of 20 attempts pass, then picking one attempt at random passes 3 out of 20 times, so pass@1 is 0.15. Allowing more tries raises the chance at least one passes.
+
+Words to know:
+- **Perplexity**: e raised to the average loss; roughly how many choices the model feels it has.
+- **Sliding-window evaluation**: scoring with overlapping windows so each token has plenty of context.
+- **Bits per byte**: loss measured per byte of text, fair across tokenizers.
+- **Benchmark**: a standard test set with a fixed scoring rule.
+- **pass@k**: the chance at least one of k generated programs passes the tests.
+- **Contamination**: test questions leaking into training data.
+
 ## Perplexity on held-out text
 
 Perplexity is `exp(mean NLL)` over the tokens of held-out text. Two details matter:

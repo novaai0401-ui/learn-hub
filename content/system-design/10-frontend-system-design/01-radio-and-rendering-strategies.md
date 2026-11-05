@@ -8,6 +8,24 @@ objectives:
   - Choose a rendering strategy per route in Next.js
 ---
 
+## Explain it like I'm 10
+
+Front-end system design rounds ask you to design a web app or a component. RADIO is a five-step checklist for running that conversation. Rendering strategies are the choices for where and when a page's HTML gets made: in the browser, on the server per visit, or ahead of time.
+
+Think of a restaurant. CSR is handing the customer ingredients and a recipe: cheap for the kitchen, but they wait while it cooks. SSR is cooking each dish fresh when ordered. SSG is pre-made sandwiches on a shelf: instant, but only as fresh as when they were made. ISR is the shelf being restocked every few minutes. Hydration is the moment a dish that looks ready actually becomes edible: the page is visible before buttons work.
+
+Tiny example: a blog post that changes once a week suits SSG or ISR; a personal dashboard needs SSR; a marketing page can be fully static.
+
+Words to know:
+- **RADIO**: Requirements, Architecture, Data model, Interface (API), Optimisations.
+- **CSR**: client-side rendering, the browser builds the page with JavaScript.
+- **SSR**: server-side rendering, the server builds HTML on each request.
+- **SSG**: static site generation, HTML built at deploy time.
+- **ISR**: incremental static regeneration, static pages rebuilt after a set time.
+- **Hydration**: attaching interactivity to server-made HTML in the browser.
+- **TTFB / LCP**: time to the first byte / time until the main content appears.
+- **Server Components**: React components that run only on the server.
+
 ## RADIO (GreatFrontEnd's framework)
 
 ```text

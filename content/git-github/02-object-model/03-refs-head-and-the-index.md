@@ -8,6 +8,23 @@ objectives:
   - Describe the index file and its stages
 ---
 
+## Explain it like I'm 10
+
+Commit ids are long and hard to remember, so Git gives them friendly names called refs. A branch is a ref, a tag is a ref, and HEAD is the special name that means "where I am right now". The index is the file that records what your next commit will contain.
+
+Think of bookmarks in a big book. "main" is a bookmark on page 42. HEAD is your finger, usually resting on a bookmark, so when you add a page the bookmark moves forward with you. If you put your finger directly on page 30 without a bookmark, that is "detached HEAD": new pages you add there have no bookmark and can get lost.
+
+Tiny example: HEAD points to main, and main points to commit a1b2. You commit; main moves to c3d4, and HEAD still points to main.
+
+Words to know:
+- **Ref**: a name that stores a commit id.
+- **Branch**: a ref that moves forward when you commit on it.
+- **HEAD**: a pointer to the branch (or commit) you have checked out.
+- **Symbolic ref**: a ref that points to another ref instead of an id.
+- **Detached HEAD**: HEAD points straight at a commit, not at a branch.
+- **packed-refs / reftable**: compact files that store many refs at once.
+- **Index**: a list of paths, blob ids and file details for the next commit.
+
 ## Refs are names for object ids
 
 Objects have unmemorable ids. **Refs** are human names stored under `.git/refs/`:

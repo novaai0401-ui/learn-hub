@@ -8,6 +8,23 @@ objectives:
   - Plan a zero-downtime schema change with expand and contract
 ---
 
+## Explain it like I'm 10
+
+SQLModel lets one class act as both a Pydantic model and a database table. Alembic tracks database changes as numbered migration scripts. Careful migrations let you change the database without taking the app down.
+
+Think of a house blueprint and a builder's log. SQLModel is one blueprint used by both the architect and the builder. Alembic is the log: "step 1, add kitchen; step 2, add window". To rebuild a road without closing it, you build the new lane first, move traffic, then remove the old lane.
+
+Tiny example: class Hero(SQLModel, table=True) becomes the hero table. Alembic autogenerate notices a new column and writes a migration, but can miss things like a renamed column. To rename, add the new column, copy data, switch the app, then drop the old column later.
+
+**Words to know**
+- **SQLModel**: a library combining Pydantic and SQLAlchemy models.
+- **Table model / data model**: a class mapped to a table, or one used only for API data.
+- **Alembic**: a migration tool for SQLAlchemy.
+- **Migration**: a versioned script that changes the database schema.
+- **Autogenerate**: Alembic comparing models to the database to draft a migration.
+- **Expand / contract**: add first, remove later, for zero downtime.
+- **Zero downtime**: changing things without the app going offline.
+
 ## SQLModel in one screen
 
 SQLModel (by FastAPI's author) makes one class both a **Pydantic model** and a **SQLAlchemy table**.

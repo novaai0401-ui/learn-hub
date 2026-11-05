@@ -9,6 +9,23 @@ objectives:
   - Reconstruct a startup timeline from kubectl events
 ---
 
+## Explain it like I'm 10
+
+Pod startup latency is the time from asking for a Pod to that Pod actually receiving traffic. It is made of several steps in a row, and each can be measured and shortened.
+
+Think of getting a pizza. Ordering (API write), the shop choosing a cook (scheduling), getting ingredients (pulling the image), baking (container start), checking it looks right (readiness), and finally delivery to your door (added to the Service). The total wait is all of these added up; speeding up delivery does not help if the oven is slow.
+
+Tiny example: scheduling 0.2 seconds, image pull 18 seconds, container start 1 second, app warm-up 8 seconds, readiness 5 seconds, endpoint update 1 second: about 33 seconds. The biggest slice is the image pull, so a smaller image or a pre-pulled cache helps most.
+
+Words to know:
+- **Latency**: how long something takes.
+- **Scheduling latency**: time to choose a node.
+- **Image pull**: downloading the container image to the node.
+- **Readiness**: when the Pod is ready for traffic.
+- **Endpoint propagation**: time for the Service to start sending traffic.
+- **Critical path**: the chain of steps that decides total time.
+- **Events**: timestamped records like "Pulled" and "Started".
+
 ## The breakdown
 
 A senior answer to "why does scaling up take 90 seconds?" walks this chain and names the slowest link.

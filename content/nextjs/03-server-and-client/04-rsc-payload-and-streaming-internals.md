@@ -8,6 +8,21 @@ objectives:
   - Use server-only and client-only to make boundary mistakes fail the build
 ---
 
+## Explain it like I'm 10
+
+When server components render, Next.js sends their result in a special compact format, often called the flight format. It describes what to show and points to client components to load. It arrives in pieces, so the page can start showing before everything is ready. Two marker packages stop code from being imported on the wrong side.
+
+Think of a flat-pack furniture delivery that arrives in several boxes. The first box has the instructions and frame, so you can start building; later boxes fill in the drawers.
+
+Example: the payload has numbered rows like "row 0: a main with an h1 saying Shop", "row 1: client component Cart from app/cart.tsx, load its chunk", and "row 2: the product list", which arrives later to fill a Suspense hole. Importing "server-only" in a database file makes the build fail if a client component imports it.
+
+**Words to know**
+- **RSC payload**: the serialized output of Server Components.
+- **Flight format**: React's line-based wire format for that payload.
+- **Streaming**: sending a response in chunks as they become ready.
+- **Inlining**: embedding the payload inside the HTML for the first load.
+- **server-only / client-only**: packages that error when imported on the wrong side.
+
 ## Two streams, one response
 
 A first load of an App Router page produces **two representations** of the same render:

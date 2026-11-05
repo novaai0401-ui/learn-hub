@@ -8,6 +8,23 @@ objectives:
   - Predict what HITL reviews when one model turn proposes several tool calls
 ---
 
+## Explain it like I'm 10
+
+An agent sees three kinds of information: the chat messages, its saved state, and private details about the current request, such as which customer is asking. That last kind, runtime context, goes to tools and middleware; the model only sees it if your code writes it into the prompt, and it can never change it. This lesson also covers MCP, a standard way to borrow tools from another program, and what happens when one model turn asks for several risky tools at once.
+
+It is like a pizza delivery driver. The driver can see the order (messages), but the customer's address is printed on the box by the shop (context); the driver cannot just choose a different address.
+
+Tiny example: tenant "school-7" is passed as context. The model calls lookup_orders(); the tool reads tenant from context, so it can only see school-7's orders. If one turn proposes two calls to tools that need review, the reviewer gives two decisions, in the same order; unreviewed tools just run.
+
+Words to know:
+- **Runtime context**: per-request data given to tools and middleware, hidden from the model.
+- **context_schema**: the shape of that context.
+- **ToolRuntime**: an object a tool can receive to read context, state and the store.
+- **Tenant**: one customer organisation in a shared app.
+- **MCP (Model Context Protocol)**: a standard for programs to offer tools to AI apps.
+- **MCP server**: a program that offers tools over MCP.
+- **Adapter**: code that turns MCP tools into LangChain tools.
+
 ## Three kinds of data an agent sees
 
 | Kind | Lives in | Who sees it | Example |

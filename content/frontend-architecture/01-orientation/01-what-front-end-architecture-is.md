@@ -8,6 +8,21 @@ objectives:
   - Score options against weighted criteria instead of arguing from taste
 ---
 
+## Explain it like I'm 10
+
+Front-end architecture is the set of big decisions about how a website's code is organised, built, shipped and kept fast as more people work on it. A senior engineer owns those decisions and has to explain the trade-offs.
+
+**Picture it:** planning a town rather than building one house. One house just needs walls and a roof. A town needs roads, water pipes, rules about where shops go, and room to grow, so that hundreds of builders can work without getting in each other's way.
+
+**Tiny example:** one developer can keep a small app in one folder. With 8 teams, you must decide: one app or several, one shared button library or many, how to release safely. Each choice gains something and costs something; making that explicit is the job.
+
+**Words to know:**
+- **Architecture**: the high-level structure and the decisions behind it.
+- **Trade-off**: gaining one quality by giving up another.
+- **Forces**: pressures such as speed, team size, reliability and cost.
+- **Constraint**: a fixed limit, like a deadline or browser support.
+- **Non-functional requirement**: a quality like performance or accessibility, not a feature.
+
 ## The job at senior level
 
 A mid-level engineer is asked "how do I build this component?". A senior or lead is asked "how should twelve teams build, ship and run this product for five years?". Front-end architecture is the set of decisions that are **expensive to change later**:

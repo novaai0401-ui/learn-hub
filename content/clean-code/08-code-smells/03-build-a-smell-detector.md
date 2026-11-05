@@ -8,6 +8,21 @@ objectives:
   - Sketch a real ESLint custom rule
 ---
 
+## Explain it like I'm 10
+
+In this lesson you build a small tool that reads code and points out smells automatically. Simple text searching works for easy cases, but code has structure, so a real tool needs to understand that structure.
+
+Think of finding all the sentences in a book that are questions. Looking for a "?" works mostly, until you hit a question mark inside a quote. To be right, you need to understand the sentence, not just spot a symbol.
+
+Tiny example: to measure how deeply code is nested, you count curly braces. But the text `log("{{{{")` holds four braces inside a string. Counting blindly says depth 7; removing the strings first gives the true answer, 3.
+
+Words to know:
+- **Regex**: a pattern for searching text, powerful but blind to structure.
+- **Scanner**: a small tool that walks through code character by character, here after stripping strings out.
+- **AST**: an "abstract syntax tree", a tree picture of the code's structure that tools can walk.
+- **False positive**: the tool flags something that is actually fine.
+- **Report**: a summary such as each function's length and nesting.
+
 ## Regex hits a wall
 
 A regex sees `"{"` inside a string as a brace. Real tools parse source into an **AST** and visit nodes. ESLint uses this design: a rule registers visitors for node types.

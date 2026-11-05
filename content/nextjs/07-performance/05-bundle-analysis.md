@@ -8,6 +8,22 @@ objectives:
   - Enforce a per-route budget in CI
 ---
 
+## Explain it like I'm 10
+
+The browser has to download and run all your client JavaScript, so smaller is faster. Bundle analysis tools draw a map of what is inside your bundle and why. Common culprits are big libraries, "barrel" files that pull in far more than you use, and code that accidentally became client code. Budgets in your build pipeline stop size from creeping up.
+
+Think of packing a school bag. The analysis is tipping it out on the floor to see what is making it heavy. A barrel file is a box labelled "stationery" that you grabbed for one pencil but which holds 200 items.
+
+Example: importing one icon from an icon library's index pulls in 500 icons. optimizePackageImports, or importing the single icon file, brings it back to one.
+
+**Words to know**
+- **Bundle**: the packaged JavaScript sent to the browser.
+- **Bundle analyzer**: a tool visualising bundle contents.
+- **Module graph**: the network of imports between files.
+- **Barrel file**: an index file re-exporting many modules.
+- **optimizePackageImports**: a Next.js setting that imports only used parts of listed packages.
+- **Bundle budget**: a size limit checked in CI.
+
 ## The tools in 16
 
 | Bundler | Tool | How |

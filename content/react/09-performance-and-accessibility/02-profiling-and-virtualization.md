@@ -8,6 +8,21 @@ objectives:
   - Implement the windowing calculation used by virtualized lists
 ---
 
+## Explain it like I'm 10
+
+Before speeding things up, measure. The React Profiler shows which components rendered and how long they took; browser tools show the bigger picture. Web Vitals measure how fast a page feels to users. For very long lists, virtualization draws only the rows you can see.
+
+Think of a long train with 10,000 windows. Instead of painting every window, you only paint the ten in front of the passenger, and repaint as the train moves.
+
+Example: a list of 10,000 rows at 40 pixels each in a 400-pixel box. Only 10 rows fit, so React draws those plus a few extra (overscan) instead of 10,000. Scroll down 4,000 pixels and rows 100 to 109 are the visible ones, with the overscan rows drawn on either side.
+
+**Words to know**
+- **Profiler**: a tool recording what rendered and how long it took.
+- **Flamegraph**: a chart of components and their render times.
+- **Web Vitals (LCP, INP, CLS)**: loading speed, responsiveness and layout stability measures.
+- **Virtualization (windowing)**: rendering only visible items.
+- **Overscan**: rendering a few extra items beyond the visible area.
+
 ## Measure first
 
 Tools, in the order you would use them:

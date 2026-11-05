@@ -8,6 +8,28 @@ objectives:
   - Explain pre-norm vs post-norm and RMSNorm
 ---
 
+## Explain it like I'm 10
+
+Normalization layers keep numbers flowing through a network at a sensible size, making training faster and steadier. The two big ones differ only in **which numbers** they compare.
+
+Story: a teacher's table of test scores, one row per student, one column per subject.
+
+- **Batch norm** adjusts each subject column using the class: "how did you do in maths compared with today's class?" It needs a group to compare with, so when testing one student later it uses averages remembered from training.
+- **Layer norm** adjusts each student's row on its own: "how was your maths compared with your other subjects?" It never needs other students, so it behaves the same in training and real use. That is why transformers use it.
+
+Afterwards, two learnable knobs stretch and shift the result again, in case the network wants a different scale.
+
+Tiny example: 3 students, 2 subjects: (1, 10), (2, 20), (3, 30). Batch-norm averages are per subject: 2 and 20. Layer-norm averages are per student: 5.5, 11 and 16.5.
+
+Words to know:
+
+- **Normalize**: shift to average zero, scale to typical size one.
+- **Running statistics**: averages remembered for test time.
+- **Gamma and beta**: the learned stretch and shift.
+- **RMSNorm**: a cheaper layer norm that only rescales.
+- **Pre-norm / post-norm**: normalizing before a block, or after adding its output back.
+- **Epsilon**: a tiny number preventing division by zero.
+
 ## The operation
 
 Both normalize activations to zero mean and unit variance, then apply a learned scale γ and shift β so

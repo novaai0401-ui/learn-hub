@@ -8,6 +8,24 @@ objectives:
   - Orchestrate checkout as a saga with idempotent steps and compensations
 ---
 
+## Explain it like I'm 10
+
+This case study designs the back end of an online shop's checkout: the cart, the price with discounts and tax, holding stock while you pay, and taking payment, all without selling more items than exist or charging anyone twice.
+
+Think of a toy shop with a shelf and a "set aside" basket. When you start paying, the shopkeeper puts your toy in the set-aside basket for 15 minutes, so nobody else can buy it. If you pay, it is yours; if you walk away, it goes back on the shelf. The shopkeeper counts in whole pennies, never fractions, so totals always add up.
+
+Tiny example: 5 toys in stock. Ana sets aside 3, so 2 are available. Ben asks for 3 and is told no. Ana's 15 minutes run out, the 3 go back, and now Ben can have them.
+
+Words to know:
+- **Cart**: the list of items a shopper intends to buy.
+- **Quote**: the confirmed price at checkout, honoured for a short time.
+- **Minor units**: money stored as whole cents, not decimal numbers.
+- **Inventory reservation**: holding stock for an order for a limited time.
+- **Overselling**: selling more items than you actually have.
+- **Saga**: a chain of steps across services with undo steps if one fails.
+- **Authorise / capture**: reserving money on a card / actually taking it.
+- **Hot SKU**: one product that gets a flood of orders, like in a flash sale.
+
 ## 1. Requirements
 
 **Functional.** Browse products, maintain a cart, see a price with promotions and tax, check out (address, shipping, payment), get an order confirmation, track order status, cancel and refund.

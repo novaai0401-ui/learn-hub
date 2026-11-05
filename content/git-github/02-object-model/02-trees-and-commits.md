@@ -8,6 +8,21 @@ objectives:
   - Explain why changing one file changes every ancestor-dependent id
 ---
 
+## Explain it like I'm 10
+
+Blobs store file contents, but a project also needs folders, names and history. Git adds two more kinds of objects: trees, which list what is in a folder, and commits, which point to a tree and to the commit before them.
+
+Imagine a scrapbook. Each page (a commit) has a table of contents (a tree) saying which photos (blobs) go where, plus a note saying "this page comes after page 7". Because each page's label is computed from everything on it, including the label of the page before, nobody can quietly change an old page without every later label changing too.
+
+Tiny example: commit C2 points to tree T2 and to parent C1. If someone edits a file inside C1, C1 gets a new id, so C2 would need a new id as well. History is tamper-evident.
+
+Words to know:
+- **Tree**: an object listing names, file modes and the ids of blobs or other trees.
+- **Commit object**: an object with a tree id, parent id(s), author, committer and message.
+- **Parent**: the commit that came just before.
+- **Merkle DAG**: a graph where each node's id depends on the ids it points to.
+- **DAG**: a graph whose arrows never loop back.
+
 ## Tree objects
 
 A tree is a binary list of entries, each `"<mode> <name>\0"` followed by the **raw 20-byte** object id (not hex).

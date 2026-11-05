@@ -8,6 +8,23 @@ objectives:
   - Gate deployment with can-i-deploy
 ---
 
+## Explain it like I'm 10
+
+When two services talk, each team can change things and break the other. Pact lets the calling side record exactly what it expects, then the answering side checks it can meet that. A tool called can-i-deploy says whether a version is safe to release.
+
+It is like a party order. You write "10 pizzas, each with a name and price". The pizza shop checks it can deliver exactly that before the party, so nobody finds out too late.
+
+Tiny example: the web app expects user objects with "id" as a number and "name" as text. The users service changes "name" to "fullName". Its Pact check fails, and can-i-deploy says no. Matching by shape means any number for id is fine, not just 1.
+
+Words to know:
+- Contract: the agreed shape of requests and responses.
+- Consumer: the service that calls another.
+- Provider: the service that answers.
+- Pact: a contract testing tool.
+- Provider verification: the provider replaying the contract against itself.
+- Broker: a shared store of contracts and results.
+- can-i-deploy: a check that a version is compatible with others in an environment.
+
 ## The problem
 
 Each team mocks the other's API. Both suites are green, and the integration breaks in production. End-to-end environments catch it, but they are slow, flaky and shared. A **contract test** checks the

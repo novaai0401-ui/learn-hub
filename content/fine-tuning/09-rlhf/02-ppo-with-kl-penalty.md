@@ -8,6 +8,23 @@ objectives:
   - Show reward hacking and how beta controls it
 ---
 
+## Explain it like I'm 10
+
+Once you have a reward model, you can train the assistant to get high scores from it. PPO is a careful way to do that. But the reward model is only a guess at what people want, so we add a leash called a KL penalty that stops the assistant from drifting too far from how it used to talk.
+
+Think of a dog learning tricks for treats. If the treat-giver has a quirk, like always giving a treat when the dog barks, a clever dog will just bark all day. The leash keeps the dog near its owner, so it learns real tricks instead of exploiting the quirk. PPO adds another rule: never change your habits too much in a single lesson.
+
+Tiny example: the reward model loves a long, flattering answer. With a short leash, the assistant still mostly gives good answers. With a long leash, it starts flattering every time: the reward goes up while real quality goes down.
+
+Words to know:
+- **Policy**: the model being trained, seen as a rule for choosing answers.
+- **Reference model**: the frozen starting model the policy is compared against.
+- **KL divergence**: a measure of how different two probability distributions are.
+- **Beta**: how strong the KL leash is; larger beta means stay closer.
+- **PPO (proximal policy optimization)**: a reinforcement learning method with clipped, careful updates.
+- **Advantage**: better or worse than expected.
+- **Reward hacking**: getting a high score by exploiting the reward model's mistakes.
+
 ## The objective
 
 ```

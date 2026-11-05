@@ -8,6 +8,22 @@ objectives:
   - Predict when produce requests fail with NOT_ENOUGH_REPLICAS
 ---
 
+## Explain it like I'm 10
+
+When a producer sends a record, it can choose how much confirmation to wait for. The acks setting says how many copies must have it, and min.insync.replicas sets the smallest number of in-sync copies allowed before writes are refused.
+
+Think of handing in homework. acks=0: you drop it on the desk and walk away. acks=1: the teacher nods. acks=all: the teacher and every helper currently keeping up have each written it in their records. min.insync.replicas=2 adds a rule: if fewer than 2 people are present to record it, the teacher refuses homework rather than risk losing it.
+
+Tiny example: replication factor 3, min.insync.replicas 2, acks=all. If one broker is down, writes still succeed with 2 copies. If two are down, the producer gets an error instead of a false "saved".
+
+Words to know:
+- **acks**: how many replicas must confirm a write (0, 1 or all).
+- **Replication factor**: total copies of each partition.
+- **min.insync.replicas**: minimum in-sync copies needed for acks=all writes.
+- **Durability**: not losing data that was confirmed.
+- **Availability**: still accepting writes when things fail.
+- **NotEnoughReplicas**: the error when too few in-sync replicas remain.
+
 ## acks
 
 | `acks` | Leader responds when | Can lose acknowledged data when |

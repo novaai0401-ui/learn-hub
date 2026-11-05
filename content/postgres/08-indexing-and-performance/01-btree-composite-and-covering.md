@@ -8,6 +8,23 @@ objectives:
   - Build covering indexes with INCLUDE for index-only scans
 ---
 
+## Explain it like I'm 10
+
+An index is a sorted shortcut that helps Postgres find rows without reading the whole table. A composite index sorts by several columns, and the order of those columns decides which questions it can answer fast.
+
+Think of a phone book sorted by surname, then first name. Finding "Smith, Ann" is quick. Finding everyone called "Ann" is not, because first names are only sorted inside each surname. That is the leftmost-prefix rule.
+
+Tiny example: an index on (city, age). "People in Leeds aged 10" is fast. "People in Leeds" is fast. "People aged 10 anywhere" cannot use it well. If the index also holds the name column, Postgres can answer from the index alone.
+
+**Words to know**
+- **Index**: an extra sorted structure for fast lookups.
+- **B-tree**: the default index type, a balanced sorted tree.
+- **Composite index**: an index on more than one column.
+- **Leftmost prefix**: an index helps queries that use its first columns in order.
+- **Covering index**: an index that contains every column a query needs.
+- **INCLUDE**: adds extra columns to an index without sorting by them.
+- **Index-only scan**: answering a query from the index without visiting the table.
+
 ## What an index is
 
 ```sql setup

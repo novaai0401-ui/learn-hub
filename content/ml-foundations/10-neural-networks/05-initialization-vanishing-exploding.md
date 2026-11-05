@@ -8,6 +8,28 @@ objectives:
   - Diagnose and fix vanishing and exploding gradients
 ---
 
+## Explain it like I'm 10
+
+Before a network learns, its weights need starting values. Pick badly and the signal fades to nothing or blows up as it passes through many layers.
+
+Rule one: do not start every weight the same. Identical neurons get identical feedback and stay twins forever, so 100 neurons act like 1. Random starts break the tie.
+
+Rule two: get the size right. Picture whispers down a line of children. If each speaks a bit quieter than they heard, after 20 children there is silence; a bit louder and it becomes shouting. **Xavier** and **He** initialization choose weight sizes so each layer keeps the volume steady; He doubles it for ReLU, which silences about half the signal.
+
+The same fading or exploding happens to gradients flowing backwards. **Residual connections** are a direct telephone line beside the whisper chain: the message always gets through.
+
+Tiny example: if each sigmoid layer passes on at most a quarter of the gradient, after 10 layers a quarter multiplied by itself 10 times survives: under one millionth.
+
+Words to know:
+
+- **Initialization**: choosing starting weights.
+- **Symmetry breaking**: making neurons start different.
+- **Variance**: the typical spread of values.
+- **Xavier / He**: weight-size rules for tanh-like and ReLU layers.
+- **Vanishing / exploding gradients**: gradients shrinking to nearly zero or growing huge.
+- **Saturation**: an activation gone flat, slope near zero.
+- **Gradient clipping**: capping gradient size.
+
 ## Symmetry breaking
 
 If every weight starts equal (say 0), every hidden unit computes the same thing and gets the same

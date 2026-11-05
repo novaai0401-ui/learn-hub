@@ -9,6 +9,21 @@ objectives:
   - Reason about grace periods with a timeline model
 ---
 
+## Explain it like I'm 10
+
+When a server is being replaced, it should finish the requests it has, stop taking new ones, close connections cleanly, then exit. Kubernetes signals this by sending SIGTERM, then kills the process after a grace period. Some setups stop Node from receiving that signal, and there is a short race where traffic still arrives after the signal.
+
+Think of closing a shop at night. You flip the sign to "closed", serve the customers already inside, lock the till, then turn off the lights, rather than switching the lights off with people still shopping.
+
+Example: on SIGTERM, make the readiness check answer 503 and keep serving for about 5 seconds while the load balancer stops sending traffic. Then call server.close(), drop idle keep-alive connections, wait for in-flight requests, close the database pool, and exit. If all that is not done within the grace period (30 seconds by default, counted from when the pod started terminating), Kubernetes sends SIGKILL and the exit code is 137.
+
+**Words to know**
+- **Graceful shutdown**: finishing work cleanly before exiting.
+- **SIGTERM / SIGKILL**: polite stop signal / forced kill that cannot be caught.
+- **Grace period**: time allowed between SIGTERM and SIGKILL.
+- **PID 1**: the first process in a container, which by default ignores signals without handlers.
+- **Endpoint removal race**: traffic still arriving because the load balancer has not updated yet.
+
 ## What Kubernetes does
 
 When a pod is deleted (rolling update, scale-down, node drain):

@@ -8,6 +8,21 @@ objectives:
   - Size surge against capacity headroom
 ---
 
+## Explain it like I'm 10
+
+A rolling update replaces old copies of an app with new ones a few at a time, so the service stays up. Two dials control it: how many extra copies you may add, and how many may be missing at once.
+
+Think of swapping the players on a football team one by one during a match. maxSurge is how many extra players may briefly stand on the pitch. maxUnavailable is how many positions may be empty at once. More extras means faster swaps but more crowding; more empty spots means faster swaps but weaker defence for a moment.
+
+Tiny example: 10 copies, maxSurge 2, maxUnavailable 1. At peak you may have 12 running, and never fewer than 9 ready. Each step adds new copies, waits until they are ready, then removes old ones, so if each new copy takes 30 seconds to be ready the whole rollout takes several minutes.
+
+Words to know:
+- **Replica / pod**: one running copy of the app.
+- **maxSurge**: extra copies allowed above the desired count.
+- **maxUnavailable**: copies allowed to be not ready during the update.
+- **Ready**: passing its readiness check and able to take traffic.
+- **Peak pods / minimum capacity**: most copies at once / fewest ready at once.
+
 ## The two bounds
 
 For desired replicas `N`, Kubernetes keeps total pods at or below `N + maxSurge` and available pods at or above `N - maxUnavailable`. Both cannot be 0, because then nothing could move. The real controller is taught in the Kubernetes track (`04-workloads/01-deployments-rolling-update`); here is the design consequence.

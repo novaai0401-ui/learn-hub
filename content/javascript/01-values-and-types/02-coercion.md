@@ -8,6 +8,22 @@ objectives:
   - Explain the famous [] + {} and [] == ![] results from the spec, not from memory
 ---
 
+## Explain it like I'm 10
+
+Sometimes you ask JavaScript to combine two values of different kinds, like adding a word to a number. Instead of refusing, it quietly converts one of them first. That quiet conversion is called coercion, and it follows fixed rules, so the results are predictable once you know the rules.
+
+Picture a shop that only takes coins. You hand over a paper note, and the shopkeeper swaps it for coins before taking payment. You never asked for the swap, it just happened.
+
+Example: "5" plus 1 gives "51" (the number became text and was glued on), but "5" minus 1 gives 4 (minus only works on numbers, so the text became a number).
+
+Where the picture stops working: the shopkeeper always gives fair change, but JavaScript's swaps can surprise you, so the lesson teaches the exact rules.
+
+**Words to know**
+- **Coercion**: automatic conversion of a value from one type to another.
+- **ToPrimitive**: the rule that turns an object into a simple value, using valueOf or toString.
+- **ToNumber / ToString / ToBoolean**: the rules for converting a value into a number, text, or true/false.
+- **Symbol.toPrimitive**: a special method you can add to your own object to control how it converts.
+
 ## Coercion is deterministic
 
 Every "weird" JavaScript result follows a small set of **abstract operations** from the spec. Learn four and the trivia becomes derivable:

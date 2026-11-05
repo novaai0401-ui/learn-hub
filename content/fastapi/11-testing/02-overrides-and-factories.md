@@ -8,6 +8,23 @@ objectives:
   - Mock outbound HTTP at the transport level
 ---
 
+## Explain it like I'm 10
+
+Good tests replace slow or risky parts, like real login, real databases or calls to other services, with stand-ins. Factories quickly create test data with sensible defaults.
+
+Think of a cooking class. Instead of buying fresh fish each lesson, the teacher uses a rubber fish to practise filleting moves (a fake). A factory is a cookie cutter that makes as many test cookies as you need, each one slightly different if you ask.
+
+Tiny example: override get_current_user to always return one test user, so tests skip real tokens. user_factory(role="admin") makes a user with every other field filled in, and each new user gets a unique email. httpx.MockTransport returns {"rate": 0.5} for calls to the rates service, so converting 10 gives 5.0 with no real network.
+
+**Words to know**
+- **Override**: replacing a dependency in tests.
+- **Fake**: a simple working stand-in.
+- **Mock**: a programmable stand-in you can check calls on.
+- **Factory**: code that builds test objects with defaults.
+- **factory_boy / polyfactory**: Python factory libraries.
+- **MockTransport / respx**: tools that fake outbound HTTP calls.
+- **Outbound HTTP**: calls your app makes to other services.
+
 ## Override fixtures
 
 ```python

@@ -8,6 +8,21 @@ objectives:
   - Justify a framework choice in an interview
 ---
 
+## Explain it like I'm 10
+
+LangGraph is one of several tools for building AI agents. Others include CrewAI, AutoGen, the OpenAI Agents SDK and the Claude Agent SDK. They differ in how much control they give you versus how much they do for you.
+
+Think of making dinner. A meal kit gives you everything pre-measured: fast, less choice. A full kitchen lets you cook anything, but you do more work. Each framework sits somewhere between those.
+
+Example: you need pause-and-approve, saving, and a custom loop, so LangGraph fits. You need a quick crew of role-playing agents, so CrewAI may be faster to start.
+
+Words to know:
+- **Framework**: a library that gives structure and building blocks.
+- **Low-level**: you control the details; more work, more power.
+- **High-level**: the tool decides many details for you.
+- **Concept mapping**: matching an idea in one framework to its name in another.
+- **SDK**: software development kit, a library for a platform.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

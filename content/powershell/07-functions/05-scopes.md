@@ -8,6 +8,25 @@ objectives:
   - Use script blocks, closures and Set-StrictMode
 ---
 
+## Explain it like I'm 10
+
+A scope is the area of code where a variable can be seen. PowerShell has global, script and local scopes, and a child scope can read its parent's variables but normally cannot change them.
+
+Think of rooms in a house. Things in the living room (global) can be seen from every room. Things in your bedroom (local) stay there. From your bedroom you can look at the living room's clock, but if you "set" the clock, you get your own copy instead of changing the real one, unless you say "the living room's clock" on purpose.
+
+Tiny example: $x = 1; function F { $x = 2 }; F; $x still prints 1. Writing $script:x = 2 inside F changes the script's $x. Code sent to another computer or thread uses $using:x to bring a value along.
+
+Modules have their own private rooms, and a closure is a script block that keeps a snapshot of variables.
+
+Words to know:
+- **Scope**: where a variable is visible.
+- **Global / script / local / private**: the main scope levels.
+- **Scope modifier**: a prefix like $script: or $global:.
+- **Dynamic scoping**: children can read the caller's variables.
+- **Script block**: a piece of code in { } you can store and run.
+- **Closure**: a script block with captured variable values.
+- **$using:**: passes a local value into remote or parallel code.
+
 ## The rule
 
 PowerShell scoping is **dynamic**: a child scope (function, script block, script) can **read** variables from all parent scopes, but **assigning** creates a new local variable unless you use a scope modifier.

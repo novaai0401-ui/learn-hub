@@ -8,6 +8,22 @@ objectives:
   - Explain adapter versus facade versus anti-corruption layer
 ---
 
+## Explain it like I'm 10
+
+Structural patterns are about fitting pieces together. An adapter makes something with the wrong shape fit what your code expects. A facade puts one simple front door in front of a complicated system.
+
+**Picture it:** a travel plug adapter lets your UK charger fit a European socket; the charger and socket are unchanged. A facade is a hotel reception desk: you ask for a taxi, laundry and dinner in one place, and they deal with the many departments behind.
+
+**Tiny example:** an old library calls you back with (error, data). Your code wants promises. A small adapter wraps it so you can write `await`. A server sends `first_name`; your app wants `firstName`. A data adapter translates.
+
+**Words to know:**
+- **Adapter**: converts one interface into another.
+- **Facade**: a simplified interface over a complex subsystem.
+- **Callback**: a function passed in to be called later with a result.
+- **Promise**: an object representing a future result.
+- **DTO**: Data Transfer Object, the raw shape data arrives in.
+- **Subsystem**: a group of parts working together behind the facade.
+
 ## Adapter
 
 Intent: make an existing class usable through an interface it does not implement. You own the

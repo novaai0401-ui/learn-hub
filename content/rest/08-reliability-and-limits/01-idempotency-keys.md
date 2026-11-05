@@ -8,6 +8,23 @@ objectives:
   - "Know the edge cases: concurrent retries, mismatched payloads, failures before execution"
 ---
 
+## Explain it like I'm 10
+
+Networks fail. If a client sends "create payment" and the reply is lost, it does not know whether the payment happened. Retrying might pay twice. An idempotency key lets the server spot a repeat and return the first result instead of acting again.
+
+Think of a raffle ticket with a number on it. You hand in ticket 512 to claim a prize. If you are not sure it was received and hand in 512 again, the organiser says "512 already claimed, here is your prize receipt" instead of giving you a second prize.
+
+Tiny example: POST /payments with Idempotency-Key: 7f3a and amount 500. The server saves the key and the result. A retry with the same key returns the same 201 and payment ID. The same key with a different amount gets an error, because it does not match the original request.
+
+Words to know:
+- **Idempotency key**: a unique value the client sends to mark one logical request.
+- **Retry**: sending a request again after an uncertain failure.
+- **Duplicate**: the same action happening twice by accident.
+- **Request fingerprint**: a hash of the request used to check repeats match.
+- **In-progress lock**: stops two copies of the same request running at once.
+- **Replay**: returning the stored response for a repeat.
+- **Expiry**: how long keys are remembered.
+
 ## The problem
 
 A client sends `POST /charges`, the server charges the card, and the response is lost (timeout, dropped

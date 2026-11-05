@@ -8,6 +8,23 @@ objectives:
   - Implement trigger matching and approval evaluation logic
 ---
 
+## Explain it like I'm 10
+
+Triggers start pipelines automatically, for example when code is pushed, a new image appears, or a clock time arrives. Approvals pause a pipeline until the right people say yes, in Harness or in tools like Jira or ServiceNow.
+
+Think of a school trip. The trip starts when the bus arrives (trigger) or every Friday at 9 (cron). Before leaving, the head teacher must sign the form, and the person who planned the trip cannot sign their own form (separation of duties). If nobody signs within an hour, the trip is cancelled (timeout).
+
+Tiny example: a webhook trigger fires on push to main if the changed files include "src/". An artifact trigger fires when image shop:1.9 lands in the registry. A ServiceNow approval waits until change ticket CHG123 is "Approved", with a 4-hour timeout.
+
+Words to know:
+- **Trigger**: an automatic pipeline start.
+- **Webhook / artifact / manifest / cron trigger**: Git event / new image / changed chart / schedule.
+- **Condition**: an extra filter, such as branch or file path.
+- **Approval step**: a pause waiting for sign-off.
+- **Jira / ServiceNow approval**: approvals based on a ticket's status.
+- **Separation of duties**: the author cannot approve their own change.
+- **Timeout**: how long to wait before failing.
+
 ## Trigger types
 
 | Type | Fires on | Typical use |

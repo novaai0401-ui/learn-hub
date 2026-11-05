@@ -8,6 +8,26 @@ objectives:
   - Explain why decoder-only won for general LLMs
 ---
 
+## Explain it like I'm 10
+
+Transformers come in three family shapes, sorted by what each token is allowed to see.
+
+- **Encoder-only (like BERT)**: every word sees every other word, before and after. It is trained by hiding some words and guessing them, like a fill-in-the-blanks worksheet. Great for understanding and sorting text, poor at writing.
+- **Decoder-only (like GPT)**: each word sees only the words before it, and it learns to guess the next one. This is the chatbot family.
+- **Encoder-decoder (like T5)**: one part reads the whole input with full view, the other writes the output one word at a time while looking back at the reader's notes. Good for translation and summaries.
+
+Analogy: a reader who can flip back and forth through a page, a storyteller who only knows what has been said so far, and a translator who reads a full sentence and then speaks.
+
+Tiny example: T5 might turn "Thank you for inviting me" into "Thank you [blank 0] me" and learn to output "[blank 0] for inviting".
+
+Words to know:
+- **Bidirectional attention**: every token can see all others.
+- **Causal attention**: tokens see only the past.
+- **Masked language modelling (MLM)**: hide about 15 percent of tokens and predict them.
+- **Span corruption**: replace whole runs of tokens with placeholder tokens and predict the missing runs.
+- **Sentinel token**: a placeholder like `<extra_id_0>` marking a removed span.
+- **Cross-attention**: the writer's queries looking at the reader's keys and values.
+
 ## Three families
 
 | | Encoder-only (BERT, RoBERTa, DeBERTa) | Decoder-only (GPT, Llama, Claude) | Encoder-decoder (T5, BART, original Transformer) |

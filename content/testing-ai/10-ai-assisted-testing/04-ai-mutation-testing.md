@@ -8,6 +8,22 @@ objectives:
   - Describe how LLMs change mutation testing
 ---
 
+## Explain it like I'm 10
+
+Mutation testing checks how good your tests are. It makes small deliberate bugs in your code, called mutants, and sees whether your tests catch them. Classic tools make simple changes; newer work uses AI to make more realistic bugs.
+
+It is like a fire drill. You start a pretend fire to check the alarms go off. Classic drills use the same simple pretend fire every time. AI drills invent fires that look like the ones that really happen in your building.
+
+Tiny example: 10 mutants, such as changing "greater than" to "greater than or equal". Your tests catch 7. The mutation score is 7 out of 10, and the 3 survivors show where tests are missing. Meta's ACH work used AI to write mutants for specific risks, such as privacy bugs, and tests to catch them.
+
+Words to know:
+- Mutation testing: adding small bugs to check whether tests catch them.
+- Mutant: a version of the code with one small change.
+- Killed mutant: one that a test catches.
+- Surviving mutant: one no test catches.
+- Mutation score: the share of mutants killed.
+- ACH: Meta's system that uses AI to generate mutants and tests.
+
 > **Status:** mutation testing is established. LLM mutants are emerging, with evidence mainly from one company.
 
 ## Established: mutation testing

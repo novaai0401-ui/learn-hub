@@ -8,6 +8,24 @@ objectives:
   - Justify polyglot persistence without overusing it
 ---
 
+## Explain it like I'm 10
+
+There is no single best database. Different kinds are built for different jobs: some are great at careful money records, some at huge piles of quick writes, some at searching text. You pick by asking how the app will read and write its data.
+
+Think of storage at home. A filing cabinet with labelled folders and cross-references (relational) is great for tax papers. A coat-hook wall where each hook has a name (key-value) is fastest if you know whose coat you want. A photo album (document) keeps a whole story together on one page. A library card catalogue (search) helps you find every book that mentions "dinosaurs".
+
+Tiny example: "find a user by id" fits key-value; "move 10 coins from Sam to Mia, never half-done" fits relational; "find posts containing the word pizza" fits search.
+
+Words to know:
+- **Relational (SQL) database**: data in tables with rows and columns, joined by shared keys.
+- **NoSQL**: a broad name for databases that are not table-and-join based.
+- **Key-value store**: looks things up by a single name, very fast.
+- **Document store**: stores whole nested records, like a JSON object per item.
+- **Wide-column store**: built for enormous write volumes, organised by a partition key.
+- **Transaction (ACID)**: a group of changes that happens all together or not at all.
+- **Access pattern**: the specific ways the app reads and writes data.
+- **Partition key**: the field that decides which machine a record lives on.
+
 ## The families
 
 | Family | Examples | Strengths | Weak at |

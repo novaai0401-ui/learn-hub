@@ -8,6 +8,23 @@ objectives:
   - Recognise the 16 MB and unbounded-array hazards
 ---
 
+## Explain it like I'm 10
+
+When two kinds of data are related, you choose: put one inside the other (embed), or keep them apart and store a pointer (reference). The right answer depends on what your app reads together and how big things grow.
+
+**Picture it:** a recipe card can list its ingredients right on the card, because you always read them together and there are only a few. But you would not glue every review ever written about the recipe onto the card; there could be thousands, so you keep reviews in a separate box with the recipe's name on each.
+
+**Tiny example:** a blog post with 3 tags: embed the tags. A blog post with 50,000 comments: give each comment its own document holding the post's id.
+
+A hybrid also exists: copy a small, rarely changing snapshot (like an author's name) and keep a pointer to the full author.
+
+**Words to know:**
+- **Embed**: store related data inside the same document.
+- **Reference**: store another document's id and look it up separately.
+- **Cardinality**: how many of one thing relate to another, like one-to-few or one-to-millions.
+- **Atomic**: an update that happens completely or not at all.
+- **Extended reference**: a pointer plus a few copied fields.
+
 ## Design for the queries, not for the entities
 
 Relational design normalizes first and joins at read time. MongoDB design starts from the question

@@ -8,6 +8,22 @@ objectives:
   - Size CI runner capacity with back-of-envelope maths
 ---
 
+## Explain it like I'm 10
+
+This lesson teaches a framework for answering "design a pipeline" interview questions, then works three full examples: micro-frontends with a Next.js shell, a Java payments service on OpenShift with formal change approval, and a CI platform for 200 teams. It ends with maths for sizing build machines.
+
+Think of planning a school sports day. First you ask questions: how many children, how many fields, any rules? Then you plan the events, who referees, what happens if it rains, and how many buses you need. A design interview follows the same steps out loud.
+
+Tiny example: runner capacity. 200 teams make 1,000 pipeline runs a day, mostly in an 8-hour window, so about 125 runs per hour. Each run uses one runner for 12 minutes, so each runner handles 5 runs an hour. You need about 25 runners at average load, and more like 50 for peaks.
+
+Words to know:
+- **Design framework**: clarify, outline, detail, trade-offs, metrics.
+- **Requirement**: something the system must do.
+- **Trade-off**: a gain that costs something else.
+- **Change management**: formal approval for production changes.
+- **Runner capacity**: how many build machines are needed.
+- **Peak load**: the busiest period, which you size for.
+
 ## A framework (say it out loud)
 
 1. **Clarify**: what is deployed (web app, service, mobile, library), where (Kubernetes/OpenShift, CDN), how many teams/services, release cadence, compliance (SOX, PCI, change management), existing tools.

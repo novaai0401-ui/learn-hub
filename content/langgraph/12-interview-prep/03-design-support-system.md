@@ -8,6 +8,21 @@ objectives:
   - Discuss failure modes, scaling and evaluation
 ---
 
+## Explain it like I'm 10
+
+This lesson walks through a design interview: build a customer-support system with several AI agents and human approval for risky actions. You practice clarifying, drawing the parts, designing state, handling edge cases, scaling, and measuring quality.
+
+Think of designing a school help desk. First ask questions: how many students, what problems? Then plan who answers what (a front desk, a homework helper, a lost-and-found), when a teacher must sign off, what goes in the notebook, and how to tell if the desk is doing a good job.
+
+Example: a customer asks for a 200 EUR refund. The supervisor sends it to billing, billing proposes the refund, and because it is over the 50 EUR limit, a human must approve; here they edit it to 100 before it runs. A 30 EUR refund would go straight through.
+
+Words to know:
+- **System design**: planning the parts of a system and how they connect.
+- **Triage**: sorting requests to the right handler.
+- **Approval step**: a pause where a person must agree before an action runs.
+- **Edge case**: an unusual situation the design must still handle.
+- **Evaluation**: measuring how well the system does its job.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

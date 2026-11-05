@@ -8,6 +8,24 @@ objectives:
   - Identify which keys are eligible under volatile-* policies
 ---
 
+## Explain it like I'm 10
+
+Memory is limited. When Redis hits its memory limit, it must decide what to throw out to make room. The eviction policy is that rule.
+
+Think of a small toy shelf that is full. To fit a new toy, you remove one. You might remove the one nobody has played with for longest, the one played with least often, a random one, or refuse to take the new toy at all.
+
+Tiny example: maxmemory is 100 MB and it is full. With allkeys-lru, Redis removes a key not used for a long time. With volatile-ttl, it only picks among keys that have a timer, choosing those closest to expiring. With noeviction, new writes fail with an error.
+
+**Words to know**
+- **maxmemory**: the memory limit for Redis data.
+- **Eviction**: removing keys to free memory.
+- **Policy**: the rule for choosing what to evict.
+- **LRU**: least recently used.
+- **LFU**: least frequently used.
+- **Volatile keys**: keys that have a TTL; allkeys means any key.
+- **noeviction**: refuse writes instead of deleting.
+- **Approximate**: Redis samples a few keys and picks the best of them, rather than tracking every key exactly.
+
 ## maxmemory
 
 ```text

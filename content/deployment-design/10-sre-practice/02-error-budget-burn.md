@@ -8,6 +8,21 @@ objectives:
   - Write an error budget policy
 ---
 
+## Explain it like I'm 10
+
+If your goal is 99.9 percent success, then 0.1 percent of requests are allowed to fail. That allowance is your error budget. Burn rate measures how fast you are using it up, and alerts fire when it is disappearing too quickly.
+
+Think of a monthly pocket money allowance of 30 coins. Spending 1 coin a day is fine: you last the month. Spending 10 coins in one morning means you will run out in three days, so a parent should step in now, not at the end of the month.
+
+Tiny example: 30-day budget. A burn rate of 1 uses it in exactly 30 days. A burn rate of 14.4 uses 2 percent of the budget in one hour, which pages someone urgently. Checking both a long window (1 hour) and a short window (5 minutes) avoids alerts for blips that already ended. Policy: if the budget is spent, pause risky deploys and work on reliability.
+
+Words to know:
+- **Error budget**: allowed failures, equal to 100 percent minus the SLO.
+- **Burn rate**: how fast the budget is consumed compared with an even pace.
+- **Multiwindow alert**: an alert requiring both a long and a short window to agree.
+- **Page**: an urgent alert that wakes someone up.
+- **Error budget policy**: agreed actions when the budget runs low.
+
 **Burn rate** is how fast you spend budget relative to plan: `errorRate / (1 - SLO)`. Burn 1 uses the budget exactly over the window. At burn `b` it lasts `window / b`.
 
 Budget consumed in time `t`: `b * t / window`. So burn 14.4 for 1 hour of a 720-hour window spends 2%.

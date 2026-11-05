@@ -8,6 +8,23 @@ objectives:
   - Say when engineering must join and what it contributes
 ---
 
+## Explain it like I'm 10
+
+Good design follows a process: first understand the problem, then try solutions, then test and improve. The Double Diamond is a well-known picture of this: two rounds of opening up ideas and then narrowing down. Engineers should join early, not just at the end.
+
+It is like planning a class party. First, ask everyone what they would enjoy, lots of ideas. Then agree on the real goal, like "everyone gets to play". Then brainstorm activities and pick the best. Then try a small version and adjust.
+
+Tiny example: the first diamond discovers users forget appointments, and defines the problem "people miss bookings". The second develops three ideas, and delivers the one that tested best: a reminder text. Rough paper sketches come first, polished screens later.
+
+Words to know:
+- Design thinking: a human-centred way of solving problems.
+- Double Diamond: discover, define, develop, deliver.
+- Diverge: open up to many options.
+- Converge: narrow down to the best one.
+- Lean UX: quick cycles of building, measuring and learning.
+- Fidelity: how detailed or polished a design is, from sketch to final.
+- Prototype: an early model used for testing.
+
 ## Double Diamond
 
 The UK Design Council's model has two rounds of diverge then converge:

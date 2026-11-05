@@ -8,6 +8,22 @@ objectives:
   - Split an API across features with injectEndpoints and know what overrideExisting does
 ---
 
+## Explain it like I'm 10
+
+A closer look at how RTK Query manages its cache. Each request result is stored with a count of how many components are using it. When nobody uses it, it is kept for a while, then removed. Tags mark which results to refetch after a change. You can also poll on a timer, update the cache yourself for instant feedback, and add new endpoints from other files.
+
+Think of a school lost-and-found box. An item stays while someone is still claiming it. Once nobody claims it, it is kept for 60 seconds, then thrown out. A "this item changed" note means fetch a fresh one.
+
+Example: a component using getPosts unmounts. After keepUnusedDataFor (60 seconds by default), the posts are removed unless another component subscribes again.
+
+**Words to know**
+- **Subscription**: a component's registered use of a cache entry.
+- **keepUnusedDataFor**: how long unused data stays cached.
+- **providesTags / invalidatesTags**: labels a query provides and a mutation invalidates.
+- **Polling**: refetching on a timer.
+- **onQueryStarted / updateQueryData**: hooks to patch the cache optimistically.
+- **injectEndpoints**: adding endpoints to an API from separate files.
+
 Sources for every fact here: the Redux Toolkit docs pages "Cache Behavior", "Automated Re-fetching", "Manual Cache Updates", "Polling", "Code Splitting" and the `createApi` reference, plus the RTK Query middleware source (`invalidationByTags.ts`, `polling.ts`) where the docs are silent.
 
 ## Cache entry lifecycle

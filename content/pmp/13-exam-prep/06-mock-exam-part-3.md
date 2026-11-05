@@ -7,6 +7,21 @@ objectives:
   - Review each miss by naming why the best answer beats the runner-up
 ---
 
+## Explain it like I'm 10
+
+This is part 3 of the 6-part mock exam: 30 original questions with a scorer and reasoned answers. The case is Solara Health, building a clinic scheduling product. Discovery is still going on, the sponsor wants a pilot in 6 months, and a hospital group will only buy if it gets privacy evidence. Many questions ask how to plan when much is still unknown.
+
+Think of planning a school trip to a place nobody has visited. You can promise a short first visit and learn the way, but a minute-by-minute plan for the whole year would be made up.
+
+Tiny example: question 13 has paths of 12, 15 and 14 days. Crash the 15-day path by 2 days and it becomes 13, but the 14-day path is now the longest, so the project takes 14 days, not 13. Other questions cover a vendor delay, a team spread over three time zones, a friend's firm bidding, control charts, Little's Law and a burndown that stays flat then drops.
+
+Words to know:
+- **Discovery**: early work to learn what users really need.
+- **Pilot**: a small first release to real users.
+- **Crashing**: adding resources to shorten the critical path.
+- **Critical path**: the longest chain of dependent work, which sets the end date.
+- **Little's Law**: average time in progress equals work in progress divided by throughput.
+
 All questions are original, written for this track. Across the six parts the mix follows PMI's July 2026 outline: about 40% predictive and 60% agile or hybrid, and about 33% People, 41% Process and 26% Business Environment. Each part opens with a case set. Later parts include shorter recall checks too, so this is practice for judgement and pacing, not a calibrated pass predictor. All items here are single-answer; the real exam adds multiple response, matching and other formats. Allow 40 minutes per part.
 
 > **Case.** Solara Health is building a clinic scheduling product. Discovery is ongoing, the sponsor wants a pilot in 6 months, and a hospital group will buy only if accessibility and privacy evidence is ready. Four cross-functional teams work in sprints. The infrastructure is procured under a fixed-price contract.

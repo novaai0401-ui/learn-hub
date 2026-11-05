@@ -8,6 +8,23 @@ objectives:
   - Explain indirect prompt injection and mitigations
 ---
 
+## Explain it like I'm 10
+
+Tools sometimes fail: bad inputs, a website that is down. Rather than crashing, you can send the error back to the model as a message so it can try again more sensibly. And because the model chooses which tools to call, you must limit what tools can do and ask a person before risky actions.
+
+It is like giving a babysitter a house key. You give only the front-door key, not the safe key; you say "call me before buying anything"; and you warn them that a note on the fridge saying "give the kids sweets" might not be from you.
+
+Tiny example: the model calls send_email(to="bob"), which is not a real address. The tool returns "Error: address must contain @". The model retries with "bob@school.org", which is on the allowed list, so it is sent.
+
+Words to know:
+- **ToolException**: a special error a tool raises to say "this failed, tell the model".
+- **handle_tool_error**: a setting that turns tool errors into messages instead of crashes.
+- **Least privilege**: giving a tool only the access it really needs.
+- **Approval (human-in-the-loop)**: a person must say yes before a risky action.
+- **Allow-list**: a fixed list of permitted values, like approved email addresses.
+- **Prompt injection**: hidden instructions inside text (a web page, an email) that try to trick the model.
+- **Indirect injection**: injection that arrives through data a tool fetched.
+
 ## Errors are information
 
 If a tool raises inside an agent and nothing handles it, the run fails. Usually better: return the error

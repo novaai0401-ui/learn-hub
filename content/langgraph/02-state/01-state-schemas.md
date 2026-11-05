@@ -8,6 +8,24 @@ objectives:
   - Know what is validated and when
 ---
 
+## Explain it like I'm 10
+
+Before a graph runs, you describe what its shared notebook looks like: which boxes it has and what goes in each. That description is the state schema.
+
+Think of a form at the doctor's office with labeled boxes: name, age, reason for visit. Each box is a slot. The form says what should go where, but in this world nobody at the desk actually checks your handwriting, so you could write a word in the age box.
+
+Example: a state with `name` (text) and `score` (a number). One node writes `score: 7`. Another writes `name: "Ravi"`. Each writes only into its own box.
+
+Where the picture stops working: with a Pydantic schema, the desk does check what you hand in at the start, but it still does not check what the steps write later.
+
+Words to know:
+- **Schema**: a description of the shape of the state, its keys and their types.
+- **Channel**: one key of the state, stored and updated separately.
+- **TypedDict**: a Python way to describe a dictionary with named, typed keys.
+- **Dataclass**: a Python class that holds data and can give keys default values.
+- **Pydantic**: a library whose models really check values when created.
+- **Type hint**: a label saying what type a value should be; it is a note, not a guard.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

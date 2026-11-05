@@ -8,6 +8,23 @@ objectives:
   - Distinguish decorator, proxy and adapter by intent
 ---
 
+## Explain it like I'm 10
+
+A decorator wraps an object to add behaviour while looking exactly the same from outside. A proxy wraps an object to control access to it, also looking the same. JavaScript even has a built-in Proxy.
+
+**Picture it:** a decorator is gift wrap: still the same present inside, now with a bow. You can add more wrapping layers. A proxy is a receptionist: you still talk to "the doctor's office", but the receptionist decides whether you get in now, later, or at all.
+
+**Tiny example:** a fetch function wrapped by a logging decorator prints "called /users" and then calls the original. A caching proxy checks "have I fetched /users already?" and returns the saved answer without calling at all.
+
+An adapter changes the shape; decorator and proxy keep it the same.
+
+**Words to know:**
+- **Decorator**: a wrapper adding behaviour with the same interface.
+- **Proxy**: a stand-in that controls access to the real object.
+- **Lazy loading**: creating the real object only when first needed.
+- **JavaScript Proxy**: a built-in object that intercepts property reads, writes and calls.
+- **Trap**: a Proxy handler function, such as `get` or `set`.
+
 ## Decorator
 
 Intent: attach responsibilities to an object **dynamically**, keeping the same interface, as a

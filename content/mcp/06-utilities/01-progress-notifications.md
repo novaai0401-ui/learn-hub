@@ -8,6 +8,23 @@ objectives:
   - Name every standard notification and its direction
 ---
 
+## Explain it like I'm 10
+
+Some jobs take a while, like scanning a thousand files. **Progress notifications** let the server send "I'm 30 percent done" updates so the app can show a progress bar instead of a frozen screen. The app asks for this by attaching a label, called a progress token, to its request.
+
+Think of a pizza tracker. When you order, you get an order number. The app then shows "in the oven," "out for delivery," and so on, each update tagged with your order number.
+
+Tiny example: the request includes progress token "scan-1." The server sends progress 10 of 100, then 50 of 100, then 100 of 100, then the final answer. The numbers only ever go up, and once the answer arrives, no more updates for "scan-1."
+
+This lesson also lists every kind of notification in MCP and which way each travels.
+
+Words to know:
+- **Notification**: a one-way message that gets no reply.
+- **progressToken**: the label linking progress updates to one request.
+- **notifications/progress**: the message carrying progress, an optional total and an optional note.
+- **Monotonic**: always increasing, never going backwards.
+- **Direction**: whether a message goes client to server or server to client.
+
 ## Opting in to progress
 
 The *requester* opts in by putting a `progressToken` (string or integer, unique among its active requests)

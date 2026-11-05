@@ -8,6 +8,26 @@ objectives:
   - Explain the curse of dimensionality and approximate nearest neighbours
 ---
 
+## Explain it like I'm 10
+
+k-nearest neighbours is the simplest way to guess: find the stored examples most like the new one and copy their answer. It needs no training, just memory, and the same "find the closest ones" idea powers the search step behind many AI assistants.
+
+Story: a new girl joins your class and you guess which football team she supports by asking the 5 children who live closest to her and taking the most common answer. That is k-NN with k = 5. Ask only the single closest child (k = 1) and one odd neighbour decides; ask the whole school and everyone gets the most popular team. The best k is in between, found by testing.
+
+Distances need fair units: comparing age in years with pocket money in pennies lets pennies dominate, so rescale first.
+
+Tiny example: to guess at 2.6, the 3 nearest known points are 2.5, 3.0 and 2.0, with values 2.4, 3.1 and 2.2; their average is about 2.57.
+
+Where the picture stops working: with hundreds of features, every point is almost equally far from every other, so "nearest" means little: the curse of dimensionality.
+
+Words to know:
+
+- **k**: how many neighbours vote.
+- **Distance metric**: the rule for "how far", like straight-line or cosine.
+- **Non-parametric**: keeps the data rather than learning fixed weights.
+- **Approximate nearest neighbours**: fast search that may miss a few true neighbours.
+- **IVF, PQ, HNSW**: such searches using clusters, compressed codes, and a layered graph.
+
 ## The algorithm
 
 No training: store the data. To predict for x, find the k training points closest to x and take a

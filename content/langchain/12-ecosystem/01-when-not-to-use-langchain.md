@@ -8,6 +8,22 @@ objectives:
   - Use LangChain selectively (core pieces, not everything)
 ---
 
+## Explain it like I'm 10
+
+LangChain is helpful, but it is not always the right tool. It adds layers between you and the model, its versions change often, and the extra layers can make bugs harder to find. For a small app that calls one model, the company's own library may be simpler. For apps that switch providers, use many tools, do RAG or need tracing, LangChain often pays off. You can also use just the pieces you need.
+
+It is like choosing between a Swiss Army knife and a single kitchen knife. To slice bread, the plain knife is easier. For a camping trip with many jobs, the multi-tool earns its place. You can also carry just the blade and the scissors.
+
+Tiny example: a one-prompt summariser is 10 lines with the raw SDK. A bot that uses 3 providers, 5 tools and tracing is much easier with LangChain.
+
+Words to know:
+- **Abstraction**: a layer that hides details behind a simpler interface.
+- **Indirection**: having to go through extra layers to reach the real code.
+- **Version churn**: frequent changes between versions that break old code.
+- **Raw SDK**: a provider's own code library, used directly.
+- **Selective use**: using only some LangChain packages, like langchain-core.
+- **Over-abstraction**: more layers than the problem needs.
+
 ## The criticism, fairly stated
 
 * **Indirection**: a stack trace through Runnable wrappers is harder to read than one SDK call.

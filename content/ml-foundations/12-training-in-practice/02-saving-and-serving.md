@@ -8,6 +8,29 @@ objectives:
   - Design batch vs online serving and drift monitoring
 ---
 
+## Explain it like I'm 10
+
+After training, a model must be saved, loaded elsewhere and used for real requests, safely, with someone watching it once live.
+
+Story: a baker sends a cake recipe to another shop. It must include everything, including how to prepare the flour first (the preprocessing), or the other shop's cakes taste different.
+
+Packaging matters. The Python format **pickle** is like a box that runs any instructions inside when opened, harmful if a stranger packed it. **safetensors** or plain JSON only hold numbers.
+
+Serving comes in flavours: bake everything overnight (**batch**) or each order as it arrives (**online**). Roll out a new recipe by baking it quietly beside the old one unsold (**shadow**), then selling to a few customers (**canary**).
+
+Customers change. Different ingredients arriving is **data drift**; the same ingredients now needing a different recipe is **concept drift**, which only real outcomes reveal.
+
+Tiny example: a saved model with average 10 and spread 2 turns an input of 12 into (12 - 10) / 2 = 1 before applying its weights.
+
+Words to know:
+
+- **Serialization**: saving a model to a file.
+- **ONNX**: a portable model format runnable from many languages.
+- **Artifact**: the saved bundle of model, preprocessing and version.
+- **PSI**: a score comparing live features with training.
+- **Prior shift**: the base rate of the answer changing.
+- **Train-serve skew**: features computed differently online and offline.
+
 ## Formats
 
 | Format | What | Notes |

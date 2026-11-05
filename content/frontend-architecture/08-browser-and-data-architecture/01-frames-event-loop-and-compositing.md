@@ -9,6 +9,23 @@ objectives:
   - Model dropped frames from a task timeline
 ---
 
+## Explain it like I'm 10
+
+A browser redraws the screen many times a second. Your JavaScript, the page layout and the drawing all share one main worker, so long jobs make the page stutter. Some animations can be handed to a separate worker that only moves layers.
+
+**Picture it:** a cartoonist drawing a flip book at 60 pages a second. Each page has about 16 milliseconds. If someone hands them a long sum to do, pages are missed and the cartoon jerks. But sliding a transparent sheet across an existing drawing is quick, and a helper can do it without bothering the cartoonist.
+
+**Tiny example:** a 120 ms task blocks about 7 frames. Splitting it into pieces under 50 ms lets the browser draw between them. Animating `transform` and `opacity` runs on the compositor, while animating `top` or `width` forces layout each frame.
+
+**Words to know:**
+- **Frame**: one screen update, about 16.7 ms at 60 per second.
+- **Main thread**: runs JavaScript, style, layout and paint.
+- **Event loop**: the cycle that runs tasks, then microtasks, then rendering.
+- **Long task**: work over 50 ms.
+- **Layer**: a separately drawn part of the page.
+- **Compositor**: the thread that combines layers and can move them alone.
+- **Layout / paint**: computing positions / drawing pixels.
+
 The JavaScript track covered the microtask/macrotask order and the rendering pipeline steps. This lesson connects them to frames and threads.
 
 ## Processes and threads (Chromium)

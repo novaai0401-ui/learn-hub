@@ -8,6 +8,21 @@ objectives:
   - Give the legitimate reasons to split
 ---
 
+## Explain it like I'm 10
+
+Microservices bring real costs: more servers, more networking, more monitoring and more ways to fail. This lesson explains that extra cost, the skills and tools you need before you start, and a simple scoring exercise to decide whether they are worth it.
+
+Think of turning one family kitchen into five separate food trucks. You now need five fridges, five licences, five drivers and a phone system so they can talk. That is worth it for a huge festival, but silly for a family dinner.
+
+Tiny example: a team of 6 people with one product and modest traffic scores low: a well-structured monolith is the better choice. A company with 15 teams that keep blocking each other's releases scores higher, but only if it already has automated deployment, monitoring and on-call support in place.
+
+Words to know:
+- **Microservice premium**: the extra cost and complexity microservices add.
+- **Prerequisite**: something that must already exist before starting, like CI/CD or monitoring.
+- **Operational overhead**: work needed to run and support systems.
+- **Distributed system**: many programs on many machines acting as one.
+- **Scoring exercise**: rating factors to support a decision.
+
 ## The premium
 
 Martin Fowler's "microservice premium": they cost productivity at low complexity and pay off only above a threshold. His "MonolithFirst" advice follows: boundaries are hard to get right early, and moving a wrong boundary between services is far costlier than within a process.

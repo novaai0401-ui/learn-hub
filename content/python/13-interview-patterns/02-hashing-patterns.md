@@ -8,6 +8,24 @@ objectives:
   - Combine prefix sums with a hash map for subarray problems
 ---
 
+## Explain it like I'm 10
+
+Hashing patterns use dicts and sets to remember what you have seen, answering questions in one pass instead of comparing everything with everything. A little extra memory buys a lot of speed.
+
+Think of a party where you want two guests whose ages add to 9. As each arrives, check your notebook: "is anyone here aged 9 minus this age?" If yes, found; if not, write this age down. One pass at the door. Grouping by a "canonical key" is sorting jigsaw pieces by colour first: same colour, same tray.
+
+Tiny example: in 2, 7, 11, 15 looking for 9, when 7 arrives the notebook already has 2, so the answer is positions 0 and 1. Sorting the letters of "eat", "tea" and "ate" gives "aet" each time, so they group together. Using running totals, 1, 1, 1 has two stretches adding to 2.
+
+Words to know:
+- **Hash map (dict)**: fast key-to-value lookup.
+- **Set**: fast "seen this?" check.
+- **Complement**: the missing piece, target minus current.
+- **Frequency count**: how often each item appears.
+- **Canonical key**: a standard form shared by equivalent items.
+- **Prefix sum**: running total up to each position.
+- **Subarray**: a stretch of consecutive items.
+- **Bijection**: a perfect one-to-one matching.
+
 ## Complement lookup: two-sum on unsorted input
 
 Store what you've seen; for each `x`, ask whether `target - x` is already there.

@@ -8,6 +8,26 @@ objectives:
   - Explain generative vs discriminative models
 ---
 
+## Explain it like I'm 10
+
+Naive Bayes guesses a category by asking, for each clue, "how common is this clue in each category?", then combining the answers. It trains just by counting, so it is very fast and a good first try for sorting text such as spam.
+
+Story: a letter says "win cheap money". In past spam, "cheap" and "money" appear a lot; in normal letters hardly ever. So spam is the likelier explanation. Naive Bayes multiplies each word's chance under each category, with how common each category is, and picks the winner.
+
+It is "naive" because it pretends words are unrelated, as if "cheap" and "offer" never travel together. That is untrue, but the winner is usually right, even if its percentages are overconfident.
+
+Two tricks: give every word a tiny starting count (**Laplace smoothing**) so one never-seen word cannot make a chance exactly zero; and add logs instead of multiplying tiny numbers, so nothing rounds down to zero.
+
+Tiny example: spam counts are win 3, money 2, now 0. Adding 1 to each gives 4, 3, 1 out of 8: chances 0.5, 0.375, 0.125.
+
+Words to know:
+
+- **Prior**: how common each category is before the clues.
+- **Likelihood**: how common a clue is within a category.
+- **Conditional independence**: clues assumed not to affect each other, given the category.
+- **Log space**: adding logs instead of multiplying probabilities.
+- **Generative / discriminative**: modelling how each class produces data, versus modelling the answer directly.
+
 ## The model
 
 Bayes: `P(c | x) ∝ P(c) · P(x | c)`. The **naive** assumption: features are conditionally independent

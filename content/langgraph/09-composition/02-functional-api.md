@@ -8,6 +8,22 @@ objectives:
   - Choose between the Graph API and the Functional API
 ---
 
+## Explain it like I'm 10
+
+The Functional API lets you write a workflow as normal code with ifs and loops, instead of drawing nodes and edges, while still getting saving, pausing and resuming.
+
+Think of writing a recipe as a story ("first boil water, then if it's spicy add chili") instead of drawing a flowchart. Each important step is stamped, so if you stop halfway and come back, the stamped steps are not redone.
+
+Example: an order-pizza function calls a `price` task, then pauses for approval. On resume, the price is reused from the save, not computed again.
+
+Words to know:
+- **Functional API**: LangGraph's way to build workflows with plain functions.
+- **@entrypoint**: marks the main function of the workflow; it gets saving and pausing.
+- **@task**: marks a step whose result is saved and reused on resume.
+- **previous**: the value the entrypoint returned last time in the same thread.
+- **entrypoint.final**: lets you return one value while saving a different one for next time.
+- **Graph API**: the nodes-and-edges way you used earlier.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

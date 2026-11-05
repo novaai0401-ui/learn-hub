@@ -8,6 +8,22 @@ objectives:
   - Explain how publicPath "auto" and __webpack_public_path__ resolve chunk URLs, and why remotes need them
 ---
 
+## Explain it like I'm 10
+
+Three webpack details that matter at scale. A persistent cache lets builds reuse earlier work. Stable ids keep file names from changing when nothing important changed. publicPath tells the app where to download its chunks from.
+
+**Picture it:** a homework folder where you keep last week's worked answers, so you only redo the questions that changed (persistent cache). Numbering your pages by topic rather than by order means adding one page does not renumber all the others (deterministic ids). And writing your home address on every envelope means the post always knows where to return things (publicPath).
+
+**Tiny example:** a remote micro-frontend is hosted at `cdn.b.com`, but loaded into a page on `a.com`. If its chunks look for files relative to `a.com`, they fail. With publicPath set to "auto", the remote works out its own address from where its script was loaded.
+
+**Words to know:**
+- **Persistent cache**: build results saved to disk between runs.
+- **Cache invalidation**: deciding when saved results are out of date.
+- **Module id / chunk id**: the names webpack gives modules and chunks.
+- **Deterministic ids**: short ids made from each module's path, so they stay the same across builds.
+- **publicPath**: the base URL for loading chunks and assets.
+- **Remote**: a separately deployed app loaded by another, as in Module Federation.
+
 ## Persistent caching (webpack 5)
 
 Webpack 4 rebuilt everything on every cold start unless you added `cache-loader` or `hard-source-webpack-plugin`. Webpack 5 has a first-class cache:

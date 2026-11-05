@@ -8,6 +8,23 @@ objectives:
   - Configure develop.watch actions and run a stack in CI with --wait and a clean teardown
 ---
 
+## Explain it like I'm 10
+
+Compose files can be combined: a base file plus an override for development or CI. develop.watch syncs code changes into running containers as you edit. And a Compose stack makes a handy test environment in CI.
+
+Think of a class seating plan. The base plan is the same each week; a Friday note swaps a few seats. Combining them, the Friday note wins where they differ. watch is a helper who copies every change you make in your notebook onto the board straight away.
+
+Tiny example: compose.yaml sets LOG_LEVEL info and port 8080; compose.override.yaml sets LOG_LEVEL debug and adds port 5005. Merged, LOG_LEVEL is debug, but both ports are published, because port lists are added together. With develop.watch sync, editing src/app.js updates the container in a second; changing package.json triggers a rebuild. In CI, docker compose up --wait starts the stack and tests run against it.
+
+**Words to know**
+- **Override file**: a second compose file that changes the first.
+- **Merge rules**: later files win for single values; some lists are combined.
+- **include / extends**: reuse other compose files, or another service's settings.
+- **develop.watch**: file watching that syncs or rebuilds on change.
+- **sync / rebuild**: copy changed files in, or rebuild the image.
+- **CI test environment**: a temporary stack for automated tests.
+- Where the picture stops working: lists like ports are combined, not replaced, unless you use !reset or !override.
+
 ## Three ways to compose files
 
 | Mechanism | Where it is declared | Use it for |

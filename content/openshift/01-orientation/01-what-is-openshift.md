@@ -9,6 +9,22 @@ objectives:
   - Know how "Lightspeed" is interpreted in this track
 ---
 
+## Explain it like I'm 10
+
+Kubernetes is a system that runs and looks after apps packed in containers across many computers. OpenShift is Red Hat's version of Kubernetes that comes with many extra parts already chosen and fitted, such as a web console, build tools, security rules and monitoring.
+
+Think of buying a bike. Plain Kubernetes is a great frame where you choose your own wheels, brakes, lights and bell. OpenShift is the same frame sold fully assembled, with tested parts and a repair service. You have fewer choices, but it works out of the box.
+
+Tiny example: a bank wants to run its apps on its own servers with paid support: OpenShift Container Platform. A team on AWS that wants Red Hat to run it: ROSA. On Azure: ARO. A hobbyist wanting the free community version: OKD.
+
+Words to know:
+- **Kubernetes**: open-source software that runs containers across machines.
+- **Distribution**: a packaged, opinionated version of Kubernetes.
+- **OpenShift Container Platform (OCP)**: Red Hat's self-managed edition.
+- **ROSA / ARO / OSD**: managed OpenShift on AWS / Azure / Red Hat's dedicated service.
+- **OKD**: the free community upstream of OpenShift.
+- **Container**: a packaged app with everything it needs to run.
+
 ## What OpenShift is
 
 **Red Hat OpenShift Container Platform (OCP)** is a Kubernetes distribution. Every OpenShift 4 cluster *is* a

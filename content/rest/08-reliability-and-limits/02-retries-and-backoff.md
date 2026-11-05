@@ -8,6 +8,26 @@ objectives:
   - Prevent retry storms with budgets and deadlines
 ---
 
+## Explain it like I'm 10
+
+When a request fails because of a short hiccup, trying again often works. But retrying too quickly, or everyone retrying at the same moment, can make things worse. Backoff and jitter spread retries out sensibly.
+
+Think of a busy ice cream van. If 100 children all rush back every 5 seconds, the queue never clears. If each child waits a bit longer each time, and adds a random few seconds, the crowd thins out and everyone gets served.
+
+Tiny example: wait 1 second, then 2, then 4, then 8, but pick a random time between 0 and that number. If the server sends Retry-After: 30, wait 30 seconds. Retry only safe or idempotent requests, and only for errors like 503 or timeouts, not 400.
+
+A retry budget caps how many retries happen overall, so retries cannot multiply traffic during an outage.
+
+Words to know:
+- **Retryable failure**: an error likely to go away, like a timeout or 503.
+- **Exponential backoff**: doubling the wait after each failure.
+- **Jitter**: random variation added to waits.
+- **Thundering herd**: many clients retrying at the same instant.
+- **Retry-After**: a header saying how long to wait.
+- **Retry budget**: a limit on the share of requests that may be retries.
+- **Deadline**: the latest time an answer is still useful.
+- **Circuit breaker**: stops calls to a failing service for a while.
+
 ## What to retry
 
 | Failure | Retry? |

@@ -8,6 +8,23 @@ objectives:
   - Test a model upgrade
 ---
 
+## Explain it like I'm 10
+
+A prompt is part of your program, so changing it can break things just like changing code. Prompt regression testing means keeping prompts in version control, running evals on every change, and blocking changes that make things worse. Model upgrades get the same treatment.
+
+It is like changing one ingredient in a famous recipe. Before selling the new version, you taste-test it against the old one, and some dishes must still be perfect, like the one customers order most.
+
+Tiny example: the new prompt improves the average score from 82 to 85, but one must-pass case, "never share another user's address", fails once in 5 runs. The gate blocks the change.
+
+Words to know:
+- Prompt: the instructions given to the model.
+- Regression: something that used to work breaking after a change.
+- Version control: a system, like git, that saves every edit.
+- CI gate: an automatic check that can block a change.
+- Must-pass list: cases that must always succeed, no matter the average.
+- Model upgrade: switching to a newer model version.
+- Stability: giving the same result across repeated runs.
+
 ## Prompts are code
 
 Keep prompts in version control with an id and version, or in a registry with tags; LangSmith Hub is covered in `langchain` 10/03. Log the version on each trace, or you cannot tie a production failure to a change.

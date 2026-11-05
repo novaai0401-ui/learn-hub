@@ -8,6 +8,25 @@ objectives:
   - Compare production vector store options
 ---
 
+## Explain it like I'm 10
+
+An embedding turns a piece of text into a list of numbers that captures its meaning, so texts about similar things get similar numbers. A vector store keeps those number lists and quickly finds the ones closest to a question's numbers.
+
+Picture a map where every sentence is a pin. Sentences about dogs sit close together; sentences about rockets sit far away. To answer "puppy food?", drop a pin for the question and pick the nearest pins.
+
+Where the picture stops working: real embeddings have hundreds of directions, not two, and "close" means pointing the same way, not short distance on paper.
+
+Tiny example: "cat" is [1, 0], "kitten" is [0.9, 0.1], "car" is [0, 1]. The question "small cat" at [1, 0.1] is nearest "cat" and "kitten".
+
+Words to know:
+- **Embedding**: a list of numbers representing a text's meaning.
+- **Vector**: another name for that list of numbers.
+- **embed_documents / embed_query**: embed many stored texts, or one search question.
+- **Cosine similarity**: a score from -1 to 1 for how alike two vectors' directions are.
+- **Vector store**: a database that stores vectors and finds the nearest ones.
+- **similarity_search**: find the top matching Documents for a question.
+- **Filter**: limiting results by metadata, like source = "handbook".
+
 ## Embeddings
 
 ```python

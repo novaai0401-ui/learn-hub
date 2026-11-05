@@ -8,6 +8,29 @@ objectives:
   - Use "overfit one batch" as the first debugging step for any new model
 ---
 
+## Explain it like I'm 10
+
+The training loop is the routine that repeats until the model learns: grab a batch, guess, measure the error, work out the gradients, cap them, take an AdamW step, adjust the speed, repeat. Every so often we also check the score on the test text the model never trains on.
+
+It is like practising piano. You play a passage, notice mistakes, adjust, play again. Every week a teacher hears a piece you have not practised, to see if you really improved or only memorised one song.
+
+Reading the two scores:
+- Both scores falling: learning is going well.
+- Practice score falling but test score rising: overfitting, the model is memorising instead of learning patterns.
+- Both stuck high: something is too small or broken.
+
+Golden debugging rule: first train on one tiny batch only. A correct model should be able to learn it almost perfectly. If it cannot, there is a bug.
+
+Tiny example: with 15 possible characters, a fresh model's loss starts near the natural log of 15, about 2.71. It should fall fast from there.
+
+Words to know:
+- **Training loss**: error on the practice text.
+- **Validation loss**: error on the held-out test text.
+- **Overfitting**: learning the practice text by heart and doing worse on new text.
+- **Underfitting**: not learning enough even on the practice text.
+- **Early stopping**: keeping the version of the model from when the test score was best.
+- **Checkpoint**: a saved copy of the model's numbers at some step.
+
 ## The loop
 
 ```text

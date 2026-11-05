@@ -9,6 +9,23 @@ objectives:
   - Check a set of paths for arbitrary-UID writability
 ---
 
+## Explain it like I'm 10
+
+By default, many containers run as the all-powerful root user. That is risky if the app is broken into. Running as a normal user is safer, and OpenShift goes further by giving each container a random user number.
+
+Think of a school. A visitor who gets in should not be handed the head teacher's master key. Run the app as an ordinary pupil with only their own locker key. OpenShift hands out random pupil numbers each day, but every pupil belongs to the same group, so you give that group permission on the lockers it needs.
+
+Tiny example: on OpenShift, your app runs as user 1000680000 in group 0. If /app/.next/cache is owned by user 10001 and only writable by its owner, the app cannot write there. The fix is chgrp -R 0 /app and chmod -R g=u /app in the Dockerfile, so group 0 has the same rights as the owner.
+
+**Words to know**
+- **root**: the superuser with full permissions, user id 0.
+- **Non-root user**: an ordinary user with limited rights.
+- **UID / GID**: user and group id numbers.
+- **SCC**: Security Context Constraints, OpenShift's rules for pods.
+- **restricted-v2**: the default OpenShift SCC with random UIDs.
+- **Group 0**: the root group, which the random user belongs to.
+- **chgrp / chmod**: change file group, and change permissions.
+
 ## Why non-root
 
 Without user namespaces, container UID 0 is host UID 0. Any container escape (kernel bug, misconfigured mount of

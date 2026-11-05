@@ -8,6 +8,22 @@ objectives:
   - Use Google's small, medium, large sizes
 ---
 
+## Explain it like I'm 10
+
+The test pyramid is a picture of how many tests of each kind to have. Lots of small fast tests at the bottom, fewer medium ones in the middle, and only a few big slow ones at the top. Doing the opposite, with mostly slow tests, is called the ice-cream cone.
+
+It is like building a pyramid of blocks. A wide base of small light blocks keeps it steady. Putting the biggest heaviest blocks at the bottom with tiny ones on top makes it wobble.
+
+Tiny example: 200 tests that each take a hundredth of a second, 30 that take one second, and 5 that take a minute. The whole set runs in a few minutes. Names like "unit" can lie, so you sort tests by what they really use: memory only (small), the local machine such as a database on localhost (medium), or several machines (large).
+
+Words to know:
+- Test pyramid: many fast small tests, fewer slow big ones.
+- Unit test: a small test of one piece of code.
+- Integration test: a test of several parts working together.
+- End-to-end test: a test of the whole system as a user would use it.
+- Ice-cream cone: the upside-down shape with too many slow tests.
+- Test size: Google's small, medium and large, set by the resources a test may use, like disk, localhost or other machines.
+
 ## The idea
 
 Mike Cohn's pyramid (from *Succeeding with Agile*, 2009) has three layers: unit, service, UI. Martin Fowler's restatement of the rule: the higher you go, the fewer tests you should have. Push each check as far down as it can go, and delete high-level tests that duplicate lower-level ones.

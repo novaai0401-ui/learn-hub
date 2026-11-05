@@ -8,6 +8,22 @@ objectives:
   - Simulate failure handling with retries, manual intervention and rollback
 ---
 
+## Explain it like I'm 10
+
+A failure strategy says what a pipeline should do when something goes wrong: retry, ask a person, roll back, skip, or stop. Strategies can be set on a step or on a whole stage, and the closest one wins.
+
+Think of a school play. If an actor forgets a line, the prompter whispers it and they try again (retry). If a prop breaks, the director decides what to do (manual intervention). If the stage lights fail, the whole scene restarts from the beginning (stage rollback). A rule written for one actor beats the general rule for the whole cast.
+
+Tiny example: step "smoke-test" has "on timeout: retry 2 times, then roll back the stage". The stage has "on any error: rollback stage". The smoke test times out three times: the step's own rule wins because it is more specific, so it retries twice and then its on-retry-failure action rolls the stage back. If the step failed with an Authorization error instead, which its rule does not cover, the stage rule would apply.
+
+Words to know:
+- **Error type**: a category of failure, such as timeout, authentication or connectivity.
+- **Action**: what to do: retry, manual intervention, rollback, ignore, abort, mark as success.
+- **Scope**: where a strategy applies: step, step group or stage.
+- **Precedence**: the more specific strategy wins.
+- **Manual intervention**: pause for a person to choose.
+- **Conditional execution**: run a step only when a condition is true.
+
 ## The building blocks
 
 A **failure strategy** says: on these **error types**, take this **action**. It can be set on a step, a step group, a stage, and (for rollback) at pipeline level.

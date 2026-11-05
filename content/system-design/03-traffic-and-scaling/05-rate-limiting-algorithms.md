@@ -8,6 +8,23 @@ objectives:
   - Design a distributed limiter with Redis and correct client signalling
 ---
 
+## Explain it like I'm 10
+
+Rate limiting means capping how many requests someone can make in a period of time. It protects a service from overload, abuse and one noisy customer hogging everything.
+
+The token bucket is like a jar of arcade tokens. Every second, two new tokens drop in, up to a full jar of ten. Each game costs a token. If you saved up, you can play a quick burst; if the jar is empty, you wait. A leaky bucket is a funnel: water goes in any way it likes but drips out at a steady rate.
+
+Tiny example: the limit is 100 per minute, counted in fixed minutes. Someone sends 100 at 12:00:59 and 100 more at 12:01:00. Both minutes look fine, yet 200 got through in two seconds. Sliding windows fix that gap.
+
+Words to know:
+- **Rate limit**: a maximum number of requests allowed per time period.
+- **Token bucket**: a limiter where requests spend tokens that refill at a steady rate.
+- **Leaky bucket**: a limiter that queues requests and lets them out at a fixed pace.
+- **Fixed window**: counting requests in set blocks like each whole minute.
+- **Sliding window**: counting requests over the last N seconds from right now.
+- **Burst**: many requests arriving in a short moment.
+- **429**: the HTTP status code meaning "too many requests, slow down".
+
 ## The algorithms
 
 | Algorithm | State per key | Bursts | Accuracy |

@@ -8,6 +8,21 @@ objectives:
   - Push effects to the edges
 ---
 
+## Explain it like I'm 10
+
+Control flow is the path the computer takes through code: ifs, loops and switches. Deep nesting, where an if sits inside an if inside a loop, is hard to follow because the reader must remember every condition at once.
+
+Think of directions: "If it's sunny, and if it's Saturday, and if the shop is open, and if you have money, buy ice cream." Easier: "Not sunny? Stay home. Not Saturday? Stay home. ... Otherwise buy ice cream." Checking the "no" cases first and leaving early keeps the main path flat.
+
+Tiny example: a function with 4 nested ifs can become 3 early `return` lines and one plain line at the end.
+
+Words to know:
+- **Nesting**: putting one block inside another.
+- **Early return / guard clause**: leaving the function as soon as a case is handled.
+- **Exhaustive switch**: a switch that handles every possible value, checked by the compiler.
+- **`never`**: a TypeScript type meaning "this should be impossible", used to catch a missed case.
+- **Functional core, imperative shell**: keep decisions in pure functions and push saving and printing to the edges.
+
 ## Why nesting costs more than length
 
 Each nested block adds a condition the reader must hold in memory. That is why cognitive complexity charges extra for

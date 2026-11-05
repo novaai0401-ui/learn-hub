@@ -8,6 +8,22 @@ objectives:
   - Distinguish request and response validation failures
 ---
 
+## Explain it like I'm 10
+
+When incoming data does not match your model, FastAPI replies with a 422 and a list of exactly what was wrong. You can reshape that reply. If your own response does not match its model, that is a different error, and it is your bug.
+
+Think of a teacher marking a form. Each mistake gets a note: "box 3: must be a number". If the teacher's own report card has a mistake, that is the teacher's problem, not the pupil's.
+
+Tiny example: sending {"pages": "lots"} returns a 422 with loc ["body", "pages"] and a message saying a valid integer is required. A custom handler reshapes this into {"errors": {"pages": "must be a number"}} for a front-end. If your endpoint returns a user without a required email, FastAPI raises ResponseValidationError, giving a 500.
+
+**Words to know**
+- **422 Unprocessable Content**: the status for invalid input.
+- **loc / msg / type**: where the error is, a message, and an error code.
+- **RequestValidationError**: raised when request data is invalid.
+- **ResponseValidationError**: raised when your response does not match its model.
+- **RFC 9457 problem details**: a standard JSON shape for errors.
+- **OpenAPI**: the API description, which should show the real error format.
+
 ## The default 422
 
 ```python run

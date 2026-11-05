@@ -8,6 +8,24 @@ objectives:
   - Emit Deprecation, Sunset and Link headers and return 410 after sunset
 ---
 
+## Explain it like I'm 10
+
+Evolution means changing an API safely over time. Some changes are harmless to clients, some break them. When something must be removed, you warn clients early with standard headers.
+
+Think of a bus route. Adding a new stop is fine; passengers who do not need it ignore it. Removing a stop people use is breaking. A good bus company puts up notices months ahead: "This stop is going away. Last bus here on 1 March."
+
+Tiny example: adding a new optional field to a response is non-breaking. Renaming "name" to "fullName" is breaking. The safe way is expand and contract: add fullName, keep name, wait for clients to move, then remove name. Responses can carry Deprecation and Sunset headers with the date of removal.
+
+Clients help by being tolerant readers that ignore fields they do not know.
+
+Words to know:
+- **Breaking change**: a change that makes existing clients fail.
+- **Non-breaking change**: a change old clients can safely ignore.
+- **Tolerant reader**: a client that ignores unknown fields.
+- **Expand / contract**: add the new thing, move clients, then remove the old.
+- **Deprecation**: marking something as going away.
+- **Deprecation / Sunset headers**: standard headers announcing deprecation and the removal date.
+
 ## What breaks a client
 
 The rule flips depending on direction. For **responses** (server writes, client reads) you may add; for

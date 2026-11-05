@@ -8,6 +8,24 @@ objectives:
   - Guard template parameters against traversal and injection
 ---
 
+## Explain it like I'm 10
+
+Sometimes a server cannot list every resource because there are too many, like every customer record. Instead it shares a **template**: an address with blanks to fill in, such as "users/{id}/profile."
+
+Think of a fill-in-the-blank birthday card: "Happy birthday, ___!" One card design makes a card for anyone once you write in the name.
+
+Tiny example: template "weather://{city}/today." Filling in city = Paris gives "weather://Paris/today." Going the other way, the server sees "weather://Rome/today," matches it to the template, and learns city = Rome.
+
+Where the picture stops working: unlike a card, a filled blank comes from outside and could be tricky. If someone fills in "../../secret," a careless server might read the wrong file, so values must be checked.
+
+Words to know:
+- **Resource template**: a URI with placeholders for parameterized resources.
+- **RFC 6570**: the standard that defines URI template syntax.
+- **Expansion**: filling the placeholders to produce a real URI.
+- **Matching**: working backwards from a URI to the placeholder values.
+- **Path traversal**: sneaking "../" into a path to escape the allowed folder.
+- **Injection**: smuggling harmful text into a value that is later treated as commands.
+
 ## Why templates
 
 You cannot list every row of a database or every file in a repo. A **resource template** advertises a

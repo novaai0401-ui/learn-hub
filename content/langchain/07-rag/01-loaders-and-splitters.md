@@ -8,6 +8,23 @@ objectives:
   - Choose chunk size and overlap and justify them
 ---
 
+## Explain it like I'm 10
+
+To let a model answer from your own files, you first read the files in and cut them into small pieces. A loader reads a file into a Document: its text plus a label card saying where it came from. A splitter cuts long text into chunks small enough to search and fit in a prompt, trying to cut at natural places.
+
+It is like cutting a long comic strip into panels for a scrapbook. You cut between paragraphs if you can, then between sentences, then between words, and only mid-word as a last resort. Each panel gets a sticker: "page 3, starts at letter 120". Overlap means each panel repeats the last bit of the one before, so no sentence is lost at a cut.
+
+Tiny example: a 1,000-letter text with chunk size 400 and overlap 50 becomes about 3 chunks, each sharing up to 50 letters with its neighbour (the splitter repeats whole words or sentences, so the shared part can be a little shorter).
+
+Words to know:
+- **Document**: a piece of text (page_content) plus metadata.
+- **Metadata**: label information, like source file and page number.
+- **Loader**: code that reads a source (PDF, web page) into Documents.
+- **Lazy loading**: reading one Document at a time instead of all at once.
+- **RecursiveCharacterTextSplitter**: tries bigger split points first, then smaller ones.
+- **Chunk size / overlap**: how long each piece is, and how much neighbours share.
+- **start_index**: where in the original text a chunk begins.
+
 ## Document
 
 `Document(page_content: str, metadata: dict, id: str | None)` from `langchain_core.documents`. Metadata

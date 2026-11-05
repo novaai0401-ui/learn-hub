@@ -8,6 +8,23 @@ objectives:
   - Know when few-shot beats instructions and when it hurts
 ---
 
+## Explain it like I'm 10
+
+Sometimes telling a model what to do is not enough; showing it works better. Few-shot prompting means putting a few solved examples into the prompt so the model copies their style and format. An example selector picks the examples that best match the new question.
+
+It is like learning a new board game: rather than reading all the rules, a friend plays two quick turns in front of you, and you copy what they did.
+
+Tiny example: you want short sentiment labels. You show "I love it -> positive" and "Broken on arrival -> negative". Then "Best day ever" gets "positive". If you have 50 examples, a simple selector picks the 2 that share the most words with the new input; real ones often compare meaning instead.
+
+Where the picture stops working: too many or badly chosen examples can mislead the model, and they cost tokens, so more is not always better.
+
+Words to know:
+- **Few-shot**: giving a few examples in the prompt; zero-shot means none.
+- **FewShotPromptTemplate**: builds a string prompt with examples inside.
+- **FewShotChatMessagePromptTemplate**: builds examples as pairs of chat messages.
+- **Example selector**: code that chooses which examples to include for each input.
+- **Word overlap**: counting how many words two texts share, a simple way to judge "similar".
+
 ## Why examples
 
 Examples pin down **format and edge cases** better than prose. Costs: tokens on every call, and the model

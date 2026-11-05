@@ -8,6 +8,23 @@ objectives:
   - List the security and scaling concerns specific to agents
 ---
 
+## Explain it like I'm 10
+
+Running an agent for real users needs more than a loop on your laptop. A request becomes a job in a queue, identical workers pick jobs up, progress is saved in a database, and updates are streamed to the user's screen. If the connection drops, the screen reconnects and gets only what it missed.
+
+It is like a busy restaurant. Orders go on a ticket rail. Any free cook takes the next ticket and holds it for a set time. If that cook disappears, the ticket goes back on the rail for someone else. The kitchen hires more cooks when the rail gets long. Waiters bring dishes out as they are ready.
+
+Tiny example from the lesson: worker w1 claims run-1 with a 30-second lease, then crashes. At second 31 the lease has run out, so worker w3 claims run-1. When w1 wakes up and tries to finish run-1, it is rejected because it lost the lease. In the exercise, a heartbeat at second 25 stretches the lease to 55.
+
+Words to know:
+- Job queue: a waiting list of work.
+- Stateless worker: a worker that keeps nothing important in its own memory.
+- Lease: a time-limited claim on a job.
+- Heartbeat: a regular "still working" signal that renews the lease.
+- Fencing: rejecting work from an old worker that lost its lease.
+- SSE: server-sent events, a way to stream updates to a browser.
+- Multi-tenant: one system serving many separate customers safely.
+
 ## Reference architecture
 
 ```text

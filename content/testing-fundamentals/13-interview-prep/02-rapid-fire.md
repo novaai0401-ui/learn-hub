@@ -6,6 +6,23 @@ objectives:
   - Recall definitions instantly
 ---
 
+## Explain it like I'm 10
+
+This lesson is a fast drill of short questions with short answers, against the clock. It covers names, numbers and definitions from the whole track so they come to mind instantly.
+
+It is like times-table practice. You are not learning new ideas; you are making the facts quick, so in a real interview your attention can go to the hard parts.
+
+Tiny example: "Who coined the term test double?" Gerard Meszaros. "What are the example mapping colours?" Yellow story, blue rules, green examples, red questions. "What is Goodhart's law?" When a measure becomes a target, it stops being a good measure.
+
+Words to know:
+- Rapid-fire: many quick questions answered fast.
+- Test double: a stand-in for a real part during a test.
+- Example mapping: a card method for exploring a story.
+- MC/DC: showing each condition on its own changes the decision.
+- Pickle: Cucumber's compiled form of one scenario ready to run.
+- World: Cucumber's shared object for one scenario.
+- Goodhart's law: a target stops being a good measure.
+
 **Q: AAA?**
 > Arrange, Act, Assert.
 

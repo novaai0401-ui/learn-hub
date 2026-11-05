@@ -8,6 +8,23 @@ objectives:
   - Enforce per-run budgets for turns, tokens, dollars and time
 ---
 
+## Explain it like I'm 10
+
+Model calls and tools sometimes fail for silly reasons, like a busy server. So you try again, but carefully: only for errors that might fix themselves, waiting longer each time, giving up after a limit, and making sure repeating a step does not repeat its effect, like paying twice.
+
+It is like knocking on a friend's door. If nobody answers, you wait and knock again. If a whole crowd knocks, everyone picks a random wait so they do not all knock together. And when you post a cheque, you write a number on it so the bank never cashes the same one twice.
+
+Tiny example from the lesson: a "503 busy" error and a "429 too many requests" error are retried, then the call works. A "400 invalid order id" is never retried, because trying again cannot fix it. A refund sent twice with the same key "run1:step3" pays only once.
+
+Words to know:
+- Retry: trying a failed action again.
+- Exponential backoff: doubling the longest allowed wait between tries.
+- Jitter: picking a random wait so retries do not all collide.
+- Timeout: a time limit after which you give up.
+- Idempotency: doing something twice has the same effect as once.
+- Idempotency key: an id, built from the run and step, that lets a service spot a repeat.
+- Budget: a limit on turns, tokens, money or time per run.
+
 ## What fails
 
 * **Model API**: 429 rate limits, 529/503 overloaded, 500s, timeouts, truncated streams.

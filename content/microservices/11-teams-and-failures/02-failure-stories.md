@@ -8,6 +8,24 @@ objectives:
   - Simulate metastable overload
 ---
 
+## Explain it like I'm 10
+
+Real outages teach lessons that are hard to learn any other way. This lesson looks at common failure patterns, like cascading failures and retry storms, and how to read any public post-mortem to learn from it.
+
+Think of dominoes. One falls and knocks over the next, until the whole line is down. In systems, one slow service makes its callers wait, they run out of workers, their callers wait too, and soon everything is stuck.
+
+Tiny example: a database slows from 10 ms to 2 seconds. Each API server has 100 threads, which quickly all wait on the database. Clients time out and retry twice, so each request becomes three, tripling the traffic. The database slows further. Fixes include timeouts shorter than the caller's, retry budgets, circuit breakers and load shedding.
+
+When reading a post-mortem, ask: what triggered it, why did it spread, why was it not caught sooner, and what changed afterwards?
+
+Words to know:
+- **Cascading failure**: one failure causing others in a chain.
+- **Retry storm**: retries multiplying load during trouble.
+- **Trigger**: the event that starts an incident.
+- **Contributing factor**: a condition that made it worse.
+- **Post-mortem**: a written review of an incident.
+- **Blast radius**: how much of the system was affected.
+
 ## Lessons
 
 * **AWS DynamoDB, 2015 (us-east-1):** metadata requests slowed, storage servers retried, retries kept it overloaded. Lesson: backoff and capacity for retries.

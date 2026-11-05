@@ -8,6 +8,23 @@ objectives:
   - State what a p-value does not mean
 ---
 
+## Explain it like I'm 10
+
+An A/B test shows two versions of something to different users and compares results. Because results vary by luck, you need statistics to tell if a difference is real. This lesson builds the two-proportion z test, confidence intervals and sample-size maths from scratch.
+
+It is like testing two lemonade recipes at a school fair. If 52 of 100 buy recipe A and 55 of 100 buy recipe B, is B really better, or was it just who walked by?
+
+Tiny example: with only 100 people each, a 3-point gap could easily be luck. The z test turns the gap into a score; a score beyond about 1.96 means significant at the usual 5 percent level. Spotting a 3-point lift reliably needs thousands of users per version.
+
+Words to know:
+- A/B test: comparing two versions with randomly split users.
+- Conversion rate: the share of users who do the target action.
+- Statistical significance: a result unlikely to be just luck.
+- z test: a test that measures how many standard errors apart two rates are.
+- p-value: how surprising the result would be if there were no real difference.
+- Confidence interval: a range likely to contain the true difference.
+- Sample size: how many users you need.
+
 ## The test
 
 For conversions x1 of n1 and x2 of n2:

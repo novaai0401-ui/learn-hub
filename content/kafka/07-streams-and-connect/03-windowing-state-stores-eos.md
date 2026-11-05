@@ -8,6 +8,23 @@ objectives:
   - Configure exactly_once_v2 and explain what it guarantees
 ---
 
+## Explain it like I'm 10
+
+Stream apps often need to count or sum "per time window", such as clicks per minute. Windowing defines those time buckets. State stores are where the app remembers running totals, and exactly-once settings stop totals from being counted twice after a crash.
+
+Think of counting cars passing your window. Tumbling windows: separate jars for 9:00 to 9:05, 9:05 to 9:10. Hopping windows: overlapping jars that start every minute. Session windows: one jar per burst of cars, closing after a quiet gap. A car reported late (it passed at 9:04 but you hear at 9:06) still goes into the 9:00 jar if it arrives within the grace period.
+
+Tiny example: 5-minute tumbling windows with 1-minute grace. Events at 9:01 and 9:03 count 2 for 9:00 to 9:05; an event stamped 9:04 arriving at 9:05:30 is still counted.
+
+Words to know:
+- **Event time**: when something happened, not when it arrived.
+- **Tumbling / hopping / sliding / session window**: fixed / overlapping / around each event / activity-based.
+- **Grace period**: how long late events are still accepted.
+- **State store**: local storage for running results, often RocksDB.
+- **Changelog topic**: a backup of a state store in Kafka.
+- **Standby replica**: a warm copy of state on another instance.
+- **exactly_once_v2**: the Streams exactly-once mode.
+
 ## Time
 
 Kafka Streams uses **event time** by default: the record's timestamp (set by the producer or `LogAppendTime`), extracted via `TimestampExtractor`. **Stream time** per task is the max event time seen so far; windows close based on stream time, not the wall clock.

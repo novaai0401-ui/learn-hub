@@ -8,6 +8,30 @@ objectives:
   - Explain how neural embedding models are trained (contrastive learning, bi-encoders)
 ---
 
+## Explain it like I'm 10
+
+An embedding turns a piece of text into a list of numbers, like a spot on a map. Texts that mean similar things land close together, so searching becomes "find the spots nearest to my question".
+
+Imagine a giant town map where every sentence lives at an address. "Get my money back" and "refund" live on the same street, even though they share no words. "Password reset" lives across town. To answer a question, you find its address and visit the neighbours.
+
+People built better and better maps over time:
+- Counting exact words (misses synonyms).
+- Counting words but weighting rare ones more (still misses synonyms).
+- Squashing word counts into a few combined directions (learns words that appear together).
+- Neural models trained on millions of example pairs (learn real paraphrases).
+
+Tiny example: "money back" finds the refund page with a neural-style embedding, while word matching finds nothing. But the error code "E1043" looks almost like "E1042" to an embedding, so exact-word search wins there.
+
+Words to know:
+- **Vector**: an ordered list of numbers.
+- **Dimension**: how many numbers are in the list.
+- **TF-IDF**: word counts weighted so rare words matter more.
+- **Hashing trick**: mapping words to fixed slots with a formula, no dictionary needed.
+- **LSA**: compressing a word-document table into a few meaning directions.
+- **Bi-encoder**: a model that embeds the question and the passage separately.
+- **Contrastive training / InfoNCE**: teaching a model by pulling matching pairs together and pushing others apart.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

@@ -8,6 +8,25 @@ objectives:
   - Validate real responses against the OpenAPI schema
 ---
 
+## Explain it like I'm 10
+
+There are two ways to build an API: write the description first and build to match (design-first), or write code first and generate the description (code-first). Contract tests then check that the real API still matches what clients expect.
+
+Think of building a doll's house. Design-first is drawing the plans and agreeing them with the family before cutting wood. Code-first is building and then drawing the plans from what you built. A contract test is the inspector who checks that every door in the house is where the plans say.
+
+Tiny example: from an OpenAPI file you can generate a client library and a mock server that returns sample data. A consumer-driven contract says "the mobile app needs GET /me to return name and email". A test runs against the real server and fails if email disappears.
+
+Fuzzing sends many generated requests to find crashes the plans did not expect.
+
+Words to know:
+- **Design-first / code-first**: write the spec first, or generate it from code.
+- **Code generation (codegen)**: making client or server code from a spec.
+- **Mock server**: a fake server that answers from the spec.
+- **Contract test**: checks the API matches an agreed contract.
+- **Consumer-driven contract (Pact)**: contracts written from what clients need.
+- **Schema-driven fuzzing (Schemathesis)**: generating many requests from the spec to find bugs.
+- **Breaking-change gate**: a CI check that blocks incompatible spec changes.
+
 ## Two workflows
 
 | | Spec-first (design-first) | Code-first |

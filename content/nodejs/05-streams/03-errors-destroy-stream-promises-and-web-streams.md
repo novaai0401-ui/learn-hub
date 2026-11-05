@@ -9,6 +9,22 @@ objectives:
   - Convert with Readable.fromWeb / Readable.toWeb / Writable.fromWeb and explain the backpressure mapping
 ---
 
+## Explain it like I'm 10
+
+A deeper look at what happens when streams go wrong. Calling destroy() stops a stream and frees its file or socket, and how errors spread depends on whether you used pipe or pipeline. finished() tells you whether a stream ended properly or was closed early, like a visitor leaving mid-download. The default buffer size depends on the Node version and even the operating system. In object mode, the limit counts objects, not bytes. And there are helpers to convert between Node streams and web streams.
+
+Think of a row of garden hoses joined together. If one bursts, with pipe the others keep running and water sprays everywhere. With pipeline, every tap is turned off.
+
+Example: in object mode with highWaterMark 16, the stream buffers up to 16 objects, whether each is 1 byte or 1 MB.
+
+**Words to know**
+- **destroy()**: stops a stream and releases resources, optionally with an error.
+- **Error propagation**: how an error in one stream affects others.
+- **stream/promises**: promise versions like await pipeline(...).
+- **highWaterMark default**: the default buffer threshold, which varies by version.
+- **Object mode counting**: the threshold counts items, not bytes.
+- **Readable.toWeb / fromWeb**: converting between Node and Web Streams.
+
 Every output quoted from "real Node" in this lesson came from Node 24.13 on the same machine. The runnable cells are models (the cell sandbox has no `node:stream`), and each says what it simplifies.
 
 ## highWaterMark defaults, precisely

@@ -8,6 +8,22 @@ objectives:
   - Describe a fair performance-improvement path and your role as a lead
 ---
 
+## Explain it like I'm 10
+
+Feedback is telling someone how their actions affected things, so they can keep doing what works and change what does not. Sometimes a person keeps falling short, and a lead needs a fair, clear plan.
+
+**Picture it:** "you are messy" is not helpful. "In art class today (situation), you left the paints open (behaviour), and they dried out so the next group could not paint (impact)" is clear and fair, and is about the action, not the person.
+
+**Tiny example:** "In Tuesday's demo, you skipped the testing slide, and the client asked twice whether it was tested." Then you ask what happened and agree a next step. For an under-performer: name the gap early, agree clear goals with dates, check in weekly, write things down, and offer real help.
+
+**Words to know:**
+- **SBI**: Situation, Behaviour, Impact, a model for feedback.
+- **Timely feedback**: given soon after the event.
+- **Specific feedback**: about a concrete action, not a personality.
+- **Under-performer**: someone consistently not meeting expectations.
+- **Performance improvement plan**: a documented, time-boxed set of goals and support.
+- **Documentation**: written notes that keep the process fair and clear.
+
 ## SBI
 
 The Center for Creative Leadership's **Situation-Behavior-Impact** model keeps feedback specific and non-judgmental:

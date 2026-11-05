@@ -8,6 +8,22 @@ objectives:
   - Introduce engineering standards through automation and a paved road
 ---
 
+## Explain it like I'm 10
+
+Code review is when teammates read each other's changes before they are merged. It catches bugs, but just as importantly it spreads knowledge. Standards are the shared rules about how code should look and behave.
+
+**Picture it:** before handing in a group project, a classmate reads your page and points out a spelling mistake and a confusing sentence. It works best when they reply quickly, are kind, and focus on things that matter. Rules like "use blue ink" should not be argued every time; a stamp that checks ink colour automatically is better.
+
+**Tiny example:** reviews take three days to get a first reply, so work piles up. You measure it, set a goal of one working day, and move style arguments into an automatic formatter.
+
+**Words to know:**
+- **Code review**: a teammate reading a change before it is merged.
+- **Pull request**: a proposed change waiting for review.
+- **Time to first review**: how long until someone responds.
+- **Linter / formatter**: tools that automatically check or fix style and simple mistakes.
+- **Engineering standards**: agreed rules for code, testing and design.
+- **Nit**: a minor, optional review comment.
+
 ## What code review is for
 
 In rough order of value: **knowledge sharing**, **design feedback**, **catching defects**, **consistency**. Google's published engineering practices state the standard: approve a change once it definitely improves overall code health, even if it is not perfect. Reviews that chase perfection stall delivery.

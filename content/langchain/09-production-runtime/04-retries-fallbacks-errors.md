@@ -8,6 +8,23 @@ objectives:
   - Use the agent equivalents in middleware
 ---
 
+## Explain it like I'm 10
+
+AI calls fail in different ways. Some failures are temporary, like a busy server, and trying again later works. Others are permanent, like a badly formed request, and retrying just repeats the mistake. Good apps retry only the temporary kind, wait a bit longer each time, and switch to a backup provider if needed.
+
+It is like phoning a friend. If the line is busy, wait and call again, waiting longer each time. If the number does not exist, calling again will not help. If your friend is away, call another friend.
+
+Tiny example: waits of 1, 2 and 4 seconds is exponential backoff, doubling each time. A 429 "too busy" error is retried; a 400 "bad request" error is not. After 3 failed tries with provider A, the request goes to provider B.
+
+Words to know:
+- **Error taxonomy**: sorting errors into kinds, like temporary or permanent.
+- **Retryable error**: one that may work if tried again.
+- **with_retry**: retries a step, optionally only for certain errors.
+- **Exponential backoff**: waiting longer after each failure, often doubling.
+- **with_fallbacks**: tries backup steps if the first one fails.
+- **Model retry / fallback middleware**: the same ideas built into an agent.
+- **Timeout**: the longest you wait before treating a call as failed.
+
 ## Error taxonomy
 
 | Error | Retry? | Action |

@@ -8,6 +8,21 @@ objectives:
   - Explain autoboxing and why "abc".length works
 ---
 
+## Explain it like I'm 10
+
+A program juggles values: words, numbers, yes/no answers, and bigger bundles of stuff. JavaScript sorts them into two families. Simple values (like the number 10) are copied whole when you hand them over. Bundles (objects) are not copied; you only hand over directions to where the bundle lives.
+
+Think of a sticky note versus a locker. If I copy the number on my sticky note onto yours, changing yours does not change mine. But if I give you my locker number, we both open the same locker, so anything you add, I see too.
+
+Example: Mia has 10 marbles and Leo copies that number, then adds one: Leo has 11, Mia still has 10. But if Mia and Leo share one toy box and Leo drops a car in, Mia's box has the car too, because it is the same box.
+
+**Words to know**
+- **Primitive**: a simple single value such as a number, a piece of text, or true/false.
+- **Object**: a bundle of named values; variables hold a reference to it.
+- **Reference**: the directions to where an object lives, not the object itself.
+- **typeof**: a question you can ask a value: "what kind are you?"
+- **Autoboxing**: JavaScript briefly wrapping a simple value in an object so you can call a method on it.
+
 ## Two kinds of values
 
 JavaScript has exactly **seven primitive types** — `string`, `number`, `bigint`, `boolean`, `undefined`, `symbol`, `null` — and one compound type: **object** (arrays, functions, dates, maps… are all objects).

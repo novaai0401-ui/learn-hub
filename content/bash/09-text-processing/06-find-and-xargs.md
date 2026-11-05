@@ -8,6 +8,23 @@ objectives:
   - Process filenames with spaces and newlines safely, in parallel
 ---
 
+## Explain it like I'm 10
+
+find walks through folders and lists files that match your tests, such as name, size or age. xargs takes a list and turns it into arguments for another command. Together they handle big batches of files safely.
+
+Think of a librarian. find walks every shelf looking for "books older than a year that are bigger than 2 kg". xargs collects those books into trolleys and wheels each trolley to the repair desk, rather than carrying one book at a time.
+
+Tiny example: find . -name '*.log' -mtime +7 lists logs older than 7 days. Adding -delete removes them. find . -name '*.txt' -print0 | xargs -0 wc -l counts lines safely even when names have spaces.
+
+Words to know:
+- **find**: searches a folder tree using tests.
+- **Test**: a condition like -name, -type, -size or -mtime.
+- **-exec \; vs -exec {} +**: run a command once per file, or once with many files.
+- **-prune**: skip a folder entirely.
+- **xargs**: builds command lines from input.
+- **-print0 / -0**: use NUL separators so any file name is safe.
+- **-P**: run several commands in parallel.
+
 ## find expressions
 
 `find PATHS EXPRESSION`: walks the tree and evaluates the expression for every entry, left to right, with implicit

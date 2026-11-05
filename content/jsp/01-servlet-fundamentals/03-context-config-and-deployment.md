@@ -8,6 +8,22 @@ objectives:
   - Compare web.xml with @WebServlet and know when web.xml still wins
 ---
 
+## Explain it like I'm 10
+
+A web app needs settings. Some settings belong to one servlet only, and some are shared by the whole app. Java keeps these in two different boxes. You also have to tell the container which web address goes to which servlet, and there are two ways to write that down: a settings file or a little label right on the class.
+
+Think of a school. Each classroom has its own note on the door ("Room 4: art, bring aprons"). The whole school also has one notice board everyone shares ("Sports day is Friday"). The office has a map saying which room each subject is in.
+
+Tiny example: the BookServlet's own note says pageSize = 20. The school-wide board says appName = "Spring Lab". A visitor asks for /books/42; the map checks exact addresses first, then folder-style addresses like /books/*, then endings like *.do, then the catch-all /.
+
+Words to know:
+- **ServletConfig**: settings for one single servlet.
+- **ServletContext**: one shared space for the whole web app, used for app-wide settings and data.
+- **web.xml**: an XML settings file that lists servlets and their addresses.
+- **Annotation**: a label written on the Java class itself, like @WebServlet("/books"), doing the same job.
+- **URL mapping**: the rule connecting a web address pattern to a servlet.
+
+
 ## Two configuration objects
 
 | | `ServletConfig` | `ServletContext` |

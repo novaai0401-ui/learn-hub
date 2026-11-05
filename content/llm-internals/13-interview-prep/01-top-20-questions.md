@@ -8,6 +8,27 @@ objectives:
   - Back answers with numbers you can compute on the spot
 ---
 
+## Explain it like I'm 10
+
+This lesson is a revision sheet: the twenty questions about how language models work that interviewers ask most, each with a strong short answer and the follow-up question that usually comes next.
+
+Think of it like practising for a spelling bee with the list of most common words. You do not just memorise the word; you also practise what to say if the judge asks for the definition or a sentence.
+
+Every answer follows one simple pattern:
+- First say **how it works** (the mechanism).
+- Then give **a number or a trade-off** that shows you really understand it.
+- Then add **a real-world detail** from how it is used in practice.
+
+Tiny example: "Why divide attention scores by the square root of the size?" Mechanism: scores get bigger as lists get longer. Number: with lists of 128, the scores' variance is 128 instead of 1, so they spread about 11 times wider before the fix. Detail: some models normalise queries and keys instead.
+
+Each answer names the lesson to revisit.
+
+Words to know:
+- **Mechanism**: the step-by-step reason something works.
+- **Follow-up**: the next, deeper question an interviewer asks after your first answer.
+- **Trade-off**: what you gain and what you give up with a choice.
+- **Back-of-envelope number**: a quick estimate you can work out on the spot.
+
 Answer pattern for every question: **mechanism first, then a number or trade-off, then a production detail.**
 Each answer below names the follow-up to expect and the lesson that covers it in depth.
 

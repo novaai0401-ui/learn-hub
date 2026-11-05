@@ -8,6 +8,30 @@ objectives:
   - Prove a fix with before/after metrics and regression tests
 ---
 
+## Explain it like I'm 10
+
+This lesson is a practice incident. A RAG pipeline has four hidden bugs. Nothing crashes, but answers are wrong or empty. You find each bug step by step, fix it, and prove the fix with test scores.
+
+Think of a sandwich that tastes wrong. You do not throw out the whole kitchen. You check each step: was the bread stale, was the filling cut too small, did someone grab the wrong jar, did they only put in one slice? Each step can be checked on its own.
+
+The four planted bugs:
+- Chunks were cut far too small, so "kept for 30 days" lost the number.
+- Documents and questions were embedded with different models, so their "map addresses" do not match.
+- A filter looked for "Billing" while the stored value was "billing", so it matched nothing.
+- Only 1 result was returned, so questions needing two documents could never be answered fully.
+
+Tiny example: after fixing all four, the golden-set scores go back up and "How do I get a refund?" in the billing category returns the refund pages again.
+
+The lesson ends by adding checks that would have caught these bugs automatically.
+
+Words to know:
+- **Incident**: a production problem that needs investigating.
+- **Root cause**: the real underlying reason for a failure.
+- **Embedding mismatch**: queries and documents embedded by different models.
+- **Canary query**: a known test question run regularly to spot breakage.
+- **CI gate**: an automatic test that blocks a release if scores drop.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

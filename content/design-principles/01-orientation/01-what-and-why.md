@@ -8,6 +8,23 @@ objectives:
   - Know how this track is organised and what you need before starting
 ---
 
+## Explain it like I'm 10
+
+Design principles are rules of thumb that help code stay easy to change. Design patterns are well-known, named solutions to problems that keep coming up. Interviews check that you know them and, just as much, when not to use them.
+
+**Picture it:** a kitchen. A principle is "keep knives in one drawer so anyone can find them". A pattern is a known recipe, like "how to make a white sauce", that many dishes reuse. A good cook does not use the white-sauce recipe for a salad.
+
+The central trick behind most of them: find the part that is likely to change and keep it separate from the part that stays the same.
+
+**Tiny example:** an online shop's tax rules change every year, but its checkout steps rarely do. Put tax rules in their own small piece so next year you change only that piece.
+
+**Words to know:**
+- **Principle**: a guideline that pulls a design in a good direction.
+- **Pattern**: a named, reusable solution to a common design problem.
+- **GoF**: the "Gang of Four" book that named 23 classic patterns.
+- **What varies**: the part of a system likely to change.
+- **Over-engineering**: adding structure you do not need yet.
+
 ## Why this track exists
 
 Every non-trivial codebase is shaped by one pressure: **it will change**. Requirements move, teams

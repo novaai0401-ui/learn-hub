@@ -8,6 +8,27 @@ objectives:
   - State time and space complexity for each solution
 ---
 
+## Explain it like I'm 10
+
+Interviewers ask small puzzles about text, number lists and linked chains. A few tricks solve most, each by avoiding repeated work.
+
+The tricks:
+- A lookup table (hash map): remember what you have already seen, so you never search twice. Two-sum asks "which two numbers add up to 9?" In [2, 7, 11, 15], when you reach 7 you ask "have I seen 2?" Yes, so the answer is the first two numbers.
+- Two pointers: one finger at each end of a word, moving inward, checking that letters match. That tests a palindrome, like "racecar".
+- Sliding window: a magnifying glass sliding along text, growing and shrinking, to find the longest stretch with no repeated letter. In "abcabcbb" that is "abc", length 3.
+
+A linked list is a chain of paper clips where each clip points to the next. To reverse it, walk along and turn each clip to point backwards, remembering the next clip before you turn the current one.
+
+Also say how the work grows: checking every pair grows far faster than one pass.
+
+Words to know:
+- **Two pointers**: two positions moving through the data together.
+- **Sliding window**: a moving range over a sequence.
+- **Hash map lookup**: finding a value by key in about constant time.
+- **Linked list**: nodes where each one points to the next.
+- **Time / space complexity**: how running time and memory grow with input size.
+- **Anagram / palindrome**: same letters rearranged / reads the same backwards.
+
 ## Techniques that solve most warm-up questions
 
 | Technique | Signals | Example |

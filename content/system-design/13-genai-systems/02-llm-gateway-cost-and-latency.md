@@ -8,6 +8,26 @@ objectives:
   - Decide when exact, prompt-prefix and semantic caches are safe, and check a semantic cache hit
 ---
 
+## Explain it like I'm 10
+
+An LLM gateway is one shared front door that all of a company's apps use to talk to AI model providers. It handles keys, limits, retries, switching to a backup model, caching and cost tracking, so every team does not build these separately.
+
+Think of a school's single phone line to a busy expert helpline. A receptionist makes sure no class uses up the whole month's call minutes, sends easy questions to a cheaper helper, calls a backup expert if the first is busy, and keeps a notebook of answers to questions asked word for word before.
+
+Tiny example: a request sends 4,500 tokens in and gets 400 out. An output token costs five times an input token here and they come out one at a time, so cutting 200 from the answer saves five times more than cutting 200 from the question, and finishes sooner.
+
+Words to know:
+- **Token**: a small chunk of text, the unit models count and charge by.
+- **Gateway**: a central service in front of model providers.
+- **TPM / RPM**: tokens per minute / requests per minute limits.
+- **Fallback chain**: the ordered list of backup models to try.
+- **Prompt-prefix caching**: reusing the provider's work on an identical start of a prompt.
+- **Semantic cache**: reusing an answer for a question with very similar meaning.
+- **TTFT**: time to first token, how long before the answer starts appearing.
+- **Prefill / decode**: reading the input all at once / producing output one token at a time.
+
+Where the picture stops working: a semantic cache is riskier than a word-for-word notebook, because two similar-sounding questions can need different answers.
+
 ## Why a gateway
 
 Once several teams call LLMs, each one reimplementing keys, retries, quotas, logging and provider switching is waste and risk. An **LLM gateway** is an API gateway specialised for model traffic: one internal endpoint, many providers and models behind it.

@@ -8,6 +8,23 @@ objectives:
   - Plan for exit and vendor risk
 ---
 
+## Explain it like I'm 10
+
+When you need a tool, you can build it yourself, pay for one, or use a free open-source one. The right choice depends on the full cost over time and whether the tool makes your product special.
+
+**Picture it:** you need a birthday cake. Baking costs flour and your time, and you can make it exactly how you like. Buying one is quick but costs more each time. If cake-making is what your bakery is famous for, you bake. If you just need a cake for a party, you buy.
+
+**Tiny example:** buying costs 20,000 a year. Building costs 50,000 once plus 5,000 a year to look after. In year three building has cost 65,000 and buying 60,000; by year four building is cheaper, 70,000 versus 80,000. Break-even falls between years three and four.
+
+Also count the cost of switching away later, called exit cost.
+
+**Words to know:**
+- **Build / buy / adopt**: make it, pay a vendor, or use open source.
+- **TCO**: total cost of ownership, including setup, upkeep and people.
+- **Differentiation**: what makes your product stand out.
+- **Break-even**: the point where two options have cost the same.
+- **Vendor lock-in / exit cost**: how hard and costly it is to leave a supplier.
+
 ## The core question
 
 **Is this capability a differentiator for our business?** If customers choose you because of it, build (or at least own it). If it is commodity (auth, feature flags, error tracking, analytics, search infrastructure), buying or adopting open source usually wins, because your engineers' time is your scarcest resource.

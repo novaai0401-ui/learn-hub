@@ -8,6 +8,20 @@ objectives:
   - Type a key-to-payload event map with generics
 ---
 
+## Explain it like I'm 10
+
+Not just functions can have type placeholders: interfaces, type aliases and classes can too. That lets you build one container or API shape and reuse it for many types. A placeholder can also have a default type used when you do not give one.
+
+Think of a set of labelled storage boxes: "Box of ___". You make one design, then print "Box of crayons" or "Box of marbles".
+
+Example: class Stack<T> holds items of type T; new Stack<number>() only accepts numbers. A typed event emitter with an event map knows "login" sends a user while "logout" sends nothing.
+
+**Words to know**
+- **Generic interface / class**: a shape or class with type parameters.
+- **Type parameter default**: a fallback type, like <T = string>.
+- **Event map**: a type mapping event names to their payload types.
+- **Partial inference**: letting TypeScript guess some type arguments while you write others. It cannot: once you write one, you must write every one that has no default.
+
 ## Generic types and classes
 
 ```typescript run

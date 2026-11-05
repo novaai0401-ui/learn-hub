@@ -8,6 +8,28 @@ objectives:
   - Explain community detection and community summaries for global questions (Microsoft GraphRAG)
 ---
 
+## Explain it like I'm 10
+
+Some questions need you to join facts from different documents. "Who is the CEO of the company that bought Orbital?" needs one page saying Nimbus bought Orbital and another saying who runs Nimbus. GraphRAG builds a map of things and how they connect, so it can follow the links.
+
+Think of a family tree or a web of string pinned between photos on a detective's board. Each photo is a person, company or place, and each string says how they relate: "bought", "is CEO of", "is based in". To answer, you follow the strings.
+
+Tiny example: Orbital --acquired by--> Nimbus --CEO--> Maria Costa. Two hops, two documents, one answer, and each string remembers which document it came from, so the answer can still cite sources.
+
+For big-picture questions like "what are the main themes in all our documents?", GraphRAG groups closely linked items into communities, writes a summary for each, and answers from those summaries.
+
+Where the picture stops working: building the board is expensive, and if "Nimbus" and "Nimbus Inc." become two separate photos, every path through them breaks.
+
+Words to know:
+- **Knowledge graph**: things (nodes) connected by named relations (edges).
+- **Entity**: a person, company, place or product.
+- **Triple**: one fact as subject, relation, object.
+- **Multi-hop**: an answer that needs several linked facts.
+- **Entity resolution**: deciding that two names mean the same thing.
+- **Community**: a tightly connected group of nodes.
+- **Local / global search**: following links from specific entities / answering from community summaries.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

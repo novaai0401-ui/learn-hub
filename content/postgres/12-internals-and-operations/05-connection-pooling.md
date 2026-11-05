@@ -9,6 +9,23 @@ objectives:
   - Size max_connections and pools from cores and workload
 ---
 
+## Explain it like I'm 10
+
+Each Postgres connection is a whole separate program using memory, so thousands of connections hurt. A pooler like PgBouncer keeps a small number of real connections and shares them between many app clients.
+
+Think of a theme park with 10 rollercoaster seats and 500 visitors. Visitors do not each get a private seat all day; they queue and share seats ride by ride. Transaction pooling hands out a seat for one ride only, so anything you leave on the seat may be found by the next rider, and will not be there for your next ride.
+
+Tiny example: 200 app workers share 20 database connections. In transaction mode, a session setting like "my tenant is 7" can leak to the next user unless you set it inside the transaction with SET LOCAL.
+
+**Words to know**
+- **Connection**: an open line between an app and the database.
+- **Pooler**: a middleman that reuses a few connections for many clients.
+- **PgBouncer**: a popular lightweight Postgres pooler.
+- **Session / transaction / statement pooling**: lend a connection for a whole client session, one transaction, or one statement.
+- **Session state**: settings, prepared statements or locks tied to one connection.
+- **Advisory lock**: an app-defined lock; use the transaction-scoped kind with pooling.
+- **SET LOCAL**: a setting that lasts only until the transaction ends.
+
 ## Why pool at all?
 
 ```sql setup

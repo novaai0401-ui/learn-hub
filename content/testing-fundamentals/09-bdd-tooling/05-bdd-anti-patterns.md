@@ -7,6 +7,22 @@ objectives:
   - Plan a recovery
 ---
 
+## Explain it like I'm 10
+
+An anti-pattern is a common way of doing something that seems sensible but causes problems. BDD has several, like using Cucumber only as a test tool without the conversations, slow suites full of click-by-click steps, and steps that depend on each other. This lesson lists them and how to recover.
+
+It is like buying a fancy recipe book but never talking to the people who will eat the meal. You cook a lot, but nobody gets what they wanted.
+
+Tiny example: a project has 300 step definitions, but 60 are never used by any scenario. Deleting them makes the suite easier to read. A suite that takes 2 hours because every scenario clicks through the browser is sped up by testing most rules lower down.
+
+Words to know:
+- Anti-pattern: a common approach that causes more harm than good.
+- Testing tool syndrome: using a BDD tool without BDD conversations.
+- Slow suite: tests that take too long to run often.
+- Step coupling: scenarios whose steps only work if an earlier scenario ran first.
+- Unused step: a step definition no scenario uses.
+- Recovery plan: steps to fix a struggling suite.
+
 ## Catalogue
 
 | Anti-pattern | Symptom | Fix |

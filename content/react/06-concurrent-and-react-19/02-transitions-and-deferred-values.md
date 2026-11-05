@@ -8,6 +8,23 @@ objectives:
   - Explain interruption with a scheduler model
 ---
 
+## Explain it like I'm 10
+
+Some updates are urgent, like showing the letter you just typed. Others can wait a little, like re-drawing a big filtered list. useTransition lets you mark an update as non-urgent, so React can interrupt it if something urgent comes. useDeferredValue gives you a lagging copy of a value for the slow part of the screen.
+
+Think of a waiter. Bringing water to a thirsty customer is urgent. Rearranging the dessert display can wait and be dropped halfway if a new order comes in.
+
+Example: typing "cat" into a search over 10,000 items. The input updates instantly; the list updates in a transition, and isPending can show a small spinner.
+
+Where the picture stops working: unlike debouncing, there is no fixed delay; React starts the slow work immediately and only abandons it when newer input arrives.
+
+**Words to know**
+- **Transition**: a non-urgent, interruptible update.
+- **useTransition**: returns isPending and startTransition.
+- **useDeferredValue**: returns a version of a value that may lag behind.
+- **isPending**: true while a transition is still rendering.
+- **Interruptible rendering**: rendering React can pause or throw away.
+
 ## The idea
 
 Some updates are **urgent** (typing, clicking: the user expects immediate feedback); others are **transitions** (showing the filtered list, switching tab content). React 18 lets you mark the second kind so it renders at lower priority and can be interrupted.

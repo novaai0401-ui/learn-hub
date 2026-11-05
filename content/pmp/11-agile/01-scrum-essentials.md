@@ -8,6 +8,22 @@ objectives:
   - Spot Scrum anti-patterns
 ---
 
+## Explain it like I'm 10
+
+Agile values working in short cycles, close teamwork with customers and adapting to change. Scrum is the most used agile framework, with set accountabilities, events and artifacts. The PMP tests how agile fits alongside traditional project management.
+
+Think of building with Lego. Build a small model, show friends, add what they like, repeat. Scrum gives that loop a fixed rhythm and clear jobs.
+
+Tiny example: a stakeholder asks a Developer to add a feature mid-Sprint. The right answer is to send it to the Product Owner, who decides its place in the backlog.
+
+Words to know:
+- **Agile Manifesto**: four values and twelve principles behind agile.
+- **Scrum**: a framework with Sprints, roles and events.
+- **Product Owner**: decides what to build next.
+- **Scrum Master**: helps the team use Scrum well.
+- **Sprint**: a fixed time-box, one month or less.
+- **Servant leadership**: leading by supporting the team.
+
 ## Essentials
 
 Agile values people, working product, collaboration and responding to change, *over* process, documents, contracts and fixed plans. The right side still has value.

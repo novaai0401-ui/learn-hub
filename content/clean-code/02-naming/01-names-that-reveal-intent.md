@@ -8,6 +8,21 @@ objectives:
   - Name booleans, units and collections so misuse is visible
 ---
 
+## Explain it like I'm 10
+
+A name is a tiny label that tells the reader what something is for. Good names let people understand code without opening every function, and bad names make them guess, and guesses cause bugs.
+
+Imagine labelling jars in a pantry. A jar marked "stuff" is useless. A jar marked "sugar" works. A jar marked "salt" that holds sugar is the worst, because it makes you confidently wrong.
+
+Tiny example: `let t = 30;` tells you nothing. `let timeoutSeconds = 30;` tells you what it is and its unit, so nobody passes 30 milliseconds by mistake.
+
+Words to know:
+- **Intent**: what the thing is for, not just what type it is.
+- **Misleading name**: a name that says something false, which is worse than a vague one.
+- **Unit in a name**: putting "Seconds" or "Cents" in the name so the measure is clear.
+- **Rename refactoring**: changing a name everywhere it is used, without changing behaviour.
+- **Linter**: a tool that reads code and flags problems automatically.
+
 ## Why names matter most
 
 A name is the only documentation guaranteed to appear at every use site. Comments stay at the definition; the

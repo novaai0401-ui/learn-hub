@@ -9,6 +9,28 @@ objectives:
   - Explain parameter sharing, translation equivariance and receptive fields
 ---
 
+## Explain it like I'm 10
+
+A convolutional neural network (CNN) is a network built for pictures. Instead of treating every pixel separately, it slides small pattern detectors across the image, so a pattern learned in one spot is recognised anywhere.
+
+Story: searching a "Where's Wally?" page with a small cardboard window shaped like a red-and-white stripe. Slide it over the page and note how well each spot matches. The window is a **kernel**; sliding it is a **convolution**. You made the window once and reuse it everywhere.
+
+Early kernels learn simple things like edges; later layers combine them into textures, parts and objects. **Pooling** keeps the strongest match in each small area, so exact position matters less.
+
+Where the picture stops working: nobody tells a CNN what to look for; it learns its windows from examples.
+
+Tiny example: a 2-by-2 window with 1 at top-left and -1 at bottom-right, slid over a grid that grows by 5 along each diagonal, gives -5 at every spot.
+
+Words to know:
+
+- **Kernel (filter)**: a small grid of learned weights.
+- **Stride / padding**: how far the kernel jumps, and a border so edges are covered.
+- **Channel**: one layer of a feature map, like red, green or blue.
+- **Pooling**: summarising small areas, for example by their maximum.
+- **Parameter sharing**: the same kernel at every position.
+- **Receptive field**: how much of the image one output sees.
+- **Translation equivariance**: shifting the input shifts the output.
+
 ## Why not an MLP on pixels?
 
 A 224 x 224 x 3 image has 150,528 inputs; one fully connected layer to 1000 units would need 150 million

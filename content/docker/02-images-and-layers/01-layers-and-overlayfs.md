@@ -8,6 +8,22 @@ objectives:
   - Explain why rm in a later RUN never reduces image size
 ---
 
+## Explain it like I'm 10
+
+An image is built from layers stacked on top of each other, like transparent sheets. A running container adds one writable sheet on top. Deleting a file in a higher layer only hides it; it is still stored below.
+
+Think of a stack of tracing paper drawings. The bottom sheet has a house, the next adds a tree. Looking down, you see both. To "remove" the tree, you cannot erase the sheet below; you can only paint over it on a higher sheet. The pile is still just as thick.
+
+Tiny example: layer 1 adds a 100 MB file. Layer 2 deletes it. The image still weighs about 100 MB, because layer 1 still holds the file and layer 2 only adds a hide marker. When a container edits a file from a lower layer, the file is first copied up to the writable layer.
+
+**Words to know**
+- **Layer**: a set of file changes from one build step.
+- **Read-only layer**: an image layer that never changes.
+- **Writable layer**: the container's own top layer for changes.
+- **overlayfs / overlay2**: the Linux filesystem Docker uses to stack layers.
+- **Copy-up**: copying a file to the writable layer before changing it.
+- **Whiteout**: a marker that hides a file from lower layers.
+
 ## Layers
 
 Each filesystem-changing Dockerfile instruction (`RUN`, `COPY`, `ADD`) produces a **layer**: a tar of the files

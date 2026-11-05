@@ -8,6 +8,22 @@ objectives:
   - Explain the impossibility trade-off
 ---
 
+## Explain it like I'm 10
+
+An AI system can treat groups of people unfairly. Fairness testing measures whether outcomes or mistakes differ between groups, and whether changing only a name or detail changes the answer. Different fairness measures can disagree, so you must choose which matters for your case.
+
+It is like checking that a teacher marks fairly. Do boys and girls get top marks at similar rates? When the teacher is wrong, is it equally often for both? And if you hand in the same essay with a different name on top, does the mark change?
+
+Tiny example: a loan model approves 50 percent of group A and 35 percent of group B. 35 divided by 50 is 70 percent, below the four-fifths rule of 80 percent, which is a warning sign.
+
+Words to know:
+- Bias: unfair difference in treatment.
+- Demographic parity: groups get good outcomes at similar rates.
+- Equalised odds: groups have similar rates of correct and wrong decisions.
+- Four-fifths rule: one group's rate should be at least 80 percent of the highest group's.
+- Counterfactual test: change only one detail, like a name, and see if the result changes.
+- Protected group: a group, like gender or race, that the law protects.
+
 ## Group metrics
 
 | Metric | Asks | Formula |

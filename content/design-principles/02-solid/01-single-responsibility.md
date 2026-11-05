@@ -8,6 +8,23 @@ objectives:
   - Refactor a god class into cohesive collaborators
 ---
 
+## Explain it like I'm 10
+
+SOLID is five principles for tidy object-oriented code. The first, Single Responsibility, says a piece of code should have one reason to change, meaning it should answer to one group of people.
+
+**Picture it:** a school report card is checked by teachers for marks and by the office for addresses. If one person's job is both, a change in how the office stores addresses could accidentally scramble marks. Better to give the two jobs to two people.
+
+**Tiny example:** one payroll class works out pay (finance cares), turns it into a CSV report (the report owners care) and saves the file (the infrastructure team cares). A change to CSV quoting lands in the same file as the overtime rule and can break it. Splitting into a pay calculator, a CSV formatter and a repository, joined by a thin coordinator, stops that.
+
+It does not mean "one method per class". It means one axis of change.
+
+**Words to know:**
+- **SOLID**: Single responsibility, Open/closed, Liskov substitution, Interface segregation, Dependency inversion.
+- **Responsibility**: a reason the code might need to change.
+- **Actor**: the person or group who asks for those changes.
+- **Axis of change**: a direction in which requirements tend to change.
+- **Cohesion**: how closely the parts of a module belong together.
+
 ## The definition interviewers want
 
 The common phrasing "a class should do one thing" is vague. Robert Martin's refined form (Clean

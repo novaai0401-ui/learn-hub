@@ -8,6 +8,24 @@ objectives:
   - Use grep's exit status in conditions
 ---
 
+## Explain it like I'm 10
+
+grep searches text for lines that match a pattern. The pattern language is called a regular expression, a compact way to describe text like "a word that starts with a capital letter".
+
+Think of a highlighter and a set of stencils. You slide the stencil down every line of a book and keep only the lines where it fits. Simple stencils match exact words; clever ones say "any digit, three times".
+
+Tiny example: grep error log.txt shows lines with "error". grep -c error counts them. grep -E '^[0-9]{3}$' finds lines that are exactly three digits. grep -q is silent and just reports yes or no through its exit code.
+
+grep's exit code is 0 for "found", 1 for "not found" and 2 for "something broke".
+
+Words to know:
+- **Regular expression (regex)**: a pattern language for text.
+- **BRE / ERE**: basic and extended regex styles.
+- **Anchor**: ^ for start of line, $ for end of line.
+- **Character class**: a set like [0-9] meaning any digit.
+- **Quantifier**: how many times, like \* or {3}.
+- **Backreference**: matching the same text a group matched earlier.
+
 ## Regex essentials (POSIX)
 
 | Syntax | Meaning |

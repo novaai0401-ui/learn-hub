@@ -8,6 +8,23 @@ objectives:
   - Use design QA
 ---
 
+## Explain it like I'm 10
+
+Figma is the tool many designers use to create screens. Handoff is when developers take a design and build it. This lesson covers what to read in Figma, its Dev Mode for developers, variables that match design tokens, and how to close gaps between the design and the code.
+
+It is like building a model from a set of plans. You read the measurements, colours and materials. If a measurement is missing or odd, you ask the designer rather than guess. Using the same names for colours in the plan and in your workshop avoids mix-ups.
+
+Tiny example: a button in Figma uses spacing 16 and colour variable "action". In code you use the spacing token 16 and the colour token color-action, not a typed hex code. Auto layout in Figma maps closely to CSS flexbox.
+
+Words to know:
+- Figma: a design tool for creating interfaces.
+- Handoff: passing a design to developers to build.
+- Dev Mode: a Figma view made for developers.
+- Variable: a named value in Figma, like a token.
+- Auto layout: Figma's way of stacking and spacing elements.
+- Flexbox: a CSS layout system for rows and columns.
+- Design drift: the build slowly differing from the design.
+
 ## Mapping
 
 | Figma | Code |

@@ -9,6 +9,25 @@ objectives:
   - Write a transform and a generator over a hand-built AST
 ---
 
+## Explain it like I'm 10
+
+Babel is a tool that rewrites JavaScript, usually so newer code runs in older browsers. It reads code into a tree, changes the tree, then writes code back out.
+
+**Picture it:** translating a sentence. First you break it into a grammar diagram: subject, verb, object. Then you swap words in the diagram. Then you read the diagram back out as a new sentence. Working on the diagram is much safer than find-and-replace on raw text.
+
+**Tiny example:** `const add = (a, b) => a + b`. Babel parses it into a tree with a variable declaration holding an arrow function. Two transforms change the tree: one swaps the arrow function node for a normal function node, another turns `const` into `var`. The generator prints `var add = function (a, b) { return a + b; }`.
+
+Plugins run before presets; plugins run first to last, presets last to first.
+
+**Words to know:**
+- **Parse**: turn code into a tree.
+- **Transform**: change the tree.
+- **Generate**: print the tree back to code.
+- **AST**: abstract syntax tree, the tree form of code.
+- **Node**: one item in the AST, like an identifier or function.
+- **Plugin**: one transform.
+- **Preset**: a bundle of plugins, like `@babel/preset-env`.
+
 ## The pipeline
 
 ```text

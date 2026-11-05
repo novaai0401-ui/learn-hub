@@ -8,6 +8,25 @@ objectives:
   - Contrast post-norm and pre-norm and their training stability
 ---
 
+## Explain it like I'm 10
+
+A transformer is a tall stack of layers. Two tricks stop a tall stack from falling over.
+
+- **Residual connection**: each layer does not rewrite the message; it adds a small edit on top. Picture a shared whiteboard that every layer reads and writes a note on, without erasing the rest. Because the original message always passes straight through, the learning signal can travel back down to the first layers.
+- **Normalisation**: before each layer, the numbers for each token are rescaled to a standard size, so nothing gets too loud or too quiet. RMSNorm is a simpler, cheaper version of LayerNorm that only fixes the size, not the average.
+
+Modern models put the normalising step before each layer (pre-norm). That keeps the straight-through path clean and makes training steadier.
+
+Tiny example: the token numbers 3 and 4 have an average square of (9 + 16 + 0 + 0) / 4 = 6.25 across four slots; the square root is 2.5, so RMSNorm divides by 2.5 and gets 1.2 and 1.6.
+
+Words to know:
+- **Residual stream**: the running set of numbers each layer adds to.
+- **Gradient**: the learning signal saying how to change each number.
+- **LayerNorm**: subtract the average, divide by the spread, then apply a learned scale and shift.
+- **RMSNorm**: divide by the root mean square and apply a learned scale only.
+- **Pre-norm / post-norm**: normalise before the layer versus after adding its result.
+- **BatchNorm**: normalising across a batch of examples; transformers avoid it.
+
 ## The residual stream
 
 Each block *adds* to its input instead of replacing it: `x = x + attn(norm(x))`, then `x = x + mlp(norm(x))`.

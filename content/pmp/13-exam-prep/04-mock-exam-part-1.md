@@ -7,6 +7,21 @@ objectives:
   - Review each miss by naming why the best answer beats the runner-up
 ---
 
+## Explain it like I'm 10
+
+This is part 1 of a 6-part mock exam: 30 original practice questions to answer in 40 minutes, with a scorer and an explanation for every answer. It opens with a case about Harbor Logistics, which is replacing warehouse scanners. The hardware rollout to 12 sites is planned the traditional way, while the mobile app is built in two-week sprints. That mix is called hybrid.
+
+Think of a practice match before the real game. It shows what you know, what needs work, and how it feels against the clock.
+
+Tiny example: question 1 asks for the CPI. The work done is worth 360k and it cost 450k, so CPI is 360 divided by 450, which is 0.80: each dollar spent bought 80 cents of planned work. Later questions cover a new law, a silent team member in retrospectives, a vendor offering event tickets, PERT, float, velocity and contract types.
+
+Words to know:
+- **Case study**: a longer scenario that several questions draw on.
+- **CPI**: cost performance index, value of work done divided by money spent.
+- **Hybrid**: a project mixing a predictive plan with agile sprints.
+- **Retrospective**: a team meeting about improving how it works.
+- **Runner-up answer**: the tempting second-best option; for each miss, write why the best answer beats it.
+
 All questions are original, written for this track. Across the six parts the mix follows PMI's July 2026 outline: about 40% predictive and 60% agile or hybrid, and about 33% People, 41% Process and 26% Business Environment. Each part opens with a case set. Later parts include shorter recall checks too, so this is practice for judgement and pacing, not a calibrated pass predictor. All items here are single-answer; the real exam adds multiple response, matching and other formats. Allow 40 minutes per part.
 
 > **Case.** Harbor Logistics is replacing warehouse scanners. Hardware rollout to 12 sites is planned predictively; the mobile app is built in two-week sprints. BAC is 800k. At month 5, PV is 400k, EV is 360k and AC is 450k. A data privacy law was announced last week.

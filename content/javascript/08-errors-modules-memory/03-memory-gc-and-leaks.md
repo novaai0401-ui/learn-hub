@@ -8,6 +8,22 @@ objectives:
   - Use WeakMap/WeakSet for metadata caches; know when WeakRef is appropriate
 ---
 
+## Explain it like I'm 10
+
+Programs use memory to hold data. JavaScript cleans up automatically: anything your program can no longer reach is thrown away by the garbage collector. A memory leak is when you keep a link to something you no longer need, so it can never be thrown away.
+
+Think of a balloon seller. Every balloon is tied by a string to something you hold. Balloons whose strings nobody holds float away (get collected). A leak is forgetting you are still holding strings to old balloons, so your hand fills up.
+
+Example: a page adds a scroll listener every time a popup opens but never removes it. Open the popup 100 times and 100 listeners, plus everything they remember, stay in memory.
+
+**Words to know**
+- **Garbage collector (GC)**: the part of the engine that frees memory nobody can reach.
+- **Reachability**: whether an object can still be reached from the program's roots.
+- **Mark-and-sweep**: mark everything reachable, then sweep away the rest.
+- **Generational GC**: checking new objects often and old ones rarely, since most die young.
+- **Memory leak**: memory kept alive by an unneeded reference.
+- **WeakMap / WeakSet / WeakRef**: holders that do not keep their objects alive by themselves.
+
 ## Reachability
 
 An object stays alive while it is **reachable** from a root (globals, the current stack, active closures, pending callbacks/timers, the DOM). V8 uses a **generational** collector: most objects die young, so a fast "scavenger" sweeps the young generation often, and survivors are promoted to the old generation collected by incremental, concurrent **mark-and-sweep(-compact)**. Reference counting is not used, so cycles are collected fine.

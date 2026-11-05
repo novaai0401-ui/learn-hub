@@ -8,6 +8,22 @@ objectives:
   - Reproduce the assert model in Python
 ---
 
+## Explain it like I'm 10
+
+promptfoo and DeepEval are two popular tools for testing AI prompts. promptfoo is set up with a config file listing prompts, test inputs and checks. DeepEval lets you write AI tests in Python like normal unit tests. This lesson shows real examples and builds a tiny checker like theirs.
+
+It is like two ways to run a cooking contest. One uses a printed score sheet: dishes down the side, judges' checks across the top. The other has a judge writing notes in their own words. Both end with a table of who passed what.
+
+Tiny example: 2 prompts times 3 test questions makes a 2 by 3 grid, and every cell runs its checks, like "contains 5 days". Some checks can count more. If "contains 5 days" has weight 3 and "never says guarantee" has weight 1, an answer passing only the first scores 3 out of 4, or 0.75.
+
+Words to know:
+- promptfoo: a tool that tests prompts from a config file.
+- DeepEval: a Python library for AI tests in the style of unit tests.
+- Assertion: a single check on an output.
+- YAML: a simple text format often used for config files.
+- Weighted score: a score where some checks count more.
+- Matrix: the grid of prompts against test cases.
+
 > **Status: established.** Both are widely used open-source tools. Their APIs still move, so check the docs.
 
 ## promptfoo

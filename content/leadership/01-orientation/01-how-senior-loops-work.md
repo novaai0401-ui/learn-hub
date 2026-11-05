@@ -8,6 +8,22 @@ objectives:
   - Map your own stories and skills onto the signals a loop needs
 ---
 
+## Explain it like I'm 10
+
+A senior job interview is not one chat. It is a set of separate meetings, called a loop, each checking a different skill. Afterwards the interviewers meet and decide together, and the "how do you work with people" meetings often decide how senior the offer is.
+
+**Picture it:** trying out for a school sports team. One coach watches you sprint, another watches you pass, another asks how you would help a teammate who is struggling. At the end the coaches compare notes. You might be fast, but whether you become captain depends on that last chat.
+
+**Tiny example:** a loop of five rounds: two coding, one system design, one behavioural, one with the hiring manager. Strong coding but a weak behavioural round can mean "hire, but one level lower".
+
+**Words to know:**
+- **Loop**: the full set of interview rounds for one candidate.
+- **Round**: one interview with one focus.
+- **Signal**: evidence an interviewer writes down about a skill.
+- **Debrief**: the meeting where interviewers compare signals and decide.
+- **Behavioural round**: questions about what you actually did in past situations.
+- **Level**: the seniority band, such as senior, staff or lead.
+
 ## Why this track exists
 
 At 13+ years, nobody doubts you can write a React component. The loop is trying to answer two different questions:

@@ -8,6 +8,24 @@ objectives:
   - Compute height, max depth and diameter in one post-order pass
 ---
 
+## Explain it like I'm 10
+
+A tree is a structure where each item can have children, like a family tree. Traversal means visiting every item in a set order.
+
+**Picture it:** exploring a castle. Depth-first: go down one corridor as far as possible, then come back and try the next. Breadth-first: visit every room on floor 1, then every room on floor 2. For binary trees, depth-first comes in three flavours depending on when you note the room: before its children, between them, or after them.
+
+**Tiny example:** a root 2 with left child 1 and right child 3. Pre-order: 2, 1, 3. In-order: 1, 2, 3. Post-order: 1, 3, 2. Level order: 2, then 1 and 3.
+
+The longest path between any two nodes is the diameter, and a tree is balanced if every node's two sides differ in height by at most one.
+
+**Words to know:**
+- **Node / root / leaf**: an item / the top item / an item with no children.
+- **Binary tree**: each node has at most two children.
+- **DFS**: depth-first search.
+- **BFS**: breadth-first search, level by level, using a queue.
+- **Height / depth**: longest path down to a leaf / distance from the root.
+- **Diameter**: the longest path between any two nodes.
+
 ## Vocabulary
 
 A binary tree node has `val`, `left` and `right`. **Depth** is the number of edges from the root. **Height** is the longest path down to a leaf. A tree is **balanced** when the heights of every node's subtrees differ by at most 1, which gives height O(log n).

@@ -8,6 +8,23 @@ objectives:
   - Return validation failures as tool execution errors
 ---
 
+## Explain it like I'm 10
+
+Every tool describes its inputs with a **schema**: a clear list of what fields it needs, what type each is, and what values are allowed. Before running, the server should check the inputs match, because the AI can make mistakes.
+
+Think of a paper form at the doctor's office. It says "age: a number from 0 to 120," "blood type: pick one of A, B, AB, O." The receptionist checks the form before using it, and hands it back with a note if something is wrong.
+
+Tiny example: tool "book_room" needs a room from the list small, medium, large and a number of people from 1 to 10. The model sends people = 40. The server catches it and replies "people must be between 1 and 10," so the model can try again with a fixed value.
+
+Where the picture stops working: the schema guides the model, but it does not enforce anything by itself; the server code still has to check.
+
+Words to know:
+- **JSON Schema**: a standard way to describe the shape of JSON data.
+- **enum**: a fixed list of allowed values.
+- **Bounds**: minimum and maximum limits on a number or length.
+- **pattern**: a text rule a string must match.
+- **Validation**: checking data against the schema before using it.
+
 ## Why validate on the server
 
 The model generates arguments. They are **untrusted input**: wrong types, missing fields, out-of-range

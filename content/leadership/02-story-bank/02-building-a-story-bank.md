@@ -8,6 +8,21 @@ objectives:
   - Select the best story for a question without reusing one too often in a loop
 ---
 
+## Explain it like I'm 10
+
+Instead of memorising answers to hundreds of questions, you prepare a small set of strong true stories and learn which questions each one can answer.
+
+**Picture it:** a toolbox with ten good tools rather than a thousand flimsy ones. A hammer can hang a picture or fix a chair. In the same way, one story about a tricky migration can answer "conflict", "influence" and "hard deadline" questions.
+
+**Tiny example:** you list 10 stories down the side of a grid and skills like conflict, failure, mentoring and ambiguity across the top. You tick which skills each story shows. When a question comes, pick a story that fits; if a skill has only one story, save that story for that question.
+
+**Words to know:**
+- **Story bank**: your prepared set of 8 to 12 real stories.
+- **Competency**: a skill interviewers test, like ownership or conflict handling.
+- **Matrix**: the grid of stories against competencies.
+- **Mining**: going back through your career to find good stories.
+- **Rarest-first**: using a story for the skill that has the fewest other stories, so you do not run out.
+
 ## Why a bank, not a script
 
 You cannot predict the exact questions, but you can predict the **competencies**. With 8–12 well-prepared stories, each tagged with three or four competencies, you can answer almost any behavioral question by picking and re-angling a story. Memorized scripts sound rehearsed and break under follow-up; a bank of deeply remembered stories does not.

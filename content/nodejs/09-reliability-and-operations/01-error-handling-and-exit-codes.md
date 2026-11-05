@@ -9,6 +9,22 @@ objectives:
   - Read process exit codes (1, 13, 130, 137, 143) in container logs
 ---
 
+## Explain it like I'm 10
+
+There are two kinds of errors. Operational errors are expected problems from the outside world, like a timeout or bad input; you handle them and carry on. Programmer errors are bugs, like reading a property of undefined; the safest response is usually to crash and restart cleanly. Node has rules for errors nobody caught, and the exit code tells others why a process stopped.
+
+Think of a shop. A customer without enough money is an operational problem: politely say no. Finding the till is wired wrong is a programmer problem: close the shop and fix it, rather than keep giving wrong change.
+
+Example: a database timeout returns 503 and the server continues. An unhandled promise rejection crashes Node with exit code 1, and the container restarts it.
+
+**Words to know**
+- **Operational error**: an expected runtime failure to handle.
+- **Programmer error**: a bug in code.
+- **cause**: a property linking an error to the one that caused it.
+- **unhandledRejection / uncaughtException**: events for errors nobody caught.
+- **Exit code**: a number a process ends with; 0 means success.
+- **Fail fast**: crashing early rather than continuing in a bad state.
+
 ## Two kinds of errors
 
 | Operational errors | Programmer errors |

@@ -7,6 +7,23 @@ objectives:
   - Trace a request through filter, servlet, forward and JSP
 ---
 
+## Explain it like I'm 10
+
+This lesson is a quick revision round: short questions and crisp answers covering everything in the track, servlets and JSP alike, ending with tracing one whole request from start to finish. It is practice for answering confidently and briefly in an interview.
+
+Think of a spelling bee practice the night before. You already learned the words; now you go fast, one after another, saying each answer cleanly. At the end you spell one long word letter by letter, which is like tracing a request step by step.
+
+Tiny example: a request for /books passes through a filter, reaches a servlet that puts 2 books in the request, is forwarded to books.jsp (translated the first time only), and EL prints the 2 titles back to the browser.
+
+Words to know:
+- **Request trace**: following one request through every step: container, filters, servlet, JSP, response.
+- **Filter**: code that runs before and after the servlet for things like logging or security.
+- **Forward**: handing the request to a JSP inside the server without the browser knowing.
+- **Translation**: the one-time conversion of a JSP into a servlet class.
+- **EL**: the ${...} expression language that reads data in a JSP.
+- **Scope**: where data is stored: page, request, session or application.
+
+
 ## Servlets
 
 - **Servlet lifecycle?** `init()` once, `service()` per request on container threads, `destroy()` on undeploy. One instance per declaration → instance fields are shared, so not thread-safe.

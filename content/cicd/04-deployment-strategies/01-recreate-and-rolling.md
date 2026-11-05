@@ -8,6 +8,22 @@ objectives:
   - Identify the version-skew risks of rolling updates
 ---
 
+## Explain it like I'm 10
+
+There are two basic ways Kubernetes replaces an old app version with a new one. Recreate stops all old copies, then starts new ones: simple but with downtime. Rolling replaces a few copies at a time, so the app stays up.
+
+Think of a café changing its menu. Recreate: close for an hour, change everything, reopen. Rolling: swap the menu at one table at a time while customers keep eating. During rolling, some tables have the old menu and some the new, so both menus must make sense to the kitchen.
+
+Tiny example: 4 copies, maxSurge 1, maxUnavailable 0. Kubernetes adds 1 new copy (5 total), waits until it passes its readiness check, removes 1 old copy, and repeats. You never have fewer than 4 ready copies.
+
+Words to know:
+- **Recreate**: stop everything old, then start new; brief downtime.
+- **RollingUpdate**: gradual replacement, the Kubernetes default.
+- **maxSurge**: extra copies allowed during the update.
+- **maxUnavailable**: copies allowed to be not ready during the update.
+- **Readiness gating**: only counting a new copy once it is ready.
+- **Version skew**: old and new versions running at the same time.
+
 ## Strategies at a glance
 
 | Strategy | Mechanism | Downtime | Extra capacity | Rollback speed | Two versions live? |

@@ -7,6 +7,22 @@ objectives:
   - Write a brain-dump routine
 ---
 
+## Explain it like I'm 10
+
+The formula sheet gathers all the maths you need for the PMP: earned value, forecasting, PERT, communication channels, expected value and more. Knowing them helps you answer calculation questions quickly.
+
+Think of a cooking cheat sheet with measurements. You do not have to remember everything if you have the key ones clear.
+
+Tiny example: CPI is EV divided by AC. If EV is 80 and AC is 100, CPI is 0.8. Communication channels for 6 people: 6 times 5, divided by 2, is 15.
+
+Words to know:
+- **EV, PV, AC**: earned value, planned value, actual cost.
+- **CPI and SPI**: cost and schedule performance indices.
+- **EAC, ETC, VAC, TCPI**: forecasting measures.
+- **PERT**: best plus 4 times most likely plus worst, divided by 6.
+- **EMV**: expected monetary value, probability times impact.
+- **Channels**: n times (n minus 1), divided by 2.
+
 | Area | Formula |
 |---|---|
 | CV, SV | EV - AC, EV - PV |

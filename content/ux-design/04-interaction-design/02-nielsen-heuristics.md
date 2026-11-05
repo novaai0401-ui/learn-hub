@@ -8,6 +8,24 @@ objectives:
   - State its limits versus user testing
 ---
 
+## Explain it like I'm 10
+
+Jakob Nielsen wrote ten rules of thumb for usable interfaces, like "show what is happening", "let people undo", and "prevent errors". A heuristic evaluation is when a few experts check a design against these rules to find problems quickly.
+
+It is like a checklist a teacher uses for essays: clear title, paragraphs, spelling checked. It does not replace readers, but it catches common problems fast.
+
+Tiny example: an upload shows nothing for 10 seconds. That breaks "visibility of system status", so you add a progress bar. A delete with no undo breaks "user control and freedom". Three evaluators each list problems and rate how severe they are.
+
+Words to know:
+- Heuristic: a rule of thumb.
+- Visibility of system status: always show what is going on.
+- Match with the real world: use words and ideas users know.
+- User control and freedom: easy ways out, like undo.
+- Consistency and standards: same things look and work the same.
+- Error prevention: design to stop mistakes happening.
+- Heuristic evaluation: experts reviewing a design against the heuristics.
+- Severity rating: how serious each problem is.
+
 ## The ten
 
 | # | Heuristic | Front-end example |

@@ -8,6 +8,22 @@ objectives:
   - Polyfill Promise.all and write compose/pipe variants
 ---
 
+## Explain it like I'm 10
+
+A polyfill is your own version of a built-in feature, written so it behaves exactly like the real thing. Interviewers ask you to write versions of bind, map, reduce and Promise.all to check you understand the fine print. Compose joins several functions into one pipeline.
+
+Think of making a spare key by hand. It is only useful if it fits the lock exactly the same way the original does, including the awkward notches.
+
+Example: your map on [1, , 3] (with a hole in the middle) must skip the hole, just like the real one. Your reduce on an empty list with no starting value must throw, just like the real one.
+
+**Words to know**
+- **Polyfill**: code that adds or imitates a built-in feature.
+- **Spec-faithful**: following the official language rules exactly, including edge cases.
+- **Hole (sparse array)**: a missing slot in an array, different from undefined.
+- **Initial value**: reduce's optional starting accumulator.
+- **Promise.all**: waits for all promises, keeps result order, rejects on the first failure.
+- **compose**: combine functions so the output of one is the input of the next.
+
 ## What "spec-faithful" means here
 
 Interviewers look for: correct `this` handling, `TypeError`s for invalid input, skipping holes in sparse arrays (`i in arr`), passing `(value, index, array)`, and the edge cases (empty arrays, `new` on bound functions). Name your versions `myX` and attach to prototypes only in demos; in real code, never patch built-ins you do not own.

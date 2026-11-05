@@ -8,6 +8,25 @@ objectives:
   - Spread a hot counter across shards and sum it
 ---
 
+## Explain it like I'm 10
+
+A rate limiter stops anyone from doing something too often, like making 100 requests per minute. There are several designs, each with trade-offs between fairness, memory and simplicity. Very busy counters can be split up to share the load.
+
+Think of a sweet jar with rules.
+- **Fixed window**: 5 sweets per clock minute; but someone could take 5 at 12:00:59 and 5 more at 12:01:00.
+- **Sliding log**: write down each sweet's exact time and count the last 60 seconds; fair but uses more paper.
+- **Sliding window counter**: blend this minute's and last minute's counts; cheap and close.
+- **Token bucket**: the jar refills slowly; you can grab a few quickly, then wait.
+
+Tiny example: limit 3 per minute. Requests at seconds 1, 2, 3 pass; the fourth at second 4 is refused.
+
+**Words to know**
+- **Rate limit**: a maximum number of actions in a time period.
+- **Window**: the time period used for counting.
+- **Burst**: a quick group of requests.
+- **Sharded counter**: splitting one counter into several keys, then adding them up, so no single key gets overloaded.
+- **Hot key**: a key under very heavy traffic.
+
 ## Fixed window
 
 Key per client per window: `rl:{user}:{floor(now/60)}`.

@@ -9,6 +9,21 @@ objectives:
   - Choose parse vs safeParse and where to validate in an app
 ---
 
+## Explain it like I'm 10
+
+TypeScript types disappear when the program runs, so they cannot check data coming from outside, like a server reply or a form. A schema is a real object that checks data at runtime. Clever typing lets TypeScript read the schema and work out the matching type, so you write the shape only once.
+
+Think of a passport check at the border. The plane ticket says who should be on board, but the officer still checks every passport at the gate. And the rules the officer uses also produce the passenger list.
+
+Example: const User = object({ name: string(), age: number() }). User.parse(data) throws if age is "ten". type User = Infer<typeof User> gives { name: string; age: number }.
+
+**Words to know**
+- **I/O boundary**: where data enters from outside the program.
+- **Runtime validation**: checking data while the program runs.
+- **Schema**: an object describing and checking a data shape.
+- **Infer<typeof schema>**: deriving the static type from the schema.
+- **parse vs safeParse**: throw on bad data, versus return a success-or-error result.
+
 ## The boundary problem
 
 `const user = (await res.json()) as User` is a lie the compiler cannot check: `res.json()` returns `any`, the cast succeeds, and a backend change surfaces as `undefined is not a function` three components away. Static types describe code you control; **data crossing a boundary** (HTTP, `localStorage`, `postMessage`, env vars, URL params, form input) must be validated at runtime.

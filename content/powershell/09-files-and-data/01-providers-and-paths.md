@@ -8,6 +8,25 @@ objectives:
   - Build and test paths safely
 ---
 
+## Explain it like I'm 10
+
+PowerShell treats many different stores like drives you can browse: the file system, the Windows registry, environment variables, certificates and more. The same commands, like Get-ChildItem, work on all of them.
+
+Think of a set of different cupboards that all open with the same key and have the same shelf labels. One cupboard holds files, one holds settings, one holds environment values. You learn one way to look in cupboards and use it everywhere.
+
+Tiny example: Get-ChildItem C:\ lists files. Get-ChildItem Env: lists environment variables. Join-Path C:\data report.csv builds C:\data\report.csv safely. Test-Path C:\data asks "does this exist?".
+
+Some file names contain [ ] which PowerShell treats as a wildcard; -LiteralPath turns that off.
+
+Words to know:
+- **Provider**: an adapter that makes a store look like a drive.
+- **PSDrive**: a drive name like C:, HKLM: or Env:.
+- **Item cmdlets**: Get-Item, New-Item, Remove-Item and friends.
+- **Get-ChildItem**: lists items in a location, with -Recurse and -Filter.
+- **Join-Path / Split-Path**: build and take apart paths.
+- **-LiteralPath**: use the path exactly, with no wildcards.
+- **Relative path**: a path based on the current location.
+
 ## Providers
 
 A **provider** exposes a data store as a drive with a file-system-like hierarchy, so the same cmdlets work on files, the registry, environment variables, certificates and more.

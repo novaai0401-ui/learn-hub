@@ -8,6 +8,21 @@ objectives:
   - Turn a bad trace into a regression test
 ---
 
+## Explain it like I'm 10
+
+When your app gives a wrong answer, you do not guess. You open the trace of that request and walk through its steps in order until you find the first one that went wrong. Was the wrong document fetched? Was the prompt missing something? Did the model misread? Did the parser or a tool break? Then you fix it and save the case as a test so it never comes back.
+
+It is like finding why a cake tasted salty. You check each step of the recipe in order: the shopping list, the measuring, the mixing, the oven. The first step where salt replaced sugar is the real cause; everything after just carried the mistake.
+
+Tiny example: a user asks about refund rules. The trace shows the retriever returned the shipping policy, so the model faithfully answered about shipping. The fix belongs in retrieval, not the prompt. You add this question to your dataset.
+
+Words to know:
+- **Trace**: the record of every step of one request.
+- **Run tree**: the steps in the trace, arranged parent to child.
+- **First failing step**: the earliest step whose output was wrong; the root cause.
+- **Playground**: a LangSmith screen where you can re-run a model call and tweak it.
+- **Regression test**: a test that checks an old bug stays fixed.
+
 ## The method
 
 1. **Find the trace**: filter by user id / thread id metadata, time, negative feedback, error status.

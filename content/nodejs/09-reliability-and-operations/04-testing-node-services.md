@@ -9,6 +9,22 @@ objectives:
   - Use real dependencies via testcontainers for integration tests
 ---
 
+## Explain it like I'm 10
+
+Testing a Node service means checking small functions alone, checking the HTTP API answers correctly, and sometimes checking it against real databases. Node has a built-in test runner; Jest and Vitest are popular alternatives. supertest sends fake HTTP requests to your app. You can fake time and network calls, or start real databases in containers for integration tests.
+
+Think of checking a new bicycle. Test each part on the bench (unit), ride it round the yard (API test), and take it on a real road (integration).
+
+Example: request(app).get("/health").expect(200) checks the endpoint without you calling listen(); supertest quietly uses a throwaway port, and Fastify's app.inject() needs no port at all. The trick is a buildApp(deps) function, so a test can hand in a fake database. Fake timers or an injected clock let a test jump 60 seconds forward instantly.
+
+**Words to know**
+- **node:test**: Node's built-in test runner.
+- **Jest / Vitest**: popular third-party test runners.
+- **supertest / inject**: tools to send requests to an app in tests.
+- **Mock**: a fake replacement for a dependency.
+- **Fake timers**: controllable clocks in tests.
+- **Testcontainers**: starts real services like databases in Docker for tests.
+
 ## What to test where
 
 ```text

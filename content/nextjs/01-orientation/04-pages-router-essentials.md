@@ -8,6 +8,22 @@ objectives:
   - Describe what _app and _document are for and what replaces them in the App Router
 ---
 
+## Explain it like I'm 10
+
+Many interviews still ask about the older Pages Router. Pages there can load data at build time, on every request, or work out at build time which dynamic pages to prebuild. Special files wrap every page and shape the HTML document, and API routes let you write small server endpoints.
+
+Think of a bakery. Build-time pages are bread baked before opening. Request-time pages are made to order. Fallback modes decide what to do when someone asks for a bread that was not baked: say "not found", make them wait while you bake it, or show an empty tray and fill it in.
+
+Example: a blog prebuilds its 10 most popular posts. With fallback "blocking", post 11 is built on its first request and then saved.
+
+**Words to know**
+- **getStaticProps**: loads data at build time.
+- **getServerSideProps**: loads data on every request.
+- **getStaticPaths**: lists dynamic paths to prebuild.
+- **fallback**: false, true or "blocking", for paths not prebuilt.
+- **_app / _document**: wrap every page / customise the HTML document.
+- **API route**: a server endpoint in pages/api.
+
 Most companies with a Next.js codebase older than 2023 still run the Pages Router (`pages/`) for some or all
 routes. It is fully supported in 16. Interviewers still ask about it, often as "how does this map to the App Router?".
 

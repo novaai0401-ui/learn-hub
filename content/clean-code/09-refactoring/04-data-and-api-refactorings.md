@@ -8,6 +8,21 @@ objectives:
   - Replace error codes
 ---
 
+## Explain it like I'm 10
+
+Some refactorings change how data flows and how functions are called, not just how they read. Splitting a job into stages, protecting lists from outside edits, and swapping error codes for real errors make code safer to use.
+
+Think of making a sandwich. First you get everything out (stage one), then you build it (stage two). Mixing both, running back to the fridge mid-sandwich, is messier.
+
+Tiny example: a function that reads a CSV and calculates prices at once becomes `parse(csv)` then `price(rows)`. And `getItems()` returning the real list lets anyone delete items; returning a copy keeps the owner in charge.
+
+Words to know:
+- **Split phase**: divide one task into clear stages with data passed between them.
+- **Encapsulate collection**: give add and remove methods and hand out read-only copies.
+- **Error code**: a special return value like -1 meaning "failed", easy to forget to check.
+- **Replace error code with exception**: make failures impossible to ignore by accident.
+- **Signature**: a function's name, inputs and output.
+
 ## Split phase
 
 When a function does two different jobs in sequence, split with a data structure between them. Compilers are the model: parse, then generate.

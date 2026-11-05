@@ -8,6 +8,25 @@ objectives:
   - Explain why CORS is not an API security control against non-browser clients
 ---
 
+## Explain it like I'm 10
+
+Browsers stop a web page from one site reading responses from another site, unless that other site says it is okay. CORS is the set of headers a server uses to say "this site may read my answers".
+
+Think of a school rule: pupils from one school cannot read another school's notice board. A visiting pupil can still post a letter to the other school, but cannot read the reply unless the other school writes "Pupils from Hill School may read this". Sometimes, before sending an unusual letter, the browser first asks "may I send this kind of letter?". That first question is the preflight.
+
+Tiny example: a page on app.example.com calls api.example.com. The API replies with Access-Control-Allow-Origin: https://app.example.com, so the browser lets the page read it. Allowing every origin together with cookies is a dangerous mistake.
+
+Where the picture stops working: CORS controls reading responses in browsers; it does not stop requests being sent, and it does not protect against CSRF.
+
+Words to know:
+- **Origin**: scheme, host and port, like https://app.example.com.
+- **Same-origin policy**: browsers block reading cross-origin responses by default.
+- **CORS**: Cross-Origin Resource Sharing, headers that relax that rule.
+- **Simple request**: a basic request sent without a preflight.
+- **Preflight**: an OPTIONS request asking permission first.
+- **Credentials**: cookies or auth data sent with a request.
+- **CSRF**: tricking a browser into sending a request the user did not intend.
+
 ## What CORS is
 
 The browser's **same-origin policy** stops JavaScript from `https://app.example.com` reading responses

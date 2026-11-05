@@ -8,6 +8,24 @@ objectives:
   - Explain ordered vs unordered insertMany
 ---
 
+## Explain it like I'm 10
+
+Before you can ask a database anything, you put data in. This lesson is about saving documents and then finding them again by saying "give me the ones where this field equals that value".
+
+**Picture it:** you drop labelled cards into a box (insert). Later you ask a helper, "hand me every card where colour is blue" (find). The helper does not dump the whole pile at once; they pass cards to you a handful at a time.
+
+**Tiny example:** you add three cards: Ana who likes go, Ben who likes java, Cy who likes go and rust. Asking for "likes go" gives Ana and Cy, because a list counts as matching if any item matches.
+
+Asking for a card with a whole nested section exactly equal to something is strict: every field and its order must match.
+
+**Words to know:**
+- **insertOne / insertMany**: save one document, or a batch.
+- **Ordered insert**: stop at the first error; unordered keeps going.
+- **find**: return documents that match a filter.
+- **Filter**: the description of what you want, like `{ city: "Berlin" }`.
+- **Cursor**: a handle that fetches results in batches as you read them.
+- **findOne**: return the first match, or null if none.
+
 ```mongo setup
 db.employees.insertMany([
   { _id: 1, name: "Ada", dept: "eng", salary: 120, level: 3, skills: ["go", "js"], address: { city: "London", country: "UK" }, start: ISODate("2019-02-01T00:00:00Z") },

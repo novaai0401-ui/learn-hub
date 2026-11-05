@@ -8,6 +8,22 @@ objectives:
   - Explain why layouts are not an auth boundary and where checks belong
 ---
 
+## Explain it like I'm 10
+
+Authentication means checking who someone is; authorisation means checking what they are allowed to do. In Next.js you usually keep a session, often with Auth.js, and you check access in layers: a quick early check in proxy, and the real check close to the data, in a data access layer, every time data is read or changed.
+
+Think of a concert. The gate checks you have a ticket (quick check). But each backstage door has its own guard checking your exact pass (real check). Getting past the gate does not open every door.
+
+Example: proxy sees no session cookie on /admin and redirects to /login. Someone with an old, revoked cookie gets past proxy, but the deleteUser action calls verifySession() and answers 401; a signed-in viewer who is not an admin gets 403.
+
+**Words to know**
+- **Authentication**: verifying identity.
+- **Authorisation**: verifying permissions.
+- **Session**: stored proof that a user is logged in, often via a cookie.
+- **Auth.js (NextAuth v5)**: a popular authentication library.
+- **Optimistic check**: a fast, cookie-only check that may be wrong.
+- **Data Access Layer (DAL)**: server code that checks permissions before touching data.
+
 ## Pieces of an auth system
 
 1. **Authentication**: who are you (credentials, OAuth/OIDC with Keycloak/Azure AD/Okta, passkeys).

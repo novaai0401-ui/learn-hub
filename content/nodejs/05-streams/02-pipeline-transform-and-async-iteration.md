@@ -9,6 +9,22 @@ objectives:
   - Convert between Node streams and Web Streams
 ---
 
+## Explain it like I'm 10
+
+pipeline connects several streams in a row and, unlike the older pipe, cleans up everything and reports errors if any step fails. Transform streams change data as it flows. Streams can carry objects instead of bytes. You can also write a stream step as an async generator, and read streams with for await. Node streams can be converted to the web standard streams too.
+
+Think of a factory line: raw material, cutter, painter, packer. If the painter breaks down, a good supervisor (pipeline) stops the whole line and tidies up, instead of leaving the cutter piling up parts.
+
+Example: pipeline(createReadStream("log.gz"), createGunzip(), splitLines, createWriteStream("out.txt")). If gunzip finds bad data, every stream in the line is destroyed and you get one error. With .pipe() the other streams would stay open.
+
+**Words to know**
+- **pipe**: connects streams but does not forward errors or clean up.
+- **pipeline**: connects streams with error handling and cleanup.
+- **Transform**: a stream that receives chunks and pushes modified ones.
+- **Object mode**: streams whose chunks are JavaScript objects.
+- **Async iteration**: reading a stream with for await.
+- **Web Streams**: the browser standard ReadableStream and WritableStream.
+
 ## pipe vs pipeline
 
 ```js

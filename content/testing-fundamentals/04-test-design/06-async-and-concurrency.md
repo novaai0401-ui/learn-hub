@@ -8,6 +8,23 @@ objectives:
   - Know the stress and idempotency tools
 ---
 
+## Explain it like I'm 10
+
+Async code finishes later, and concurrent code has several things happening at once. Bugs appear when the order of events changes, called races, and they come and go at random. The fix in tests is to take control of time and order so the race happens the same way every run.
+
+It is like two children writing on the same whiteboard. Each reads the number 5, adds 1, and writes 6. The right answer was 7, but one update was lost. In a test you make them take turns in exactly that bad order, so the bug shows every time.
+
+Tiny example: you type "ca" then "cat" in a search box. The answer for "ca" arrives last and overwrites the answer for "cat". A test controls which reply arrives first and checks the screen shows "cat" results.
+
+Words to know:
+- Async: work that finishes later.
+- Concurrency: several tasks in progress at the same time.
+- Race condition: a bug that depends on which task happens first.
+- Deterministic: always the same result for the same steps.
+- Lost update: one change overwriting another.
+- Stale response: an old reply arriving after a newer one.
+- Idempotency: doing something twice has the same effect as once.
+
 ## Three rules
 
 1. **Await the assertion.** `await expect(p).rejects.toThrow()`. Without `await` the test ends first.

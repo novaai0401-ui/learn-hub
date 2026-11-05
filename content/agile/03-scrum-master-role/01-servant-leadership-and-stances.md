@@ -8,6 +8,20 @@ objectives:
   - Choose a stance for a situation
 ---
 
+## Explain it like I'm 10
+
+A Scrum Master leads by helping others succeed, not by giving orders. This is called servant leadership. They serve three groups: the team, the Product Owner, and the wider organisation. Serving does not mean doing everyone's chores.
+
+Think of a sports coach. The coach does not play the match or fetch everyone's water. The coach helps players get better, solves things blocking them, and teaches them to need the coach less over time.
+
+Tiny example: a new team needs the Scrum Master to explain every rule (learning stage). Months later they run their own retrospectives well (mastery stage), and the coach steps back.
+
+Words to know:
+- **Servant leadership**: leading by serving and growing others.
+- **Stance**: a way of helping, such as teacher, coach, mentor or facilitator.
+- **Shu-ha-ri**: a martial-arts idea of three stages: follow the rules, adapt them, go beyond them.
+- **Secretary trap**: a Scrum Master doing admin for the team instead of helping it grow.
+
 ## Three customers
 
 The Guide says Scrum Masters are "true leaders who serve". Older Guides said "servant-leader", an idea from Greenleaf in 1970.

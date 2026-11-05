@@ -8,6 +8,22 @@ objectives:
   - Know the real Trainer / SFTTrainer configuration for full fine-tuning
 ---
 
+## Explain it like I'm 10
+
+Full fine-tuning means taking a model that already learned a lot and continuing to train every single number inside it on your new task. It is the most powerful way to adapt a model, and also the most expensive.
+
+Think of a trained pianist learning jazz. She does not start from zero: her fingers already know scales and rhythm, so she learns jazz far faster than a beginner. Full fine-tuning lets her change everything, even her posture. The alternatives are a total beginner learning jazz from scratch (training from random numbers), or a pianist who only changes how she ends each song (training only the last layer).
+
+Tiny example: our toy model knows cat-and-dog sentences. We train all its numbers for 60 steps on fox-and-hen sentences and watch its fox score improve, then compare with a fresh model and with a model where only the last layer may change.
+
+Words to know:
+- **Parameters**: the numbers inside a model that training adjusts (same as weights).
+- **Training from scratch**: starting with random numbers instead of a pretrained model.
+- **Freezing**: locking some numbers so training cannot change them.
+- **Head**: the last layer that turns the model's internal features into a final guess.
+- **Learning rate**: how big a step each update takes.
+- **Optimizer state**: extra memory the optimizer keeps for every parameter while training.
+
 ## What "full" means
 
 Full fine-tuning continues gradient descent on **all** parameters, starting from the pretrained weights, on

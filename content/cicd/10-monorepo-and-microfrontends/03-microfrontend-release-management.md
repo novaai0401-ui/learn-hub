@@ -8,6 +8,22 @@ objectives:
   - Check shared dependency compatibility before release
 ---
 
+## Explain it like I'm 10
+
+Micro-frontends split one website into pieces owned by different teams, such as the header, the cart and the product page. The goal is that each team can release its piece independently, while the pieces are put together in the browser at runtime.
+
+Think of a school noticeboard where each class owns one section. Each class can swap its own poster any time without asking the others. A master list says which poster version each section currently shows, so if one class puts up a bad poster, you just change that line on the list back.
+
+Tiny example: a version manifest says {cart: 3.2.0, header: 1.9.1}. The shell app reads it and loads each piece with Module Federation or an import map. The cart team promotes 3.3.0 by updating the manifest. It breaks, so they roll back by setting cart to 3.2.0 again, with no rebuild of anything else. Shared libraries like React must stay compatible versions.
+
+Words to know:
+- **Micro-frontend (MFE)**: an independently deployed part of a web UI.
+- **Shell / host**: the app that loads the pieces.
+- **Runtime composition**: combining pieces in the browser when the page loads.
+- **Module Federation / import maps**: ways to load remote code at runtime.
+- **Version manifest**: a file listing the current version of each piece.
+- **Shared dependency**: a library like React used by many pieces.
+
 ## The goal: independent deploys
 
 A micro-frontend (MFE) architecture is only worth its cost if each team can **build, test and release its MFE without a coordinated release** of the shell. That requires **runtime composition**: the shell discovers which version of each MFE to load at runtime, not at build time.

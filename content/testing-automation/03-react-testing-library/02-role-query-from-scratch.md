@@ -8,6 +8,23 @@ objectives:
   - Implement getByRole over a tree
 ---
 
+## Explain it like I'm 10
+
+The getByRole query finds elements by what they are, like button or link, and by their accessible name. This lesson builds a simple version over a pretend page tree to show how it works: working out each element's role, then its name.
+
+It is like a school register. Each child has a role, like monitor or pupil, and a name. Some get their role from their uniform without a badge, an implicit role. Their name can come from a badge on them, or from a label someone else wears that points at them.
+
+Tiny example: a button element has the implicit role button. Its text "Send" becomes its name. An input with no text gets its name from a label "Email" that points to it, so getByRole textbox with name Email finds it.
+
+Words to know:
+- getByRole: a query that finds elements by role and name.
+- Implicit role: a role an element has by default, like button for a button tag.
+- Explicit role: a role set by hand with the role attribute.
+- Accessible name: the text that names an element for assistive technology.
+- aria-label: an attribute that gives a name directly.
+- aria-labelledby: an attribute that names an element using other elements' text.
+- Tree: the nested structure of elements on a page.
+
 ## How getByRole works
 
 It walks the DOM, computes each element's **role** (explicit `role` attribute, else implicit from the tag), excludes elements

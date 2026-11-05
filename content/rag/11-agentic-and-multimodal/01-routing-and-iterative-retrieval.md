@@ -8,6 +8,25 @@ objectives:
   - Explain the cost, latency and reliability trade-offs of agentic RAG
 ---
 
+## Explain it like I'm 10
+
+A basic RAG system always searches once, in one place. Agentic RAG lets the AI make choices: which place to search, whether it found enough, and whether to search again with a better question.
+
+Think of doing a school project. First you decide where to look: the science shelf, the history shelf, or the class spreadsheet (routing). You read what you found, notice "I still do not know who the CEO is", and go back for one more search (iterative retrieval). You also set yourself a limit, say at most 3 trips to the library, so you do not wander forever.
+
+Tiny example: "Who is the CEO of the company that acquired Orbital?" Step 1 finds "Nimbus acquired Orbital". The check notices the CEO is still missing, so step 2 searches for just that and finds Maria Costa. Then it stops.
+
+Where the picture stops working: each extra decision is another AI call, so the system gets slower and costlier; a loop that always runs to its limit usually means the "is it enough?" check is broken.
+
+Words to know:
+- **Agentic RAG**: RAG where an AI makes the search decisions at run time.
+- **Router**: the part that picks which index or tool to use.
+- **Index**: one searchable collection, like billing docs or API docs.
+- **Tool**: an action the AI can call, like "search docs" or "run SQL".
+- **Iterative retrieval**: searching, checking, and searching again.
+- **Sufficiency check**: deciding whether the found text is enough to answer.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

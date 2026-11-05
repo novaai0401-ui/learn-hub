@@ -8,6 +8,25 @@ objectives:
   - Decide between a parser and with_structured_output
 ---
 
+## Explain it like I'm 10
+
+A model replies with text, but your code often needs neat data: a list, or a form with named boxes. An output parser reads the reply and turns it into that shape, or complains if it cannot.
+
+It is like a teacher marking a worksheet that must be filled in as "Name: ..., Age: ...". If the student writes a story instead, the teacher cannot copy the answers into the register and hands it back.
+
+Tiny example: the model replies "red, blue, green". A list parser gives ["red", "blue", "green"]. A JSON parser turns '{"age": 9}' into a dictionary with age 9, and while the reply is still arriving it can show the part built so far.
+
+Today most big models can produce structured data directly, so parsers are mostly a backup plan.
+
+Words to know:
+- **Output parser**: a step that turns model text into a structured value.
+- **JSON**: a common text format for data, using braces, keys and values.
+- **Pydantic**: a Python library that defines data shapes and checks values match.
+- **Format instructions**: text added to the prompt telling the model how to shape its answer.
+- **Partial JSON**: an incomplete JSON object, shown while it is still streaming.
+- **Parse failure**: when the reply cannot be turned into the shape you asked for.
+- **with_structured_output**: the model's built-in way to return structured data.
+
 ## What a parser is
 
 An output parser is a Runnable from model output (an AIMessage or string) to a Python value. All live in

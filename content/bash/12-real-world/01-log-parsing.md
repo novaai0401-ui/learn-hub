@@ -8,6 +8,24 @@ objectives:
   - Filter by time window and avoid common log-parsing mistakes
 ---
 
+## Explain it like I'm 10
+
+Web servers write a line to a log for every request. With a few shell tools you can answer real questions from those logs, such as "who visits most?" or "how many errors were there in the last hour?".
+
+Think of a shop's visitor book where each line says time, visitor, page and result. You can count who came most, how many pages broke, and how long people waited, just by reading and tallying the lines.
+
+Tiny example: three lines from visitors 1.1.1.1, 2.2.2.2 and 1.1.1.1. Pulling the first column, sorting and counting gives 1.1.1.1 twice. If 2 of 10 requests return status 500, the error rate is 20 percent.
+
+Percentiles tell you "90 out of 100 requests were faster than this", which is more useful than an average.
+
+Words to know:
+- **Access log**: a file with one line per web request.
+- **Status code**: a number like 200 (ok) or 500 (server error).
+- **Top N**: the N most frequent values.
+- **Error rate**: errors divided by all requests.
+- **Time window**: only lines between two times.
+- **Percentile (p95)**: the value below which 95 percent of samples fall.
+
 Every cell in this lesson starts with this nginx-style access log (created by a hidden setup step). Fields:
 IP, -, user, [time zone], "method path proto", status, bytes, latency in ms.
 

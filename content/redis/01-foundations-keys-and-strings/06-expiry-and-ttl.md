@@ -8,6 +8,23 @@ objectives:
   - Explain lazy vs active expiration and its implications for memory and replicas
 ---
 
+## Explain it like I'm 10
+
+Keys can have a timer. When it runs out, Redis deletes the key. This is perfect for things that should not last forever, like login codes or today's counter.
+
+Think of a library loan slip with a due date. TTL tells you how many seconds are left. When the time is up, the slip is gone. Redis checks some slips when someone touches them, and also walks around randomly picking slips to check, so old ones do not pile up.
+
+Tiny example: SET code 4821 EX 60. TTL code says 60, then 59... After a minute, GET code returns nothing. TTL on a key with no timer says -1; on a key that does not exist it says -2. Overwriting a key with plain SET removes its timer.
+
+**Words to know**
+- **TTL**: time to live, the seconds left before a key expires.
+- **EXPIRE / PEXPIRE**: set a timer in seconds or milliseconds.
+- **PTTL**: the time left in milliseconds.
+- **PERSIST**: remove the timer so the key stays.
+- **-1 / -2**: no timer, or no such key.
+- **Lazy expiry**: delete an expired key when someone tries to read it.
+- **Active expiry**: a background job that samples keys and deletes expired ones.
+
 ## Setting and reading TTLs
 
 Any key can carry an expiry. `EXPIRE key seconds` / `PEXPIRE key ms` set it; `TTL`/`PTTL` read it.

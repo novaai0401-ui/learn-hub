@@ -8,6 +8,23 @@ objectives:
   - Compose solvers
 ---
 
+## Explain it like I'm 10
+
+Inspect is an open-source testing framework from the UK AI Security Institute. It describes an eval as a task built from a dataset, solvers that produce the answer step by step, and a scorer. Giskard offers checks and scenario tests for AI apps. This lesson shows both and builds mini versions.
+
+It is like a science experiment kit. The dataset is the list of experiments. The solvers are the steps you follow, one after another, such as "add instructions", then "ask the model". The scorer is the measuring tool at the end.
+
+Tiny example: a chain of two solvers: first add "answer in one word", then call the model. For "capital of Japan?", the chain produces "Tokyo", and the scorer marks it correct.
+
+Words to know:
+- Inspect: an open-source framework for running AI evaluations.
+- Task: a dataset plus solvers plus a scorer.
+- Solver: a step that transforms the input or calls the model.
+- Solver chain: several solvers run in order.
+- Scorer: the step that grades the final output.
+- Giskard: a tool for scanning and scenario-testing AI apps.
+- Scenario: a scripted situation used as a test.
+
 > **Status:** Inspect is established in safety evaluation. Giskard v3 is newer and PyPI still classes it Beta, so treat it as emerging.
 
 ## Inspect (UK AI Security Institute and Meridian Labs)

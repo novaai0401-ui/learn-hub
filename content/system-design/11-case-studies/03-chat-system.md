@@ -8,6 +8,23 @@ objectives:
   - Handle offline users, multi-device, presence and group fan-out
 ---
 
+## Explain it like I'm 10
+
+This case study designs a chat app like WhatsApp: one-to-one and group messages, delivery ticks, online status, offline delivery and end-to-end encryption.
+
+Think of passing notes in class through a helper. You give your note to the helper (the gateway), who stamps it with the next number for that conversation. If your friend is in the room, the helper hands it over and tells you "delivered". If not, it goes in their tray until they come back. Numbers let your friend spot a missing note: "I have 1, 2 and 4, where is 3?"
+
+Tiny example: ticks only move forward: sent, then delivered, then read. If a "delivered" message arrives after "read" because of network delays, the status stays at read.
+
+Words to know:
+- **WebSocket gateway**: a server holding open two-way connections to devices.
+- **Sequence number**: a per-conversation counter that orders messages.
+- **Delivery receipt**: a signal that the message reached or was read on a device.
+- **Inbox**: stored messages waiting for an offline device.
+- **Presence**: whether a user is online, and when they were last seen.
+- **Heartbeat**: a regular "still here" signal from a device.
+- **End-to-end encryption**: only the sender and receiver devices can read the message, not the server.
+
 ## Requirements
 
 1:1 and group chat (up to 1k members), online/offline delivery, receipts (sent ✓, delivered ✓✓, read), presence, multi-device, media, history sync. 500M DAU, 50 messages/user/day ≈ 300k msg/s avg; p99 delivery < 500 ms when both online; messages durable.

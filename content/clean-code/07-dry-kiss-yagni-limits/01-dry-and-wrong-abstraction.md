@@ -8,6 +8,20 @@ objectives:
   - Recover from a wrong abstraction
 ---
 
+## Explain it like I'm 10
+
+DRY means "don't repeat yourself": each piece of knowledge should live in one place. But it is about repeated knowledge, not code that just happens to look similar. Merging look-alike code that changes for different reasons creates a "wrong abstraction" that gets worse with every special case.
+
+Think of two kids with identical lunchboxes. Swapping them into one shared box seems tidy, until one becomes vegetarian and the other gets a nut allergy. Soon the shared box has flaps and rules everywhere. Two boxes were simpler.
+
+Tiny example: shipping fees and tax both multiply by 0.1 today. Merging them into one `applyRate` saves 2 lines, but when tax becomes 0.12 next year and shipping stays the same, you need a flag, then another. Undoing the merge is the cure.
+
+Words to know:
+- **DRY**: keep one source of truth for each rule.
+- **Incidental duplication**: code that looks the same now but means different things.
+- **Wrong abstraction**: a shared helper forced to fit cases it does not really share.
+- **Unmerge / inline**: copying the shared code back into its callers so each can change on its own.
+
 The basics are in [DRY, KISS, YAGNI](/learn/design-principles/03-core-principles/01-dry-kiss-yagni). This lesson is about the failures.
 
 ## What DRY really says

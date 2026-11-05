@@ -8,6 +8,22 @@ objectives:
   - Know when URL mode is mandatory
 ---
 
+## Explain it like I'm 10
+
+**Elicitation** is a server asking the person a question in the middle of a job, like "which account should I use?" The app shows a small form, and the person can fill it in, say no, or close it. For secrets like passwords or logins, there is a URL mode that sends the person to a web page instead, so the secret never passes through the app or the AI.
+
+Think of a shop assistant who needs your shoe size: they hand you a tiny form. But for your bank PIN, they point you to the card machine, so they never see it.
+
+Tiny example: a server asks for "size: small, medium or large." Mia picks medium (accept). Ben clicks "No thanks" (decline). Sam closes the box (cancel). The server must handle all three.
+
+Words to know:
+- **Elicitation**: a server request for input from the user.
+- **Form mode**: a simple flat form described by a restricted schema.
+- **requestedSchema**: the description of the form fields allowed.
+- **accept / decline / cancel**: filled in, refused, or dismissed.
+- **URL mode**: sending the user to a web page for sensitive steps.
+- **OAuth**: a standard way to grant an app access without sharing your password.
+
 ## Form mode (2025-06-18)
 
 A server asks the user, through the client, for input it needs:

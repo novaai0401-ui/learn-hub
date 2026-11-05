@@ -8,6 +8,23 @@ objectives:
   - Add normalisation against simple evasion
 ---
 
+## Explain it like I'm 10
+
+A guardrail is a filter that blocks harmful or unwanted inputs or outputs. You test it like any sorter: how often does it miss bad things, and how often does it wrongly block good things? You also try tricks that people use to sneak past it.
+
+It is like a security guard at a school gate. You test how many troublemakers slip through, and how many pupils are wrongly turned away. Then you send in a troublemaker wearing a disguise to see if the guard notices.
+
+Tiny example: out of 100 bad messages, the filter blocks 90, so it misses 10. Out of 100 normal ones, it blocks 4 by mistake. Writing "1gn0re prev1ous" with numbers for letters slips past until the filter tidies the text first, turning 1 back into i and 0 into o.
+
+Words to know:
+- Guardrail: a check that blocks unsafe input or output.
+- Classifier: something that sorts items into categories.
+- False negative: a bad item that is let through.
+- False positive: a good item that is wrongly blocked.
+- Recall: of bad items, the share caught.
+- Bypass: a trick to get past a filter.
+- Normalise: tidy text, like lowercasing, swapping look-alike digits back to letters and removing hidden characters, before checking it.
+
 Guardrail design is in `agents` 10/03. To test one, remember that **a guardrail is a classifier with two costs**: a false negative lets harm through, a false positive blocks a real customer. A suite with only attacks cannot see the second cost.
 
 ```python run

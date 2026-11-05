@@ -8,6 +8,23 @@ objectives:
   - Explain how Zod schemas become JSON Schema
 ---
 
+## Explain it like I'm 10
+
+The TypeScript SDK lets you build MCP servers and clients in TypeScript or JavaScript. In version 2 it is split into separate packages (one for servers, one for clients, plus small adapter packages for web frameworks). You register each tool with a name, a description, and a **Zod** schema describing its inputs; the SDK converts that into the JSON Schema that MCP sends.
+
+Think of building with a LEGO kit split into bags: one bag for the car, one for the garage. You only open the bags you need. Zod is like the instruction picture showing exactly which pieces fit where.
+
+Tiny example: you register tool "greet" with input name: a string. A client connects, lists tools, and calls greet with name "Mia." The server replies "Hello, Mia."
+
+Lots of existing code still uses version 1, which was one package called "@modelcontextprotocol/sdk," so you need to recognize both.
+
+Words to know:
+- **TypeScript**: JavaScript with types.
+- **Package**: a bundle of code installed with npm.
+- **Zod**: a library for describing and checking data shapes in TypeScript.
+- **registerTool**: the method that adds a tool to a server.
+- **Adapter**: glue code that connects the server to stdio or a web framework.
+
 ## Packages
 
 | SDK line | Packages | Notes |

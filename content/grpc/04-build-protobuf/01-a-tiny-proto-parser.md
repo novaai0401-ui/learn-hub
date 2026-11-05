@@ -8,6 +8,24 @@ objectives:
   - Validate a schema the way protoc does (duplicate numbers, reserved conflicts, the 19000-19999 range)
 ---
 
+## Explain it like I'm 10
+
+To really understand protobuf, this lesson builds a small parser that reads a .proto file and turns it into a data structure describing the schema. That is a simplified version of what the real compiler, protoc, does first.
+
+Think of reading a recipe aloud to a robot. First you split the text into words and symbols (tokens). Then you work out the structure: "this is the ingredients list, this is step 3". Finally you check for mistakes, like two steps with the same number.
+
+Tiny example: the text message Pet { string name = 1; } becomes tokens message, Pet, {, string, name, =, 1, ;, }. The parser turns that into {"Pet": {"fields": [{"name": "name", "type": "string", "number": 1}]}}. A validator then complains if two fields share number 1.
+
+Real protoc produces "descriptors", a standard description of every message and service.
+
+Words to know:
+- **Parser**: a program that reads text and builds a structure from it.
+- **Tokenize**: split text into words and symbols.
+- **Schema**: the description of messages, fields and services.
+- **Descriptor**: protoc's standard data structure for a schema.
+- **reserved**: field numbers or names that may not be reused.
+- **Validation**: checking the schema for errors like duplicate numbers.
+
 ## What protoc actually does
 
 1. **Parse** each `.proto` into a `FileDescriptorProto` (itself a protobuf message, defined in

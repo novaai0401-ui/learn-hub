@@ -8,6 +8,22 @@ objectives:
   - Read the short status format
 ---
 
+## Explain it like I'm 10
+
+This lesson makes your first repository and shows the three places your work lives in Git: the files you are editing, a waiting area for the changes you picked, and the permanent history.
+
+Imagine packing a lunchbox. Your kitchen counter is where you make food (working tree). The open lunchbox is where you put the things you have chosen to pack (the index, also called staging area). Closing the lid and putting a dated sticker on it is a commit: that lunch is now saved in history.
+
+Tiny example: you write hello.txt. "git add hello.txt" puts it in the lunchbox. "git commit" closes the lid with the note "add greeting". "git status" tells you what is on the counter versus in the box, "git diff" shows exact changes, and "git log" lists all past lunches.
+
+Words to know:
+- **init**: start a brand new, empty repository in a folder.
+- **clone**: copy an existing repository, history and all.
+- **Working tree**: the real files on your disk you edit.
+- **Index / staging area**: the list of changes chosen for the next commit.
+- **Commit message**: a short note saying what changed and why.
+- **Untracked file**: a file Git sees but has never been told to save.
+
 ## The three areas
 
 ```text

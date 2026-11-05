@@ -7,6 +7,23 @@ objectives:
   - Spot the follow-up an interviewer will push on
 ---
 
+## Explain it like I'm 10
+
+This lesson gives short, precise answers to the Docker questions asked most often in interviews, and a self-quiz to test yourself.
+
+Think of flashcards before a spelling test. One side has the question, the other a short correct answer. You go through them quickly, mark the ones you got wrong, and practise those again.
+
+Tiny example: "Image versus container?" An image is the read-only package; a container is a running instance of it. "CMD versus ENTRYPOINT?" ENTRYPOINT is the program; CMD is its default arguments. "What does exit code 137 mean?" The process was killed with SIGKILL, often out of memory. "Does EXPOSE publish a port?" No.
+
+**Words to know**
+- **Rapid fire**: many quick questions in a row.
+- **Self-quiz**: testing yourself and scoring your answers.
+- **Image / container**: the package, and a running copy of it.
+- **Layer**: one set of file changes in an image.
+- **Namespace / cgroup**: the features that isolate and limit containers.
+- **Exit code**: the number a process ends with.
+- **Multi-stage build**: building in stages to keep the final image small.
+
 ## How to use this
 
 Answer aloud first, then read. Each answer is the one-breath version; the module in brackets has the depth.

@@ -8,6 +8,23 @@ objectives:
   - Explain model-controlled vs application-controlled vs user-controlled
 ---
 
+## Explain it like I'm 10
+
+A **tool** is an action a server lets the AI perform, like "search tickets" or "send a reminder." The app first asks the server for the list of tools (`tools/list`), then asks it to run one with some inputs (`tools/call`).
+
+Think of a menu at a cafe. First you read the menu: each dish has a name, a short description and what you can choose (size, toppings). Then you order one dish with your choices, and the kitchen brings it out.
+
+Tiny example: the list shows tool "add" that takes two numbers, a and b. The model calls "add" with a = 2 and b = 3. The server looks up "add" in its registry, runs it, and returns "5."
+
+Not everything is chosen by the model. Tools are model-controlled: the model picks them. Resources are application-controlled: the app picks them. Prompts are user-controlled: the person picks them.
+
+Words to know:
+- **tools/list**: the request that returns all available tools.
+- **tools/call**: the request that runs one tool with arguments.
+- **inputSchema**: a description of which inputs a tool accepts.
+- **Arguments**: the actual input values sent with a call.
+- **Registry and router**: a table of tools and the code that sends each call to the right one.
+
 ## The Tool object
 
 ```json

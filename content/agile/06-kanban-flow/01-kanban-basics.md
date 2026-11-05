@@ -8,6 +8,21 @@ objectives:
   - Explain SLE and policies
 ---
 
+## Explain it like I'm 10
+
+Kanban is a method for managing work by making it visible on a board and limiting how much is in progress at once. It started in Toyota's factories and was adapted for knowledge work. Instead of fixed Sprints, work flows through continuously.
+
+Think of a cafe with only 4 cups on the counter. A new order is only started when a cup is free. That stops the barista starting 10 drinks and finishing none.
+
+Tiny example: the "Testing" column has a limit of 3 and already holds 3 cards. A developer cannot pull a new card into Testing; they help test instead.
+
+Words to know:
+- **Kanban board**: columns showing each step of the work.
+- **WIP limit**: the maximum number of items allowed in a step.
+- **Pull system**: start new work only when there is capacity.
+- **Flow**: smooth movement of work from start to finish.
+- **Toyota Production System**: the factory approach where kanban began.
+
 ## Origins
 
 Kanban comes from Toyota's signal cards controlling inventory. David Anderson adapted it to knowledge work; his method has six practices: visualise, limit WIP, manage flow, make policies explicit, feedback loops, improve collaboratively. **The Kanban Guide** (first published 2020, by Vacanti, Coleman and others at kanbanguides.org; current version v2025.5) reduces this to three: **defining and visualising a workflow, actively managing items in a workflow, and improving the workflow.**

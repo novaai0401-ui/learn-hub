@@ -8,6 +8,25 @@ objectives:
   - Apply topological sort to course schedules and build/dependency ordering
 ---
 
+## Explain it like I'm 10
+
+A topological sort puts tasks in an order where every task comes after the things it depends on. It is only possible if there are no loops of dependencies.
+
+**Picture it:** getting dressed. Socks before shoes, pants before trousers, trousers before shoes. A valid order might be pants, socks, trousers, shoes. But if shoes needed trousers and trousers needed shoes, it would be impossible: a cycle.
+
+**Tiny example:** courses: 0 has no prerequisites, 1 needs 0, 2 needs 1. Kahn's method: start with courses needing nothing (0), take it, which frees 1, then 2. Order 0, 1, 2. If you cannot take every course, there is a cycle.
+
+A depth-first method colours nodes white, grey and black: reaching a grey node again means a loop.
+
+**Words to know:**
+- **Directed graph**: edges have a direction.
+- **DAG**: directed acyclic graph, no loops.
+- **Topological order**: an order respecting every dependency.
+- **In-degree**: how many edges point into a node.
+- **Kahn's algorithm**: repeatedly take nodes with in-degree zero.
+- **Three-colour DFS**: unvisited, in progress, done; finding "in progress" again means a cycle.
+- **Undirected cycle check**: ignore the edge back to your parent.
+
 ## What topological order means
 
 In a **DAG** (directed acyclic graph), a topological order lists every node before all nodes it points to. It exists **iff there is no directed cycle**. Real uses include build systems (Webpack's module graph, Tekton task `runAfter`), package installs, spreadsheet recalculation and course prerequisites.

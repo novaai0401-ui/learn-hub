@@ -8,6 +8,21 @@ objectives:
   - Cache expensive deterministic nodes
 ---
 
+## Explain it like I'm 10
+
+Things go wrong: networks hiccup, the AI writes bad output, a bug crashes a step. Different errors need different fixes: retry, let the AI correct itself, ask a human, or fail loudly. Caching saves repeating expensive work.
+
+Think of baking. If the oven did not turn on, try again (retry). If the cake came out lopsided, look and fix the recipe (errors as state). If you have no flour, ask a grown-up (human). If the recipe card is torn, stop. And if you already made frosting yesterday, use it instead of making it again (cache).
+
+Example: a node fails 2 times because of a timeout and works on the 3rd try thanks to a retry policy of 3 attempts.
+
+Words to know:
+- **Transient error**: a temporary failure that may work if tried again.
+- **RetryPolicy**: settings for how many times and how fast to retry a node.
+- **Errors as state**: saving the error in state so the AI can see it and fix its next try.
+- **Node cache**: reusing a node's earlier result for the same input.
+- **Fallback**: a backup option used when the main one fails.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

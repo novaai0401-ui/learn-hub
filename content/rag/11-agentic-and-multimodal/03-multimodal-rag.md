@@ -8,6 +8,26 @@ objectives:
   - Know the real tools (CLIP/SigLIP, multimodal embedding APIs, ColPali, vision LLMs)
 ---
 
+## Explain it like I'm 10
+
+Lots of information lives in pictures: charts, diagrams, screenshots, tables and scanned pages. A text-only RAG system cannot see them at all. Multimodal RAG makes pictures searchable too.
+
+Think of a school scrapbook full of photos and graphs. If you only read the writing, you miss the graph showing which month had the most rain. Three ways to fix that:
+- **Caption everything**: someone writes a sentence under each picture, and you search the sentences.
+- **Shared space for pictures and words**: a model places pictures and sentences on the same map, so words can find pictures directly.
+- **Search whole pages as pictures**: treat each page as a photo and compare the question with small patches of the photo.
+
+Tiny example: a chart of uptime by quarter has no text. A caption like "Uptime by quarter in 2026; Q2 lowest at 99.91 percent" lets the question "which quarter had the lowest uptime?" find it. Then we send the original chart to a model that can read images, because the caption may leave out details.
+
+Words to know:
+- **Multimodal**: involving more than one kind of input, like text and images.
+- **Caption**: a short text description of an image.
+- **Vision LLM**: an AI model that can read images.
+- **Multimodal embedding**: vectors that put images and text in one shared space.
+- **ColPali**: a method that searches page images by matching query words to image patches.
+- **Patch**: a small square piece of an image.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

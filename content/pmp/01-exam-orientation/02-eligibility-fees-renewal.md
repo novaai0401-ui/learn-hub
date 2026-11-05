@@ -8,6 +8,22 @@ objectives:
   - Validate a PDU plan
 ---
 
+## Explain it like I'm 10
+
+Before you can sit the PMP you must show enough experience leading projects and 35 hours of project management training. After passing, you keep the certificate by earning learning credits every three years. Fees and retake rules matter for planning too.
+
+Think of a driving licence. You need practice hours with an instructor before the test, and then you renew it now and then to show you are still up to date.
+
+Tiny example: with a bachelor's degree you need 36 months leading projects. If one project ran January to March and another February to May, that counts as 5 months, not 7, because overlapping months count once.
+
+Words to know:
+- **Eligibility**: the requirements to be allowed to take the exam.
+- **Contact hours**: the 35 hours of project management training required.
+- **CAPM**: a junior PMI certificate that can replace the 35 training hours.
+- **Audit**: PMI checking that your application is true.
+- **PDU**: Professional Development Unit, a credit for learning; 60 are needed every 3 years.
+- **Renewal cycle**: the 3-year period for earning PDUs.
+
 ## Eligibility (PMI outline, July 2026)
 
 All experience must be **leading projects, non-overlapping, within the last 10 years**.

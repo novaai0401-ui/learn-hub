@@ -8,6 +8,26 @@ objectives:
   - Explain the division of labour between attention and MLP
 ---
 
+## Explain it like I'm 10
+
+Each transformer layer has two parts. Attention lets tokens share information with each other. The MLP then lets each token think on its own about what it just gathered.
+
+Picture a group project. First everyone talks and swaps notes (attention). Then each person goes back to their desk and works through it alone (MLP). The desk work is where lots of remembered facts live, like "the capital of France is Paris".
+
+The MLP stretches each token's list of numbers to about four times longer, passes them through a bend so the model can learn more than straight lines, and squeezes them back.
+
+- **GELU** and **SiLU** are smooth bends: they let positive values through and gently shrink negative ones.
+- **SwiGLU** adds a gate: one part decides how much of another part passes, like a dimmer switch. It has three grids instead of two, so its middle size is made smaller (about 8/3 times the width) to keep the cost the same.
+
+Tiny example: width 4096 times 8, divided by 3, is about 10,923, rounded up to 11,008.
+
+Words to know:
+- **MLP (feed-forward network)**: the per-token expand, bend, shrink part of a layer.
+- **Activation function**: the bend applied between the two grids.
+- **ReLU**: keep positives, set negatives to zero.
+- **Gate**: a multiplier that controls how much of a signal passes through.
+- **Hidden size**: the length of the stretched middle list.
+
 ## Attention mixes tokens, the MLP thinks per token
 
 Attention moves information *between* positions. The MLP (feed-forward network) runs independently on each

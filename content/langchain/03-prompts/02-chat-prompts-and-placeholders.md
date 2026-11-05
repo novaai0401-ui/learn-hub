@@ -8,6 +8,23 @@ objectives:
   - Explain how chat history is passed in LCEL apps
 ---
 
+## Explain it like I'm 10
+
+Chat models want a list of labelled messages, so a chat prompt template is a list of labelled templates: a system line, a human line, and so on. Sometimes you also need to drop in a whole pile of earlier messages, like the chat history. A placeholder is a reserved slot for that pile.
+
+Picture a school play script. Some lines are fixed ("Narrator: Once upon a time..."), some have a blank for the actor's name, and there is one marked spot that says "insert yesterday's scene here", where a whole set of lines goes.
+
+Tiny example: system "You help Pizza Planet customers". Placeholder "history" gets the last 4 messages. Human "{question}" gets "Is it open on Sunday?". Together they become 6 messages for the model.
+
+Words to know:
+- **ChatPromptTemplate**: a template made of role-tagged message templates.
+- **Role**: who says a message: system, human or ai.
+- **MessagesPlaceholder**: a slot that is filled with a list of messages.
+- **Optional placeholder**: a slot that can be left empty without an error.
+- **Chat history**: earlier messages in the same conversation.
+- **ChatPromptValue**: the filled-in list of messages, ready for the model.
+- **LCEL**: LangChain's pipe style of joining steps together.
+
 ## Role-tagged templates
 
 ```python

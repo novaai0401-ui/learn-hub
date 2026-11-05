@@ -8,6 +8,21 @@ objectives:
   - Self-test with a deterministic quiz
 ---
 
+## Explain it like I'm 10
+
+This lesson is quick-fire practice: short questions from across the whole track, each with a tight model answer. It helps you recall the key idea of each topic in under 30 seconds, the way interviewers often test.
+
+Think of flashcards before a spelling test. You read the question, say your answer out loud, then flip the card to check. A good answer names the main idea, the trade-off, and one number, rather than rambling for a minute.
+
+Tiny example: "Why delete a cache key on write instead of updating it?" A crisp answer: "Two writers can update the cache in the wrong order and leave it wrong for good; deleting means the next reader loads the fresh value." That is one mechanism and one reason.
+
+Words to know:
+- **Rapid-fire question**: a short question that expects a short, precise answer.
+- **Model answer**: an example of a strong reply to compare with yours.
+- **Keyword scoring**: grading an answer by whether it mentions the key terms.
+- **Trade-off**: what you gain and what you give up with a choice.
+- **Self-quiz**: testing yourself before reading the answers.
+
 ## How to use this
 
 Answer aloud in under 30 seconds, then read the model answer. Precision beats length: name the mechanism, the trade-off and one number.

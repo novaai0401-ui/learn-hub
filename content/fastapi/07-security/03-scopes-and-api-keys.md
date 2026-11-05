@@ -8,6 +8,23 @@ objectives:
   - Implement API-key authentication safely
 ---
 
+## Explain it like I'm 10
+
+Knowing who someone is does not tell you what they may do. Scopes are named permissions in a token, like "read books". Roles, scopes and ownership are different checks. API keys let other services, not people, call your API.
+
+Think of a library card with stickers: "may borrow", "may use computers". That is scopes. Being a "teacher" is a role that might come with many stickers. Ownership is "you can only renew your own loans". An API key is a staff badge given to the delivery van.
+
+Tiny example: POST /items requires scope items:write. Ada's token has only items:read, so she gets 403. Bo's token has items:write, so he may create items. Ada asks for order 2, which belongs to Bo, and the ownership check answers 404, so she cannot even tell it exists. A billing service sends an X-API-Key header, and the server compares a hash of it with the stored hash.
+
+**Words to know**
+- **Scope**: a named permission granted to a token.
+- **Security / SecurityScopes**: FastAPI tools for declaring and reading required scopes.
+- **Role**: a group label, like admin, that implies permissions.
+- **Resource ownership**: whether the user owns the thing being changed.
+- **API key**: a secret string identifying a client service.
+- **HTTPBearer**: a helper reading a bearer token from the header.
+- **403**: authenticated but not allowed.
+
 ## Scopes in FastAPI
 
 `Security(dep, scopes=[...])` is `Depends` plus a list of required scopes. A dependency that declares a

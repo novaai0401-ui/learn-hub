@@ -8,6 +8,25 @@ objectives:
   - Secure service-to-service traffic with mTLS and zero-trust policies
 ---
 
+## Explain it like I'm 10
+
+Security in a big system means checking who someone is, deciding what they may do, and keeping messages between services private. This lesson covers the common building blocks: OAuth, OpenID Connect, JWTs, mTLS and the "trust nobody by default" approach.
+
+Think of a theme park. At the gate they check your ID (authentication). Your wristband colour decides which rides you can use (authorization). A wristband is quick to check without phoning the office (a JWT), but if you lose it, it keeps working until it expires, so bands only last a day. Staff between buildings also show badges to each other (mTLS), even inside the park (zero trust).
+
+Tiny example: Lee is a viewer, so he can read doc 5. He owns doc 9, so he may also edit or delete doc 9. An admin can do anything.
+
+Words to know:
+- **Authentication**: proving who you are.
+- **Authorization**: deciding what you are allowed to do.
+- **RBAC**: permissions based on roles like admin or viewer.
+- **OAuth 2**: a way for an app to get a token to act on your behalf.
+- **OpenID Connect**: a layer on OAuth that tells the app who logged in.
+- **PKCE**: an extra secret-check that protects the OAuth login code from being stolen.
+- **JWT**: a signed token carrying claims that servers can verify locally.
+- **mTLS**: both sides prove identity with certificates.
+- **Zero trust**: never trust a request just because of where on the network it came from.
+
 ## Authn vs authz
 
 - **Authentication:** who are you? (password + MFA, passkeys/WebAuthn, SSO).

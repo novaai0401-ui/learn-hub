@@ -8,6 +8,23 @@ objectives:
   - Describe how Debezium turns a database log into change events
 ---
 
+## Explain it like I'm 10
+
+Kafka Connect moves data between Kafka and other systems, like databases or search engines, using ready-made plug-ins instead of custom code. Debezium is a set of plug-ins that watch a database's own change log and turn every insert, update and delete into a Kafka record.
+
+Think of conveyor belts at an airport. Some belts bring bags into the sorting hall (source connectors), others carry bags out to planes (sink connectors). Workers run the belts, and tasks are individual belts. Debezium is like a camera watching the check-in desk's logbook, reporting every bag added or removed.
+
+Tiny example: a customer's address changes in Postgres. Debezium reads the write-ahead log and produces a record with "before: Old Street" and "after: New Road". A sink connector then updates the search index. Bad records go to a dead letter queue instead of stopping the belt.
+
+Words to know:
+- **Connector**: a plug-in that moves data in or out.
+- **Source / sink**: into Kafka / out of Kafka.
+- **Worker / task**: a Connect process / a unit of copying work.
+- **Converter**: turns data into bytes, for example JSON or Avro.
+- **SMT (single message transform)**: a small change applied to each record.
+- **CDC (change data capture)**: streaming database changes.
+- **DLQ**: a topic for records that failed.
+
 ## Why Connect
 
 Writing a robust "copy table X into Kafka" or "Kafka into S3" app means handling offsets, retries, scaling, schema conversion and restarts. **Kafka Connect** is a framework that does that, configured by JSON instead of code.

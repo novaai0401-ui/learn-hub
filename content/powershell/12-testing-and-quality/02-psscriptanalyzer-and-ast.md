@@ -8,6 +8,24 @@ objectives:
   - Parse PowerShell with the AST and write a custom check
 ---
 
+## Explain it like I'm 10
+
+PSScriptAnalyzer reads your scripts and warns about mistakes and bad habits before you run them. It works by turning code into a tree that describes its structure, which you can also explore yourself.
+
+Think of a spelling and grammar checker for scripts. It does not run your story; it reads it and underlines problems like "you used an unapproved word" or "this variable is never used". To do that, it first breaks each sentence into parts: subject, verb, object.
+
+Tiny example: Invoke-ScriptAnalyzer -Path .\deploy.ps1 might warn that Invoke-Expression is risky or that a variable was assigned but never used. A settings file can choose which rules to run, and a comment can quietly suppress one rule where it is fine.
+
+The tree is called the abstract syntax tree, or AST.
+
+Words to know:
+- **Linter**: a tool that checks code for problems without running it.
+- **PSScriptAnalyzer**: PowerShell's linter.
+- **Rule / severity**: one check, and how serious its warning is.
+- **Settings file**: a file choosing rules and options.
+- **Suppression**: marking a warning as intentionally ignored.
+- **AST (abstract syntax tree)**: a tree describing the structure of code.
+
 ## PSScriptAnalyzer
 
 PSScriptAnalyzer (PSSA, module `PSScriptAnalyzer`, 1.2x) is the standard static analyzer for PowerShell, used by the VS Code extension for live squiggles.

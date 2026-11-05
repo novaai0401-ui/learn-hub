@@ -8,6 +8,22 @@ objectives:
   - Configure certificates and insecureEdgeTerminationPolicy correctly
 ---
 
+## Explain it like I'm 10
+
+TLS is the encryption behind the padlock in a web browser. With a Route, you choose where that encryption is unwrapped: at the router, at the app, or both. This lesson shows the three modes and which certificate goes where.
+
+Think of a sealed letter going to a big office. Edge: the front desk opens the letter and walks it unsealed to your desk. Passthrough: the front desk hands it to you still sealed, without reading the label inside. Re-encrypt: the front desk opens it, reads it, then puts it in a new sealed envelope for you.
+
+Tiny example: a public shop uses edge, so the router holds the shop's certificate and talks plain HTTP to the pod. A banking app that must decrypt only inside the pod uses passthrough. insecureEdgeTerminationPolicy set to Redirect sends anyone typing http:// over to https://.
+
+Words to know:
+- **TLS**: the protocol that encrypts web traffic.
+- **Certificate**: a file proving a server's identity.
+- **Termination**: where encryption is removed.
+- **Edge / passthrough / re-encrypt**: decrypt at router / at pod only / at router then encrypt again.
+- **destinationCACertificate**: the certificate the router uses to trust the pod in re-encrypt.
+- **insecureEdgeTerminationPolicy**: what to do with plain HTTP: allow, redirect or none.
+
 ## The three modes
 
 ```text

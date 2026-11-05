@@ -8,6 +8,22 @@ objectives:
   - Know the prerequisites and how the track's JavaScript simulations work
 ---
 
+## Explain it like I'm 10
+
+A container is a way to package a program together with everything it needs, so it runs the same on any computer. Under the hood it is just a normal program that the operating system lets see only its own little world.
+
+Think of a lunchbox. Inside is everything for one meal: sandwich, fruit, fork. It does not matter which table you sit at; the lunch is the same. The packing list is the image, and an open lunchbox being eaten is a container. You can pack many identical lunchboxes from one list.
+
+Tiny example: an image called my-web:1.0 holds Node.js and your app code. Running it three times gives three containers, each with its own files and process, all from the same image.
+
+**Words to know**
+- **Container**: a running program isolated with its own view of files, network and processes.
+- **Image**: a read-only package of files and settings used to start containers.
+- **Docker**: the tooling that builds images and runs containers.
+- **Process**: a running program on a computer.
+- **Linux kernel**: the core of the operating system, which containers share.
+- Where the picture stops working: every container shares the host's kernel, unlike real separate computers.
+
 ## The one-sentence definition
 
 > A **container** is a normal Linux process (or process tree) started from an **image**, whose view of the

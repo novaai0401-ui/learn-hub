@@ -8,6 +8,24 @@ objectives:
   - Choose where limits live in a multi-worker, multi-pod deployment
 ---
 
+## Explain it like I'm 10
+
+Rate limiting stops one client from sending too many requests and overwhelming your API. There are a few ways to count, and counting only in one server's memory breaks when you run many copies.
+
+Think of a sweet jar with a rule. A token bucket refills one sweet every second and holds at most 5, so you can grab a few quickly but then must wait. A fixed window allows 5 per clock minute. If there are four sweet jars in four rooms, each counting on its own, a child can take 5 from each.
+
+Tiny example: limit 3 per second. Requests 1, 2, 3 pass. Request 4 gets 429 Too Many Requests with Retry-After: 1. With 4 worker processes, an in-memory limit lets through 12, so the count belongs in Redis, or at the gateway.
+
+**Words to know**
+- **Rate limit**: a cap on requests per time period.
+- **Token bucket**: a counter that refills steadily and allows short bursts.
+- **Fixed / sliding window**: counting per clock period, or over a moving period.
+- **429**: the status code for too many requests.
+- **Retry-After**: a header saying how long to wait.
+- **Worker**: one server process; many may run at once.
+- **slowapi**: a rate-limiting library for FastAPI.
+- **Gateway**: a front proxy that can enforce limits for all services.
+
 ## Algorithms
 
 | Algorithm | Idea | Trade-off |

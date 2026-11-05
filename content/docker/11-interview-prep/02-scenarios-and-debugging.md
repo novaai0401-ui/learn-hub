@@ -7,6 +7,23 @@ objectives:
   - Review a Dockerfile and list every problem in priority order
 ---
 
+## Explain it like I'm 10
+
+Interviewers describe realistic incidents and ask how you would investigate. This lesson walks through six, from slow deploys to leaked secrets, and ends with reviewing a Dockerfile for problems.
+
+Think of a detective game. You get a clue, like "the pod restarts every few hours with code 137", and you must reason step by step: what does 137 mean, what uses memory, what are the limits, and what would fix it.
+
+Tiny example: "exec format error after new laptops." The new laptops use ARM chips, so images built on them are ARM-only and fail on Intel servers. Fix: build multi-arch images with buildx in CI. "Works on Kubernetes, crashes on OpenShift." OpenShift's random user cannot write to a folder owned by another user; give group 0 the owner's rights.
+
+**Words to know**
+- **Scenario**: a realistic incident described in an interview.
+- **502**: a gateway error, often when a proxy cannot reach the app.
+- **Exit code 137**: killed by SIGKILL, often memory.
+- **CrashLoopBackOff**: Kubernetes repeatedly restarting a failing container.
+- **exec format error**: running a binary built for a different CPU type.
+- **Dockerfile review**: checking a Dockerfile for size, cache and security problems.
+- **Root cause**: the real underlying reason for a problem.
+
 ## Scenario 1: "Deploys are 10 seconds slower and some requests 502"
 
 Rolling deploys of a Next.js service; each old pod takes exactly 30 s to terminate and the ingress logs 502s.

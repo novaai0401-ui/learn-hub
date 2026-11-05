@@ -8,6 +8,21 @@ objectives:
   - Separate levelling from smoothing
 ---
 
+## Explain it like I'm 10
+
+Schedule compression shortens a project without cutting scope. Crashing adds resources to critical activities, usually costing more. Fast tracking does activities in parallel, adding risk. Resource optimization adjusts the schedule so people are not overloaded.
+
+Think of a group project due early. Crashing is getting a parent to help, which costs their time. Fast tracking is starting the poster before research is finished, which risks redoing it.
+
+Tiny example: activity X can be shortened 1 day for 300 dollars, Y for 500. Both are critical, so crash X first because it is cheaper. But if another path becomes critical, shortening only one path stops helping.
+
+Words to know:
+- **Crashing**: adding resources to shorten critical activities.
+- **Fast tracking**: overlapping activities planned in sequence.
+- **Crash cost per day**: extra cost to save one day.
+- **Resource levelling**: delaying work to fix overload, which may extend the end date.
+- **Resource smoothing**: adjusting only within float, so the end date stays the same.
+
 ## Two ways to compress
 
 | Technique | How | Cost | Main risk |

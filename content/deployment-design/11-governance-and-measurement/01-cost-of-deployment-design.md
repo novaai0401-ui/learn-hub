@@ -7,6 +7,21 @@ objectives:
   - Compare downtime cost with redundancy cost
 ---
 
+## Explain it like I'm 10
+
+Every deployment strategy costs money: spare servers, extra environments, tooling and people's time. This lesson shows how to estimate those costs and how to argue for reliability using money, which is the language managers and finance teams use.
+
+Think of a bakery deciding whether to keep a spare oven. It costs money every month even when unused. But if the main oven breaks on a busy Saturday without a spare, the bakery loses a whole day of sales. If that day is worth much more than the oven costs, the spare is worth it.
+
+Tiny example: blue-green doubles servers during deploys, adding about 200 dollars a month. One hour of checkout outage costs about 10,000 dollars in lost sales. If blue-green prevents even one such hour a year, it pays for itself many times over.
+
+Words to know:
+- **FinOps**: the practice of managing cloud costs together with engineering and finance.
+- **Unit cost**: cost per user, request or order.
+- **Idle capacity**: resources paid for but not used.
+- **Cost of downtime**: money lost per minute or hour of outage.
+- **Trade-off**: balancing cost against risk reduction.
+
 Every safety mechanism costs money, so compare it with what it saves. Blue-green doubles capacity for the release window; active-active runs at under 50% utilisation; cross-region replication adds data transfer, often the surprise item. Node-level savings are covered in the Kubernetes track (`11-operations/06-cost-optimisation`).
 
 **FinOps** basics: tag by team, show per-service cost, set budgets and anomaly alerts, and measure unit cost such as cost per order. Levers: rightsize, autoscale, commitments (savings plans) for the baseline, spot for fault-tolerant workloads, shut down previews overnight, set retention on logs and metrics, and watch out for egress.

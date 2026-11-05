@@ -8,6 +8,29 @@ objectives:
   - Explain why AdamW decouples weight decay
 ---
 
+## Explain it like I'm 10
+
+Plain gradient descent can be clumsy. These optimizers are smarter ways to take each step, and one of them (AdamW) trains most modern language models.
+
+Picture a long, narrow valley, steep at the sides and gently sloped along its length. A plain walker bounces wall to wall and creeps forward.
+
+- **Momentum**: be a heavy rolling ball. Side-to-side wobbles cancel; the steady forward pull builds speed.
+- **RMSProp**: give each direction its own step size: smaller where the ground has been steep, bigger where gentle.
+- **Adam**: both at once, plus a fix for the first steps, when its running averages start at zero.
+- **AdamW**: shrink weights a little each step, separately from Adam's step resizing.
+
+Tiny example with momentum: start at 5 on "x times x", learning rate 0.1. The ball goes to 4, then 2.3, then 0.31, speeding up.
+
+Where the picture stops working: "smarter" is not always faster. On a simple valley Adam can lose to momentum, because it moves every direction by about the same amount whatever the steepness.
+
+Words to know:
+
+- **Optimizer**: the rule turning gradients into updates.
+- **Velocity**: momentum's running total of gradients.
+- **Moving average**: an average that slowly forgets old values.
+- **Bias correction**: Adam's fix for averages starting at zero.
+- **Weight decay**: gently shrinking weights to prevent overfitting.
+
 ## The test problem: a long, thin valley
 
 `f(x, y) = 0.5·(x² + 25 y²)`: curvature 1 in x and 25 in y (condition number 25). Plain GD must use a

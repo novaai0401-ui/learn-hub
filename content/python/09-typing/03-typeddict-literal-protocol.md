@@ -8,6 +8,24 @@ objectives:
   - Define Protocols for dependency injection
 ---
 
+## Explain it like I'm 10
+
+Four precise kinds of type note. TypedDict describes a dict with known keys. Literal limits a value to a few exact choices. Final marks a constant. NewType gives a separate name to the same kind of value so you cannot mix them up. Protocol describes required abilities.
+
+Think of a trip permission slip with exact boxes: name, class, and an optional phone number (TypedDict). The lunch box allows only "packed" or "school" (Literal). The printed trip date cannot change (Final). A student number and a locker number are both numbers, but must never be swapped (NewType).
+
+Tiny example: a User dict has id 1 and name "ann"; email is optional, so it can fall back to "n/a". A file mode must be "r", "w" or "a"; "x" is rejected. A Session needing "anything with now()" can use a fake clock fixed at 100, then moved to 130 to test expiry.
+
+Words to know:
+- **TypedDict**: a dict's keys and value types.
+- **Required / NotRequired**: must / need not be present.
+- **Literal**: exact allowed choices.
+- **Final**: may not be reassigned.
+- **NewType**: a distinct name, free at run time.
+- **Protocol**: required methods, matched by shape.
+- **Dependency injection**: passing in helpers so tests can swap fakes.
+- **get_type_hints / get_args**: read hints / a type's choices at run time.
+
 ## TypedDict: types for JSON-shaped dicts
 
 At runtime it's a plain `dict`; the checker knows the keys and their value types.

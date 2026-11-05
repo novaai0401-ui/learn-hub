@@ -8,6 +8,23 @@ objectives:
   - Implement a grid in CSS
 ---
 
+## Explain it like I'm 10
+
+Consistent spacing makes designs look tidy and easy to read. Many teams use an 8-point system, where all spaces are multiples of 8. Layout grids, like 12 columns, keep things aligned across pages.
+
+It is like a sheet of squared paper in maths. If you draw everything along the lines, it looks neat and lines up. Random spacing looks messy even if each part is nice.
+
+Tiny example: spaces of 8, 16, 24 and 32 pixels. A card has 16 pixels of padding; sections are 32 pixels apart. A 12-column grid lets a sidebar take 3 columns and content 9. Baseline rhythm keeps lines of text on a steady beat down the page.
+
+Words to know:
+- Spacing scale: a fixed set of space sizes.
+- 8-point system: using multiples of 8 for spacing.
+- Grid: columns and gutters for laying out content.
+- Gutter: the gap between grid columns.
+- Alignment: lining up edges of elements.
+- Baseline rhythm: keeping text lines on a consistent vertical step.
+- Padding: space inside an element's border.
+
 ## Spacing scale
 
 An **8-point** system uses multiples of 8 (with 4 for fine detail). It reduces decisions, keeps rhythm, and scales cleanly on

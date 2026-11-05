@@ -8,6 +8,24 @@ objectives:
   - Apply the production security checklist
 ---
 
+## Explain it like I'm 10
+
+Running a database in real life means keeping safe copies, watching its health, finding slow queries and locking the doors.
+
+**Picture it:** a shop owner photocopies the accounts book every night and keeps a till roll so she can rebuild any moment of the day (backups). She checks the queue length and the stockroom (monitoring). She notices which customers take ages (slow queries). She locks the door, gives staff only the keys they need, and never lets a customer write their own price on a label (security).
+
+**Tiny example:** a login filter built from user input. If someone types an object like "greater than nothing" instead of a password, a careless filter matches every user. Forcing the input to be a plain string stops it.
+
+**Words to know:**
+- **Point-in-time recovery**: restoring to an exact moment using a backup plus the change log.
+- **Replication lag**: how far behind a secondary is.
+- **WiredTiger cache**: the engine's in-memory data area.
+- **Query targeting**: documents examined per document returned.
+- **Profiler**: records slow operations.
+- **TLS / encryption at rest**: protecting data in transit / on disk.
+- **NoSQL injection**: user input that changes a query's meaning.
+- **Change stream**: a live feed of data changes.
+
 ```mongo setup
 db.slowlog.insertMany([
   { _id: 1, ns: "shop.orders", op: "query", millis: 820, planSummary: "COLLSCAN", docsExamined: 900000, nreturned: 12 },

@@ -9,6 +9,22 @@ objectives:
   - Know when to build in-cluster vs in CI
 ---
 
+## Explain it like I'm 10
+
+OpenShift can turn your source code into a runnable container image inside the cluster. Source-to-Image (S2I) does it without you writing a Dockerfile, and a BuildConfig describes how and when a build should happen.
+
+Think of a bread machine. You pour in ingredients (your code) and pick a programme (a builder image for Node.js or Java). The machine knows how to mix, knead and bake, and out comes a loaf (an image). The BuildConfig is the note taped to the machine: "use the Node programme, and bake again whenever new flour arrives".
+
+Tiny example: a BuildConfig points to a Git repo and the nodejs builder image. A webhook fires on each push, a build starts, and the result is pushed as "shop:latest" to the internal registry.
+
+Words to know:
+- **Image**: a packaged, ready-to-run container file system.
+- **S2I (Source-to-Image)**: builds images by injecting source into a builder image.
+- **Builder image**: an image that knows how to build a given language.
+- **BuildConfig**: an object describing build source, strategy, output and triggers.
+- **Source / Docker / Custom strategy**: S2I / a Dockerfile / your own builder.
+- **Build trigger**: an event that starts a build, such as a Git webhook or image change.
+
 ## Source-to-Image (S2I)
 
 **S2I** turns source code into a runnable image **without a Dockerfile**. A *builder image* (for example

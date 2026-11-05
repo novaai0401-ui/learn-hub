@@ -8,6 +8,21 @@ objectives:
   - Reason about near-critical paths and merge points
 ---
 
+## Explain it like I'm 10
+
+The critical path is the longest chain of dependent activities through a project. It sets the shortest possible project duration. Any delay on it delays the whole project. Float shows how much other activities can slip.
+
+Think of getting ready for school. Showering (10 minutes) then dressing (5) takes 15. Breakfast in parallel takes 8. The shower-and-dress chain is critical; breakfast has 7 minutes of slack.
+
+Tiny example: path A-B takes 12 days, path A-C takes 9. The project takes 12 days. C can slip 3 days without delaying the end.
+
+Words to know:
+- **Critical path**: the longest path, with zero total float.
+- **Forward pass**: calculating earliest starts and finishes.
+- **Backward pass**: calculating latest starts and finishes.
+- **Total float**: how long an activity can slip without delaying the project.
+- **Free float**: how long it can slip without delaying the next activity.
+
 ## The two passes
 
 Using a day-zero convention, an activity runs from ES to EF = ES + duration.

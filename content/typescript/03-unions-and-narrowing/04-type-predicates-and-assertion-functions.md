@@ -8,6 +8,22 @@ objectives:
   - Explain the risk of a wrong guard and the inferred guards of TS 5.5
 ---
 
+## Explain it like I'm 10
+
+You can write your own checking functions that teach TypeScript something. A type predicate returns true or false and, if true, TypeScript treats the value as a certain type. An assertion function throws if the check fails, so after calling it TypeScript treats the value as that type.
+
+Think of a bouncer at a party. A predicate bouncer says "yes, this one is on the list" or "no". An assertion bouncer throws out anyone not on the list, so everyone still inside is on it.
+
+Example: isUser(v: unknown): v is User. After if (isUser(v)), you can read v.name, and list.filter(isUser) gives back a list of users. assertIsString(input) throws on non-text, so the next line can call input.toUpperCase().
+
+Where the picture stops working: TypeScript trusts your function completely. If your check is wrong, TypeScript will believe it anyway.
+
+**Words to know**
+- **Type predicate (x is T)**: a return type meaning "if true, x is T".
+- **User-defined type guard**: a function with a type predicate.
+- **Assertion function (asserts x is T)**: a function that throws unless x is T.
+- **Trusted blindly**: TypeScript does not verify the body matches the claim.
+
 ## User-defined type guards
 
 A function whose return type is `param is Type` tells the compiler: *when this returns `true`,

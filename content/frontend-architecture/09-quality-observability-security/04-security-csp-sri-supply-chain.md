@@ -9,6 +9,24 @@ objectives:
   - Defend the dependency supply chain with policy and tooling
 ---
 
+## Explain it like I'm 10
+
+This lesson covers three security tools. A Content Security Policy tells the browser which scripts are allowed to run. Subresource Integrity checks that a downloaded file has not been changed. Supply-chain security protects you from bad code in the packages you install.
+
+**Picture it:** a party with a guest list at the door: only guests with a stamped ticket get in (CSP with nonces). Each pizza delivered has a seal, and you check the seal matches what you ordered (SRI). And you check that the bakery you buy from is the real one, not a copy with a similar name (supply chain).
+
+**Tiny example:** the server adds a random nonce like `abc123` to the CSP header and to each allowed script tag. An injected script without it is blocked. You first switch on report-only mode, which logs violations without blocking, fix them, then enforce.
+
+**Words to know:**
+- **CSP**: Content Security Policy, a header limiting what can run.
+- **Nonce**: a random one-time value marking allowed scripts.
+- **Report-only**: logs violations without blocking.
+- **Trusted Types**: browser rules preventing unsafe strings reaching dangerous APIs.
+- **SRI**: Subresource Integrity, a hash attribute checked on download.
+- **Supply chain**: the packages and tools your code depends on.
+- **Dependency confusion**: a fake public package with your private package's name.
+- **SBOM**: software bill of materials, a list of all components.
+
 XSS, CSRF, CORS and CSP fundamentals are in the JavaScript track's *Web security* lesson. This lesson is about rolling those defences out across a platform.
 
 ## Strict CSP

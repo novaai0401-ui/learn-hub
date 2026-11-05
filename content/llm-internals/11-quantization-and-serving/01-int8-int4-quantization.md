@@ -8,6 +8,27 @@ objectives:
   - Explain the outlier problem and weight-only vs weight-and-activation quantization
 ---
 
+## Explain it like I'm 10
+
+Quantization stores a model's numbers with fewer bits, say whole numbers 0 to 15 instead of detailed decimals. The model gets two to four times smaller, and since generating text is slowed by memory reads, it runs faster too.
+
+Analogy: describing heights in a class. Instead of "143.27 cm", put each child in one of 16 height groups and write the group number, plus one note of how tall each step is. A little detail lost, lots of space saved.
+
+How it works: pick a scale (the step size), divide every number by it, and round. To read back, multiply again.
+
+Tiny example: numbers from minus 0.3 to 0.9 span 1.2. With 16 levels the step is 1.2 divided by 15: 0.08. So 0.9 becomes level 15.
+
+The big problem is outliers. One giant value makes steps so wide that small values round to zero. So instead of one scale for the whole grid, use one per row or per small group, keeping damage local. Some models also have giant activation values, needing extra tricks.
+
+Words to know:
+- **Quantization**: storing numbers with fewer bits.
+- **int8 / int4**: whole numbers using 8 or 4 bits.
+- **Scale**: the size of one rounding step.
+- **Zero point**: an offset so levels can cover uneven ranges.
+- **Per-tensor / per-channel / group-wise**: one scale for everything, per row, or per small group.
+- **Outlier**: a value far bigger than the rest.
+- **Activation**: a number computed while the model runs, not a stored weight.
+
 ## Why quantize
 
 Decoding is memory-bound (module 08): time per token is roughly model bytes / bandwidth. Storing weights in int8

@@ -8,6 +8,29 @@ objectives:
   - Design conversation memory (window, summary, retrieved memory) within a token budget
 ---
 
+## Explain it like I'm 10
+
+In a chat, people ask follow-up questions like "does it include support?". On its own, "it" means nothing to a search engine. Conversational RAG first rewrites the follow-up into a complete question, then searches.
+
+Imagine a friend walks in halfway through your chat and only hears "What about the cheaper one?". They have no idea what you mean. You would fill them in: "What about the Starter plan, how many projects does it allow?". That filled-in version is what we search with.
+
+Tiny example:
+- Turn 1: "How much is the Pro plan?"
+- Turn 2: "Does it include priority support?" becomes "Does the Pro plan include priority support?"
+
+Just gluing all earlier messages onto the new question is not a fix: old topics leak into the new search.
+
+The chatbot also needs memory: keep the last few turns word for word, and maybe a short summary of older ones. Keep each user's memory private to them.
+
+Words to know:
+- **Follow-up question**: a question that depends on earlier messages.
+- **Query condensation**: rewriting a follow-up into a standalone question.
+- **Standalone question**: one that makes sense without the chat history.
+- **Antecedent**: the earlier thing a word like "it" points back to.
+- **Conversation memory**: what the bot keeps from earlier turns.
+- **Window / summary memory**: keeping the last few turns / a running summary of older ones.
+
+
 ```python setup
 # Shared lab kit: a tiny knowledge base for "Nimbus" (a fictional project-management SaaS),
 # a golden set of questions, and the helper functions every lesson builds on.

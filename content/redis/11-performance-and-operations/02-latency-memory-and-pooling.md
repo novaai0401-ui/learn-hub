@@ -8,6 +8,23 @@ objectives:
   - Size connection pools and use pipelining and client-side caching
 ---
 
+## Explain it like I'm 10
+
+When Redis feels slow, you need to know why. This lesson covers the tools that show slow commands and memory use, how data is stored compactly, how to reuse connections, and how clients can cache values themselves.
+
+Think of a pizza shop. Slowness might come from the oven (a slow command), the delivery bike (the network), or too many phone lines (connections). SLOWLOG is the list of orders that took too long. A pool is a few phone lines shared by staff, instead of a new phone for every order.
+
+Tiny example: SLOWLOG GET shows an HGETALL on a 1-million-field hash took 300 ms. MEMORY USAGE user:1 says 72 bytes. Pipelining 100 commands turns 100 round trips into 1.
+
+**Words to know**
+- **Latency**: the delay before a reply arrives.
+- **SLOWLOG**: a list of commands that exceeded a time limit.
+- **LATENCY / INFO / MEMORY**: commands reporting delays, server stats and memory.
+- **Encoding**: the internal format a value uses, compact when small.
+- **Connection pool**: a set of reusable open connections.
+- **Pipelining**: sending many commands without waiting for each reply.
+- **Client-side caching**: clients keep copies, and Redis tells them when a key changes.
+
 ## Where does latency come from?
 
 Usually not Redis's CPU. In rough order of likelihood:

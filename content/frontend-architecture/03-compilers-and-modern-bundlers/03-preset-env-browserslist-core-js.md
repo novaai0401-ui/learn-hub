@@ -9,6 +9,23 @@ objectives:
   - Argue for or against shipping legacy bundles
 ---
 
+## Explain it like I'm 10
+
+preset-env is a Babel setting that converts only the new JavaScript your target browsers do not understand. Browserslist is the list of those browsers. core-js adds missing built-in features, called polyfills.
+
+**Picture it:** writing letters to grandparents and cousins. For grandparents, you avoid new slang and spell things out. For cousins, you write normally. Browserslist is your list of who will read it. Some things cannot be rephrased, like a new word with no old equivalent; for those you include a little dictionary page, a polyfill.
+
+**Tiny example:** targets include an old browser without `?.`. preset-env rewrites `a?.b` into older code. Your code uses `Array.prototype.at`, which is a new built-in, not new syntax; with `useBuiltIns: "usage"`, core-js adds just that polyfill.
+
+**Words to know:**
+- **Syntax**: grammar, like arrow functions or `?.`, which can be rewritten.
+- **API / built-in**: functions like `Promise` or `Array.at`, which need polyfills.
+- **preset-env**: picks transforms based on targets.
+- **Browserslist**: a shared list of supported browsers.
+- **Polyfill**: code that adds a missing built-in.
+- **core-js**: a large library of polyfills.
+- **Differential build**: separate bundles for modern and old browsers.
+
 ## Syntax vs APIs
 
 Two different gaps between your code and old browsers:

@@ -8,6 +8,23 @@ objectives:
   - Contrast OLTP and OLAP workloads and what that means for Postgres
 ---
 
+## Explain it like I'm 10
+
+Interviews include quick "what's the difference?" questions. This lesson gives short, solid answers, each with a tiny demo you can run.
+
+Think of a quiz show lightning round. You need clear one-line answers: WHERE removes rows before grouping, HAVING removes groups after. UNION removes duplicates; UNION ALL keeps them and is faster. DELETE removes chosen rows, TRUNCATE empties the table fast, DROP throws the whole table away.
+
+Tiny example: UNION of {1, 2} and {2, 3} gives 1, 2, 3. UNION ALL gives 1, 2, 2, 3.
+
+**Words to know**
+- **UNION / UNION ALL**: stack two results, with or without removing duplicates.
+- **DELETE / TRUNCATE / DROP**: remove some rows, all rows, or the table itself.
+- **CTE vs subquery vs temp table**: a named step, an inline query, or a real short-lived table.
+- **OLTP**: many small, fast transactions, like a shop's checkout.
+- **OLAP**: big analysis queries over lots of data, like yearly reports.
+- **InnoDB**: MySQL's main storage engine, used here for comparison.
+- **Index types**: B-tree, hash, GIN, GiST, BRIN, each good for different searches.
+
 ## WHERE vs HAVING, UNION vs UNION ALL
 
 ```sql setup

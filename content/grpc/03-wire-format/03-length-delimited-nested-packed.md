@@ -8,6 +8,22 @@ objectives:
   - Explain why string, bytes and an embedded message are interchangeable on the wire
 ---
 
+## Explain it like I'm 10
+
+Text, raw bytes, nested messages and packed lists are all sent as "length-delimited" records: a tag, then how many bytes follow, then those bytes. This shape leads to some interesting rules about merging messages.
+
+Think of parcels inside parcels. A label says "the next 5 boxes belong to this parcel". Inside might be a smaller parcel with its own label. A packed list is a single parcel of numbers sent together, rather than each number in its own envelope.
+
+Tiny example: a string field 2 holding "hi" is 12 02 68 69: tag, length 2, then the letters h and i. A repeated int32 holding 1, 2 and 3 can be packed as one record: tag, length 3, then 01 02 03. If the same nested message field appears twice, the reader merges the two.
+
+Words to know:
+- **Length-delimited (LEN)**: a record with a length followed by that many bytes.
+- **Embedded message**: a message stored inside another as a LEN record.
+- **bytes / string**: raw byte data, and UTF-8 text.
+- **Packed repeated**: list values sent together in one LEN record.
+- **Expanded repeated**: each list value sent as its own record.
+- **Merge**: combining two encoded messages; scalars take the last value, lists append.
+
 ## LEN records
 
 `tag + varint length + bytes`. The spec's example: `string b = 2;` set to `"testing"` is

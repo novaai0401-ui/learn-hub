@@ -8,6 +8,22 @@ objectives:
   - Schedule reactions as microtasks and handle thenables and self-resolution
 ---
 
+## Explain it like I'm 10
+
+In this lesson you build your own promise from scratch to understand how the real one works inside. A promise is just an object that remembers its state, holds a result once it has one, and keeps a list of things to do when that result arrives.
+
+Think of a parcel locker with a waiting list. While the parcel has not arrived, people write their names on the list. When it arrives (or a "lost" note arrives), the locker calls everyone on the list, and anyone who comes later is told straight away.
+
+Example: p = new MyPromise(resolve => resolve(5)). p.then(x => x + 1) gives a new promise holding 6. Attaching then after it is resolved still works, because the value is remembered.
+
+**Words to know**
+- **State**: pending, fulfilled or rejected; it changes only once.
+- **Reaction**: a queued callback waiting for the promise to settle.
+- **Resolution procedure**: the rules for what happens when a then callback returns a value or another promise.
+- **Thenable**: any object with a then method, treated like a promise.
+- **Microtask**: the queue promise callbacks run on, after the current code finishes.
+- **Deferred**: an object that exposes a promise plus its resolve and reject functions.
+
 ## The design
 
 A promise needs: a `state` (`pending`/`fulfilled`/`rejected`), a `value`, and a list of **reactions** registered while pending. Key rules from the Promises/A+ spec:

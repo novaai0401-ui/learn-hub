@@ -8,6 +8,24 @@ objectives:
   - Choose between 412, 428 and 409
 ---
 
+## Explain it like I'm 10
+
+When two people edit the same thing at once, one person's change can silently wipe out the other's. Optimistic concurrency stops this: each update says which version it was based on, and the server refuses if the version has moved on.
+
+Think of two classmates editing one poster. Both take a photo of version 3 and go to make changes. Ana returns first and saves version 4. When Leo returns saying "my change is based on version 3", the teacher says "the poster has changed since then; look again first". Without that check, Leo would erase Ana's work.
+
+Tiny example: GET /docs/1 returns ETag: "3". PUT /docs/1 with If-Match: "3" succeeds only if the ETag is still 3. Otherwise the server sends 412 Precondition Failed. If a client forgets If-Match, the server can demand it with 428.
+
+The check and the save must happen as one step in the database.
+
+Words to know:
+- **Lost update**: a change overwritten by another without anyone noticing.
+- **Optimistic concurrency**: assume no clash, but check on save.
+- **If-Match**: "only do this if the ETag still matches".
+- **412 Precondition Failed**: the condition was not met.
+- **428 Precondition Required**: the server insists on a condition.
+- **Compare-and-set**: update only if the current value equals the expected one, in one atomic step.
+
 ## Lost updates
 
 Alice and Bob both GET a document at version 7. Alice PUTs her edit; Bob PUTs his a second later and

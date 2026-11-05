@@ -8,6 +8,25 @@ objectives:
   - Reduce O(n) tables to O(1) rolling variables
 ---
 
+## Explain it like I'm 10
+
+Dynamic programming solves a big problem by solving smaller versions once, saving their answers, and reusing them. It works when the same small questions come up again and again.
+
+**Picture it:** climbing stairs where you can step 1 or 2 at a time. The number of ways to reach step 5 is the ways to reach step 4 plus the ways to reach step 3. Without saving answers, you work out step 3 many times. With a notebook of answers, each step is worked out once.
+
+**Tiny example:** ways for steps 1 to 5: 1, 2, 3, 5, 8. Coin change with coins [1, 2, 5] for 11: the fewest coins is 3 (5 + 5 + 1).
+
+Memoisation starts from the big question and caches as it recurses; tabulation fills a table from the smallest up.
+
+**Words to know:**
+- **Dynamic programming (DP)**: reusing answers to overlapping subproblems.
+- **Overlapping subproblems**: the same smaller question appears many times.
+- **Optimal substructure**: the best answer is built from best answers to parts.
+- **Memoisation**: top-down recursion with a cache.
+- **Tabulation**: bottom-up table filling.
+- **State**: the few values that identify a subproblem.
+- **Space optimisation**: keeping only the last few rows or values.
+
 ## When DP applies
 
 1. **Optimal substructure**: an optimal answer is built from optimal answers to subproblems.

@@ -8,6 +8,23 @@ objectives:
   - Back answers with a runnable demonstration
 ---
 
+## Explain it like I'm 10
+
+This lesson collects the 20 questions interviewers most often ask about LangGraph, with short, strong answers. It is a review of everything in the track.
+
+Think of a spelling bee practice list. You have learned the words all year; now you practice saying each one quickly and clearly, because on stage you get only a few seconds.
+
+Example: "What is a reducer?" A good one-line answer: "a function that merges a node's update into the existing value of a state key".
+
+Words to know:
+- **State, node, edge**: the shared data, the steps, and the arrows between them.
+- **Reducer**: the merge rule for one state key.
+- **Checkpointer**: saves state after every step.
+- **Thread**: one conversation with its own saves.
+- **interrupt()**: pauses a run for human input.
+- **Super-step**: one round of parallel node runs.
+- **Send**: launches one node run per item for map-reduce.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

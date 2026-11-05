@@ -8,6 +8,22 @@ objectives:
   - Avoid combining invalid values
 ---
 
+## Explain it like I'm 10
+
+You cannot test every possible input. Equivalence partitioning groups inputs that should behave the same, so one example from each group is enough. Boundary value analysis adds tests right at the edges, where bugs love to hide.
+
+It is like a fairground ride for ages 8 to 12. You do not test every age. Test one child under 8, one between, one over. Then test right at the edges, 7, 8, 12 and 13, because someone might have typed "greater than 8" instead of "8 or more".
+
+Tiny example: valid ages are 8 to 12. Groups are under 8, 8 to 12, over 12. Boundary tests are 7, 8, 12 and 13. If the code wrongly says "age greater than 8", only the test with 8 catches it.
+
+Words to know:
+- Equivalence partition: a group of inputs the code should treat the same.
+- Boundary: the edge between two groups.
+- Boundary value analysis: testing values at and next to each edge.
+- Valid and invalid input: values the code should accept or reject.
+- Off-by-one error: a bug where a limit is wrong by one.
+- Mutant: a deliberately changed copy of the code used to see which test catches it.
+
 ## Equivalence partitioning
 
 Group inputs the program should treat the same; one value stands in for its class. For "age 18 to 65 gets a standard quote":

@@ -8,6 +8,22 @@ objectives:
   - Predict the status code for an unimplemented HTTP method
 ---
 
+## Explain it like I'm 10
+
+When a browser talks to a website it says what kind of thing it wants with a short word called a method. GET means "please show me something", POST means "here is something I am sending you". A servlet needs to react differently to each, so Java gives you a helper class that looks at the word and calls the right piece of your code.
+
+Picture a school office with labelled trays: "Questions", "Homework handed in", "Lost and found". The office helper reads the note's label and drops it in the right tray. If there is no tray for that label, the helper hands the note back saying "we don't do that here".
+
+Tiny example: a note says GET /books, so it goes to the "show" tray (doGet). A note says POST /books with a new book named "Matilda", so it goes to the "receive" tray (doPost). A note says DELETE but you made no tray, so the answer is "not allowed" (an error code, 405).
+
+Words to know:
+- **HTTP method**: the action word in a web request, like GET, POST, PUT or DELETE.
+- **HttpServlet**: a ready-made servlet class that sorts requests by method for you.
+- **doGet / doPost**: the methods you write to handle GET and POST requests.
+- **Request and response objects**: the incoming note you read and the reply sheet you write on.
+- **Status code**: a number in the reply saying how it went, such as 200 for OK or 405 for "method not allowed".
+
+
 ## GenericServlet → HttpServlet
 
 `Servlet` is the interface. `GenericServlet` is a protocol-agnostic base that stores the

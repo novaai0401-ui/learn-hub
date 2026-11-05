@@ -8,6 +8,22 @@ objectives:
   - Explain why tool-first BDD fails
 ---
 
+## Explain it like I'm 10
+
+BDD, behaviour-driven development, was started by Dan North. It is mainly about people agreeing what software should do, using concrete examples, before anyone builds it. Writing tests from those examples comes later. It is a way of working, not a tool.
+
+It is like planning a birthday party with friends. First you talk and agree examples: "if it rains, we go indoors". Then you write them down clearly. Only then do you set up checks, like a weather alert. Buying party software does not do the talking for you.
+
+Tiny example: discovery, the team talks: "what if a coupon is expired?" Formulation, they write "Given an expired coupon, when I apply it, then I see 'coupon expired'". Automation, a developer turns that into a test.
+
+Words to know:
+- BDD: behaviour-driven development, agreeing behaviour through examples.
+- Discovery: talking together to explore examples.
+- Formulation: writing examples in a clear structured form.
+- Automation: turning the examples into running tests.
+- Scenario: one concrete example of behaviour.
+- Failure mode: using a BDD tool without the conversations, getting the cost without the benefit.
+
 ## Origin
 
 Dan North, teaching TDD around 2003 to 2006, kept hearing: where do I start, what do I test, what do I call it? Changing the word "test" to "behaviour", and naming tests as sentences (`shouldRejectExpiredCard`), helped. He wrote JBehave, published "Introducing BDD" (2006) and took Given-When-Then to business analysts, working with Chris Matts. So BDD is TDD's vocabulary shift extended to whole-team conversation.

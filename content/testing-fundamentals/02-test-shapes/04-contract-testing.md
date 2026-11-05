@@ -8,6 +8,24 @@ objectives:
   - Explain can-i-deploy, pending and WIP pacts
 ---
 
+## Explain it like I'm 10
+
+When two services talk, one asks and one answers. A contract test checks they agree on what the questions and answers look like, without running both together. The asking side records what it needs, and the answering side checks it can provide that.
+
+It is like ordering food for a party. You write down exactly what you expect: "10 pizzas, each with a name and price". The pizza shop reads your list and checks it can deliver exactly that. Nobody needs to hold the actual party to find a mismatch.
+
+Tiny example: the web app expects a user with "id" and "name". The users service renames "name" to "fullName". Its contract check fails before release, and the can-i-deploy check says "no, this breaks the web app".
+
+Words to know:
+- Contract: the agreed shape of requests and responses.
+- Consumer: the service that asks for data.
+- Provider: the service that answers.
+- Pact: a popular contract testing tool.
+- Provider state: setup data the provider needs before a check, like "user 1 exists".
+- Broker: a shared store of contracts and results.
+- can-i-deploy: a check that asks whether a version is safe to release.
+- Pending pact: a new contract that does not yet fail the provider's build.
+
 ## The full loop
 
 1. The consumer test runs against Pact's mock server, which records the requests and the responses the consumer relies on.

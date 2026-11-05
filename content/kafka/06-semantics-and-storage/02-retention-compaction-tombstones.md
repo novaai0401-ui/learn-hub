@@ -8,6 +8,22 @@ objectives:
   - Explain tombstones and delete.retention.ms
 ---
 
+## Explain it like I'm 10
+
+Kafka cannot keep every record forever, so each topic has a clean-up rule. "Delete" removes old records after a time or size limit. "Compact" keeps only the newest record for each key. A tombstone is a special record that says "forget this key".
+
+Think of a whiteboard listing each student's lunch choice. The delete rule wipes everything older than a week. The compact rule keeps only each student's latest choice: if Mia wrote pizza on Monday and salad on Tuesday, only "Mia: salad" stays. A tombstone is writing "Mia: (blank)", meaning Mia has left, and after a while her line disappears completely.
+
+Tiny example: compacted topic records: (A,1), (B,2), (A,3), (B,null). After compaction, A keeps 3 and B is removed once the tombstone's waiting time passes.
+
+Words to know:
+- **Retention**: how long or how much data is kept.
+- **cleanup.policy=delete**: drop old segments by time or size.
+- **cleanup.policy=compact**: keep the latest value per key.
+- **Log cleaner**: the background process that compacts.
+- **Tombstone**: a record with a key and an empty (null) value.
+- **delete.retention.ms**: how long tombstones stay visible before removal.
+
 ## Two cleanup policies
 
 | `cleanup.policy` | Keeps | Use for |

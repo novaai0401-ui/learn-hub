@@ -9,6 +9,23 @@ objectives:
   - Simulate a scale-up decision for Pending Pods
 ---
 
+## Explain it like I'm 10
+
+There are several layers of autoscaling. The HPA changes how many Pods you have. The Vertical Pod Autoscaler changes how big each Pod's requests are. The Cluster Autoscaler, or Karpenter, changes how many nodes you have.
+
+Think of a bakery. Hiring more bakers is horizontal scaling. Giving each baker a bigger oven is vertical scaling. Building a bigger kitchen when there is no room left for bakers is cluster scaling. Each answers a different problem, and they must not fight each other.
+
+Tiny example: VPA watches a Pod that requests 1 Gi but uses 300 Mi and recommends 400 Mi. In "Off" mode it only suggests; in "Auto" it applies, sometimes by restarting, or in-place where supported. A new Pod is Pending because no node has room; the Cluster Autoscaler adds a node from the right node group. A node that stays mostly empty is drained and removed.
+
+Words to know:
+- **VPA**: Vertical Pod Autoscaler, adjusts requests.
+- **VPA modes**: Off, Initial, Recreate, Auto or InPlaceOrRecreate.
+- **In-place resize**: changing a running Pod's resources without restarting it.
+- **Cluster Autoscaler**: adds and removes nodes from node groups.
+- **Node group**: a set of similar nodes the cloud can grow or shrink.
+- **Karpenter**: a node autoscaler that picks instance types on the fly.
+- **Scale-down**: removing underused nodes after moving their Pods.
+
 ## Vertical Pod Autoscaler
 
 VPA (a separate project in `kubernetes/autoscaler`) has three parts: the **recommender** (watches usage history), the

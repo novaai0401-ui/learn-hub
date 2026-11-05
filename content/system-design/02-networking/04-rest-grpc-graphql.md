@@ -8,6 +8,24 @@ objectives:
   - Decide where a Backend-for-Frontend fits
 ---
 
+## Explain it like I'm 10
+
+An API style is the set of rules for how programs ask each other for data. REST, gRPC and GraphQL are three popular styles, each good at different jobs.
+
+Think of ordering food. REST is a menu with fixed dishes: "dish 12, please." gRPC is a strict, coded order slip passed between kitchen stations: fast and exact, but only staff can read it. GraphQL is a build-your-own salad bar: you list exactly the items you want in one trip.
+
+Tiny example: a page shows 3 posts and each post's author. Done naively, that is 1 call for the posts plus 3 calls for authors. A batching helper collects the 3 author ids and asks once, so it becomes 2 calls total.
+
+Words to know:
+- **REST**: an API style built on URLs and standard HTTP verbs like GET and POST.
+- **gRPC**: a fast style for service-to-service calls using a compact binary format.
+- **GraphQL**: a style where the client sends a query naming exactly which fields it wants.
+- **Protobuf**: the compact binary message format gRPC uses.
+- **N+1 problem**: one query for a list, then one extra query per item.
+- **DataLoader**: a helper that batches those per-item lookups into one.
+- **BFF (Backend-for-Frontend)**: a small server that shapes data for one particular app.
+- **Pagination**: returning a long list in pages.
+
 ## Comparison
 
 | | REST (HTTP+JSON) | gRPC (HTTP/2 + Protobuf) | GraphQL |

@@ -8,6 +8,22 @@ objectives:
   - Compare CHAR, VARCHAR and TEXT storage and indexing
 ---
 
+## Explain it like I'm 10
+
+Each column has a type that decides what it can hold and how much space it uses. Whole numbers come in sizes. For money you use exact decimals, because floating-point types make tiny rounding errors. Text can be fixed length, variable length, or large blocks. There are also types for raw bytes and for JSON.
+
+Think of choosing containers in a kitchen. A tiny pot for salt, a big tub for flour. Use a tub for salt and you waste space; use a pot for flour and it overflows.
+
+Example: DECIMAL(10,2) stores 19.99 exactly. FLOAT might store something like 19.9899997. A VARCHAR(50) holding "Ana" uses only the space for 3 characters plus a small length marker.
+
+**Words to know**
+- **INT / BIGINT**: whole-number types of different ranges.
+- **DECIMAL**: exact fixed-point numbers, right for money.
+- **FLOAT / DOUBLE**: approximate floating-point numbers.
+- **CHAR / VARCHAR**: fixed-length / variable-length text.
+- **TEXT / BLOB**: large text / large binary data.
+- **JSON**: a type for validated JSON documents.
+
 ## Integers
 
 | Type | Bytes | Signed range | Unsigned max |

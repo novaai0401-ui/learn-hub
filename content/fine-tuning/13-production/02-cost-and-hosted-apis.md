@@ -8,6 +8,22 @@ objectives:
   - Recognise the hosted API workflow (upload, job, poll, deploy, evaluate)
 ---
 
+## Explain it like I'm 10
+
+Training costs money in computer time. There is a simple rule of thumb to estimate the work, and from that the hours and dollars. You can run training yourself on rented GPUs, or upload your data to a company's hosted service that trains for you, each with its own trade-offs.
+
+Think of making a birthday cake. You can bake at home: you choose every ingredient, keep the recipe, but you buy the oven and do the washing up. Or you order from a bakery: easy, but you only pick from their menu, they keep the recipe, and if the bakery closes, your cake goes too.
+
+Tiny example: training work is roughly 6 times the number of model parameters times the number of training tokens. A model with 1 billion parameters trained on 1 billion tokens needs about 6 billion billion calculations; divide by what the GPU really manages per second to get the time.
+
+Words to know:
+- **FLOPs**: the count of basic number calculations a job needs.
+- **6ND rule**: about 6 calculations per parameter per training token for full training; about 4 for LoRA.
+- **MFU**: model FLOPs utilisation; the share of the GPU's top speed you actually get.
+- **GPU-hour**: one GPU running for one hour, the unit cloud providers charge for.
+- **Hosted fine-tuning API**: a service where you upload data and the provider trains the model.
+- **Vendor lock-in**: depending on one provider so much that leaving is hard.
+
 ## Compute
 
 Training a dense transformer costs about **6 FLOPs per parameter per token** (2 forward, 4 backward):

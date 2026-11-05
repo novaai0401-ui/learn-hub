@@ -8,6 +8,21 @@ objectives:
   - Identify the topics where your answers are still slow or vague
 ---
 
+## Explain it like I'm 10
+
+This lesson is a quick-fire review of the whole track: short questions with one- or two-sentence answers, plus a simple way to practise them so they stick.
+
+**Picture it:** flash cards for times tables. You keep cards in boxes. Get a card right and it moves to the next box, which you check less often. Get it wrong and it goes back to box one, which you check every day. Soon you spend your time on the cards you find hardest.
+
+**Tiny example:** "What is an error budget?" lives in box 2. You answer correctly, so it moves to box 3, checked every few days. "What is WSJF?" you get wrong, so it drops back to box 1.
+
+**Words to know:**
+- **Rapid-fire**: short questions answered in under 20 seconds.
+- **Leitner box**: a flash-card system where cards move between boxes based on your answers.
+- **Spaced repetition**: reviewing things at growing intervals to remember them longer.
+- **Model answer**: a short, correct sample reply.
+- **Recall**: pulling an answer from memory without looking.
+
 ## Concepts (answer each in under 20 seconds)
 
 | # | Question | Model answer |

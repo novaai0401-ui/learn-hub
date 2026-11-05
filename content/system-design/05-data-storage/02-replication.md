@@ -8,6 +8,24 @@ objectives:
   - Fix replication-lag anomalies (read-your-writes, monotonic reads) and failover split brain
 ---
 
+## Explain it like I'm 10
+
+Replication means keeping copies of the same data on several machines. If one machine dies, another has the data, and reads can be shared out. The hard part is that copies can fall behind or disagree.
+
+Think of a teacher with a master class register and two helpers with photocopies. The teacher writes changes first and sends updated copies later. If you ask a helper right after a change, their copy might be old. If the teacher is stuck in a meeting and a helper starts acting as teacher, but the real teacher is still writing changes too, you end up with two registers that disagree.
+
+Tiny example: you change your name to "Ava" and refresh. Your read goes to a copy that is 2 seconds behind and still says "Eva". Fix: for a few seconds after your own write, read from the main copy.
+
+Words to know:
+- **Replica**: a copy of the database on another machine.
+- **Leader (primary)**: the copy that accepts writes.
+- **Follower (replica)**: a copy that receives changes from the leader.
+- **Synchronous / asynchronous replication**: the leader waits for copies to confirm / does not wait.
+- **Replication lag**: how far behind a copy is.
+- **Failover**: promoting a replica when the leader dies.
+- **Split brain**: two nodes both believing they are the leader.
+- **RPO**: how much recent data you could lose in a failover.
+
 ## Topologies
 
 | | Single-leader | Multi-leader | Leaderless |

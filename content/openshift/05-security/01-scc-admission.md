@@ -9,6 +9,22 @@ objectives:
   - Read and fix "unable to validate against any security context constraint"
 ---
 
+## Explain it like I'm 10
+
+A Security Context Constraint (SCC) is OpenShift's rule book for what a pod is allowed to do on a machine, such as run as the root user or touch the host's files. When a pod is created, OpenShift picks an SCC the pod is allowed to use and checks the pod against it.
+
+Think of wristbands at a swimming pool. The green band lets you use the shallow pool only. The red band, for lifeguards, lets you use the diving board. When you arrive, staff check which bands you are allowed and give you the most limited band that still fits what you asked for.
+
+Tiny example: a normal pod gets "restricted-v2": no root, a random user id, no host access. A pod that asks to run as root is denied with "unable to validate against any security context constraint", unless its service account has been granted a more powerful SCC like "anyuid".
+
+Words to know:
+- **SCC**: Security Context Constraint, an OpenShift pod security policy.
+- **restricted-v2**: the default, most limited SCC.
+- **anyuid / privileged**: SCCs allowing any user id / nearly full host access.
+- **Service account**: the identity a pod runs as.
+- **Priority / ordering**: how admission chooses among allowed SCCs.
+- **Pod Security Admission (PSA)**: the standard Kubernetes check, kept in sync with SCCs.
+
 ## What an SCC is
 
 A **SecurityContextConstraints** object (`security.openshift.io/v1`, cluster-scoped) is OpenShift's pod security

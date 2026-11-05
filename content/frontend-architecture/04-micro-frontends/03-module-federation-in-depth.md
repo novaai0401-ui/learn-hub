@@ -9,6 +9,25 @@ objectives:
   - Diagnose "Shared module is not available for eager consumption" and version-mismatch warnings
 ---
 
+## Explain it like I'm 10
+
+Module Federation is a webpack feature that lets one app load code from another app at runtime, and lets them share libraries like React so they are not downloaded twice.
+
+**Picture it:** two houses on a street sharing one lawnmower. Before borrowing, they agree: "we will use whichever mower is newest, as long as it is at least version 2." If one needs a mower that must be exactly version 3, and only version 2 is there, they get a warning or bring their own.
+
+**Tiny example:** the host app needs React 18.2 and a remote offers 18.3. With `singleton: true` and a required range of `^18.0.0`, both use 18.3, one copy. If the remote required `^17`, you would get a warning, or an error with `strictVersion`.
+
+Sharing needs an async start, so the app's real code is loaded after negotiation; that is the "bootstrap" file.
+
+**Words to know:**
+- **Host**: the app that loads others.
+- **Remote**: the app that exposes modules for others.
+- **exposes**: the list of modules a remote shares.
+- **Container**: the object a remote provides for loading its modules.
+- **Share scope**: the shared registry of library versions.
+- **singleton**: only one copy allowed.
+- **requiredVersion / strictVersion / eager**: allowed range / error on mismatch / bundle it into the first chunk.
+
 ## The model
 
 Module Federation (webpack 5, 2020) lets a build expose modules that **another independently deployed build loads at runtime** as if they were local imports.

@@ -8,6 +8,22 @@ objectives:
   - Ignore sunk cost
 ---
 
+## Explain it like I'm 10
+
+A business case explains why a project is worth doing: costs, benefits and risks. Organisations compare projects with money measures to pick the best ones. Once chosen, a project charter officially starts the project.
+
+Think of asking your parents for a new bike. You explain why (getting to school faster), what it costs, and how you will pay some back. That is your business case.
+
+Tiny example: project A costs 100 and returns 30 a year, so it pays back in about 3.3 years. Project B costs 100 and returns 50 a year, paying back in 2 years. B looks better on payback.
+
+Words to know:
+- **Business case**: the reasons for doing a project.
+- **NPV**: net present value, today's value of future cash minus cost; higher is better.
+- **IRR**: internal rate of return, the yearly return rate the project earns.
+- **Payback period**: how long until money spent is earned back.
+- **Benefit-cost ratio**: benefits divided by costs.
+- **Project charter**: the document that authorises the project and names the project manager.
+
 ## Selection measures
 
 - **Present value:** PV = FV / (1 + r)^n.

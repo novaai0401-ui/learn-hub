@@ -8,6 +8,28 @@ objectives:
   - Compare virtual threads with reactive programming for I/O-bound services
 ---
 
+## Explain it like I'm 10
+
+Normal threads are expensive, so a program can only have a few thousand. Virtual threads are very light threads that Java juggles itself, so you can have millions. Structured concurrency keeps related tasks together, so if one fails the rest are stopped. Reactive programming is another style for the same problem.
+
+Picture 4 waiters and 10,000 tables. Each table has its own order card (a virtual thread). While a table waits for the kitchen, the waiter puts its card down and serves someone else; when the food is ready, any free waiter picks the card back up. Waiting no longer wastes a waiter.
+
+Structured concurrency is a team project: it is not done until every part is finished, and if one part fails badly, everyone stops.
+
+Reactive is a line of connected machines that pass items along and can tell the line "slow down, I am full".
+
+Example: 10,000 tasks that each sleep 20 milliseconds run on a few real threads.
+
+Where the picture stops working: some cases, such as native code, still keep the waiter stuck at one table. That is pinning.
+
+Words to know:
+- **Virtual thread**: a lightweight thread scheduled by the JVM.
+- **Carrier thread**: a real thread that runs virtual threads.
+- **Pinning**: a virtual thread holding its carrier while blocked.
+- **Structured concurrency**: subtasks treated as one unit.
+- **ScopedValue**: read-only context shared with subtasks.
+- **Reactive**: non-blocking chains of operators.
+
 ## Virtual threads recap
 
 A virtual thread (final in Java 21) is a `Thread` scheduled by the JVM on a small ForkJoinPool of

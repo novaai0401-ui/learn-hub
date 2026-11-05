@@ -8,6 +8,25 @@ objectives:
   - Know the operational costs of long-lived connections
 ---
 
+## Explain it like I'm 10
+
+Some data changes over time, like live scores or chat messages. There are several ways for a client to hear about changes: keep asking, ask and wait, keep a one-way stream open, keep a two-way channel open, or let the server call you.
+
+Think of waiting for a pizza. Short polling is phoning every minute: "Is it ready?". Long polling is phoning and staying on the line until they say yes. Server-Sent Events is a radio that keeps announcing updates. WebSockets is a walkie-talkie where both sides can speak. A webhook is the shop ringing your doorbell.
+
+Tiny example: an SSE stream sends lines like "id: 5" and "data: {\"score\": 2}". If the connection drops, the browser reconnects and sends Last-Event-ID: 5, so the server can continue from event 6.
+
+AsyncAPI is a way to document these event interfaces, like OpenAPI does for normal requests.
+
+Words to know:
+- **Short polling**: asking repeatedly at intervals.
+- **Long polling**: a request the server holds open until there is news.
+- **SSE**: Server-Sent Events, a one-way text stream from server to browser.
+- **WebSocket**: a two-way, long-lived connection.
+- **Webhook**: the server calling your endpoint.
+- **Last-Event-ID**: a header used to resume an SSE stream.
+- **AsyncAPI**: a specification for describing event-driven APIs.
+
 ## Options
 
 | Mechanism | Direction | Works for | Costs |

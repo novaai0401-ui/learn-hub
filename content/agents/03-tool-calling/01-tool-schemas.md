@@ -8,6 +8,22 @@ objectives:
   - Validate arguments and return actionable errors to the model
 ---
 
+## Explain it like I'm 10
+
+A model can only use a tool if it is told what the tool is called, what it does, and what inputs it needs. That description is the tool schema. Because the model can still send wrong inputs, your code must check them before running anything.
+
+It is like a form at the post office. The form says "name here, weight in grams here, numbers only". The clerk reads the form before accepting the parcel, and if you wrote "heavy" in the weight box, they hand it back and tell you what to fix.
+
+Tiny example: a tool "get_weather" needs a "city" that is text. The model sends a city of 42. Your code does not run the tool; it replies "error: city must be text", and the model tries again with "Delhi".
+
+Words to know:
+- Tool schema: the name, description and allowed inputs of a tool.
+- JSON Schema: a standard way to describe what shape some data must have.
+- Argument: one input value passed to a tool.
+- Validation: checking inputs match the rules before using them.
+- Constrained decoding: a feature that forces the model's output to fit the schema while it writes.
+- Dispatcher: the code that looks up the right function and runs it.
+
 ## What the model sees
 
 A tool is three things: a **name**, a **description** (the model's only documentation), and an

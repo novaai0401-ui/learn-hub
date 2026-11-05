@@ -8,6 +8,22 @@ objectives:
   - Build a GitOps promotion that updates a config repo
 ---
 
+## Explain it like I'm 10
+
+Two Harness features connect it to Git. Git Experience stores pipelines and other Harness objects as files in your Git repo, changed through pull requests. Harness GitOps runs Argo CD agents that keep clusters matching what Git says.
+
+Think of a class rule book. With Git Experience, the rule book (pipeline) is kept in the class's shared binder (Git) instead of the teacher's desk, and any change is a proposal everyone can review. With GitOps, a monitor walks the room checking that every desk matches the seating chart in the binder and fixes any that do not.
+
+Tiny example: a pipeline lives at .harness/deploy.yaml on main. You edit it on a branch and open a PR. Separately, a release pipeline opens a PR that changes "image: shop:1.8" to "shop:1.9" in the config repo; after merge, the GitOps agent syncs the cluster.
+
+Words to know:
+- **Git Experience**: Harness objects stored remotely in Git.
+- **Remote entity**: a pipeline or template whose source of truth is a Git file.
+- **Harness GitOps**: Harness's managed Argo CD-based GitOps.
+- **GitOps agent**: the component in the cluster that syncs from Git.
+- **Application**: a GitOps object linking a repo path to a cluster.
+- **Release repo**: the Git repo holding deployment configuration.
+
 ## Git Experience: pipelines as code
 
 With Git Experience, Harness entities (pipelines, templates, input sets, services, environments, infrastructure definitions) can be stored **remotely** in a Git repository instead of **inline** in the Harness database. The YAML file is the source of truth.

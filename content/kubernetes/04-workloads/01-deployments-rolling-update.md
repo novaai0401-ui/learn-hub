@@ -9,6 +9,22 @@ objectives:
   - Explain why a rollout stalls and how progressDeadlineSeconds reports it
 ---
 
+## Explain it like I'm 10
+
+A Deployment is how you usually run a stateless app. It manages ReplicaSets, each holding one version of your Pods, and moves from the old one to the new one gradually during an update.
+
+Think of replacing the chairs in a classroom while lessons continue. maxSurge says how many extra chairs you may bring in at once. maxUnavailable says how many seats may be empty at once. You bring a new chair, check it is sturdy (ready), remove an old one, and repeat.
+
+Tiny example: 10 replicas with maxSurge 25 percent and maxUnavailable 25 percent. Surge rounds up to 3 and unavailable rounds down to 2, so you can have up to 13 Pods and must keep at least 8 ready. minReadySeconds 10 means a new Pod must stay ready for 10 seconds before it counts. If the rollout makes no progress for progressDeadlineSeconds, it is marked as failed.
+
+Words to know:
+- **Deployment**: manages a stateless app and its updates.
+- **ReplicaSet**: keeps a set number of identical Pods.
+- **Rolling update**: replacing Pods gradually.
+- **maxSurge / maxUnavailable**: extra Pods allowed / unavailable Pods allowed.
+- **minReadySeconds**: how long a Pod must be ready to count as available.
+- **progressDeadlineSeconds**: how long before a stuck rollout is reported.
+
 ## The hierarchy
 
 ```text

@@ -8,6 +8,23 @@ objectives:
   - Compute instability, abstractness and distance from the main sequence, and detect dependency cycles
 ---
 
+## Explain it like I'm 10
+
+This lesson covers two sets of rules. GRASP helps decide which class should own a job. Package principles help decide which classes go into which library and how libraries depend on each other.
+
+**Picture it:** in a classroom, whoever has the register should take attendance (information expert). Whoever packs the lunchbox puts the sandwiches into it, because the box holds them (creator). At school level, put things that change together in the same cupboard, and make sure the often-changing cupboards lean on the ones that many others already lean on (hard to move, so "stable"), not the reverse.
+
+**Tiny example:** an order knows its lines, so the order, not a separate helper, should compute its total. For packages: a library with 2 incoming and 6 outgoing dependencies has instability 6 divided by 8, which is 0.75, fairly unstable.
+
+**Words to know:**
+- **GRASP**: nine guidelines for assigning responsibilities, such as Information Expert, Creator, Controller, Low Coupling, High Cohesion, Polymorphism, Pure Fabrication, Indirection, Protected Variations.
+- **Information expert**: give a job to the class that has the needed data.
+- **Package / component**: a group of classes released together.
+- **Acyclic dependencies**: no loops among packages.
+- **Instability (I)**: outgoing divided by total dependencies.
+- **Abstractness (A)**: share of abstract types in a package.
+- **Main sequence**: the healthy line where A plus I is about 1.
+
 ## GRASP: who should own this responsibility?
 
 SOLID tells you how to shape a class. **GRASP** (General Responsibility Assignment Software Patterns,

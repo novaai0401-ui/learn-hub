@@ -8,6 +8,22 @@ objectives:
   - Know the v1 to v2 changes (FastMCP renamed, ToolError, snake_case, Client)
 ---
 
+## Explain it like I'm 10
+
+An **SDK** is a ready-made toolkit so you do not have to write MCP from scratch. In Python's official SDK, version 2 calls its main class **MCPServer** (it used to be FastMCP). You write normal Python functions, add a decorator line on top, and the SDK turns them into MCP tools, reading your type hints to build the input description automatically.
+
+Think of a label maker. You type "add, takes two whole numbers, returns a whole number," and it prints a neat label in the official format. The decorator is that label maker for your functions.
+
+Tiny example: you write a function add(a: int, b: int) that returns a + b, and put @mcp.tool() above it. The SDK creates a tool named "add" whose input schema says a and b are integers. Calling it with 2 and 3 returns 5.
+
+Words to know:
+- **SDK (software development kit)**: a library that handles the protocol for you.
+- **Decorator**: a line starting with @ that wraps or registers a function.
+- **Type hint**: a note like ": int" saying what type a value should be.
+- **Context**: an object giving a tool access to logging, progress and more.
+- **Lifespan**: setup and cleanup code that runs when the server starts and stops.
+- **ToolError**: an exception that becomes a tool error result.
+
 ## Versions and names
 
 * The official package is **`mcp`** on PyPI. **2.x** (stable since the 2026-07-28 spec release; this track

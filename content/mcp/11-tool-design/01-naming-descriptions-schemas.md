@@ -8,6 +8,22 @@ objectives:
   - Consolidate API endpoints into a small set of task-shaped tools
 ---
 
+## Explain it like I'm 10
+
+The AI model picks tools by reading their names and descriptions, much like you pick an app by its icon and blurb. So clear names, honest descriptions and simple inputs make the model choose and use tools correctly. It also helps to offer a few tools shaped around real jobs instead of one tool per tiny API button.
+
+Think of a toolbox with labels. "Hammer: for nails, not screws" is a great label. Twenty unlabeled screwdrivers that each turn one screw are confusing.
+
+Tiny example: three tools, "get_user," "get_user_tickets" and "get_ticket_comments," can become one "summarize_customer_issues" tool that takes a customer email. The model makes one call instead of three and has fewer chances to mix things up.
+
+Words to know:
+- **Tool name**: the short identifier, ideally clear and consistently styled.
+- **Description**: text telling the model what a tool does and when to use it.
+- **Parameter**: one input to a tool.
+- **Consolidation**: merging many small endpoints into fewer task-shaped tools.
+- **Endpoint**: one operation of an underlying web API.
+- **Lint**: an automatic check for common mistakes.
+
 ## How a model picks a tool
 
 The model sees, for every tool: name, description and input schema, all inside its context window, next to

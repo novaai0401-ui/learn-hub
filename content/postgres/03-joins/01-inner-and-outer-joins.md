@@ -8,6 +8,22 @@ objectives:
   - Explain why filtering the right table in WHERE turns a LEFT JOIN into an INNER JOIN
 ---
 
+## Explain it like I'm 10
+
+Data is split across tables, so you often need to match rows from two tables, like customers and their orders. A join does the matching. The join type decides what happens to rows that have no partner.
+
+Think of a school dance. INNER JOIN shows only pairs who found a partner. LEFT JOIN shows every child from the left line, even those standing alone. RIGHT keeps the right line, and FULL keeps everyone.
+
+Tiny example: customers Ana, Bo and Cy; only Ana and Bo have orders. INNER JOIN gives 2 people. LEFT JOIN gives 3, with Cy showing an empty order. Putting a filter in WHERE instead of ON can quietly throw Cy away again.
+
+**Words to know**
+- **Join**: combining rows from two tables that match on some column.
+- **INNER JOIN**: keeps only rows that matched on both sides.
+- **LEFT JOIN**: keeps every row from the left table; missing partners become NULL.
+- **RIGHT / FULL JOIN**: keep every row from the right table, or from both.
+- **ON**: the matching rule used while joining.
+- **WHERE vs ON**: WHERE filters after the join, so it can remove the unmatched rows a LEFT JOIN kept.
+
 ## The data
 
 ```sql setup

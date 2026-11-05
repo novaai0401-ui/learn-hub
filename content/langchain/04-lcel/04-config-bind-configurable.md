@@ -8,6 +8,24 @@ objectives:
   - Explain configurable_fields and configurable_alternatives
 ---
 
+## Explain it like I'm 10
+
+Every time you run a chain you can hand it a small bag of settings that travels along to every step: labels, notes, recorders and a limit on how many things run at once. You can also glue fixed options onto one step, or let a setting be chosen each time you run.
+
+Think of a field-trip permission slip that travels with the class from bus to museum to lunch. Every adult who sees it learns the class name, the teacher, and the rule "no more than 5 kids in a room at once".
+
+Tiny example: run a chain with tags ["homework"] and metadata {"user": "Ana"}. Every step's record shows both. Bind stop=["END"] to the model so it always stops at that word.
+
+Words to know:
+- **RunnableConfig**: the settings bag passed with each run.
+- **Callbacks**: code that is told when steps start and finish.
+- **Tags and metadata**: labels and extra notes attached to the run's records.
+- **run_name**: the name a run shows in traces.
+- **max_concurrency**: the most steps allowed to run at the same time.
+- **bind**: fixes extra options onto a Runnable, like the tools a model may use.
+- **with_config**: sets default config for a Runnable.
+- **configurable_fields / alternatives**: settings or whole components you can swap at run time by a key.
+
 ## RunnableConfig
 
 ```python

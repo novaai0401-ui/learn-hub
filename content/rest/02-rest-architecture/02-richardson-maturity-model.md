@@ -8,6 +8,21 @@ objectives:
   - Explain what level 2 buys you over level 1
 ---
 
+## Explain it like I'm 10
+
+The Richardson Maturity Model is a simple ladder for describing how "RESTful" an API is, from level 0 to level 3. Each step uses more of the web's built-in ideas.
+
+Think of a school office. At level 0, there is one letterbox and every note says inside what you want. At level 1, each department has its own letterbox. At level 2, notes use standard stamps like "please read", "please change", "please remove". At level 3, every reply also lists what you can do next, like "you may now collect your form at desk 3".
+
+Tiny example: level 0 is POST /api with {"action":"getOrder","id":7}. Level 1 is POST /orders/7. Level 2 is GET /orders/7 with a 404 if missing. Level 3 adds links such as "cancel": "/orders/7/cancellation" in the reply.
+
+Words to know:
+- **Maturity model**: a ladder of levels describing progress.
+- **POX**: Plain Old XML, sending everything to one endpoint.
+- **Resource**: a thing with its own address, like /orders/7.
+- **HTTP verbs**: using GET, POST, PUT and DELETE for their real meanings.
+- **Hypermedia**: responses containing links to possible next actions.
+
 ## The four levels
 
 Leonard Richardson's model (popularised by Martin Fowler, 2010) grades how much of the web an API uses.

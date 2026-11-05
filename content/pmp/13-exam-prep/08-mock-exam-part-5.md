@@ -7,6 +7,21 @@ objectives:
   - Review each miss by naming why the best answer beats the runner-up
 ---
 
+## Explain it like I'm 10
+
+This is part 5 of the 6-part mock exam: 30 original questions with a scorer and reasoned answers. The case is Atlas Retail, launching a loyalty programme. A CRM vendor works on time and materials with a spending cap, three squads work in sprints, and store staff are trained in planned phases.
+
+Think of a school fair with a helper paid by the hour, up to a limit. You must check that the hours are buying real progress before the money runs out.
+
+Tiny example: question 15 has 8 work packages worth 100k each, under the 0/100 rule where only finished work counts. With 3 finished and 2 still in progress, earned value is 300k, not 400k or 500k. Other questions cover expected monetary value, "almost done" work, a manager whose presence silences retrospectives, ADKAR, ending a contract when the seller did nothing wrong, and a secondary risk.
+
+Words to know:
+- **Time and materials (T&M)**: paying for hours and materials used, here with a not-to-exceed cap.
+- **0/100 rule**: a task earns no value until it is completely finished.
+- **EMV**: expected monetary value, probability times impact.
+- **Termination for convenience**: the buyer ending a contract without the seller being at fault.
+- **Secondary risk**: a new risk created by a response to another risk.
+
 All questions are original, written for this track. Across the six parts the mix follows PMI's July 2026 outline: about 40% predictive and 60% agile or hybrid, and about 33% People, 41% Process and 26% Business Environment. Each part opens with a case set. Later parts include shorter recall checks too, so this is practice for judgement and pacing, not a calibrated pass predictor. All items here are single-answer; the real exam adds multiple response, matching and other formats. Allow 40 minutes per part.
 
 > **Case.** Atlas Retail is rolling out a loyalty programme. A CRM vendor works on T&M with a not-to-exceed cap. Three squads work in sprints, and stores are trained in phases. Risks: 30% chance of a 200k data clean-up; 10% chance of a 500k breach fine; 40% chance of a 50k saving through reuse.

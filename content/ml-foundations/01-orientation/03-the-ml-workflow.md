@@ -8,6 +8,26 @@ objectives:
   - Run a complete split, fit, evaluate pipeline in scikit-learn
 ---
 
+## Explain it like I'm 10
+
+Building a machine-learning system is a project with steps, like baking for a school fair: decide what to bake and why, get ingredients, try a simple recipe, improve it, then keep checking people still like it. Most failures come from the wrong goal, bad ingredients or not checking afterwards, not from the oven.
+
+Story: you want to guess whether it will rain at school. First write down the dumbest guess, "it never rains". If it is right 7 days out of 10, that is your **baseline**: any clever method must beat it.
+
+You also seal some days' records in an envelope and open it only at the very end, for an honest score, like a test the student never practised on.
+
+Tiny example: 8 practice days had 6 dry, so "always dry" is the baseline. On 5 hidden days with 3 dry, it scores 3 out of 5 = 0.6.
+
+Words to know:
+
+- **Baseline**: the simplest prediction a real model must beat.
+- **Training / validation / test sets**: data for learning, for tuning choices, and for one final honest check.
+- **Feature**: one measured fact about an example.
+- **Preprocessing**: tidying features, such as rescaling, before the model sees them.
+- **Leakage**: test information sneaking into training.
+- **Train/serve skew**: features prepared differently in real use than in training.
+- **Drift**: real-world data slowly changing after launch.
+
 ## The stages
 
 1. **Frame the problem**: what decision does the prediction drive? What metric matters to the business (cost of a false positive vs a false negative)? Is ML even needed?

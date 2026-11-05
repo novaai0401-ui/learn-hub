@@ -8,6 +8,22 @@ objectives:
   - Explain self-consistency and when voting helps
 ---
 
+## Explain it like I'm 10
+
+Some jobs go faster or better if you ask the model several things at once. Sectioning splits one job into separate parts done side by side. Voting asks the same question several times and goes with the answer most of them agree on.
+
+Sectioning is like three friends each writing one chapter of a group report at the same time. Voting is like asking five classmates the answer to a quiz question and going with what most of them say. Where the picture stops working: if the model has the same blind spot every time, all the votes can agree and still be wrong.
+
+Tiny example: you ask "is this email spam?" five times. Four say yes and one says no. Majority says spam, and the 4 out of 5 split tells you how sure to be.
+
+Words to know:
+- Parallelization: running several model calls at the same time.
+- Sectioning: splitting a task into different independent parts.
+- Voting: repeating the same task and taking the most common answer.
+- Self-consistency: voting over several reasoning attempts.
+- Rate limit: the most calls a service lets you make in a period of time.
+- Confidence signal: how strongly the votes agree.
+
 ## Two flavours
 
 * **Sectioning**: split the work into independent pieces run in parallel. Example: one call answers the

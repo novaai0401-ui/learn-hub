@@ -8,6 +8,25 @@ objectives:
   - Inspect ErrorRecord, $Error and -ErrorVariable
 ---
 
+## Explain it like I'm 10
+
+PowerShell has two kinds of errors. A non-terminating error reports a problem but lets the command carry on, while a terminating error stops it. Knowing which is which is the key to handling errors properly.
+
+Think of delivering 10 parcels. A non-terminating error is "house 3 had nobody home": you note it and keep delivering. A terminating error is "the van broke down": the round stops. You can tell the driver ahead of time, "treat any missed house as a breakdown".
+
+Tiny example: Get-Item a.txt, missing.txt, b.txt shows a.txt and b.txt plus an error for missing.txt. Adding -ErrorAction Stop turns that error into a stopper that try/catch can catch.
+
+Every error is stored as a detailed record, and recent ones are kept in $Error.
+
+Words to know:
+- **Non-terminating error**: reported, but the command continues.
+- **Terminating error**: stops the current command or script.
+- **-ErrorAction**: per-command setting like Stop, Continue or SilentlyContinue.
+- **$ErrorActionPreference**: the default for -ErrorAction.
+- **ErrorRecord**: the object describing one error.
+- **$Error / $?**: the list of recent errors, and whether the last command succeeded.
+- **-ErrorVariable**: saves a command's errors in a variable you name.
+
 ## Two kinds of errors
 
 | | Non-terminating | Terminating |

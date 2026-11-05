@@ -8,6 +8,21 @@ objectives:
   - Compare multi-zones with Module Federation and package-based sharing
 ---
 
+## Explain it like I'm 10
+
+Multi-zones let several separate Next.js apps share one website address. Each app owns certain paths and is built and deployed by its own team. Moving between zones is a full page load. This is one way to do micro-frontends; Module Federation is another, which shares code at runtime instead, but its Next.js plugin only supports the older Pages Router.
+
+Think of a shopping centre under one roof. The shoe shop and the toy shop are run by different owners, but customers walk in through the same entrance and just change shops.
+
+Example: example.com/blog is served by the blog app, and example.com/shop by the shop app. Each uses its own assetPrefix so their files do not clash.
+
+**Words to know**
+- **Zone**: an independently deployed Next.js app owning some paths.
+- **Micro-frontend**: splitting a front end into separately built parts.
+- **assetPrefix / basePath**: settings that keep each zone's files and routes separate.
+- **Rewrite**: routing a path to another zone's server.
+- **Module Federation**: sharing JavaScript modules between apps at runtime.
+
 ## What a zone is
 
 A **zone** is a normal Next.js app that owns a set of paths on a shared domain: e.g. `/` (marketing, default

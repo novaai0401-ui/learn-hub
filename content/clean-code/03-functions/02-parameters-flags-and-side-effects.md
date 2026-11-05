@@ -8,6 +8,22 @@ objectives:
   - Separate commands from queries
 ---
 
+## Explain it like I'm 10
+
+Every input a function takes is one more thing a reader has to understand, and some inputs are sneaky. A true or false switch often means the function secretly does two jobs. And a function that both changes things and answers a question is harder to trust.
+
+Imagine asking a friend, "What time is it?" and they also quietly reset your alarm. You only wanted an answer. Questions should not change anything; commands should be clearly commands.
+
+Tiny example: `print(report, true)` makes you wonder what `true` means. Two functions, `printDraft(report)` and `printFinal(report)`, need no guessing.
+
+Words to know:
+- **Parameter**: an input you hand to a function.
+- **Flag argument**: a true or false input that switches the function's behaviour.
+- **Side effect**: a change the function makes outside itself, like saving or printing.
+- **Command-query separation**: a function either does something or answers something, not both.
+- **Output argument**: an input the function changes to pass back a result.
+- **Builder**: a helper object for setting many optional values one by one, used often in Java.
+
 ## Parameters are a reader cost
 
 `createUser("a", true, false, 3)` tells a call-site reader nothing. Three fixes, in order of preference: remove the

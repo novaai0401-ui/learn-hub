@@ -7,6 +7,21 @@ objectives:
   - Compare and choose
 ---
 
+## Explain it like I'm 10
+
+Scrum@Scale scales Scrum by linking teams into networks, with a Scrum of Scrums for delivery and a MetaScrum for priorities. This lesson also helps choose between scaling frameworks based on size and culture.
+
+Think of class captains. Each class picks a captain who meets other captains; those captains pick a school captain. Information goes up and down through these small groups.
+
+Tiny example: if each Scrum of Scrums links 5 teams, 25 teams need 5 Scrums of Scrums, then 1 Scrum of Scrum of Scrums above them. That is 2 levels.
+
+Words to know:
+- **Scrum@Scale**: Jeff Sutherland's framework for scaling with team networks.
+- **Scrum of Scrums**: representatives of several teams coordinating delivery.
+- **MetaScrum**: the group setting priorities across teams.
+- **Scale-free**: the same pattern repeats at every level.
+- **Choosing a framework**: weigh the number of teams, culture and how much change is wanted.
+
 ## Scrum@Scale
 
 Jeff Sutherland's approach: a scale-free architecture of nested groups, ideally four or five teams each, because small groups keep communication cheap.

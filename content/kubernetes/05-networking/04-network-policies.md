@@ -9,6 +9,23 @@ objectives:
   - Evaluate whether a connection is allowed, in JS
 ---
 
+## Explain it like I'm 10
+
+By default, every Pod in a cluster can talk to every other Pod. A NetworkPolicy is a firewall rule that limits this. Once a policy selects a Pod for a direction (incoming or outgoing), only traffic the policies allow can pass.
+
+Think of a school where any pupil can walk into any room. Then the head says: "The science lab is now members only". From that moment, only people on the lab's list may enter, but other rooms stay open. A list entry like "Year 9 pupils who are in the science club" means both must be true, while two separate entries "Year 9" and "science club" means either.
+
+Tiny example: a policy selects "app: db" and allows ingress only from Pods with "app: api" on port 5432. The web Pod can no longer reach the database. If you add egress rules to the api, remember to allow DNS on port 53, or it cannot even look up names.
+
+Words to know:
+- **NetworkPolicy**: rules allowing traffic to or from selected Pods.
+- **Default allow**: with no policy, all traffic is allowed.
+- **Default deny**: once selected, anything not allowed is blocked.
+- **Ingress / egress**: incoming / outgoing traffic.
+- **podSelector / namespaceSelector / ipBlock**: match by Pod labels / namespace labels / IP ranges.
+- **AND vs OR**: selectors in one entry must all match; separate entries are alternatives.
+- **CNI plug-in**: the network plug-in that actually enforces policies.
+
 ## The model
 
 * By default **all Pods can talk to all Pods**.

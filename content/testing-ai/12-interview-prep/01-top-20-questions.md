@@ -6,6 +6,23 @@ objectives:
   - Answer the top twenty clearly and quickly
 ---
 
+## Explain it like I'm 10
+
+This lesson is interview practice. It gathers the twenty questions about testing AI that come up most often, each with a full answer and a pointer back to the lesson that teaches it.
+
+It is like revising for an exam with the twenty questions most likely to appear. For each one you practise a clear answer, then look up the lesson if you are unsure.
+
+Tiny example: "Why not just retry failed evals?" A good short answer: "Retrying until it passes measures the chance of passing at least once, not how often users get a good answer, so it hides real failures." A cheat sheet of key numbers, like the rule of three, helps you answer quickly.
+
+Words to know:
+- Eval: a measured test of an AI system's quality.
+- Golden dataset: a trusted set of examples with expected answers.
+- LLM judge: an AI model used to grade outputs.
+- Drift: real-world data changing over time.
+- Canary: releasing a change to a small group first.
+- Oracle problem: having no easy way to know the right answer.
+- Rule of three: with zero failures in n tries, the failure rate is probably under 3 divided by n.
+
 Say each answer aloud in under a minute, then take the follow-ups. Numbers are worked in the lessons cited.
 
 ### 1. How do you test an LLM app? (01/02)

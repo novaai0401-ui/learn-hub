@@ -8,6 +8,25 @@ objectives:
   - Explain wheels, sdists, entry points and python -m
 ---
 
+## Explain it like I'm 10
+
+Projects use other people's code (packages), and each project may need different versions. A virtual environment gives each project its own private set. pyproject.toml describes your project and what it needs. Packaging bundles your code so others can install it.
+
+Think of each project as a lunchbox. A virtual environment keeps one project's sandwiches from squashing another's apple. pyproject.toml is the label: whose box, and what should be inside. A lock file is a photo of exactly what was packed, so tomorrow's lunch can be identical.
+
+Tiny example: project A needs version 1 of a library and B needs version 2; one venv each and both work. A library asks for "0.27 up to, not including, 1"; an application deploys exact pins such as fastapi 0.111.0. A wheel installs straight away; a source package must be built first.
+
+Words to know:
+- **Package (dependency)**: someone else's code you use.
+- **pip**: installs packages.
+- **Virtual environment (venv)**: a private package folder per project.
+- **pyproject.toml**: the project's description file.
+- **Range / pin**: any version in a span / exactly one version.
+- **Lock file**: the exact versions to install.
+- **Wheel / sdist**: pre-built / needs building.
+- **Entry point**: a named command that runs your function.
+- **python -m**: run a module by import name.
+
 ## Why virtual environments
 
 Every interpreter has one `site-packages`. Two projects needing different versions of the same

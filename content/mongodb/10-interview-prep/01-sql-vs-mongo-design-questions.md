@@ -8,6 +8,22 @@ objectives:
   - Defend an embed vs reference decision
 ---
 
+## Explain it like I'm 10
+
+Interviewers often ask, "Why MongoDB and not a relational database?" and then give you SQL-style questions to solve in MongoDB. This lesson prepares crisp answers.
+
+**Picture it:** a toolbox. A relational database is a set of labelled drawers linked by cards, great when many things relate in many ways and must stay strictly consistent. MongoDB is a set of ready-packed lunchboxes, great when you usually grab one whole box. Redis is a sticky note on the fridge for fast, small things. Cassandra is a giant warehouse built for endless writes.
+
+**Tiny example:** students and courses. Each student document can hold a list of course ids, and a course can be found by searching that list. Moving from SQL, you plan documents around the screens your app shows, copy data over, keep both in sync for a while, then switch.
+
+**Words to know:**
+- **MQL**: MongoDB Query Language.
+- **Many-to-many**: each item on either side can relate to many on the other.
+- **Dual writes / outbox**: writing to both systems / recording changes to replay reliably.
+- **Backfill**: copying existing data into the new system.
+- **GridFS**: a way to store files larger than 16 MB in chunks.
+- **JSONB**: PostgreSQL's binary JSON column type.
+
 ```mongo setup
 db.employees.insertMany([
   { _id: 1, name: "Ann", dept: "eng",   salary: 150, managerId: null },

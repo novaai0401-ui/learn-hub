@@ -9,6 +9,23 @@ objectives:
   - Inject configuration and credentials the OpenShift way
 ---
 
+## Explain it like I'm 10
+
+This lesson deploys a Java Spring Boot app to OpenShift: building a good image, sizing Java's memory correctly inside a container, adding health checks, giving it configuration and secrets, shutting down cleanly, and connecting to a database.
+
+Think of putting a big dog in a car crate. If the crate is 1 metre long and the dog thinks it can stretch to 1.2 metres, it gets squashed. Java must be told how big its crate (the container memory limit) is, so it leaves room for everything else it needs besides the heap.
+
+Tiny example: memory limit 1 GiB. Setting MaxRAMPercentage to 75 gives a heap of about 768 MiB, leaving room for threads, metaspace and other native memory. Actuator's /actuator/health/readiness and /liveness serve the probes. Database URL comes from a ConfigMap and the password from a Secret.
+
+Words to know:
+- **UBI OpenJDK image**: Red Hat's base image with Java included.
+- **Layered jar**: a jar split into layers so image rebuilds are faster.
+- **Heap**: the memory area for Java objects.
+- **MaxRAMPercentage**: the share of container memory Java may use for heap.
+- **Actuator**: Spring Boot's health and metrics endpoints.
+- **ConfigMap / Secret**: non-secret / secret configuration.
+- **Graceful shutdown**: finishing in-flight requests before exiting.
+
 ## Building the image
 
 **Option A: Dockerfile with layered jar** (Spring Boot 2.3+ layers: dependencies, spring-boot-loader,

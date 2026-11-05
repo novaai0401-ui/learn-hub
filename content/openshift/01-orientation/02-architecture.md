@@ -9,6 +9,23 @@ objectives:
   - Explain the Cluster Version Operator and ClusterOperators
 ---
 
+## Explain it like I'm 10
+
+An OpenShift 4 cluster is built and kept healthy by operators: small robot programs that each look after one part of the platform. Even the operating system on each machine and the cluster's own upgrades are handled this way.
+
+Think of a big school run by a team of caretakers. One looks after heating, one after lights, one after the timetable. The head caretaker (the Cluster Version Operator) makes sure every caretaker is on the right version of their instructions. If you want a change, you update the instruction card, and the right caretaker makes it so.
+
+Tiny example: you want a new setting on all worker machines. You create a MachineConfig. The Machine Config Operator updates workers one at a time: drain the machine, apply the change, reboot, then move to the next, so apps keep running.
+
+Words to know:
+- **Operator**: software that manages a component by watching and correcting it.
+- **Cluster Version Operator (CVO)**: the operator that manages the platform version.
+- **RHCOS**: Red Hat Enterprise Linux CoreOS, the locked-down operating system on nodes.
+- **MachineConfig**: a description of OS settings for nodes.
+- **Machine Config Operator (MCO)**: applies MachineConfigs to nodes.
+- **MachineConfigPool**: a group of nodes updated together.
+- **Machine API**: objects that create and delete machines.
+
 ## The big idea: everything is an operator
 
 OpenShift 4 (since 4.1, 2019) runs the platform itself as **operators**. The kube-apiserver, etcd, the router, DNS,

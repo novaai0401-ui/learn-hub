@@ -8,6 +8,22 @@ objectives:
   - Know when local mutation is the better choice
 ---
 
+## Explain it like I'm 10
+
+Immutable means "cannot be changed after it is made". Instead of editing a value, you make a new one with the change. This prevents a nasty bug where two parts of a program share the same thing and one changes it behind the other's back.
+
+Think of two friends sharing one notebook. If one rubs out a page, the other's homework is gone too. If each gets a photocopy and writes on their own, nobody is surprised.
+
+Tiny example: `cart.items.push(apple)` changes the cart everyone shares. `{ ...cart, items: [...cart.items, apple] }` makes a new cart and leaves the old one as it was.
+
+Words to know:
+- **Mutation**: changing a value in place.
+- **Aliasing**: two names pointing at the same thing in memory.
+- **`const`**: stops a variable being reassigned, but the object inside can still change.
+- **`readonly` / `Object.freeze`**: a compile-time promise versus a runtime lock against changes.
+- **Immer**: a library that lets you write "editing" code but produces a new copy.
+- **Mutable default argument**: a Python trap where one default list is shared across every call.
+
 Concepts of purity are in [Immutability and pure functions](/learn/design-principles/04-functional-design/01-immutability-and-pure-functions). Here we cover the practical traps.
 
 ## The aliasing bug

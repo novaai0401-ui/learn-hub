@@ -8,6 +8,23 @@ objectives:
   - Fix UID permission problems with bind mounts
 ---
 
+## Explain it like I'm 10
+
+A container's own files disappear when it is removed. Mounts let it use storage that lasts or that comes from the host. Docker has three kinds: named volumes, bind mounts and tmpfs.
+
+Think of a classroom whiteboard that is wiped every night (container files). A named volume is a cupboard Docker looks after, which survives. A bind mount is a window onto your own desk at home: the container sees exactly your folder, and whatever was behind it is hidden. tmpfs is a scrap of paper in memory, gone when the lesson ends.
+
+Tiny example: a Postgres volume pgdata keeps data across restarts. The first time an empty named volume is mounted, it is filled from the image's files at that path. Bind-mounting your project to /app hides the image's /app/node_modules, so you add an extra volume at /app/node_modules to keep it.
+
+**Words to know**
+- **Named volume**: storage managed by Docker that persists.
+- **Bind mount**: a host folder mapped into the container.
+- **tmpfs**: an in-memory mount, never written to disk.
+- **Persist**: survive container removal.
+- **Pre-population**: a new empty volume being copied from the image's content.
+- **Shadowing**: a mount hiding what was in the image at that path.
+- **Permissions / UID**: which user id owns files, affecting who can write.
+
 ## Three mount types
 
 | | Named volume | Bind mount | tmpfs |

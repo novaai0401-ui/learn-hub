@@ -8,6 +8,21 @@ objectives:
   - Use path.join, path.resolve and path.normalize correctly and block path traversal
 ---
 
+## Explain it like I'm 10
+
+fs is Node's module for working with files, and path is for building file paths correctly. fs comes in three styles: synchronous (wait right here), callback (call me when done) and promise (await it). Each fits different situations. path helps join folder names properly. A common security bug lets users trick your code into reading files outside the intended folder.
+
+Think of a library. Synchronous is standing at the desk until the book arrives, blocking the queue. Callback is leaving your number. Promise is getting a ticket you can wait on. path is writing the shelf address correctly.
+
+Example: path.join("files", "../secret.txt") gives "secret.txt", outside the files folder. If a user sends "../secret.txt", you must check the final path is still inside the allowed folder.
+
+**Words to know**
+- **fs**: the file system module.
+- **Sync / callback / promise APIs**: three ways to call the same operations.
+- **path.join**: joins segments into a path.
+- **path.resolve**: builds an absolute path from segments.
+- **Path traversal**: using ../ to escape an allowed directory.
+
 ## Three styles, one implementation
 
 ```js

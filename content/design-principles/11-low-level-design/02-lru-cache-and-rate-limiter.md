@@ -8,6 +8,23 @@ objectives:
   - Discuss distributed rate limiting trade-offs
 ---
 
+## Explain it like I'm 10
+
+Two classic design questions. An LRU cache keeps recently used things and throws out the least recently used when full. A rate limiter stops anyone making too many requests too quickly.
+
+**Picture it:** an LRU cache is a small desk with room for three books. When you need a fourth, you put away the one you have not touched longest. A rate limiter is a sweet jar that refills one sweet every minute up to five; you can take sweets only if there are some in the jar.
+
+**Tiny example:** cache size 2: add A, add B, use A, add C. B was least recently used, so B goes. For a fixed window of 5 per minute, someone can send 5 at 12:00:59 and 5 more at 12:01:00, 10 in two seconds, which is the boundary burst that sliding windows fix.
+
+**Words to know:**
+- **Cache**: fast storage for recently used data.
+- **LRU**: least recently used, the eviction rule.
+- **Eviction**: removing an item to make room.
+- **O(1)**: takes the same time no matter how big.
+- **Token bucket**: a bucket refilled at a steady rate; each request takes a token.
+- **Fixed / sliding window**: count per clock period / per rolling period.
+- **Injected clock**: time passed in, so tests can control it.
+
 ## LRU cache
 
 Requirements: `get(key)` and `put(key, value)` in O(1); capacity N; evict the **least recently used**

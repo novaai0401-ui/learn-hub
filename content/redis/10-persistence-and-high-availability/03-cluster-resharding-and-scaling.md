@@ -9,6 +9,23 @@ objectives:
   - Choose between read replicas, Cluster, proxy sharding and one big node
 ---
 
+## Explain it like I'm 10
+
+A Redis Cluster can move slots between servers while running, to rebalance load. Clients get redirect messages during the move. This lesson also covers what happens when part of the cluster is down and how to choose a scaling approach.
+
+Think of moving a drawer of books from building A to building B. While the move is happening, a visitor asks A for a book. If the book has already gone, A says "ask B just this once" (ASK). Once the whole drawer has moved, A says "this drawer lives at B now, remember that" (MOVED).
+
+Tiny example: slot 42 moves from A to B. A client asking A for a key in slot 42 that has moved gets ASK to B. After the move, MOVED tells the client to update its map.
+
+**Words to know**
+- **Resharding**: moving slots between nodes.
+- **MOVED**: a permanent redirect; update your slot map.
+- **ASK**: a one-time redirect during migration.
+- **cluster-require-full-coverage**: whether the cluster refuses requests if any slot has no owner.
+- **Epoch**: a version number used to agree on who owns slots after failover.
+- **Multi-key operation**: commands or scripts touching several keys, which must share a slot.
+- **Proxy**: a middleman routing requests to the right node.
+
 ## Slot migration step by step
 
 Moving slot 7000 from node A to node B (what `redis-cli --cluster reshard` or `rebalance` does):

@@ -8,6 +8,25 @@ objectives:
   - Write burn-rate alerts instead of threshold alerts
 ---
 
+## Explain it like I'm 10
+
+Observability means being able to tell, from the outside, what your running system is doing and why it is slow or broken. SLOs are clear targets for how reliable it should be, and an error budget is the small amount of failure you are allowed.
+
+Think of a car dashboard. The speedometer and fuel gauge are metrics (numbers over time). The trip log is logs (what happened, step by step). A GPS trace of the route is a trace (where time was spent along the journey). Your promise "I arrive on time 999 days out of 1,000" is the SLO; that one late day is your error budget.
+
+Tiny example: a 99.9% target over 30 days allows about 43 minutes of full outage. If you burn half of it in one bad afternoon, you slow down risky launches.
+
+Words to know:
+- **Metrics**: numbers measured over time, like requests per second.
+- **Logs**: text records of individual events.
+- **Traces**: the path and timing of one request across many services.
+- **SLI**: a measured indicator, like the share of fast, successful requests.
+- **SLO**: a target for that indicator over a period.
+- **SLA**: a contract promise with penalties, usually looser than the SLO.
+- **Error budget**: the allowed failure, one minus the SLO.
+- **Burn rate**: how fast you are using up the error budget.
+- **Percentile**: the value a given share of requests stay under, like p99.
+
 ## The three signals
 
 | Signal | Answers | Cost driver | Tools |

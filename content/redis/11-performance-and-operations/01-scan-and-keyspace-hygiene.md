@@ -8,6 +8,24 @@ objectives:
   - Delete keys by pattern safely with SCAN plus UNLINK
 ---
 
+## Explain it like I'm 10
+
+KEYS lists every matching key in one go and freezes Redis while doing it. SCAN walks through keys a little at a time, so others can keep working. This lesson also covers tidy naming and safe bulk deletes.
+
+Think of a librarian asked to list every book. Doing it all at once means nobody else can borrow anything for an hour. Doing one shelf, then serving a visitor, then the next shelf, keeps the library open.
+
+Tiny example: SCAN 0 MATCH user:* COUNT 100 returns a cursor like 1728 and a few keys. You call SCAN 1728 next, and keep going until the cursor comes back as 0. To delete old keys, you SCAN and UNLINK in small batches.
+
+**Words to know**
+- **KEYS**: returns all keys matching a pattern; blocks the server.
+- **SCAN**: incremental iteration through keys.
+- **Cursor**: the bookmark SCAN gives you to continue.
+- **COUNT**: a hint for how much work each SCAN call does.
+- **MATCH**: a pattern filter applied to SCAN results.
+- **UNLINK**: delete with memory freed in the background.
+- **Key naming convention**: a consistent pattern like app:type:id.
+- Where the picture stops working: SCAN can return a key twice, so your code must handle repeats.
+
 ## KEYS blocks everything
 
 `KEYS pattern` walks the **entire** keyspace in one go. With 50 million keys that is seconds during

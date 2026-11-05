@@ -8,6 +8,21 @@ objectives:
   - Pair a mapped type with the runtime function that fulfils it
 ---
 
+## Explain it like I'm 10
+
+A mapped type builds a new type by going through each field of an existing type and changing it in the same way. You can make every field optional, every field read-only, remove those settings, or even rename the fields.
+
+Think of a class photo where every kid gets the same hat. You do not draw each hat by hand; you say "for every kid, add a hat".
+
+Example: from { name: string; age: number }, making all fields optional gives { name?: string; age?: number }. Renaming with as can produce { getName: () => string; getAge: () => number }.
+
+**Words to know**
+- **Mapped type**: { [K in Keys]: ... }, a type built by looping over keys.
+- **Modifier**: readonly or ? on a property.
+- **-readonly / -?**: removing those modifiers.
+- **Key remapping (as)**: renaming keys while mapping.
+- **Partial / Readonly**: built-in mapped types that add ? or readonly.
+
 ## The shape of a mapped type
 
 ```typescript

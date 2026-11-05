@@ -8,6 +8,22 @@ objectives:
   - Critique a screen on hierarchy
 ---
 
+## Explain it like I'm 10
+
+Visual hierarchy is arranging a screen so people see the most important thing first, then the next. You control this with size, boldness, colour, space around things, and where they are placed.
+
+It is like a newspaper front page. The big headline grabs you first. Then the photo. Then smaller headlines. Then the small print. If everything were the same size, you would not know where to start.
+
+Tiny example: a checkout has one big bright "Pay now" button and a small grey "Back" link. Your eye goes to "Pay now" first. If both were big and bright, people would hesitate. Looking at the page through squinted eyes shows which parts stand out.
+
+Words to know:
+- Visual hierarchy: ordering elements by importance.
+- Weight: how bold text or shapes are.
+- Contrast: difference between elements, like dark on light.
+- White space: empty space around elements.
+- Focal point: where the eye lands first.
+- Primary action: the main thing you want users to do.
+
 ## Levers
 
 Size, weight, colour and contrast, spacing, position, and alignment. Hierarchy answers: what is the one thing to

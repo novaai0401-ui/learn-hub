@@ -8,6 +8,28 @@ objectives:
   - Log metrics and track experiments reproducibly
 ---
 
+## Explain it like I'm 10
+
+Real training runs can take hours or days, so the loop around the model must be sturdy: deliver data in tidy batches, check progress, save its place, and record exactly what was done.
+
+Story: a long video game. A **data loader** hands you the next level, shuffled so you do not memorise the order. **Validation** is checking your score on a test level after each world. A **checkpoint** is a save point: if the power cuts, you continue exactly where you were.
+
+But a save point must store everything. If it forgot your inventory and the level order, reloading would give a different game. In training that means the model's weights, the optimizer's memory (like momentum), the schedule's position, the step count and the random-number state.
+
+**Experiment tracking** is your game diary: settings, code version, data version and scores for every run, so you can repeat a good one.
+
+Tiny example: 10 examples in batches of 4 gives batches of 4, 4 and 2. With "drop last" on, the leftover 2 are skipped: 2 batches.
+
+Words to know:
+
+- **Dataset**: returns one example by its number.
+- **DataLoader**: shuffles, batches and delivers examples.
+- **Collate**: stacking examples into one batch.
+- **state_dict**: a model's or optimizer's saved settings in PyTorch.
+- **RNG state**: where the random generator is, so shuffling repeats exactly.
+- **Patience**: rounds without improvement before stopping.
+- **MLflow / Weights and Biases**: experiment-tracking tools.
+
 ## The pieces
 
 | Piece | Job |

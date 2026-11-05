@@ -8,6 +8,23 @@ objectives:
   - Tell which loss each stage optimizes
 ---
 
+## Explain it like I'm 10
+
+A brand-new language model has only learned one trick: guessing the next word of any text. That makes it a great "finish the sentence" machine, but not a helpful assistant. Post-training is the series of extra lessons that turns it into one.
+
+Think of a child who has read every book in the library. First, a teacher shows example conversations: "when someone asks a question, answer it like this" (that is SFT). Next, the teacher shows two answers and says "this one is better than that one" (preference tuning). Finally, the child does maths homework and a checker marks each answer right or wrong (reinforcement learning with checkable rewards).
+
+Tiny example: ask a raw model "What is the capital of France?" and it may continue with "What is the capital of Spain?", as if writing a quiz. After SFT it replies "Paris."
+
+Words to know:
+- **Pretraining**: the first, huge round of training on raw text to predict the next word.
+- **Base model**: the model you get after pretraining, before any assistant lessons.
+- **Transfer learning**: reusing what a model already learned as the starting point for a new job.
+- **SFT (supervised fine-tuning)**: training on pairs of question and ideal answer.
+- **Preference tuning**: training on pairs of a better and a worse answer.
+- **RLVR**: reinforcement learning where a program checks whether the answer is right.
+- **Loss**: a single number saying how wrong the model was; training pushes it down.
+
 ## Transfer learning
 
 Pretraining on trillions of tokens with next-token prediction learns general features: syntax, facts,

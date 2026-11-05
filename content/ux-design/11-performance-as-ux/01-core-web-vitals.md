@@ -8,6 +8,22 @@ objectives:
   - Name the top fixes for each metric
 ---
 
+## Explain it like I'm 10
+
+Core Web Vitals are three numbers Google uses to measure how a page feels: how fast the main content shows, how quickly it reacts to taps, and how much it jumps around while loading. They are judged on the experience of most real users.
+
+It is like judging a waiter. How fast does your main dish arrive? When you wave, how quickly do they respond? And does the table wobble and spill your drink?
+
+Tiny example: the biggest image appears at 2 seconds, good, because the target is 2.5 or less. A tap takes 300 milliseconds to respond, needs improvement, because the target is 200 or less. An ad pushes text down, giving a layout shift score of 0.3, poor, because the target is 0.1 or less. Each is judged at the 75th percentile of real visits.
+
+Words to know:
+- Core Web Vitals: Google's three key user experience metrics.
+- LCP: largest contentful paint, when the main content appears.
+- INP: interaction to next paint, how fast the page reacts to input.
+- CLS: cumulative layout shift, how much content jumps around.
+- 75th percentile: the value 75 percent of visits are at or better than.
+- Field data: measurements from real users.
+
 ## The metrics
 
 | Metric | Measures | Good | Needs improvement | Poor |

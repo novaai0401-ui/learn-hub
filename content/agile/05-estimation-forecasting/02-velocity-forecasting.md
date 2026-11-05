@@ -8,6 +8,21 @@ objectives:
   - Adjust for capacity
 ---
 
+## Explain it like I'm 10
+
+Velocity is how much work a team usually finishes in a Sprint, measured in the same units they estimate in. It helps the team forecast how much they might do next, but it is only for the team's own planning, never for comparing teams.
+
+Think of how many pages you read each evening. If it's about 20, a 100-page book takes about 5 evenings. Your friend's 40 pages is not "better"; their pages may be smaller.
+
+Tiny example: the last 3 Sprints were 18, 22 and 20 points, so the average is 20. If 2 of 5 people are away next Sprint, plan for roughly 12.
+
+Words to know:
+- **Velocity**: points completed per Sprint.
+- **Rolling mean**: the average of the last few Sprints.
+- **Capacity**: how much time people actually have this Sprint.
+- **Forecast**: a likely range, not a promise.
+- **Misuse**: turning velocity into a target, which leads to inflated estimates.
+
 ## Velocity
 
 Velocity is points of Done work in a Sprint. It is a planning aid for that team, not a performance score, and it is not in the Scrum Guide. Unfinished work earns zero. Use the last few Sprints (**yesterday's weather**), and forecast a **range**, because a single number hides variance.

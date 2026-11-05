@@ -8,6 +8,24 @@ objectives:
   - Explain content blocks and why 1.x standardised them
 ---
 
+## Explain it like I'm 10
+
+Chat models do not take one big string; they take a list of messages, each labelled with who said it. LangChain gives each kind of message its own type, and the model's reply carries extra details, such as which tools it wants to use and how many tokens (small chunks of text, often pieces of words) it spent.
+
+It is like a class group chat where every bubble shows a name: the teacher's rules at the top, the student's question, the helper's answer, and a note from the calculator the helper used. Because every app uses the same bubble labels, you can swap helpers without rewriting the chat.
+
+Tiny example: system says "Be brief". Human asks "What is 2 + 3?". The AI asks the calculator tool. The tool message says "5". The AI replies "It is 5", and its receipt shows 12 tokens in, 4 out.
+
+Words to know:
+- **SystemMessage**: the rules or role you give the model.
+- **HumanMessage**: what the user says.
+- **AIMessage**: what the model replies.
+- **ToolMessage**: the result of a tool, sent back to the model.
+- **tool_calls**: the list of tools the model asked to run, with their inputs.
+- **usage_metadata**: the token counts for one reply.
+- **response_metadata**: extra details from the provider, like the model name.
+- **Content blocks**: a standard way to describe parts of a message (text, images, reasoning) that looks the same for every provider.
+
 ## Chat models take a list of messages
 
 A chat model is a function from a **list of messages** to one **AIMessage**. The roles:

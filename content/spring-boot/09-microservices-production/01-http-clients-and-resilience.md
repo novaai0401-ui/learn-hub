@@ -8,6 +8,23 @@ objectives:
   - Implement retry with exponential backoff and a CLOSED/OPEN/HALF_OPEN circuit breaker
 ---
 
+## Explain it like I'm 10
+
+When your service calls other services over the network, calls can be slow or fail. This lesson covers the Spring clients for making calls and the safety habits: time limits, retries, and a circuit breaker.
+
+Think of phoning a friend. Hang up if they do not answer in 10 seconds (timeout). Try again a bit later, waiting longer each time (retry with backoff). If they have not answered the last three calls, stop calling for a while (circuit breaker). Do not keep all your phone lines busy calling one person (bulkhead).
+
+Tiny example: a breaker with threshold 3 fails three calls, flips to OPEN and returns a fallback at once. After a pause it goes HALF_OPEN and tries one call; success closes it again. Only retry calls that are safe to repeat.
+
+**Words to know**
+- **RestClient / WebClient / RestTemplate**: Spring's HTTP clients, modern blocking, reactive, and legacy.
+- **Timeout**: the longest you will wait for a reply.
+- **Retry with backoff**: try again, waiting longer between tries.
+- **Idempotent**: safe to repeat without changing the result.
+- **Circuit breaker**: stops calling a failing service for a while.
+- **Bulkhead**: limits how many calls can be in flight to one service.
+- **Resilience4j**: a library providing these patterns.
+
 ## Clients
 
 | Client | Style | Status |

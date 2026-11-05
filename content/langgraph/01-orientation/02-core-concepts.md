@@ -8,6 +8,22 @@ objectives:
   - Read a stream of updates
 ---
 
+## Explain it like I'm 10
+
+A LangGraph app has three parts: a shared notebook of facts, workers who each do one job, and arrows saying who goes next.
+
+Picture a class project. There is one shared poster on the wall (the state). Each student (a node) walks up, reads the poster, and adds only their own part, not a whole new poster. The teacher's plan on the board (the edges) says who goes after whom. Before starting, the teacher checks the plan makes sense: nobody is pointed at a student who does not exist.
+
+Example: the poster starts as `topic: "frogs"`. Student A adds `facts: 3`. Student B adds `summary: "Frogs are amphibians"`. The topic is still there because nobody erased it.
+
+Words to know:
+- **State**: the shared data every step can read.
+- **Node**: one step, a function that reads the state and returns changes.
+- **Edge**: an arrow saying which node runs next.
+- **START / END**: the special entry and exit points of the graph.
+- **Partial update**: a node returns only the keys it changed, not the whole state.
+- **Compile**: check the graph and turn it into something you can run.
+
 ```python setup
 # minigraph: a from-scratch model of LangGraph 1.x used by every cell in this track.
 # Readable source: workbench/ai-lab/langgraph/minigraph.py (compressed here to keep cells small).

@@ -8,6 +8,23 @@ objectives:
   - Write an action-oriented post-mortem
 ---
 
+## Explain it like I'm 10
+
+Alerts should wake people only for problems that really hurt users. Multiwindow, multi-burn-rate alerts based on SLOs do that well. When an incident happens, clear roles, runbooks and blameless post-mortems help teams fix it and learn.
+
+Think of a smoke alarm. One that beeps whenever you make toast gets ignored. A good one checks both "lots of smoke right now" and "smoke for a while", so it rings for real fires. When it rings, the family already knows who calls the fire brigade and who gets everyone outside.
+
+Tiny example: page someone if the burn rate is above 14.4 over both the last hour and the last 5 minutes (fast and real). Open a ticket if it is above 1 over both the last 3 days and the last 6 hours (slow leak). During an incident, one person leads, one communicates, others fix. Afterwards, a post-mortem lists causes and actions, without blame.
+
+Words to know:
+- **Alert**: an automatic notification of a problem.
+- **Page**: an urgent alert that wakes the on-call person.
+- **Multiwindow, multi-burn-rate**: requiring a high burn over a long and a short window.
+- **Runbook**: step-by-step instructions for handling an alert.
+- **Incident commander**: the person coordinating the response.
+- **Post-mortem**: a written review after an incident.
+- **Good/valid SLI**: good events divided by valid events.
+
 ## Why one threshold fails
 
 A single threshold is either noisy or slow. Google's SRE Workbook recommends several burn rates, each with a long window to prove significance and a short one to confirm it is still happening, so alerts clear soon after recovery. For a 99.9% SLO over 30 days:
